@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
@@ -42,10 +43,13 @@ import { wordPrintedStory } from "../../../src/bench/archive-words";
 // world is built twice at one pinned place: once to see who sits on the
 // committee, then again with a person who sits on it controlled and watched
 // from the start.
-// Pinned (pinned-tests): one drawn place named by this seed, attempt 0; the
-// first question the town may put fails and forms a committee there.
-const seed = "f1480aad99778fc9";
-const ATTEMPTS = 1;
+// Drawn places (the CTO, Nov 28): a place is drawn from all 56 on a seed
+// nobody chose (GOLDEN_PATH_SEED pins one), and a place where the first
+// question the town may put does not fail narrowly and form a committee is
+// named and passed over. The pin this replaces (seed f1480aad99778fc9,
+// Jessup, Pennsylvania) no longer forms one.
+const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+const ATTEMPTS = 6;
 const AFTER_REPORT_DAYS = 10;
 const DEVELOPER_TEXT =
   /\d{4}-\d{2}-\d{2}|\b[a-z]+[-.:][a-z-]+:|\{|\}|undefined|\d{5,}/;
@@ -318,6 +322,5 @@ it(`the paper tells a study committee, and its members are spoken to when it for
   // The run is about 100 seconds, not the minute the pinned-tests habit
   // names: the committee's own 180-day term (`studyTermDays`, legislature.ts)
   // has to pass in the engine before it reports, and the world is played day
-  // by day through it with the member's stops answered. The study is staged
-  // by the legislature's vote, so no draw loop is in it.
+  // by day through it with the member's stops answered.
 }, 300_000);
