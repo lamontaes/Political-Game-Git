@@ -9607,7 +9607,6 @@
     "tests/src/core2/world-poverty.test.ts",
     "tests/src/core2/world-race-incumbency.test.ts",
     "tests/src/core2/world-races-fold.test.ts",
-    "tests/src/core2/world-races-no-district.test.ts",
     "tests/src/core2/world-races.test.ts",
     "tests/src/core2/world-settings.test.ts",
     "tests/src/director/accusation-cast.test.ts",
