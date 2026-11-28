@@ -1,0 +1,11 @@
+import { drawPlace } from "./core2-year/place";
+import { setBookkeeping } from "../src/core2/bookkeeping";
+import { gameStartDate } from "../src/core2/game-start";
+import { buildBenchWorld } from "../src/bench/world";
+setBookkeeping(false);
+const place = drawPlace("aa11:d", "creator-gender");
+console.log(place.name, place.seed.slice(0, 12));
+const world = buildBenchWorld(place.seed, gameStartDate(), { twoLevel: true, placeKey: place.key, playerBirthDate: "1991-03-14", playerGender: "male" });
+const p = world.core.people.get(world.playerId!)!;
+console.log("player", p.id, "looks.gender", p.looks?.gender, "keys", Object.keys(p).join(","));
+console.log("pick", world.core.input?.placeMetadata?.openingPlayerPick ?? (world.core as any).placeMetadata?.openingPlayerPick);
