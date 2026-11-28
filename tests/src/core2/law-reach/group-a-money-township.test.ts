@@ -31,9 +31,14 @@ import {
   paidLeave,
 } from "../../../../src/core2/law-reach/group-a-money";
 
-/** Places drawn (records only) and places built among them. */
+/**
+ * Places drawn (records only) and places built among them. A township's state
+ * often has the leave law in force at the state already (six builds of six at
+ * seed 07c57804471c163d: Michigan, Vermont, Massachusetts, Maine), so the
+ * builds go on until a township with no leave law above it turns up.
+ */
 const DRAWS = 400;
-const BUILDS = 6;
+const BUILDS = 24;
 const seed = process.env.LEAVE_TOWNSHIP_SEED ?? randomBytes(8).toString("hex");
 
 it("a township-only paid-leave law selects the township treasury", () => {
