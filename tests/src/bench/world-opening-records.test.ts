@@ -6,13 +6,13 @@ import schools from "../../../src/core2/data/opening-public-schools.json";
 import tuitionData from "../../../src/core2/data/opening-private-tuition.json";
 import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
 import type { CoreInput } from "../../../src/core2/types";
-import { buildBenchWorld } from "../../../src/bench/world";
+import { PLAYER_MIN_AGE, buildBenchWorld } from "../../../src/bench/world";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
 const place = drawPlace(seed, "bench-opening-records");
 
 describe(`played opening in ${place.name}, seed ${seed}`, () => {
-  it("keeps the young player and installs the core sample, school and tuition records", () => {
+  it("keeps the youngest player the game allows and installs the core sample, school and tuition records", () => {
     setBookkeeping(false);
     let input: CoreInput | undefined;
     const world = buildBenchWorld(place.seed, "2026-01-01", {
@@ -25,9 +25,11 @@ describe(`played opening in ${place.name}, seed ${seed}`, () => {
     });
     const opening = input!;
     const player = world.core.people.get(world.playerId!)!;
+    // The player starts as an adult, 18 (owner, Nov 16; minors come after
+    // early access), not the 17 this case was written for.
     expect(
       ageOnDate(makeIsoDate(player.birthDate), makeIsoDate(world.core.date)),
-    ).toBe(17);
+    ).toBe(PLAYER_MIN_AGE);
     const weights = JSON.parse(
       opening.placeMetadata!.representativeWeights!,
     ) as Record<string, number>;
