@@ -93,12 +93,13 @@ export function floorDebateFacts(
     section?.kind === "policy-question" && section.question
       ? questionSaid(section.question)
       : section?.kind === "budget-line" && section.line
-        ? (
+        ? // The line as people say it (`said`), never the table's category label.
+          (
             lineNames.lines as Record<
               string,
-              { readonly name: string } | undefined
+              { readonly said?: string } | undefined
             >
-          )[section.line]?.name.toLowerCase()
+          )[section.line]?.said
         : undefined;
   if (about) facts.issue = { text: about, sourceRecordIds: cited };
   if (bill.sponsorId === speakerId)
