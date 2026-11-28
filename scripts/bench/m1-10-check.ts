@@ -3,7 +3,7 @@
 // (GOLDEN_PATH_SEED, GOLDEN_PATH_PLACE_KEY). Builds the world the player gets
 // (`buildBenchWorld`, every module) and:
 // (1) checks the town's opening views against its state's answer key (CES
-//     2024, `VIEWS_KEYS`), as src/core2/views.test.ts does for a views-only
+//     2024, `VIEWS_KEYS`), as tests/src/core2/views.test.ts does for a views-only
 //     town: the mean lean, the conservative share and the not-sure share;
 // (2) plays a year, watching the views engine as it takes each event the
 //     ordinary producers emit (nothing is injected). A stance moved only when
@@ -22,9 +22,9 @@ import { setBookkeeping } from "../../src/core2/bookkeeping";
 import { gameStartDate } from "../../src/core2/game-start";
 import { advanceCore } from "../../src/core2/life";
 import { addDays, ageOnDate, makeIsoDate } from "../../src/core2/kernel/dates";
-import { coreAPI } from "../../src/core2/state";
+import { coreAPI, registerModule } from "../../src/core2/state";
+import type { StanceListener } from "../../src/core2/stance-listeners";
 import {
-  registerStanceListener,
   stancesOf,
   viewOf,
   viewsModule,
@@ -81,7 +81,7 @@ viewsModule.onEvent = (api, event, learnedBy) => {
     current = null;
   }
 };
-registerStanceListener((api, personId, topic) => {
+const stanceListener: StanceListener = (api, personId, topic) => {
   const stance = stancesOf(api, personId).find((s) => s.topic === topic);
   const key = `${personId}:${topic}`;
   const prior = seen.get(key) ?? { side: "", strength: 0 };
@@ -105,7 +105,7 @@ registerStanceListener((api, personId, topic) => {
     sideBefore: prior.side,
     desiredChange: side,
   });
-});
+};
 
 setBookkeeping(false);
 const w = buildBenchWorld(seed, gameStartDate(), {
@@ -114,6 +114,8 @@ const w = buildBenchWorld(seed, gameStartDate(), {
 });
 const { core } = w;
 const api = coreAPI(core);
+// The check listens as an engine does: a module that carries a `stanceListener`.
+registerModule(core, { id: "check-stance-listener", stanceListener });
 const where = `${w.place.displayName} (${w.place.key}), seed ${seed}`;
 const town = core.people.get(w.playerId!)!.placeId;
 for (const person of core.people.values())

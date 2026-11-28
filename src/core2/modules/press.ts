@@ -62,6 +62,10 @@ import {
   standing,
   type ContestRow,
   type FilingRow,
+  contestOf as electionsContestOf,
+  filingOf,
+  filingsOfPerson,
+  allContests,
 } from "./elections";
 import {
   CAMPAIGNS_MODULE_ID,
@@ -71,16 +75,19 @@ import {
   townShareOfRace,
   makeStatements,
   touchImpression,
-  registerAdOutlet,
   parsePlatform,
   contestPositions,
   outletWeighsRace,
   type CampaignRow,
   type ImpressionRow,
 } from "./campaigns";
-import { promisesOf, votesCast } from "./record";
 import { partySide, termsOfPerson, termById, officeById } from "./offices";
-import { deliverSpeech, SPEECH_MODULE_ID } from "./people";
+import {
+  deliverSpeech,
+  promisesOf,
+  SPEECH_MODULE_ID,
+  votesCast,
+} from "./people";
 import { CORRUPTION_MODULE_ID } from "./laws";
 import { crimeRecord } from "./justice";
 import { wantedFacts, type CrimeRecord } from "../laws-in-force";
@@ -417,6 +424,8 @@ export function worldOutletCounts(
 
 const PRESS_MODULE: CoreModule & CountedNewsModule = {
   id: PRESS_MODULE_ID,
+  // The outlet that sells ad time: the campaign engine reads it off this module.
+  adOutlet,
   // A plain field: news reads it off the installed module.
   countedNewsAudience,
   state: {
@@ -1083,7 +1092,6 @@ function settleOutletLeans(api: CoreAPI, opened: readonly OutletRow[]): void {
 }
 
 export function openPress(core: CoreState): readonly OutletRow[] {
-  registerAdOutlet(adOutlet);
   if (core.modules.has(PRESS_MODULE_ID)) return outletsHere(coreAPI(core));
   registerModule(core, PRESS_MODULE);
   const api = coreAPI(core);
@@ -1609,10 +1617,7 @@ export function countedFollowers(api: CoreAPI, outletId: string): number {
 }
 
 function contestOf(api: CoreAPI, contestId: string): ContestRow {
-  return api
-    .moduleState(ELECTIONS_MODULE_ID)
-    .table("contests")
-    .get(contestId) as unknown as ContestRow;
+  return electionsContestOf(api, contestId) as unknown as ContestRow;
 }
 
 /**
@@ -2366,10 +2371,7 @@ function arrange(
   outletId: string,
   askedBy: InterviewRow["askedBy"],
 ): InterviewRow {
-  const filing = api
-    .moduleState(ELECTIONS_MODULE_ID)
-    .table("filings")
-    .get(filingId) as unknown as FilingRow;
+  const filing = filingOf(api, filingId) as unknown as FilingRow;
   if (!filing) throw new Error(`No filing ${filingId}`);
   return arrangeWith(api, asSpeaker(filing), outletId, askedBy);
 }
@@ -2562,10 +2564,7 @@ export function answerInterview(
 /** Who an interview row is with: the filing's candidate, else the officeholder. */
 function speakerOf(api: CoreAPI, row: InterviewRow): Speaker {
   if (row.filingId) {
-    const filing = api
-      .moduleState(ELECTIONS_MODULE_ID)
-      .table("filings")
-      .get(row.filingId) as unknown as FilingRow;
+    const filing = filingOf(api, row.filingId) as unknown as FilingRow;
     return asSpeaker(filing);
   }
   return (
@@ -3067,10 +3066,10 @@ function adMoneyAt(
   )
     return 0;
   let spent = 0;
-  for (const filing of api
-    .moduleState(ELECTIONS_MODULE_ID)
-    .table("filings")
-    .query("byPerson", [personId]) as unknown as FilingRow[]) {
+  for (const filing of filingsOfPerson(
+    api,
+    personId,
+  ) as unknown as FilingRow[]) {
     const contest = contestOf(api, filing.contestId);
     if (!contest || contest.electionDate < api.state.date) continue;
     spent +=
@@ -3647,10 +3646,10 @@ function countedFollowersNow(api: CoreAPI, outlet: OutletRow): number {
 function rivalsOf(api: CoreAPI, personId: string): readonly string[] {
   if (!api.state.modules.has(ELECTIONS_MODULE_ID)) return [];
   const out = new Set<string>();
-  for (const filing of api
-    .moduleState(ELECTIONS_MODULE_ID)
-    .table("filings")
-    .query("byPerson", [personId]) as unknown as FilingRow[]) {
+  for (const filing of filingsOfPerson(
+    api,
+    personId,
+  ) as unknown as FilingRow[]) {
     if (!standing(filing)) continue;
     const contest = contestOf(api, filing.contestId);
     if (!contest || contest.electionDate < api.state.date) continue;
@@ -4568,12 +4567,7 @@ function contestsInView(api: CoreAPI): ContestRow[] {
     makeIsoDate(api.state.date),
     7 * pressParameter("invitationWeeks"),
   );
-  return (
-    api
-      .moduleState(ELECTIONS_MODULE_ID)
-      .table("contests")
-      .rows() as unknown as ContestRow[]
-  ).filter(
+  return (allContests(api) as unknown as ContestRow[]).filter(
     (c) => c.electionDate >= api.state.date && c.electionDate <= horizon,
   );
 }
@@ -4959,10 +4953,7 @@ export function platformAnswers(
   questions: readonly string[],
 ): readonly InterviewAnswer[] {
   const filing = filingId
-    ? (api
-        .moduleState(ELECTIONS_MODULE_ID)
-        .table("filings")
-        .get(filingId) as unknown as FilingRow | undefined)
+    ? (filingOf(api, filingId) as unknown as FilingRow | undefined)
     : undefined;
   const platform = filing ? platformOf(api, filing) : [];
   return questions.map((question): InterviewAnswer => {
@@ -4999,10 +4990,7 @@ export function standsOnRecord(
   questions: readonly string[],
 ): readonly StandOnRecord[] {
   const filing = filingId
-    ? (api
-        .moduleState(ELECTIONS_MODULE_ID)
-        .table("filings")
-        .get(filingId) as unknown as FilingRow | undefined)
+    ? (filingOf(api, filingId) as unknown as FilingRow | undefined)
     : undefined;
   const reader = filing
     ? stanceReader(api, filing.personId, filing.party ?? null)
