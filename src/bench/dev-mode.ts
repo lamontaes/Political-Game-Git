@@ -43,7 +43,7 @@ import {
 import { inForceOn, inTownChain, LAW_SERIES } from "../core2/laws-in-force";
 import type { LawRowInput } from "../core2/laws-in-force";
 import { POLICY_QUESTIONS } from "../core2/modules/laws";
-import { POLICIES as REACH_A_POLICIES } from "../core2/law-reach/group-a-records";
+import { POLICIES as REACH_A_POLICIES } from "../core2/law-reach/group-a-reads";
 import { GROUP_B_KEYS } from "../core2/law-reach/group-b";
 import { jobsAt } from "../core2/laws-in-force";
 import { organizationName } from "../core2/past";
