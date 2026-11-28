@@ -109,8 +109,8 @@ import {
 import { syncServiceCharges } from "../budgets-service-charges";
 export { chargedServicesOf } from "../budgets-service-charges";
 import { isFeeLevelSeries } from "../fee-levels";
-import { lawRowById, storedLawRowsOfSeries } from "./laws-reads";
 import { carriersOf, fieldsOf } from "../module-fields";
+import { lawRowById, storedLawRowsOfSeries } from "./laws-reads";
 
 export {
   budgetInForce,

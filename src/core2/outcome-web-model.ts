@@ -117,9 +117,7 @@ interface BaseDefinition {
 }
 
 /** The web module's id; here so readers of the web need not load the module itself. */
-// The id lives with the read doors (modules/outcome-web-reads.ts), which import
-// nothing at run time, so a reader can use the doors without joining the ring.
-export { OUTCOME_WEB_MODULE_ID } from "./modules/outcome-web-reads";
+export const OUTCOME_WEB_MODULE_ID = "core2-outcome-web-v1";
 export const WEB_LINKS = (web.links as unknown as readonly WebLink[]).map(
   (link) => (link.readFrom ? { ...link, from: link.readFrom } : link),
 );
