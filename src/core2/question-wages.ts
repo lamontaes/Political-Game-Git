@@ -15,12 +15,7 @@ import {
 } from "./laws-in-force";
 import { reachParameter } from "./modules/justice";
 import { appliedOn, lawNoLongerApplies } from "./law-reach/applied";
-import {
-  enactLaw,
-  lawChain,
-  lawInForce,
-  yesLevels,
-} from "./modules/laws";
+import { enactLaw, lawChain, lawInForce, yesLevels } from "./modules/laws";
 import type { CoreAPI } from "./types";
 import { lawRowById, storedLawRowsOfSeries } from "./modules/laws-reads";
 
