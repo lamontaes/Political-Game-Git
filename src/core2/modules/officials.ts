@@ -30,6 +30,7 @@ import {
   registerHuskIdentity,
   registerHuskPromoter,
   registerUnbuiltHolders,
+  recordBackgroundPerson,
 } from "../husk-promoters";
 import type { RecordedIdentity } from "../state";
 import type {
@@ -55,7 +56,7 @@ import {
 } from "./elections";
 import { legislativeDistrictResult } from "../legislative-district-results";
 import { caseShift } from "./views";
-import { partyName, partySide } from "../appointments";
+import { partyName, partySide } from "../party-sides";
 import { drawOfficialIdentity } from "../officials-identity";
 import {
   drawOfficial,
@@ -73,7 +74,8 @@ import { nationalHomeState, recordPresident } from "../officials-president";
 import { researchedHolderParty } from "../offices-holder-parties";
 // The Elections family reads the researched holder party through this entry.
 export { researchedHolderParty } from "../offices-holder-parties";
-export { partySide } from "../appointments";
+export { partySide } from "../party-sides";
+export { drawOfficialIdentity } from "../officials-identity";
 import {
   electedWithGovernorOnTicket,
   isOutsideOffice,
@@ -984,8 +986,7 @@ function recordHusk(
   identity: Omit<RecordedIdentity, "source">,
   asOf: string,
 ): void {
-  if (core.people.has(identity.id) || core.husks.has(identity.id)) return;
-  core.husks.set(identity.id, {
+  recordBackgroundPerson(core, {
     id: identity.id,
     givenName: identity.givenName,
     familyName: identity.familyName,
@@ -995,7 +996,7 @@ function recordHusk(
     birthDate: identity.birthDate,
     familyIds: [],
     source: source(asOf),
-  } as never);
+  });
 }
 
 /**
