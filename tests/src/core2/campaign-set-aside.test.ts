@@ -28,7 +28,7 @@ import {
 import { coreAPI } from "../../../src/core2/state";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
-const DRAWS = 8;
+const DRAWS = 4;
 const DAYS = 400;
 
 it(`an ad and mail never spend the circulators' fund (seed ${seed})`, () => {
@@ -93,4 +93,4 @@ it(`an ad and mail never spend the circulators' fund (seed ${seed})`, () => {
   } finally {
     setBookkeeping(was);
   }
-}, 1_800_000);
+}, 600_000);

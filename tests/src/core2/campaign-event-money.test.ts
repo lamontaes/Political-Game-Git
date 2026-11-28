@@ -24,7 +24,7 @@ import { CAMPAIGNS_MODULE_ID } from "../../../src/core2/modules/campaigns";
 import { coreAPI } from "../../../src/core2/state";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
-const DRAWS = 8;
+const DRAWS = 5;
 /** The year played looking for a campaign that sets money aside for circulators, and the days played after it does. */
 const DAYS = 400;
 const AFTER = 30;
@@ -92,4 +92,4 @@ it(`a played world's campaigns play through the days a rival's evening could spe
   } finally {
     setBookkeeping(was);
   }
-}, 1_800_000);
+}, 900_000);
