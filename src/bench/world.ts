@@ -324,24 +324,26 @@ function entrantBornNear(
     }))
     .filter((row) => row.age >= PLAYER_MIN_AGE);
   if (!residents.length) throw noPlayerHere(input, placeId, at);
+  // A woman or a man is drawn from the residents of that sex, so the partner
+  // the place gave the resident is one the chosen gender fits (owner, Nov 1,
+  // v0.73.0: "it has chosen to make my character gay again"); the nearest age
+  // is then the nearest among them, so a town with nobody of that sex at the
+  // chosen age gives the nearest age of that sex and never the other sex.
+  // Nonbinary, and a place with no adult of that sex, take every resident.
+  const ofSex =
+    gender === "female" || gender === "male"
+      ? residents.filter((row) => row.person.looks?.gender === gender)
+      : [];
+  const candidates = ofSex.length ? ofSex : residents;
   // The chosen age where anyone in town is that age, else the nearest age anyone is.
   const ageGap = (age: number) => Math.abs(age - chosenAge);
-  const nearestGap = Math.min(...residents.map((row) => ageGap(row.age)));
-  const ofAge = residents
+  const nearestGap = Math.min(...candidates.map((row) => ageGap(row.age)));
+  const ofAge = candidates
     .filter((row) => ageGap(row.age) === nearestGap)
     .sort(
       (a, b) => a.apart - b.apart || a.person.id.localeCompare(b.person.id),
     );
-  // A woman or a man is drawn from the residents of that sex, so the partner
-  // the place gave the resident is one the chosen gender fits (owner, Nov 1,
-  // v0.73.0: "it has chosen to make my character gay again"); nonbinary and
-  // a place with none of that sex at the age take the nearest birthday.
-  const sexed =
-    gender === "female" || gender === "male"
-      ? ofAge.filter((row) => row.person.looks?.gender === gender)
-      : [];
-  const pool = sexed.length ? sexed : ofAge;
-  const pick = pool.find((row) => kinFit(row.person)) ?? pool[0]!;
+  const pick = ofAge.find((row) => kinFit(row.person)) ?? ofAge[0]!;
   return {
     id: pick.person.id,
     age: pick.age,
@@ -600,6 +602,8 @@ function* benchWorldStages(
           ),
         }
       : {}),
+    // The resident of that age is of the sex the creator chose, where the town can draw one.
+    ...(options.playerGender ? { playerGender: options.playerGender } : {}),
   });
   yield "past";
   // The ages that pick the player are the ages on the start date, not on the day the world is built.
