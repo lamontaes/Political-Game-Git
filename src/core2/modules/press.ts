@@ -101,7 +101,7 @@ import { candidateStance, stanceReader, type StanceReader } from "./campaigns";
 import { OFFICES_MODULE_ID, type TermRow } from "./offices";
 import { JOBS_MODULE_ID, registerEmployer } from "./jobs";
 import { jobChange, jobChangesOf, jobsOpened } from "../jobs-reads";
-import { businessFoundings } from "../business-reads";
+import { businessFoundings, businessOpened } from "../business-reads";
 import {
   BUSINESS_MODULE_ID,
   enrollBusinessOwner,
@@ -1133,9 +1133,7 @@ function enrollPressEmployers(api: CoreAPI): void {
     !core.modules.has(JOBS_MODULE_ID)
   )
     return;
-  const business = api.moduleState(BUSINESS_MODULE_ID);
-  if (!business.table("state").get("business:state") || !jobsOpened(api))
-    return;
+  if (!businessOpened(api) || !jobsOpened(api)) return;
   const enrolled = table(api, "employerEnrollment");
   for (const outlet of outletsHere(api)) {
     if (outlet.tier === "national" || enrolled.get(outlet.id)) continue;
