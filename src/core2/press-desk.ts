@@ -41,6 +41,7 @@ import {
   measureVoteOf,
 } from "./modules/ballot-measures-reads";
 import { lawRowById } from "./modules/laws-reads";
+import { billById } from "./modules/bodies-reads";
 
 /**
  * The facts that name the counted household a record happened to and its
@@ -560,7 +561,7 @@ function recordNamed(
   const billId = item.facts?.billId;
   const bill =
     billId && api.state.modules.has(LEGISLATURE_MODULE_ID)
-      ? (api.moduleState(LEGISLATURE_MODULE_ID).table("bills").get(billId) as
+      ? (billById(api, billId) as
           | {
               readonly number?: string;
               readonly sponsorId?: string;
@@ -686,10 +687,8 @@ export function archiveItem(
 function isBudgetBill(api: CoreAPI, item: WireItem): boolean {
   const billId = item.facts?.billId;
   if (!billId || !api.state.modules.has(LEGISLATURE_MODULE_ID)) return false;
-  const bill = api
-    .moduleState(LEGISLATURE_MODULE_ID)
-    .table("bills")
-    .get(billId) as unknown as { kind?: string } | undefined;
+  const bill = billById(api, billId) as unknown as
+    { kind?: string } | undefined;
   return bill?.kind === "budget";
 }
 
