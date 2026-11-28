@@ -298,7 +298,6 @@
 /tests/src/core2/who-runs.test.ts @lamontaes
 /tests/src/core2/world-race-incumbency.test.ts @lamontaes
 /tests/src/core2/world-races-fold.test.ts @lamontaes
-/tests/src/core2/world-races-no-district.test.ts @lamontaes
 /tests/src/core2/world-races.test.ts @lamontaes
 /tests/src/core2/election-winner-names.test.ts @lamontaes
 
