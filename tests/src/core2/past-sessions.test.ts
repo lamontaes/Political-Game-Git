@@ -58,8 +58,23 @@ describe(`the played state's last sitting runs through the bill engine (${place.
     process.stdout.write(
       `past-sessions: ${plan.stateKey} sitting ${plan.conveneAt} to ${plan.adjournAt}, ${plan.roster.size} seats, ${rows.length} enacted rows\n`,
     );
+    // A sitting can pass two bills on one question (Tatgua, Northern Mariana
+    // Islands, seed fad47a09b10dcb9a: SB 5 sets Medicaid expansion to 0 on
+    // 2024-10-01 and SB 6 sets it to 1 on 2024-11-19). Enactment does not end
+    // the earlier row; the one with the latest effective date governs, so
+    // that row is the one the day-one answer must match.
+    const governing = new Map<string, LawRowInput>();
     for (const row of rows) {
       expect(String(row.terms?.enactedByBill), row.id).toMatch(/^bill:/);
+      const held = governing.get(row.series);
+      if (
+        !held ||
+        row.effectiveDate > held.effectiveDate ||
+        (row.effectiveDate === held.effectiveDate && row.id > held.id)
+      )
+        governing.set(row.series, row);
+    }
+    for (const row of governing.values()) {
       // In force on day one when its date has come.
       if (row.effectiveDate <= gameStartDate() && row.endDate === null)
         expect(
