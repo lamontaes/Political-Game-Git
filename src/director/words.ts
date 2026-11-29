@@ -4,6 +4,7 @@ import { P } from "../core2/parameters";
 import { OUTSIDE_MARKET_KIND } from "../core2/modules/jobs";
 import type { OrganizationInput } from "../core2/types";
 import { employerSaidAs } from "../english/said-as";
+import SPOKEN_DEADLINE from "./data/spoken-deadline.json" with { type: "json" };
 import SPOKEN_WHEN from "./data/spoken-when.json" with { type: "json" };
 
 /**
@@ -88,7 +89,7 @@ export function spokenDeadline(iso: string, today: string): string {
   const ahead = year - new Date(`${today}T00:00:00Z`).getUTCFullYear();
   const day = spokenDate(iso);
   if (ahead === P.zero) return day;
-  if (ahead === P.one) return `${day} next year`;
+  if (ahead === P.one) return `${day} ${SPOKEN_DEADLINE.nextYear}`;
   return `${day}, ${year}`;
 }
 
