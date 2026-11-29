@@ -8,6 +8,7 @@
 import { randomBytes } from "node:crypto";
 import { afterAll, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
+import { meetingAdjourn } from "../../../src/bench/office";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -57,8 +58,16 @@ it("a controlled council member's clock runs 200 days through the staff reviews"
                 7,
               ),
             ).packet;
-      if (packet.kind === "stop")
+      if (packet.kind === "stop") {
+        // A meeting holds the clock until the member takes it up or ends it
+        // (`office-day.meeting` is a held stop: a plain Continue brings the
+        // same stop back, so the 200 days never ran); the meeting screen's
+        // own Adjourn ends it.
+        for (const stop of packet.stop.modules)
+          if (stop.reasonKey === "office-day.meeting")
+            meetingAdjourn(world.core, stop.recordId);
         player.resume({ kind: "stop", pauseId: packet.pauseId });
+      }
     }
     expect(
       world.core.date >= until,
