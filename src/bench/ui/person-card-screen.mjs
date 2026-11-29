@@ -8,7 +8,7 @@ import {
   dotRows,
   stripScreen,
 } from "./strips.mjs";
-import { dateWords } from "../../english/plain-words.mjs";
+import { capitalized, dateWords } from "../../english/plain-words.mjs";
 import { devModeOn } from "./dev-setting.mjs";
 import { devMemorySection } from "./dev-memory.mjs";
 import { devRecordsSection } from "./dev-records.mjs";
@@ -34,7 +34,7 @@ export async function personCardNode(
     text.replace(/\{(\w+)\}/g, (_all, slot) => pronoun?.[slot] ?? "");
   const heading = (key, theyKey) =>
     pronoun ? fill(labels[key]) : labels[theyKey ?? key];
-  const capital = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+  const capital = capitalized;
   const role = [
     c.relation && capital(c.relation),
     known?.party,

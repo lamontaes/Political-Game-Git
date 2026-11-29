@@ -55,9 +55,6 @@
     "src/bench/government.ts": {
       "name": 4
     },
-    "src/bench/handler.ts": {
-      "name": 3
-    },
     "src/bench/last-time.ts": {
       "name": 1
     },
@@ -88,7 +85,7 @@
     "src/bench/play.mjs": {
       "date": 1,
       "list": 1,
-      "capital": 2
+      "capital": 1
     },
     "src/bench/polling.ts": {
       "name": 1
@@ -183,9 +180,6 @@
       "capital": 1
     },
     "src/director/speech-outline.ts": {
-      "name": 1
-    },
-    "src/director/tooling/director-year.ts": {
       "name": 1
     },
     "src/director/who-they-are.ts": {
