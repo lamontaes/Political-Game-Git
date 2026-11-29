@@ -670,6 +670,15 @@ function composeBinding(
       ...saidPersonOf(core, person.id, telling),
       knownToListener: true,
     });
+  /** A person as a fact: said as the telling says them, and bare for a slot a comma or a possessive follows ("{opponent}'s count"). */
+  const personFact = (
+    person: { id: string; givenName: string; familyName: string },
+    sourceRecordIds: readonly string[],
+  ): Fact => {
+    const text = sayPerson(person);
+    const bare = bareName(text, person);
+    return { text, sourceRecordIds, ...(bare ? { bare } : {}) };
+  };
   const asker = core.people.get(askerId);
   const asked = core.people.get(askedId);
   if (!asker || !asked)
@@ -1898,11 +1907,7 @@ function composeBinding(
   const rival = said.rivalId
     ? core.people.get(said.rivalId as PersonId)
     : undefined;
-  if (rival)
-    facts.opponent = {
-      text: sayPerson(rival),
-      sourceRecordIds: [moment.causeId, rival.id],
-    };
+  if (rival) facts.opponent = personFact(rival, [moment.causeId, rival.id]);
   // Word of a rival's message passed on: how it reached the teller, what it
   // argued (the subject and the rival's side of it) and how far it moved the
   // teller, each from the message's own record. Nothing here quotes it.
@@ -2048,10 +2053,7 @@ function composeBinding(
     ? core.people.get(said.winnerId as PersonId)
     : undefined;
   if (winner && winner.id !== askedId)
-    facts.opponent = {
-      text: sayPerson(winner),
-      sourceRecordIds: [moment.causeId, winner.id],
-    };
+    facts.opponent = personFact(winner, [moment.causeId, winner.id]);
   // In a race the asked won, the opponent is the one they beat: first among
   // those who missed the cut (in an at-large race the other winners were
   // seated too).
@@ -2060,11 +2062,7 @@ function composeBinding(
     const runnerUp =
       beaten && core.people.has(beaten.id as PersonId) ? beaten.id : undefined;
     const other = runnerUp ? core.people.get(runnerUp as PersonId) : undefined;
-    if (other)
-      facts.opponent = {
-        text: sayPerson(other),
-        sourceRecordIds: [moment.causeId, other.id],
-      };
+    if (other) facts.opponent = personFact(other, [moment.causeId, other.id]);
   }
   // A race's result for the asked (the morning after): the lines for a
   // winner and for the one who lost differ.
