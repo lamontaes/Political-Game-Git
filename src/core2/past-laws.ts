@@ -23,7 +23,7 @@ import type { GovernmentLevel } from "./government-level";
 import provisionQuestions from "../../data/research/legislature/provision-questions.json" with { type: "json" };
 import catalog from "./data/legislature/bill-catalog.json" with { type: "json" };
 import { questionAxis } from "./campaign-views";
-import { memberSupportAt } from "./officials-roster";
+import { memberSupportAt } from "./officials-identity";
 import {
   policyAuthority,
   POLICY_QUESTIONS,
@@ -37,7 +37,7 @@ import {
   voteRecordId,
   recordPastVote,
   type VoteRecordRow,
-} from "./modules/record";
+} from "./modules/record-writes";
 import type { TermRow } from "./modules/offices";
 import {
   CHAMBER_KINDS,
