@@ -45,13 +45,32 @@ it(`no child under ${floor} is cast to tell news of money or law; a child's own 
       gameStartDate(),
       { twoLevel: true, placeKey: place.key },
     );
-    const player = playerId as PersonId;
     const today = makeIsoDate(core.date);
-    const home = (
-      core.households.get(core.people.get(player)!.householdId)?.memberIds ?? []
-    ).filter((id) => id !== player && core.people.get(id)?.alive);
     const ageOf = (id: PersonId) =>
       ageOnDate(makeIsoDate(core.people.get(id)!.birthDate), today);
+    const homeOf = (id: PersonId) =>
+      (
+        core.households.get(core.people.get(id)!.householdId)?.memberIds ?? []
+      ).filter((other) => other !== id && core.people.get(other)?.alive);
+    // The player begins as an adult who may live alone, so the case is read
+    // from a full adult of the place who lives with a child and another adult
+    // (the player when they do): the floor is the same for every person the
+    // director watches.
+    const player =
+      [
+        playerId as PersonId,
+        ...[...core.people.values()]
+          .filter((row) => row.alive && row.tier !== "husk")
+          .map((row) => row.id as PersonId),
+      ].find((id) => {
+        const others = homeOf(id);
+        return (
+          ageOf(id) >= 18 &&
+          others.some((other) => ageOf(other) < floor) &&
+          others.some((other) => ageOf(other) >= 18)
+        );
+      }) ?? (playerId as PersonId);
+    const home = homeOf(player);
     const child = home.find((id) => ageOf(id) < floor);
     const adult = home.find((id) => ageOf(id) >= 18);
     if (!child || !adult) {

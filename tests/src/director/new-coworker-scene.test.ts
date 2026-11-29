@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";
+import { meetingAdjourn } from "../../../src/bench/office";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -23,6 +24,7 @@ import type { TreeNode } from "../../../src/director/scene-talk";
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const ATTEMPTS = 4;
 const WEEKS = 13;
+const MAX_ADJOURNED = 6;
 
 const linesOf = (node: TreeNode): { parts: string[]; text: string }[] => [
   ...node.lines,
@@ -139,6 +141,7 @@ it(`a counted hire where the player works is introduced to them at work (seed ${
     // A stop only its owner releases (a meeting the worker sits on a board
     // for) holds this clock: the case is passed over, never waited out.
     let held: string | undefined;
+    let adjourned = 0;
     for (let week = 0; week < WEEKS && !entry && !held; week++) {
       let packet = advancePlayerV1(core, {
         controlledPersonId: personId,
@@ -150,6 +153,17 @@ it(`a counted hire where the player works is introduced to them at work (seed ${
           pauseId: packet.pauseId,
         } as never);
         if (next.kind === "stop" && next.pauseId === packet.pauseId) {
+          // A meeting the worker sits on is the chair's to adjourn, as the
+          // meeting screen does (office.ts meetingAdjourn); a stop another
+          // owner releases holds the clock and the case is passed over.
+          const meetings = next.stop.modules
+            .map((row) => row.recordId)
+            .filter((id) => id.startsWith("meeting:"));
+          if (meetings.length && adjourned < MAX_ADJOURNED) {
+            for (const id of meetings) meetingAdjourn(core, id);
+            adjourned += 1;
+            continue;
+          }
           held = next.stop.modules.map((row) => row.recordId).join(", ");
           break;
         }
