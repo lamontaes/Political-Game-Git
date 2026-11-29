@@ -50,7 +50,7 @@ import {
   townEligibleVoters,
 } from "./electorate-places";
 import { seededUnit } from "./seeded";
-import { pastParameter } from "./past-module";
+import { pastParameter } from "./past-reads";
 import senateClasses from "../../data/research/offices/senate-classes-2026.json" with { type: "json" };
 import { readinessOf } from "./turnout";
 import { gameStartDate } from "./game-start";
@@ -2463,11 +2463,11 @@ export function centuryRecordVotes(
   const century = centuryOf(seed, openingOf(seed));
   const president = century.presidencies.find((row) => row.id === recordId);
   if (president) return president.votes;
+  const key = recordId.slice("century:".length).replace(/:\d+$/, "");
   const seat =
-    century.seats.get(recordId.slice("century:".length).replace(/:\d+$/, "")) ??
-    centuryLegislatures(seed, openingOf(seed)).get(
-      recordId.slice("century:".length).replace(/:\d+$/, ""),
-    );
+    century.seats.get(key) ??
+    centuryLegislatures(seed, openingOf(seed)).get(key) ??
+    centuryLocalSeats(seed, openingOf(seed)).get(key);
   return seat?.races.find((race) => race.id === recordId)?.votes;
 }
 
