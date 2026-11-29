@@ -73,11 +73,12 @@ it("a township-only paid-leave law selects the township treasury", () => {
         tried.push(`${where}: no budgets module`);
         continue;
       }
-      // Paid leave above the township comes from the century history, which
-      // no record read before the build can see, so the case is constructed
-      // through the law engine's own repeal (owner, Nov 7: every law at every
-      // level is reversible): each level holding the law has its row ended
-      // today, until none says yes, and a guard fails the place if one stays.
+      // Whether a state holds paid leave is set when the world is built (the
+      // century's record, past-laws.ts), so no record read before the build
+      // can pick a township without it; the case is constructed through the
+      // law engine's own repeal (owner, Nov 7: "these should all be able to be
+      // reversed"): each level holding the law has its row ended today, until
+      // none says yes, and a guard fails the place if one stays.
       const repealed: string[] = [];
       for (let round = 0; round < 4; round += 1) {
         const inForce = yesLevels(api, LEAVE_KEY);
