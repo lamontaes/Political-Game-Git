@@ -91614,6 +91614,841 @@
         "key": "welcomed"
       },
       "elements": ["pastor-recruits-by-saying-someone-has-to-step-up"]
+    },
+    {
+      "key": "scene-talk.state-deliver-news.the-cut-to-line-is-cut-and-my-people-feel-it-first",
+      "move": "state-deliver-news",
+      "kind": "spoken",
+      "text": "The cut to {line} is {cut}, and my people feel it first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "state",
+          "move": "deliver-news",
+          "role": "asker",
+          "requiresFacts": ["cut", "line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "deliver-news",
+        "key": "cut-heard"
+      },
+      "elements": ["students-and-staff-plead-for-programs-at-the-microphone"],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.state-deliver-news.i-ve-seen-the-new-number-for-line-cut-less-i-need-to-know-what-you-mean-to-do-about-it",
+      "move": "state-deliver-news",
+      "kind": "spoken",
+      "text": "I've seen the new number for {line}: {cut} less. I need to know what you mean to do about it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "state",
+          "move": "deliver-news",
+          "role": "asker",
+          "requiresFacts": ["cut", "line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "deliver-news",
+        "key": "cut-heard"
+      },
+      "elements": ["students-and-staff-plead-for-programs-at-the-microphone"],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.state-deliver-news.that-s-percent-percent-of-line-gone-i-run-it-and-i-don-t-see-how-it-keeps-going",
+      "move": "state-deliver-news",
+      "kind": "spoken",
+      "text": "That's {percent} percent of {line} gone. I run it, and I don't see how it keeps going.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "state",
+          "move": "deliver-news",
+          "role": "asker",
+          "requiresFacts": ["percent", "line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "deliver-news",
+        "key": "cut-heard"
+      },
+      "elements": ["students-and-staff-plead-for-programs-at-the-microphone"],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.state-deliver-news.as-post-for-years-years-i-ve-never-been-handed-a-cut-like-cut",
+      "move": "state-deliver-news",
+      "kind": "spoken",
+      "text": "As {post} for {years} years, I've never been handed a cut like {cut}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "state",
+          "move": "deliver-news",
+          "role": "asker",
+          "requiresFacts": ["post", "years", "cut"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "deliver-news",
+        "key": "cut-heard"
+      },
+      "elements": ["students-and-staff-plead-for-programs-at-the-microphone"],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.state-deliver-news.your-cut-of-cut-hits-my-department-hardest-and-i-came-to-say-so",
+      "move": "state-deliver-news",
+      "kind": "spoken",
+      "text": "Your cut of {cut} hits my department hardest, and I came to say so.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "state",
+          "move": "deliver-news",
+          "role": "asker",
+          "requiresFacts": ["cut"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "deliver-news",
+        "key": "cut-heard"
+      },
+      "elements": ["students-and-staff-plead-for-programs-at-the-microphone"],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-agree.you-re-right-about-line-i-ll-bring-an-amendment-to-the-council",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You're right about {line}. I'll bring an amendment to the council.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "deliver-news",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "agree",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-hear-you-i-ll-take-the-cut-to-line-back-to-the-council",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I hear you. I'll take the cut to {line} back to the council.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "deliver-news",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "agree",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-too-much-for-line-i-ll-ask-the-council-to-restore-it",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's too much for {line}. I'll ask the council to restore it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "deliver-news",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "agree",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.the-cut-of-cut-stands-the-budget-has-to-balance-somewhere",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "The cut of {cut} stands. The budget has to balance somewhere.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "after": "deliver-news",
+          "requiresFacts": ["cut"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "refuse",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-refuse.i-can-t-give-cut-back-every-department-took-something-this-year",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "I can't give {cut} back. Every department took something this year.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "after": "deliver-news",
+          "requiresFacts": ["cut"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "refuse",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-refuse.i-know-it-hurts-but-line-is-where-the-numbers-led",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "I know it hurts, but {line} is where the numbers led.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "after": "deliver-news",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "refuse",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-can-give-back-half-of-cut-show-me-what-you-can-do-with-it",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I can give back half of {cut}. Show me what you can do with it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "after": "deliver-news",
+          "requiresFacts": ["cut"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "bargain",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-restore-part-of-line-if-you-find-savings-elsewhere",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll restore part of {line} if you find savings elsewhere.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "after": "deliver-news",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "bargain",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.give-me-a-plan-that-works-with-less-for-line-and-i-ll-take-part-of-the-cut-back",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "Give me a plan that works with less for {line}, and I'll take part of the cut back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "after": "deliver-news",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "bargain",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-do-you-stop-doing-first-on-line-if-it-stands",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What do you stop doing first on {line} if it stands?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "after": "deliver-news",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "ask",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.reply-ask.show-me-what-this-does-to-line-in-numbers",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Show me what this does to {line}, in numbers.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "after": "deliver-news",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "ask",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-is-the-lowest-line-can-run-on",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What is the lowest {line} can run on?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "after": "deliver-news",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "ask",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-i-ll-tell-my-people-line-is-coming-back",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'll tell my people {line} is coming back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "thank",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-having-cut-back-keeps-the-lights-on",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Having {cut} back keeps the lights on.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": ["cut"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "thank",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.follow-accept.half-of-cut-is-something-i-ll-make-it-work",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Half of {cut} is something. I'll make it work.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "bargain",
+          "requiresFacts": ["cut"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "accept",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-ll-take-that-for-line-and-i-ll-bring-you-the-plan",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'll take that for {line}, and I'll bring you the plan.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "bargain",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "accept",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.follow-press.half-doesn-t-cover-line-don-t-make-me-come-back",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Half doesn't cover {line}. Don't make me come back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "bargain",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "press",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.follow-press.that-s-not-enough-for-line-and-you-know-it",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "That's not enough for {line}, and you know it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "bargain",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "press",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.follow-answer.with-percent-percent-gone-from-line-the-work-that-waits-is-maintenance-and-it-adds-up",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "With {percent} percent gone from {line}, the work that waits is maintenance, and it adds up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "after": "ask",
+          "requiresFacts": ["percent", "line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "answer",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.follow-answer.it-stops-us-doing-what-the-post-is-there-for-we-d-cover-emergencies-and-drop-the-rest",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It stops us doing what the {post} is there for. We'd cover emergencies and drop the rest.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "after": "ask",
+          "requiresFacts": ["post"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "answer",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.follow-answer.on-line-we-d-cover-what-has-to-be-done-and-drop-what-doesn-t-and-the-town-would-see-it-by-spring",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "On {line}, we'd cover what has to be done and drop what doesn't, and the town would see it by spring.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "after": "ask",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "answer",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.reply-agree.then-i-ll-bring-the-cut-on-line-to-the-council",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then I'll bring the cut on {line} to the council.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "answer",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "agree",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.i-hear-you-but-the-cut-of-cut-stands",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "I hear you, but the cut of {cut} stands.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "after": "answer",
+          "requiresFacts": ["cut"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "refuse",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-bargain.then-we-ll-split-cut-half-back-and-a-review-in-the-spring",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "Then we'll split {cut}: half back, and a review in the spring.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "after": "answer",
+          "requiresFacts": ["cut"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "bargain",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-new-numbers-for-line-are-on-the-desk-between-you",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "The new numbers for {line} are on the desk between you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "narrate",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-post-stands-in-the-doorway-with-the-budget-page-for-line",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "The {post} stands in the doorway with the budget page for {line}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "requiresFacts": ["post", "line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "narrate",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-post-has-come-with-the-cut-to-line-marked-on-a-page",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "The {post} has come with the cut to {line} marked on a page.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "requiresFacts": ["post", "line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "narrate",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
     }
   ]
 }
