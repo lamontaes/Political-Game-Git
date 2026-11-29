@@ -387,9 +387,7 @@
         "src/core2/outside-governments.ts",
         "src/core2/modules/official-pay.ts",
         "src/core2/gov-rules/local-governments.ts",
-        "src/core2/central-bank-appointments.ts",
         "src/core2/gov-rules/types.ts",
-        "src/core2/central-bank-board.ts",
         "src/core2/gov-rules/invented-person-age.ts",
         "src/core2/gov-rules/county-governing-body-rules.ts",
         "src/core2/officials-names.ts",
@@ -406,7 +404,6 @@
         "src/core2/official-living.ts",
         "src/core2/executive-term-limits.ts",
         "src/core2/appointments.ts",
-        "src/core2/central-bank-*.ts",
         "src/core2/outside-governments.ts",
         "src/core2/government-jurisdictions.ts",
         "src/core2/government-proper-name.ts",
@@ -818,7 +815,16 @@
         "src/core2/opening-public-pay.ts",
         "src/core2/opening-work.ts",
         "src/core2/opening-payroll-calendar.ts",
-        "src/core2/opening-org-profiles.ts"
+        "src/core2/opening-org-profiles.ts",
+        "src/core2/central-bank-appointments.ts",
+        "src/core2/central-bank-board.ts",
+        "src/core2/work-payroll-cash.ts",
+        "src/core2/work-payroll-dispatch.ts",
+        "src/core2/cost-of-living.ts",
+        "src/core2/public-work-pay.ts",
+        "src/core2/opening-customer-qualification.ts",
+        "src/core2/opening-customers.ts",
+        "src/core2/opening-customer-geography.ts"
       ],
       "paths": [
         "src/core2/shared-time.ts",
@@ -913,7 +919,8 @@
         "tests/src/core2/wholesale-outside-buyers.test.ts",
         "tests/src/core2/work.test.ts",
         "tests/src/core2/closure-credit-line.test.ts",
-        "tests/src/core2/public-hire-authority.test.ts"
+        "tests/src/core2/public-hire-authority.test.ts",
+        "src/core2/central-bank-*.ts"
       ]
     },
     {
