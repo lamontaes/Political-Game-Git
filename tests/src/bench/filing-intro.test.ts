@@ -64,20 +64,22 @@ it("every counter with a clerk is introduced before the clerk speaks", () => {
     // owner, Nov 24, "you already know what day and time it is"; CTO, Nov 27,
     // 8:06 p.m., on #10377: this check requires the name and the title, not
     // the day or the place).
-    const record =
-      offered()
-        .filter((c) => c.filingOffice.filedWith === filedWith)
-        .map((c) => filingClerkFor(api, c.contest.id))
-        .find((r) => r?.personId === visit.visit.clerkId) ?? null;
-    expect(record, `${filedWith} in ${where}`).not.toBeNull();
+    // One person can keep the filings of several races at a counter (a city
+    // clerk and a board of elections' clerk): the intro names the post of the
+    // contest the visit opened on, so it needs to hold one of their posts.
+    const posts = offered()
+      .filter((c) => c.filingOffice.filedWith === filedWith)
+      .map((c) => filingClerkFor(api, c.contest.id))
+      .filter((r) => r?.personId === visit.visit.clerkId)
+      .map((r) =>
+        r!.heads ? agencyHeadSaid(r!.heads) : titleInSentence(r!.title),
+      );
+    expect(posts.length, `${filedWith} in ${where}`).toBeGreaterThan(0);
+    const said = visit.intro.map((l) => l.text).join(" ");
     expect(
-      visit.intro.map((l) => l.text).join(" "),
-      `${filedWith} in ${where}`,
-    ).toContain(
-      record!.heads
-        ? agencyHeadSaid(record!.heads)
-        : titleInSentence(record!.title),
-    );
+      posts.some((post) => said.includes(post)),
+      `${filedWith} in ${where}: ${said} holds none of ${posts.join(", ")}`,
+    ).toBe(true);
     for (const line of visit.intro) {
       expect(line.sourceRecordIds.length).toBeGreaterThan(0);
       expect(line.text).not.toMatch(/\{|\}|undefined/);
