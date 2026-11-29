@@ -35,6 +35,21 @@ export function dateWords(
   });
 }
 
+/** A date's month name alone, "June"; "" when it is no date. */
+export function monthName(iso) {
+  return /^\d{4}-\d{2}/.test(String(iso))
+    ? noon(`${String(iso).slice(0, 7)}-15`).toLocaleDateString("en-US", {
+        month: "long",
+        timeZone: "UTC",
+      })
+    : "";
+}
+
+/** A text with its first letter raised: "mother" becomes "Mother". */
+export function capitalized(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 /** A month in words, "January 2025", from "2025-01" or a full date; "" when it is no date. */
 export function monthWords(iso) {
   return /^\d{4}-\d{2}/.test(String(iso))
