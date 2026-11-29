@@ -554,7 +554,7 @@ describe("campaigns that raise and spend", () => {
     const tried: string[] = [];
     for (let attempt = 0; attempt < 8; attempt += 1) {
       const { core, api, where } = world(`ad-views:${attempt}`);
-      const pair = twoCandidates(api, core);
+      const pair = twoCandidates(api, core, true);
       if (!pair) {
         tried.push(`${where}: no two candidates for the first contest`);
         continue;
