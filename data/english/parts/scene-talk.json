@@ -91616,10 +91616,10 @@
       "elements": ["pastor-recruits-by-saying-someone-has-to-step-up"]
     },
     {
-      "key": "scene-talk.state-deliver-news.the-cut-to-line-is-cut-and-my-people-feel-it-first",
+      "key": "scene-talk.state-deliver-news.line-is-down-cut-and-i-came-to-hear-what-you-mean-to-do-about-it",
       "move": "state-deliver-news",
       "kind": "spoken",
-      "text": "The cut to {line} is {cut}, and my people feel it first.",
+      "text": "{line} is down {cut}, and I came to hear what you mean to do about it.",
       "uses": [
         {
           "subject": "scene",
@@ -91642,10 +91642,10 @@
       "bearing": "braced"
     },
     {
-      "key": "scene-talk.state-deliver-news.i-ve-seen-the-new-number-for-line-cut-less-i-need-to-know-what-you-mean-to-do-about-it",
+      "key": "scene-talk.state-deliver-news.i-ve-seen-the-new-number-for-line-cut-less-tell-me-where-that-leaves-us",
       "move": "state-deliver-news",
       "kind": "spoken",
-      "text": "I've seen the new number for {line}: {cut} less. I need to know what you mean to do about it.",
+      "text": "I've seen the new number for {line}: {cut} less. Tell me where that leaves us.",
       "uses": [
         {
           "subject": "scene",
@@ -91694,10 +91694,10 @@
       "bearing": "braced"
     },
     {
-      "key": "scene-talk.state-deliver-news.as-post-for-years-years-i-ve-never-been-handed-a-cut-like-cut",
+      "key": "scene-talk.state-deliver-news.i-ve-held-this-post-years-years-and-i-want-to-talk-about-the-cut-you-took-from-line",
       "move": "state-deliver-news",
       "kind": "spoken",
-      "text": "As {post} for {years} years, I've never been handed a cut like {cut}.",
+      "text": "I've held this post {years} years, and I want to talk about the {cut} you took from {line}.",
       "uses": [
         {
           "subject": "scene",
@@ -91706,7 +91706,7 @@
           "step": "state",
           "move": "deliver-news",
           "role": "asker",
-          "requiresFacts": ["post", "years", "cut"]
+          "requiresFacts": ["cut", "line", "years"]
         }
       ],
       "origin": "authored",
@@ -91720,10 +91720,10 @@
       "bearing": "braced"
     },
     {
-      "key": "scene-talk.state-deliver-news.your-cut-of-cut-hits-my-department-hardest-and-i-came-to-say-so",
+      "key": "scene-talk.state-deliver-news.i-came-about-your-cut-of-cut-it-lands-on-my-department-and-i-d-like-to-be-heard",
       "move": "state-deliver-news",
       "kind": "spoken",
-      "text": "Your cut of {cut} hits my department hardest, and I came to say so.",
+      "text": "I came about your cut of {cut}. It lands on my department, and I'd like to be heard.",
       "uses": [
         {
           "subject": "scene",
@@ -91746,10 +91746,10 @@
       "bearing": "braced"
     },
     {
-      "key": "scene-talk.reply-agree.you-re-right-about-line-i-ll-bring-an-amendment-to-the-council",
+      "key": "scene-talk.reply-agree.understood-i-ll-bring-an-amendment-on-line-to-the-council",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "You're right about {line}. I'll bring an amendment to the council.",
+      "text": "Understood. I'll bring an amendment on {line} to the council.",
       "uses": [
         {
           "subject": "scene",
@@ -92061,10 +92061,10 @@
       "elements": ["budget-hearing-story"]
     },
     {
-      "key": "scene-talk.follow-thank.thank-you-i-ll-tell-my-people-line-is-coming-back",
+      "key": "scene-talk.follow-thank.thank-you-i-ll-tell-my-people-you-re-taking-line-to-the-council",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. I'll tell my people {line} is coming back.",
+      "text": "Thank you. I'll tell my people you're taking {line} to the council.",
       "uses": [
         {
           "subject": "scene",
@@ -92087,10 +92087,10 @@
       "elements": ["budget-hearing-story"]
     },
     {
-      "key": "scene-talk.follow-thank.good-having-cut-back-keeps-the-lights-on",
+      "key": "scene-talk.follow-thank.good-i-ll-wait-to-hear-from-the-council-on-line",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Having {cut} back keeps the lights on.",
+      "text": "Good. I'll wait to hear from the council on {line}.",
       "uses": [
         {
           "subject": "scene",
@@ -92100,7 +92100,7 @@
           "move": "thank",
           "role": "asker",
           "after": "agree",
-          "requiresFacts": ["cut"]
+          "requiresFacts": ["line"]
         }
       ],
       "origin": "authored",
@@ -92113,10 +92113,10 @@
       "elements": ["budget-hearing-story"]
     },
     {
-      "key": "scene-talk.follow-accept.half-of-cut-is-something-i-ll-make-it-work",
+      "key": "scene-talk.follow-accept.part-of-line-back-is-something-i-ll-make-it-work",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Half of {cut} is something. I'll make it work.",
+      "text": "Part of {line} back is something. I'll make it work.",
       "uses": [
         {
           "subject": "scene",
@@ -92126,7 +92126,7 @@
           "move": "accept",
           "role": "asker",
           "after": "bargain",
-          "requiresFacts": ["cut"]
+          "requiresFacts": ["line"]
         }
       ],
       "origin": "authored",
@@ -92165,10 +92165,10 @@
       "elements": ["budget-hearing-story"]
     },
     {
-      "key": "scene-talk.follow-press.half-doesn-t-cover-line-don-t-make-me-come-back",
+      "key": "scene-talk.follow-press.part-of-it-doesn-t-cover-line-i-ll-need-to-see-the-rest",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Half doesn't cover {line}. Don't make me come back.",
+      "text": "Part of it doesn't cover {line}. I'll need to see the rest.",
       "uses": [
         {
           "subject": "scene",
@@ -92192,10 +92192,10 @@
       "bearing": "firm"
     },
     {
-      "key": "scene-talk.follow-press.that-s-not-enough-for-line-and-you-know-it",
+      "key": "scene-talk.follow-press.that-s-not-enough-for-line-i-ll-tell-you-where-it-falls-short",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "That's not enough for {line}, and you know it.",
+      "text": "That's not enough for {line}. I'll tell you where it falls short.",
       "uses": [
         {
           "subject": "scene",
@@ -92245,10 +92245,10 @@
       "elements": ["budget-hearing-story"]
     },
     {
-      "key": "scene-talk.follow-answer.it-stops-us-doing-what-the-post-is-there-for-we-d-cover-emergencies-and-drop-the-rest",
+      "key": "scene-talk.follow-answer.it-stops-us-doing-the-work-line-pays-for-we-d-cover-emergencies-and-drop-the-rest",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "It stops us doing what the {post} is there for. We'd cover emergencies and drop the rest.",
+      "text": "It stops us doing the work {line} pays for. We'd cover emergencies and drop the rest.",
       "uses": [
         {
           "subject": "scene",
@@ -92258,7 +92258,7 @@
           "move": "answer",
           "role": "asker",
           "after": "ask",
-          "requiresFacts": ["post"]
+          "requiresFacts": ["line"]
         }
       ],
       "origin": "authored",
@@ -92271,10 +92271,10 @@
       "elements": ["budget-hearing-story"]
     },
     {
-      "key": "scene-talk.follow-answer.on-line-we-d-cover-what-has-to-be-done-and-drop-what-doesn-t-and-the-town-would-see-it-by-spring",
+      "key": "scene-talk.follow-answer.cut-less-on-line-means-fewer-hours-and-fewer-repairs-and-i-can-show-you-which",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "On {line}, we'd cover what has to be done and drop what doesn't, and the town would see it by spring.",
+      "text": "{cut} less on {line} means fewer hours and fewer repairs, and I can show you which.",
       "uses": [
         {
           "subject": "scene",
@@ -92284,7 +92284,7 @@
           "move": "answer",
           "role": "asker",
           "after": "ask",
-          "requiresFacts": ["line"]
+          "requiresFacts": ["cut", "line"]
         }
       ],
       "origin": "authored",
@@ -92350,10 +92350,10 @@
       "bearing": "firm"
     },
     {
-      "key": "scene-talk.reply-bargain.then-we-ll-split-cut-half-back-and-a-review-in-the-spring",
+      "key": "scene-talk.reply-bargain.then-we-ll-put-part-of-line-back-and-look-again-in-the-spring",
       "move": "reply-bargain",
       "kind": "spoken",
-      "text": "Then we'll split {cut}: half back, and a review in the spring.",
+      "text": "Then we'll put part of {line} back, and look again in the spring.",
       "uses": [
         {
           "subject": "scene",
@@ -92363,7 +92363,7 @@
           "move": "bargain",
           "role": "asked",
           "after": "answer",
-          "requiresFacts": ["cut"]
+          "requiresFacts": ["line"]
         }
       ],
       "origin": "authored",
@@ -92449,6 +92449,137 @@
         "key": "cut-heard"
       },
       "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-all-i-asked-my-people-will-keep-at-line-until-the-council-answers",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's all I asked. My people will keep at {line} until the council answers.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "thank",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thanks-i-ll-let-my-people-know-line-is-going-to-the-council",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thanks. I'll let my people know {line} is going to the council.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "thank",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.follow-press.no-that-leaves-line-short-show-me-the-plan-before-i-agree-to-it",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "No, that leaves {line} short. Show me the plan before I agree to it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "bargain",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "press",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.follow-accept.i-ll-take-part-of-it-back-i-ll-bring-you-what-line-can-do-with-less",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'll take part of it back. I'll bring you what {line} can do with less.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "bargain",
+          "requiresFacts": ["line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "accept",
+        "key": "cut-heard"
+      },
+      "elements": ["budget-hearing-story"]
+    },
+    {
+      "key": "scene-talk.state-deliver-news.line-took-cut-off-the-top-and-i-d-like-you-to-hear-what-that-means-from-me",
+      "move": "state-deliver-news",
+      "kind": "spoken",
+      "text": "{line} took {cut} off the top, and I'd like you to hear what that means from me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "cut-argument",
+          "key": "cut-heard",
+          "step": "state",
+          "move": "deliver-news",
+          "role": "asker",
+          "requiresFacts": ["cut", "line"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story (cut-argument, Past and Day One's gap)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "deliver-news",
+        "key": "cut-heard"
+      },
+      "elements": ["students-and-staff-plead-for-programs-at-the-microphone"],
+      "bearing": "braced"
     }
   ]
 }
