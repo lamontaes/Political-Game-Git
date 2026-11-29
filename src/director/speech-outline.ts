@@ -97,7 +97,7 @@ import { bodySaid } from "./body-said";
 import { earlierAddressPieces } from "./address-render";
 import { coreStateName } from "../core2/place-lookup";
 import { markWordsStopgap } from "../core2/stopgaps";
-import { isOutsideMarket, stateInSentence } from "./words";
+import { isOutsideMarket, stateInSentence } from "../english/words";
 import { changeSaid, countSaid } from "../english/count-words";
 import { measureWords } from "../english/area-names";
 import { addDays, daysBetweenText } from "../core2/kernel/dates";

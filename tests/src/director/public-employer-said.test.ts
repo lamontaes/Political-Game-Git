@@ -17,7 +17,7 @@ import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { OUTSIDE_MARKET_KIND } from "../../../src/core2/modules/jobs";
-import { employerWords, isOutsideMarket } from "../../../src/director/words";
+import { employerWords, isOutsideMarket } from "../../../src/english/words";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const DRAWS = 6;

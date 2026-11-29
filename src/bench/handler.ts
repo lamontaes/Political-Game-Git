@@ -60,7 +60,7 @@ import type { CoreState, PersonId } from "../core2/types";
 import { benchProgress } from "./progress";
 import { handleDev } from "./dev-api";
 import { loadingStepLines } from "../english/loading-step-words";
-import { spoken, stateInSentence } from "../director/words";
+import { spoken, stateInSentence } from "../english/words";
 /** What the server holds before any life, for a replay to start from. */
 const EMPTY_STATE: ServerState = { ...state };
 export const serialize = (value: unknown) =>

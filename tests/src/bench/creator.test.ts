@@ -47,7 +47,7 @@ import { OPENING_KIN } from "../../../src/core2/opening-kin";
 import { coreAPI, personOrFillIn } from "../../../src/core2/state";
 import { OFFICES_MODULE_ID } from "../../../src/core2/modules/offices";
 import { PARTIES_MODULE_ID } from "../../../src/core2/modules/parties";
-import { properName } from "../../../src/director/words";
+import { properName } from "../../../src/english/words";
 
 describe("the New game creator", () => {
   // Nov 17: "a few different head shapes ... 2 or 3 more shades" (#10070).

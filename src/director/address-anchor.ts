@@ -29,7 +29,7 @@ import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId, PersonState } from "../core2/types";
 import type { GroundedEnglishFact } from "../english/grounded-english";
-import { spoken } from "./words";
+import { spoken } from "../english/words";
 
 type Facts = Record<string, GroundedEnglishFact>;
 

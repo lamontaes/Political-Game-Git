@@ -76,7 +76,7 @@ import {
   isOutsideMarket,
   spokenDate as dateSaid,
   stateInSentence,
-} from "../director/words";
+} from "../english/words";
 import { seatSaid } from "../english/journal-words";
 import { officeById, seatById } from "../core2/modules/offices";
 import { officeInSentence, personWorkOf, workHeld } from "../core2/person-work";
