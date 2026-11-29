@@ -79,6 +79,20 @@ export function spokenDate(iso: string, today?: string): string {
 }
 
 /**
+ * A deadline as people say it: the day, and its year only when it is not this
+ * year ("September 5 next year", "September 5, 2028"), so a filing or petition
+ * date in a later year is not read as this year's (CTO, Nov 27, on #10377).
+ */
+export function spokenDeadline(iso: string, today: string): string {
+  const year = new Date(`${iso}T00:00:00Z`).getUTCFullYear();
+  const ahead = year - new Date(`${today}T00:00:00Z`).getUTCFullYear();
+  const day = spokenDate(iso);
+  if (ahead === P.zero) return day;
+  if (ahead === P.one) return `${day} next year`;
+  return `${day}, ${year}`;
+}
+
+/**
  * How long ago something happened, as people say it in passing ("yesterday",
  * "last week", "a few weeks ago"), never as a calendar date. The wording is
  * the row of `src/director/data/spoken-when.json` that covers the gap.

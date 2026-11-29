@@ -22,7 +22,13 @@ import {
   type PurposeType,
   type TreeNode,
 } from "./scene-talk";
-import { spoken, spokenDate, spokenWhen, stateInSentence } from "./words";
+import {
+  spoken,
+  spokenDate,
+  spokenDeadline,
+  spokenWhen,
+  stateInSentence,
+} from "./words";
 import {
   wordSceneMove,
   type Fact,
@@ -302,7 +308,7 @@ export function pickContest(
     ...clerkFact(core, visit.clerkId),
     ...raceFacts(core, contest, ids),
     deadline: {
-      text: spokenDate(contest.filingDeadline, core.date),
+      text: spokenDeadline(contest.filingDeadline, core.date),
       sourceRecordIds: ids,
     },
     ...(saidOffice(terms.filedWith, visit.contests)
@@ -330,7 +336,7 @@ export function pickContest(
   for (const check of unmet) {
     const required =
       check.rule === "filing-deadline"
-        ? spokenDate(check.required, core.date)
+        ? spokenDeadline(check.required, core.date)
         : check.required;
     const actual = check.actual;
     const line = visitLine(core, visit, "clerk", `rule-${check.rule}`, {

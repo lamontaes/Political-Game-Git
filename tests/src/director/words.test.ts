@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { properName, spokenDate, spokenWhen } from "../../../src/director/words";
+import {
+  properName,
+  spokenDate,
+  spokenDeadline,
+  spokenWhen,
+} from "../../../src/director/words";
 
 describe("how long ago is said", () => {
   it("never says a calendar date, whatever the gap", () => {
@@ -46,5 +51,15 @@ describe("a date is said without its year (the owner's rule, no-year-in-speech)"
   it("never carries a year, in any gap", () => {
     for (const iso of ["2024-02-03", "2026-02-03", "2028-02-03", "2031-12-31"])
       expect(spokenDate(iso, "2025-11-10")).not.toMatch(/\d{4}/);
+  });
+});
+
+describe("a deadline names its year only when it is not this year", () => {
+  it("says the day alone in this year, next year after it, and the year beyond", () => {
+    expect(spokenDeadline("2026-09-05", "2026-07-07")).toBe("September 5");
+    expect(spokenDeadline("2027-03-05", "2026-11-10")).toBe(
+      "March 5 next year",
+    );
+    expect(spokenDeadline("2028-03-05", "2026-11-10")).toBe("March 5, 2028");
   });
 });

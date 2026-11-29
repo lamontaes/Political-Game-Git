@@ -246,6 +246,7 @@ import {
   organizationName,
   spoken,
   spokenDate,
+  spokenDeadline,
   stateInSentence,
 } from "./words";
 import {
@@ -2515,7 +2516,7 @@ function composeBinding(
       const petition = petitionOf(coreAPI(core as CoreState), door.filingId);
       if (petition && door.knock.petition === "true") {
         facts.due = {
-          text: spokenDate(petition.due, core.date),
+          text: spokenDeadline(petition.due, core.date),
           sourceRecordIds: [petition.id],
         };
         // The candidate filed at the clerk's counter, in that scene.
@@ -3417,7 +3418,7 @@ function petitionFacts(
       : {}),
   };
   if (petition.needed <= P.zero) return { "no-petition": fact("yes"), ...walk };
-  const due = fact(spokenDate(petition.due, core.date));
+  const due = fact(spokenDeadline(petition.due, core.date));
   return petition.needed === P.one
     ? { "one-signature": fact("yes"), due, ...walk }
     : {
