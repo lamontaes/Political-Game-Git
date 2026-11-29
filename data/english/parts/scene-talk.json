@@ -93950,7 +93950,8 @@
           "move": "answer",
           "role": "asker",
           "after": "ask",
-          "requiresFacts": ["opponent", "when", "seat", "filed-so-far"]
+          "requiresFacts": ["opponent", "when", "seat", "filed-so-far"],
+          "excludesFacts": ["only-filer"]
         }
       ],
       "bearing": "calm",
@@ -98290,6 +98291,270 @@
       "origin": "authored",
       "author": "Story (W2, the filing counter)",
       "date": "2026-11-27",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-there-s-nothing-left-to-file-for-office-so-what-s-ahead-is-the-campaign",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. There's nothing left to file for {office}, so what's ahead is the campaign.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": ["no-petition", "office"],
+          "setsFacts": ["round-two"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (W2, the no-petition answers read the same at every place)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "thank",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-thank.then-we-re-done-here-office-asks-for-no-signatures-and-you-re-on-the-ballot",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then we're done here. {office} asks for no signatures, and you're on the ballot.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": ["no-petition", "office"],
+          "setsFacts": ["round-two"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (W2, the no-petition answers read the same at every place)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "thank",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-thank.all-set-nobody-has-to-sign-for-office-your-name-is-already-on-the-list",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "All set. Nobody has to sign for {office}; your name is already on the list.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": ["no-petition", "office"],
+          "setsFacts": ["round-two"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (W2, the no-petition answers read the same at every place)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "thank",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.without-a-petition-for-office-the-first-job-is-simply-to-meet-voters-start-with-the-people-nearest-you-and-the-money-questions-can-wait",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Without a petition for {office}, the first job is simply to meet voters. Start with the people nearest you, and the money questions can wait.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "after": "ask",
+          "requiresFacts": ["first-filing", "no-petition", "office"],
+          "excludesFacts": ["outlet"],
+          "setsFacts": ["round-two"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (W2, the no-petition answers read the same at every place)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "answer",
+        "key": "filed"
+      },
+      "elements": [
+        "filing-at-the-clerks-counter",
+        "no-fee-then-a-petition",
+        "filing-the-first-time-is-new-to-the-clerk"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.office-doesn-t-ask-for-signatures-so-use-that-time-on-voters-introduce-yourself-listen-and-let-money-come-later",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "{office} doesn't ask for signatures, so use that time on voters: introduce yourself, listen, and let money come later.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "after": "ask",
+          "requiresFacts": ["first-filing", "no-petition", "office"],
+          "excludesFacts": ["outlet"],
+          "setsFacts": ["round-two"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (W2, the no-petition answers read the same at every place)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "answer",
+        "key": "filed"
+      },
+      "elements": [
+        "filing-at-the-clerks-counter",
+        "no-fee-then-a-petition",
+        "filing-the-first-time-is-new-to-the-clerk"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.no-petition-on-office-frees-your-first-weeks-for-talking-with-people-learn-what-they-want-before-you-ask-anyone-for-money",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "No petition on {office} frees your first weeks for talking with people. Learn what they want before you ask anyone for money.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "after": "ask",
+          "requiresFacts": ["first-filing", "no-petition", "office"],
+          "excludesFacts": ["outlet"],
+          "setsFacts": ["round-two"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (W2, the no-petition answers read the same at every place)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "answer",
+        "key": "filed"
+      },
+      "elements": [
+        "filing-at-the-clerks-counter",
+        "no-fee-then-a-petition",
+        "filing-the-first-time-is-new-to-the-clerk"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.opponent-is-the-only-one-who-has-filed-for-seat-so-far-when",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "{opponent} is the only one who has filed for {seat} so far, {when}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "after": "ask",
+          "requiresFacts": ["opponent", "when", "seat", "only-filer"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (W2, one name on the list)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.no-one-else-yet-opponent-filed-for-seat-when-and-that-s-the-whole-list",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "No one else yet. {opponent} filed for {seat} {when}, and that's the whole list.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "after": "ask",
+          "requiresFacts": ["opponent", "when", "seat", "only-filer"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (W2, one name on the list)",
+      "date": "2026-11-29",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.it-s-just-opponent-so-far-they-filed-for-seat-when",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It's just {opponent} so far. They filed for {seat} {when}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "after": "ask",
+          "requiresFacts": ["opponent", "when", "seat", "only-filer"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story (W2, one name on the list)",
+      "date": "2026-11-29",
       "tag": {
         "move": "answer",
         "key": "routine"

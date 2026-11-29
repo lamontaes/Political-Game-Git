@@ -751,6 +751,13 @@ function raceFacts(
       text: filedSoFarSaid(filed.count),
       sourceRecordIds: [contest.id, ...filed.recordIds],
     };
+    // With one name on the list the first filer is the only one: the answer
+    // to "who else" does not open on them again (Past and Day One, Nov 28).
+    if (filed.count === one)
+      facts["only-filer"] = {
+        text: "yes",
+        sourceRecordIds: [contest.id, ...filed.recordIds],
+      };
     if (filed.first)
       facts.opponent = {
         text: filed.first.name,
