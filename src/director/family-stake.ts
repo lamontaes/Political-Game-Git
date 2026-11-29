@@ -20,7 +20,7 @@ const RULES = rulesFile.familyStakes;
 const zero = P.zero;
 const one = P.one;
 
-export type StakeKind = "money" | "time" | "worked" | "gave";
+export type StakeKind = "money" | "time" | "worked" | "gave" | "home";
 
 export interface StakeFact {
   text: string;
@@ -200,7 +200,13 @@ function lossStakeOf(
         given: { text: moneySaid(gift!.totalMinor), recordIds: [filingId] },
       },
     };
-  return null;
+  // Nobody worked it or gave to it: the adult who lives with the loser is still the family the loss is told to,
+  // after anyone who did (CTO, Nov 28, on #10377).
+  return {
+    kind: "home",
+    strength: RULES.homeStrength.value,
+    facts: { margin },
+  };
 }
 
 /** The stake a relative has in what a record says happened: a filing or a lost race. */
