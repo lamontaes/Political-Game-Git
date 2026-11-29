@@ -190,7 +190,9 @@
     "payment": "What a household quarrel was over, by its missed payment's loan kind (\"the mortgage\", \"the payday loan\"), from the family quarrel record and the missed payment it cites.",
     "session-hours": "How far into the canvassing session this door came, as people say a span (\"an hour\", \"two hours\"), from the door's cause record.",
     "session-early": "\"yes\" when the door came in the first half hour of the canvassing session, from the door's cause record.",
-    "age-band": "The resident's age band as plain words (\"young\", \"middle-aged\", \"older\"), from the resident's birth record."
+    "age-band": "The resident's age band as plain words (\"young\", \"middle-aged\", \"older\"), from the resident's birth record.",
+    "latest": "The most recent other candidate to file for the race, from the contest record.",
+    "others": "The other candidates who have filed for the race after the first, from the contest record."
   },
   "maxWords": 70,
   "parts": [

@@ -64,8 +64,11 @@ it("every counter with a clerk is introduced before the clerk speaks", () => {
     // owner, Nov 24, "you already know what day and time it is"; CTO, Nov 27,
     // 8:06 p.m., on #10377: this check requires the name and the title, not
     // the day or the place).
-    const row = offered().find((c) => c.filingOffice.filedWith === filedWith);
-    const record = row ? filingClerkFor(api, row.contest.id) : null;
+    const record =
+      offered()
+        .filter((c) => c.filingOffice.filedWith === filedWith)
+        .map((c) => filingClerkFor(api, c.contest.id))
+        .find((r) => r?.personId === visit.visit.clerkId) ?? null;
     expect(record, `${filedWith} in ${where}`).not.toBeNull();
     expect(
       visit.intro.map((l) => l.text).join(" "),
