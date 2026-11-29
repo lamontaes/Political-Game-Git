@@ -293,7 +293,6 @@
         "tests/src/core2/who-runs.test.ts",
         "tests/src/core2/world-race-incumbency.test.ts",
         "tests/src/core2/world-races-fold.test.ts",
-        "tests/src/core2/world-races-no-district.test.ts",
         "tests/src/core2/world-races.test.ts",
         "tests/src/core2/election-winner-names.test.ts"
       ]

@@ -44,9 +44,15 @@ describe(`custom world settings in ${place.name} (seed ${seed})`, () => {
     const baseOutside = new Map(
       outside(base).map((row) => [row.id, row.amountMinor]),
     );
+    // A firm that sells nothing outside the town sells nothing at any
+    // demand (1.5 times zero is zero: Newport, New Hampshire had one, seed
+    // 6677add877282e0690f593217991506d); every firm that does sells more.
     for (const row of outside(custom))
-      if (baseOutside.has(row.id))
-        expect(row.amountMinor).toBeGreaterThan(baseOutside.get(row.id)!);
+      if (baseOutside.has(row.id)) {
+        const was = baseOutside.get(row.id)!;
+        if (was > 0) expect(row.amountMinor).toBeGreaterThan(was);
+        else expect(row.amountMinor).toBe(0);
+      }
     // The electorate reads the custom lean (the town's lean shifts by it).
     const politics = (input: typeof base) =>
       customPolitics({
