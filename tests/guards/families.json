@@ -968,7 +968,8 @@
         "src/core2/retirement-claims-runtime.ts",
         "src/core2/resident-schooling.ts",
         "src/core2/heard-claims.ts",
-        "src/core2/world-poverty.ts"
+        "src/core2/world-poverty.ts",
+        "src/core2/person-state.ts"
       ],
       "paths": [
         "src/core2/modules/people.ts",
