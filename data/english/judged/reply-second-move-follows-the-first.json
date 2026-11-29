@@ -2,7 +2,7 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 5848,
+  "judged": 7267,
   "no": {
     "02n0jfjsdu2": {
       "keys": [
@@ -95,6 +95,20 @@
       ],
       "why": "candidate accepted a no; signing at once reverses it with no reason"
     },
+    "0z1cesozalw": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-agree.i-m-not-feeling-right-these-days-i-ll-sign-for-office-though"
+      ],
+      "why": "offers to sign after signing"
+    },
+    "10f2zua6soq": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-agree.i-ve-been-laid-up-lately-give-me-the-pen-for-office"
+      ],
+      "why": "offers pen after signing"
+    },
     "10rti3ndwki": {
       "keys": [
         "scene-talk.follow-comfort.thanks-for-telling-me-about-about",
@@ -123,6 +137,27 @@
       ],
       "why": "asked about the rival's stand; signing does not answer it"
     },
+    "1b8bx2t6ax6": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-i-ll-find-the-rest-of-my-names-somewhere-else-in-place",
+        "scene-talk.reply-agree.i-m-not-feeling-right-these-days-i-ll-sign-for-office-though"
+      ],
+      "why": "signs after already declining"
+    },
+    "1brot2nbuc4": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
+        "scene-talk.reply-agree.i-m-not-feeling-right-these-days-i-ll-sign-for-office-though"
+      ],
+      "why": "signs after already declining"
+    },
+    "1c6sl1jlevg": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-tell-rival-s-people-you-re-taken",
+        "scene-talk.reply-decline.i-m-not-feeling-right-the-race-for-office-will-have-to-wait"
+      ],
+      "why": "contradicts support just pledged"
+    },
     "1f3b150lia7": {
       "keys": [
         "scene-talk.follow-comfort.thanks-for-telling-me-about-about",
@@ -136,6 +171,13 @@
         "scene-talk.reply-decline.i-ve-been-under-the-weather-i-can-t-think-about-the-race-for-office-right-now"
       ],
       "why": "candidate thanks for support; a decline contradicts it"
+    },
+    "1g9p2vgbgm8": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-work-to-earn-it-in-place",
+        "scene-talk.reply-decline.i-ve-been-under-the-weather-i-can-t-think-about-the-race-for-office-right-now"
+      ],
+      "why": "contradicts support just pledged"
     },
     "1kal86n8yii": {
       "keys": [
@@ -165,6 +207,13 @@
       ],
       "why": "'Thanks for being straight' closes the talk and asks nothing; the reply answers no question"
     },
+    "1stvch5s9cp": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-tell-rival-s-people-you-re-taken",
+        "scene-talk.reply-decline.i-ve-been-under-the-weather-i-can-t-think-about-the-race-for-office-right-now"
+      ],
+      "why": "contradicts support just pledged"
+    },
     "1uvpqze6j3u": {
       "keys": [
         "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-on-the-race-for-office",
@@ -186,6 +235,13 @@
       ],
       "why": "candidate thanks for support; a decline contradicts it"
     },
+    "1xlfe7tef7z": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-agree.i-ve-been-laid-up-lately-give-me-the-pen-for-office"
+      ],
+      "why": "offers pen after signing"
+    },
     "1yux23sr53w": {
       "keys": [
         "scene-talk.follow-comfort.thanks-for-telling-me-about-about",
@@ -193,12 +249,47 @@
       ],
       "why": "'Thanks for telling me' acknowledges what was said; re-announcing the issue answers no question and repeats"
     },
+    "1z1w91c9hw8": {
+      "keys": [
+        "scene-talk.follow-answer.no-not-a-cent-i-m-self-and-i-m-on-the-ballot-myself",
+        "scene-talk.reply-decline.i-ve-been-under-the-weather-i-can-t-think-about-the-race-for-office-right-now"
+      ],
+      "why": "ignores answer to own question"
+    },
+    "1zw5j0l804y": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-i-ll-find-the-rest-of-my-names-somewhere-else-in-place",
+        "scene-talk.reply-agree.i-ve-been-laid-up-lately-give-me-the-pen-for-office"
+      ],
+      "why": "signs after already declining"
+    },
+    "20qkxb1x48i": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-work-to-earn-it-in-place",
+        "scene-talk.reply-decline.i-m-not-feeling-right-the-race-for-office-will-have-to-wait"
+      ],
+      "why": "contradicts support just pledged"
+    },
+    "21y89oc59ha": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-agree.i-m-not-feeling-right-these-days-i-ll-sign-for-office-though"
+      ],
+      "why": "offers to sign after signing"
+    },
     "23ratd29tie": {
       "keys": [
         "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
         "scene-talk.reply-agree.i-m-not-feeling-right-these-days-i-ll-sign-for-office-though"
       ],
       "why": "resident already signed (candidate thanks); signing again repeats it"
+    },
+    "2a4zvu8ziww": {
+      "keys": [
+        "scene-talk.follow-answer.no-not-a-cent-i-m-self-and-i-m-on-the-ballot-myself",
+        "scene-talk.reply-decline.i-m-not-feeling-right-the-race-for-office-will-have-to-wait"
+      ],
+      "why": "ignores answer to own question"
     },
     "2cr7kw6yxd6": {
       "keys": [
@@ -234,7 +325,14 @@
         "scene-talk.reply-agree.i-m-not-feeling-right-these-days-i-ll-sign-for-office-though"
       ],
       "why": "asked whether the rival came by; signing answers nothing asked"
+    },
+    "2fgzgfdy8yv": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
+        "scene-talk.reply-agree.i-ve-been-laid-up-lately-give-me-the-pen-for-office"
+      ],
+      "why": "signs after already declining"
     }
   },
-  "yesHash": "1gmyhnk02lj"
+  "yesHash": "0u9y2s44bau"
 }
