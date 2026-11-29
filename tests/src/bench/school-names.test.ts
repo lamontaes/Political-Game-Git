@@ -5,7 +5,7 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { schoolsOf } from "../../../src/bench/words";
 import { schoolNameWords } from "../../../src/english/school-names";
-import { properName } from "../../../src/director/words";
+import { properName } from "../../../src/english/words";
 import institutions from "../../../data/research/places/local-institutions.json" with { type: "json" };
 
 // Who you are lists a person's schools by the names people write

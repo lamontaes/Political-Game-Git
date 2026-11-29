@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { properName, spokenWhen } from "../../../src/director/words";
+import { properName, spokenWhen } from "../../../src/english/words";
 
 describe("how long ago is said", () => {
   it("never says a calendar date, whatever the gap", () => {

@@ -15,7 +15,7 @@ import {
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
 import { purposeScene } from "../../../src/director/purpose-scene";
-import { spokenDate } from "../../../src/director/words";
+import { spokenDate } from "../../../src/english/words";
 import {
   chooseAtCounter,
   openBenchFilingVisit,

@@ -12,7 +12,7 @@ import {
   playerContests,
 } from "../../../src/core2/modules/elections";
 import { coreAPI } from "../../../src/core2/state";
-import { spokenDate } from "../../../src/director/words";
+import { spokenDate } from "../../../src/english/words";
 import {
   chooseAtCounter,
   openBenchFilingVisit,

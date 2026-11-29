@@ -1,6 +1,6 @@
 import type { EntityId } from "../core2/kernel/brands";
 import { corePlaceByJurisdictionId } from "../core2/place-lookup";
-import { spoken, stateInSentence } from "../director/words";
+import { spoken, stateInSentence } from "../english/words";
 import type { GroundedEnglishFact } from "../english/grounded-english";
 import { tell, type TellingInput } from "../english/outline-planner";
 import type { CoreState, PersonId } from "../core2/types";
@@ -11,7 +11,7 @@ import { ageOnDate } from "../core2/kernel/dates";
 import { jobTitleByKind } from "../core2/person-work";
 import { sayableJobTitle } from "../english/said-as";
 import { withArticle } from "../english/journal-words";
-import { employerWords } from "../director/words";
+import { employerWords } from "../english/words";
 import { historyOf, SCHOOL_STARTED, schoolName } from "../core2/past";
 
 /** The year a section of the loading story is shown at, by the fact that dates it. */

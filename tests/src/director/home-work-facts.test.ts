@@ -34,7 +34,7 @@ import { homeWorkFacts } from "../../../src/director/home-work-facts";
 import { rescueFacts } from "../../../src/director/rescue-facts";
 import { purposeScene } from "../../../src/director/purpose-scene";
 import { graduationResults } from "../../../src/director/school";
-import { employerWords } from "../../../src/director/words";
+import { employerWords } from "../../../src/english/words";
 import { DEFAULT_BUSINESS_BOOKS_DATA } from "../../../src/core2/business-books";
 import {
   schoolShortSaid,

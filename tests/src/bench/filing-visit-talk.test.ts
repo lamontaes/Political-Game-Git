@@ -23,7 +23,7 @@ import {
 import { coreAPI } from "../../../src/core2/state";
 import { corePlaceByJurisdictionId } from "../../../src/core2/place-lookup";
 import { spokenOffice } from "../../../src/director/filing-visit";
-import { spoken } from "../../../src/director/words";
+import { spoken } from "../../../src/english/words";
 import { expectUpToFourDifferent } from "../../support/reply-set-check";
 import { seatSaid } from "../../../src/english/journal-words";
 import type { PersonId } from "../../../src/core2/types";
