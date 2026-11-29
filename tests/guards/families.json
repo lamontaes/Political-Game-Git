@@ -1484,6 +1484,8 @@
         "src/english/group-names.ts",
         "src/english/journal-words.ts",
         "src/english/line-register.ts",
+        "src/english/loading-step-words.ts",
+        "src/english/outline-planner.ts",
         "src/english/policy-names.ts",
         "src/english/pronoun-words.ts",
         "src/english/question-names.ts",
