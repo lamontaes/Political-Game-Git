@@ -249,8 +249,13 @@ it(`the paper tells a study committee, and its members are spoken to when it for
             );
           }
           const root = scene.talk.tree.replies.map((reply) => reply.line);
+          // Every reply is a stance with its reason: the owner deleted the
+          // leave, deflect and stall moves on Nov 24 ("Delete the leave,
+          // deflect and stall moves. Every reply is a stance with its
+          // reason."), so no deflect is required at the root (the CTO's
+          // check-change line on #11125, 3:30 a.m. ET Nov 30).
           expect(new Set(root.map((line) => line.move)), here).toEqual(
-            new Set(["agree", "disagree", "ask", "deflect"]),
+            new Set(["agree", "disagree", "ask"]),
           );
           for (const line of [
             ...scene.talk.narration,
