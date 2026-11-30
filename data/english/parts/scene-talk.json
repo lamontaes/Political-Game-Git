@@ -12231,7 +12231,7 @@
       "key": "scene-talk.state-tell.the-committee-on-found-for-it-we-reported-that-to-the-and-i-wanted-you-to-h",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "The committee on {bill} found for it. We reported that to the {body}, and I wanted you to hear it from me.",
+      "text": "The committee on {bill} recommended passing it. We reported that to the {body}, and I wanted you to hear it from me.",
       "uses": [
         {
           "subject": "scene",
@@ -12260,7 +12260,7 @@
       "key": "scene-talk.state-tell.the-committee-on-found-against-it-i-told-the-so-and-i-wanted-you-to-hear-it",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "The committee on {bill} found against it. I told the {body} so, and I wanted you to hear it from me first.",
+      "text": "The committee on {bill} recommended against it. I told the {body} so, and I wanted you to hear it from me first.",
       "uses": [
         {
           "subject": "scene",
@@ -64909,6 +64909,14 @@
           "purpose": "no-diploma-home",
           "key": "no-diploma",
           "requiresFacts": ["school", "school-short"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deflect",
+          "role": "asked",
+          "purpose": "study-reported",
+          "key": "colleague-word"
         }
       ],
       "bearing": "guarded",
@@ -68742,6 +68750,14 @@
           "role": "asked",
           "purpose": "invite-interview",
           "key": "favor-asked"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "deflect",
+          "role": "asked",
+          "purpose": "study-reported",
+          "key": "colleague-word"
         }
       ],
       "bearing": "guarded",
