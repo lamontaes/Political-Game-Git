@@ -2139,7 +2139,9 @@ function cutShareFact(
 ): { share?: string } {
   if (delta >= 0 || adoptedMinor === undefined) return {};
   const cut = -delta;
-  return { share: String(cut / (adoptedMinor + cut)) };
+  const before = adoptedMinor + cut;
+  if (before <= 0) return {};
+  return { share: String(Math.min(1, cut / before)) };
 }
 
 /** The government account a law row's jurisdiction pays into. */
@@ -2747,6 +2749,13 @@ export function amendBudget(
       line: input.line,
       deltaMinor: String(input.deltaMinor),
       ...(revenue ? {} : executiveFact(api, gov, input.deltaMinor)),
+      // The cut's share of the line it came from, which the director weighs the department head's visit by.
+      ...(revenue
+        ? {}
+        : cutShareFact(
+            (budget.spendingMinor[input.line] ?? 0) + input.deltaMinor,
+            input.deltaMinor,
+          )),
       measureId: input.measureId,
       carried: input.carry ? "yes" : "no",
       side: revenue ? "revenue" : "spending",
