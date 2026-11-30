@@ -374,3 +374,8 @@ Story, Nov 30. Train 4's lines whose ties the strict planted-row reader failed. 
 - scene-talk/scene-talk.state-request.you-ve-got-a-following-here-would-you-stand-up-for-me-in-the-race-for-office
 - scene-talk/scene-talk.state-tell-reason.we-ve-been-around-each-other-a-long-time-i-d-be-proud-to-have-your-support-for-o
 - scene-talk/scene-talk.state-tell-reason.we-ve-never-been-close-but-i-ve-followed-your-work-i-m-running-for-office
+
+**Waiting for a findings scene (CTO, Nov 30: a study committee recommends; "found for it" and "found against it" is the language of a finding, a verdict or an audit, for when an audit, an ethics panel or a hearing that issues findings exists; kept, never deleted, no use for now, on #11130):**
+
+- scene-talk/scene-talk.state-tell.the-committee-on-found-for-it-we-reported-that-to-the-and-i-wanted-you-to-h
+- scene-talk/scene-talk.state-tell.the-committee-on-found-against-it-i-told-the-so-and-i-wanted-you-to-hear-it
