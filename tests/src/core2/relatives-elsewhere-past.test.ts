@@ -99,7 +99,8 @@ describe.each(CASES)("a relative elsewhere has a past ($label)", (row) => {
           school.some((e) => Number(e.date.slice(0, 4)) < playerBorn),
           `${label}: no school before ${playerBorn}`,
         ).toBe(true);
-      const keys = card.history.map((line) => line.kind);
+      // A stretch of life is one telling that carries every kind it joins (`kinds`).
+      const keys = card.history.flatMap((line) => line.kinds ?? [line.kind]);
       expect(
         keys.some((key) => key === "school"),
         `${label}: the card tells no school (${keys.join(", ")})`,
