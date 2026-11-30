@@ -12232,17 +12232,7 @@
       "move": "state-tell",
       "kind": "spoken",
       "text": "The committee on {bill} found for it. We reported that to the {body}, and I wanted you to hear it from me.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "tell",
-          "role": "asker",
-          "purpose": "study-reported",
-          "key": "colleague-word",
-          "requiresFacts": ["finding-for", "bill", "body"]
-        }
-      ],
+      "uses": [],
       "bearing": "warm",
       "origin": "authored",
       "author": "the before-and-around writer",
@@ -12261,17 +12251,7 @@
       "move": "state-tell",
       "kind": "spoken",
       "text": "The committee on {bill} found against it. I told the {body} so, and I wanted you to hear it from me first.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "tell",
-          "role": "asker",
-          "purpose": "study-reported",
-          "key": "colleague-word",
-          "requiresFacts": ["finding-against", "bill", "body"]
-        }
-      ],
+      "uses": [],
       "bearing": "plain",
       "origin": "authored",
       "author": "the before-and-around writer",
