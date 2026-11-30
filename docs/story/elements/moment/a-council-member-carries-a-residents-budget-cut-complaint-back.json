@@ -1,0 +1,39 @@
+{
+  "id": "a-council-member-carries-a-residents-budget-cut-complaint-back",
+  "kind": "moment",
+  "summary": "A council member tells residents upset about a budget cut that they will bring it back to the council and try to restore it.",
+  "realLife": "Residents packed council meetings to protest cuts to library hours, and officials in some cities signaled they were open to restoring money. Council members pressed for restoration at budget hearings.",
+  "sources": [
+    "https://patch.com/virginia/westendalexandria/library-patrons-ask-for-repair-work-no-cuts",
+    "https://news.yahoo.com/public-outcry-milwaukee-city-officials-194717936.html?fr=sycsrp_catchall",
+    "https://council.nyc.gov/carlina-rivera/amny-public-library-leaders-demand-mayor-adams-city-council-restore-millions-in-budget-cuts"
+  ],
+  "fits": ["office", "news"],
+  "slots": ["{council member}", "{line}", "{resident}", "{place}"],
+  "gates": [
+    "A budget cut to a named line is proposed or adopted.",
+    "A resident raises it."
+  ],
+  "weights": [
+    "Size of the cut",
+    "Number of residents who spoke",
+    "Council member's committee seat"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A budget line record, a cut and the council member's amendment carry it.",
+  "turns": [
+    {
+      "turn": "amendment-offered",
+      "what": "The council member files an amendment to restore the line.",
+      "pulledBy": "Residents showed up and the member has a seat on the committee.",
+      "writesBack": "An amendment record on the budget."
+    },
+    {
+      "turn": "no-votes-for-it",
+      "what": "The amendment fails and the cut stands.",
+      "pulledBy": "Other members back the cut.",
+      "writesBack": "A failed-amendment note and a cooled resident."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "an-undecided-voter-asks-to-hear-the-other-side-before-answering",
+  "kind": "moment",
+  "summary": "A voter tells a candidate or canvasser they will think about {cause} or hear {rival} first, and to ask again.",
+  "realLife": "Canvassing guides tell volunteers to move undecided voters to a persuasion list, leave literature, and plan a follow-up.",
+  "sources": [
+    "https://callhub.io/blog/canvassing/sample-canvassing-scripts/",
+    "https://www.ngpvan.com/blog/canvassing-script-example/",
+    "https://daretorun.runforoffice.org/how-to-run-for-office/talking-to-voters"
+  ],
+  "fits": ["campaign", "home"],
+  "slots": ["{cause}", "{rival}"],
+  "gates": ["A voter is undecided."],
+  "weights": ["How well the voter knows the rival"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The voter's stance record and the rival's contact record carry it.",
+  "turns": [
+    {
+      "turn": "asks-again",
+      "what": "The voter asks to be contacted again.",
+      "pulledBy": "Open mind.",
+      "writesBack": "A follow-up on the persuasion list."
+    },
+    {
+      "turn": "decides-now",
+      "what": "The voter commits at the door.",
+      "pulledBy": "Strong feeling.",
+      "writesBack": "A supporter record."
+    }
+  ]
+}

@@ -1395,7 +1395,10 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": [
+        "an-official-says-yes-to-an-endorsement-and-the-name-goes-on-the-mailer"
+      ]
     },
     {
       "key": "campaign-standing.volunteer-asked.you-asked-name-to-volunteer-no-answer-yet",

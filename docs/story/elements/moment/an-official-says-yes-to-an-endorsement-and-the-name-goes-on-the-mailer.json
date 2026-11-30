@@ -1,0 +1,38 @@
+{
+  "id": "an-official-says-yes-to-an-endorsement-and-the-name-goes-on-the-mailer",
+  "kind": "moment",
+  "summary": "{name} agrees to endorse {candidate}, and the endorser's name goes on the candidate's flyer, mailer and forum answers.",
+  "realLife": "Candidates in a Palo Alto council race named their endorsers in forums and ads, and a reviewer said endorsements work as a mental shortcut for voters and that an endorsement from a respected group is likely to be one of the one or two shown when space is limited. A union's mailers in a San Diego race even listed a candidate who had not asked for its backing, and he said he was surprised and pleased.",
+  "sources": [
+    "https://www.paloaltoonline.com/election/2026/10/21/when-it-comes-to-palo-alto-council-endorsements-not-all-carry-equal-weight/",
+    "https://www.kpbs.org/news/2016/may/31/san-diego-firefighters-mailers-city-council-d1"
+  ],
+  "fits": ["campaign", "news", "journal"],
+  "slots": ["{name}", "{candidate}", "{office}"],
+  "gates": [
+    "A candidate asked a named person for their endorsement.",
+    "The person's standing in the place is on record."
+  ],
+  "weights": [
+    "The endorser's standing",
+    "How close the race is",
+    "Whether the endorser is loved or disliked by the candidate's target voters"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The candidate's request, the endorser's standing and their answer carry it; yes is written to the candidate's endorsements and read by the press desk and voters.",
+  "turns": [
+    {
+      "turn": "endorser-says-no",
+      "what": "The person declines, and the candidate loses the line for the flyer.",
+      "pulledBy": "The endorser's own interests or a rival tie them elsewhere.",
+      "writesBack": "A declined-endorsement note; no name on the mailer."
+    },
+    {
+      "turn": "name-carries-both-ways",
+      "what": "The endorser's name draws votes in one place and costs them in another.",
+      "pulledBy": "The endorser is admired by some voters and disliked by others.",
+      "writesBack": "The endorsement is counted by voter group, not just once."
+    }
+  ]
+}

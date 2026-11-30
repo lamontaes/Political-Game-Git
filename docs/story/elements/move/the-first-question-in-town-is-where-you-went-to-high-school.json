@@ -1,0 +1,35 @@
+{
+  "id": "the-first-question-in-town-is-where-you-went-to-high-school",
+  "kind": "move",
+  "summary": "A newcomer is asked which year they finished at {school}, so the asker can say who they remember.",
+  "realLife": "In many places the first questions asked of a new acquaintance are where they went to high school and what year, and a class year places a person for the asker.",
+  "sources": [
+    "https://www.stlmag.com/High-School-Forever/",
+    "https://westof98.substack.com/p/essays-from-west-of-98-needing-to"
+  ],
+  "fits": ["home", "work-community", "campaign"],
+  "slots": ["{asker}", "{newcomer}", "{school}", "{year}"],
+  "gates": ["The asker went to the same school or knows people who did."],
+  "weights": [
+    "Age gap",
+    "Size of the town",
+    "Whether the newcomer is from elsewhere"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The people's school records and class years carry it.",
+  "turns": [
+    {
+      "turn": "overlap-found",
+      "what": "The asker finds a mutual classmate.",
+      "pulledBy": "Same school and near years.",
+      "writesBack": "A new tie through the shared school."
+    },
+    {
+      "turn": "no-overlap",
+      "what": "No one in common.",
+      "pulledBy": "Different schools or years.",
+      "writesBack": "A polite exchange and no tie."
+    }
+  ]
+}

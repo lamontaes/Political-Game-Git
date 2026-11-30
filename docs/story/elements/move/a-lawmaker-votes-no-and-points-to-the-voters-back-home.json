@@ -1,0 +1,38 @@
+{
+  "id": "a-lawmaker-votes-no-and-points-to-the-voters-back-home",
+  "kind": "move",
+  "summary": "Members who voted against a bill say their voters did not want it, and a visitor asks why each one voted no.",
+  "realLife": "Members who broke with their party on a big bill named effects on their own constituents, such as Medicaid cuts or rural hospitals, as the reason, and local coverage reported voters in those districts backing them.",
+  "sources": [
+    "https://www.axios.com/2025/07/01/republican-senators-vote-big-beautiful-bill-trump",
+    "https://www.pbs.org/newshour/politics/republican-foes-health-care-bill-win-praise-districts",
+    "https://www.aljazeera.com/news/2025/7/2/trumps-big-beautiful-bill-passes-senate-whats-in-it-who-voted-how"
+  ],
+  "fits": ["office", "news", "speeches"],
+  "slots": ["{members}", "{bill}", "{district}"],
+  "gates": [
+    "The bill passed or failed by a margin where defections were decisive."
+  ],
+  "weights": [
+    "Opposition in the member's district",
+    "Party pressure",
+    "Next election's timing"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The vote records, the members' constituency opinion and their stated reasons carry it.",
+  "turns": [
+    {
+      "turn": "voted-with-district",
+      "what": "The member votes no and cites the district.",
+      "pulledBy": "Local opinion is against.",
+      "writesBack": "A recorded vote with a stated reason from the constituents."
+    },
+    {
+      "turn": "voted-with-party",
+      "what": "The member votes yes despite local doubt.",
+      "pulledBy": "Party leaders and a deal.",
+      "writesBack": "A recorded yes and a quieter district reaction."
+    }
+  ]
+}

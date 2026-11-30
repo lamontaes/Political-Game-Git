@@ -1,0 +1,35 @@
+{
+  "id": "a-prospect-weighs-the-partys-request-to-run",
+  "kind": "move",
+  "summary": "A party asks a prospect to run for an open seat and the prospect says yes, not yet or no.",
+  "realLife": "Research on political recruitment finds that being asked to run matters, and that many qualified people are never asked. Fox and Lawless found the recruitment process suppresses women's inclusion in particular.",
+  "sources": [
+    "https://digitalcommons.lmu.edu/poli_fac/13",
+    "https://batten.virginia.edu/news/to-run-or-not-to-run-not-enough-women-consider-political-office-in-the-first-place/"
+  ],
+  "fits": ["campaign"],
+  "slots": ["{recruiter}", "{prospect}", "{office}", "{party}"],
+  "gates": ["A seat is open and the party lacks a candidate."],
+  "weights": [
+    "The prospect's ambition",
+    "Time and money",
+    "Party standing in the district"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "An open-seat record, the party's candidate search and the prospect's ambition and ties carry it.",
+  "turns": [
+    {
+      "turn": "agrees-to-run",
+      "what": "The prospect says yes and files.",
+      "pulledBy": "The party's backing and a free year.",
+      "writesBack": "A filing record under the party."
+    },
+    {
+      "turn": "declines-this-time",
+      "what": "The prospect says not this time.",
+      "pulledBy": "Family needs or a sense of not being ready.",
+      "writesBack": "A declined-ask note and a later re-ask."
+    }
+  ]
+}

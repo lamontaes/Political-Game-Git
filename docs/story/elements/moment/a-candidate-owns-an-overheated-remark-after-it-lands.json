@@ -1,0 +1,31 @@
+{
+  "id": "a-candidate-owns-an-overheated-remark-after-it-lands",
+  "kind": "moment",
+  "summary": "A candidate admits they said more than they should have about a rival, sometimes on the night of the vote.",
+  "realLife": "A senator apologized in a televised debate to anyone offended by a remark made at a campaign event after refusing at first. A winner used his victory speech to apologize for an assault on a reporter.",
+  "sources": [
+    "https://www.bangordailynews.com/2018/11/21/news/mississippi-senator-apologizes-to-anyone-offended-by-hanging-remark/",
+    "https://abc7chicago.com/bodyslam-gop-gianforte-greg/2039446/"
+  ],
+  "fits": ["campaign", "speeches", "news", "journal"],
+  "slots": ["{opponent}", "{place}"],
+  "gates": ["A candidate's remark about a rival has drawn objection."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a recorded remark and a record of who heard it.",
+  "turns": [
+    {
+      "turn": "owns-it",
+      "what": "The candidate says plainly they went too far.",
+      "pulledBy": "The candidate has learned it hurt voters or the rival.",
+      "writesBack": "Their credit with the room recovers some."
+    },
+    {
+      "turn": "defends-it",
+      "what": "The candidate says it was twisted and does not apologize.",
+      "pulledBy": "The candidate believes the remark was fair.",
+      "writesBack": "The rival keeps using it."
+    }
+  ]
+}

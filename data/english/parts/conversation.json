@@ -12664,7 +12664,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-25"
+      "date": "2026-11-25",
+      "elements": ["a-household-says-the-rent-is-set-aside-before-it-is-due"]
     },
     {
       "key": "conversation.rent-due-say-core.we-have-rent-put-away-for-due-so-i-m-not-worried",
@@ -12682,7 +12683,8 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-25"
+      "date": "2026-11-25",
+      "elements": ["a-household-says-the-rent-is-set-aside-before-it-is-due"]
     },
     {
       "key": "conversation.rent-due-say-core.rent-is-due-due-and-we-can-just-cover-it",
@@ -12777,7 +12779,8 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-25"
+      "date": "2026-11-25",
+      "elements": ["a-household-says-the-rent-is-set-aside-before-it-is-due"]
     },
     {
       "key": "conversation.rent-due-answer-ease.we-have-rent-again-put-away-so-don-t-worry",
@@ -12796,7 +12799,8 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-25"
+      "date": "2026-11-25",
+      "elements": ["a-household-says-the-rent-is-set-aside-before-it-is-due"]
     },
     {
       "key": "conversation.rent-due-answer-help.i-ll-skip-extras-since-rent-again-takes-most-of-it",
@@ -36469,7 +36473,8 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": ["someone-finds-another-person-who-shares-their-view"]
     },
     {
       "key": "conversation.own-view-answer-agree.i-don-t-want-it-either-because",
@@ -36487,7 +36492,8 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": ["someone-finds-another-person-who-shares-their-view"]
     },
     {
       "key": "conversation.own-view-answer-disagree.i-m-for-it-honestly-and-i-think",
@@ -36505,7 +36511,10 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": [
+        "supporters-and-opponents-each-give-their-reason-at-the-vote"
+      ]
     },
     {
       "key": "conversation.own-view-answer-agree.i-d-tell-the-same-thing-myself",
@@ -36577,7 +36586,10 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": [
+        "supporters-and-opponents-each-give-their-reason-at-the-vote"
+      ]
     },
     {
       "key": "conversation.own-view-answer-disagree.i-d-ask-not-to-honestly",
@@ -36667,7 +36679,8 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": ["a-listener-asks-what-is-behind-a-view"]
     },
     {
       "key": "conversation.own-view-answer-why.did-something-in-make-you-feel-that-way",
@@ -36685,7 +36698,8 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": ["a-listener-asks-what-is-behind-a-view"]
     },
     {
       "key": "conversation.own-view-take-core.agree-good-i-keep-thinking-reason-for",
@@ -36725,7 +36739,8 @@
       "bearing": "tender",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": ["someone-finds-another-person-who-shares-their-view"]
     },
     {
       "key": "conversation.own-view-take-core.agree-good-i-keep-thinking-reason-against",
@@ -36765,7 +36780,8 @@
       "bearing": "tender",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": ["someone-finds-another-person-who-shares-their-view"]
     },
     {
       "key": "conversation.own-view-take-core.disagree-you-may-not-see-it-but-reason-for",
@@ -36785,7 +36801,8 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": ["a-supporter-tells-the-critic-to-come-see-for-themselves"]
     },
     {
       "key": "conversation.own-view-take-core.disagree-i-d-still-say-reason-for-and-i-m-not-changing-my-mind",
@@ -36845,7 +36862,8 @@
       "bearing": "blunt",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": ["opponents-keep-their-view-after-the-vote"]
     },
     {
       "key": "conversation.own-view-take-core.agree-it-s-done-and-i-m-glad-because-wants-it",
@@ -36865,7 +36883,8 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": ["the-winning-side-says-it-went-as-hoped"]
     },
     {
       "key": "conversation.own-view-take-core.agree-it-went-the-way-i-hoped-and-wants-it",
@@ -36885,7 +36904,8 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": ["the-winning-side-says-it-went-as-hoped"]
     },
     {
       "key": "conversation.own-view-take-core.agree-it-s-done-and-i-m-sorry-because-wants-not",
@@ -36910,7 +36930,8 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": ["the-losing-side-says-it-went-as-feared"]
     },
     {
       "key": "conversation.own-view-take-core.agree-it-went-the-way-i-feared-and-wants-not",
@@ -36935,7 +36956,8 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": ["the-losing-side-says-it-went-as-feared"]
     },
     {
       "key": "conversation.own-view-take-core.disagree-it-s-done-whatever-you-think-and-wants-it",
@@ -37000,7 +37022,8 @@
       "bearing": "steady",
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": ["opponents-keep-their-view-after-the-vote"]
     },
     {
       "key": "conversation.own-view-take-core.disagree-you-can-say-what-you-like-but-wants-not",
@@ -37070,7 +37093,10 @@
       "origin": "authored",
       "author": "the talk at home writer",
       "date": "2026-11-24",
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": [
+        "supporters-and-opponents-each-give-their-reason-at-the-vote"
+      ]
     },
     {
       "key": "conversation.own-view-say-core.side-against-since-you-ask-i-think-reason-against",
@@ -37115,7 +37141,10 @@
       "origin": "authored",
       "author": "the talk at home writer",
       "date": "2026-11-24",
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": [
+        "supporters-and-opponents-each-give-their-reason-at-the-vote"
+      ]
     }
   ]
 }

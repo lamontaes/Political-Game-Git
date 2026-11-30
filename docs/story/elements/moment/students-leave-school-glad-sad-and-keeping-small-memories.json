@@ -1,0 +1,31 @@
+{
+  "id": "students-leave-school-glad-sad-and-keeping-small-memories",
+  "kind": "moment",
+  "summary": "A student on the last day of school says they are glad to be done and a little scared, and that what they will remember are small things.",
+  "realLife": "Student newspapers describe the last day as bittersweet: relief and excitement about summer or the next school, with sadness about leaving friends and teachers. One senior called the last day mundane and more normal than expected.",
+  "sources": [
+    "https://www.statecollege.com/articles/local-news/out-for-summer-end-of-the-year-brings-mixed-emotions-for-students/",
+    "https://harborlight.hinghamschools.com/4106/student-life/last-day-at-hhs-for-seniors-that-is"
+  ],
+  "fits": ["journal", "home", "work-community"],
+  "slots": ["{school}", "{friend}"],
+  "gates": ["A student is on the last day at a school."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: school end date and the student's friends at that school.",
+  "turns": [
+    {
+      "turn": "bittersweet",
+      "what": "The student says they are relieved and sad and names one small memory.",
+      "pulledBy": "The student has friends and teachers they will miss.",
+      "writesBack": "The friends exchange numbers."
+    },
+    {
+      "turn": "ordinary-day",
+      "what": "The student says it felt like any other day.",
+      "pulledBy": "The student is already looking ahead.",
+      "writesBack": "The day passes without a scene."
+    }
+  ]
+}

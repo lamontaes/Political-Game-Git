@@ -1,0 +1,31 @@
+{
+  "id": "a-petition-drive-comes-up-short-and-the-candidate-warns-the-campaign",
+  "kind": "situation",
+  "summary": "A candidate or organizer tells the campaign the petition has fewer signatures than needed and says so before the deadline.",
+  "realLife": "Colorado officials announced in April 2024 that two candidates fell short: one with 1,060 signatures submitted had 684 accepted against 1,000 required, and another had 523 accepted of 1,141. Martin O'Malley also failed to qualify for the Ohio primary ballot.",
+  "sources": [
+    "https://www.coloradosos.gov/pubs/newsRoom/pressReleases/2024/PR20240422Candidates.html",
+    "https://www.pbs.org/newshour/politics/democrat-omalley-fails-to-qualify-for-ohios-primary-ballot"
+  ],
+  "fits": ["campaign", "journal", "news"],
+  "slots": ["{office}", "{due}"],
+  "gates": ["A candidate's petition count is below the number required."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: signatures collected, signatures required and the filing deadline.",
+  "turns": [
+    {
+      "turn": "last-push",
+      "what": "The campaign fills the gap with a last push.",
+      "pulledBy": "Enough days remain to collect more.",
+      "writesBack": "The petition is filed with a cushion."
+    },
+    {
+      "turn": "misses-the-ballot",
+      "what": "The count stays short and the filing fails.",
+      "pulledBy": "The deadline passes or too many names are struck.",
+      "writesBack": "The candidate is off the ballot."
+    }
+  ]
+}

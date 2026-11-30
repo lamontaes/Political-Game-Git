@@ -1,0 +1,31 @@
+{
+  "id": "a-legislator-reads-a-study-and-keeps-their-position",
+  "kind": "moment",
+  "summary": "A member reads the report on {bill}, says it does not move them, and says they will vote as they said they would.",
+  "realLife": "Surveys and interviews with state legislators find evidence mostly confirms positions they already hold, and research counts for less on issues driven by ideology.",
+  "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5133144",
+    "https://spsp.org/news-center/blog/bogenschneider-legislators-social-science"
+  ],
+  "fits": ["office", "news"],
+  "slots": ["{bill}"],
+  "gates": ["A study has been reported.", "The member has a stance."],
+  "weights": ["How polarized the issue is", "Prior stance strength"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The member's stance record and the study record carry it.",
+  "turns": [
+    {
+      "turn": "holds",
+      "what": "The member keeps their view.",
+      "pulledBy": "Settled ideology.",
+      "writesBack": "The stance is restated before the vote."
+    },
+    {
+      "turn": "moves",
+      "what": "The member changes their view.",
+      "pulledBy": "An open mind and new facts.",
+      "writesBack": "The stance record updates with the study as source."
+    }
+  ]
+}

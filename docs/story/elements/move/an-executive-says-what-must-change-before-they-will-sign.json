@@ -1,0 +1,38 @@
+{
+  "id": "an-executive-says-what-must-change-before-they-will-sign",
+  "kind": "move",
+  "summary": "An executive tells a bill's sponsor what has to come out or change first, such as the costly part or a briefing for the members who voted no, before they will sign.",
+  "realLife": "Governors use amendatory vetoes to send a bill back to the chamber where it started with a requested change; legislators then accept the change or let the bill die, and the executive acts on what comes back.",
+  "sources": [
+    "https://www.wsiu.org/state-of-illinois/2021-08-30/governor-sends-ethics-bill-back-to-lawmakers",
+    "https://dailymontanan.com/2025/04/25/governor-flexes-amendatory-veto-power-tweaks-several-bills-in-final-days-of-legislature/"
+  ],
+  "fits": ["office", "news"],
+  "slots": ["{bill}", "{budget-cost}", "{members}"],
+  "gates": [
+    "A bill has passed and is on the executive's desk.",
+    "A sponsor or advocate is in the room."
+  ],
+  "weights": [
+    "Size of the costly provision",
+    "Whether the sponsor can win the change",
+    "Who voted no"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a conditional-signature offer on the bill record and a returned-with-change version; the sponsor's answer written back.",
+  "turns": [
+    {
+      "turn": "sponsor-agrees",
+      "what": "The sponsor takes the change back and returns a version without it.",
+      "pulledBy": "The sponsor values the bill more than the provision.",
+      "writesBack": "A revised bill and a signing date."
+    },
+    {
+      "turn": "sponsor-refuses",
+      "what": "The sponsor will not strip the provision.",
+      "pulledBy": "Allies who say the bill is worthless without it.",
+      "writesBack": "A veto, and the bill goes back to the chambers."
+    }
+  ]
+}

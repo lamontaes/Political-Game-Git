@@ -1,0 +1,40 @@
+{
+  "id": "a-voter-in-a-low-information-race-waits-for-a-cue",
+  "kind": "voice",
+  "summary": "A voter who knows little about a local race waits for something to tell the candidates apart, and may not vote at all.",
+  "realLife": "Surveys find that some voters do not realize a city council or county race is on the ballot, and that voters in low-information races look for cues before choosing. Many decide in the last days, and local races keep a large undecided share to the end.",
+  "sources": [
+    "https://www.cambridge.org/core/product/1891793B218F1A6B30BC48F667E12CCF/core-reader",
+    "https://news.umich.edu/?p=3705",
+    "https://www.nbcnews.com/politics/2024-election/final-undecided-voters-sway-election-re-not-wild-choice-rcna177667"
+  ],
+  "fits": ["campaign"],
+  "slots": ["{voter}", "{place}", "{rival}", "{vote-day}"],
+  "gates": [
+    "A local race is open.",
+    "The voter has no stance on the candidates."
+  ],
+  "weights": [
+    "Voter's interest in politics",
+    "Whether they voted last time",
+    "How close vote day is",
+    "Whether the voter has seen the rival"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The voter's turnout history, stance records on each candidate and the days to the vote carry it.",
+  "turns": [
+    {
+      "turn": "asks-about-the-rival",
+      "what": "The voter wants to hear how the candidate answers the rival before choosing.",
+      "pulledBy": "A contested race and a voter who likes comparing.",
+      "writesBack": "A comparison note and a later return visit."
+    },
+    {
+      "turn": "sits-it-out",
+      "what": "The voter says they may not vote at all.",
+      "pulledBy": "No contact and no interest, and the last vote was skipped.",
+      "writesBack": "The voter's turnout lean stays low."
+    }
+  ]
+}

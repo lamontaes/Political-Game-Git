@@ -1,0 +1,31 @@
+{
+  "id": "a-winner-credits-the-opponent-for-a-hard-race",
+  "kind": "moment",
+  "summary": "A winner on election night says their opponent ran a hard race and that they respect it.",
+  "realLife": "A concession speaker called his opponent his opponent, not his enemy, and wished the president well. A winner who thanked her opponent for a race well run heard boos from her own supporters.",
+  "sources": [
+    "https://www.presidency.ucsb.edu/node/216683",
+    "https://www.pressreader.com/usa/usa-today-us-edition/20221110/281698323724864"
+  ],
+  "fits": ["speeches", "news", "campaign", "journal"],
+  "slots": ["{opponent}", "{place}"],
+  "gates": ["An election has just been decided between two candidates."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: the election result and the opponent's finish.",
+  "turns": [
+    {
+      "turn": "crowd-applauds",
+      "what": "The room applauds the gracious word.",
+      "pulledBy": "The race was clean and the room is relaxed.",
+      "writesBack": "The opponent's people soften toward the winner."
+    },
+    {
+      "turn": "crowd-boos",
+      "what": "The winner's own side boos the praise.",
+      "pulledBy": "The race was bitter.",
+      "writesBack": "The winner's supporters remember it and the paper notes it."
+    }
+  ]
+}

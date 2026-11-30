@@ -1,0 +1,36 @@
+{
+  "id": "an-interim-study-reports-with-its-members-named",
+  "kind": "situation",
+  "summary": "A sponsor is asked who sat on the study of {bill} and what the {body} said when it was reported.",
+  "realLife": "State legislatures assign bills to interim study by a committee or board, and the study must report its findings and recommendations to the full body or its council, with the committee's members named on the resolution.",
+  "sources": [
+    "https://nebraskalegislature.gov/FloorDocs/109/PDF/Journal/r2_interim_studies.pdf",
+    "https://nebraskalegislature.gov/FloorDocs/108/PDF/Intro/LR188.pdf",
+    "https://www.nebraskalegislature.gov/FloorDocs/105/PDF/Intro/LR199.pdf"
+  ],
+  "fits": ["office", "news"],
+  "slots": ["{sponsor}", "{bill}", "{body}", "{committee}"],
+  "gates": ["A bill has been sent to study and the study has reported."],
+  "weights": [
+    "Who was on the study",
+    "Time since the report",
+    "Whether the sponsor served"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The study resolution, its members and the report record carry it.",
+  "turns": [
+    {
+      "turn": "report-welcomed",
+      "what": "The full body takes up the report's recommendations.",
+      "pulledBy": "The sponsor was on the study.",
+      "writesBack": "The bill returns with the study's changes."
+    },
+    {
+      "turn": "report-shelved",
+      "what": "The body files the report and does nothing.",
+      "pulledBy": "Other business and leadership indifference.",
+      "writesBack": "The bill sits and the sponsor notes it."
+    }
+  ]
+}

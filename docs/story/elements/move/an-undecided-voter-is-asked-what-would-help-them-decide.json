@@ -1,0 +1,36 @@
+{
+  "id": "an-undecided-voter-is-asked-what-would-help-them-decide",
+  "kind": "move",
+  "summary": "A canvasser asks an undecided voter whether the doubt is about the candidate or about the other one, and what the other has said.",
+  "realLife": "Canvassing scripts for undecided voters tell the volunteer to ask what information would help the voter decide, and what they are looking for, then follow up rather than press for a commitment.",
+  "sources": [
+    "https://www.ngpvan.com/blog/canvassing-script-example/",
+    "https://callhub.io/sample-canvassing-scripts/",
+    "https://www.runforoffice.org/how-to-run-for-office/talking-to-voters"
+  ],
+  "fits": ["campaign", "home"],
+  "slots": ["{voter}", "{candidate}", "{rival}"],
+  "gates": ["The voter has been marked undecided or leaning."],
+  "weights": [
+    "How well the voter knows each candidate",
+    "Time at the door",
+    "Whether the voter has heard from the rival"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The voter's recorded leaning and any contact from the rival carry it; the answer is stored as the voter's stated reason.",
+  "turns": [
+    {
+      "turn": "voter-names-the-doubt",
+      "what": "The voter says what is holding them back and asks for it in writing.",
+      "pulledBy": "The question was open and the canvasser did not press.",
+      "writesBack": "A recorded concern and a promised follow-up."
+    },
+    {
+      "turn": "voter-closes-the-door",
+      "what": "The voter says nothing more and ends it.",
+      "pulledBy": "The ask felt like pressure.",
+      "writesBack": "A not-persuaded mark; regard dips slightly."
+    }
+  ]
+}

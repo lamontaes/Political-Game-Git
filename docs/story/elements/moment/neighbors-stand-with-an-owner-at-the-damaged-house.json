@@ -1,0 +1,31 @@
+{
+  "id": "neighbors-stand-with-an-owner-at-the-damaged-house",
+  "kind": "moment",
+  "summary": "After a storm a neighbor or volunteer goes with the homeowner to face the damaged house, and the owner thanks them.",
+  "realLife": "After Hurricane Helene flooding, neighbors and strangers showed up on a Tennessee street to help clear homes, and volunteers in Manatee County went door to door to talk with residents.",
+  "sources": [
+    "https://www.npr.org/2024/10/02/g-s1-25995/helene-flooding-newport-tennessee-cleanup",
+    "https://wusf.org/weather/2024-10-02/helene-volunteers-manatee-county-going-door-to-door-just-to-talk"
+  ],
+  "fits": ["home", "journal", "news", "work-community"],
+  "slots": ["{home}", "{neighbor}"],
+  "gates": ["A home is damaged and neighbors are nearby."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a damaged home record and the neighbors who showed up.",
+  "turns": [
+    {
+      "turn": "neighbors-stay",
+      "what": "The neighbors stay and help with the work.",
+      "pulledBy": "The block is close and has time.",
+      "writesBack": "The owner's ties on the block grow."
+    },
+    {
+      "turn": "owner-alone",
+      "what": "No one comes and the owner faces the house alone.",
+      "pulledBy": "The block is scattered or hit as hard.",
+      "writesBack": "The owner turns to an agency."
+    }
+  ]
+}

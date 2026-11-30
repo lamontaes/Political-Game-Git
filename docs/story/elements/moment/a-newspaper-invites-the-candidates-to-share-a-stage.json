@@ -1,0 +1,35 @@
+{
+  "id": "a-newspaper-invites-the-candidates-to-share-a-stage",
+  "kind": "moment",
+  "summary": "A local outlet or league invites every candidate in a race to a forum, and each decides whether to appear.",
+  "realLife": "League of Women Voters chapters and papers host candidate forums and cancel when only one candidate will appear. Reports describe candidates skipping out of discomfort or disinterest.",
+  "sources": [
+    "https://www.idahoednews.org/voices/discomfort-or-disinterest-why-are-candidates-no-shows-at-public-forums/",
+    "https://www.shawlocal.com/news/election/2022/04/24/league-of-women-voters-explains-reasons-behind-no-empty-chair-forum-debate"
+  ],
+  "fits": ["campaign", "news"],
+  "slots": ["{outlet}", "{office}"],
+  "gates": ["Two or more candidates are in the race."],
+  "weights": [
+    "Number of other candidates saying yes",
+    "The date",
+    "The host's reputation"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A forum record, an invitation to each candidate and the candidates' replies carry it.",
+  "turns": [
+    {
+      "turn": "takes-the-stage",
+      "what": "The candidate agrees and appears.",
+      "pulledBy": "Wanting voters to hear them.",
+      "writesBack": "A forum record and a newspaper line."
+    },
+    {
+      "turn": "skips",
+      "what": "The candidate declines and the forum shrinks or is canceled.",
+      "pulledBy": "Discomfort or a tight schedule.",
+      "writesBack": "A no-show note."
+    }
+  ]
+}

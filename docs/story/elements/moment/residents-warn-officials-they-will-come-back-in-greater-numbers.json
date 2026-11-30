@@ -1,0 +1,34 @@
+{
+  "id": "residents-warn-officials-they-will-come-back-in-greater-numbers",
+  "kind": "moment",
+  "summary": "Residents at a public meeting tell an official that if nothing moves on {issue} they will return, with more neighbors.",
+  "realLife": "When complaints go unanswered, residents have returned to later council meetings, and officials have asked them to come back.",
+  "sources": [
+    "https://www.aol.com/articles/years-later-west-jackson-residents-100248886.html",
+    "https://www.yahoo.com/news/kinloch-residents-voice-frustrations-city-041828636.html"
+  ],
+  "fits": ["campaign", "office", "news"],
+  "slots": ["{issue}"],
+  "gates": [
+    "Residents have raised an issue at a public meeting.",
+    "The official has not answered."
+  ],
+  "weights": ["Number of residents", "How long the issue has run"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a record of repeat attendance by residents on one issue.",
+  "turns": [
+    {
+      "turn": "return-larger",
+      "what": "They return with more people.",
+      "pulledBy": "No movement.",
+      "writesBack": "A bigger crowd at the next meeting."
+    },
+    {
+      "turn": "drift-away",
+      "what": "They stop coming.",
+      "pulledBy": "Tired and unheard.",
+      "writesBack": "The issue fades from the record."
+    }
+  ]
+}

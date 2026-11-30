@@ -1,0 +1,31 @@
+{
+  "id": "a-departing-worker-promises-to-visit-the-old-workplace",
+  "kind": "moment",
+  "summary": "On their last day a worker tells coworkers they will come back to see how the place gets on without them.",
+  "realLife": "Retirement and farewell advice invites colleagues to stay in touch, and former employees often keep ties and advise current staff.",
+  "sources": [
+    "https://www.calm.com/blog/retirement-message-for-coworker",
+    "https://intranet.tcaup.umich.edu/knowledge-base/taubman-college-staff-farewell-framework/"
+  ],
+  "fits": ["work-community", "journal"],
+  "slots": ["{employer}"],
+  "gates": ["A worker is leaving."],
+  "weights": ["Tenure", "Closeness to coworkers"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a leaving record that keeps the tie to the old workplace.",
+  "turns": [
+    {
+      "turn": "visits",
+      "what": "They return as promised.",
+      "pulledBy": "Friends who stayed.",
+      "writesBack": "The tie stays warm."
+    },
+    {
+      "turn": "fades",
+      "what": "They never come back.",
+      "pulledBy": "A new job and new circle.",
+      "writesBack": "The tie weakens."
+    }
+  ]
+}

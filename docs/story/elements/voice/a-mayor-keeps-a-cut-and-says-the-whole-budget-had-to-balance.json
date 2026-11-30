@@ -1,0 +1,34 @@
+{
+  "id": "a-mayor-keeps-a-cut-and-says-the-whole-budget-had-to-balance",
+  "kind": "voice",
+  "summary": "A mayor tells a department it hurts but the cut stays, because the budget had to balance somewhere.",
+  "realLife": "Mayors have held firm on particular cuts, such as arts grants, while restoring other items, saying the numbers left no room.",
+  "sources": [
+    "https://www.nbcsandiego.com/news/local/revised-san-diego-budget-spares-december-nights-some-library-hours-but-not-arts/4023419/?amp=1",
+    "https://www.yahoo.com/news/syracuse-common-council-cutting-expenses-002004465.html"
+  ],
+  "fits": ["office", "news"],
+  "slots": ["{cut}", "{line}"],
+  "gates": [
+    "A cut has been challenged.",
+    "The budget is balanced only with the cut."
+  ],
+  "weights": ["Size of the gap", "Who else took a cut"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: the budget's balance figure and the other departments' cuts read when the refusal is worded.",
+  "turns": [
+    {
+      "turn": "holds",
+      "what": "The mayor refuses any restoration.",
+      "pulledBy": "A hard deficit.",
+      "writesBack": "The line stays cut."
+    },
+    {
+      "turn": "gives-ground",
+      "what": "The mayor offers a small piece and a date.",
+      "pulledBy": "A rival coalition on the council.",
+      "writesBack": "A partial restoration in the next amendment."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "a-winner-is-humbled-by-the-trust-voters-gave",
+  "kind": "moment",
+  "summary": "A winner says they are tired and happy and a little afraid of letting the place down.",
+  "realLife": "A re-elected town supervisor wrote that he was truly humbled by the confidence voters placed in him and listed the work ahead. Other local winners use the same words on election night.",
+  "sources": [
+    "https://riverheadlocal.com/2015/11/13/a-letter-of-thanks-to-riverhead-residents-from-supervisor-sean-walter/",
+    "https://www.cbsnews.com/amp/baltimore/news/uncut-maryland-governor-elect-wes-moores-full-acceptance-speech/"
+  ],
+  "fits": ["speeches", "journal", "news", "home"],
+  "slots": ["{place}", "{office}"],
+  "gates": ["The player or a person has just won an election."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: the election result and the promises the winner made.",
+  "turns": [
+    {
+      "turn": "humble",
+      "what": "The winner says the trust feels heavy and names the work.",
+      "pulledBy": "The winner made promises that voters hold them to.",
+      "writesBack": "The promises are read back to them later."
+    },
+    {
+      "turn": "triumphant",
+      "what": "The winner celebrates and says little about doubt.",
+      "pulledBy": "The win was large and expected.",
+      "writesBack": "The winner's tone at the first meeting is bolder."
+    }
+  ]
+}

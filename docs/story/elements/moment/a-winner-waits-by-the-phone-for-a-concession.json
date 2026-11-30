@@ -1,0 +1,36 @@
+{
+  "id": "a-winner-waits-by-the-phone-for-a-concession",
+  "kind": "moment",
+  "summary": "The winner's room waits for {opponent}'s call, which may come late, after the count or not at all.",
+  "realLife": "A private phone call from loser to winner before the public concession is the usual custom but not a rule; in close races the loser may wait for the canvass, and recent reports say the call is no longer a given.",
+  "sources": [
+    "https://newsnetworks.com/the-concession-call-to-an-election-winner-is-no-longer-a-given-309667.html",
+    "https://www.wbur.org/news/2026/11/02/how-the-associated-press-calls-election-winners",
+    "https://suttonsmart.com/run-for-office/concession-call/"
+  ],
+  "fits": ["campaign", "journal", "speeches"],
+  "slots": ["{winner}", "{opponent}", "{place}"],
+  "gates": ["The count favors the winner and the loser has not conceded."],
+  "weights": [
+    "Margin",
+    "Whether a recount is possible",
+    "Opponent's temperament"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The count records, the margin and the opponent's recorded behavior carry it.",
+  "turns": [
+    {
+      "turn": "call-comes",
+      "what": "The opponent calls and concedes.",
+      "pulledBy": "A clear margin and a gracious loser.",
+      "writesBack": "A concession record and a short speech from the winner."
+    },
+    {
+      "turn": "no-call",
+      "what": "No call comes and the winner speaks anyway.",
+      "pulledBy": "A close margin or a bitter loser.",
+      "writesBack": "No concession record; the paper notes it."
+    }
+  ]
+}

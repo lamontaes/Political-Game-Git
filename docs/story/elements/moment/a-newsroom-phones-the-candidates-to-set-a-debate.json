@@ -1,0 +1,32 @@
+{
+  "id": "a-newsroom-phones-the-candidates-to-set-a-debate",
+  "kind": "moment",
+  "summary": "A local paper's editor contacts each candidate to offer a debate and fit a date to the candidates' calendars.",
+  "realLife": "Local newspapers invited mayoral and selectman candidates to papers' own debates and took reader questions in advance; one outlet offered to host a debate any night both candidates were free.",
+  "sources": [
+    "https://theobserver.com/2023/09/11/mayoral-candidates-invited-to-observer-sponsored-debate",
+    "https://naugatuck.patch.com/groups/politics-and-elections/p/mayoral-debate-at-city-hill-middle-school-wont-happen",
+    "https://www.newtownbee.com/?p=109108"
+  ],
+  "fits": ["campaign", "news"],
+  "slots": ["{the newsroom}", "{the date}"],
+  "gates": ["A race has two or more candidates and a local outlet."],
+  "weights": ["Outlet's reach", "Candidate's standing", "Calendar conflicts"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The press desk's outlet record and the race's candidate list carry it; a debate invite is a campaign record.",
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "The candidate declines and the paper runs questionnaires instead.",
+      "pulledBy": "A front-runner who gains little.",
+      "writesBack": "A decline on the record; the outlet prints answers."
+    },
+    {
+      "turn": "partial",
+      "what": "Both agree in principle and the date falls through.",
+      "pulledBy": "A scheduling conflict.",
+      "writesBack": "A tentative note, no event."
+    }
+  ]
+}

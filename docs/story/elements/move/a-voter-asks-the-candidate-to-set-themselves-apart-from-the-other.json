@@ -1,0 +1,36 @@
+{
+  "id": "a-voter-asks-the-candidate-to-set-themselves-apart-from-the-other",
+  "kind": "move",
+  "summary": "A voter asks a candidate why they should pick them over {rival} and what they would do that {rival} would not.",
+  "realLife": "Voters at doors and forums ask candidates to separate themselves from the other name on the ballot, and canvassing guides tell volunteers to tie the candidate's record to what the voter said they care about.",
+  "sources": [
+    "https://callhub.io/sample-canvassing-scripts/",
+    "https://www.runforoffice.org/how-to-run-for-office/talking-to-voters",
+    "https://www.ngpvan.com/blog/canvassing-script-example/"
+  ],
+  "fits": ["campaign", "home", "speeches"],
+  "slots": ["{voter}", "{candidate}", "{rival}"],
+  "gates": ["Two candidates are on the ballot and the voter has not chosen."],
+  "weights": [
+    "Candidate's recorded stands against the rival's",
+    "Voter's stated priority",
+    "Candidate's directness"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The candidates' stand records and the voter's issue weights carry it; the contrast stated is read from those records.",
+  "turns": [
+    {
+      "turn": "contrast-lands",
+      "what": "The candidate names one thing they would do differently and ties it to the voter's concern.",
+      "pulledBy": "The stand record backs it.",
+      "writesBack": "The voter's leaning moves toward the candidate with a stated reason."
+    },
+    {
+      "turn": "contrast-is-generic",
+      "what": "The candidate answers with something both would say.",
+      "pulledBy": "No clear difference on the voter's issue.",
+      "writesBack": "The voter stays undecided."
+    }
+  ]
+}

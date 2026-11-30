@@ -1,0 +1,35 @@
+{
+  "id": "dogs-bark-behind-doors-before-anyone-answers",
+  "kind": "detail",
+  "summary": "A dog starts up behind the door before the resident reaches it, and the canvasser waits to see if the door opens.",
+  "realLife": "A Phoenix canvassing feature said dogs barked behind many doors that never opened, and one dog disrupted a visit. Canvass safety guides tell volunteers to stay back from the door, and postal safety guidance warns about dogs loose at the door.",
+  "sources": [
+    "Yahoo News, Canvassers descend on Phoenix for one last push: what it is like on both sides of the door: https://www.yahoo.com/news/canvassers-descend-phoenix-one-last-200537117.html",
+    "https://about.usps.com/postal-bulletin/2024/pb22651/html/cover.htm",
+    "https://lb2.local.gov.uk/node/8272486"
+  ],
+  "fits": ["campaign", "journal"],
+  "slots": ["{the resident}", "{the dog}"],
+  "gates": ["The canvasser is at a household with a pet on record."],
+  "weights": [
+    "Pet in the household record",
+    "How long the resident takes to reach the door"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a household pet record read by the door scene; the existing household record carries a pet for some homes.",
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "The dog is quiet and the door opens at the first knock.",
+      "pulledBy": "No pet, or an old dog.",
+      "writesBack": "A plain answered door."
+    },
+    {
+      "turn": "another-way",
+      "what": "The dog keeps the door shut and the canvasser leaves a flyer and moves on.",
+      "pulledBy": "A loud, loose dog and a resident who does not come.",
+      "writesBack": "A no-answer entry on the walk list."
+    }
+  ]
+}

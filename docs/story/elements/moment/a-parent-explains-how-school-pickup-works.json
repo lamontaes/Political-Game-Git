@@ -1,0 +1,34 @@
+{
+  "id": "a-parent-explains-how-school-pickup-works",
+  "kind": "moment",
+  "summary": "A parent explains how the school's pickup line runs, or says they cannot because the kids take the bus.",
+  "realLife": "Schools publish car-line procedures: signs or numbers in the window, staff calling names, lanes that open at a set time. Districts say the line runs slower in the first weeks of the school year.",
+  "sources": [
+    "https://www.bcbe.org/cms/lib/AL01901374/Centricity/Domain/7929/Car%20Line%20Procedures.pdf",
+    "https://www.wcpss.net/Page/24302"
+  ],
+  "fits": ["home", "work-community"],
+  "slots": ["{school}", "{parent}"],
+  "gates": ["A school has an afternoon pickup."],
+  "weights": [
+    "Whether the parent's children use the line",
+    "How long the parent has known the school"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A parent's household record, a child's school enrollment and the school's pickup routine carry it.",
+  "turns": [
+    {
+      "turn": "explains-the-line",
+      "what": "The parent lays out the steps in a few sentences.",
+      "pulledBy": "Experience with the line.",
+      "writesBack": "A helpful-neighbor note."
+    },
+    {
+      "turn": "rides-the-bus",
+      "what": "The parent says their kids ride the bus and cannot help.",
+      "pulledBy": "A bus route.",
+      "writesBack": "No tie change."
+    }
+  ]
+}

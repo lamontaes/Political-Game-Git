@@ -1,0 +1,31 @@
+{
+  "id": "a-new-hire-says-what-they-know-and-learns-the-place-first",
+  "kind": "voice",
+  "summary": "On the first day a new hire answers what experience they bring and says they will watch before changing anything.",
+  "realLife": "Career advice for a first week says to spend the first days listening and observing how decisions are made before proposing changes, and to tie your background to the role without claiming more than you have.",
+  "sources": [
+    "https://www.weforum.org/stories/jobs-and-the-future-of-work/why-you-should-listen-more-than-talk-in-your-new-job/",
+    "https://www.weforum.org/stories/jobs-and-the-future-of-work/heres-how-to-make-a-good-impression-at-your-new-job"
+  ],
+  "fits": ["work-community"],
+  "slots": ["{position}", "{workplace}"],
+  "gates": ["It is the first days in a job."],
+  "weights": ["Prior jobs", "Confidence", "The manager's welcome"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The new job record, prior jobs on the person's work history and traits carry it.",
+  "turns": [
+    {
+      "turn": "confident-about-the-basics",
+      "what": "The new hire says the basics are already familiar.",
+      "pulledBy": "Related past work.",
+      "writesBack": "A trust note from the coworker."
+    },
+    {
+      "turn": "admits-the-gap",
+      "what": "The new hire says they have not done this exact job.",
+      "pulledBy": "A different past trade.",
+      "writesBack": "A request for a longer walk-through."
+    }
+  ]
+}

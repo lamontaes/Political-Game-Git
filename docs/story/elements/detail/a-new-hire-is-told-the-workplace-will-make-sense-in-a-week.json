@@ -1,0 +1,31 @@
+{
+  "id": "a-new-hire-is-told-the-workplace-will-make-sense-in-a-week",
+  "kind": "detail",
+  "summary": "A new hire on the first day is told they will learn the ropes and the place will make sense soon.",
+  "realLife": "New-hire guides call the first week overwhelming and tell new employees to take notes, ask questions and settle in over time.",
+  "sources": [
+    "https://mn.gov/mmb/leadership-learning-hub/leading-others/onboarding-others/",
+    "https://corporatetraining.usf.edu/blog/tips-for-starting-a-new-job"
+  ],
+  "fits": ["work-community", "journal"],
+  "slots": ["{workplace}"],
+  "gates": ["A new hire is on day one."],
+  "weights": ["Job complexity", "Buddy support"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a start-date record read at the end of the first week.",
+  "turns": [
+    {
+      "turn": "clicks",
+      "what": "The place makes sense by the end of the week.",
+      "pulledBy": "A good buddy.",
+      "writesBack": "The new hire records a settled week."
+    },
+    {
+      "turn": "still-lost",
+      "what": "The new hire is still lost after a week.",
+      "pulledBy": "A sink-or-swim place.",
+      "writesBack": "The worker leans on a friend."
+    }
+  ]
+}
