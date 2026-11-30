@@ -1379,7 +1379,6 @@
       "author": "the campaigning writer",
       "date": "2026-11-24",
       "elements": [
-        "the-campaign-keeps-a-list-of-who-it-asked-and-who-has-not-answered",
         "an-official-says-yes-to-an-endorsement-and-the-name-goes-on-the-mailer"
       ]
     },
@@ -1426,10 +1425,7 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "elements": [
-        "the-campaign-keeps-a-list-of-who-it-asked-and-who-has-not-answered"
-      ]
+      "date": "2026-11-24"
     },
     {
       "key": "campaign-standing.volunteer-asked.name-is-still-thinking-over-your-ask-for-help",
@@ -1450,10 +1446,7 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "elements": [
-        "the-campaign-keeps-a-list-of-who-it-asked-and-who-has-not-answered"
-      ]
+      "date": "2026-11-24"
     },
     {
       "key": "campaign-standing.endorse-asked.you-asked-name-for-an-endorsement-no-answer-yet",
@@ -1474,10 +1467,7 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "elements": [
-        "the-campaign-keeps-a-list-of-who-it-asked-and-who-has-not-answered"
-      ]
+      "date": "2026-11-24"
     },
     {
       "key": "campaign-standing.endorse-asked.name-is-still-thinking-over-your-ask-for-an-endorsement",
@@ -1498,10 +1488,7 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "elements": [
-        "the-campaign-keeps-a-list-of-who-it-asked-and-who-has-not-answered"
-      ]
+      "date": "2026-11-24"
     }
   ]
 }

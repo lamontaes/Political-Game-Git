@@ -36511,10 +36511,7 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": [
-        "supporters-and-opponents-each-give-their-reason-at-the-vote"
-      ]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-answer-agree.i-d-tell-the-same-thing-myself",
@@ -36586,10 +36583,7 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": [
-        "supporters-and-opponents-each-give-their-reason-at-the-vote"
-      ]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-answer-disagree.i-d-ask-not-to-honestly",
@@ -37093,10 +37087,7 @@
       "origin": "authored",
       "author": "the talk at home writer",
       "date": "2026-11-24",
-      "bearing": "calm",
-      "elements": [
-        "supporters-and-opponents-each-give-their-reason-at-the-vote"
-      ]
+      "bearing": "calm"
     },
     {
       "key": "conversation.own-view-say-core.side-against-since-you-ask-i-think-reason-against",
@@ -37141,10 +37132,7 @@
       "origin": "authored",
       "author": "the talk at home writer",
       "date": "2026-11-24",
-      "bearing": "calm",
-      "elements": [
-        "supporters-and-opponents-each-give-their-reason-at-the-vote"
-      ]
+      "bearing": "calm"
     }
   ]
 }
