@@ -1,3 +1,4 @@
+import type { PersonId } from "../../../src/core2/types";
 import { describe, expect, it } from "vitest";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
@@ -46,7 +47,10 @@ describe("a filing counter whose office is a rule names no county the game canno
           const said = [...visit.intro, ...visit.visit.lines]
             .map((line) => line.text)
             .join(" ");
-          expect(said).toContain("with the board of elections");
+          // The clerk is named, at the board of elections: the narration says "<name>, the head of the board of elections".
+          const keeper = core.people.get(clerk!.personId as PersonId)!;
+          expect(said).toContain(`${keeper.givenName} ${keeper.familyName}`);
+          expect(said).toMatch(/board of elections/);
           expect(said).not.toContain("most populous");
           expect(said).not.toMatch(/County/);
           // The state races at the same town: the game holds no district-to-county
