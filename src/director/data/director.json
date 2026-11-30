@@ -867,10 +867,10 @@
       "estimatedFrom": "Holmes and Rahe (1967), no matching item; spread 0.05 to 0.28"
     },
     "directorDeepCutShare": {
-      "value": 0.2,
-      "tag": "TUNABLE",
-      "citation": "The share of a budget line that a cut takes before the department head's visit counts in full: a sliver of a line is a smaller moment and a deep cut a whole one, on a sliding scale, never a dollar gate (CTO, Nov 29, on #10377). Checked by the share printed at three drawn places and the scene staging for the deep cuts.",
-      "spread": [0.1, 0.4]
+      "value": 0.03,
+      "tag": "ESTIMATED",
+      "citation": "The share of a budget line that a cut takes before the department head's visit counts in full: a sliver of a line is a smaller moment and a deep cut a whole one, on a sliding scale, never a dollar gate (CTO, Nov 29, on #10377). Sized from the cuts the played worlds make: at Springville, Utah (seed cutA) the cuts a town government adopted took 0.07% to 3.2% of their lines, so 3% of a line is a deep cut there.",
+      "estimatedFrom": "The shares of the local cuts printed at three drawn places (Springville, Utah, seed cutA; Pollocksville and Boonville, North Carolina, seeds cut29 and cutC); spread 0.01 to 0.1"
     },
     "directorOfficeActImpact": {
       "value": 0.15,
