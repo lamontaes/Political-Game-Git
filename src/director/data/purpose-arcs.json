@@ -4063,7 +4063,7 @@
     },
     "study-reported": {
       "state": "tell",
-      "replies": ["agree", "disagree", "ask", "deflect"],
+      "replies": ["agree", "disagree", "ask"],
       "follow": {
         "agree": ["thank"],
         "disagree": ["press"],

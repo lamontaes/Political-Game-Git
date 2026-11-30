@@ -12231,7 +12231,7 @@
       "key": "scene-talk.state-tell.the-committee-on-found-for-it-we-reported-that-to-the-and-i-wanted-you-to-h",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "The committee on {bill} recommended passing it. We reported that to the {body}, and I wanted you to hear it from me.",
+      "text": "The committee on {bill} found for it. We reported that to the {body}, and I wanted you to hear it from me.",
       "uses": [
         {
           "subject": "scene",
@@ -12260,7 +12260,7 @@
       "key": "scene-talk.state-tell.the-committee-on-found-against-it-i-told-the-so-and-i-wanted-you-to-hear-it",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "The committee on {bill} recommended against it. I told the {body} so, and I wanted you to hear it from me first.",
+      "text": "The committee on {bill} found against it. I told the {body} so, and I wanted you to hear it from me first.",
       "uses": [
         {
           "subject": "scene",
@@ -64909,14 +64909,6 @@
           "purpose": "no-diploma-home",
           "key": "no-diploma",
           "requiresFacts": ["school", "school-short"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "deflect",
-          "role": "asked",
-          "purpose": "study-reported",
-          "key": "colleague-word"
         }
       ],
       "bearing": "guarded",
@@ -68750,14 +68742,6 @@
           "role": "asked",
           "purpose": "invite-interview",
           "key": "favor-asked"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "deflect",
-          "role": "asked",
-          "purpose": "study-reported",
-          "key": "colleague-word"
         }
       ],
       "bearing": "guarded",
@@ -92596,6 +92580,63 @@
       },
       "elements": ["students-and-staff-plead-for-programs-at-the-microphone"],
       "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.state-tell.the-committee-on-recommended-passing-it-we-reported-that-to-the-and-i-wanted-you-to-hear-it",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "The committee on {bill} recommended passing it. We reported that to the {body}, and I wanted you to hear it from me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "study-reported",
+          "key": "colleague-word",
+          "requiresFacts": ["finding-for", "bill", "body"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (study committee opener)",
+      "date": "2026-11-30",
+      "tag": {
+        "move": "tell",
+        "key": "colleague-word"
+      },
+      "elements": [
+        "a-committee-unanimously-recommends-a-bill-and-it-gets-its-first-reading"
+      ]
+    },
+    {
+      "key": "scene-talk.state-tell.the-committee-on-recommended-against-it-i-told-the-so-and-i-wanted-you-to-hear-it",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "The committee on {bill} recommended against it. I told the {body} so, and I wanted you to hear it from me first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "study-reported",
+          "key": "colleague-word",
+          "requiresFacts": ["finding-against", "bill", "body"]
+        }
+      ],
+      "bearing": "plain",
+      "origin": "authored",
+      "author": "Story (study committee opener)",
+      "date": "2026-11-30",
+      "tag": {
+        "move": "tell",
+        "key": "colleague-word"
+      },
+      "elements": [
+        "committee-votes-against-and-the-bill-still-goes-to-the-full-body-with-the-no",
+        "a-committee-recommends-shelving-the-bill-and-the-full-house-can-still-overturn-it"
+      ]
     }
   ]
 }

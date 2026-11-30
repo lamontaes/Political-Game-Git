@@ -5081,7 +5081,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["agree", "disagree", "ask", "deflect"],
+          "moves": ["agree", "disagree", "ask"],
           "wants": ["engage"],
           "bearing": "calm"
         }

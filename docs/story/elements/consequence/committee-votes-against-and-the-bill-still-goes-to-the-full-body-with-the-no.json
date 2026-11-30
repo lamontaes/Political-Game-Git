@@ -1,0 +1,36 @@
+{
+  "id": "committee-votes-against-and-the-bill-still-goes-to-the-full-body-with-the-no",
+  "kind": "consequence",
+  "summary": "A committee at {place} votes not to recommend {bill}, and the bill still goes to the full {body} with the committee's recommendation against it attached.",
+  "realLife": "An Indianapolis council committee voted not to recommend a downtown sit-lie ordinance after a long public hearing. The author said afterward he expected a fierce reaction. The ordinance still went to the full council with the committee's recommendation against it.",
+  "sources": [
+    "https://www.wfyi.org/news/articles/council-committee-votes-no-on-sit-lie-ordinance"
+  ],
+  "fits": ["office", "news", "journal", "campaign"],
+  "slots": ["{place}", "{bill}", "{body}", "{sponsor}"],
+  "gates": [
+    "The committee record holds a vote not to recommend the bill.",
+    "The bill has not yet had its full-body vote."
+  ],
+  "weights": [
+    "How strongly the sponsor pressed the bill.",
+    "How many members of the full body sit on the committee."
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a committee recommendation record (for, against, or none) attached to the bill, read by the floor vote and the sponsor's talk.",
+  "turns": [
+    {
+      "turn": "floor-follows-the-no",
+      "what": "The full body takes the recommendation against and votes the bill down.",
+      "pulledBy": "Most members trust the committee's hearing and the crowd that spoke against it.",
+      "writesBack": "The bill fails on the floor; the sponsor's stance record is marked as defeated."
+    },
+    {
+      "turn": "floor-overrides-the-no",
+      "what": "The full body passes the bill despite the committee's recommendation against it.",
+      "pulledBy": "The sponsor lines up enough votes outside the committee before the floor meets.",
+      "writesBack": "The bill passes with a recorded committee objection; the committee chair's standing with the sponsor cools."
+    }
+  ]
+}

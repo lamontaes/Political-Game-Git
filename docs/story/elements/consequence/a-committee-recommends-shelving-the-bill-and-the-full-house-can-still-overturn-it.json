@@ -1,0 +1,38 @@
+{
+  "id": "a-committee-recommends-shelving-the-bill-and-the-full-house-can-still-overturn-it",
+  "kind": "consequence",
+  "summary": "A committee at {place} recommends sending {bill} to interim study, which would shelve it, and the full {body} can still overturn that recommendation by its own vote.",
+  "realLife": "In New Hampshire, a House committee voted 14-12 to recommend interim study for a school-choice bill, effectively shelving it. The chair, who led the majority, said the cost shifted onto local property taxpayers. The full House could still reverse the recommendation, as it had done earlier on a marijuana bill.",
+  "sources": [
+    "https://www.nhpr.org/nh-news/2018-04-25/in-blow-to-school-choice-advocates-n-h-house-panel-wants-to-study-sb-193",
+    "https://www.nhpr.org/nh-news/2018-03-12/n-h-house-panel-wants-pot-legalization-bill-shelved"
+  ],
+  "fits": ["office", "news", "journal", "campaign"],
+  "slots": ["{place}", "{bill}", "{body}", "{chair}"],
+  "gates": [
+    "The committee record holds a recommendation to shelve or study the bill rather than pass it.",
+    "The full body has not yet voted on the recommendation."
+  ],
+  "weights": [
+    "How close the committee's vote was.",
+    "Whether the bill's backers count enough votes on the floor.",
+    "How much the chair's stated reason is about money."
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a committee recommendation record with its vote split and the floor's power to overturn it.",
+  "turns": [
+    {
+      "turn": "recommendation-stands",
+      "what": "The full body accepts the recommendation and the bill is shelved for the year.",
+      "pulledBy": "The committee's vote was lopsided or its cost reason holds with members.",
+      "writesBack": "The bill is marked studied and set aside; backers' views of the chair cool."
+    },
+    {
+      "turn": "floor-reverses-it",
+      "what": "The full body votes to overturn the committee and takes up the bill.",
+      "pulledBy": "The bill's backers and leadership line up a floor majority.",
+      "writesBack": "The bill moves to a floor vote with a committee objection on record."
+    }
+  ]
+}
