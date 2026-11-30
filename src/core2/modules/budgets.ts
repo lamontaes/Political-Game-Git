@@ -2114,6 +2114,8 @@ function adoptYear(
           level: gov.level,
           line,
           deltaMinor: String(delta),
+          // The cut's share of the line it came from, which the director weighs the department head's visit by.
+          ...cutShareFact(budget.spendingMinor[line], delta),
           ...executiveFact(api, gov, delta),
           measureId: `budget:${gov.id}:${fy}`,
         },
@@ -2128,6 +2130,16 @@ function adoptYear(
     sourceRecordIds: [gov.id],
   });
   scheduleBudgetHearing(api, gov, fy + 1, api.state.date);
+}
+
+/** The share of a line a cut took, 0 to 1 (the line as adopted, after the cut, and the cut): none for a raise. */
+function cutShareFact(
+  adoptedMinor: number | undefined,
+  delta: number,
+): { share?: string } {
+  if (delta >= 0 || adoptedMinor === undefined) return {};
+  const cut = -delta;
+  return { share: String(cut / (adoptedMinor + cut)) };
 }
 
 /** The government account a law row's jurisdiction pays into. */

@@ -1062,8 +1062,11 @@ export function createDirector(
         // A share of it the event's own fact gives, on a sliding scale.
         if (rule.scaleFact) {
           const share = Number(row.event.facts?.[rule.scaleFact]);
+          const full = rule.scaleFullParameter
+            ? param(rule.scaleFullParameter)
+            : one;
           raw *= Number.isFinite(share)
-            ? Math.max(zero, Math.min(one, share))
+            ? Math.max(zero, Math.min(one, share / full))
             : zero;
         }
         if (

@@ -866,6 +866,12 @@
       "citation": "A resident standing up to speak at a public meeting before a vote. No Social Readjustment Rating Scale item covers it (Holmes and Rahe 1967); sized like an officeholder's act (0.15), below filing to run (0.28), so it reaches the speaker's journal and can become a hearing scene without interrupting play (interrupt line 0.5). Checked by the comment appearing as a hearing scene in a played year.",
       "estimatedFrom": "Holmes and Rahe (1967), no matching item; spread 0.05 to 0.28"
     },
+    "directorDeepCutShare": {
+      "value": 0.2,
+      "tag": "TUNABLE",
+      "citation": "The share of a budget line that a cut takes before the department head's visit counts in full: a sliver of a line is a smaller moment and a deep cut a whole one, on a sliding scale, never a dollar gate (CTO, Nov 29, on #10377). Checked by the share printed at three drawn places and the scene staging for the deep cuts.",
+      "spread": [0.1, 0.4]
+    },
     "directorOfficeActImpact": {
       "value": 0.15,
       "tag": "ESTIMATED",
@@ -1487,7 +1493,9 @@
     {
       "eventKind": "budget-line-changed",
       "channel": "cause",
-      "impactParameter": "directorOfficeActImpact"
+      "impactParameter": "directorOfficeActImpact",
+      "scaleFact": "share",
+      "scaleFullParameter": "directorDeepCutShare"
     },
     {
       "eventKind": "interview-invited",
