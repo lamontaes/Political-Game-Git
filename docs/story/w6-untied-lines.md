@@ -111,13 +111,7 @@ Story, Nov 30. Train 4's lines whose ties the strict planted-row reader failed. 
 
 **Greetings, acknowledgments and fragments left untied (96):**
 
-- campaign-standing/campaign-standing.endorse-asked.name-is-still-thinking-over-your-ask-for-an-endorsement
-- campaign-standing/campaign-standing.endorse-asked.you-asked-name-for-an-endorsement-no-answer-yet
-- campaign-standing/campaign-standing.endorse-yes.name-agreed-to-endorse-you
-- campaign-standing/campaign-standing.volunteer-asked.name-is-still-thinking-over-your-ask-for-help
-- campaign-standing/campaign-standing.volunteer-asked.you-asked-name-to-volunteer-no-answer-yet
 - campaign-standing/campaign-standing.volunteer-yes.name-said-yes-and-will-give-you-time
-- campaign-standing/campaign-standing.volunteer-yes.name-signed-on-to-volunteer
 - scene-talk/scene-talk.close-accept.come-back-and-see-us-at-we-ll-keep-the-door-open
 - scene-talk/scene-talk.close-press.find-me-when-the-shift-at-is-quiet
 - scene-talk/scene-talk.close-promise.i-ll-show-up

@@ -1332,7 +1332,10 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": [
+        "a-volunteer-who-signs-up-is-counted-but-plans-assume-some-will-not-come"
+      ]
     },
     {
       "key": "campaign-standing.volunteer-yes.name-said-yes-and-will-give-you-time",
@@ -1374,7 +1377,11 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": [
+        "the-campaign-keeps-a-list-of-who-it-asked-and-who-has-not-answered",
+        "an-official-says-yes-to-an-endorsement-and-the-name-goes-on-the-mailer"
+      ]
     },
     {
       "key": "campaign-standing.endorse-yes.name-said-yes-your-name-will-carry-theirs",
@@ -1419,7 +1426,10 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": [
+        "the-campaign-keeps-a-list-of-who-it-asked-and-who-has-not-answered"
+      ]
     },
     {
       "key": "campaign-standing.volunteer-asked.name-is-still-thinking-over-your-ask-for-help",
@@ -1440,7 +1450,10 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": [
+        "the-campaign-keeps-a-list-of-who-it-asked-and-who-has-not-answered"
+      ]
     },
     {
       "key": "campaign-standing.endorse-asked.you-asked-name-for-an-endorsement-no-answer-yet",
@@ -1461,7 +1474,10 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": [
+        "the-campaign-keeps-a-list-of-who-it-asked-and-who-has-not-answered"
+      ]
     },
     {
       "key": "campaign-standing.endorse-asked.name-is-still-thinking-over-your-ask-for-an-endorsement",
@@ -1482,7 +1498,10 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "elements": [
+        "the-campaign-keeps-a-list-of-who-it-asked-and-who-has-not-answered"
+      ]
     }
   ]
 }
