@@ -541,8 +541,7 @@
         "of": "here-say",
         "part": "core",
         "required": true
-      },
-      "elements": ["friendship-began-on-the-job"]
+      }
     },
     {
       "key": "conversation.here-say-core.im-their-name-we-havent-sat-down-before",
@@ -568,8 +567,7 @@
         "of": "here-say",
         "part": "core",
         "required": true
-      },
-      "elements": ["friendship-began-on-the-job"]
+      }
     },
     {
       "key": "conversation.here-answer-name.im-self-i-know-your-name",
@@ -1715,8 +1713,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "Words builder S3 (Words lead's ruling of Nov 14, 22:50Z: how a relative says how someone died)",
-      "date": "2026-11-15",
-      "elements": ["pattern-a37-the-seat-and-the-funeral"]
+      "date": "2026-11-15"
     },
     {
       "key": "conversation.death-news-back-core.somebody-shot-her",
@@ -1765,8 +1762,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Words builder S3 (Words lead's ruling of Nov 14, 22:50Z: how a relative says how someone died)",
-      "date": "2026-11-15",
-      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
+      "date": "2026-11-15"
     },
     {
       "key": "conversation.death-news-back-core.she-had-illness-i-thought-you-knew",
@@ -1960,8 +1956,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "Words builder S3 (Words lead's ruling of Nov 14, 22:50Z: how a relative says how someone died)",
-      "date": "2026-11-15",
-      "elements": ["pattern-a37-the-seat-and-the-funeral"]
+      "date": "2026-11-15"
     },
     {
       "key": "conversation.death-news-back-core.somebody-shot-them",
@@ -2010,8 +2005,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Words builder S3 (Words lead's ruling of Nov 14, 22:50Z: how a relative says how someone died)",
-      "date": "2026-11-15",
-      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
+      "date": "2026-11-15"
     },
     {
       "key": "conversation.death-news-back-core.they-had-illness-i-thought-you-knew",
@@ -3437,8 +3431,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18",
-      "elements": ["address-leaves-the-details-for-the-budget-week-after"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.address-point-core-unsure.i-can-t-say-where-i-land-decider-has-to-show-me",
@@ -3508,10 +3501,7 @@
       "origin": "authored",
       "author": "Story lead (Fable)",
       "date": "2026-11-18",
-      "elements": [
-        "address-leaves-the-details-for-the-budget-week-after",
-        "lawmaker-says-the-budget-matters-more-than-the-speech"
-      ]
+      "elements": ["lawmaker-says-the-budget-matters-more-than-the-speech"]
     },
     {
       "key": "conversation.address-point-core-unsure.i-don-t-know-yet-let-s-see-what-decider-does",
@@ -3535,10 +3525,7 @@
       "origin": "authored",
       "author": "Story lead (Fable)",
       "date": "2026-11-18",
-      "elements": [
-        "address-leaves-the-details-for-the-budget-week-after",
-        "lawmaker-says-the-budget-matters-more-than-the-speech"
-      ]
+      "elements": ["lawmaker-says-the-budget-matters-more-than-the-speech"]
     },
     {
       "key": "conversation.address-point-core-unsure.part-of-me-likes-it-the-rest-doesn-t-trust-president-object",
@@ -3562,7 +3549,7 @@
       "origin": "authored",
       "author": "Story lead (Fable)",
       "date": "2026-11-18",
-      "elements": ["other-party-welcomes-parts-and-names-what-is-missing"]
+      "elements": ["pattern-a47-the-first-word-on-the-address"]
     },
     {
       "key": "conversation.address-point-core-year-with.that-s-true-around-here-whatever-else-president-said",
@@ -3706,11 +3693,7 @@
       "bearing": "braced",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18",
-      "elements": [
-        "county-executive-answers-the-address-with-a-home-deficit",
-        "members-bring-a-guest-to-answer-the-address"
-      ]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.address-point-core-year-against.not-in-place-it-isn-t",
@@ -3734,11 +3717,7 @@
       "bearing": "braced",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18",
-      "elements": [
-        "county-executive-answers-the-address-with-a-home-deficit",
-        "members-bring-a-guest-to-answer-the-address"
-      ]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.address-point-core-year-against.president-can-say-that-i-don-t-see-it",
@@ -3786,8 +3765,7 @@
       "bearing": "braced",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18",
-      "elements": ["county-executive-answers-the-address-with-a-home-deficit"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.address-point-core-year-against.president-should-come-see-place-before-saying-that",
@@ -3812,10 +3790,7 @@
       "origin": "authored",
       "author": "Story lead (Fable)",
       "date": "2026-11-18",
-      "elements": [
-        "county-executive-answers-the-address-with-a-home-deficit",
-        "members-bring-a-guest-to-answer-the-address"
-      ]
+      "elements": ["pattern-a47-the-first-word-on-the-address"]
     },
     {
       "key": "conversation.address-point-core-year-unsure.maybe-i-can-t-say-i-ve-noticed-it-in-place-either-way",
@@ -3935,8 +3910,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.address-point-reason-work.since-employer-let-me-go-i-listen-to-that-part",
@@ -4335,8 +4309,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18",
-      "elements": ["address-leaves-the-details-for-the-budget-week-after"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.address-point-closer.they-all-say-something-we-ll-see",
@@ -4601,8 +4574,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18",
-      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.address-point-closer.you-can-tell-me-i-m-wrong",
@@ -4719,8 +4691,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.address-point-answer-agree.same-name-i-can-t-tell-yet",
@@ -4739,8 +4710,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.address-point-answer-agree.fair-enough-name-i-m-not-sure-either",
@@ -4929,11 +4899,7 @@
       "bearing": "curious",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18",
-      "elements": [
-        "county-executive-answers-the-address-with-a-home-deficit",
-        "members-bring-a-guest-to-answer-the-address"
-      ]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.address-point-answer-here.does-any-of-that-reach-place",
@@ -5176,10 +5142,7 @@
       "origin": "authored",
       "author": "Story lead (Fable)",
       "date": "2026-11-18",
-      "elements": [
-        "agreed-to-disagree-until-the-visit-blew-up",
-        "parents-split-on-party-argue-at-supper"
-      ]
+      "elements": ["parents-split-on-party-argue-at-supper"]
     },
     {
       "key": "conversation.address-point-back-disagree.maybe-you-re-right-you-it-s-how-it-looks-from-here",
@@ -5275,8 +5238,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18",
-      "elements": ["members-bring-a-guest-to-answer-the-address"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.address-point-back-here.it-s-already-the-law-in-state-nothing-changes-here",
@@ -5540,8 +5502,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.address-point-back-instead.ask-me-again-once-decider-has-voted",
@@ -5566,10 +5527,7 @@
       "origin": "authored",
       "author": "Story lead (Fable)",
       "date": "2026-11-18",
-      "elements": [
-        "address-leaves-the-details-for-the-budget-week-after",
-        "lawmaker-says-the-budget-matters-more-than-the-speech"
-      ]
+      "elements": ["lawmaker-says-the-budget-matters-more-than-the-speech"]
     },
     {
       "key": "conversation.address-point-back-core.then-let-s-hope-decider-lets-it-die",
@@ -5711,8 +5669,7 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18",
-      "elements": ["a-new-radio-gathers-the-family-for-the-address"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.address-ask-seen.did-you-watch-the-president-when",
@@ -5749,8 +5706,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18",
-      "elements": ["a-new-radio-gathers-the-family-for-the-address"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.address-answer-plain.i-watched-when",
@@ -6590,8 +6546,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.news-answer-opinion.i-don-t-know-enough-about-about-yet",
@@ -6610,8 +6565,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.news-answer-opinion.i-m-still-on-the-fence-about-about",
@@ -6630,8 +6584,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.news-answer-opinion.i-haven-t-thought-much-about-about",
@@ -6917,8 +6870,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["a-corporate-tax-headline-follows-a-household-tax-bill"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.news-ask-core.the-news-covered-about-ran-it-worries-me",
@@ -6937,8 +6889,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["a-corporate-tax-headline-follows-a-household-tax-bill"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.news-ask-core.they-covered-about-ran-i-think-it-s-a-mistake",
@@ -7492,8 +7443,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.news-back-core.i-don-t-know-yet-i-only-heard-when",
@@ -7529,8 +7479,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.news-back-core.no-rush-i-only-heard-when-myself",
@@ -7695,8 +7644,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["trace-a-hearing-aid-form-letter-to-its-sponsor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.news-back-core.the-story-didn-t-say-who-it-ran-ran",
@@ -8221,8 +8169,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.news-back-core.i-don-t-know-yet-it-only-ran-ran",
@@ -8240,8 +8187,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.news-back-core.could-be-i-haven-t-decided-and-it-ran-ran",
@@ -8259,8 +8205,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.news-back-core.no-rush-it-only-ran-ran",
@@ -13162,10 +13107,7 @@
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
       "date": "2026-11-18",
-      "elements": [
-        "town-hall-story-from-the-event",
-        "a-member-calls-a-town-hall-after-a-zoning-vote"
-      ]
+      "elements": ["town-hall-story-from-the-event"]
     },
     {
       "key": "conversation.government-news-say-core.the-town-hall-when-kept-coming-back-to-about",
@@ -13509,8 +13451,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-say-closer.i-could-go-either-way-on-about",
@@ -13530,8 +13471,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-say-closer.i-haven-t-settled-on-about-yet",
@@ -13551,8 +13491,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-say-closer.i-m-glad-body-went-through-with-it",
@@ -13571,8 +13510,7 @@
       "bearing": "glad",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["board-member-voted-against-and-is-criticized"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-say-closer.good-for-body-i-d-have-done-the-same",
@@ -13784,8 +13722,7 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["a-cashier-says-we-deserve-a-fair-wage"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-answer-for.we-need-about-if-you-ask-me",
@@ -13899,8 +13836,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-answer-unsure.i-can-t-say-yet-whether-about-is-right",
@@ -13919,8 +13855,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-answer-unsure.i-don-t-know-enough-about-about-to-say",
@@ -13977,8 +13912,7 @@
       "bearing": "anxious",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["council-member-weighs-privacy-against-theft-cameras"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-answer-uneasy.about-makes-me-nervous",
@@ -14130,8 +14064,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-answer-unsure.i-can-t-say-yet-if-purpose-was-right",
@@ -14150,8 +14083,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-answer-unsure.i-don-t-know-enough-about-purpose-to-say",
@@ -14749,8 +14681,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-back-core.i-get-the-worry-but-about-is-worth-it-to-me",
@@ -14769,8 +14700,7 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["worker-is-glad-of-the-raise-and-afraid-for-hours"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-back-core.it-s-a-fair-worry-on-about-though-i-still-want-it",
@@ -14789,11 +14719,7 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": [
-        "worker-is-glad-of-the-raise-and-afraid-for-hours",
-        "council-member-weighs-privacy-against-theft-cameras"
-      ]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-back-core.i-d-still-back-about-nerves-and-all",
@@ -14850,8 +14776,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["organizer-affirms-answers-and-brings-it-back"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-back-core.i-m-against-about-and-it-worries-me-too",
@@ -14890,8 +14815,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["organizer-affirms-answers-and-brings-it-back"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-back-core.i-understand-the-worry-about-about",
@@ -14911,8 +14835,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["organizer-affirms-answers-and-brings-it-back"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-back-core.something-this-big-on-about-should-worry-us-a-little",
@@ -15052,8 +14975,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["organizer-affirms-answers-and-brings-it-back"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-back-core.nobody-knows-yet-what-purpose-will-do",
@@ -15153,8 +15075,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["organizer-affirms-answers-and-brings-it-back"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.government-news-back-core.i-understand-the-worry-over-purpose",
@@ -15174,8 +15095,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["organizer-affirms-answers-and-brings-it-back"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.job-lost-say-core.employer-let-me-go-when-they-re-cutting-people",
@@ -15268,7 +15188,7 @@
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
       "date": "2026-11-18",
-      "elements": ["a-plant-closes-and-the-household-splits-for-the-pension"]
+      "elements": ["layoff-reason-position-abolished"]
     },
     {
       "key": "conversation.job-lost-say-core.employer-shut-its-doors-when-my-job-went-with-it",
@@ -15286,8 +15206,7 @@
       "bearing": "braced",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["a-plant-closes-and-the-household-splits-for-the-pension"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.job-lost-say-core.employer-is-gone-as-of-when-and-so-is-my-job",
@@ -15609,11 +15528,7 @@
       "bearing": "tender",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": [
-        "layoff-line-this-isnt-about-your-performance",
-        "manager-keeps-the-talk-about-the-business"
-      ]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.job-lost-answer-comfort.you-gave-employer-your-best-and-that-counts",
@@ -15671,8 +15586,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["layoff-line-this-isnt-about-your-performance"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.job-lost-back-core.employer-cut-people-and-i-was-one-of-them",
@@ -15748,8 +15662,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["a-plant-closes-and-the-household-splits-for-the-pension"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.job-lost-back-core.they-said-little-at-employer-just-that-i-was-done",
@@ -15770,10 +15683,7 @@
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
       "date": "2026-11-18",
-      "elements": [
-        "layoff-line-i-cant-go-into-details",
-        "layoff-by-impersonal-wording-and-no-names"
-      ]
+      "elements": ["layoff-line-i-cant-go-into-details"]
     },
     {
       "key": "conversation.job-lost-back-core.i-got-no-real-answer-from-employer",
@@ -15794,10 +15704,7 @@
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
       "date": "2026-11-18",
-      "elements": [
-        "layoff-line-i-cant-go-into-details",
-        "layoff-by-impersonal-wording-and-no-names"
-      ]
+      "elements": ["layoff-line-i-cant-go-into-details"]
     },
     {
       "key": "conversation.job-lost-back-core.employer-gave-me-nothing-but-a-goodbye",
@@ -15994,8 +15901,7 @@
       "bearing": "tender",
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18",
-      "elements": ["laid-off-worker-stunned-and-distrustful"]
+      "date": "2026-11-18"
     },
     {
       "key": "conversation.job-lost-back-core.thank-you-i-never-thought-employer-would-do-it",
@@ -16791,8 +16697,7 @@
       "bearing": "glad",
       "origin": "authored",
       "author": "Story lead",
-      "date": "2026-11-19",
-      "elements": ["a-teen-democrat-and-her-factory-dad"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.news-back-core.not-me-you-i-like-it",
@@ -16864,8 +16769,7 @@
       "bearing": "glad",
       "origin": "authored",
       "author": "Story lead",
-      "date": "2026-11-19",
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.own-view-take-core.then-we-both-want-decider-to-let-it-die",
@@ -18531,8 +18435,7 @@
       "bearing": "tender",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.family-answer-gone.name-didn-t-make-it-when",
@@ -18741,8 +18644,7 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-08-the-call-with-an-offer"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.family-answer-job.name-found-work-at-employer",
@@ -18765,8 +18667,7 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-08-the-call-with-an-offer"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.family-answer-job.name-signed-on-with-employer",
@@ -18788,8 +18689,7 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-08-the-call-with-an-offer"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.family-answer-job.name-landed-a-job-at-employer",
@@ -18811,8 +18711,7 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-08-the-call-with-an-offer"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.family-answer-moved.name-packed-up-and-left",
@@ -18834,8 +18733,7 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b6-05-the-last-day"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.family-answer-moved.name-lives-out-in-place-now",
@@ -19098,8 +18996,7 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["friendship-began-on-the-job"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.here-back-core.nice-meeting-you-you",
@@ -19121,8 +19018,7 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["friendship-began-on-the-job"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.here-back-core.pleased-to-meet-you-you",
@@ -19144,8 +19040,7 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["friendship-began-on-the-job"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.home-new-give-core.their-home-same-as-me-small-world",
@@ -19713,8 +19608,7 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["interested-party-answers-last"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.kin-answer-is.that-s-relation-for-you",
@@ -19754,11 +19648,7 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": [
-        "interested-party-answers-last",
-        "ask-if-the-name-is-for-a-grandmother"
-      ]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.asked-kin-answer-brief.haven-t-i-d-like-to-hear-about-name",
@@ -20102,8 +19992,7 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["father-and-daughter-who-would-rather-not-talk-politics"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.mutual-answer-care.tell-name-i-said-hi",
@@ -20250,8 +20139,7 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["a-brother-sends-a-gift-each-christmas-and-gets-no-reply"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.mutual-reply-not.no-word-from-name",
@@ -20272,8 +20160,7 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["a-brother-sends-a-gift-each-christmas-and-gets-no-reply"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.mutual-reply-not.i-haven-t-run-into-name",
@@ -21709,8 +21596,7 @@
       "tag": {
         "move": "confess",
         "key": "threat"
-      },
-      "elements": ["pattern-c22-the-secret-comes-out"]
+      }
     },
     {
       "key": "conversation.charge-answer-confess.i-m-guilty",
@@ -21732,8 +21618,7 @@
       "tag": {
         "move": "confess",
         "key": "threat"
-      },
-      "elements": ["pattern-c22-the-secret-comes-out"]
+      }
     },
     {
       "key": "conversation.charge-answer-confess.i-did-yes",
@@ -21755,8 +21640,7 @@
       "tag": {
         "move": "confess",
         "key": "threat"
-      },
-      "elements": ["pattern-c22-the-secret-comes-out"]
+      }
     },
     {
       "key": "conversation.charge-answer-deflect.it-s-complicated",
@@ -21844,11 +21728,7 @@
       "tag": {
         "move": "refuse",
         "key": "threat"
-      },
-      "elements": [
-        "quote-refusal-ends-interview",
-        "decline-a-quote-over-prior-coverage"
-      ]
+      }
     },
     {
       "key": "conversation.charge-answer-refuse.i-d-rather-not",
@@ -21870,11 +21750,7 @@
       "tag": {
         "move": "refuse",
         "key": "threat"
-      },
-      "elements": [
-        "quote-refusal-ends-interview",
-        "decline-a-quote-over-prior-coverage"
-      ]
+      }
     },
     {
       "key": "conversation.charge-answer-tell.they-charged-me",
@@ -21896,8 +21772,7 @@
       "tag": {
         "move": "tell",
         "key": "threat"
-      },
-      "elements": ["arrests-come-months-after-a-vandalism-spree"]
+      }
     },
     {
       "key": "conversation.charge-answer-tell.i-m-in-trouble",
@@ -21941,8 +21816,7 @@
       "tag": {
         "move": "tell",
         "key": "threat"
-      },
-      "elements": ["arrests-come-months-after-a-vandalism-spree"]
+      }
     },
     {
       "key": "conversation.charge-answer-tell.the-charge-is-offense",
@@ -22242,11 +22116,7 @@
       "tag": {
         "move": "apologize",
         "key": "news-received"
-      },
-      "elements": [
-        "mayor-owns-the-mistake-and-says-what-she-assumed",
-        "subject-apologizes-late"
-      ]
+      }
     },
     {
       "key": "conversation.conviction-answer-apologize.forgive-me",
@@ -22268,11 +22138,7 @@
       "tag": {
         "move": "apologize",
         "key": "news-received"
-      },
-      "elements": [
-        "mayor-owns-the-mistake-and-says-what-she-assumed",
-        "subject-apologizes-late"
-      ]
+      }
     },
     {
       "key": "conversation.conviction-answer-apologize.i-owe-you",
@@ -22316,11 +22182,7 @@
       "tag": {
         "move": "confess",
         "key": "news-received"
-      },
-      "elements": [
-        "mayor-owns-the-mistake-and-says-what-she-assumed",
-        "pattern-c22-the-secret-comes-out"
-      ]
+      }
     },
     {
       "key": "conversation.conviction-answer-confess.i-ll-own-it",
@@ -22342,11 +22204,7 @@
       "tag": {
         "move": "confess",
         "key": "news-received"
-      },
-      "elements": [
-        "takes-blame-for-the-biggest-failure-first",
-        "mayor-owns-the-mistake-and-says-what-she-assumed"
-      ]
+      }
     },
     {
       "key": "conversation.conviction-answer-refuse.not-now",
@@ -22368,8 +22226,7 @@
       "tag": {
         "move": "refuse",
         "key": "news-received"
-      },
-      "elements": ["quote-refusal-ends-interview"]
+      }
     },
     {
       "key": "conversation.conviction-answer-refuse.i-won-t-say",
@@ -22391,11 +22248,7 @@
       "tag": {
         "move": "refuse",
         "key": "news-received"
-      },
-      "elements": [
-        "quote-refusal-ends-interview",
-        "decline-a-quote-over-prior-coverage"
-      ]
+      }
     },
     {
       "key": "conversation.acquittal-answer-refuse.i-m-done-talking",
@@ -22417,8 +22270,7 @@
       "tag": {
         "move": "refuse",
         "key": "news-received"
-      },
-      "elements": ["quote-refusal-ends-interview"]
+      }
     },
     {
       "key": "conversation.acquittal-answer-refuse.leave-it-be",
@@ -22664,8 +22516,7 @@
       "tag": {
         "move": "comfort",
         "key": "threat"
-      },
-      "elements": ["morning-after-the-loss-the-children-comfort-her"]
+      }
     },
     {
       "key": "conversation.charge-reply-answer-comfort.you-ve-got-me",
@@ -22687,8 +22538,7 @@
       "tag": {
         "move": "comfort",
         "key": "threat"
-      },
-      "elements": ["morning-after-the-loss-the-children-comfort-her"]
+      }
     },
     {
       "key": "conversation.charge-reply-answer-comfort.lean-on-me",
@@ -22828,8 +22678,7 @@
       "tag": {
         "move": "comfort",
         "key": "threat"
-      },
-      "elements": ["morning-after-the-loss-the-children-comfort-her"]
+      }
     },
     {
       "key": "conversation.acquittal-reply-answer-comfort.thank-goodness",
@@ -23093,8 +22942,7 @@
       "tag": {
         "move": "blame",
         "key": "news-received"
-      },
-      "elements": ["pattern-c23-the-case-against-you"]
+      }
     },
     {
       "key": "conversation.charge-reply-answer-doubt.really-you",
@@ -23829,8 +23677,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-c22-the-secret-comes-out"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.charge-say-core.i-m-charged-with-offense-my-trial-is-trial",
@@ -24576,8 +24423,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["follow-up-lede-suspects-out-on-bail"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.charge-reply-back-core.they-set-bail",
@@ -24650,11 +24496,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": [
-        "mayor-owns-the-mistake-and-says-what-she-assumed",
-        "subject-apologizes-late"
-      ]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.charge-reply-back-core.i-did-this",
@@ -24678,11 +24520,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": [
-        "mayor-owns-the-mistake-and-says-what-she-assumed",
-        "pattern-c22-the-secret-comes-out"
-      ]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.charge-reply-back-core.it-s-on-me",
@@ -24706,8 +24544,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["mayor-owns-the-mistake-and-says-what-she-assumed"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.charge-reply-back-core.thank-you",
@@ -24812,8 +24649,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-c22-the-secret-comes-out"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.charge-reply-back-core.i-offered-official-a-bribe-they-refused",
@@ -24837,8 +24673,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["report-an-offer-after-refusing-it"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.charge-reply-back-core.official-wouldn-t-take-what-i-offered",
@@ -24862,8 +24697,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["report-an-offer-after-refusing-it"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.conviction-reply-back-core.mostly-check-ins",
@@ -24983,11 +24817,7 @@
       "bearing": "tender",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": [
-        "mayor-owns-the-mistake-and-says-what-she-assumed",
-        "subject-apologizes-late"
-      ]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.conviction-reply-back-core.that-stings-sorry",
@@ -25151,8 +24981,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "greet"
-      },
-      "elements": ["reporter-seeks-an-unscheduled-interview"]
+      }
     },
     {
       "key": "conversation.interview-open-open.i-d-like-to-talk-about-the-race-for-seat",
@@ -25260,8 +25089,7 @@
       ],
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["reporter-seeks-an-unscheduled-interview"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.interview-question-ask.how-do-you-see-about",
@@ -25413,8 +25241,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "ask"
-      },
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      }
     },
     {
       "key": "conversation.interview-question-ask.let-s-talk-about-about-what-do-you-think",
@@ -25546,8 +25373,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "ask"
-      },
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      }
     },
     {
       "key": "conversation.interview-question-ask.since-we-know-each-other-what-s-your-view-on-about",
@@ -25591,8 +25417,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "ask"
-      },
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      }
     },
     {
       "key": "conversation.interview-question-ask.i-d-like-your-view-on-about-what-do-you-say",
@@ -25636,8 +25461,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "ask"
-      },
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      }
     },
     {
       "key": "conversation.interview-question-ask.you-voted-on-about-would-you-do-it-again",
@@ -26064,8 +25888,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "answer"
-      },
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      }
     },
     {
       "key": "conversation.interview-question-answer-brief.haven-t-decided",
@@ -26087,8 +25910,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "answer"
-      },
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      }
     },
     {
       "key": "conversation.interview-question-answer-brief.i-d-rather-wait",
@@ -26110,8 +25932,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "answer"
-      },
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      }
     },
     {
       "key": "conversation.interview-question-answer-brief.not-yet",
@@ -26133,8 +25954,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "answer"
-      },
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      }
     },
     {
       "key": "conversation.interview-question-answer-further.i-voted-for-about-and-i-d-vote-that-way-again",
@@ -26156,8 +25976,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "answer"
-      },
-      "elements": ["reporter-calls-on-a-recorded-no"]
+      }
     },
     {
       "key": "conversation.interview-question-answer-further.my-vote-on-about-was-yes-and-it-still-is",
@@ -26248,10 +26067,7 @@
       "tag": {
         "move": "answer"
       },
-      "elements": [
-        "a-voter-turns-on-deportations-after-a-friends-father",
-        "a-view-of-the-same-person-turns-over-the-years"
-      ]
+      "elements": ["a-voter-turns-on-deportations-after-a-friends-father"]
     },
     {
       "key": "conversation.interview-question-answer-further.i-backed-about-once-now-i-m-not-sure",
@@ -26274,10 +26090,7 @@
       "tag": {
         "move": "answer"
       },
-      "elements": [
-        "a-voter-turns-on-deportations-after-a-friends-father",
-        "a-view-of-the-same-person-turns-over-the-years"
-      ]
+      "elements": ["a-voter-turns-on-deportations-after-a-friends-father"]
     },
     {
       "key": "conversation.interview-question-answer-further.i-voted-against-about-but-i-ve-come-around",
@@ -26299,11 +26112,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "answer"
-      },
-      "elements": [
-        "a-voter-turns-on-deportations-after-a-friends-father",
-        "a-view-of-the-same-person-turns-over-the-years"
-      ]
+      }
     },
     {
       "key": "conversation.interview-question-answer-further.i-opposed-about-then-i-see-it-differently",
@@ -26325,8 +26134,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "answer"
-      },
-      "elements": ["a-view-of-the-same-person-turns-over-the-years"]
+      }
     },
     {
       "key": "conversation.interview-question-answer-further.i-voted-yes-on-about-let-that-stand",
@@ -26895,8 +26703,7 @@
       ],
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["reporter-calls-on-a-recorded-no"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.interview-take-plain-reply-take.not-on-board",
@@ -26982,8 +26789,7 @@
       ],
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["reporter-calls-on-a-recorded-no"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.interview-take-plain-reply-take.so-you-and-rival-disagree",
@@ -27217,8 +27023,7 @@
       ],
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["a-view-of-the-same-person-turns-over-the-years"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.interview-take-declined-reply-take.no-answer-then",
@@ -27243,8 +27048,7 @@
       ],
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["quote-refusal-ends-interview"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.interview-take-declined-reply-take.skipping-it-then",
@@ -27269,8 +27073,7 @@
       ],
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["quote-refusal-ends-interview"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.interview-take-lie-reply-take.i-ll-print-that",
@@ -27391,8 +27194,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "react"
-      },
-      "elements": ["give-part-of-your-turn-to-another-member"]
+      }
     },
     {
       "key": "conversation.interview-close-leave-done.that-s-all-i-need-it-runs-in-outlet",
@@ -27446,8 +27248,7 @@
       ],
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["quote-refusal-ends-interview"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.interview-close-leave-done.we-re-done-outlet-will-mention-what-you-skipped",
@@ -27465,8 +27266,7 @@
       ],
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["quote-refusal-ends-interview"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.interview-close-leave-done.that-s-everything",
@@ -27897,8 +27697,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "ask"
-      },
-      "elements": ["residents-press-a-member-on-an-apartment-plan"]
+      }
     },
     {
       "key": "conversation.debate-question-ask.how-would-you-vote-on-about",
@@ -27919,8 +27718,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "ask"
-      },
-      "elements": ["residents-press-a-member-on-an-apartment-plan"]
+      }
     },
     {
       "key": "conversation.debate-question-ask.how-do-you-defend-your-vote-on-about",
@@ -27942,8 +27740,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "ask"
-      },
-      "elements": ["reporter-calls-on-a-recorded-no"]
+      }
     },
     {
       "key": "conversation.debate-question-ask.was-your-vote-on-about-the-right-call",
@@ -27965,11 +27762,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "ask"
-      },
-      "elements": [
-        "reporter-calls-on-a-recorded-no",
-        "member-accepts-electoral-cost-of-a-vote"
-      ]
+      }
     },
     {
       "key": "conversation.debate-question-ask.defend-your-vote-on-about",
@@ -27991,8 +27784,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "ask"
-      },
-      "elements": ["reporter-calls-on-a-recorded-no"]
+      }
     },
     {
       "key": "conversation.debate-question-ask.rival-backs-about-what-s-your-view",
@@ -28102,11 +27894,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "ask"
-      },
-      "elements": [
-        "reporter-calls-on-a-recorded-no",
-        "residents-press-a-member-on-an-apartment-plan"
-      ]
+      }
     },
     {
       "key": "conversation.debate-question-ask.you-oppose-about-but-rival-backs-it-explain",
@@ -28128,8 +27916,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "ask"
-      },
-      "elements": ["reporter-calls-on-a-recorded-no"]
+      }
     },
     {
       "key": "conversation.debate-question-ask.rival-opposes-about-and-you-back-it-why",
@@ -28151,11 +27938,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "ask"
-      },
-      "elements": [
-        "reporter-calls-on-a-recorded-no",
-        "residents-press-a-member-on-an-apartment-plan"
-      ]
+      }
     },
     {
       "key": "conversation.debate-question-ask.you-back-about-but-rival-opposes-it-explain",
@@ -28177,8 +27960,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "ask"
-      },
-      "elements": ["reporter-calls-on-a-recorded-no"]
+      }
     },
     {
       "key": "conversation.debate-close-leave-done.that-s-the-end-of-the-seat-debate",
@@ -29283,11 +29065,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "honor"
-      },
-      "elements": [
-        "pattern-b5-08-the-call-with-an-offer",
-        "job-offer-traces-to-an-application"
-      ]
+      }
     },
     {
       "key": "conversation.job-new-raise-raise.my-first-day-at-employer-is-coming-up",
@@ -29329,8 +29107,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "honor"
-      },
-      "elements": ["pattern-b5-08-the-call-with-an-offer"]
+      }
     },
     {
       "key": "conversation.job-new-raise-raise.i-landed-a-spot-at-employer",
@@ -29351,8 +29128,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "honor"
-      },
-      "elements": ["pattern-b5-08-the-call-with-an-offer"]
+      }
     },
     {
       "key": "conversation.job-new-reply-answer-congratulate.that-s-wonderful-news-about-employer",
@@ -32689,8 +32465,7 @@
       "bearing": "braced",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-say-core.the-landlord-made-us-leave-when",
@@ -32760,8 +32535,7 @@
       "bearing": "braced",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-say-core.when-we-were-evicted-we-d-fallen-behind-behind-on-rent",
@@ -32785,8 +32559,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-say-core.i-got-evicted-when",
@@ -32834,8 +32607,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-say-core.i-was-behind-behind-and-they-evicted-me-when",
@@ -32859,8 +32631,7 @@
       "bearing": "braced",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-say-core.when-i-was-evicted-i-d-fallen-behind-behind-on-rent",
@@ -32884,8 +32655,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-answer-where.where-did-you-go-when",
@@ -32923,8 +32693,7 @@
       "bearing": "curious",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-answer-where.where-did-you-stay-when",
@@ -33462,8 +33231,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-back-core.after-lost-at-the-money-just-ran-out",
@@ -33513,8 +33281,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-back-core.when-lost-at-ended-we-couldn-t-keep-up",
@@ -33539,8 +33306,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-back-core.i-fell-behind-after-lost-at-let-me-go",
@@ -33564,8 +33330,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-back-core.when-lost-at-ended-i-couldn-t-keep-up",
@@ -33589,8 +33354,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-back-core.i-m-lucky-host-has-room-for-me",
@@ -33911,8 +33675,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-back-core.losing-lost-at-is-what-did-it-for-us",
@@ -33937,8 +33700,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-back-core.i-d-still-have-my-place-if-lost-at-had-kept-me",
@@ -33963,8 +33725,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-back-core.losing-lost-at-is-what-did-it",
@@ -34811,8 +34572,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-back-core.i-lost-my-place-when",
@@ -34886,8 +34646,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-back-core.rent-ran-behind-behind-and-i-was-out-when",
@@ -34911,8 +34670,7 @@
       "bearing": "braced",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-back-core.behind-behind-on-rent-and-out-when",
@@ -34936,8 +34694,7 @@
       "bearing": "braced",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-back-core.rent-ran-behind-behind-and-we-were-out-when",
@@ -34962,8 +34719,7 @@
       "bearing": "braced",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-back-core.we-d-fallen-behind-behind-so-we-were-out-when",
@@ -34988,8 +34744,7 @@
       "bearing": "braced",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.eviction-back-core.i-was-behind-by-owed",
@@ -35178,8 +34933,7 @@
       "bearing": "curious",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.illness-news-say-core.kin-is-seriously-ill-with-illness",
@@ -35422,8 +35176,7 @@
       "bearing": "braced",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["two-residents-hear-of-a-war-abroad"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.illness-news-back-core.we-re-still-waiting-on-news-about-relation",
@@ -35446,8 +35199,7 @@
       "bearing": "braced",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["two-residents-hear-of-a-war-abroad"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.illness-news-back-core.i-m-very-worried-about-kin",
@@ -35566,8 +35318,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["two-residents-hear-of-a-war-abroad"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.illness-news-back-core.nothing-right-now-for-relation",
@@ -35661,8 +35412,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["births-and-deaths-in-the-family-set-down-plainly"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.death-news-say-core.kin-passed-when-just-age",
@@ -35685,8 +35435,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["births-and-deaths-in-the-family-set-down-plainly"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.death-news-say-core.kin-died-when-only-age-far-too-soon",
@@ -35755,8 +35504,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["father-dies-and-a-sibling-becomes-the-earner"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.death-news-say-core.kin-is-gone-when-at-age",
@@ -35910,8 +35658,7 @@
       "bearing": "tender",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19",
-      "elements": ["deaconess-ready-to-visit-the-sick"]
+      "date": "2026-11-19"
     },
     {
       "key": "conversation.death-news-answer-ask.how-did-it-happen-when",
@@ -36725,8 +36472,7 @@
       "tag": {
         "key": "loss",
         "move": "comfort"
-      },
-      "elements": ["deaconess-ready-to-visit-the-sick"]
+      }
     },
     {
       "key": "conversation.own-work-answer-turn.what-do-you-do-these-days-name",

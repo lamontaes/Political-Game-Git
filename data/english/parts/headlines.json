@@ -427,8 +427,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["pattern-b50-the-promise-on-day-one"]
+      }
     },
     {
       "key": "headlines.law-amount-passed.measure-to-drop-from-from-to-to",
@@ -1070,11 +1069,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "headline"
-      },
-      "elements": [
-        "hotel-tip-credit-applied-to-valets",
-        "guard-shifts-never-reach-payroll"
-      ]
+      }
     },
     {
       "key": "headlines.labor-citation.employer-draws-body-citation",
@@ -1094,11 +1089,7 @@
       "date": "2026-11-19",
       "tag": {
         "move": "headline"
-      },
-      "elements": [
-        "hotel-tip-credit-applied-to-valets",
-        "guard-shifts-never-reach-payroll"
-      ]
+      }
     },
     {
       "key": "headlines.labor-citation.citation-issued-to-employer-by-body",
@@ -1119,11 +1110,7 @@
       "tag": {
         "move": "headline"
       },
-      "elements": [
-        "hotel-tip-credit-applied-to-valets",
-        "guard-shifts-never-reach-payroll",
-        "notice-prompts-return-of-tips"
-      ]
+      "elements": ["notice-prompts-return-of-tips"]
     },
     {
       "key": "headlines.honor.place-marks-occasion",
@@ -1719,8 +1706,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["pattern-b50-the-promise-on-day-one"]
+      }
     },
     {
       "key": "headlines.law-amount.measure-in-place-goes-up-to-to",
@@ -2038,8 +2024,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["pattern-b7-05-held-in-committee"]
+      }
     },
     {
       "key": "headlines.committee.designation-waits-in-committee-committee",
@@ -2153,11 +2138,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": [
-        "pattern-b7-01-are-you-still-with-us",
-        "a-question-counted-as-a-pledge"
-      ]
+      }
     },
     {
       "key": "headlines.override.override-vote-on-law-fails",
@@ -2179,11 +2160,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": [
-        "pattern-b7-01-are-you-still-with-us",
-        "a-question-counted-as-a-pledge"
-      ]
+      }
     },
     {
       "key": "headlines.signed.office-name-approves-law",
@@ -2276,8 +2253,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["pattern-c01-your-own-party-overrides-you"]
+      }
     },
     {
       "key": "headlines.signed.designation-is-law-with-no-signature-from-name",
@@ -2453,8 +2429,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["state-aid-cut-midyear-freezes-town-hiring"]
+      }
     },
     {
       "key": "headlines.budget-line.purpose-loses-money",
@@ -2522,8 +2497,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["council-funds-plate-readers-but-holds-their-use"]
+      }
     },
     {
       "key": "headlines.budget-adopted.place-passes-its-budget",
@@ -3652,10 +3626,7 @@
         "move": "headline",
         "key": "news-received"
       },
-      "elements": [
-        "newspaper-story-brings-library-trustees-back-to-the-table",
-        "headline-names-what-the-body-holds"
-      ]
+      "elements": ["headline-names-what-the-body-holds"]
     },
     {
       "key": "headlines.body-meeting.body-meets-on-purpose",
@@ -3678,10 +3649,7 @@
         "move": "headline",
         "key": "news-received"
       },
-      "elements": [
-        "newspaper-story-brings-library-trustees-back-to-the-table",
-        "headline-names-what-the-body-holds"
-      ]
+      "elements": ["headline-names-what-the-body-holds"]
     },
     {
       "key": "headlines.body-meeting.body-to-look-at-purpose",
@@ -3704,10 +3672,7 @@
         "move": "headline",
         "key": "news-received"
       },
-      "elements": [
-        "newspaper-story-brings-library-trustees-back-to-the-table",
-        "headline-names-what-the-body-holds"
-      ]
+      "elements": ["headline-names-what-the-body-holds"]
     },
     {
       "key": "headlines.body-meeting.body-sees-number-items-with-designation-among-them",
@@ -3793,8 +3758,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["son-runs-the-farm-while-the-father-campaigns"]
+      }
     },
     {
       "key": "headlines.profile.name-up-close",
@@ -3815,8 +3779,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["son-runs-the-farm-while-the-father-campaigns"]
+      }
     },
     {
       "key": "headlines.profile.about-name",
@@ -3837,8 +3800,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["son-runs-the-farm-while-the-father-campaigns"]
+      }
     },
     {
       "key": "headlines.interview.name-says-where-issue-stands",
@@ -3901,8 +3863,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["pattern-b20-the-comparison"]
+      }
     },
     {
       "key": "headlines.debate.office-hopefuls-debate-in-public",
@@ -4176,7 +4137,6 @@
       },
       "elements": [
         "vacant-seat-second-ballot",
-        "pattern-a18-the-appointment-with-a-string-on-it",
         "chair-names-a-library-trustee-before-confirmation"
       ]
     },
@@ -4357,8 +4317,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["party-caucus-fills-the-seat"]
+      }
     },
     {
       "key": "headlines.party-chair.name-leads-party-party",
@@ -4379,8 +4338,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["party-caucus-fills-the-seat"]
+      }
     },
     {
       "key": "headlines.court.name-charged-with-crime",
@@ -5199,7 +5157,7 @@
         "move": "headline",
         "key": "news-received"
       },
-      "elements": ["opening-lede-on-the-place-and-month"]
+      "elements": ["business-opens-story"]
     },
     {
       "key": "headlines.founded.new-business-in-place",
@@ -5392,11 +5350,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": [
-        "first-home-bought-with-a-veterans-benefit",
-        "home-bought-years-after-the-wedding"
-      ]
+      }
     },
     {
       "key": "headlines.homes-built.number-homes-built-in-place",
@@ -5706,8 +5660,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["father-dies-and-a-sibling-becomes-the-earner"]
+      }
     },
     {
       "key": "headlines.address.name-takes-oath-speaks-to-nation",
@@ -5729,11 +5682,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": [
-        "balanced-pairs-with-a-direct-ask",
-        "name-who-failed-and-say-what-if-the-body-will-not-act"
-      ]
+      }
     },
     {
       "key": "headlines.address.name-inaugurated-as-president",
@@ -5799,8 +5748,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["vote-it-up-or-down-and-put-country-before-party"]
+      }
     },
     {
       "key": "headlines.address.name-gives-address-to-congress",
@@ -5822,8 +5770,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["jokes-then-offers-the-opposition-a-meeting"]
+      }
     },
     {
       "key": "headlines.amendment.name-offers-amendment-to-designation",
@@ -5845,10 +5792,7 @@
         "move": "headline",
         "key": "news-received"
       },
-      "elements": [
-        "hold-the-transit-money-for-a-service-plan",
-        "replace-the-flat-charge-with-a-revenue-target"
-      ]
+      "elements": ["replace-the-flat-charge-with-a-revenue-target"]
     },
     {
       "key": "headlines.amendment.amendment-to-designation-by-name",
@@ -5870,10 +5814,7 @@
         "move": "headline",
         "key": "news-received"
       },
-      "elements": [
-        "hold-the-transit-money-for-a-service-plan",
-        "replace-the-flat-charge-with-a-revenue-target"
-      ]
+      "elements": ["replace-the-flat-charge-with-a-revenue-target"]
     },
     {
       "key": "headlines.recall.voters-to-decide-on-recalling-name",
@@ -5917,8 +5858,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["pattern-c31-the-recall-against-you"]
+      }
     },
     {
       "key": "headlines.disaster.place-named-a-federal-disaster-area",
@@ -6226,10 +6166,7 @@
         "move": "headline",
         "key": "news-received"
       },
-      "elements": [
-        "pattern-b7-12-is-the-job-worth-it",
-        "resignation-after-budget-vote"
-      ]
+      "elements": ["resignation-after-budget-vote"]
     },
     {
       "key": "headlines.vacancy.place-post-seat-empty",
@@ -6879,10 +6816,7 @@
         "move": "headline",
         "key": "news-received"
       },
-      "elements": [
-        "road-bond-fixes-the-cheap-streets-first",
-        "ask-what-replaces-the-fee-at-the-levy-hearing"
-      ]
+      "elements": ["road-bond-fixes-the-cheap-streets-first"]
     },
     {
       "key": "headlines.measure-result.voters-say-no-to-purpose",
@@ -6907,8 +6841,7 @@
       },
       "elements": [
         "budget-tax-rate-vote-fails-and-cuts-follow",
-        "failed-override-puts-the-library-on-the-list",
-        "pattern-a20-your-plan-goes-to-the-voters"
+        "failed-override-puts-the-library-on-the-list"
       ]
     },
     {
@@ -7677,8 +7610,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["second-retiree-side-item-gives-a-second-close"]
+      }
     },
     {
       "key": "headlines.retirement.name-retires-for-good",
@@ -7786,8 +7718,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["advisory-council-sends-a-letter-upstairs"]
+      }
     },
     {
       "key": "headlines.letter.reader-opposes-the-law-name",
@@ -7877,8 +7808,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": ["advisory-council-sends-a-letter-upstairs"]
+      }
     },
     {
       "key": "headlines.retirement.name-ends-public-service",
@@ -8406,10 +8336,7 @@
       "tag": {
         "move": "headline",
         "key": "news-received"
-      },
-      "elements": [
-        "party-endorses-its-only-candidate-days-before-petitions-are-due"
-      ]
+      }
     },
     {
       "key": "headlines.public-action.place-residents-protest-issue",

@@ -694,8 +694,7 @@
       "tag": {
         "move": "request",
         "key": "vote-wanted"
-      },
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      }
     },
     {
       "key": "scene-talk.state-request.i-m-counting-votes-on-bill-and-i-need-you",
@@ -747,10 +746,7 @@
         "move": "request",
         "key": "vote-wanted"
       },
-      "elements": [
-        "pattern-b7-01-are-you-still-with-us",
-        "a-question-counted-as-a-pledge"
-      ]
+      "elements": ["pattern-b7-01-are-you-still-with-us"]
     },
     {
       "key": "scene-talk.state-request.bill-comes-down-to-a-vote-or-two-yours-is-one-of-them",
@@ -776,10 +772,7 @@
         "move": "request",
         "key": "vote-wanted"
       },
-      "elements": [
-        "pattern-c03-the-deciding-vote",
-        "pattern-b7-01-are-you-still-with-us"
-      ]
+      "elements": ["pattern-c03-the-deciding-vote"]
     },
     {
       "key": "scene-talk.state-ask.we-re-still-good-on-bill-right",
@@ -1357,11 +1350,7 @@
       "tag": {
         "move": "answer",
         "key": "favor-asked"
-      },
-      "elements": [
-        "pattern-c03-the-deciding-vote",
-        "pattern-b7-01-are-you-still-with-us"
-      ]
+      }
     },
     {
       "key": "scene-talk.follow-answer.we-re-close-but-not-there-yet-we-need-needed",
@@ -1387,11 +1376,7 @@
       "tag": {
         "move": "answer",
         "key": "favor-asked"
-      },
-      "elements": [
-        "pattern-c03-the-deciding-vote",
-        "pattern-b7-01-are-you-still-with-us"
-      ]
+      }
     },
     {
       "key": "scene-talk.follow-answer.we-have-votes-that-s-enough-to-pass-if-nobody-moves",
@@ -1455,10 +1440,7 @@
         "move": "confront",
         "key": "vote-wanted"
       },
-      "elements": [
-        "a-question-counted-as-a-pledge",
-        "pattern-b7-01-are-you-still-with-us"
-      ]
+      "elements": ["pattern-b7-01-are-you-still-with-us"]
     },
     {
       "key": "scene-talk.follow-confront.source-says-you-re-voting-no",
@@ -1495,10 +1477,7 @@
         "move": "confront",
         "key": "vote-wanted"
       },
-      "elements": [
-        "pattern-b7-01-are-you-still-with-us",
-        "a-question-counted-as-a-pledge"
-      ]
+      "elements": ["pattern-b7-01-are-you-still-with-us"]
     },
     {
       "key": "scene-talk.follow-confront.source-says-you-have-room-for-one-more",
@@ -1551,10 +1530,7 @@
         "move": "confront",
         "key": "favor-asked"
       },
-      "elements": [
-        "pattern-b7-05-held-in-committee",
-        "earlier-witness-can-expose-a-false-account"
-      ]
+      "elements": ["earlier-witness-can-expose-a-false-account"]
     },
     {
       "key": "scene-talk.follow-confront.source-says-nobody-has-heard-a-word-from-you-on-it",
@@ -2537,10 +2513,7 @@
         "move": "answer",
         "key": "favor-asked"
       },
-      "elements": [
-        "pattern-b7-01-are-you-still-with-us",
-        "staff-sound-out-members-one-by-one"
-      ]
+      "elements": ["staff-sound-out-members-one-by-one"]
     },
     {
       "key": "scene-talk.follow-answer.short-well-know-tonight-when-bill-comes-up",
@@ -2566,11 +2539,7 @@
       "tag": {
         "move": "answer",
         "key": "favor-asked"
-      },
-      "elements": [
-        "pattern-b7-01-are-you-still-with-us",
-        "member-asked-for-a-vote-stays-undecided-until-the-floor"
-      ]
+      }
     },
     {
       "key": "scene-talk.follow-answer.short-im-still-counting-heads-on-bill",
@@ -2598,10 +2567,7 @@
         "move": "answer",
         "key": "favor-asked"
       },
-      "elements": [
-        "pattern-b7-01-are-you-still-with-us",
-        "staff-sound-out-members-one-by-one"
-      ]
+      "elements": ["staff-sound-out-members-one-by-one"]
     },
     {
       "key": "scene-talk.close-accept.it-runs-runs-on",
@@ -4274,8 +4240,7 @@
       },
       "elements": [
         "pattern-b7-04-one-section-for-one-vote",
-        "vote-present-until-the-floor",
-        "participant-waits-for-pending-amendments"
+        "vote-present-until-the-floor"
       ]
     },
     {
@@ -4454,10 +4419,7 @@
         "move": "request",
         "key": "favor-asked"
       },
-      "elements": [
-        "a-gift-comes-with-a-call-about-a-bill",
-        "rival-says-a-big-donor-expects-something-in-return"
-      ]
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     },
     {
       "key": "scene-talk.state-ask.who-is-with-child-on-the-nights-you-re-out",
@@ -7525,8 +7487,7 @@
       "tag": {
         "move": "plea",
         "key": "vote-wanted"
-      },
-      "elements": ["new-assignment-after-leadership-vote"]
+      }
     },
     {
       "key": "scene-talk.follow-accept.then-we-re-even-and-i-won-t-bring-up-earlier-again",
@@ -8627,8 +8588,7 @@
       "tag": {
         "move": "answer",
         "key": "favor-asked"
-      },
-      "elements": ["offer-call-says-the-purpose-in-the-first-breath"]
+      }
     },
     {
       "key": "scene-talk.follow-answer.you-d-put-in-hours-hours-a-week-most-of-it-you-learn-by-doing",
@@ -8654,8 +8614,7 @@
       "tag": {
         "move": "answer",
         "key": "favor-asked"
-      },
-      "elements": ["offer-call-says-the-purpose-in-the-first-breath"]
+      }
     },
     {
       "key": "scene-talk.follow-answer.you-d-work-hours-hours-a-week-alongside-crew-of-us",
@@ -8707,8 +8666,7 @@
       "tag": {
         "move": "answer",
         "key": "favor-asked"
-      },
-      "elements": ["offer-call-says-the-purpose-in-the-first-breath"]
+      }
     },
     {
       "key": "scene-talk.follow-answer.you-d-be-taking-over-for-replaced-same-hours-hours-a-week",
@@ -8734,8 +8692,7 @@
       "tag": {
         "move": "answer",
         "key": "favor-asked"
-      },
-      "elements": ["offer-call-says-the-purpose-in-the-first-breath"]
+      }
     },
     {
       "key": "scene-talk.follow-answer.replaced-had-the-job-before-you-it-s-hours-hours-a-week",
@@ -8761,8 +8718,7 @@
       "tag": {
         "move": "answer",
         "key": "favor-asked"
-      },
-      "elements": ["offer-call-says-the-purpose-in-the-first-breath"]
+      }
     },
     {
       "key": "scene-talk.follow-answer.you-d-be-one-of-crew-here-picking-up-where-replaced-left-off",
@@ -8939,8 +8895,7 @@
       "tag": {
         "move": "bargain",
         "key": "vote-wanted"
-      },
-      "elements": ["new-assignment-after-leadership-vote"]
+      }
     },
     {
       "key": "scene-talk.follow-bargain.what-if-section-price-section-came-down-by-half",
@@ -9023,7 +8978,7 @@
         "part": "core",
         "required": true
       },
-      "elements": ["organizer-ends-every-talk-with-a-specific-ask"]
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     },
     {
       "key": "scene-talk.state-request.bill-needs-one-more-vote-i-d-like-it-to-be-yours",
@@ -9054,10 +9009,7 @@
         "part": "core",
         "required": true
       },
-      "elements": [
-        "pattern-c03-the-deciding-vote",
-        "pattern-b7-01-are-you-still-with-us"
-      ]
+      "elements": ["pattern-c03-the-deciding-vote"]
     },
     {
       "key": "scene-talk.state-request.i-m-asking-you-to-get-behind-bill",
@@ -9088,7 +9040,7 @@
         "part": "core",
         "required": true
       },
-      "elements": ["organizer-ends-every-talk-with-a-specific-ask"]
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     },
     {
       "key": "scene-talk.state-request.when-bill-comes-up-i-need-you-voting-yes",
@@ -9119,7 +9071,7 @@
         "part": "core",
         "required": true
       },
-      "elements": ["organizer-ends-every-talk-with-a-specific-ask"]
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     },
     {
       "key": "scene-talk.state-request.i-work-at-employer-and-it-would-make-a-real-difference-there",
@@ -9207,8 +9159,7 @@
       "piece": {
         "of": "donor-ask-request-for",
         "part": "reason"
-      },
-      "elements": ["job-center-worker-at-the-clemency-hearing"]
+      }
     },
     {
       "key": "scene-talk.state-request.it-matters-to-the-people-i-work-with-at-employer",
@@ -9358,7 +9309,7 @@
         "part": "core",
         "required": true
       },
-      "elements": ["organizer-ends-every-talk-with-a-specific-ask"]
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     },
     {
       "key": "scene-talk.state-request.bill-would-hurt-people-like-me-i-m-asking-you-to-kill-it",
@@ -9420,7 +9371,7 @@
         "part": "core",
         "required": true
       },
-      "elements": ["organizer-ends-every-talk-with-a-specific-ask"]
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     },
     {
       "key": "scene-talk.state-request.i-work-at-employer-and-it-would-cost-us",
@@ -9684,8 +9635,7 @@
       "piece": {
         "of": "donor-ask-request-cause",
         "part": "reason"
-      },
-      "elements": ["job-center-worker-at-the-clemency-hearing"]
+      }
     },
     {
       "key": "scene-talk.state-request.people-at-employer-talk-about-it-all-the-time",
@@ -9806,7 +9756,7 @@
         "part": "core",
         "required": true
       },
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     },
     {
       "key": "scene-talk.follow-threaten.i-ll-make-sure-everyone-at-employer-hears-how-you-voted",
@@ -9899,7 +9849,7 @@
         "part": "core",
         "required": true
       },
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     },
     {
       "key": "scene-talk.close-promise.i-ll-get-you-one-page-on-about-nothing-more",
@@ -9994,10 +9944,7 @@
         "part": "core",
         "required": true
       },
-      "elements": [
-        "a-councilmember-says-gifts-do-not-decide-votes",
-        "pattern-b04-the-check-you-send-back"
-      ]
+      "elements": ["a-councilmember-says-gifts-do-not-decide-votes"]
     },
     {
       "key": "scene-talk.reply-decline.on-about-i-m-going-where-the-voters-are",
@@ -10123,11 +10070,7 @@
         "of": "donor-ask-reply-decline",
         "part": "core",
         "required": true
-      },
-      "elements": [
-        "a-question-counted-as-a-pledge",
-        "member-asked-for-a-vote-stays-undecided-until-the-floor"
-      ]
+      }
     },
     {
       "key": "scene-talk.reply-decline.your-money-doesn-t-buy-my-position-on-about",
@@ -10159,10 +10102,7 @@
         "part": "core",
         "required": true
       },
-      "elements": [
-        "a-councilmember-says-gifts-do-not-decide-votes",
-        "pattern-b04-the-check-you-send-back"
-      ]
+      "elements": ["a-councilmember-says-gifts-do-not-decide-votes"]
     },
     {
       "key": "scene-talk.reply-decline.we-just-see-about-differently-and-that-s-fine",
@@ -10225,10 +10165,7 @@
         "part": "core",
         "required": true
       },
-      "elements": [
-        "a-councilmember-says-gifts-do-not-decide-votes",
-        "pattern-b04-the-check-you-send-back"
-      ]
+      "elements": ["a-councilmember-says-gifts-do-not-decide-votes"]
     },
     {
       "key": "scene-talk.reply-refuse.no-not-on-about",
@@ -10321,11 +10258,7 @@
         "of": "donor-ask-reply-apologize",
         "part": "core",
         "required": true
-      },
-      "elements": [
-        "a-question-counted-as-a-pledge",
-        "member-asked-for-a-vote-stays-undecided-until-the-floor"
-      ]
+      }
     },
     {
       "key": "scene-talk.state-ask.we-re-running-a-story-that-says-you-took-money-from-briber-before-the-",
@@ -10562,8 +10495,7 @@
       "tag": {
         "move": "ask",
         "key": "threat"
-      },
-      "elements": ["reporter-calls-on-a-recorded-no"]
+      }
     },
     {
       "key": "scene-talk.reply-answer.i-couldn-t-say-no-to-someone-that-close-to-me",
@@ -10759,10 +10691,7 @@
         "move": "accept",
         "key": "threat"
       },
-      "elements": [
-        "no-bid-contract-with-ties-story",
-        "reporter-names-the-allegation"
-      ]
+      "elements": ["reporter-names-the-allegation"]
     },
     {
       "key": "scene-talk.close-accept.the-story-will-say-you-deny-it-and-what-they-show",
@@ -10789,10 +10718,7 @@
         "move": "accept",
         "key": "threat"
       },
-      "elements": [
-        "no-bid-contract-with-ties-story",
-        "reporter-names-the-allegation"
-      ]
+      "elements": ["reporter-names-the-allegation"]
     },
     {
       "key": "scene-talk.reply-confront.run-it-then-we-re-done",
@@ -11110,8 +11036,7 @@
       "tag": {
         "move": "tell-reason",
         "key": "favor-asked"
-      },
-      "elements": ["longtime-worker-asks-for-personal-endorsement"]
+      }
     },
     {
       "key": "scene-talk.state-tell-need.i-d-like-you-to-say-so",
@@ -11136,8 +11061,7 @@
       "tag": {
         "move": "tell-need",
         "key": "favor-asked"
-      },
-      "elements": ["longtime-worker-asks-for-personal-endorsement"]
+      }
     },
     {
       "key": "scene-talk.state-tell-reason.we-don-t-know-each-other-well",
@@ -11261,8 +11185,7 @@
       "tag": {
         "move": "request",
         "key": "favor-asked"
-      },
-      "elements": ["longtime-worker-asks-for-personal-endorsement"]
+      }
     },
     {
       "key": "scene-talk.state-request.i-m-asking-for-it",
@@ -11312,8 +11235,7 @@
       "tag": {
         "move": "request",
         "key": "favor-asked"
-      },
-      "elements": ["longtime-worker-asks-for-personal-endorsement"]
+      }
     },
     {
       "key": "scene-talk.state-request.i-need-your-endorsement",
@@ -11338,8 +11260,7 @@
       "tag": {
         "move": "request",
         "key": "favor-asked"
-      },
-      "elements": ["longtime-worker-asks-for-personal-endorsement"]
+      }
     },
     {
       "key": "scene-talk.state-tell-reason.you-said-a-few-days-i-m-back",
@@ -11387,8 +11308,7 @@
       "tag": {
         "move": "request",
         "key": "favor-asked"
-      },
-      "elements": ["longtime-worker-asks-for-personal-endorsement"]
+      }
     },
     {
       "key": "scene-talk.reply-agree.you-have-my-endorsement",
@@ -11411,11 +11331,7 @@
       "tag": {
         "move": "agree",
         "key": "favor-asked"
-      },
-      "elements": [
-        "longtime-worker-asks-for-personal-endorsement",
-        "mayor-endorses-all-but-one"
-      ]
+      }
     },
     {
       "key": "scene-talk.reply-agree.you-stood-by-me-i-ll-stand-by-you",
@@ -11489,10 +11405,7 @@
         "move": "decline",
         "key": "favor-asked"
       },
-      "elements": [
-        "official-declines-to-endorse",
-        "official-backs-incumbents-not-open-seats"
-      ]
+      "elements": ["official-declines-to-endorse"]
     },
     {
       "key": "scene-talk.reply-decline.i-ve-already-given-my-word-to-someone-else",
@@ -12994,8 +12907,7 @@
       "tag": {
         "move": "answer",
         "key": "news-received"
-      },
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      }
     },
     {
       "key": "scene-talk.follow-press.people-are-going-to-ask-you-about-issue-whether-you-chase-it-or-not",
@@ -13021,8 +12933,7 @@
       "tag": {
         "move": "press",
         "key": "news-received"
-      },
-      "elements": ["pattern-b6-08-stopped-in-the-aisle-asked-at-the-door"]
+      }
     },
     {
       "key": "scene-talk.follow-press.then-start-knocking-they-ve-already-been-here",
@@ -14076,8 +13987,7 @@
       "tag": {
         "move": "thank",
         "key": "threat"
-      },
-      "elements": ["authority-before-floodwater"]
+      }
     },
     {
       "key": "scene-talk.follow-answer.it-puts-the-state-on-record-as-acting-if-federal-aid-comes-it-comes",
@@ -14103,10 +14013,7 @@
         "move": "answer",
         "key": "threat"
       },
-      "elements": [
-        "pattern-c17-the-disaster-bigger-than-your-government",
-        "authority-before-floodwater"
-      ]
+      "elements": ["pattern-c17-the-disaster-bigger-than-your-government"]
     },
     {
       "key": "scene-talk.follow-accept.understood-we-ll-work-with-what-we-have",
@@ -14642,8 +14549,7 @@
       "tag": {
         "move": "refuse",
         "key": "serve-asked"
-      },
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      }
     },
     {
       "key": "scene-talk.follow-refuse.i-can-t-promise-that-i-d-be-lying-to-you",
@@ -14669,8 +14575,7 @@
       "tag": {
         "move": "refuse",
         "key": "serve-asked"
-      },
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      }
     },
     {
       "key": "scene-talk.reply-agree.then-yes-i-ll-run-with-you",
@@ -14827,10 +14732,7 @@
         "move": "tell",
         "key": "news-received"
       },
-      "elements": [
-        "petition-short-by-a-few-names",
-        "petition-the-hustle-before-the-deadline"
-      ]
+      "elements": ["petition-the-hustle-before-the-deadline"]
     },
     {
       "key": "scene-talk.state-tell.we-re-behind-on-the-petition-i-ve-been-watching-the-sheets",
@@ -14855,10 +14757,7 @@
         "move": "tell",
         "key": "news-received"
       },
-      "elements": [
-        "petition-the-hustle-before-the-deadline",
-        "petition-short-by-a-few-names"
-      ]
+      "elements": ["petition-the-hustle-before-the-deadline"]
     },
     {
       "key": "scene-talk.state-tell.there-s-nothing-on-your-petition-yet-time-is-short",
@@ -15114,7 +15013,7 @@
         "move": "promise",
         "key": "news-received"
       },
-      "elements": ["petition-the-hustle-before-the-deadline"]
+      "elements": ["petition-short-by-a-few-names"]
     },
     {
       "key": "scene-talk.follow-thank.good-bring-the-sheets-in-before-the-deadline",
@@ -15233,8 +15132,7 @@
       "tag": {
         "move": "narrate",
         "key": "news-received"
-      },
-      "elements": ["petition-short-by-a-few-names"]
+      }
     },
     {
       "key": "scene-talk.narrate-narrate.you-have-bill-drafted-and-no-names-on-it-but-yours-you-go-to-see-first",
@@ -16103,8 +16001,7 @@
       "tag": {
         "move": "accept",
         "key": "vote-wanted"
-      },
-      "elements": ["a-question-counted-as-a-pledge"]
+      }
     },
     {
       "key": "scene-talk.follow-accept.then-i-m-short-on-bill",
@@ -16157,8 +16054,7 @@
       "tag": {
         "move": "threaten",
         "key": "vote-wanted"
-      },
-      "elements": ["pattern-b7-10-the-group-remembers"]
+      }
     },
     {
       "key": "scene-talk.open-greet.i-m-down-to-one-name-on-bill-it-s-yours",
@@ -17583,8 +17479,7 @@
       "tag": {
         "move": "offer",
         "key": "favor-asked"
-      },
-      "elements": ["pattern-b7-11-no-and-then-again"]
+      }
     },
     {
       "key": "scene-talk.follow-bargain.what-would-it-take-on-bill-name-it",
@@ -17609,8 +17504,7 @@
       "tag": {
         "move": "bargain",
         "key": "favor-asked"
-      },
-      "elements": ["pattern-a15-your-people-s-votes-for-a-price"]
+      }
     },
     {
       "key": "scene-talk.close-accept.alright-bill-stays-between-us-then",
@@ -17878,10 +17772,7 @@
         "move": "warn",
         "key": "favor-asked"
       },
-      "elements": [
-        "pattern-b7-10-the-group-remembers",
-        "hint-at-loss-of-political-support"
-      ]
+      "elements": ["hint-at-loss-of-political-support"]
     },
     {
       "key": "scene-talk.close-warn.i-ll-remember-you-said-no-on-contract",
@@ -17908,10 +17799,7 @@
         "move": "warn",
         "key": "favor-asked"
       },
-      "elements": [
-        "pattern-b7-10-the-group-remembers",
-        "hint-at-loss-of-political-support"
-      ]
+      "elements": ["hint-at-loss-of-political-support"]
     },
     {
       "key": "scene-talk.narrate-narrate.name-is-back-about-contract-and-has-stopped-asking-nicely",
@@ -19123,10 +19011,7 @@
         "move": "warn",
         "key": "favor-asked"
       },
-      "elements": [
-        "pattern-b7-10-the-group-remembers",
-        "a-gift-comes-with-a-call-about-a-bill"
-      ]
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     },
     {
       "key": "scene-talk.reply-lie.i-ve-been-pushing-bill-with-leadership",
@@ -19410,7 +19295,7 @@
         "move": "plea",
         "key": "favor-asked"
       },
-      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     },
     {
       "key": "scene-talk.follow-plea.people-at-employer-are-counting-on-bill-please",
@@ -19564,7 +19449,7 @@
         "move": "press",
         "key": "favor-asked"
       },
-      "elements": ["organizer-ends-every-talk-with-a-specific-ask"]
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     },
     {
       "key": "scene-talk.close-warn.people-at-employer-will-hear-how-you-answered-on-bill",
@@ -19591,7 +19476,7 @@
         "move": "warn",
         "key": "favor-asked"
       },
-      "elements": ["pattern-b7-10-the-group-remembers"]
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     },
     {
       "key": "scene-talk.close-accept.then-i-ll-take-it-to-the-people-at-employer",
@@ -19932,10 +19817,7 @@
         "move": "press",
         "key": "favor-asked"
       },
-      "elements": [
-        "a-gift-comes-with-a-call-about-a-bill",
-        "member-asked-for-a-vote-stays-undecided-until-the-floor"
-      ]
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     },
     {
       "key": "scene-talk.follow-press.i-have-to-tell-employer-where-you-stand-on-bill",
@@ -19986,7 +19868,7 @@
         "move": "press",
         "key": "favor-asked"
       },
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     },
     {
       "key": "scene-talk.follow-threaten.i-ll-tell-everyone-at-employer-where-you-stood-on-bill",
@@ -20090,8 +19972,7 @@
       "tag": {
         "move": "accept",
         "key": "favor-asked"
-      },
-      "elements": ["pattern-b7-07-the-witness-in-the-hall"]
+      }
     },
     {
       "key": "scene-talk.follow-accept.deal-i-ll-get-you-what-employer-knows-about-bill",
@@ -20352,10 +20233,7 @@
         "move": "thank",
         "key": "favor-asked"
       },
-      "elements": [
-        "pattern-b7-01-are-you-still-with-us",
-        "a-question-counted-as-a-pledge"
-      ]
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     },
     {
       "key": "scene-talk.follow-thank.thank-you-employer-will-be-glad-to-hear-it",
@@ -20538,10 +20416,7 @@
         "move": "apologize",
         "key": "favor-asked"
       },
-      "elements": [
-        "a-question-counted-as-a-pledge",
-        "member-asked-for-a-vote-stays-undecided-until-the-floor"
-      ]
+      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
     },
     {
       "key": "scene-talk.reply-relent.alright-bring-someone-from-employer-and-i-ll-hear-them-out",
@@ -20748,10 +20623,7 @@
         "move": "decline",
         "key": "favor-asked"
       },
-      "elements": [
-        "a-councilmember-says-gifts-do-not-decide-votes",
-        "pattern-b04-the-check-you-send-back"
-      ]
+      "elements": ["a-councilmember-says-gifts-do-not-decide-votes"]
     },
     {
       "key": "scene-talk.reply-decline.i-ll-be-voting-your-side-bill-i-d-rather-tell-you-now",
@@ -21313,8 +21185,7 @@
       "tag": {
         "move": "narrate",
         "key": "door"
-      },
-      "elements": ["canvasser-knocks-the-frame-and-steps-back"]
+      }
     },
     {
       "key": "scene-talk.narrate-narrate.you-knock-again-name-opens-up-and-sees-it-s-you",
@@ -21373,8 +21244,7 @@
       "tag": {
         "move": "narrate",
         "key": "door"
-      },
-      "elements": ["canvasser-knocks-the-frame-and-steps-back"]
+      }
     },
     {
       "key": "scene-talk.state-request.hi-i-m-self-i-m-running-for-office-would-you-sign-my-petition",
@@ -21509,7 +21379,7 @@
         "move": "request",
         "key": "door"
       },
-      "elements": ["stump-opens-on-who-they-are-and-the-office-sought"]
+      "elements": ["volunteer-opens-with-name-office-and-three-points"]
     },
     {
       "key": "scene-talk.state-request.i-m-self-the-vote-for-office-is-vote-day-can-i-count-on-you",
@@ -21536,10 +21406,7 @@
         "move": "request",
         "key": "door"
       },
-      "elements": [
-        "stump-the-vote-ask-is-soft",
-        "stump-opens-on-who-they-are-and-the-office-sought"
-      ]
+      "elements": ["volunteer-opens-with-name-office-and-three-points"]
     },
     {
       "key": "scene-talk.state-request.i-m-self-running-for-office-i-d-like-your-vote-on-vote-day",
@@ -21566,10 +21433,7 @@
         "move": "request",
         "key": "door"
       },
-      "elements": [
-        "stump-the-vote-ask-is-soft",
-        "stump-opens-on-who-they-are-and-the-office-sought"
-      ]
+      "elements": ["volunteer-opens-with-name-office-and-three-points"]
     },
     {
       "key": "scene-talk.state-request.i-m-self-running-for-office-against-rival-can-i-count-on-you",
@@ -21596,7 +21460,7 @@
         "move": "request",
         "key": "door"
       },
-      "elements": ["stump-opens-on-who-they-are-and-the-office-sought"]
+      "elements": ["volunteer-opens-with-name-office-and-three-points"]
     },
     {
       "key": "scene-talk.reply-agree.fine-i-ll-put-my-name-down-for-office",
@@ -22209,11 +22073,7 @@
       "tag": {
         "move": "decline",
         "key": "door"
-      },
-      "elements": [
-        "resident-will-vote-but-does-not-share",
-        "member-asked-for-a-vote-stays-undecided-until-the-floor"
-      ]
+      }
     },
     {
       "key": "scene-talk.reply-decline.i-haven-t-decided-who-gets-my-vote-for-office-ask-me-closer-to-vote-day",
@@ -22596,8 +22456,7 @@
       "tag": {
         "move": "deflect",
         "key": "door"
-      },
-      "elements": ["member-asked-for-a-vote-stays-undecided-until-the-floor"]
+      }
     },
     {
       "key": "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
@@ -22899,8 +22758,7 @@
       "tag": {
         "move": "thank",
         "key": "door"
-      },
-      "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
+      }
     },
     {
       "key": "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-on-the-race-for-office",
@@ -23953,8 +23811,7 @@
       "tag": {
         "move": "comfort",
         "key": "door"
-      },
-      "elements": ["layoff-line-this-isnt-about-your-performance"]
+      }
     },
     {
       "key": "scene-talk.follow-comfort.a-notice-for-deadline-is-a-lot-to-carry-i-m-sorry",
@@ -24282,8 +24139,7 @@
       "tag": {
         "move": "ask",
         "key": "vote-wanted"
-      },
-      "elements": ["door-ask-is-what-should-the-office-do"]
+      }
     },
     {
       "key": "scene-talk.reply-ask.what-would-you-do-first-if-place-elects-you",
@@ -24740,8 +24596,7 @@
       "tag": {
         "move": "thank",
         "key": "vote-wanted"
-      },
-      "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
+      }
     },
     {
       "key": "scene-talk.close-promise.i-ll-keep-my-word-on-cause-you-ll-see",
@@ -26343,8 +26198,7 @@
       "tag": {
         "move": "warn",
         "key": "vote-wanted"
-      },
-      "elements": ["pattern-b7-10-the-group-remembers"]
+      }
     },
     {
       "key": "scene-talk.close-accept.alright-i-know-where-you-stand-on-bill",
@@ -26689,10 +26543,7 @@
         "move": "plea",
         "key": "vote-wanted"
       },
-      "elements": [
-        "pattern-c03-the-deciding-vote",
-        "pattern-b7-01-are-you-still-with-us"
-      ]
+      "elements": ["pattern-c03-the-deciding-vote"]
     },
     {
       "key": "scene-talk.reply-agree.alright-put-me-down-for-about",
@@ -26772,8 +26623,7 @@
       "tag": {
         "move": "decline",
         "key": "vote-wanted"
-      },
-      "elements": ["vote-present-until-the-floor"]
+      }
     },
     {
       "key": "scene-talk.reply-decline.i-won-t-work-against-bill-i-can-t-vote-for-it-either",
@@ -26799,8 +26649,7 @@
       "tag": {
         "move": "decline",
         "key": "vote-wanted"
-      },
-      "elements": ["vote-present-until-the-floor"]
+      }
     },
     {
       "key": "scene-talk.reply-bargain.add-a-yes-on-my-next-bill-to-bill-and-we-re-done",
@@ -26851,10 +26700,7 @@
         "move": "bargain",
         "key": "vote-wanted"
       },
-      "elements": [
-        "pattern-b7-04-one-section-for-one-vote",
-        "pattern-b7-02-will-you-carry-it"
-      ]
+      "elements": ["pattern-b7-04-one-section-for-one-vote"]
     },
     {
       "key": "scene-talk.reply-bargain.vote-with-me-when-mine-comes-up-and-bill-has-me",
@@ -27350,10 +27196,7 @@
         "move": "refuse",
         "key": "favor-asked"
       },
-      "elements": [
-        "a-councilmember-says-gifts-do-not-decide-votes",
-        "pattern-b04-the-check-you-send-back"
-      ]
+      "elements": ["a-councilmember-says-gifts-do-not-decide-votes"]
     },
     {
       "key": "scene-talk.reply-refuse.i-ve-heard-the-people-at-employer-out-my-answer-on-bill-is-still-no",
@@ -28003,8 +27846,7 @@
       "tag": {
         "move": "answer",
         "key": "loss"
-      },
-      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
+      }
     },
     {
       "key": "scene-talk.follow-answer.everyone-loved-deceased",
@@ -28280,10 +28122,7 @@
       "tag": {
         "move": "warn",
         "key": "favor-asked"
-      },
-      "elements": [
-        "a-challenger-skips-the-debate-and-the-incumbent-faces-an-empty-chair"
-      ]
+      }
     },
     {
       "key": "scene-talk.close-warn.we-ll-still-report-on-office",
@@ -28333,8 +28172,7 @@
       "tag": {
         "move": "press",
         "key": "favor-asked"
-      },
-      "elements": ["turning-down-an-offer-politely-keeps-the-door-open"]
+      }
     },
     {
       "key": "scene-talk.close-press.outlet-would-still-welcome-you",
@@ -28384,8 +28222,7 @@
       "tag": {
         "move": "press",
         "key": "favor-asked"
-      },
-      "elements": ["turning-down-an-offer-politely-keeps-the-door-open"]
+      }
     },
     {
       "key": "scene-talk.narrate-narrate.a-call-comes-in-from-name",
@@ -28577,8 +28414,7 @@
       "tag": {
         "move": "request",
         "key": "favor-asked"
-      },
-      "elements": ["incumbent-will-do-one-debate-and-it-is-the-chamber's"]
+      }
     },
     {
       "key": "scene-talk.state-request.we-re-setting-up-the-office-debate-on-outlet-will-you-be-on-the-stage",
@@ -28602,8 +28438,7 @@
       "tag": {
         "move": "request",
         "key": "favor-asked"
-      },
-      "elements": ["incumbent-will-do-one-debate-and-it-is-the-chamber's"]
+      }
     },
     {
       "key": "scene-talk.state-request.would-you-debate-for-office-on-outlet",
@@ -28627,8 +28462,7 @@
       "tag": {
         "move": "request",
         "key": "favor-asked"
-      },
-      "elements": ["incumbent-will-do-one-debate-and-it-is-the-chamber's"]
+      }
     },
     {
       "key": "scene-talk.state-request.we-d-like-you-in-the-office-debate-on-outlet",
@@ -28652,8 +28486,7 @@
       "tag": {
         "move": "request",
         "key": "favor-asked"
-      },
-      "elements": ["incumbent-will-do-one-debate-and-it-is-the-chamber's"]
+      }
     },
     {
       "key": "scene-talk.reply-ask.how-would-the-debate-for-office-work",
@@ -28955,11 +28788,7 @@
       "tag": {
         "move": "decline",
         "key": "favor-asked"
-      },
-      "elements": [
-        "incumbent-will-do-one-debate-and-it-is-the-chamber's",
-        "candidates-skip-forums-out-of-discomfort"
-      ]
+      }
     },
     {
       "key": "scene-talk.reply-decline.count-me-out",
@@ -28983,8 +28812,7 @@
       "tag": {
         "move": "decline",
         "key": "favor-asked"
-      },
-      "elements": ["incumbent-will-do-one-debate-and-it-is-the-chamber's"]
+      }
     },
     {
       "key": "scene-talk.reply-decline.no-debate-thanks",
@@ -29008,8 +28836,7 @@
       "tag": {
         "move": "decline",
         "key": "favor-asked"
-      },
-      "elements": ["incumbent-will-do-one-debate-and-it-is-the-chamber's"]
+      }
     },
     {
       "key": "scene-talk.reply-decline.not-this-one",
@@ -29033,8 +28860,7 @@
       "tag": {
         "move": "decline",
         "key": "favor-asked"
-      },
-      "elements": ["incumbent-will-do-one-debate-and-it-is-the-chamber's"]
+      }
     },
     {
       "key": "scene-talk.reply-stall.not-sure-yet",
@@ -30340,8 +30166,7 @@
       "tag": {
         "move": "press",
         "key": "favor-asked"
-      },
-      "elements": ["incumbent-will-do-one-debate-and-it-is-the-chamber's"]
+      }
     },
     {
       "key": "scene-talk.follow-accept.understood-outlet-will-keep-the-debate-moving",
@@ -30365,8 +30190,7 @@
       "tag": {
         "move": "accept",
         "key": "favor-asked"
-      },
-      "elements": ["empty-chair-gets-the-stage"]
+      }
     },
     {
       "key": "scene-talk.follow-accept.it-s-up-to-you-outlet-will-keep-going",
@@ -30390,8 +30214,7 @@
       "tag": {
         "move": "accept",
         "key": "favor-asked"
-      },
-      "elements": ["empty-chair-gets-the-stage"]
+      }
     },
     {
       "key": "scene-talk.follow-accept.okay-outlet-will-keep-things-going",
@@ -36634,8 +36457,7 @@
       "tag": {
         "move": "answer",
         "key": "favor-asked"
-      },
-      "elements": ["voluntold-at-church"]
+      }
     },
     {
       "key": "scene-talk.follow-answer.signs-mailers-rides",
@@ -40394,8 +40216,7 @@
       "tag": {
         "move": "answer",
         "key": "loss"
-      },
-      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+      }
     },
     {
       "key": "scene-talk.follow-accept.good-i-ll-leave-absent-to-you",
@@ -47659,7 +47480,7 @@
         "move": "promise",
         "key": "news-received"
       },
-      "elements": ["petition-the-hustle-before-the-deadline"]
+      "elements": ["petition-short-by-a-few-names"]
     },
     {
       "key": "scene-talk.reply-promise.then-i-m-going-out-to-ask-people-to-sign-for-office",
@@ -47706,7 +47527,7 @@
         "move": "promise",
         "key": "news-received"
       },
-      "elements": ["petition-the-hustle-before-the-deadline"]
+      "elements": ["petition-short-by-a-few-names"]
     },
     {
       "key": "scene-talk.reply-ask.what-happens-to-my-run-in-place-if-it-stays-short",
@@ -47964,7 +47785,7 @@
         "move": "promise",
         "key": "news-received"
       },
-      "elements": ["petition-the-hustle-before-the-deadline"]
+      "elements": ["petition-short-by-a-few-names"]
     },
     {
       "key": "scene-talk.reply-deflect.i-can-t-get-out-and-canvass-for-office-just-now",
@@ -48522,10 +48343,7 @@
         "move": "answer",
         "key": "news-received"
       },
-      "elements": [
-        "petition-short-by-a-few-names",
-        "a-signature-challenge-leaves-a-candidate-short"
-      ]
+      "elements": ["petition-short-by-a-few-names"]
     },
     {
       "key": "scene-talk.follow-press.the-sheets-for-office-don-t-fill-themselves-and-due-is-coming",
@@ -49094,8 +48912,7 @@
       "tag": {
         "move": "tell",
         "key": "news-received"
-      },
-      "elements": ["petition-short-by-a-few-names"]
+      }
     },
     {
       "key": "scene-talk.state-tell.there-aren-t-enough-names-on-the-petition-for-office-and-time-is-going",
@@ -49121,10 +48938,7 @@
         "move": "tell",
         "key": "news-received"
       },
-      "elements": [
-        "petition-short-by-a-few-names",
-        "petition-the-hustle-before-the-deadline"
-      ]
+      "elements": ["petition-the-hustle-before-the-deadline"]
     },
     {
       "key": "scene-talk.narrate-narrate.the-sheets-sit-open-on-the-counter-in-front-of-name-and-most-of-the-lines-are-still-empt",
@@ -52997,8 +52811,7 @@
           "key": "favor-asked",
           "requiresFacts": ["office"]
         }
-      ],
-      "elements": ["pattern-a16-someone-close-to-you-runs"]
+      ]
     },
     {
       "move": "follow-answer",
@@ -54522,8 +54335,7 @@
       "tag": {
         "move": "press",
         "key": "favor-asked"
-      },
-      "elements": ["spouse-calls-a-run-a-huge-sacrifice"]
+      }
     },
     {
       "key": "scene-talk.follow-press.it-s-a-lot-running-for-office-by-yourself",
@@ -54985,8 +54797,7 @@
       "tag": {
         "move": "answer",
         "key": "threat"
-      },
-      "elements": ["pattern-a39-be-there-that-night"]
+      }
     },
     {
       "key": "scene-talk.follow-press.child-was-scared-too",
@@ -59189,8 +59000,7 @@
       "tag": {
         "move": "thank",
         "key": "favor-asked"
-      },
-      "elements": ["offer-call-says-the-purpose-in-the-first-breath"]
+      }
     },
     {
       "key": "scene-talk.close-thank.good-to-have-you-welcome-to-employer",
@@ -63586,8 +63396,7 @@
       "tag": {
         "move": "answer",
         "key": "arrival"
-      },
-      "elements": ["unwritten-routines-nobody-explains"]
+      }
     },
     {
       "key": "scene-talk.follow-answer.at-workplace-things-go-in-back-and-i-call-breaks",
@@ -65487,8 +65296,7 @@
       "tag": {
         "move": "answer",
         "key": "arrival"
-      },
-      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+      }
     },
     {
       "key": "scene-talk.follow-answer.child-has-been-fine-quiet-but-fine",
@@ -66812,10 +66620,7 @@
         "move": "thank",
         "key": "news-received"
       },
-      "elements": [
-        "pattern-b6-05-the-last-day",
-        "pattern-b6-01-the-one-who-is-far-away"
-      ]
+      "elements": ["pattern-b6-01-the-one-who-is-far-away"]
     },
     {
       "key": "scene-talk.close-promise.i-ll-show-up",
@@ -66908,8 +66713,7 @@
       "tag": {
         "move": "accept",
         "key": "favor-asked"
-      },
-      "elements": ["turning-down-an-offer-politely-keeps-the-door-open"]
+      }
     },
     {
       "key": "scene-talk.close-accept.your-call",
@@ -66967,8 +66771,7 @@
       "tag": {
         "move": "accept",
         "key": "favor-asked"
-      },
-      "elements": ["turning-down-an-offer-politely-keeps-the-door-open"]
+      }
     },
     {
       "key": "scene-talk.close-warn.a-long-race",
@@ -71744,8 +71547,7 @@
       "tag": {
         "move": "answer",
         "key": "loss"
-      },
-      "elements": ["layoff-line-this-isnt-about-your-performance"]
+      }
     },
     {
       "key": "scene-talk.follow-answer.they-cut-the-job-as-position-not-you",
@@ -71972,11 +71774,7 @@
       "tag": {
         "move": "apologize",
         "key": "loss"
-      },
-      "elements": [
-        "mayor-owns-the-mistake-and-says-what-she-assumed",
-        "drafter-apologizes-for-lost-raises-and-denies-a-crisis"
-      ]
+      }
     },
     {
       "key": "scene-talk.follow-apologize.you-re-right-to-be-angry-and-i-m-sorry-about-workplace",
@@ -72001,8 +71799,7 @@
       "tag": {
         "move": "apologize",
         "key": "loss"
-      },
-      "elements": ["drafter-apologizes-for-lost-raises-and-denies-a-crisis"]
+      }
     },
     {
       "key": "scene-talk.follow-apologize.i-m-sorry-the-job-as-position-had-to-end-like-this",
@@ -72027,8 +71824,7 @@
       "tag": {
         "move": "apologize",
         "key": "loss"
-      },
-      "elements": ["drafter-apologizes-for-lost-raises-and-denies-a-crisis"]
+      }
     },
     {
       "key": "scene-talk.follow-deflect.i-can-t-change-it-let-s-talk-about-the-terms-at-workplace",
@@ -72054,10 +71850,7 @@
         "move": "deflect",
         "key": "loss"
       },
-      "elements": [
-        "layoff-line-i-cant-go-into-details",
-        "pattern-b5-03-the-job-ends"
-      ]
+      "elements": ["layoff-line-i-cant-go-into-details"]
     },
     {
       "key": "scene-talk.follow-deflect.not-mine-to-answer-i-can-explain-the-offer-from-workplace",
@@ -72944,8 +72737,7 @@
       "tag": {
         "move": "promise",
         "key": "loss"
-      },
-      "elements": ["severance-agreement-handed-over-at-meeting"]
+      }
     },
     {
       "key": "scene-talk.close-promise.you-have-my-word-on-the-reference-for-work-as-position",
@@ -74231,8 +74023,7 @@
       "tag": {
         "move": "answer",
         "key": "favor-asked"
-      },
-      "elements": ["layoff-by-impersonal-wording-and-no-names"]
+      }
     },
     {
       "key": "scene-talk.follow-answer.i-want-steady-work-as-position-nothing-fancy",
@@ -74565,8 +74356,7 @@
       "tag": {
         "move": "warn",
         "key": "favor-asked"
-      },
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      }
     },
     {
       "key": "scene-talk.close-warn.i-ll-remember-who-answered-when-i-lost-the-job-as-position",
@@ -75701,8 +75491,7 @@
       "tag": {
         "move": "accept",
         "key": "vote-wanted"
-      },
-      "elements": ["a-question-counted-as-a-pledge"]
+      }
     },
     {
       "key": "scene-talk.follow-accept.i-won-t-push-you-any-further-on-bill",
@@ -75754,8 +75543,7 @@
       "tag": {
         "move": "accept",
         "key": "vote-wanted"
-      },
-      "elements": ["staff-sound-out-members-one-by-one"]
+      }
     },
     {
       "key": "scene-talk.follow-accept.that-s-a-fair-trade-on-bill-i-ll-look-at-section-section",
@@ -75855,8 +75643,7 @@
       "tag": {
         "move": "plea",
         "key": "vote-wanted"
-      },
-      "elements": ["pattern-b7-01-are-you-still-with-us"]
+      }
     },
     {
       "key": "scene-talk.follow-threaten.people-will-remember-how-you-voted-on-bill",
@@ -76017,8 +75804,7 @@
       "tag": {
         "move": "warn",
         "key": "vote-wanted"
-      },
-      "elements": ["pattern-b7-10-the-group-remembers"]
+      }
     },
     {
       "key": "scene-talk.close-press.i-ll-ask-you-again-before-the-vote-on-bill",
@@ -76391,10 +76177,7 @@
         "move": "press",
         "key": "vote-wanted"
       },
-      "elements": [
-        "pattern-c38-the-promise-and-the-bill-on-your-desk",
-        "a-question-counted-as-a-pledge"
-      ]
+      "elements": ["a-question-counted-as-a-pledge"]
     },
     {
       "key": "scene-talk.follow-accept.i-ll-take-another-look-at-section-section-of-bill",
@@ -76458,10 +76241,7 @@
         "move": "press",
         "key": "vote-wanted"
       },
-      "elements": [
-        "pattern-c38-the-promise-and-the-bill-on-your-desk",
-        "a-question-counted-as-a-pledge"
-      ]
+      "elements": ["a-question-counted-as-a-pledge"]
     },
     {
       "key": "scene-talk.follow-plea.i-m-counting-on-you-for-bill-please-don-t-leave-me-short",
@@ -76551,10 +76331,7 @@
         "move": "thank",
         "key": "news-received"
       },
-      "elements": [
-        "family-asks-who-covers-the-kids",
-        "wife-says-daughters-get-a-vote-too"
-      ]
+      "elements": ["wife-says-daughters-get-a-vote-too"]
     },
     {
       "key": "scene-talk.follow-promise.then-i-ll-take-child-on-the-nights-you-re-at-the-meetings",
@@ -78765,11 +78542,7 @@
       "tag": {
         "move": "press",
         "key": "favor-asked"
-      },
-      "elements": [
-        "reporter-seeks-an-unscheduled-interview",
-        "deadline-behind-request-for-comment"
-      ]
+      }
     },
     {
       "key": "scene-talk.follow-press.the-invitation-from-outlet-stands",
@@ -78793,8 +78566,7 @@
       "tag": {
         "move": "press",
         "key": "favor-asked"
-      },
-      "elements": ["deadline-behind-request-for-comment"]
+      }
     },
     {
       "key": "scene-talk.follow-press.we-d-still-like-your-side-for-outlet",
@@ -78818,11 +78590,7 @@
       "tag": {
         "move": "press",
         "key": "favor-asked"
-      },
-      "elements": [
-        "reporter-seeks-an-unscheduled-interview",
-        "deadline-behind-request-for-comment"
-      ]
+      }
     },
     {
       "key": "scene-talk.follow-accept.understood-outlet-will-leave-it-for-now",
@@ -78846,8 +78614,7 @@
       "tag": {
         "move": "accept",
         "key": "favor-asked"
-      },
-      "elements": ["quote-refusal-ends-interview"]
+      }
     },
     {
       "key": "scene-talk.follow-accept.that-s-your-call-outlet-won-t-push",
@@ -78871,8 +78638,7 @@
       "tag": {
         "move": "accept",
         "key": "favor-asked"
-      },
-      "elements": ["quote-refusal-ends-interview"]
+      }
     },
     {
       "key": "scene-talk.follow-accept.no-problem-outlet-understands",

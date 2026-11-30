@@ -199,8 +199,7 @@
       "date": "2026-11-15",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["petition-short-by-a-few-names"]
+      }
     },
     {
       "key": "scene-words.arrival-home-alone.it-s-landing-you-sit-down-at-the-kitchen-table",
@@ -663,8 +662,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["canvasser-knocks-the-frame-and-steps-back"]
+      }
     },
     {
       "key": "scene-words.arrival-other-home-alone.begins-you-cross-a-yard-to-a-front-door",
@@ -1344,8 +1342,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["filing-at-the-clerks-counter"]
+      }
     },
     {
       "key": "scene-words.arrival-office-other.begins-name-meets-you-inside-where",
@@ -2205,8 +2202,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["the-mother-stopped-in-the-grocery-aisle"]
+      }
     },
     {
       "key": "scene-words.arrival-public-other.begins-name-stops-you-on-the-sidewalk-to-talk-about-happened",
@@ -2227,10 +2223,7 @@
       "tag": {
         "move": "narrate"
       },
-      "elements": [
-        "the-mother-stopped-in-the-grocery-aisle",
-        "rally-on-the-way-to-another-engagement"
-      ]
+      "elements": ["the-mother-stopped-in-the-grocery-aisle"]
     },
     {
       "key": "scene-words.arrival-public-other.begins-you-meet-name-downtown-and-the-talk-is-happened",
@@ -2699,8 +2692,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      }
     },
     {
       "key": "scene-words.lead-news-arrives-alone.a-letter-from-org-lies-open-in-front-of-you",
@@ -3322,8 +3314,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["workspace-ready-on-arrival"]
+      }
     },
     {
       "key": "scene-words.lead-first-day-alone.your-first-shift-at-org-starts-at-the-door",
@@ -3624,8 +3615,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-b5-05-under-one-roof-or-not"]
+      }
     },
     {
       "key": "scene-words.lead-arrival-alone.about-stands-in-the-hall-with-luggage",
@@ -3728,7 +3718,6 @@
       },
       "elements": [
         "layoff-the-supervisor-walks-the-line",
-        "severance-agreement-handed-over-at-meeting",
         "pattern-b5-03-the-job-ends"
       ]
     },
@@ -3750,8 +3739,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["severance-agreement-handed-over-at-meeting"]
+      }
     },
     {
       "key": "scene-words.lead-layoff-other.other-sets-a-folder-on-the-desk",
@@ -3857,8 +3845,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["queue-then-vote-then-the-returns"]
+      }
     },
     {
       "key": "scene-words.lead-polling-place-any.the-line-moves",
@@ -3878,8 +3865,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["queue-then-vote-then-the-returns"]
+      }
     },
     {
       "key": "scene-words.lead-polling-place-any.booths-stand-open",
@@ -3979,8 +3965,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["close-count-ends-in-a-concession"]
+      }
     },
     {
       "key": "scene-words.lead-race-lost-any.the-final-tally-for-office-puts-you-behind",
@@ -4101,8 +4086,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["town-reverses-police-dissolution-vote-a-week-later"]
+      }
     },
     {
       "key": "scene-words.lead-recall-any.clipboards-circulate-with-a-recall-petition-against-about",
@@ -4143,8 +4127,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["neighbor-with-a-clipboard"]
+      }
     },
     {
       "key": "scene-words.lead-press-interview-any.a-reporter-has-questions-about-bill",
@@ -4164,8 +4147,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["reporter-calls-on-a-recorded-no"]
+      }
     },
     {
       "key": "scene-words.lead-press-interview-any.the-reporter-s-notebook-has-bill-written-across-the-top",
@@ -4225,8 +4207,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["reporter-seeks-an-unscheduled-interview"]
+      }
     },
     {
       "key": "scene-words.lead-press-interview-any.outlet-has-sent-a-reporter-with-a-notebook",
@@ -4246,8 +4227,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["reporter-seeks-an-unscheduled-interview"]
+      }
     },
     {
       "key": "scene-words.lead-press-interview-any.the-reporter-s-badge-reads-outlet",
@@ -4267,8 +4247,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["reporter-seeks-an-unscheduled-interview"]
+      }
     },
     {
       "key": "scene-words.lead-press-interview-other.other-turns-on-a-recorder",
@@ -4348,11 +4327,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "pattern-c22-the-secret-comes-out",
-        "pattern-b28-follow-me-around"
-      ]
+      }
     },
     {
       "key": "scene-words.lead-scandal-any.the-story-in-outlet-names-you-and-offense",
@@ -4372,11 +4347,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "pattern-c22-the-secret-comes-out",
-        "pattern-b28-follow-me-around"
-      ]
+      }
     },
     {
       "key": "scene-words.lead-scandal-any.outlet-has-your-name-beside-the-word-offense",
@@ -4396,11 +4367,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "pattern-c22-the-secret-comes-out",
-        "pattern-b28-follow-me-around"
-      ]
+      }
     },
     {
       "key": "scene-words.lead-scandal-any.outlet-has-a-story-with-your-name-in-it",
@@ -4420,11 +4387,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "pattern-b28-follow-me-around",
-        "pattern-c22-the-secret-comes-out"
-      ]
+      }
     },
     {
       "key": "scene-words.lead-scandal-any.a-reporter-from-outlet-has-your-name-in-the-story",
@@ -4444,11 +4407,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "pattern-b28-follow-me-around",
-        "pattern-c22-the-secret-comes-out"
-      ]
+      }
     },
     {
       "key": "scene-words.lead-scandal-any.the-story-in-outlet-names-you",
@@ -4468,11 +4427,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "pattern-b28-follow-me-around",
-        "pattern-c22-the-secret-comes-out"
-      ]
+      }
     },
     {
       "key": "scene-words.lead-scandal-other.other-has-a-copy-of-the-story",
@@ -4492,8 +4447,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-b28-follow-me-around"]
+      }
     },
     {
       "key": "scene-words.lead-scandal-other.other-sets-the-paper-down-in-front-of-you",
@@ -4769,10 +4723,7 @@
       "tag": {
         "move": "narrate"
       },
-      "elements": [
-        "chair-reaches-out-before-the-seat-opens",
-        "a-party-starts-recruiting-for-a-seat"
-      ]
+      "elements": ["a-party-starts-recruiting-for-a-seat"]
     },
     {
       "key": "scene-words.lead-party-recruit-alone.a-party-pin-sits-beside-the-folder",
@@ -4792,8 +4743,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["a-party-starts-recruiting-for-a-seat"]
+      }
     },
     {
       "key": "scene-words.lead-party-welcome-other.other-greets-you-at-the-party-table",
@@ -4973,8 +4923,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["first-meeting-roundtable-reveals-different-kinds-of-help"]
+      }
     },
     {
       "key": "scene-words.lead-speech-afterward-other.other-steps-down-from-the-stage-and-comes-over",
@@ -5474,8 +5423,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["incumbent-will-do-one-debate-and-it-is-the-chamber's"]
+      }
     },
     {
       "key": "scene-words.lead-debate-invite-other.a-call-about-the-debate-comes-from-other",
@@ -5555,8 +5503,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["incumbent-will-do-one-debate-and-it-is-the-chamber's"]
+      }
     },
     {
       "key": "scene-words.lead-debate-invite-alone.the-debate-for-office-is-the-subject-on-the-line",
@@ -5837,8 +5784,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-b24-nobody-sent-you"]
+      }
     },
     {
       "key": "scene-words.lead-volunteer-offer-other.other-rolls-up-sleeves-at-your-kitchen-table",
@@ -6403,8 +6349,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["a-rivals-mailer-reaches-you-secondhand"]
+      }
     },
     {
       "key": "scene-words.lead-rival-word-alone.a-flyer-from-rival-lies-by-the-door",
@@ -6424,8 +6369,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["a-rivals-mailer-reaches-you-secondhand"]
+      }
     },
     {
       "key": "scene-words.lead-rival-word-alone.a-mailer-for-rival-is-folded-beside-the-phone",
@@ -6445,8 +6389,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["a-rivals-mailer-reaches-you-secondhand"]
+      }
     },
     {
       "key": "scene-words.lead-rival-word-alone.a-mailer-for-the-race-for-office-sits-on-the-table",
@@ -6466,8 +6409,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["a-rivals-mailer-reaches-you-secondhand"]
+      }
     },
     {
       "key": "scene-words.lead-rival-word-alone.a-newspaper-is-folded-to-the-race-for-office",
@@ -6507,8 +6449,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["a-rivals-mailer-reaches-you-secondhand"]
+      }
     },
     {
       "key": "scene-words.lead-petition-short-other.other-sets-the-petition-for-office-on-the-table",
@@ -6568,8 +6509,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["petition-short-by-a-few-names"]
+      }
     },
     {
       "key": "scene-words.lead-petition-short-other.other-sets-a-stack-of-petition-pages-down",
@@ -6691,11 +6631,7 @@
       "tag": {
         "move": "narrate"
       },
-      "elements": [
-        "petition-short-by-a-few-names",
-        "petition-can-be-contested",
-        "a-signature-challenge-leaves-a-candidate-short"
-      ]
+      "elements": ["petition-short-by-a-few-names"]
     },
     {
       "key": "scene-words.lead-swearing-in-other.other-holds-the-oath-card",
@@ -6736,11 +6672,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "repeat-the-oath-at-the-clerks-prompt",
-        "pattern-b41-the-oath"
-      ]
+      }
     },
     {
       "key": "scene-words.lead-swearing-in-other.other-steps-up-beside-the-flag",
@@ -6760,8 +6692,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-b41-the-oath"]
+      }
     },
     {
       "key": "scene-words.lead-swearing-in-alone.a-flag-stands-ready-for-the-oath-of-office",
@@ -6801,8 +6732,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["repeat-the-oath-at-the-clerks-prompt"]
+      }
     },
     {
       "key": "scene-words.lead-swearing-in-alone.family-and-staff-stand-for-the-swearing-in-for-office",
@@ -6822,8 +6752,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["repeat-the-oath-at-the-clerks-prompt"]
+      }
     },
     {
       "key": "scene-words.lead-emergency-briefing-other.other-lays-a-map-on-the-table",
@@ -6884,10 +6813,7 @@
       "tag": {
         "move": "narrate"
       },
-      "elements": [
-        "mayor-separates-urgent-calls-at-briefing",
-        "flight-planning-room-briefing"
-      ]
+      "elements": ["mayor-separates-urgent-calls-at-briefing"]
     },
     {
       "key": "scene-words.lead-diploma-home-other.other-comes-in-holding-a-framed-diploma",
@@ -6928,8 +6854,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-b5-07-the-day-after-the-threshold"]
+      }
     },
     {
       "key": "scene-words.lead-diploma-home-other.other-hangs-a-cap-and-gown-by-the-door",
@@ -7030,11 +6955,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "layoff-line-this-isnt-about-your-performance",
-        "laid-off-as-the-hard-times-begin"
-      ]
+      }
     },
     {
       "key": "scene-words.cause-money:job-ended-self.your-position-at-org-is-over",
@@ -7074,8 +6995,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["laid-off-as-the-hard-times-begin"]
+      }
     },
     {
       "key": "scene-words.cause-money:job-ended-other.other-lost-the-job-at-org",
@@ -7095,8 +7015,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["laid-off-as-the-hard-times-begin"]
+      }
     },
     {
       "key": "scene-words.cause-money:job-ended-other.other-was-let-go-by-org",
@@ -7116,8 +7035,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["laid-off-as-the-hard-times-begin"]
+      }
     },
     {
       "key": "scene-words.cause-money:job-ended-other.org-let-other-go",
@@ -7137,11 +7055,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "laid-off-as-the-hard-times-begin",
-        "layoff-the-supervisor-walks-the-line"
-      ]
+      }
     },
     {
       "key": "scene-words.cause-money:job-left-self.you-left-your-job-at-org",
@@ -7241,8 +7155,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-b7-12-is-the-job-worth-it"]
+      }
     },
     {
       "key": "scene-words.cause-money:job-left-other.other-no-longer-works-at-org",
@@ -7322,11 +7235,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "pattern-b5-08-the-call-with-an-offer",
-        "pattern-a17-the-boss-who-hands-you-the-work"
-      ]
+      }
     },
     {
       "key": "scene-words.cause-money:job-started-other.other-started-at-org",
@@ -7346,11 +7255,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "pattern-b5-08-the-call-with-an-offer",
-        "first-job-taken-to-help-the-family"
-      ]
+      }
     },
     {
       "key": "scene-words.cause-money:job-started-other.other-has-a-new-job-at-org",
@@ -7370,11 +7275,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "pattern-b5-08-the-call-with-an-offer",
-        "new-job-at-the-same-pay-after-a-layoff"
-      ]
+      }
     },
     {
       "key": "scene-words.cause-money:job-started-other.org-has-taken-other-on",
@@ -7394,11 +7295,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "pattern-b5-08-the-call-with-an-offer",
-        "first-job-taken-to-help-the-family"
-      ]
+      }
     },
     {
       "key": "scene-words.cause-home:moved-self.you-moved",
@@ -7479,10 +7376,7 @@
       "tag": {
         "move": "narrate"
       },
-      "elements": [
-        "pattern-b5-04-someone-dying-someone-buried",
-        "births-and-deaths-in-the-family-set-down-plainly"
-      ]
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "scene-words.cause-feeling:event:life.death-other.other-passed-away",
@@ -7503,10 +7397,7 @@
       "tag": {
         "move": "narrate"
       },
-      "elements": [
-        "pattern-b5-04-someone-dying-someone-buried",
-        "births-and-deaths-in-the-family-set-down-plainly"
-      ]
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "scene-words.cause-feeling:event:life.death-other.other-died-and-the-word-has-reached-you",
@@ -7667,11 +7558,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "pattern-a31-taken-ill-before-election-day",
-        "pattern-c24-sick-in-office"
-      ]
+      }
     },
     {
       "key": "scene-words.cause-feeling:event:health.serious-illness-other.other-was-taken-ill",
@@ -7691,8 +7578,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-c24-sick-in-office"]
+      }
     },
     {
       "key": "scene-words.cause-feeling:event:justice.imprisoned-self.you-ve-been-sentenced-to-term",
@@ -7895,11 +7781,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "arrests-come-months-after-a-vandalism-spree",
-        "pattern-c23-the-case-against-you"
-      ]
+      }
     },
     {
       "key": "scene-words.cause-feeling:event:justice.charged-other.charges-have-been-filed-against-other",
@@ -7919,11 +7801,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "arrests-come-months-after-a-vandalism-spree",
-        "pattern-c23-the-case-against-you"
-      ]
+      }
     },
     {
       "key": "scene-words.cause-feeling:event:justice.charged-other.other-faces-a-criminal-charge",
@@ -7943,11 +7821,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "arrests-come-months-after-a-vandalism-spree",
-        "pattern-c23-the-case-against-you"
-      ]
+      }
     },
     {
       "key": "scene-words.cause-feeling:event:justice.convicted-self.you-were-found-guilty-of-offense",
@@ -7967,8 +7841,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-c23-the-case-against-you"]
+      }
     },
     {
       "key": "scene-words.cause-feeling:event:justice.convicted-self.a-jury-convicted-you-of-offense",
@@ -7988,8 +7861,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-c23-the-case-against-you"]
+      }
     },
     {
       "key": "scene-words.cause-feeling:event:justice.convicted-self.the-verdict-on-offense-went-against-you",
@@ -8029,8 +7901,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-c23-the-case-against-you"]
+      }
     },
     {
       "key": "scene-words.cause-feeling:event:justice.convicted-other.a-jury-convicted-other",
@@ -8050,8 +7921,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-c23-the-case-against-you"]
+      }
     },
     {
       "key": "scene-words.cause-feeling:event:justice.convicted-other.the-verdict-went-against-other",
@@ -8071,8 +7941,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-c23-the-case-against-you"]
+      }
     },
     {
       "key": "scene-words.cause-feeling:event:justice.acquitted-self.you-were-found-not-guilty-of-offense",
@@ -8092,8 +7961,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-c23-the-case-against-you"]
+      }
     },
     {
       "key": "scene-words.cause-feeling:event:justice.acquitted-self.a-jury-cleared-you-of-offense",
@@ -8113,8 +7981,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-c23-the-case-against-you"]
+      }
     },
     {
       "key": "scene-words.cause-feeling:event:justice.acquitted-self.the-verdict-on-offense-went-your-way",
@@ -8134,8 +8001,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-c23-the-case-against-you"]
+      }
     },
     {
       "key": "scene-words.cause-feeling:event:justice.acquitted-other.other-was-found-not-guilty",
@@ -8155,8 +8021,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-c23-the-case-against-you"]
+      }
     },
     {
       "key": "scene-words.cause-feeling:event:justice.acquitted-other.a-jury-cleared-other",
@@ -8176,8 +8041,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-c23-the-case-against-you"]
+      }
     },
     {
       "key": "scene-words.cause-feeling:event:justice.acquitted-other.the-jury-sided-with-other",
@@ -8197,8 +8061,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-c23-the-case-against-you"]
+      }
     },
     {
       "key": "scene-words.cause-feeling:event:cause.shared-other.you-and-other-are-on-the-same-side-of-an-issue",
@@ -8279,10 +8142,7 @@
       "tag": {
         "move": "narrate"
       },
-      "elements": [
-        "pattern-b6-04-news-of-a-baby",
-        "births-and-deaths-in-the-family-set-down-plainly"
-      ]
+      "elements": ["pattern-b6-04-news-of-a-baby"]
     },
     {
       "key": "scene-words.cause-feeling:event:person-birth-other.other-was-born",
@@ -8303,11 +8163,7 @@
       "tag": {
         "move": "narrate"
       },
-      "elements": [
-        "pattern-b6-04-news-of-a-baby",
-        "births-and-deaths-in-the-family-set-down-plainly",
-        "a-birth-recorded-by-its-size"
-      ]
+      "elements": ["pattern-b6-04-news-of-a-baby"]
     },
     {
       "key": "scene-words.cause-feeling:event:person-birth-other.a-baby-other-has-arrived",
@@ -8328,11 +8184,7 @@
       "tag": {
         "move": "narrate"
       },
-      "elements": [
-        "pattern-b6-04-news-of-a-baby",
-        "births-and-deaths-in-the-family-set-down-plainly",
-        "a-birth-recorded-by-its-size"
-      ]
+      "elements": ["pattern-b6-04-news-of-a-baby"]
     },
     {
       "key": "scene-words.cause-cause:event:law.effect-learned-self.under-law-your-household-paid-cost-more",
@@ -8352,8 +8204,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["resident-says-tax-bill-rose-sharply-in-four-years"]
+      }
     },
     {
       "key": "scene-words.cause-cause:event:law.effect-learned-self.your-household-is-out-cost-because-of-law",
@@ -8373,8 +8224,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["a-year-of-short-withholding-comes-due-at-once"]
+      }
     },
     {
       "key": "scene-words.cause-cause:event:law.effect-learned-self.law-took-cost-from-your-household",
@@ -8414,8 +8264,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["the-usual-tax-bill-turns-into-a-refund"]
+      }
     },
     {
       "key": "scene-words.cause-cause:event:law.effect-learned-self.law-returned-refund-to-your-household",
@@ -8435,12 +8284,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "the-usual-tax-bill-turns-into-a-refund",
-        "a-state-refund-sits-beside-a-federal-bill",
-        "the-college-fund-waits-on-the-refund"
-      ]
+      }
     },
     {
       "key": "scene-words.cause-cause:event:law.effect-learned-self.your-household-received-refund-through-law",
@@ -8460,12 +8304,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "the-usual-tax-bill-turns-into-a-refund",
-        "a-state-refund-sits-beside-a-federal-bill",
-        "the-college-fund-waits-on-the-refund"
-      ]
+      }
     },
     {
       "key": "scene-words.cause-cause:event:law.effect-learned-self.under-the-law-on-topic-your-household-paid-cost-more",
@@ -8485,8 +8324,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["resident-says-tax-bill-rose-sharply-in-four-years"]
+      }
     },
     {
       "key": "scene-words.cause-cause:event:law.effect-learned-self.your-household-is-out-cost-because-of-the-law-on-topic",
@@ -8506,11 +8344,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "a-year-of-short-withholding-comes-due-at-once",
-        "store-manager-switches-to-her-own-grocery-bill"
-      ]
+      }
     },
     {
       "key": "scene-words.cause-cause:event:law.effect-learned-self.the-law-on-topic-took-cost-from-your-household",
@@ -8530,11 +8364,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "resident-says-tax-bill-rose-sharply-in-four-years",
-        "store-manager-switches-to-her-own-grocery-bill"
-      ]
+      }
     },
     {
       "key": "scene-words.cause-cause:event:law.effect-learned-self.under-the-law-on-topic-your-household-got-refund-back",
@@ -8554,12 +8384,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "the-usual-tax-bill-turns-into-a-refund",
-        "a-state-refund-sits-beside-a-federal-bill",
-        "the-college-fund-waits-on-the-refund"
-      ]
+      }
     },
     {
       "key": "scene-words.cause-cause:event:law.effect-learned-self.the-law-on-topic-returned-refund-to-your-household",
@@ -8579,8 +8404,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["a-state-refund-sits-beside-a-federal-bill"]
+      }
     },
     {
       "key": "scene-words.cause-cause:event:law.effect-learned-self.your-household-received-refund-through-the-law-on-topic",
@@ -8600,12 +8424,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "the-usual-tax-bill-turns-into-a-refund",
-        "a-state-refund-sits-beside-a-federal-bill",
-        "the-college-fund-waits-on-the-refund"
-      ]
+      }
     },
     {
       "key": "scene-words.opening-tell-tell.who-takes-a-breath-and-starts-to-speak",
@@ -8685,8 +8504,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["pattern-b5-02-the-notice-and-the-days-after"]
+      }
     },
     {
       "key": "scene-words.opening-deliver-news-deliver-news.who-holds-a-folded-paper",
@@ -8807,8 +8625,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["morning-after-the-loss-the-children-comfort-her"]
+      }
     },
     {
       "key": "scene-words.opening-comfort-comfort.who-puts-a-hand-on-your-shoulder",
@@ -8828,11 +8645,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": [
-        "morning-after-the-loss-the-children-comfort-her",
-        "a-four-year-olds-advice-after-the-loss"
-      ]
+      }
     },
     {
       "key": "scene-words.opening-comfort-comfort.who-pulls-a-chair-up-close",
@@ -8852,8 +8665,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["morning-after-the-loss-the-children-comfort-her"]
+      }
     },
     {
       "key": "scene-words.opening-thank-thank.who-comes-over-with-a-hand-out",
@@ -9093,8 +8905,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["a-one-vote-race-is-hand-counted-and-the-result-holds"]
+      }
     },
     {
       "key": "scene-words.opening-heard-television-heard-television.you-watched-speaker-s-occasion-on-outlet",
@@ -9114,8 +8925,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["a-former-president-watches-the-convention-from-his-bed"]
+      }
     },
     {
       "key": "scene-words.opening-heard-television-heard-television.outlet-carried-speaker-s-occasion-and-you-watched",
@@ -9135,8 +8945,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["a-former-president-watches-the-convention-from-his-bed"]
+      }
     },
     {
       "key": "scene-words.opening-heard-television-heard-television.speaker-s-occasion-played-on-outlet-in-front-of-you",
@@ -9156,8 +8965,7 @@
       "date": "2026-11-18",
       "tag": {
         "move": "narrate"
-      },
-      "elements": ["a-former-president-watches-the-convention-from-his-bed"]
+      }
     },
     {
       "key": "scene-words.opening-heard-radio-heard-radio.you-heard-speaker-s-occasion-on-outlet",

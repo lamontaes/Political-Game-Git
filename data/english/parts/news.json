@@ -381,8 +381,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["address-gives-the-president-little-change-in-approval"]
+      }
     },
     {
       "key": "news.approval.president-name-s-approval-did-not-move-in-month-it-stayed-at",
@@ -447,8 +446,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["tipped-wage-steps-up-each-year-and-owners-cut-back"]
+      }
     },
     {
       "key": "news.law-amount-passed.under-a-law-passed-date-the-measure-in-place-climbs",
@@ -470,8 +468,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["tipped-wage-steps-up-each-year-and-owners-cut-back"]
+      }
     },
     {
       "key": "news.law-amount-passed.congress-voted-date-to-lift-the-measure-from-from-to",
@@ -737,11 +734,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "mayor-proposes-insurance-rule-council-passes-it-and-a-group-sues",
-        "governor-presses-for-standalone-bill-then-signs-it"
-      ]
+      }
     },
     {
       "key": "news.law-passed.lawmakers-in-place-approved-the-law-on-date",
@@ -783,10 +776,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "mayor-proposes-insurance-rule-council-passes-it-and-a-group-sues"
-      ]
+      }
     },
     {
       "key": "news.law-passed.congress-adopted-the-law-on-date",
@@ -808,8 +798,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["emergency-bank-law-passes-in-hours"]
+      }
     },
     {
       "key": "news.law-when.the-law-starts-starts",
@@ -853,8 +842,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["governor-presses-for-standalone-bill-then-signs-it"]
+      }
     },
     {
       "key": "news.law-when.people-will-live-under-it-from-starts",
@@ -919,8 +907,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "loss"
-      },
-      "elements": ["births-and-deaths-in-the-family-set-down-plainly"]
+      }
     },
     {
       "key": "news.life-death.name-age-of-place-has-died-the-date-was-date",
@@ -1464,8 +1451,7 @@
       "tag": {
         "move": "announce-result",
         "key": "honor"
-      },
-      "elements": ["near-upset-by-about-a-couple-hundred-votes"]
+      }
     },
     {
       "key": "news.election-result.name-came-up-short-in-the-race-for-office",
@@ -1488,10 +1474,7 @@
         "move": "announce-result",
         "key": "loss"
       },
-      "elements": [
-        "a-lost-race-in-one-plain-line",
-        "incumbent-loses-and-leaves-the-door-open"
-      ]
+      "elements": ["a-lost-race-in-one-plain-line"]
     },
     {
       "key": "news.election-result.opponent-took-the-race-for-office-from-name",
@@ -1513,11 +1496,7 @@
       "tag": {
         "move": "announce-result",
         "key": "loss"
-      },
-      "elements": [
-        "incumbent-loses-and-leaves-the-door-open",
-        "lost-by-a-handful-of-votes-to-a-write-in"
-      ]
+      }
     },
     {
       "key": "news.election-result.name-won-the-race-for-office-over-opponent",
@@ -1540,8 +1519,7 @@
       "tag": {
         "move": "announce-result",
         "key": "honor"
-      },
-      "elements": ["near-upset-by-about-a-couple-hundred-votes"]
+      }
     },
     {
       "key": "news.election-result.opponent-won-the-race-for-office-with-name-behind",
@@ -1564,8 +1542,7 @@
       "tag": {
         "move": "announce-result",
         "key": "loss"
-      },
-      "elements": ["incumbent-loses-and-leaves-the-door-open"]
+      }
     },
     {
       "key": "news.council-vote.members-voted-count",
@@ -1607,8 +1584,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["resident-brings-the-winning-ballot-to-budget-review"]
+      }
     },
     {
       "key": "news.organization-closed.subject-shut-down-in-year",
@@ -1629,8 +1605,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "loss"
-      },
-      "elements": ["a-plant-closes-and-the-household-splits-for-the-pension"]
+      }
     },
     {
       "key": "news.law-took-effect.measure-went-into-force-on-date",
@@ -1766,10 +1741,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "shopper-calls-the-bag-rule-a-nuisance-then-complies",
-        "annual-law-roundup-on-the-effective-date"
-      ]
+      "elements": ["annual-law-roundup-on-the-effective-date"]
     },
     {
       "key": "news.law.the-law-applies-in-place-from-date",
@@ -1791,10 +1763,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "grocers-sell-off-bag-stock-before-the-stricter-rule",
-        "annual-law-roundup-on-the-effective-date"
-      ]
+      "elements": ["annual-law-roundup-on-the-effective-date"]
     },
     {
       "key": "news.law.the-law-went-into-force-on-date",
@@ -1816,10 +1785,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "grocers-sell-off-bag-stock-before-the-stricter-rule",
-        "annual-law-roundup-on-the-effective-date"
-      ]
+      "elements": ["annual-law-roundup-on-the-effective-date"]
     },
     {
       "key": "news.law.the-law-gives-place-purpose",
@@ -2042,8 +2008,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["tipped-wage-steps-up-each-year-and-owners-cut-back"]
+      }
     },
     {
       "key": "news.law-amount.the-measure-in-place-came-down-on-date-from-from",
@@ -2109,8 +2074,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["tipped-wage-steps-up-each-year-and-owners-cut-back"]
+      }
     },
     {
       "key": "news.law-amount.as-of-date-the-measure-in-place-is-to-higher",
@@ -2154,8 +2118,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["low-resurfacing-bid-comes-to-the-council-table"]
+      }
     },
     {
       "key": "news.roll-call.designation-was-approved-count",
@@ -2177,11 +2140,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "low-resurfacing-bid-comes-to-the-council-table",
-        "council-funds-plate-readers-but-holds-their-use"
-      ]
+      }
     },
     {
       "key": "news.roll-call.members-passed-designation-by-count",
@@ -2203,11 +2162,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "low-resurfacing-bid-comes-to-the-council-table",
-        "council-funds-plate-readers-but-holds-their-use"
-      ]
+      }
     },
     {
       "key": "news.roll-call.designation-was-defeated-count",
@@ -2229,8 +2184,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["hear-two-deposit-bills-take-two-rolls"]
+      }
     },
     {
       "key": "news.roll-call.members-voted-down-the-law-count",
@@ -2252,8 +2206,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["hear-two-deposit-bills-take-two-rolls"]
+      }
     },
     {
       "key": "news.roll-call.the-law-did-not-pass-count",
@@ -2275,8 +2228,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["hear-two-deposit-bills-take-two-rolls"]
+      }
     },
     {
       "key": "news.committee.the-committee-committee-sent-designation-to-the-floor-count",
@@ -2435,11 +2387,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "pattern-b7-01-are-you-still-with-us",
-        "a-question-counted-as-a-pledge"
-      ]
+      }
     },
     {
       "key": "news.override.designation-stays-vetoed-after-a-failed-override-vote",
@@ -2461,11 +2409,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "pattern-b7-01-are-you-still-with-us",
-        "a-question-counted-as-a-pledge"
-      ]
+      }
     },
     {
       "key": "news.signed.name-approved-designation-the-law-on-date",
@@ -2487,12 +2431,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "declared-war-on-poverty-becomes-an-opportunity-act-in-months",
-        "governor-presses-for-standalone-bill-then-signs-it",
-        "trade-deal-asked-then-passes-with-both-parties"
-      ]
+      }
     },
     {
       "key": "news.signed.on-date-name-signed-the-law",
@@ -2514,11 +2453,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "declared-war-on-poverty-becomes-an-opportunity-act-in-months",
-        "governor-presses-for-standalone-bill-then-signs-it"
-      ]
+      }
     },
     {
       "key": "news.signed.designation-was-signed-by-name-on-date",
@@ -2540,10 +2475,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "declared-war-on-poverty-becomes-an-opportunity-act-in-months"
-      ]
+      }
     },
     {
       "key": "news.signed.name-rejected-designation-the-law-on-date",
@@ -2652,8 +2584,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["speak-for-housing-in-a-hostile-room"]
+      }
     },
     {
       "key": "news.hearing.number-people-spoke-on-the-law-for-in-favor-and",
@@ -2675,11 +2606,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "council-tables-the-budget-vote-after-a-hostile-hearing",
-        "speak-for-housing-in-a-hostile-room"
-      ]
+      }
     },
     {
       "key": "news.introduced.designation-the-law-was-filed-by-name",
@@ -2700,8 +2627,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["bill-filed-within-days-to-enact-the-address"]
+      }
     },
     {
       "key": "news.introduced.name-filed-the-law-as-designation",
@@ -2722,8 +2648,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["bill-filed-within-days-to-enact-the-address"]
+      }
     },
     {
       "key": "news.introduced.the-law-was-filed-as-designation",
@@ -2744,8 +2669,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["bill-filed-within-days-to-enact-the-address"]
+      }
     },
     {
       "key": "news.budget-line.the-purpose-budget-in-place-was-reduced-by-money",
@@ -2767,8 +2691,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["state-aid-cut-midyear-freezes-town-hiring"]
+      }
     },
     {
       "key": "news.budget-line.place-will-spend-money-less-on-purpose",
@@ -2877,8 +2800,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["resident-brings-the-winning-ballot-to-budget-review"]
+      }
     },
     {
       "key": "news.budget-adopted.purpose-gets-money-in-the-budget-for-place",
@@ -2899,8 +2821,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["resident-brings-the-winning-ballot-to-budget-review"]
+      }
     },
     {
       "key": "news.budget-adopted.place-adopted-a-budget-with-money-for-purpose",
@@ -4048,8 +3969,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["governors-record-a-separate-vote-on-the-lending-rate"]
+      }
     },
     {
       "key": "news.rate.on-date-the-fed-lowered-its-rate-to-percent",
@@ -4698,8 +4618,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["pattern-b41-the-oath"]
+      }
     },
     {
       "key": "news.vacancy.with-the-death-of-name-the-office-seat-has-no",
@@ -4766,8 +4685,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["resignation-after-budget-vote"]
+      }
     },
     {
       "key": "news.vacancy.no-one-holds-the-office-seat-for-now",
@@ -4878,10 +4796,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "oath-waits-for-speaker",
-        "ceremony-starts-at-its-scheduled-hour"
-      ]
+      "elements": ["oath-waits-for-speaker"]
     },
     {
       "key": "news.chamber.name-now-serves-as-post-of-the-body",
@@ -5054,8 +4969,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["pattern-c31-the-recall-against-you"]
+      }
     },
     {
       "key": "news.party-chair.name-will-lead-the-party-party-as-chair",
@@ -5076,8 +4990,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["party-caucus-fills-the-seat"]
+      }
     },
     {
       "key": "news.party-chair.the-party-party-picked-name-to-run-the-party",
@@ -5098,8 +5011,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["party-caucus-fills-the-seat"]
+      }
     },
     {
       "key": "news.charged.name-faces-a-charge-of-crime",
@@ -5120,11 +5032,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "arrests-come-months-after-a-vandalism-spree",
-        "arrest-follows-a-week-of-damaged-cars"
-      ]
+      }
     },
     {
       "key": "news.charged.the-charge-against-name-is-crime",
@@ -5145,11 +5053,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "arrests-come-months-after-a-vandalism-spree",
-        "arrest-follows-a-week-of-damaged-cars"
-      ]
+      }
     },
     {
       "key": "news.bail.name-walked-free-pending-the-outcome-of-the-case",
@@ -5410,8 +5314,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["state-aid-cut-midyear-freezes-town-hiring"]
+      }
     },
     {
       "key": "news.office-act.office-name-canceled-an-executive-order",
@@ -5675,10 +5578,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "library-budget-fails-by-11-then-passes-and-the-floor-reopens"
-      ]
+      }
     },
     {
       "key": "news.staff-cut.number-workers-lost-their-jobs-at-subject",
@@ -5700,10 +5600,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "library-budget-fails-by-11-then-passes-and-the-floor-reopens"
-      ]
+      }
     },
     {
       "key": "news.staff-cut.subject-cut-jobs",
@@ -5725,10 +5622,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "library-budget-fails-by-11-then-passes-and-the-floor-reopens",
-        "tax-growth-cap-squeezes-schools-first"
-      ]
+      "elements": ["tax-growth-cap-squeezes-schools-first"]
     },
     {
       "key": "news.owner-changed.subject-changed-hands",
@@ -5944,8 +5838,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["parents-lose-their-home-when-the-bank-closes"]
+      }
     },
     {
       "key": "news.eviction.place-saw-an-eviction-on-date",
@@ -6629,10 +6522,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "lede-packs-the-career-arc",
-        "second-retiree-side-item-gives-a-second-close"
-      ]
+      "elements": ["lede-packs-the-career-arc"]
     },
     {
       "key": "news.anniversary.subject-first-opened-in-place-years-years-ago-this-week",
@@ -6969,8 +6859,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["hold-the-transit-money-for-a-service-plan"]
+      }
     },
     {
       "key": "news.amendment.designation-was-changed-by-an-amendment-from-name",
@@ -6991,11 +6880,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "hold-the-transit-money-for-a-service-plan",
-        "board-undoes-layoffs-counting-on-hoped-for-state-money"
-      ]
+      }
     },
     {
       "key": "news.recall.the-recall-petition-against-name-has-enough-names-to-go",
@@ -7017,8 +6902,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["pattern-c31-the-recall-against-you"]
+      }
     },
     {
       "key": "news.recall.the-recall-petition-against-name-fell-short-of-the-names",
@@ -7324,8 +7208,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["dissenter-from-the-winning-bloc"]
+      }
     },
     {
       "key": "news.member-vote.name-voted-against-designation",
@@ -7610,11 +7493,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "lost-by-a-handful-of-votes-to-a-write-in",
-        "lincoln-lost-his-first-race"
-      ]
+      }
     },
     {
       "key": "news.campaign-gift.candidate-s-campaign-took-in-money-from-name",
@@ -7636,10 +7515,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "contributions-show-what-is-at-stake",
-        "a-gift-comes-with-a-call-about-a-bill"
-      ]
+      "elements": ["contributions-show-what-is-at-stake"]
     },
     {
       "key": "news.campaign-gift.name-donated-money-to-candidate",
@@ -7661,10 +7537,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "contributions-show-what-is-at-stake",
-        "a-gift-comes-with-a-call-about-a-bill"
-      ]
+      "elements": ["contributions-show-what-is-at-stake"]
     },
     {
       "key": "news.campaign-gift.money-came-to-candidate-s-campaign-from-name",
@@ -7708,8 +7581,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["pattern-c31-the-recall-against-you"]
+      }
     },
     {
       "key": "news.recall-count.it-turned-in-signatures-signatures-and-required-were-required",
@@ -7731,8 +7603,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["pattern-c31-the-recall-against-you"]
+      }
     },
     {
       "key": "news.recall-answer.after-name-met-the-petitioners-the-signature-count-fell-by",
@@ -7980,8 +7851,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["pattern-b41-the-oath"]
+      }
     },
     {
       "key": "news.took-office.place-has-a-new-post-sworn-in-today",
@@ -8003,8 +7873,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["pattern-b41-the-oath"]
+      }
     },
     {
       "key": "news.hiring.subject-plans-to-hire-number-people",
@@ -8159,11 +8028,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "a-signature-challenge-leaves-a-candidate-short",
-        "petition-can-be-contested",
-        "candidate-blames-the-circulator-firm-but-takes-the-count"
-      ]
+      "elements": ["a-signature-challenge-leaves-a-candidate-short"]
     },
     {
       "key": "news.committee.designation-died-in-committee-on-a-vote-of-count",
@@ -8319,10 +8184,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "declared-war-on-poverty-becomes-an-opportunity-act-in-months",
-        "trade-deal-asked-then-passes-with-both-parties"
-      ]
+      "elements": ["trade-deal-asked-then-passes-with-both-parties"]
     },
     {
       "key": "news.trip.name-was-in-place-for-a-visit",
@@ -8343,8 +8205,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["visit-control-room-before-remarks"]
+      }
     },
     {
       "key": "news.trip.name-visited-place-and-sat-down-with-local-people",
@@ -8366,8 +8227,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["visit-control-room-before-remarks"]
+      }
     },
     {
       "key": "news.ribbon-cut.purpose-work-has-been-completed",
@@ -8475,10 +8335,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "mayor-after-a-storm-says-i-see-you-then-gives-the-practical-orders"
-      ]
+      }
     },
     {
       "key": "news.emergency.name-issued-an-emergency-declaration-over-the-incident",
@@ -8501,10 +8358,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "mayor-after-a-storm-says-i-see-you-then-gives-the-practical-orders",
-        "authority-before-floodwater"
-      ]
+      "elements": ["authority-before-floodwater"]
     },
     {
       "key": "news.emergency.name-issued-an-emergency-declaration-and-set-aside-money",
@@ -8569,8 +8423,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["successor-slipped-in-at-the-thanks"]
+      }
     },
     {
       "key": "news.recall-reply.name-sat-down-with-the-recall-petitioners-and-listened",
@@ -8637,10 +8490,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "road-bond-fixes-the-cheap-streets-first",
-        "ask-what-replaces-the-fee-at-the-levy-hearing"
-      ]
+      "elements": ["road-bond-fixes-the-cheap-streets-first"]
     },
     {
       "key": "news.measure-result.voters-said-yes-to-purpose-with-percent-in-favor",
@@ -8663,11 +8513,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "road-bond-fixes-the-cheap-streets-first",
-        "ask-what-replaces-the-fee-at-the-levy-hearing",
-        "library-budget-fails-by-11-then-passes-and-the-floor-reopens"
-      ]
+      "elements": ["road-bond-fixes-the-cheap-streets-first"]
     },
     {
       "key": "news.measure-result.voters-said-no-to-purpose",
@@ -9006,11 +8852,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "governor-presses-for-standalone-bill-then-signs-it",
-        "declared-war-on-poverty-becomes-an-opportunity-act-in-months"
-      ]
+      }
     },
     {
       "key": "news.signed-next.the-law-is-now-law-with-that-signature",
@@ -9032,11 +8874,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "governor-presses-for-standalone-bill-then-signs-it",
-        "trade-deal-asked-then-passes-with-both-parties"
-      ]
+      }
     },
     {
       "key": "news.roll-call-next.the-vote-took-place-in-the-body",
@@ -9104,8 +8942,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["bill-filed-within-days-to-enact-the-address"]
+      }
     },
     {
       "key": "news.introduced-sponsor.it-was-filed-by-name",
@@ -9127,8 +8964,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["bill-filed-within-days-to-enact-the-address"]
+      }
     },
     {
       "key": "news.jobs-nation.the-national-rate-was-nation",
@@ -9925,11 +9761,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "party-caucus-fills-the-seat",
-        "council-interviews-before-filling-a-seat"
-      ]
+      }
     },
     {
       "key": "news.vacancy-fill.the-by-will-name-a-replacement-and-then-a-special",
@@ -9997,8 +9829,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["party-caucus-fills-the-seat"]
+      }
     },
     {
       "key": "news.vacancy-election.the-special-election-will-be-held-when",
@@ -10285,8 +10116,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["appointed-to-a-seat-when-its-holder-moves-away"]
+      }
     },
     {
       "key": "news.took-office-by.it-was-an-appointment-by-the-by",
@@ -10308,8 +10138,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["appointed-to-a-seat-when-its-holder-moves-away"]
+      }
     },
     {
       "key": "news.law-reach.it-applies-throughout-place",
@@ -10465,8 +10294,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["first-time-candidate-leads-fundraising"]
+      }
     },
     {
       "key": "news.campaign-gift-raised.candidate-s-campaign-has-taken-in-raised",
@@ -10488,8 +10316,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["first-time-candidate-leads-fundraising"]
+      }
     },
     {
       "key": "news.campaign-gift-total.name-has-given-total-in-total",
@@ -11929,10 +11756,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "opening-lede-on-the-place-and-month",
-        "opening-lede-on-the-owners-long-wish"
-      ]
+      "elements": ["opening-lede-on-the-place-and-month"]
     },
     {
       "key": "news.budget-spending.planned-spending-is-spending-and-revenue-is-expected-at-revenue",
@@ -12046,8 +11870,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["tie-vote-approves-plate-cameras-with-two-year-term"]
+      }
     },
     {
       "key": "news.vote-margin.it-passed-by-margin-votes",
@@ -12115,8 +11938,7 @@
       "tag": {
         "move": "announce-result",
         "key": "news-received"
-      },
-      "elements": ["pattern-a14-the-empty-party-seat"]
+      }
     },
     {
       "key": "news.unfilled.there-were-no-candidates-for-office",
@@ -12137,8 +11959,7 @@
       "tag": {
         "move": "announce-result",
         "key": "news-received"
-      },
-      "elements": ["pattern-a14-the-empty-party-seat"]
+      }
     },
     {
       "key": "news.police-log.place-police-logged-number-reports-in-month-mostly-crimes",
@@ -12204,8 +12025,7 @@
       "tag": {
         "move": "announce-result",
         "key": "news-received"
-      },
-      "elements": ["police-back-watch-groups-but-warn-against-vigilantes"]
+      }
     },
     {
       "key": "news.police-log.police-in-place-took-a-single-report-in-month",
@@ -12413,8 +12233,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["official-backs-incumbents-not-open-seats"]
+      }
     },
     {
       "key": "news.endorsement.subject-threw-its-support-to-name",
@@ -12436,10 +12255,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "party-endorses-its-only-candidate-days-before-petitions-are-due"
-      ]
+      }
     },
     {
       "key": "news.endorsement.subject-gave-name-its-endorsement-for-office-before-the-when",
@@ -12461,11 +12277,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "committee-recommends-a-slate-and-floor-decides-a-separate-race",
-        "mayor-endorses-all-but-one"
-      ]
+      }
     },
     {
       "key": "news.endorsement.subject-supports-name-in-the-when-race-for-office",
@@ -12488,11 +12300,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "mayor-endorses-all-but-one",
-        "official-backs-incumbents-not-open-seats"
-      ]
+      }
     },
     {
       "key": "news.endorsement.subject-support-name-in-the-when-race-for-office",
@@ -12514,11 +12322,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "mayor-endorses-all-but-one",
-        "official-backs-incumbents-not-open-seats"
-      ]
+      }
     },
     {
       "key": "news.endorsement.a-local-group-came-out-for-name-for-office",
@@ -12540,10 +12344,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "party-endorses-its-only-candidate-days-before-petitions-are-due"
-      ]
+      }
     },
     {
       "key": "news.endorsement.a-local-group-has-thrown-its-support-to-name",
@@ -12565,10 +12366,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "party-endorses-its-only-candidate-days-before-petitions-are-due"
-      ]
+      }
     },
     {
       "key": "news.endorsement.a-group-that-works-on-purpose-endorsed-name-for-office",
@@ -13234,10 +13032,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "residents-hold-a-meeting-for-hours",
-        "crowd-count-lede-tied-to-a-clock"
-      ]
+      "elements": ["crowd-count-lede-tied-to-a-clock"]
     },
     {
       "key": "news.public-action.number-workers-in-place-stopped-work-on-date-over-issue",
@@ -13373,8 +13168,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["combative-toward-critics-yet-credits-partners"]
+      }
     },
     {
       "key": "news.local-address-style.name-sounded-hopeful-about-next-year",
@@ -13443,8 +13237,7 @@
         "key": "news-received"
       },
       "elements": [
-        "mayor-after-a-storm-says-i-see-you-then-gives-the-practical-orders",
-        "sots-opens-with-a-moment-of-silence"
+        "mayor-after-a-storm-says-i-see-you-then-gives-the-practical-orders"
       ]
     },
     {
@@ -13672,11 +13465,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "road-funding-plan-meets-the-other-chambers-rival-plan",
-        "address-claim-leads-to-a-call-for-a-hearing"
-      ]
+      }
     },
     {
       "key": "news.address-response.name-answered-opponent-and-said-issue-should-wait",
@@ -13698,8 +13487,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["road-funding-plan-meets-the-other-chambers-rival-plan"]
+      }
     },
     {
       "key": "news.address-response.after-opponent-s-address-name-spoke-against-issue",
@@ -13721,11 +13509,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "road-funding-plan-meets-the-other-chambers-rival-plan",
-        "address-claim-leads-to-a-call-for-a-hearing"
-      ]
+      }
     },
     {
       "key": "news.floor-debate.name-argued-for-designation-and-opponent-against-it",
@@ -13748,10 +13532,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "floor-minimum-wage-argued-through-the-people-behind-the-wage",
-        "address-the-chamber-on-a-colleagues-bill"
-      ]
+      "elements": ["address-the-chamber-on-a-colleagues-bill"]
     },
     {
       "key": "news.floor-debate.before-the-vote-on-designation-name-spoke-for-it-and",
@@ -13774,10 +13555,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "floor-minimum-wage-argued-through-the-people-behind-the-wage",
-        "address-the-chamber-on-a-colleagues-bill"
-      ]
+      "elements": ["address-the-chamber-on-a-colleagues-bill"]
     },
     {
       "key": "news.floor-debate.opponent-argued-against-designation-and-name-argued-for-it",
@@ -13800,10 +13578,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "floor-minimum-wage-argued-through-the-people-behind-the-wage",
-        "address-the-chamber-on-a-colleagues-bill"
-      ]
+      "elements": ["address-the-chamber-on-a-colleagues-bill"]
     },
     {
       "key": "news.public-action.number-neighbors-from-place-who-protested-issue-are-now-a",
@@ -14109,8 +13884,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["pattern-b7-01-are-you-still-with-us"]
+      }
     },
     {
       "key": "news.signed-next.the-bill-returns-to-the-body-where-an-override-vote",
@@ -14311,8 +14085,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["unopposed-through-committee-and-floor"]
+      }
     },
     {
       "key": "news.vacancy-fill.the-seat-has-been-empty-since-since-and-the-rules",
@@ -14357,8 +14130,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["pattern-a25-the-seat-your-patron-leaves"]
+      }
     },
     {
       "key": "news.took-office-cause.the-seat-opened-on-vacated-with-the-death-of-before",
@@ -14380,8 +14152,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["pattern-a25-the-seat-your-patron-leaves"]
+      }
     },
     {
       "key": "news.took-office-cause.before-moved-away-and-the-seat-has-been-empty-since",
@@ -14705,10 +14476,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "near-upset-by-about-a-couple-hundred-votes",
-        "winner-share-and-margin-in-one-paragraph"
-      ]
+      "elements": ["winner-share-and-margin-in-one-paragraph"]
     },
     {
       "key": "news.election-result.opponent-lost-to-name-day-count-in-the-race-for",
@@ -14760,8 +14528,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["mayor-wins-by-dozens-and-the-recount-grows-it"]
+      }
     },
     {
       "key": "news.election-result.count-was-the-count-day-and-name-won-office-over",
@@ -14978,10 +14745,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "top-finishers-within-a-point",
-        "election-night-lede-all-precincts-in"
-      ]
+      "elements": ["election-night-lede-all-precincts-in"]
     },
     {
       "key": "news.election-result.day-winners-won-the-seats-seats-open-on-the-body",
@@ -15041,8 +14805,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["top-finishers-within-a-point"]
+      }
     },
     {
       "key": "news.election-result.winners-took-the-seats-open-seats-for-office-day",
@@ -15139,8 +14902,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["near-upset-by-about-a-couple-hundred-votes"]
+      }
     },
     {
       "key": "news.election-opponent.opponent-placed-ordinal-margin-short",
@@ -15290,10 +15052,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "winner-share-and-margin-in-one-paragraph",
-        "top-finishers-within-a-point"
-      ]
+      "elements": ["winner-share-and-margin-in-one-paragraph"]
     },
     {
       "key": "news.election-concession.rival-called-last-after-the-count-and-conceded",
@@ -15394,10 +15153,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "pattern-b32-the-long-count",
-        "undialed-phone-after-the-last-returns"
-      ]
+      "elements": ["pattern-b32-the-long-count"]
     },
     {
       "key": "news.election-concession.rival-is-not-yet-ready-to-concede",
@@ -15420,10 +15176,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "pattern-b32-the-long-count",
-        "undialed-phone-after-the-last-returns"
-      ]
+      "elements": ["pattern-b32-the-long-count"]
     },
     {
       "key": "news.election-concession.rival-has-not-conceded-to-last",
@@ -15446,10 +15199,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "pattern-b32-the-long-count",
-        "undialed-phone-after-the-last-returns"
-      ]
+      "elements": ["pattern-b32-the-long-count"]
     },
     {
       "key": "news.election-turnout.number-people-cast-ballots",
@@ -15807,8 +15557,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["election-night-lede-all-precincts-in"]
+      }
     },
     {
       "key": "news.election-result.name-will-be-office-after-the-vote-day",
@@ -15831,8 +15580,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["near-upset-by-about-a-couple-hundred-votes"]
+      }
     },
     {
       "key": "news.election-share.of-field-candidates-last-got-percent-of-the-vote",
@@ -15855,10 +15603,7 @@
         "move": "deliver-news",
         "key": "news-received"
       },
-      "elements": [
-        "top-finishers-within-a-point",
-        "winner-share-and-margin-in-one-paragraph"
-      ]
+      "elements": ["winner-share-and-margin-in-one-paragraph"]
     },
     {
       "key": "news.election-share.last-won-percent-of-the-vote-against-a-field-of",
@@ -16872,11 +16617,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "lede-packs-the-career-arc",
-        "retiring-teacher-finds-her-classroom-bare"
-      ]
+      }
     },
     {
       "key": "news.retirement.name-worked-years-years-in-the-position",
@@ -17239,8 +16980,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["police-back-watch-groups-but-warn-against-vigilantes"]
+      }
     },
     {
       "key": "news.police-log.place-police-logged-number-reports-in-month",
@@ -17329,11 +17069,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": [
-        "chief-says-first-in-a-while-then-trend",
-        "police-back-watch-groups-but-warn-against-vigilantes"
-      ]
+      }
     },
     {
       "key": "news.police-log.a-usual-month-brings-about-usual",
@@ -17443,8 +17179,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["chief-says-first-in-a-while-then-trend"]
+      }
     },
     {
       "key": "news.approval.president-name-s-approval-dropped-to-percent-in-month",
@@ -17488,8 +17223,7 @@
       "tag": {
         "move": "deliver-news",
         "key": "news-received"
-      },
-      "elements": ["address-gives-the-president-little-change-in-approval"]
+      }
     },
     {
       "key": "news.approval.president-name-s-approval-was-unchanged-in-month-at-percent",
