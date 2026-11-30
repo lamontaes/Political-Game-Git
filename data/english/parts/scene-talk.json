@@ -92700,6 +92700,86 @@
       "elements": [
         "the-study-chair-names-the-topic-and-the-members-after-the-vote-sends-it-to-study"
       ]
+    },
+    {
+      "key": "scene-talk.reply-agree.a-study-is-fair-i-d-rather-got-a-real-look-first",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "A study is fair. I'd rather {bill} got a real look first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "study-formed",
+          "key": "colleague-word",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "plain",
+      "origin": "authored",
+      "author": "Story (study committee formed)",
+      "date": "2026-11-30",
+      "tag": {
+        "move": "agree",
+        "key": "colleague-word"
+      },
+      "elements": ["pattern-b7-08-send-it-to-study"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-don-t-need-a-study-to-know-where-i-stand-on",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I don't need a study to know where I stand on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "study-formed",
+          "key": "colleague-word",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "plain",
+      "origin": "authored",
+      "author": "Story (study committee formed)",
+      "date": "2026-11-30",
+      "tag": {
+        "move": "disagree",
+        "key": "colleague-word"
+      },
+      "elements": ["pattern-b7-08-send-it-to-study"]
+    },
+    {
+      "key": "scene-talk.reply-ask.who-else-will-sit-on-the-study-of",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who else will sit on the study of {bill}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "study-formed",
+          "key": "colleague-word",
+          "requiresFacts": ["members", "bill"]
+        }
+      ],
+      "bearing": "plain",
+      "origin": "authored",
+      "author": "Story (study committee formed)",
+      "date": "2026-11-30",
+      "tag": {
+        "move": "ask",
+        "key": "colleague-word"
+      },
+      "elements": [
+        "the-study-chair-names-the-topic-and-the-members-after-the-vote-sends-it-to-study"
+      ]
     }
   ]
 }
