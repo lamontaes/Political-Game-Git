@@ -92637,6 +92637,89 @@
         "committee-votes-against-and-the-bill-still-goes-to-the-full-body-with-the-no",
         "a-committee-recommends-shelving-the-bill-and-the-full-house-can-still-overturn-it"
       ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.will-chair-the-study-of-and-has-come-to-tell-you-what-it-is-charged-wi",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} will chair the study of {bill} and has come to tell you what it is charged with.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "study-formed",
+          "key": "colleague-word",
+          "requiresFacts": ["asker-chairs", "bill"]
+        }
+      ],
+      "bearing": "plain",
+      "origin": "authored",
+      "author": "Story (study committee formed)",
+      "date": "2026-11-30",
+      "tag": {
+        "move": "narrate",
+        "key": "colleague-word"
+      },
+      "elements": [
+        "pattern-b7-08-send-it-to-study",
+        "the-study-chair-names-the-topic-and-the-members-after-the-vote-sends-it-to-study"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-sent-to-study-and-finds-you-the-morning-after",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "The {body} sent {bill} to study, and {name} finds you the morning after.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "study-formed",
+          "key": "colleague-word",
+          "requiresFacts": ["asker-chairs", "bill", "body"]
+        }
+      ],
+      "bearing": "plain",
+      "origin": "authored",
+      "author": "Story (study committee formed)",
+      "date": "2026-11-30",
+      "tag": {
+        "move": "narrate",
+        "key": "colleague-word"
+      },
+      "elements": ["pattern-b7-08-send-it-to-study"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.will-chair-the-study-of-with-sitting-on-it",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} will chair the study of {bill}, with {members} sitting on it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "study-formed",
+          "key": "colleague-word",
+          "requiresFacts": ["asker-chairs", "bill", "members"]
+        }
+      ],
+      "bearing": "plain",
+      "origin": "authored",
+      "author": "Story (study committee formed)",
+      "date": "2026-11-30",
+      "tag": {
+        "move": "narrate",
+        "key": "colleague-word"
+      },
+      "elements": [
+        "the-study-chair-names-the-topic-and-the-members-after-the-vote-sends-it-to-study"
+      ]
     }
   ]
 }
