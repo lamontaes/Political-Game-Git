@@ -12664,11 +12664,7 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-25",
-      "elements": [
-        "roommates-call-the-rent-ridiculous-and-blame-nobody",
-        "bus-money-becomes-breakfast-money"
-      ]
+      "date": "2026-11-25"
     },
     {
       "key": "conversation.rent-due-say-core.we-have-rent-put-away-for-due-so-i-m-not-worried",
@@ -12686,11 +12682,7 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-25",
-      "elements": [
-        "roommates-call-the-rent-ridiculous-and-blame-nobody",
-        "bus-money-becomes-breakfast-money"
-      ]
+      "date": "2026-11-25"
     },
     {
       "key": "conversation.rent-due-say-core.rent-is-due-due-and-we-can-just-cover-it",
@@ -12709,10 +12701,7 @@
       "origin": "authored",
       "author": "the talk at home writer",
       "date": "2026-11-25",
-      "elements": [
-        "roommates-call-the-rent-ridiculous-and-blame-nobody",
-        "bus-money-becomes-breakfast-money"
-      ]
+      "elements": ["roommates-call-the-rent-ridiculous-and-blame-nobody"]
     },
     {
       "key": "conversation.rent-due-say-core.rent-is-due-due-and-there-s-almost-nothing-left-after-it",
@@ -12731,10 +12720,7 @@
       "origin": "authored",
       "author": "the talk at home writer",
       "date": "2026-11-25",
-      "elements": [
-        "roommates-call-the-rent-ridiculous-and-blame-nobody",
-        "bus-money-becomes-breakfast-money"
-      ]
+      "elements": ["roommates-call-the-rent-ridiculous-and-blame-nobody"]
     },
     {
       "key": "conversation.rent-due-say-core.rent-is-due-due-and-we-re-short",
@@ -12753,10 +12739,7 @@
       "origin": "authored",
       "author": "the talk at home writer",
       "date": "2026-11-25",
-      "elements": [
-        "roommates-call-the-rent-ridiculous-and-blame-nobody",
-        "bus-money-becomes-breakfast-money"
-      ]
+      "elements": ["roommates-call-the-rent-ridiculous-and-blame-nobody"]
     },
     {
       "key": "conversation.rent-due-say-core.we-don-t-have-rent-yet-and-it-s-due-due",
@@ -12775,10 +12758,7 @@
       "origin": "authored",
       "author": "the talk at home writer",
       "date": "2026-11-25",
-      "elements": [
-        "roommates-call-the-rent-ridiculous-and-blame-nobody",
-        "bus-money-becomes-breakfast-money"
-      ]
+      "elements": ["roommates-call-the-rent-ridiculous-and-blame-nobody"]
     },
     {
       "key": "conversation.rent-due-answer-ease.we-re-fine-because-there-s-enough-set-aside-for-rent-again",
@@ -12797,11 +12777,7 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-25",
-      "elements": [
-        "roommates-call-the-rent-ridiculous-and-blame-nobody",
-        "bus-money-becomes-breakfast-money"
-      ]
+      "date": "2026-11-25"
     },
     {
       "key": "conversation.rent-due-answer-ease.we-have-rent-again-put-away-so-don-t-worry",
@@ -12820,11 +12796,7 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-25",
-      "elements": [
-        "roommates-call-the-rent-ridiculous-and-blame-nobody",
-        "bus-money-becomes-breakfast-money"
-      ]
+      "date": "2026-11-25"
     },
     {
       "key": "conversation.rent-due-answer-help.i-ll-skip-extras-since-rent-again-takes-most-of-it",
@@ -12844,10 +12816,7 @@
       "origin": "authored",
       "author": "the talk at home writer",
       "date": "2026-11-25",
-      "elements": [
-        "roommates-call-the-rent-ridiculous-and-blame-nobody",
-        "bus-money-becomes-breakfast-money"
-      ]
+      "elements": ["roommates-call-the-rent-ridiculous-and-blame-nobody"]
     },
     {
       "key": "conversation.rent-due-answer-help.i-ll-skip-extras-since-little-is-left-after-rent-again",
@@ -12867,10 +12836,7 @@
       "origin": "authored",
       "author": "the talk at home writer",
       "date": "2026-11-25",
-      "elements": [
-        "roommates-call-the-rent-ridiculous-and-blame-nobody",
-        "bus-money-becomes-breakfast-money"
-      ]
+      "elements": ["roommates-call-the-rent-ridiculous-and-blame-nobody"]
     },
     {
       "key": "conversation.rent-due-answer-ask.how-do-we-cover-rent-again-since-we-re-short",
@@ -12890,10 +12856,7 @@
       "origin": "authored",
       "author": "the talk at home writer",
       "date": "2026-11-25",
-      "elements": [
-        "roommates-call-the-rent-ridiculous-and-blame-nobody",
-        "bus-money-becomes-breakfast-money"
-      ]
+      "elements": ["roommates-call-the-rent-ridiculous-and-blame-nobody"]
     },
     {
       "key": "conversation.rent-due-answer-ask.where-does-the-rest-of-rent-again-come-from",
@@ -12913,10 +12876,7 @@
       "origin": "authored",
       "author": "the talk at home writer",
       "date": "2026-11-25",
-      "elements": [
-        "roommates-call-the-rent-ridiculous-and-blame-nobody",
-        "bus-money-becomes-breakfast-money"
-      ]
+      "elements": ["roommates-call-the-rent-ridiculous-and-blame-nobody"]
     },
     {
       "key": "conversation.rent-due-answer-grim.we-can-t-cover-rent-again-yet-and-i-m-unsure-how",
@@ -12936,10 +12896,7 @@
       "origin": "authored",
       "author": "the talk at home writer",
       "date": "2026-11-25",
-      "elements": [
-        "roommates-call-the-rent-ridiculous-and-blame-nobody",
-        "bus-money-becomes-breakfast-money"
-      ]
+      "elements": ["roommates-call-the-rent-ridiculous-and-blame-nobody"]
     },
     {
       "key": "conversation.rent-due-answer-grim.we-re-short-for-rent-again-and-i-won-t-pretend-otherwise",
@@ -12959,10 +12916,7 @@
       "origin": "authored",
       "author": "the talk at home writer",
       "date": "2026-11-25",
-      "elements": [
-        "roommates-call-the-rent-ridiculous-and-blame-nobody",
-        "bus-money-becomes-breakfast-money"
-      ]
+      "elements": ["roommates-call-the-rent-ridiculous-and-blame-nobody"]
     },
     {
       "key": "conversation.government-news-say-core.who-spoke-on-about-when-i-keep-turning-it-over",
@@ -36515,8 +36469,7 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": ["pattern-a47-the-first-word-on-the-address"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-answer-agree.i-don-t-want-it-either-because",
@@ -36534,8 +36487,7 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": ["pattern-a47-the-first-word-on-the-address"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-answer-disagree.i-m-for-it-honestly-and-i-think",
@@ -36553,11 +36505,7 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": [
-        "pattern-a47-the-first-word-on-the-address",
-        "mixed-politics-shortens-the-thanksgiving-dinner"
-      ]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-answer-agree.i-d-tell-the-same-thing-myself",
@@ -36575,8 +36523,7 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": ["pattern-a47-the-first-word-on-the-address"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-answer-agree.shouldn-t-touch-it-and-i-agree",
@@ -36594,8 +36541,7 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": ["pattern-a47-the-first-word-on-the-address"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-answer-agree.i-d-say-the-same-thing-to-if-it-came-up",
@@ -36613,8 +36559,7 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": ["pattern-a47-the-first-word-on-the-address"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-answer-disagree.i-see-it-differently-because",
@@ -36632,11 +36577,7 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": [
-        "pattern-a47-the-first-word-on-the-address",
-        "mixed-politics-shortens-the-thanksgiving-dinner"
-      ]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-answer-disagree.i-d-ask-not-to-honestly",
@@ -36654,11 +36595,7 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": [
-        "pattern-a47-the-first-word-on-the-address",
-        "mixed-politics-shortens-the-thanksgiving-dinner"
-      ]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-answer-disagree.should-think-twice-about-it-i-think",
@@ -36676,11 +36613,7 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": [
-        "pattern-a47-the-first-word-on-the-address",
-        "mixed-politics-shortens-the-thanksgiving-dinner"
-      ]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-answer-disagree.i-hope-gets-it-done-anyway",
@@ -36698,11 +36631,7 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": [
-        "pattern-a47-the-first-word-on-the-address",
-        "mixed-politics-shortens-the-thanksgiving-dinner"
-      ]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-answer-disagree.i-d-tell-to-go-ahead-honestly",
@@ -36720,11 +36649,7 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": [
-        "pattern-a47-the-first-word-on-the-address",
-        "mixed-politics-shortens-the-thanksgiving-dinner"
-      ]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-answer-why.is-that-about-or-something-closer-to-home",
@@ -36742,8 +36667,7 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": ["pattern-a47-the-first-word-on-the-address"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-answer-why.did-something-in-make-you-feel-that-way",
@@ -36761,8 +36685,7 @@
       ],
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": ["pattern-a47-the-first-word-on-the-address"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-take-core.agree-good-i-keep-thinking-reason-for",
@@ -36782,8 +36705,7 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-24",
-      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-take-core.agree-i-m-relieved-i-m-not-the-only-one-who-thinks-reason-for",
@@ -36803,8 +36725,7 @@
       "bearing": "tender",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-24",
-      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-take-core.agree-good-i-keep-thinking-reason-against",
@@ -36824,8 +36745,7 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-24",
-      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-take-core.agree-i-m-relieved-i-m-not-the-only-one-who-thinks-reason-against",
@@ -36845,8 +36765,7 @@
       "bearing": "tender",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-24",
-      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-take-core.disagree-you-may-not-see-it-but-reason-for",
@@ -36866,8 +36785,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-24",
-      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-take-core.disagree-i-d-still-say-reason-for-and-i-m-not-changing-my-mind",
@@ -36887,8 +36805,7 @@
       "bearing": "blunt",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-24",
-      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-take-core.disagree-you-may-not-see-it-but-reason-against",
@@ -36908,8 +36825,7 @@
       "bearing": "guarded",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-24",
-      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-take-core.disagree-i-d-still-say-reason-against-and-i-m-not-changing-my-mind",
@@ -36929,8 +36845,7 @@
       "bearing": "blunt",
       "origin": "authored",
       "author": "the talk at home writer",
-      "date": "2026-11-24",
-      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-take-core.agree-it-s-done-and-i-m-glad-because-wants-it",
@@ -36950,8 +36865,7 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": ["pattern-a47-the-first-word-on-the-address"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-take-core.agree-it-went-the-way-i-hoped-and-wants-it",
@@ -36971,8 +36885,7 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": ["pattern-a47-the-first-word-on-the-address"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-take-core.agree-it-s-done-and-i-m-sorry-because-wants-not",
@@ -36997,8 +36910,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": ["pattern-a47-the-first-word-on-the-address"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-take-core.agree-it-went-the-way-i-feared-and-wants-not",
@@ -37023,8 +36935,7 @@
       "bearing": "solemn",
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": ["pattern-a47-the-first-word-on-the-address"]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-take-core.disagree-it-s-done-whatever-you-think-and-wants-it",
@@ -37044,11 +36955,7 @@
       "bearing": "steady",
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": [
-        "pattern-a47-the-first-word-on-the-address",
-        "mixed-politics-shortens-the-thanksgiving-dinner"
-      ]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-take-core.disagree-you-can-say-what-you-like-but-wants-it",
@@ -37068,11 +36975,7 @@
       "bearing": "steady",
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": [
-        "pattern-a47-the-first-word-on-the-address",
-        "mixed-politics-shortens-the-thanksgiving-dinner"
-      ]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-take-core.disagree-it-s-done-now-and-i-still-say-wants-not",
@@ -37097,11 +37000,7 @@
       "bearing": "steady",
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": [
-        "pattern-a47-the-first-word-on-the-address",
-        "mixed-politics-shortens-the-thanksgiving-dinner"
-      ]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-take-core.disagree-you-can-say-what-you-like-but-wants-not",
@@ -37126,11 +37025,7 @@
       "bearing": "steady",
       "origin": "authored",
       "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "elements": [
-        "pattern-a47-the-first-word-on-the-address",
-        "mixed-politics-shortens-the-thanksgiving-dinner"
-      ]
+      "date": "2026-11-24"
     },
     {
       "key": "conversation.own-view-say-core.side-for-since-you-ask-i-think-reason-for",
@@ -37175,8 +37070,7 @@
       "origin": "authored",
       "author": "the talk at home writer",
       "date": "2026-11-24",
-      "bearing": "calm",
-      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"]
+      "bearing": "calm"
     },
     {
       "key": "conversation.own-view-say-core.side-against-since-you-ask-i-think-reason-against",
@@ -37221,8 +37115,7 @@
       "origin": "authored",
       "author": "the talk at home writer",
       "date": "2026-11-24",
-      "bearing": "calm",
-      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"]
+      "bearing": "calm"
     }
   ]
 }

@@ -1332,8 +1332,7 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "elements": ["volunteers-need-a-specific-ask"]
+      "date": "2026-11-24"
     },
     {
       "key": "campaign-standing.volunteer-yes.name-said-yes-and-will-give-you-time",
@@ -1354,8 +1353,7 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "elements": ["volunteers-need-a-specific-ask"]
+      "date": "2026-11-24"
     },
     {
       "key": "campaign-standing.endorse-yes.name-agreed-to-endorse-you",
@@ -1376,8 +1374,7 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "elements": ["official-declines-to-endorse"]
+      "date": "2026-11-24"
     },
     {
       "key": "campaign-standing.endorse-yes.name-said-yes-your-name-will-carry-theirs",
@@ -1398,8 +1395,7 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "elements": ["official-declines-to-endorse"]
+      "date": "2026-11-24"
     },
     {
       "key": "campaign-standing.volunteer-asked.you-asked-name-to-volunteer-no-answer-yet",
@@ -1420,8 +1416,7 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "elements": ["volunteers-need-a-specific-ask"]
+      "date": "2026-11-24"
     },
     {
       "key": "campaign-standing.volunteer-asked.name-is-still-thinking-over-your-ask-for-help",
@@ -1442,8 +1437,7 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "elements": ["volunteers-need-a-specific-ask"]
+      "date": "2026-11-24"
     },
     {
       "key": "campaign-standing.endorse-asked.you-asked-name-for-an-endorsement-no-answer-yet",
@@ -1464,8 +1458,7 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "elements": ["official-declines-to-endorse"]
+      "date": "2026-11-24"
     },
     {
       "key": "campaign-standing.endorse-asked.name-is-still-thinking-over-your-ask-for-an-endorsement",
@@ -1486,8 +1479,7 @@
       },
       "origin": "authored",
       "author": "the campaigning writer",
-      "date": "2026-11-24",
-      "elements": ["official-declines-to-endorse"]
+      "date": "2026-11-24"
     }
   ]
 }
