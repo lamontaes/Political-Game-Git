@@ -117,6 +117,11 @@ export const facts: Record<string, Fact> = {
   roll: fact("yes"),
   deadline: fact("January 30"),
   years: fact("six"),
+  // A department head argues a cut to the line their post draws on (purpose-scene's cutFacts).
+  cut: fact("$12,000"),
+  line: fact("police protection"),
+  percent: fact("8"),
+  post: fact("police chief"),
   home: fact("apartment"),
   rent: fact("$900 a month"),
   stake: fact("your seat"),

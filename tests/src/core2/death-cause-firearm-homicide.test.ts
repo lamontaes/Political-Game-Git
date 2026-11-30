@@ -136,6 +136,12 @@ function play(shift: boolean) {
     lay();
     advanceCore(world.core, addDays(makeIsoDate(world.core.date), 1));
   }
+  // The last day advanced may have crossed into a month whose row the web
+  // wrote after the shift was laid (the played days end on the 3rd of the
+  // third month on: July 3 at Santa Fe Foothills, seed 491eb4d3784ad120, where
+  // the July row read an effect of 0), so it is laid on the newest row again
+  // before the assignment reads the month.
+  lay();
   const counted = (
     coreAPI(world.core)
       .moduleState(RENEWAL_MODULE_ID)

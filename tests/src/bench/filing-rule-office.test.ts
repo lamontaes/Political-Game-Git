@@ -42,7 +42,10 @@ describe("a filing counter whose office is a rule names no county the game canno
             filingOfficeFor(api, row.id).filedWith,
             600,
           );
-          const said = visit.visit.lines.map((line) => line.text).join(" ");
+          // The post is said once, in the narration (the intro), then the clerk speaks.
+          const said = [...visit.intro, ...visit.visit.lines]
+            .map((line) => line.text)
+            .join(" ");
           expect(said).toContain("with the board of elections");
           expect(said).not.toContain("most populous");
           expect(said).not.toMatch(/County/);

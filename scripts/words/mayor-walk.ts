@@ -21,6 +21,7 @@ import { gameStartDate } from "../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
 import { advanceCore } from "../../src/core2/life";
 import { townSeats } from "../../src/core2/modules/offices";
+import { searchCorePlaces } from "../../src/core2/place-lookup";
 import { coreAPI } from "../../src/core2/state";
 import type { PersonId } from "../../src/core2/types";
 import { purposeScene } from "../../src/director/purpose-scene";
@@ -46,7 +47,21 @@ const TARGETS: Record<string, string> = {
 };
 
 setBookkeeping(false);
-const place = drawPlace(seed, `mayor-walk:${walk.drawLabel}`);
+const drawn = drawPlace(seed, `mayor-walk:${walk.drawLabel}`);
+// `--place <name> [--state US-NC]` plays that place instead of the draw (the seed still makes the world).
+const forced = option("place", "");
+const forcedState = option("state", "");
+const found = forced
+  ? searchCorePlaces(
+      forced,
+      3,
+      forcedState ? { stateJurisdictionKey: forcedState } : {},
+    )[0]
+  : undefined;
+if (forced && !found) throw new Error(`no place named ${forced}`);
+const place = found
+  ? { ...drawn, key: found.key, name: found.displayName }
+  : drawn;
 const where = `${place.name} (${place.key}), seed ${place.seed}`;
 console.log(`# PLACE ${where}`);
 const { core, director } = buildBenchWorld(place.seed, gameStartDate(), {

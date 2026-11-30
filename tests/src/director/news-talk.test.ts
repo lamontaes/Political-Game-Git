@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
-import { buildBenchWorld } from "../../../src/bench/world";
+import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
@@ -24,15 +24,31 @@ import { viewKey } from "../../../src/director/view-learned";
 // In a place drawn from all 56, played day by day until someone the player
 // knows raises a story.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
-const place = drawPlace(seed, "news-talk");
 const MAX_DAYS = 120;
+const DRAWS = 6;
 
-it(`a talk about a story offers replies from the player's own stake, and keeps a stand, in ${place.name} (${place.key}), seed ${seed}`, () => {
+it(`a talk about a story offers replies from the player's own stake, and keeps a stand, seed ${seed}`, () => {
   setBookkeeping(false);
-  const world = buildBenchWorld(place.seed, "2025-01-20", {
-    twoLevel: true,
-    placeKey: place.key,
-  });
+  // A drawn place where no adult lives in a household has no player to talk
+  // to: pass it over by name and draw the next (drawn-place-tests).
+  const passed: string[] = [];
+  let place = drawPlace(seed, "news-talk");
+  let built: ReturnType<typeof buildBenchWorld> | undefined;
+  for (let draw = 0; draw < DRAWS && !built; draw += 1) {
+    place = drawPlace(draw === 0 ? seed : `${seed}:${draw}`, "news-talk");
+    try {
+      built = buildBenchWorld(place.seed, "2025-01-20", {
+        twoLevel: true,
+        placeKey: place.key,
+      });
+    } catch (error) {
+      if (!(error instanceof NoPlayerHereError)) throw error;
+      passed.push(`${place.name} (${place.key}): no player can live here`);
+    }
+  }
+  if (!built)
+    throw new Error(`no drawn place could host a player: ${passed.join("; ")}`);
+  const world = built;
   const { core, director } = world;
   const api = coreAPI(core);
   const playerId = world.playerId! as PersonId;
