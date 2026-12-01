@@ -58,6 +58,13 @@ His sitting notes, line by line, are in `docs/coordination/wave-dec1/notes/`. Th
 - "i will allow them all 2 haiku subagents. one for monitoring comms and one for lookups. they are also allowed one sonnet agent for parallel work."
 - "they will all have fable advisor so tell them toa buse the button"
 
+**The story** (voice note, 6:08 p.m.):
+
+- "we're running into these same problems that I keep outlining, like the 3-word answers and the nothing and the no, like the scenes aren't alive. Like, again, we keep regressing and I don't know why."
+- "it needs to focus on everything that happens election night and before. Well, like, accepting it, like, winning the election and before."
+- "this stuff should affect the entire engine, but the specific lines and the responses, like, this will inform future stuff"
+- "it needs to be like a real game, like a web or like a tree with a ton of decisions. I've outlined this so many times before."
+
 ## Nov 17, 2026, afternoon: menus, the Desk, announcing (owner, verbatim; recorded by the CTO)
 
 - **Menu test round 1 rejected** (about 2:25 p.m.): "Okay, I don't really like any of these, to be honest. They still have a ton of empty space in the menus. Or, yeah, in the screens. Like, it's just a transparent screen with stuff pasted on it. It's been the problem the entire time. I mean, I guess it's better with not looking like Excel, but still." The CTO's brief had required one see-through panel over the room. That rule produced this look, and it is dropped for menu mock-ups.
