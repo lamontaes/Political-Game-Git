@@ -625,6 +625,15 @@ it("as mayor, a budget the council amends is voted at the amended amount, and th
       (b) => b.adoptedOn === next || b.startsOn === next,
     );
     expect(adopted, `${where}: the budget adopted`).toBeDefined();
+    // The engine's own reasons for not enacting a budget stand: the body voted it down, or the
+    // executive vetoed what the body amended (the budget desk), and last year's lines carry. That place
+    // shows no amended line, so it is named and another is drawn.
+    if (adopted!.adoptedBy.kind !== "vote") {
+      tried.push(
+        `${where}: ${line} ${sent} was not enacted, last year's lines carried (${JSON.stringify((adopted!.adoptedBy as { carried?: string }).carried ?? adopted!.adoptedBy.kind)})`,
+      );
+      continue;
+    }
     const amendments = adopted!.adoptedBy.amendments ?? [];
     if (!amendments.length) {
       tried.push(
