@@ -13,9 +13,9 @@ The owner, Dec 1: "make sure they can all complete their assignments without a t
 
 The owner, Dec 1: "So currently on that account, the 5-hour limit resets at 10:20 p.m. Eastern. So the first trigger will be for 10:22, and then every 5 hours after that."
 
-- **As your first step,** run `date` and `TZ=America/New_York date`. CronCreate uses the session's local time, so convert. Then create a one-shot wake (CronCreate, `recurring: false`) for **10:22 p.m. ET on Dec 1**, with the prompt: `WAKE: read docs/coordination/wave-dec1/check-in.md, "The wake", and do it.`
-- **When it fires,** first set the next one-shot wake exactly 5 hours later. The times are 3:22 a.m., 8:22 a.m., 1:22 p.m., 6:22 p.m. and 11:22 p.m., then 4:22 a.m., and so on. Then pick up your goal where you stopped, read #10703 since your last read, and post that you're back.
-- **After any restart,** check CronList. If no wake is set, set the next time in the chain.
+- **As your first step,** run `date` and `TZ=America/New_York date`. CronCreate uses the session's local time, so convert. Then create **five one-shot wakes up front** (CronCreate, `recurring: false`): 10:22 p.m. ET on Dec 1, then 3:22 a.m., 8:22 a.m., 1:22 p.m. and 6:22 p.m. on Dec 2. Each gets the prompt: `WAKE: read docs/coordination/wave-dec1/check-in.md (on main, or on branch claude/cto-wave-dec1), "The wake", and do it.`
+- **When one fires,** first add one more wake 5 hours after the last one set, so five always wait. The chain runs 11:22 p.m. Dec 2, then 4:22 a.m., 9:22 a.m., 2:22 p.m., 7:22 p.m. and on, 5 hours apart. Then pick up your goal where you stopped, read #10703 since your last read, and post that you're back. If one fires while you're still limited and can't act, the next one is already waiting.
+- **After any restart,** check CronList. If fewer than five wakes wait, add the next times in the chain.
 - **The wake is only for coming back after the limit.** Never stop working to wait for it. A wake that fires while you're working just sets the next one, and you keep going.
 - The Ultra sessions have no wake: they have no session limit.
 
@@ -75,7 +75,7 @@ Also post when you start, when you ask, and when you stop. Run `date` after each
 
 Every helper call sets its model. No helper starts helpers. You review every helper's diff before it goes in a PR.
 
-- **Haiku 1, the thread watcher.** Start it in the background with your name, the files you own and the time of your last read. It reads #10703 with the filter. It returns the first time a line starts with "CTO:", says "for <your name>", or names a file you own, quoting the line. If it can't wait, it returns after one read. When it returns, act on what it found and start it again. Your own read after each item is the fallback if it dies.
+- **Haiku 1, the thread watcher.** Start it in the background with your name, the files you own and the time of your last read. It reads #10703 with the filter. It returns the first time a line starts with "CTO:", says "for <your name>" or "for all", or names a file you own, quoting the line. **Story lead** also wakes on "for Story" and routes those lines to the right writer. **The five writers** also wake on "for writers". If it can't wait, it returns after one read. When it returns, act on what it found and start it again. Your own read after each item is the fallback if it dies.
 - **Haiku 2, lookups.** Finding files, reading logs and test output, tracing callers, summaries.
 - **One Sonnet, parallel work.** One bounded piece of your item in files only it touches, with its check and an output format. It works in a sparse copy per `helper-checkout` and never copies the whole repo.
 
