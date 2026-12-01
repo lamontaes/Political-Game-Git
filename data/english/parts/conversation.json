@@ -390,10 +390,10 @@
       "date": "2026-11-15"
     },
     {
-      "key": "conversation.news-answer-yes.i-read-it",
+      "key": "conversation.news-answer-yes.i-read-it-in-outlet-what-s-your-take",
       "move": "news-answer-yes",
       "kind": "spoken",
-      "text": "I read it.",
+      "text": "I read it in {outlet}. What's your take?",
       "uses": [
         {
           "move": "news-answer-yes",
@@ -401,18 +401,18 @@
           "role": "answer",
           "choice": "yes",
           "stages": ["heard"],
-          "requiresFacts": ["asked-by-medium", "outlet-paper"]
+          "requiresFacts": ["asked-by-medium", "outlet-paper", "outlet"]
         }
       ],
       "origin": "authored",
       "author": "Words builder M3 (words-neighbor-asks-the-player-about-a-printed-story-by-its-medium)",
-      "date": "2026-11-15"
+      "date": "2026-11-25"
     },
     {
-      "key": "conversation.news-answer-yes.i-saw-it",
+      "key": "conversation.news-answer-yes.i-saw-it-on-outlet-what-s-your-take",
       "move": "news-answer-yes",
       "kind": "spoken",
-      "text": "I saw it.",
+      "text": "I saw it on {outlet}. What's your take?",
       "uses": [
         {
           "move": "news-answer-yes",
@@ -420,18 +420,18 @@
           "role": "answer",
           "choice": "yes",
           "stages": ["heard"],
-          "requiresFacts": ["asked-by-medium", "outlet-television"]
+          "requiresFacts": ["asked-by-medium", "outlet-television", "outlet"]
         }
       ],
       "origin": "authored",
       "author": "Words builder M3 (words-neighbor-asks-the-player-about-a-printed-story-by-its-medium)",
-      "date": "2026-11-15"
+      "date": "2026-11-25"
     },
     {
-      "key": "conversation.news-answer-yes.i-heard-it",
+      "key": "conversation.news-answer-yes.i-heard-it-on-outlet-what-s-your-take",
       "move": "news-answer-yes",
       "kind": "spoken",
-      "text": "I heard it.",
+      "text": "I heard it on {outlet}. What's your take?",
       "uses": [
         {
           "move": "news-answer-yes",
@@ -439,12 +439,12 @@
           "role": "answer",
           "choice": "yes",
           "stages": ["heard"],
-          "requiresFacts": ["asked-by-medium", "outlet-radio"]
+          "requiresFacts": ["asked-by-medium", "outlet-radio", "outlet"]
         }
       ],
       "origin": "authored",
       "author": "Words builder M3 (words-neighbor-asks-the-player-about-a-printed-story-by-its-medium)",
-      "date": "2026-11-15"
+      "date": "2026-11-25"
     },
     {
       "key": "conversation.news-answer-no.no-tell-me-what-happened",
@@ -4569,80 +4569,80 @@
       "date": "2026-11-18"
     },
     {
-      "key": "conversation.address-point-answer-agree.i-m-with-you-on-that-name",
+      "key": "conversation.address-point-answer-agree.i-m-with-you-name-and-decider-should-hear-it-from-us",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "I'm with you on that, {name}.",
+      "text": "I'm with you, {name}, and {decider} should hear it from us.",
       "uses": [
         {
           "move": "address-point-answer-agree",
           "subject": "address-point",
           "role": "answer",
           "choice": "agree",
-          "requiresFacts": ["stand-decided"]
+          "requiresFacts": ["stand-decided", "decider"]
         }
       ],
       "bearing": "calm",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18"
+      "date": "2026-11-25"
     },
     {
-      "key": "conversation.address-point-answer-agree.you-re-right-about-that-name",
+      "key": "conversation.address-point-answer-agree.you-re-right-name-and-i-d-tell-decider-so-myself",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "You're right about that, {name}.",
+      "text": "You're right, {name}, and I'd tell {decider} so myself.",
       "uses": [
         {
           "move": "address-point-answer-agree",
           "subject": "address-point",
           "role": "answer",
           "choice": "agree",
-          "requiresFacts": ["stand-decided"]
+          "requiresFacts": ["stand-decided", "decider"]
         }
       ],
       "bearing": "warm",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18"
+      "date": "2026-11-25"
     },
     {
-      "key": "conversation.address-point-answer-agree.same-here-name",
+      "key": "conversation.address-point-answer-agree.same-here-name-i-d-want-decider-to-take-it-seriously",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "Same here, {name}.",
+      "text": "Same here, {name}. I'd want {decider} to take it seriously.",
       "uses": [
         {
           "move": "address-point-answer-agree",
           "subject": "address-point",
           "role": "answer",
           "choice": "agree",
-          "requiresFacts": ["stand-decided"]
+          "requiresFacts": ["stand-decided", "decider"]
         }
       ],
       "bearing": "calm",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18"
+      "date": "2026-11-25"
     },
     {
-      "key": "conversation.address-point-answer-agree.i-d-have-said-the-same-name",
+      "key": "conversation.address-point-answer-agree.i-d-have-said-the-same-name-and-i-d-tell-decider",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "I'd have said the same, {name}.",
+      "text": "I'd have said the same, {name}, and I'd tell {decider}.",
       "uses": [
         {
           "move": "address-point-answer-agree",
           "subject": "address-point",
           "role": "answer",
           "choice": "agree",
-          "requiresFacts": ["stand-decided"]
+          "requiresFacts": ["stand-decided", "decider"]
         }
       ],
       "bearing": "calm",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18"
+      "date": "2026-11-25"
     },
     {
       "key": "conversation.address-point-answer-agree.i-don-t-know-either-name",
@@ -5071,10 +5071,10 @@
       "date": "2026-11-18"
     },
     {
-      "key": "conversation.address-point-back-disagree.fair-enough-we-don-t-have-to-agree-you",
+      "key": "conversation.address-point-back-disagree.we-don-t-have-to-agree-you-but-i-heard-president-object-my-way",
       "move": "address-point-back-disagree",
       "kind": "spoken",
-      "text": "Fair enough. We don't have to agree, {you}.",
+      "text": "We don't have to agree, {you}, but I heard {president-object} my way.",
       "uses": [
         {
           "move": "address-point-back-disagree",
@@ -5092,7 +5092,7 @@
       "bearing": "warm",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18"
+      "date": "2026-11-25"
     },
     {
       "key": "conversation.address-point-back-disagree.maybe-you-re-right-you-it-s-how-it-looks-from-here",
@@ -5479,10 +5479,10 @@
       "date": "2026-11-18"
     },
     {
-      "key": "conversation.address-point-back-core.then-let-s-hope-decider-lets-it-die",
+      "key": "conversation.address-point-back-core.then-let-s-hope-decider-lets-president-possessive-plan-die",
       "move": "address-point-back-core",
       "kind": "spoken",
-      "text": "Then let's hope {decider} lets it die.",
+      "text": "Then let's hope {decider} lets {president-possessive} plan die.",
       "uses": [
         {
           "move": "address-point-back-core",
@@ -5500,13 +5500,13 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18"
+      "date": "2026-11-25"
     },
     {
-      "key": "conversation.address-point-back-core.decider-can-bury-it-for-all-i-care",
+      "key": "conversation.address-point-back-core.decider-can-bury-what-president-proposed-for-all-i-care",
       "move": "address-point-back-core",
       "kind": "spoken",
-      "text": "{decider} can bury it, for all I care.",
+      "text": "{decider} can bury what {president} proposed, for all I care.",
       "uses": [
         {
           "move": "address-point-back-core",
@@ -5524,13 +5524,13 @@
       "bearing": "braced",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18"
+      "date": "2026-11-25"
     },
     {
-      "key": "conversation.address-point-back-core.then-let-s-hope-decider-gets-it-done",
+      "key": "conversation.address-point-back-core.then-let-s-hope-decider-gets-president-possessive-plan-done",
       "move": "address-point-back-core",
       "kind": "spoken",
-      "text": "Then let's hope {decider} gets it done.",
+      "text": "Then let's hope {decider} gets {president-possessive} plan done.",
       "uses": [
         {
           "move": "address-point-back-core",
@@ -5553,7 +5553,7 @@
       "bearing": "hopeful",
       "origin": "authored",
       "author": "Story lead (Fable)",
-      "date": "2026-11-18"
+      "date": "2026-11-25"
     },
     {
       "key": "conversation.address-point-back-core.now-it-s-on-decider-to-follow-through",
@@ -6040,10 +6040,10 @@
       "date": "2026-11-18"
     },
     {
-      "key": "conversation.news-answer-yes.yes-i-read-about-about",
+      "key": "conversation.news-answer-yes.i-read-about-about-what-s-your-take",
       "move": "news-answer-yes",
       "kind": "spoken",
-      "text": "Yes, I read about {about}.",
+      "text": "I read about {about}. What's your take?",
       "uses": [
         {
           "move": "news-answer-yes",
@@ -6056,13 +6056,13 @@
       ],
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18"
+      "date": "2026-11-25"
     },
     {
-      "key": "conversation.news-answer-yes.yes-the-paper-had-a-story-on-about",
+      "key": "conversation.news-answer-yes.the-paper-ran-about-what-s-your-take",
       "move": "news-answer-yes",
       "kind": "spoken",
-      "text": "Yes, the paper had a story on {about}.",
+      "text": "The paper ran {about}. What's your take?",
       "uses": [
         {
           "move": "news-answer-yes",
@@ -6075,13 +6075,13 @@
       ],
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18"
+      "date": "2026-11-25"
     },
     {
-      "key": "conversation.news-answer-yes.yes-i-saw-a-story-about-about-on-the-news",
+      "key": "conversation.news-answer-yes.i-saw-about-on-the-news-what-s-your-take",
       "move": "news-answer-yes",
       "kind": "spoken",
-      "text": "Yes, I saw a story about {about} on the news.",
+      "text": "I saw {about} on the news. What's your take?",
       "uses": [
         {
           "move": "news-answer-yes",
@@ -6094,13 +6094,13 @@
       ],
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18"
+      "date": "2026-11-25"
     },
     {
-      "key": "conversation.news-answer-yes.yes-the-news-had-a-story-on-about",
+      "key": "conversation.news-answer-yes.the-news-covered-about-what-s-your-take",
       "move": "news-answer-yes",
       "kind": "spoken",
-      "text": "Yes, the news had a story on {about}.",
+      "text": "The news covered {about}. What's your take?",
       "uses": [
         {
           "move": "news-answer-yes",
@@ -6113,13 +6113,13 @@
       ],
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18"
+      "date": "2026-11-25"
     },
     {
-      "key": "conversation.news-answer-yes.yes-i-heard-about-about-on-the-radio",
+      "key": "conversation.news-answer-yes.i-heard-about-on-the-radio-what-s-your-take",
       "move": "news-answer-yes",
       "kind": "spoken",
-      "text": "Yes, I heard about {about} on the radio.",
+      "text": "I heard {about} on the radio. What's your take?",
       "uses": [
         {
           "move": "news-answer-yes",
@@ -6132,13 +6132,13 @@
       ],
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18"
+      "date": "2026-11-25"
     },
     {
-      "key": "conversation.news-answer-yes.yes-the-radio-had-a-story-on-about",
+      "key": "conversation.news-answer-yes.the-radio-covered-about-what-s-your-take",
       "move": "news-answer-yes",
       "kind": "spoken",
-      "text": "Yes, the radio had a story on {about}.",
+      "text": "The radio covered {about}. What's your take?",
       "uses": [
         {
           "move": "news-answer-yes",
@@ -6151,7 +6151,7 @@
       ],
       "origin": "authored",
       "author": "Story helper (Sonnet 5.5), for the Story lead's review",
-      "date": "2026-11-18"
+      "date": "2026-11-25"
     },
     {
       "key": "conversation.news-answer-yes.i-saw-it-on-outlet",
@@ -14461,10 +14461,10 @@
       "date": "2026-11-19"
     },
     {
-      "key": "conversation.quiet-answer-alone.not-right-now",
+      "key": "conversation.quiet-answer-alone.not-right-now-because-weekday-wore-me-out",
       "move": "quiet-answer-alone",
       "kind": "spoken",
-      "text": "Not right now.",
+      "text": "Not right now, because {weekday} wore me out.",
       "uses": [
         {
           "move": "quiet-answer-alone",
@@ -14481,13 +14481,13 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-25"
     },
     {
-      "key": "conversation.quiet-answer-alone.need-some-quiet",
+      "key": "conversation.quiet-answer-alone.i-need-quiet-since-weekday-was-long",
       "move": "quiet-answer-alone",
       "kind": "spoken",
-      "text": "Need some quiet.",
+      "text": "I need quiet, since {weekday} was long.",
       "uses": [
         {
           "move": "quiet-answer-alone",
@@ -14504,7 +14504,7 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-25"
     },
     {
       "key": "conversation.quiet-answer-talk.thought-of-you",
