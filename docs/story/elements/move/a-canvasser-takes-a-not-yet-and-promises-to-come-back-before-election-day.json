@@ -1,0 +1,31 @@
+{
+  "id": "a-canvasser-takes-a-not-yet-and-promises-to-come-back-before-election-day",
+  "kind": "move",
+  "summary": "A canvasser accepts a voter's hesitation without pressure and says they will be on the block again before {vote-day}.",
+  "realLife": "Canvass programs revisit doors, returning to the same house several times, and make a final push to undecided voters near election day.",
+  "sources": [
+    "https://thenevadaindependent.com/article/democrats-strong-ground-game-has-won-them-tough-nevada-races-before-will-it-still-work",
+    "https://www.atlantanewsfirst.com/2026/11/02/advocacy-groups-make-final-push-reach-undecided-georgia-voters-ahead-midterm-elections/"
+  ],
+  "fits": ["campaign"],
+  "slots": ["{vote-day}"],
+  "gates": ["A voter has not committed.", "Election day is ahead."],
+  "weights": ["Days left", "Voter's lean"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The campaign's contact record and the election date carry it.",
+  "turns": [
+    {
+      "turn": "returns",
+      "what": "The canvasser returns before the vote.",
+      "pulledBy": "A planned turf.",
+      "writesBack": "A second contact on record."
+    },
+    {
+      "turn": "never-returns",
+      "what": "The visit never happens.",
+      "pulledBy": "Too few volunteers.",
+      "writesBack": "The voter stays unreached."
+    }
+  ]
+}

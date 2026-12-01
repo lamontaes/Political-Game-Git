@@ -1,0 +1,32 @@
+{
+  "id": "disaster-aid-pays-part-of-a-home-repair-and-leaves-a-gap",
+  "kind": "consequence",
+  "summary": "After a disaster, aid covers only part of what {home} needs, and the household is told how much is still owed.",
+  "realLife": "FEMA home repair awards are calculated from the inspected damage and counted after insurance, and the average award runs a few thousand dollars; recovery groups exist to meet the remainder.",
+  "sources": [
+    "https://www.everycrsreport.com/reports/R48310.html",
+    "https://fema.gov/sites/default/files/documents/fema_insurance_qrg_20241010.pdf",
+    "https://www.kuer.org/2021-06-29/why-fema-aid-is-unavailable-to-many-who-need-it-the-most"
+  ],
+  "fits": ["home", "news", "journal"],
+  "slots": ["{home}", "{aid}", "{loss}", "{left}"],
+  "gates": ["A disaster has damaged a home.", "Aid has been decided."],
+  "weights": ["Insurance coverage", "Damage size", "Income"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The home's damage record, the insurance payout and the aid payment carry it; the remaining balance is a computed difference.",
+  "turns": [
+    {
+      "turn": "gap-remains",
+      "what": "Aid paid part and the household still owes the rest.",
+      "pulledBy": "Damage above the award.",
+      "writesBack": "A balance owed on the repair record."
+    },
+    {
+      "turn": "no-aid",
+      "what": "No aid arrived and the full repair is the household's cost.",
+      "pulledBy": "Ineligibility, or a late or denied claim.",
+      "writesBack": "The loss stands as the household's debt."
+    }
+  ]
+}

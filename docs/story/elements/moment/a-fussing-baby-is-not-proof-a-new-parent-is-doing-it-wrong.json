@@ -1,0 +1,33 @@
+{
+  "id": "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+  "kind": "moment",
+  "summary": "A friend tells a new parent that a fussy baby does not mean they are doing it wrong, and points to what settles the baby.",
+  "realLife": "A pediatric guide says early weeks bring creeping doubts about parenting skill, and a baby who fusses at bath time does not mean the parent is failing. It lists rocking, swaddling and skin-to-skin contact as comforts.",
+  "sources": [
+    "https://www.healthychildren.org/English/ages-stages/baby/Pages/The-4th-Trimester-Navigating-Your-First-Few-Months-With-a-New-Baby-.aspx",
+    "https://www.hse.ie/pregnancy-birth/newborns/life-with-newborn/"
+  ],
+  "fits": ["home", "journal", "work-community"],
+  "slots": ["{parent}", "{kid}", "{friend}"],
+  "gates": [
+    "A household has a newborn and a friend or relative who has visited."
+  ],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a newborn on the household record and the parent's recent talk with a friend.",
+  "turns": [
+    {
+      "turn": "settles",
+      "what": "The baby calms in the parent's arms and the friend says so.",
+      "pulledBy": "The parent holds the baby and the baby has been fed and changed.",
+      "writesBack": "The parent leaves the visit less worried and the friend is thanked."
+    },
+    {
+      "turn": "keeps-fussing",
+      "what": "The baby keeps fussing and the parent does not take the reassurance.",
+      "pulledBy": "The parent is short on sleep and already doubts themselves.",
+      "writesBack": "The doubt stays on the parent's record and the next visit asks about sleep."
+    }
+  ]
+}

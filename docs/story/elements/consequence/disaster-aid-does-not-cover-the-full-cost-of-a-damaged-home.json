@@ -1,0 +1,31 @@
+{
+  "id": "disaster-aid-does-not-cover-the-full-cost-of-a-damaged-home",
+  "kind": "consequence",
+  "summary": "The aid offered after a storm covers only basic repairs, and the owner says it will not be enough for the house.",
+  "realLife": "FEMA's own answers say its assistance may not cover all damage and cannot restore a home to its condition before the disaster.",
+  "sources": [
+    "https://fema.gov/disaster/recover/faq?page=4",
+    "https://www.insurance.wa.gov/insurance-resources/natural-disasters/disaster-recovery/filing-fema-assistance-claim"
+  ],
+  "fits": ["news", "office", "journal", "home"],
+  "slots": ["{home}", "{aid}"],
+  "gates": ["A home has damage and aid has been offered."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: the damage estimate for the home and the aid amount.",
+  "turns": [
+    {
+      "turn": "gap-covered",
+      "what": "Insurance or a charity covers the rest.",
+      "pulledBy": "The owner has coverage or a church group steps in.",
+      "writesBack": "The home is repaired."
+    },
+    {
+      "turn": "gap-stays",
+      "what": "The shortfall stays and the owner takes on debt or leaves.",
+      "pulledBy": "The owner has no cover.",
+      "writesBack": "The household's savings fall."
+    }
+  ]
+}
