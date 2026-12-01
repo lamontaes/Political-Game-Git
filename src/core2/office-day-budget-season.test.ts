@@ -186,13 +186,16 @@ it("the executive's budget act opens in its season and its changes are what the 
     // What each line fell short at the last close before the year starts:
     // the first month under the new budget pays it on top of its twelfth.
     advanceCore(core, addDays(makeIsoDate(next), -1));
+    // The council votes the budget at the year's start with the executive's changes in its bill.
+    advanceCore(core, addDays(makeIsoDate(next), 1));
+    // What the treasury still owed on each line when the vote was done: the month that closed under the
+    // old budget on the year's first day added to it, so the first month under the new one carries this, not
+    // what was owed when the season opened.
     const arrearsBefore =
       (
         api.moduleState(BUDGETS_MODULE_ID).table("arrears").get(city.id) as
           { lines: Record<string, number> } | undefined
       )?.lines ?? {};
-    // The council votes the budget at the year's start with the executive's changes in its bill.
-    advanceCore(core, addDays(makeIsoDate(next), 1));
     // The budget bill the council voted carries the executive's line change, sponsored by the executive.
     const bill = (
       api
