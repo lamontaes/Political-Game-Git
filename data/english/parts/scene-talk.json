@@ -12076,17 +12076,7 @@
       "move": "state-tell",
       "kind": "spoken",
       "text": "The committee on {bill} found for it. We reported that to the {body}, and I wanted you to hear it from me.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "tell",
-          "role": "asker",
-          "purpose": "study-reported",
-          "key": "colleague-word",
-          "requiresFacts": ["finding-for", "bill", "body"]
-        }
-      ],
+      "uses": [],
       "bearing": "warm",
       "origin": "authored",
       "author": "the before-and-around writer",
@@ -12102,17 +12092,7 @@
       "move": "state-tell",
       "kind": "spoken",
       "text": "The committee on {bill} found against it. I told the {body} so, and I wanted you to hear it from me first.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "tell",
-          "role": "asker",
-          "purpose": "study-reported",
-          "key": "colleague-word",
-          "requiresFacts": ["finding-against", "bill", "body"]
-        }
-      ],
+      "uses": [],
       "bearing": "plain",
       "origin": "authored",
       "author": "the before-and-around writer",
@@ -91148,6 +91128,216 @@
       },
       "elements": ["students-and-staff-plead-for-programs-at-the-microphone"],
       "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.state-tell.the-committee-on-recommended-passing-it-we-reported-that-to-the-and-i-wanted-you-to-hear-it",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "The committee on {bill} recommended passing it. We reported that to the {body}, and I wanted you to hear it from me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "study-reported",
+          "key": "colleague-word",
+          "requiresFacts": ["finding-for", "bill", "body"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story (study committee opener)",
+      "date": "2026-11-30",
+      "tag": {
+        "move": "tell",
+        "key": "colleague-word"
+      },
+      "elements": [
+        "a-committee-unanimously-recommends-a-bill-and-it-gets-its-first-reading"
+      ]
+    },
+    {
+      "key": "scene-talk.state-tell.the-committee-on-recommended-against-it-i-told-the-so-and-i-wanted-you-to-hear-it",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "The committee on {bill} recommended against it. I told the {body} so, and I wanted you to hear it from me first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "study-reported",
+          "key": "colleague-word",
+          "requiresFacts": ["finding-against", "bill", "body"]
+        }
+      ],
+      "bearing": "plain",
+      "origin": "authored",
+      "author": "Story (study committee opener)",
+      "date": "2026-11-30",
+      "tag": {
+        "move": "tell",
+        "key": "colleague-word"
+      },
+      "elements": [
+        "a-committee-recommends-shelving-the-bill-and-the-full-house-can-still-overturn-it"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.will-chair-the-study-of-and-has-come-to-tell-you-what-it-is-charged-wi",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} will chair the study of {bill} and has come to tell you what it is charged with.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "study-formed",
+          "key": "colleague-word",
+          "requiresFacts": ["asker-chairs", "bill"]
+        }
+      ],
+      "bearing": "plain",
+      "origin": "authored",
+      "author": "Story (study committee formed)",
+      "date": "2026-11-30",
+      "tag": {
+        "move": "narrate",
+        "key": "colleague-word"
+      },
+      "elements": ["pattern-b7-08-send-it-to-study"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-sent-to-study-and-finds-you-the-morning-after",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "The {body} sent {bill} to study, and {name} finds you the morning after.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "study-formed",
+          "key": "colleague-word",
+          "requiresFacts": ["asker-chairs", "bill", "body"]
+        }
+      ],
+      "bearing": "plain",
+      "origin": "authored",
+      "author": "Story (study committee formed)",
+      "date": "2026-11-30",
+      "tag": {
+        "move": "narrate",
+        "key": "colleague-word"
+      },
+      "elements": ["pattern-b7-08-send-it-to-study"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.will-chair-the-study-of-with-sitting-on-it",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} will chair the study of {bill}, with {members} sitting on it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "study-formed",
+          "key": "colleague-word",
+          "requiresFacts": ["asker-chairs", "bill", "members"]
+        }
+      ],
+      "bearing": "plain",
+      "origin": "authored",
+      "author": "Story (study committee formed)",
+      "date": "2026-11-30",
+      "tag": {
+        "move": "narrate",
+        "key": "colleague-word"
+      }
+    },
+    {
+      "key": "scene-talk.reply-agree.a-study-is-fair-i-d-rather-got-a-real-look-first",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "A study is fair. I'd rather {bill} got a real look first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "study-formed",
+          "key": "colleague-word",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "plain",
+      "origin": "authored",
+      "author": "Story (study committee formed)",
+      "date": "2026-11-30",
+      "tag": {
+        "move": "agree",
+        "key": "colleague-word"
+      },
+      "elements": ["pattern-b7-08-send-it-to-study"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-don-t-need-a-study-to-know-where-i-stand-on",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I don't need a study to know where I stand on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "study-formed",
+          "key": "colleague-word",
+          "requiresFacts": ["bill"]
+        }
+      ],
+      "bearing": "plain",
+      "origin": "authored",
+      "author": "Story (study committee formed)",
+      "date": "2026-11-30",
+      "tag": {
+        "move": "disagree",
+        "key": "colleague-word"
+      },
+      "elements": ["pattern-b7-08-send-it-to-study"]
+    },
+    {
+      "key": "scene-talk.reply-ask.who-else-will-sit-on-the-study-of",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who else will sit on the study of {bill}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "study-formed",
+          "key": "colleague-word",
+          "requiresFacts": ["members", "bill"]
+        }
+      ],
+      "bearing": "plain",
+      "origin": "authored",
+      "author": "Story (study committee formed)",
+      "date": "2026-11-30",
+      "tag": {
+        "move": "ask",
+        "key": "colleague-word"
+      }
     }
   ]
 }

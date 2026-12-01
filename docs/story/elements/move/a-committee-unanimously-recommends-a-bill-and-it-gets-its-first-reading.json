@@ -1,0 +1,37 @@
+{
+  "id": "a-committee-unanimously-recommends-a-bill-and-it-gets-its-first-reading",
+  "kind": "move",
+  "summary": "A committee at {place} unanimously recommends {bill} for passage and suspends its rules so the bill can be read before the full {body} at its next session.",
+  "realLife": "A Philadelphia council committee unanimously recommended a Norris Square rezoning despite objections from the neighborhood civic association. It suspended its rules so the bill got a first reading at the next session. Members said they were surprised by the opposition.",
+  "sources": [
+    "https://whyy.org/articles/norris-square-zoning-bill-gets-favorable-recommendation-council",
+    "https://www.cbsnews.com/amp/chicago/news/city-council-committee-approves-single-room-occupancy-hotel-ordinance"
+  ],
+  "fits": ["office", "news", "journal", "campaign"],
+  "slots": ["{place}", "{bill}", "{body}"],
+  "gates": [
+    "The committee record holds a favorable recommendation.",
+    "The body has a next session on its calendar."
+  ],
+  "weights": [
+    "Whether opponents spoke at the hearing.",
+    "How soon the next session meets."
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a committee recommendation record (favorable) and the body's next-session agenda.",
+  "turns": [
+    {
+      "turn": "moves-straight-to-reading",
+      "what": "The bill goes on the next agenda for first reading with the committee's yes attached.",
+      "pulledBy": "The vote was unanimous and the committee moved to speed it up.",
+      "writesBack": "A first-reading entry on the body's agenda carries the committee's recommendation."
+    },
+    {
+      "turn": "held-for-more-meetings",
+      "what": "The sponsor holds the bill back to meet with the opponents before it is read.",
+      "pulledBy": "Opponents say the process was rushed and ask for a delay.",
+      "writesBack": "A community meeting is scheduled and the agenda entry is pushed back."
+    }
+  ]
+}
