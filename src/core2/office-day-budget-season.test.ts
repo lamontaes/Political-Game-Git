@@ -43,7 +43,7 @@ import {
 import { hireStaff, servingStaffOf, staffCandidates } from "./modules/staff";
 import { budgetProposalDue, officeActHandlers } from "./office-day-acts";
 import { budgetHearingOf } from "./modules/legislature";
-import { countedResidents } from "./campaigns";
+import { countedResidents } from "./electorate";
 import { coreAPI, registerModule } from "./state";
 import type { CoreModule } from "./types";
 
