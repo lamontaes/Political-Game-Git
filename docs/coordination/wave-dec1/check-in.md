@@ -4,6 +4,11 @@ Written by the CTO on Dec 1, 2026, after the owner's sitting and two playthrough
 
 The owner, Dec 1: "make sure they can all complete their assignments without a ton of stuff from you." Nothing you do waits on the CTO.
 
+**Which page wins:**
+
+- **This page and `assignments.md` win over `notes/`.** The notes were written before the owner said go. Where they say "not yet", "nothing goes to the crew", offer a stand-in he refused, or give an older done-when, they're out of date. The Dec 1 rulings in `OWNER-DECISIONS.md` are current.
+- **This page wins where `AGENTS.md` differs for this wave.** The thread is #10703, not #10377. Your work is your section, with no pool claims.
+
 ## Start (once)
 
 1. Read `AGENTS.md`, the Dec 1 section at the top of `docs/coordination/OWNER-DECISIONS.md`, this page, your section of `assignments.md` (this folder) and the notes it cites in `notes/`.
@@ -28,6 +33,7 @@ Run it:
 - **To stop at a date,** copy the save under a new name and keep the first command (the new life) plus every command dated before that day. Then load the copy and play on from there.
 - **To see the screens,** open the bench page in the repo's headless browser (the `tests/src/bench/*.browser.mjs` files show how) and take screenshots. The PR's proof is a screenshot from a replay, played forward through the screens a player reaches.
 - **A command the new code refuses** is a finding, not a failure: post it. For example, a vote for a race that no longer exists once the ballot changes.
+- **Nobody has run this recipe in the cloud yet.** The CTO read it from `src/bench/server.ts` and `handler.ts` (`savedLives`, `replayLife`); your first post is its test. If the load fails, read the error, fix the recipe and post the fix as "<you>: for all", so the others don't repeat it. If a save truly can't load, start a new life with the same recipe (`/api/newlife` with the save's seed and place key, the first command in the file) and play the same steps through the screens. Say so in your PR.
 
 ## After each finished item (the recurring check; no timer)
 
