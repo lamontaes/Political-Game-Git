@@ -4,12 +4,109 @@ Code read at main 6cd0c92b (v0.115.2, the build the owner played). Each section 
 
 The owner's process ruling (Dec 1): each topic's session does "every reach-in related, every engine related" to its topic, as needed, "and once things function, we can remove the fat."
 
-## 1 and 3. Story (Max account)
+## 1 and 3. Story (Max account): from Start Game to election night
 
-Their goals come separately. Ultra sessions need to know two things:
+**The owner, Dec 1** (verbatim, in `OWNER-DECISIONS.md`):
 
-- **Story owns the words:** every line under `data/english/`, `src/english/` (the one planner, `outline-planner.ts`), `src/director/journal.ts` and the filing counter's talk (`src/director/filing-visit.ts`). Post "<you>: for Story" with what you need.
-- **The filing counter is silent.** The Nov 17 cut (commit 2a58871d) left the `filing-clerk` purpose with zero lines in `data/english/parts/scene-talk.json`, and the counter builds its choices from those lines (`filing-visit.ts`, `visitLine` and `wordSceneMove`). So no player can file anywhere until Story's new clerk lines land. Story posts "Story: for Elections" with the branch name when they do. Fourteen other purposes are silent too (`notes/review.md`).
+- "the 3-word answers and the nothing and the no, like the scenes aren't alive."
+- "it needs to be like a real game, like a web or like a tree with a ton of decisions."
+- "once you click start game, like everything leading up to that. So conversations you have while you're filing, a bunch of different things that can happen while you're filing."
+- "A lot of these don't need new systems. It's just writing and outcomes. Or personalities or memories, etc."
+
+**Why the scenes are dead** (the CTO's accounting, `notes/story-accounting.md`; main 6cd0c92b):
+
+- **One exchange per scene.** Every one of the 83 scene kinds in `src/director/data/purpose-arcs.json` is one exchange: a setup, one ask, 2 to 4 replies, one answer and a close.
+  - Agree / ask / decline is typical, and two of the three end it. In both saves, every scene took 1 or 2 replies.
+  - The person's closing line has a median of 3 words.
+  - The Nov 24 removal of leave, deflect and stall took most of the "open" replies, and nothing with substance replaced them.
+- **One sentence per move.** The one planner (`src/english/outline-planner.ts`) words every move as one sentence. It has no step that joins facts or builds a paragraph around a point, so every speech, news story and Journal page reads one fact per sentence.
+- **The web between scenes was built Nov 18 and never landed.** That's the director's "board": #9819 (strings), #9841 (picks) and #9891 (weights: "a no on record takes the ask out and moves the next door up"). Its own code is about 2,500 lines in `src/director`, and none of it is on main.
+  - It sits on the dead branches `claude/story-scene-tags` and `train/nov17b`, so it's moved over by hand, never merged.
+  - The 179 real-life patterns in `docs/story/scene-patterns.json` (branches, unlocks, extends, "if no") are read by no code.
+- **15 scene kinds have no lines,** filing-clerk and mentor-advice among them. The lines written for them Nov 18 to 23 never landed:
+  - floor debate, `claude/story-lines-bank7-floor`;
+  - the mentor, `claude/story-lines-on-ramp-2`;
+  - election night, `claude/story-lines-election-night`;
+  - a law reaching people, `claude/story-lines-after-office`.
+
+  They're raw material: the same short shape, so they never go in as they are.
+
+- **No check reads the played text.** The sameness gate reads assembled speeches, but it counts only repeated frames, skips talk scenes and no workflow runs it.
+
+**Already there to use:**
+
+- These scene kinds, with lines: ask-to-run, offer-to-run, party-welcome, family-filing, petition-short, ask-signature, ask-support, donor-ask, ask-endorsement, invite-debate, invite-interview, town-hall-question, concession-call, victory-night.
+- The engine's `rounds` and `follow` tables, which already allow more than one exchange.
+- The person's traits and the ledger of what passed between two people.
+- The 27 real-life "on-ramp" patterns ("The party asks you to run", "Someone put your name in", "The mentor who makes a call", "Register them first").
+- The sameness gate (`scripts/sameness/`), the pre-grade (skill `pre-grade`) and the played packet.
+
+**Rules for all six:**
+
+- New lines are added to the banks. Never delete or edit a bank line (owner, Nov 25), and choosing between old and new is the engine's job.
+- Many writers append to `data/english/parts/scene-talk.json`. Only append, never reorder or reformat, and the CTO merges banks by key.
+- Words land in batches after the sameness gate, the pre-grade and a played check at three drawn places (owner, Nov 26).
+- Elements and their ties stay his rule (Nov 18 and Nov 24). Ground each scene in its real-life pattern, and keep the element work to what the guards need.
+
+### Story lead (Opus): the engine
+
+**Job skill:** `.claude/skills/words-engine/SKILL.md`; also read `scene-standard`, `pre-grade` and `story-writer`. You lead the five writers on the thread.
+
+1. **The web inside a scene** (first, because four writers write into it).
+   - Every reply opens a next beat. A decline, a question or "not yet" leads to a counter-offer, a condition, a worry, a story or a push-back with its reason; it never just ends.
+   - Each beat reads what was said, what the person knows about the player and what they want, and the most specific line wins.
+   - Each scene writes an outcome later scenes read: a promise, a grudge, a condition or a suggestion ("check out the county party").
+   - Length scales with stakes. His Q12: interviews run 8 to 15 exchanges, and other talks scale with how much they matter.
+   - It's one engine change for every scene kind, in `purpose-arcs.json` and the scene engine. Post the beat format as "Story lead: for writers" the hour it's usable.
+2. **The planner's missing step** (unblocks Speeches). Join related facts into one sentence, link sentences, and build each point as a paragraph (his Q4: 2 or 3 points, each a paragraph). One change lifts addresses, news, the Journal and loading.
+3. **The read loop, made a check.** Extend the sameness gate, the played packet and the pre-grade. Build nothing beside them.
+   - One command plays 20 drawn lives from Start Game to election night and prints every scene, talk, speech, news story and Journal page in order.
+   - Checks fail on what he keeps naming:
+     - a scene that ends after one reply when it matters;
+     - a reply or close shorter than the lines he graded good (`data/english/grades/`);
+     - a bare yes or no;
+     - a sentence that doesn't connect to the one before;
+     - a frame repeated across lives.
+   - Add a guard that fails when a scene kind that can fire has no lines.
+   - Run it on every Story PR. Each writer's PR shows 10 printed scenes from it.
+4. **Move the board onto main,** as three small PRs against today's `scheduling.ts` and `ledger.ts`: strings, picks, then weights. Its tests come with it. Then the 179 patterns' links get read, so what the player did decides what comes next, including which way into running a world offers. Your Sonnet helper may take this in parallel; it touches only the board's files.
+
+**Done when:**
+
+- In the read loop's 20 lives, no scene on the road ends after one reply when it matters, and a choice made in one scene shows up in a later one (show three).
+- An address prints with 2 or 3 points, each a paragraph.
+- The new checks fail on today's main and pass on yours.
+- In a replay, which way in plays differs by world (show three lives).
+- Also: ask the earlier Story session on #10703 to land or close its open element PRs (#11130, #11131, #11142, #11145) and stop.
+
+**Files it owns:** `src/director/` (the scene engine, the board, `purpose-arcs.json`), `src/english/outline-planner.ts`, `data/english/outlines.json`, `scripts/sameness/` and the new checks.
+
+### The five writers (Sonnet)
+
+**Job skill:** `.claude/skills/story-writer/SKILL.md` (gotchas go here); also read `scene-standard`, and the area skill named below.
+
+- Write whole exchanges, not single lines: the ask, every reply with its reason, the answer to each, the next beat and the outcome.
+- Write many versions that differ in what they say (a different stake, a different fact), varied by the person's traits and what they remember of the player. Never only reworded.
+- Start from his words (`.claude/skills/story-writer/references/his-words.md`) and the real-life patterns for your stretch.
+- Until the lead posts the beat format, write into today's format and draft your beats. Then move the drafts into the new format.
+
+| Writer | Session name   | Stretch                                                                                                                                                                                                                                                                        | First                                                                                    |
+| ------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| W1     | Story Home     | From the first evening: family, neighbors, friends, the everyday talk between people (`conversation.json` and the talk scenes)                                                                                                                                                 | the first evening's talks                                                                |
+| W2     | Story Filing   | **The ways in:** a friend; a party or two reaching out ("run for us"); the clerk suggesting the county party, and registering; "someone put your name in"; a mentor only sometimes (his Q9 note). **Then filing:** the clerk, and the many things that can happen while filing | **the filing clerk's lines:** post "Story: for Elections" with the branch when they land |
+| W3     | Story Campaign | Doors, donors, volunteers, endorsements, gatherings, the debate, interviews of 8 to 15 exchanges (area skill `speech-writer` for the stump)                                                                                                                                    | the asks that dead-end today                                                             |
+| W4     | Story Night    | Election day and night: the polling place, the returns (every winner named), the call, the win and the concession, and that stretch's news and Journal (area skills `news-writer`, `journal-writer`)                                                                           | the concession and victory talks                                                         |
+| W5     | Story Speeches | The President's, governor's and mayor's addresses and the player's campaign speech, written as paragraphs once the lead's planner step lands, plus their news stories (area skill `speech-writer`)                                                                             | the addresses' points, drafted as paragraphs                                             |
+
+**Done when** (each writer, for its stretch), in the read loop's 20 lives:
+
+- every scene runs several exchanges;
+- every reply carries a reason;
+- every scene leaves an outcome;
+- across lives the stretch plays in visibly different ways;
+- the batch passes the sameness gate and the pre-grade.
+
+W2 also: in Renee's save, replayed to the filing window, the clerk speaks and offers the filing.
 
 ## 2. Elections (Ultra): elections and campaign rules
 
