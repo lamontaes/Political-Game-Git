@@ -65,7 +65,12 @@ import { joinList } from "../english/bill-names";
 import { JOURNAL_WORDS, seatSaid } from "../english/journal-words";
 import { raceMemberTitle } from "../director/cause-facts";
 import { storyTopicName } from "../english/policy-names";
-import { questionAbout, questionPlainWords } from "../english/question-names";
+import {
+  questionAbout,
+  questionLaw,
+  questionPlainWords,
+  questionSaid,
+} from "../english/question-names";
 import { partyOf } from "../core2/modules/campaigns";
 import { reachScopeOf } from "../core2/law-reach/applied";
 import {
@@ -1043,9 +1048,19 @@ function voteBody(
     }
   }
   const question = bill.provisions.find((row) => row.question)?.question;
-  if (question)
+  if (question) {
     for (const [key, text] of Object.entries(questionPlainWords(question)))
       if (key.startsWith("reason-")) out[key] = read.fact(text, bill.id);
+    // What people in town call the measure, beside the engine's bill title
+    // (`law`): the question's law as the thing itself ("the photo ID law") and
+    // its subject as said in talk ("voter ID"), for a headline a person would
+    // write (pre-grade, Nov 25: "votes down the Immigration Enforcement
+    // Partnership Ordinance").
+    const lawSaid = questionLaw(question);
+    if (lawSaid) out["law-said"] = read.fact(lawSaid, bill.id);
+    const said = questionSaid(question);
+    if (said) out["subject-said"] = read.fact(said, bill.id);
+  }
   // Whom the law applies to by its data (law-reach/scope.ts), as one fact per
   // group of people it selects (`reaches-tenants`, `reaches-workers`), for
   // the banks to word.
