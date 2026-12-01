@@ -202,9 +202,56 @@ Story, Nov 30. Train 4's lines whose ties the strict planted-row reader failed. 
 - scene-talk/scene-talk.reply-thank.thank-you-for-everything-you-did-for-me-here-in-place
 - scene-talk/scene-talk.reply-thank.that-helps-thank-you-for-coming-for-kid
 
-**Untied by the source check (Elections, Nov 30: elements whose page failed or would not open came out with their ties); these lines stay in the banks and need an element whose source page opens (1):**
+**Untied by the source check (Elections, Nov 30: elements whose page failed or would not open came out with their ties); these lines stay in the banks and need an element whose source page opens (48):**
 
+- conversation/conversation.own-view-answer-disagree.i-m-for-it-honestly-and-i-think
+- conversation/conversation.own-view-answer-disagree.i-see-it-differently-because
+- conversation/conversation.own-view-say-core.side-against-i-ve-always-thought-reason-against
+- conversation/conversation.own-view-say-core.side-for-i-ve-always-thought-reason-for
+- scene-talk/scene-talk.close-accept.go-on-will-make-sense-by-the-end-of-the-week
+- scene-talk/scene-talk.close-promise.i-ll-start-on-home-first-thing
+- scene-talk/scene-talk.close-warn.don-t-wait-on-home-it-only-gets-worse
+- scene-talk/scene-talk.follow-accept.understood-a-few-meetings-first-then-the-will-still-be-here
+- scene-talk/scene-talk.follow-answer.it-goes-on-the-sheet-that-puts-me-on-the-ballot-and-nowhere-else-in-place-that-i-know-of
+- scene-talk/scene-talk.follow-answer.it-s-a-name-on-a-petition-in-place-you-re-only-saying-i-should-get-a-chance-to-run
+- scene-talk/scene-talk.follow-answer.no-it-only-puts-me-on-the-ballot-in-place-and-you-vote-your-own-way
+- scene-talk/scene-talk.follow-press.i-m-on-the-ballot-in-place-only-if-people-like-you-sign-what-s-holding-you-back
+- scene-talk/scene-talk.follow-thank.thank-you-i-didn-t-want-to-face-home-alone
+- scene-talk/scene-talk.narrate-narrate.the-new-numbers-for-line-are-on-the-desk-between-you
+- scene-talk/scene-talk.narrate-narrate.the-post-has-come-with-the-cut-to-line-marked-on-a-page
+- scene-talk/scene-talk.narrate-narrate.the-post-stands-in-the-doorway-with-the-budget-page-for-line
+- scene-talk/scene-talk.reply-agree.i-asked-around-about-rival-and-about-you-you-get-my-vote
+- scene-talk/scene-talk.reply-agree.i-hear-you-i-ll-take-the-cut-to-line-back-to-the-council
+- scene-talk/scene-talk.reply-agree.it-costs-a-year-but-it-does-i-ll-sign-it
+- scene-talk/scene-talk.reply-agree.passed-with-nobody-against-it-and-it-does-i-ll-sign-it
+- scene-talk/scene-talk.reply-agree.that-s-too-much-for-line-i-ll-ask-the-council-to-restore-it
+- scene-talk/scene-talk.reply-agree.then-i-ll-bring-the-cut-on-line-to-the-council
+- scene-talk/scene-talk.reply-agree.understood-i-ll-bring-an-amendment-on-line-to-the-council
+- scene-talk/scene-talk.reply-answer.dealing-with-customers-mostly-the-paperwork-side-of-i-d-want-to-see-first
+- scene-talk/scene-talk.reply-answer.i-ve-done-a-bit-of-everything-mostly-counter-work-so-i-m-used-to-learning-o
+- scene-talk/scene-talk.reply-answer.mostly-i-want-to-see-how-runs-before-i-try-to-change-anything
+- scene-talk/scene-talk.reply-answer.not-as-but-close-enough-that-you-won-t-need-to-explain-the-basics-twice
+- scene-talk/scene-talk.reply-ask.does-signing-mean-i-m-voting-for-you-over-rival
+- scene-talk/scene-talk.reply-ask.what-would-you-take-next-if-nothing-like-comes-up
+- scene-talk/scene-talk.reply-ask.why-come-to-me-for-this-what-do-you-think-i-can-do-in-place
+- scene-talk/scene-talk.reply-decline.i-like-that-you-came-by-i-still-know-nothing-about-the-race-in-place
+- scene-talk/scene-talk.reply-decline.i-m-busy-and-the-race-isn-t-something-i-follow-maybe-closer-to-vote-day
+- scene-talk/scene-talk.reply-decline.i-sat-out-the-last-one-and-i-m-not-sure-i-ll-vote-at-all-this-time-in-place
+- scene-talk/scene-talk.reply-decline.not-yet-self-because-i-want-to-hear-how-you-answer-rival-first
+- scene-talk/scene-talk.reply-offer.give-me-a-name-and-a-number-to-reach-you-at-and-i-ll-call-about
+- scene-talk/scene-talk.reply-offer.meet-me-after-this-and-bring-your-list-on-i-ll-read-every-item
 - scene-talk/scene-talk.reply-relent.i-didn-t-know-it-had-cost-people-this-much-in-i-ll-look-into-it-this-week
+- scene-talk/scene-talk.reply-tell.i-m-glad-to-be-done-with-and-a-little-scared
+- scene-talk/scene-talk.reply-tell.i-m-tired-and-happy-and-i-m-a-little-scared-of-letting-place-down
+- scene-talk/scene-talk.reply-tell.i-should-have-said-so-first-i-m-running-for-office-and-i-want-to-do-it-with-you
+- scene-talk/scene-talk.reply-tell.it-s-the-little-things-i-ll-remember-from-mostly-who-sat-where
+- scene-talk/scene-talk.reply-undecided.let-me-see-what-rival-has-to-say-first-then-ask-me-again
+- scene-talk/scene-talk.reply-undecided.let-me-think-about-cause-first
+- scene-talk/scene-talk.state-deliver-news.it-s-all-paid-up-home-is-fixed-and-the-disaster-is-behind-us
+- scene-talk/scene-talk.state-deliver-news.the-aid-covered-the-loss-so-home-is-paid-for
+- scene-talk/scene-talk.state-request.i-m-asking-you-to-veto-it-costs-the-people-i-work-with-a-year-and-they-had
+- scene-talk/scene-talk.state-tell-reason.we-ve-been-around-each-other-a-long-time-i-d-be-proud-to-have-your-support-for-o
+- scene-talk/scene-talk.state-tell-reason.we-ve-never-been-close-but-i-ve-followed-your-work-i-m-running-for-office
 
 **Waiting for a findings scene (CTO, Nov 30: a study committee recommends; "found for it" and "found against it" is the language of a finding, a verdict or an audit, for when an audit, an ethics panel or a hearing that issues findings exists; kept, never deleted, no use for now, on #11130):**
 
