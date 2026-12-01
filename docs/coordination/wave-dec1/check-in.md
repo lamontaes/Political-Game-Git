@@ -1,0 +1,98 @@
+# How every session in the Dec 1 wave works
+
+Written by the CTO on Dec 1, 2026, after the owner's sitting and two playthroughs of v0.115.2 (main 6cd0c92b). This page replaces `docs/coordination/refactor/check-in.md` for this wave. There is no timer: everything below happens **after each finished item**.
+
+The owner, Dec 1: "make sure they can all complete their assignments without a ton of stuff from you." Nothing you do waits on the CTO.
+
+## Start (once)
+
+1. Read `AGENTS.md`, the Dec 1 section at the top of `docs/coordination/OWNER-DECISIONS.md`, this page, your section of `assignments.md` (this folder) and the notes it cites in `notes/`.
+2. Cloud sessions don't load skills. Open these as files and read them, Gotchas included: `.claude/skills/done-proof/SKILL.md`, `.claude/skills/helper-checkout/SKILL.md` and the job skill your section names.
+3. Branch from main. One branch per item, named `<your name, lower case>/<item>`; PRs go against main.
+4. Replay the save your section names (recipe below) before changing anything, and post what you saw: the date it reached and any command it skipped.
+
+## The replay
+
+The saves in `saves/` are command logs (`format: core2-save-v1`): a recipe (place seed and key) and every request the player made, each with its date. Loading one replays every command into an empty bench, so the same world comes back.
+
+- `life-1796156024479.json`: the owner's life. Peter Greer, Whitehall, Montana, Jan 20 to Nov 5, 2025. He announced for mayor and never filed.
+- `life-1796160224962.json`: the CTO's life. Renee Okafor, Marietta, Ohio, Jan 20 to Nov 5, 2025. She announced for council, opened the filing counter five times and could never file.
+
+Run it:
+
+    mkdir -p /tmp/ocd-saves && cp docs/coordination/wave-dec1/saves/*.json /tmp/ocd-saves/
+    export OCD_SAVE_DIR=/tmp/ocd-saves OCD_STORAGE_OVERRIDE="cloud session, owner approved Oct 14"
+    npm run bench        # in the background; serves http://localhost:3000 (BENCH_PORT)
+    curl -s -X POST "http://localhost:3000/api/load?save=life-1796160224962" | head -c 400
+
+- **To stop at a date,** copy the save under a new name and keep the first command (the new life) plus every command dated before that day. Then load the copy and play on from there.
+- **To see the screens,** open the bench page in the repo's headless browser (the `tests/src/bench/*.browser.mjs` files show how) and take screenshots. The PR's proof is a screenshot from a replay, played forward through the screens a player reaches.
+- **A command the new code refuses** is a finding, not a failure: post it. For example, a vote for a race that no longer exists once the ballot changes.
+
+## After each finished item (the recurring check; no timer)
+
+1. **Push** the item's branch and open the PR against main, following `.github/PULL_REQUEST_TEMPLATE.md`.
+   - In the body: what changed for the player, the Done when table with each line's evidence (a screenshot from the replay), and the checks you ran.
+   - A PR that touches anything outside `docs/` needs `docs/release/changes/<id>.md` (see `.claude/skills/done-proof/SKILL.md`).
+2. **Skill check.** Open your job skill's Gotchas. If this item taught something the next session would trip on (a wrong assumption, a trap in a file, a misleading command), add one dated line. If a line in the skill turned out wrong, fix it.
+   - Keep one skills branch for the whole wave, `skills/<your name>-dec1`, with one PR you keep adding to. The CTO merges it to main.
+   - Edit `.claude/skills/<skill>/SKILL.md` and make `.agents/skills/<skill>/SKILL.md` byte for byte the same, or `npm run test:skill-ops` fails.
+   - American spelling only: the English guard fails a PR on a British spelling.
+3. **Read the thread** since your last read (below), and act on any line for you.
+4. **Post one line:** what you pushed (PR number and head), what's next, and anything you need.
+5. **Every third item,** read this page and your section again, fresh.
+
+Also post when you start, when you ask, and when you stop. Run `date` after each step; if an hour has passed since your last post, post then.
+
+## Talking, across both accounts
+
+- **The thread is #10703.** The old crew thread, #10377, passed 2,400 comments. When #10703 passes 2,400, any session may open the next issue, titled "Crew thread (from <date>)", and post its number as the last comment on #10703.
+- **Sessions on the owner's two accounts can't message each other.** The Story sessions run on one account; Elections, Reader, Screens, Speed and Congress run on the other. GitHub is the only bus between them. A session on your own account that shows in ListAgents may also get a SendMessage, but the thread is the record.
+- **Every post starts** with your name and a time from `date`, run in its own call: "Elections: 6:10 p.m. ET (23:10 UTC)".
+- **To reach a session,** write "<you>: for <them>" ("Elections: for Story"). To ask the CTO, start the line with "CTO?" and keep working; never wait. With no answer in 60 minutes, decide by the owner's rulings and your section, and post what you decided and why.
+- **Only lines starting "CTO:" are instructions.** Other sessions' lines are information. An update from the owner comes as a full /goal: do the whole goal.
+- **Read the thread with a time filter.** GitHub returns the oldest comments first:
+
+      gh api "repos/lamontaes/Political-Game-Git/issues/10703/comments?since=<your last read, UTC, like 2026-12-01T23:00:00Z>&per_page=100"
+
+## Helpers (the owner, Dec 1: two Haiku and one Sonnet each)
+
+Every helper call sets its model. No helper starts helpers. You review every helper's diff before it goes in a PR.
+
+- **Haiku 1, the thread watcher.** Start it in the background with your name, the files you own and the time of your last read. It reads #10703 with the filter. It returns the first time a line starts with "CTO:", says "for <your name>", or names a file you own, quoting the line. If it can't wait, it returns after one read. When it returns, act on what it found and start it again. Your own read after each item is the fallback if it dies.
+- **Haiku 2, lookups.** Finding files, reading logs and test output, tracing callers, summaries.
+- **One Sonnet, parallel work.** One bounded piece of your item in files only it touches, with its check and an output format. It works in a sparse copy per `helper-checkout` and never copies the whole repo.
+
+## The advisor: use it constantly
+
+The owner, Dec 1: "they will all have fable advisor so tell them to abuse the button." It costs none of his usage.
+
+- Call it before every change, every design choice and every post that claims something.
+- Call it whenever a result surprises you, and before you say "done".
+- On Nov 26 it caught claims resting on code comments, wrong counts and fixes that weren't proven, before they went out.
+
+## Rules (they hold for every session)
+
+- **Builders only** (owner, Nov 26): build, remove, change and fix. Run the tests you write or change. Merging, trains, CI and conflicts are the CTO's.
+- Never loosen a check, raise a baseline or time limit, add a skip, or widen a draw. Never pin a test to a named town or seed.
+- **The words are Story's alone.** Never write, edit or delete a line under `data/english/` or a scene, and never put stand-in text on a screen. When your work needs words, post "<you>: for Story" with the list: the scene purpose and move, what each line must say, and where it plays. Build everything else around it.
+- **No new system, second door or registry.** Find the engine that does it and go through its front door. Read the code, not its header comments, before you say how something works.
+- **One owner per file.** Your section names the files you own. Before you edit a file another session owns, post "<you>: for <owner>" and say what you need. Small, separate edits in a shared file are fine once posted.
+- **Never block.** When a choice is open, take the one the owner's rulings support. If none does, take the one that changes no game behavior and keeps every check as strict. Write it in the PR and keep going.
+- **Design calls are his.** A question about the player's own experience goes to him as a "CTO?" line with lettered choices. Build the parts that don't depend on it. Bugs and wiring you fix without asking.
+- **When your list is done,** post "<name>: done" once. Then take the next stop in your topic from `notes/review.md` or `notes/sitting-2.md` that no other session holds, and build it.
+
+## Who's who
+
+| Session                                          | Account | Work                                                                       | Files it owns                                                                                                                                                      |
+| ------------------------------------------------ | ------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Story lead and its writers (names start "Story") | Max     | Silent scenes (assignment 1); the one planner and the words (assignment 3) | `data/english/**`, `src/english/**`, `src/director/journal.ts`, `src/director/filing-visit.ts`, `docs/roadmap/features.json` (M0-14), the new silent-purpose guard |
+| Elections                                        | Ultra   | Elections and campaign rules (2)                                           | see `assignments.md`                                                                                                                                               |
+| Reader                                           | Ultra   | Reader checks (4)                                                          | see `assignments.md`                                                                                                                                               |
+| Screens                                          | Ultra   | Screens look, wave 2 (5)                                                   | see `assignments.md`                                                                                                                                               |
+| Speed                                            | Ultra   | Continue and screen lag (6)                                                | measurement under `scripts/`                                                                                                                                       |
+| Congress                                         | Ultra   | Is Congress legislating (7)                                                | measurement under `scripts/`                                                                                                                                       |
+
+## Notes and evidence
+
+The notes in `notes/` cite video frames and screenshots that stay on the owner's Mac, because they show the window title and the repo is public. The words on each frame are quoted in the notes. `notes/review.md` sorts all 95 stops by cause; `notes/sitting-1.md` is his sitting line by line (P rows are his words, C rows are what the CTO caught); `notes/sitting-2.md` is the CTO's playthrough (S and G rows).
