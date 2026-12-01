@@ -1,0 +1,33 @@
+{
+  "id": "a-winner-is-humbled-by-the-trust-voters-gave",
+  "kind": "moment",
+  "summary": "A winner says they are tired and happy and a little afraid of letting the place down.",
+  "realLife": "A re-elected town supervisor wrote that he was \"truly humbled by the confidence you have placed in me\" and listed the work ahead. Longmont's new mayor said she was \"grateful and humble\" that voters elected her, and Rapid City's called his win \"very humbling.\" Winnipeg's mayor-elect said it was \"still a little bit surreal, but it feels really, really good.\"",
+  "sources": [
+    "https://riverheadlocal.com/2015/11/13/a-letter-of-thanks-to-riverhead-residents-from-supervisor-sean-walter/",
+    "https://www.longmontleader.com/local-news/peck-humbled-to-be-longmont-mayor-puts-deadline-on-fastracks-involvement-4731956",
+    "https://rapidcityjournal.com/community/article_a2fe3b58-0576-11ee-98a0-4b705df292c0.html",
+    "https://globalnews.ca/news/9230375/a-little-bit-surreal-winnipegs-mayor-elect-ready-to-get-to-work"
+  ],
+  "fits": ["speeches", "journal", "news", "home"],
+  "slots": ["{place}", "{office}"],
+  "gates": ["The player or a person has just won an election."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: the election result and the promises the winner made.",
+  "turns": [
+    {
+      "turn": "humble",
+      "what": "The winner says the trust feels heavy and names the work.",
+      "pulledBy": "The winner made promises that voters hold them to.",
+      "writesBack": "The promises are read back to them later."
+    },
+    {
+      "turn": "triumphant",
+      "what": "The winner celebrates and says little about doubt.",
+      "pulledBy": "The win was large and expected.",
+      "writesBack": "The winner's tone at the first meeting is bolder."
+    }
+  ]
+}

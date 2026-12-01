@@ -1,0 +1,36 @@
+{
+  "id": "a-newspaper-invites-the-candidates-to-share-a-stage",
+  "kind": "moment",
+  "summary": "A local outlet or league invites every candidate in a race to a forum, and each decides whether to appear.",
+  "realLife": "A forum co-sponsored by Call Newspapers and moderated by the League of Women Voters was canceled when one of two remaining candidates could not attend, because League policy says it cannot hold a candidate forum with only one candidate. In Concord, New Hampshire, a councilor called off a forum when only the incumbent mayor confirmed, and the Concord Monitor announced its own forum for the mayoral, council and school board candidates. In Idaho, two incumbent school trustees declined the invitation to a League-sponsored forum.",
+  "sources": [
+    "https://callnewspapers.com/new-fire-board-candidate-forum-canceled-posted-1040-am-march-24/",
+    "https://patch.com/new-hampshire/concord-nh/keach-other-candidates-blow-city-s-only-scheduled-election-forum",
+    "https://www.idahoednews.org/voices/discomfort-or-disinterest-why-are-candidates-no-shows-at-public-forums/"
+  ],
+  "fits": ["campaign", "news"],
+  "slots": ["{outlet}", "{office}"],
+  "gates": ["Two or more candidates are in the race."],
+  "weights": [
+    "Number of other candidates saying yes",
+    "The date",
+    "The host's reputation"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A forum record, an invitation to each candidate and the candidates' replies carry it.",
+  "turns": [
+    {
+      "turn": "takes-the-stage",
+      "what": "The candidate agrees and appears.",
+      "pulledBy": "Wanting voters to hear them.",
+      "writesBack": "A forum record and a newspaper line."
+    },
+    {
+      "turn": "skips",
+      "what": "The candidate declines and the forum shrinks or is canceled.",
+      "pulledBy": "Discomfort or a tight schedule.",
+      "writesBack": "A no-show note."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "new-parents-walk-the-hall-at-night",
+  "kind": "detail",
+  "summary": "A new parent says they spent the night walking the hall with a baby and promises the baby will sleep.",
+  "realLife": "A KidsHealth guide says newborns wake about every 2 to 3 hours to eat if breastfed, or every 3 to 4 hours if bottle-fed. It advises keeping middle-of-the-night feedings and diaper changes quiet and calm, and says rocking, cuddling and singing can settle a fussy baby. It says the early months can be the hardest for parents, who may get up many times at night, and that some babies sleep 5 to 6 hours by 2 to 3 months but others do not.",
+  "sources": ["https://kidshealth.org/en/parents/sleepnewborn.html"],
+  "fits": ["home", "journal", "work-community"],
+  "slots": ["{parent}", "{baby}"],
+  "gates": ["A household has a newborn."],
+  "weights": ["Baby's age", "Second caregiver", "Work shift"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The household's newborn record and the parents' sleep and shift records carry it.",
+  "turns": [
+    {
+      "turn": "a-better-night",
+      "what": "The baby sleeps and the parent is rested.",
+      "pulledBy": "Baby settles after a first stretch.",
+      "writesBack": "A rested parent and a good day at work."
+    },
+    {
+      "turn": "a-bad-night",
+      "what": "The baby is up again and the parent drags into work.",
+      "pulledBy": "A growth spurt or illness.",
+      "writesBack": "A tired parent; a slip at work."
+    }
+  ]
+}

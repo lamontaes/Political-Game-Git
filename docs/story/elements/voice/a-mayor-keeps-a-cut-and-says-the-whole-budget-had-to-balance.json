@@ -1,0 +1,34 @@
+{
+  "id": "a-mayor-keeps-a-cut-and-says-the-whole-budget-had-to-balance",
+  "kind": "voice",
+  "summary": "A mayor tells a department it hurts but the cut stays, because the budget had to balance somewhere.",
+  "realLife": "San Diego's mayor restored some library and recreation hours while a nearly $12 million cut to arts and culture grants stayed, and described a revised budget that kept police and fire levels and balanced. Denver's mayor rejected some council budget requests, citing limited revenue with a projected increase of about one percent, which he wrote leaves little room to increase overall personnel, while agreeing to about $4.2 million of other items.",
+  "sources": [
+    "https://www.nbcsandiego.com/news/local/revised-san-diego-budget-spares-december-nights-some-library-hours-but-not-arts/4023419/?amp=1",
+    "https://www.coloradopolitics.com/2026/10/19/johnston-rejects-some-of-city-councils-biggest-budget-requests/"
+  ],
+  "fits": ["office", "news"],
+  "slots": ["{cut}", "{line}"],
+  "gates": [
+    "A cut has been challenged.",
+    "The budget is balanced only with the cut."
+  ],
+  "weights": ["Size of the gap", "Who else took a cut"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: the budget's balance figure and the other departments' cuts read when the refusal is worded.",
+  "turns": [
+    {
+      "turn": "holds",
+      "what": "The mayor refuses any restoration.",
+      "pulledBy": "A hard deficit.",
+      "writesBack": "The line stays cut."
+    },
+    {
+      "turn": "gives-ground",
+      "what": "The mayor offers a small piece and a date.",
+      "pulledBy": "A rival coalition on the council.",
+      "writesBack": "A partial restoration in the next amendment."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "a-candidate-comes-back-to-the-same-door-before-the-election",
+  "kind": "moment",
+  "summary": "A candidate returns to a household that said it would think it over, and the voter says what changed in between.",
+  "realLife": "An encyclopedia article on canvassing says results are entered into the voter database and used for further contact, and that undecided voters may be given a persuasion message. A campaign-software guide says persuasion works better with follow-up than with one-off contact, such as recontacting a voter after an event or debate. A review of 49 field experiments says that persuasion from contact long before election day decays.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Canvassing",
+    "https://callhub.io/voter-persuasion/",
+    "https://www.cambridge.org/core/journals/american-political-science-review/article/minimal-persuasive-effects-of-campaign-contact-in-general-elections-evidence-from-49-field-experiments/753665A313C4AB433DBF7110299B7433"
+  ],
+  "fits": ["campaign"],
+  "slots": ["{candidate}", "{voter}", "{office}", "{rival}"],
+  "gates": [
+    "An earlier visit is on record.",
+    "The election has not yet happened."
+  ],
+  "weights": [
+    "Days since the first visit",
+    "What the voter heard in between",
+    "Whether the candidate kept the promise to return"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "Two canvass visit records at one household, a promise to return and the voter's intent record carry it.",
+  "turns": [
+    {
+      "turn": "settled-in-between",
+      "what": "The voter has made up their mind and says how.",
+      "pulledBy": "Something heard since the first visit, such as the rival's mailer.",
+      "writesBack": "The voter's stance is written and the candidate's list is updated."
+    },
+    {
+      "turn": "still-open",
+      "what": "The voter still has no answer.",
+      "pulledBy": "The race does not touch the voter's daily life.",
+      "writesBack": "A second no-decision note and a later reminder."
+    }
+  ]
+}

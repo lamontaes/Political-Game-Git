@@ -1,0 +1,31 @@
+{
+  "id": "a-leaver-feels-relief-guilt-and-fear-of-what-is-next-on-the-last-day",
+  "kind": "moment",
+  "summary": "A person on their last day at a job says they feel relief, a little less sadness than expected, and some fear or a private plan for what comes after.",
+  "realLife": "A staffing firm's article says departing employees may feel a complex mix of relief and excitement about new opportunities, along with guilt over leaving colleagues and fear of the unknown, and calls the mixed feelings normal. A Bustle essay makes relief the final stage of the last day and says leaving a job you are ready to leave always ends in relief.",
+  "sources": [
+    "https://www.roberthalf.com/us/en/insights/management-tips/time-to-resign-navigating-the-emotional-landscape-of-leaving",
+    "https://www.bustle.com/articles/99890-is-it-your-last-day-at-work-then-you-are-definitely-going-through-these-9-emotional"
+  ],
+  "fits": ["work-community", "journal", "home"],
+  "slots": ["{employer}", "{position}", "{coworker}"],
+  "gates": ["A person is on their last day at a job."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a job end date and whether the person left by choice.",
+  "turns": [
+    {
+      "turn": "ready-to-go",
+      "what": "The leaver admits they feel relief and a plan is forming.",
+      "pulledBy": "The leaver chose to go.",
+      "writesBack": "The leaver keeps the plan private for now."
+    },
+    {
+      "turn": "sad-to-go",
+      "what": "The leaver is sad and guilty about the people left behind.",
+      "pulledBy": "The leaver was fond of the job or was let go.",
+      "writesBack": "The coworkers promise to stay in touch."
+    }
+  ]
+}

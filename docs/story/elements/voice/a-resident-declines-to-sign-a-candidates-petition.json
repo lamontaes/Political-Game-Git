@@ -1,0 +1,34 @@
+{
+  "id": "a-resident-declines-to-sign-a-candidates-petition",
+  "kind": "voice",
+  "summary": "A resident says no to a petition because of another candidate, tired lists or not knowing the circulator.",
+  "realLife": "Arizona's statute says a signer shall sign only one nomination petition for the same office, unless more than one candidate is to be elected to it. A Wisconsin news explainer says signing a nominating petition does not mean promising to vote for the person, and that some people had signatures removed after signing for more than one candidate in the same race.",
+  "sources": [
+    "https://www.azleg.gov/ars/16/00321.htm",
+    "https://upnorthnewswi.com/2026/04/13/how-to-get-on-wisconsin-election-ballot/"
+  ],
+  "fits": ["campaign"],
+  "slots": ["{resident}", "{rival}", "{place}"],
+  "gates": ["A circulator asks for a signature."],
+  "weights": [
+    "Whether the resident signed another candidate's sheet",
+    "How the resident feels about being on lists"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "Petition sheets for rival candidates, and signer records the clerk checks, carry it.",
+  "turns": [
+    {
+      "turn": "signs-after-a-second-ask",
+      "what": "The resident signs after the circulator explains.",
+      "pulledBy": "The circulator knows the neighborhood.",
+      "writesBack": "A signature line."
+    },
+    {
+      "turn": "declines-firmly",
+      "what": "The resident declines and the circulator moves on.",
+      "pulledBy": "A signed pledge to another candidate.",
+      "writesBack": "A refusal note on the circulator's list."
+    }
+  ]
+}

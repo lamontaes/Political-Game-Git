@@ -1,0 +1,38 @@
+{
+  "id": "a-candidate-answers-a-papers-request-for-an-interview",
+  "kind": "move",
+  "summary": "A paper asks a candidate for an interview and the candidate answers yes, no or a different offer.",
+  "realLife": "A newspaper columnist wrote that an Ohio Senate candidate declined the paper's endorsement interview, and the paper said it could not endorse a candidate who did not think enough of voters to meet its board. A student paper reported that a Minnesota Senate candidate turned down the Star Tribune editorial board's invitation to meet, which the board said should be both revealing and troubling to voters.",
+  "sources": [
+    "https://www.vindy.com/opinion/ed-puskas/2024/10/candidates-interview-for-jobs-some-of-them-anyway/",
+    "https://mndaily.com/250869/uncategorized/bills-declines-talk-star-tribune-editorial-board"
+  ],
+  "fits": ["campaign", "news"],
+  "slots": ["{outlet}", "{office}"],
+  "gates": [
+    "An outlet covers the race.",
+    "The candidate has a platform on file."
+  ],
+  "weights": [
+    "Readers the outlet reaches",
+    "Candidate's fear of a quotable line",
+    "Time on the trail"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The outlet's reach, the candidate's platform record and the candidate's traits carry it.",
+  "turns": [
+    {
+      "turn": "sits-down",
+      "what": "The candidate takes the interview.",
+      "pulledBy": "The outlet's readers matter to the race.",
+      "writesBack": "A published interview and a platform in print."
+    },
+    {
+      "turn": "sends-the-platform",
+      "what": "The candidate says the platform is already on file.",
+      "pulledBy": "A fear of being quoted against themselves.",
+      "writesBack": "A short note in the outlet."
+    }
+  ]
+}

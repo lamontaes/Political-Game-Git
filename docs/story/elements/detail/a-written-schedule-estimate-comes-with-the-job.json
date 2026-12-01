@@ -1,0 +1,34 @@
+{
+  "id": "a-written-schedule-estimate-comes-with-the-job",
+  "kind": "detail",
+  "summary": "An employer gives a new hire a written estimate of weekly hours at hire, and a worker with fixed obligations asks for it before signing.",
+  "realLife": "Philadelphia's Fair Workweek rule has covered employers (250 or more employees worldwide, 30 or more locations) give new hires a written good-faith estimate at hire: average weekly hours over a typical 90-day period, whether on-call shifts are expected, and the days and times usually worked. It is described as a reasonable, fact-based prediction, revised after significant changes. A Los Angeles ordinance requires the written estimate before hiring and within 10 days of a current employee's request, and the estimate is not a binding contract.",
+  "sources": [
+    "https://www.phila.gov/2020-07-01-the-good-faith-estimate-for-fair-workweek/",
+    "https://www.shrm.org/topics-tools/employment-law-compliance/key-points-employers-need-to-know-los-angeles-fair-work-week-ordinance"
+  ],
+  "fits": ["work-community", "home"],
+  "slots": ["{employer}", "{worker}", "{position}", "{hours}"],
+  "gates": [
+    "The employer sets hours by week.",
+    "The worker has home obligations that cannot move."
+  ],
+  "weights": ["Employer size", "Local scheduling rule", "Worker's constraints"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The job record's hours and shift pattern, with the worker's household obligations, carry it.",
+  "turns": [
+    {
+      "turn": "estimate-in-writing",
+      "what": "The employer hands over the weekly estimate and the limits.",
+      "pulledBy": "A rule or a careful manager.",
+      "writesBack": "The job record shows hours the worker can plan around."
+    },
+    {
+      "turn": "estimate-by-word",
+      "what": "The employer gives hours verbally and the schedule drifts.",
+      "pulledBy": "No rule applies.",
+      "writesBack": "Hours vary from the promise and the worker's regard falls."
+    }
+  ]
+}

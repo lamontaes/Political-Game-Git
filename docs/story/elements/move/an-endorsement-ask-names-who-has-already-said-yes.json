@@ -1,0 +1,37 @@
+{
+  "id": "an-endorsement-ask-names-who-has-already-said-yes",
+  "kind": "move",
+  "summary": "A candidate asking {endorser} for backing says who in {place} has already said yes, or what the two have done together on {bill}.",
+  "realLife": "A campaign-software guide says to research each potential endorser and develop a relationship before the formal ask, to identify those most likely to support the campaign, and to build on an endorsement's momentum to improve credibility and encourage others to endorse. A campaign-training article says early credibility is hard but critical, to ask for the endorsement explicitly, and to ask endorsers for introductions.",
+  "sources": [
+    "https://www.ngpvan.com/blog/political-endorsement/",
+    "https://www.thecampaignworkshop.com/blog/political-endorsements"
+  ],
+  "fits": ["campaign", "office", "work-community"],
+  "slots": ["{candidate}", "{endorser}", "{earlier endorsers}", "{bill}"],
+  "gates": [
+    "An endorsement is sought by more than one candidate or after others have given theirs."
+  ],
+  "weights": [
+    "Count and standing of existing endorsers",
+    "A shared vote or history with the endorser",
+    "Whether the endorser is waiting for a front-runner"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "Endorsement records, the endorser's past votes with the candidate and the circle's standing carry it.",
+  "turns": [
+    {
+      "turn": "endorser-signs-on",
+      "what": "The endorser sees the list and the shared history and agrees.",
+      "pulledBy": "The list includes people the endorser trusts.",
+      "writesBack": "An endorsement record and a public line of support."
+    },
+    {
+      "turn": "endorser-waits",
+      "what": "The endorser says they will decide after the others.",
+      "pulledBy": "Not wanting to be first or to cross a rival.",
+      "writesBack": "No endorsement yet; the candidate follows up later."
+    }
+  ]
+}

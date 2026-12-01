@@ -1,0 +1,39 @@
+{
+  "id": "signing-a-petition-only-puts-a-name-on-the-ballot",
+  "kind": "move",
+  "summary": "A would-be signer asks whether signing means a vote, and the candidate says it only gets the name on the ballot in {place}.",
+  "realLife": "A Wisconsin news guide says signing a nominating petition \"does not mean you are promising to vote for that person.\" A local Democratic committee says a signature \"is only an agreement to put a candidate/slate on the ballot.\" A Massachusetts columnist writes that signing a nomination form is not a vote and that he did not understand \"the refusal by so many citizens to sign.\"",
+  "sources": [
+    "https://upnorthnewswi.com/2026/04/13/how-to-get-on-wisconsin-election-ballot/",
+    "https://www.hastingsdems.org/post/announcing-our-endorsed-candidates",
+    "https://patch.com/massachusetts/plymouth/bp--the-democratic-process"
+  ],
+  "fits": ["campaign", "home", "work-community"],
+  "slots": ["{signer}", "{candidate}", "{place}", "{rival}"],
+  "gates": [
+    "A candidate needs a set number of valid signatures to be placed on the ballot.",
+    "The signer has not decided how to vote."
+  ],
+  "weights": [
+    "How well the signer knows the candidate",
+    "Whether a rival is also collecting names",
+    "Signer's wariness of being tied to a side"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "Petition signature records, the clerk's check of the sheet and the voter's recorded leaning carry it; signing does not write a vote.",
+  "turns": [
+    {
+      "turn": "signs-and-votes-elsewhere",
+      "what": "The signer puts a name on the sheet and later votes for the rival.",
+      "pulledBy": "The signer wanted the contest to include the candidate, not to win it.",
+      "writesBack": "A valid signature on the sheet; no change to the signer's recorded leaning."
+    },
+    {
+      "turn": "declines-to-sign",
+      "what": "The signer holds back because a signature feels like a commitment.",
+      "pulledBy": "Wariness, or a friend working for the rival.",
+      "writesBack": "No signature; the candidate's count stays short and the voter's regard cools a little."
+    }
+  ]
+}

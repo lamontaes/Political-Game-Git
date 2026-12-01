@@ -1,0 +1,38 @@
+{
+  "id": "a-newly-joined-party-member-is-asked-to-serve-on-a-committee",
+  "kind": "moment",
+  "summary": "A party asks a recent member to help at the next meeting or join a committee, and the member says yes or asks for time.",
+  "realLife": "A New Jersey participation guide tells people who want a county committee seat to contact the municipal chair, volunteer on a subcommittee or for events to get known, and notes a vacancy can be filled when the municipal committee votes the person in at a regular meeting. It says a member can show up a few times a year as required or take an active role. A Buffalo fact sheet says committee members attend meetings and elect party leadership, and party officials can fill vacant seats by appointment.",
+  "sources": [
+    "https://cawp.rutgers.edu/sites/default/files/resources/becoming-political-party-county-committee-member.pdf",
+    "https://ppgbuffalo.org/files/documents/county_party_committees_and_how_to_get_involved.pdf"
+  ],
+  "fits": ["campaign", "office"],
+  "slots": ["{member}", "{party}", "{committee}"],
+  "gates": [
+    "The person joined the party recently.",
+    "The party has a committee with an open seat."
+  ],
+  "weights": [
+    "Time since joining",
+    "Time the member has free",
+    "Fit with the member's work"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A party membership record, party meetings and committee seats carry it.",
+  "turns": [
+    {
+      "turn": "comes-to-the-meeting",
+      "what": "The member attends and takes a small job.",
+      "pulledBy": "They have the evening free and want to learn.",
+      "writesBack": "A committee seat or task record."
+    },
+    {
+      "turn": "asks-for-time",
+      "what": "The member says to ask again next season.",
+      "pulledBy": "They are new and want to learn first.",
+      "writesBack": "A deferred-ask note."
+    }
+  ]
+}

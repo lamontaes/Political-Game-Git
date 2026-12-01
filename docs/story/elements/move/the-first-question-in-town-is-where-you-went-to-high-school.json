@@ -1,0 +1,36 @@
+{
+  "id": "the-first-question-in-town-is-where-you-went-to-high-school",
+  "kind": "move",
+  "summary": "A newcomer is asked which year they finished at {school}, so the asker can say who they remember.",
+  "realLife": "In St. Louis, a public radio piece says people ask where you went to high school to find common ground and probe for shared acquaintances, and a newcomer from Wisconsin says the question puts up a wall for outsiders. A San Antonio Current piece says the graduation year adds context because schools change over time, joking that a 1960 and a 2018 graduate came from very different eras. A New Orleans columnist calls the question the lock-down personal identifier in that town, meaning high school and not college.",
+  "sources": [
+    "https://www.stlpr.org/post/high-school-question-where-did-it-come-whats-real-question-and-does-it-even-matter",
+    "https://www.sacurrent.com/news/whered-you-go-to-high-school-why-it-matters-15662151/",
+    "https://www.myneworleans.com/are-you-from-here/"
+  ],
+  "fits": ["home", "work-community", "campaign"],
+  "slots": ["{asker}", "{newcomer}", "{school}", "{year}"],
+  "gates": ["The asker went to the same school or knows people who did."],
+  "weights": [
+    "Age gap",
+    "Size of the town",
+    "Whether the newcomer is from elsewhere"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The people's school records and class years carry it.",
+  "turns": [
+    {
+      "turn": "overlap-found",
+      "what": "The asker finds a mutual classmate.",
+      "pulledBy": "Same school and near years.",
+      "writesBack": "A new tie through the shared school."
+    },
+    {
+      "turn": "no-overlap",
+      "what": "No one in common.",
+      "pulledBy": "Different schools or years.",
+      "writesBack": "A polite exchange and no tie."
+    }
+  ]
+}

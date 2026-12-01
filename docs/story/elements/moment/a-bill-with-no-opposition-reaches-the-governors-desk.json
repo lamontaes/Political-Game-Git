@@ -1,0 +1,34 @@
+{
+  "id": "a-bill-with-no-opposition-reaches-the-governors-desk",
+  "kind": "moment",
+  "summary": "A bill that passed both chambers with no votes against it is signed, and the cost and the purpose are both named.",
+  "realLife": "A Pennsylvania ban on state retirees collecting pension and unemployment together passed both chambers unanimously, was signed by the governor about a day after he received it, and was estimated to save the state $1 million a year. In Missouri, a signed bill letting the revenue department use first-class instead of certified mail was reported with a fiscal note saying it saves more than $2 million a year.",
+  "sources": [
+    "https://www.governing.com/news/headlines/Pennsylvania-Outlaws-Triple-Dipping-by-State-Retirees.html",
+    "https://www.newstribune.com/news/2026/may/08/kehoe-signs-bill-to-save-state-2-million-on/"
+  ],
+  "fits": ["office", "news"],
+  "slots": ["{bill}", "{purpose}", "{budget-cost}", "{governor}"],
+  "gates": [
+    "A bill has cleared the legislature.",
+    "A fiscal note names a yearly figure."
+  ],
+  "weights": ["Margin of the votes", "Size of the cost", "Who sponsored it"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A roll-call record, a fiscal note and the executive's signing record carry it.",
+  "turns": [
+    {
+      "turn": "signs-quickly",
+      "what": "The executive signs without a public fuss.",
+      "pulledBy": "No opposition and a small cost.",
+      "writesBack": "A signed law."
+    },
+    {
+      "turn": "signs-with-a-warning",
+      "what": "The executive signs and says the cost must be watched.",
+      "pulledBy": "A cost that grows each year.",
+      "writesBack": "A signed law and a budget note."
+    }
+  ]
+}

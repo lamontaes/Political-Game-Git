@@ -1,0 +1,39 @@
+{
+  "id": "a-relative-arrives-straight-from-home-to-meet-the-newborn",
+  "kind": "moment",
+  "summary": "A relative who lives away travels to see a new baby, and how soon they come depends on what the parents want.",
+  "realLife": "A hospital system's guidance says parents decide who visits a newborn and when, with no fixed waiting period, and that some parents find fewer visitors lets them rest and adjust in the first days. A health system's article says even relatives should ask or wait for an invitation, and a baby-products guide says some parents welcome visitors right away while others want no visitors for a while and advises not taking a request to wait personally.",
+  "sources": [
+    "https://www.scripps.org/news_items/8081-guidance-for-newborn-visitors-how-parents-can-decide-what-is-best",
+    "https://www.baystatehealth.org/articles/guidelines-for-visiting-a-newborn",
+    "https://babylist.com/hello-baby/visiting-newborn-baby"
+  ],
+  "fits": ["home", "journal"],
+  "slots": ["{relative}", "{kid}", "{hometown}"],
+  "gates": [
+    "A birth record exists in the household.",
+    "The relative lives outside the town."
+  ],
+  "weights": [
+    "Distance from the hometown",
+    "Closeness of the tie",
+    "Whether the parents asked for quiet days"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A birth record in the player's household or circle, kin ties, and the relative's home place carry it; a visit is a move that writes a visit note.",
+  "turns": [
+    {
+      "turn": "waits-for-the-invitation",
+      "what": "The relative holds off until the parents name a day.",
+      "pulledBy": "The parents want the first days to themselves.",
+      "writesBack": "A later visit on the home calendar."
+    },
+    {
+      "turn": "comes-straight-away",
+      "what": "The relative arrives within hours of the news.",
+      "pulledBy": "A close tie and a short trip.",
+      "writesBack": "A visit note and a lift in the relative's regard for the household."
+    }
+  ]
+}

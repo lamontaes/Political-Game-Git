@@ -1,0 +1,31 @@
+{
+  "id": "coworkers-ask-a-leaver-where-they-go-next-at-the-farewell",
+  "kind": "move",
+  "summary": "At a leaving party, a coworker asks the departing person what comes next, and the leaver answers or keeps it back.",
+  "realLife": "A farewell-speech guide advises telling colleagues your next steps before concluding, saying they will likely want to hear what you are doing next and how to keep in touch. A career-advice piece on goodbye emails says you do not owe anyone information, so you can share only what you are comfortable with and save specifics for private talks with trusted colleagues.",
+  "sources": [
+    "https://www.zippia.com/advice/?p=26266",
+    "https://www.careercontessa.com/advice/goodbye-email-to-coworkers/"
+  ],
+  "fits": ["work-community", "journal"],
+  "slots": ["{position}", "{employer}", "{coworker}"],
+  "gates": ["A person is leaving a job and coworkers are present."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: the leaver's known next step, if any.",
+  "turns": [
+    {
+      "turn": "shares-plan",
+      "what": "The leaver names the next step.",
+      "pulledBy": "The leaver has a new job or a plan.",
+      "writesBack": "The coworker wishes them well and remembers it."
+    },
+    {
+      "turn": "keeps-it-back",
+      "what": "The leaver says they don't know yet or are not ready to say.",
+      "pulledBy": "The plan is unsettled or private.",
+      "writesBack": "The question is dropped and the talk moves to the work done."
+    }
+  ]
+}

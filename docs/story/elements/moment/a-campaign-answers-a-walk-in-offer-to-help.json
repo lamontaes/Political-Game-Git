@@ -1,0 +1,35 @@
+{
+  "id": "a-campaign-answers-a-walk-in-offer-to-help",
+  "kind": "moment",
+  "summary": "A person offers time to a campaign and the campaign puts them to work or asks them to wait.",
+  "realLife": "A campaign-coordination guide says the campaigns that beat the default put new volunteers into a real role within 48 hours, even if the first role is small, and suggests a standing list of open slots such as data entry or phone bank shifts that newcomers can take right away, with a first shift within a week. A campaign-staffing article says that on smaller campaigns the manager may be the only paid staff member and that candidates should not act as their own campaign manager.",
+  "sources": [
+    "https://getzelos.com/campaign-coordination-tips",
+    "https://www.onlinecandidate.com/articles/building-political-campaign-team"
+  ],
+  "fits": ["campaign"],
+  "slots": ["{volunteer}", "{candidate}", "{office}"],
+  "gates": ["A person offers help to a live campaign."],
+  "weights": [
+    "Number of people already working",
+    "The offerer's free hours",
+    "Who runs the campaign"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A volunteer record and a campaign's staff list carry it; a yes writes a shift list.",
+  "turns": [
+    {
+      "turn": "put-to-work",
+      "what": "The campaign gives the helper a first shift.",
+      "pulledBy": "Few people and plenty to do.",
+      "writesBack": "A volunteer shift record."
+    },
+    {
+      "turn": "kept-small",
+      "what": "The candidate keeps the campaign small and asks the helper to wait.",
+      "pulledBy": "A tight circle the candidate trusts.",
+      "writesBack": "A deferred-offer note."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "an-offered-change-does-not-move-a-holdout",
+  "kind": "consequence",
+  "summary": "A holdout is asked what would change their mind about {bill}, and a late concession fails to move them.",
+  "realLife": "A senator who opposed a large bill kept her no after senators agreed to create a $50 billion rural-hospital fund once her own amendment was defeated. She said the fund was \"not sufficient to offset the other changes in the Medicaid system.\" The fund was in the bill, but her vote stayed no.",
+  "sources": [
+    "https://www.bangordailynews.com/2025/07/01/politics/washington/republicans-pass-trump-big-beautiful-bill-susan-collins-opposes/",
+    "https://www.collins.senate.gov/newsroom/senator-collins-statement-on-the-senate-reconciliation-bill"
+  ],
+  "fits": ["office", "news"],
+  "slots": ["{holdout}", "{bill}", "{concession}"],
+  "gates": ["A member's vote is needed and is still undecided."],
+  "weights": [
+    "How much the member's objection is about the point offered",
+    "Time to the vote",
+    "Trust in the sponsor"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The vote count, the member's stated objection and the concession's cost carry it.",
+  "turns": [
+    {
+      "turn": "sweetener-works",
+      "what": "The member names the part they wanted and votes yes once it is added.",
+      "pulledBy": "The objection was specific.",
+      "writesBack": "A changed bill and one more yes."
+    },
+    {
+      "turn": "sweetener-fails",
+      "what": "The member keeps the no.",
+      "pulledBy": "The objection is the whole bill.",
+      "writesBack": "The concession is spent and the vote still falls short."
+    }
+  ]
+}

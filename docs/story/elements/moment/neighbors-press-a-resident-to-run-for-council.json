@@ -1,0 +1,32 @@
+{
+  "id": "neighbors-press-a-resident-to-run-for-council",
+  "kind": "moment",
+  "summary": "People who know a resident's work in town urge them to run for council, and the idea moves from remark to a real ask.",
+  "realLife": "One council candidate said that for the past two years people had been urging her to run. Another said community members encouraged her to run and that she resisted at first. A third, a local activist, said many leaders asked her to do it.",
+  "sources": [
+    "https://patch.com/missouri/universitycity/resident-carol-wofsey-running-for-city-council-seat",
+    "https://www.yahoo.com/news/tammy-fogle-runs-abilene-city-211518516.html",
+    "https://www.yahoo.com/news/decatur-activist-running-city-council-011217025.html"
+  ],
+  "fits": ["campaign", "journal", "home"],
+  "slots": ["{the neighbor}", "{the seat}"],
+  "gates": ["The player has no race filed and has standing in town."],
+  "weights": ["Standing in town", "Open seat", "Household's view"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A party recruiting record or a neighbor's ask on the player's record; the ask-to-run scene reads it.",
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "The player says no and the neighbors find someone else.",
+      "pulledBy": "Family objection.",
+      "writesBack": "A declined-ask note."
+    },
+    {
+      "turn": "late",
+      "what": "The player says yes weeks later after talking to the household.",
+      "pulledBy": "A reflective trait.",
+      "writesBack": "A filing plan on the calendar."
+    }
+  ]
+}

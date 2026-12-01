@@ -1,0 +1,37 @@
+{
+  "id": "a-voter-asks-the-candidate-to-set-themselves-apart-from-the-other",
+  "kind": "move",
+  "summary": "A voter asks a candidate why they should pick them over {rival} and what they would do that {rival} would not.",
+  "realLife": "At a gubernatorial forum in Anchorage, an audience member's question asked each candidate for one thing that sets them apart (\"Wow me, inspire me, make me vote for you\"), with a minute to answer. At Apopka and Ankeny forums, candidates were asked what sets them apart from opponents and why voters should choose them, and answered with their record, roots or experience. An NGP VAN canvassing script has volunteers discuss the candidate's stance on the voter's key issues.",
+  "sources": [
+    "https://adn.com/politics/the-trail/2018/09/14/in-anchorage-forum-gubernatorial-candidates-have-60-seconds-to-say-what-sets-them-apart",
+    "https://patch.com/iowa/ankeny/which-school-board-candidate-should-you-vote-for",
+    "https://theapopkavoice.com/stories/who-should-sit-in-seats-3-and-4-apopka-city-commission-candidates-make-their-case,70408",
+    "https://www.ngpvan.com/blog/canvassing-script-example/"
+  ],
+  "fits": ["campaign", "home", "speeches"],
+  "slots": ["{voter}", "{candidate}", "{rival}"],
+  "gates": ["Two candidates are on the ballot and the voter has not chosen."],
+  "weights": [
+    "Candidate's recorded stands against the rival's",
+    "Voter's stated priority",
+    "Candidate's directness"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The candidates' stand records and the voter's issue weights carry it; the contrast stated is read from those records.",
+  "turns": [
+    {
+      "turn": "contrast-lands",
+      "what": "The candidate names one thing they would do differently and ties it to the voter's concern.",
+      "pulledBy": "The stand record backs it.",
+      "writesBack": "The voter's leaning moves toward the candidate with a stated reason."
+    },
+    {
+      "turn": "contrast-is-generic",
+      "what": "The candidate answers with something both would say.",
+      "pulledBy": "No clear difference on the voter's issue.",
+      "writesBack": "The voter stays undecided."
+    }
+  ]
+}

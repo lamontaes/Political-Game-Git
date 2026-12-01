@@ -1,0 +1,32 @@
+{
+  "id": "a-candidate-asks-a-person-for-support-and-says-why-them",
+  "kind": "move",
+  "summary": "A candidate asks a friend or acquaintance for their endorsement and says why, based on how long they have known each other or their work.",
+  "realLife": "An endorsement guide says to develop a relationship before making the formal ask, ask about the issues that matter most to the endorser, and be ready to make a strong case for why you are the best person for the job. A report on North Carolina candidates says they often sit down with an endorser and explain why they are the best choice, and that an established relationship can help but does not guarantee an endorsement. Another guide says \"a face-to-face chat can show that you're serious.\"",
+  "sources": [
+    "https://www.ngpvan.com/blog/political-endorsement/",
+    "https://www.yahoo.com/news/art-deal-north-carolina-candidates-105500651.html",
+    "https://www.onlinecandidate.com/articles/do-candidate-endorsements-matter"
+  ],
+  "fits": ["campaign", "home", "journal"],
+  "slots": ["{office}", "{endorser}"],
+  "gates": ["A candidate is asking a person to back them."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: the ask target's tie to the candidate and their stance.",
+  "turns": [
+    {
+      "turn": "says-yes",
+      "what": "The person agrees and offers to say so.",
+      "pulledBy": "The two have known each other a long time.",
+      "writesBack": "The endorsement is announced and the candidate's support grows."
+    },
+    {
+      "turn": "says-no",
+      "what": "The person declines or stays neutral.",
+      "pulledBy": "The person backs someone else or avoids races.",
+      "writesBack": "The candidate looks for another backer."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "an-acquaintance-puts-a-newcomer-in-touch-with-the-local-party",
+  "kind": "move",
+  "summary": "Someone who knows the local party offers to connect a person who wants to get involved.",
+  "realLife": "A county election commission page lists the local chair of each party with phone and email, for the parties that have one. A Democratic organizing guide tells newcomers to attend open meetings, meet the county chairs, introduce themselves, ask what the party needs help with and follow through, and says that once you have one relationship you should ask that person who else you should talk to.",
+  "sources": [
+    "https://buffalocounty.ne.gov/county-offices/election-commission/party-chairperson-local",
+    "https://traindems.org/articles/how-to-get-political-without-connections"
+  ],
+  "fits": ["campaign", "work-community"],
+  "slots": ["{acquaintance}", "{party}", "{newcomer}"],
+  "gates": ["The acquaintance knows who runs the local party."],
+  "weights": [
+    "How well the acquaintance knows the chair",
+    "Whether the newcomer is welcome"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A tie between the acquaintance and the party chair and the party's contact record carry it.",
+  "turns": [
+    {
+      "turn": "makes-the-introduction",
+      "what": "The acquaintance calls the chair and sets a meeting.",
+      "pulledBy": "A friendly tie to the chair.",
+      "writesBack": "A new tie to the party and a meeting record."
+    },
+    {
+      "turn": "only-gives-a-name",
+      "what": "The acquaintance gives a name and a number.",
+      "pulledBy": "Little time.",
+      "writesBack": "A contact note."
+    }
+  ]
+}

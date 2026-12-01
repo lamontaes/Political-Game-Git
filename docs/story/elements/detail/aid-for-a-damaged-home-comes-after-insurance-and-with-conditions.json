@@ -1,0 +1,31 @@
+{
+  "id": "aid-for-a-damaged-home-comes-after-insurance-and-with-conditions",
+  "kind": "detail",
+  "summary": "A household asks whether disaster aid for {home} comes with strings, and says they do not yet know what it will cover.",
+  "realLife": "A FEMA fact sheet says people with homeowners or flood insurance can still register for needs their insurance does not cover, that insured applicants send in their flood insurance settlements, and that FEMA cannot legally provide aid for items already covered by flood insurance. A legal-aid page says aid for flood damage can come with a duty to keep flood insurance, and that FEMA may seek repayment when benefits were duplicated, for example when one insurance claim is approved before another.",
+  "sources": [
+    "https://www.fema.gov/print/txt/node/317372",
+    "https://www.legalaccessforall.org/get-help-post/fema-claims-and-appeals/"
+  ],
+  "fits": ["home", "news", "office"],
+  "slots": ["{household}", "{home}", "{aid program}"],
+  "gates": ["A disaster has damaged a home.", "Aid is available."],
+  "weights": ["Insurance coverage", "Flood-zone status", "Damage size"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The home's damage record, insurance policy and the aid program's rules carry it.",
+  "turns": [
+    {
+      "turn": "strings-explained",
+      "what": "The household learns insurance and conditions come first.",
+      "pulledBy": "A caseworker explains them.",
+      "writesBack": "The household files insurance first and waits for the rest."
+    },
+    {
+      "turn": "strings-unknown",
+      "what": "The household cannot find out what applies.",
+      "pulledBy": "A busy line or a confused form.",
+      "writesBack": "No filing yet and repair is delayed."
+    }
+  ]
+}

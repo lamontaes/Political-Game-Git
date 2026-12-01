@@ -1,0 +1,31 @@
+{
+  "id": "neighbors-and-helpers-promise-to-cover-what-aid-leaves-unpaid",
+  "kind": "move",
+  "summary": "Someone close to a damaged home offers to chip in, find another way to pay, or see the repairs through, so the remaining balance gets paid.",
+  "realLife": "A Miami Valley recovery group focused on households whose insurance and FEMA aid fell short, aiming to help get homes repaired through grants, gifts, donations and volunteer labor. A volunteer group formed after a May tornado in Claremore, Oklahoma gave out checks for bills and groceries, took donations through a community foundation, and its mayor said it lacked the funds to meet every need.",
+  "sources": [
+    "https://insurancenewsnet.com/oarticle/tornado-survivors-without-means-to-rebuild-in-limbo",
+    "https://www.yahoo.com/news/long-term-tornado-recovery-group-194700040.html"
+  ],
+  "fits": ["home", "journal", "news"],
+  "slots": ["{home}", "{left}"],
+  "gates": ["A household has a repair balance after aid."],
+  "weights": ["Giver's own money", "Closeness", "Size of the balance"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a repair-balance record that a gift or pledge can reduce; the giver's money record moves.",
+  "turns": [
+    {
+      "turn": "pledge-kept",
+      "what": "The helper pays as promised.",
+      "pulledBy": "Their own money and the tie.",
+      "writesBack": "The balance falls and the tie warms."
+    },
+    {
+      "turn": "pledge-falls-short",
+      "what": "The helper cannot cover it all.",
+      "pulledBy": "Their own bills.",
+      "writesBack": "A smaller balance remains and the household says so."
+    }
+  ]
+}

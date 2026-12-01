@@ -1,0 +1,33 @@
+{
+  "id": "a-worker-turns-down-a-friends-ask-for-a-job-over-their-own-standing",
+  "kind": "moment",
+  "summary": "A worker declines to get a friend a job at {position}, saying they could not afford to vouch for anyone.",
+  "realLife": "An article on recommending a friend for a job calls harm to your reputation the biggest danger: if the friend proves unreliable or a poor fit, leaders and coworkers may stop trusting your judgment and you become the person remembered for that hire. It adds that a friend who is passed over may be bitter or embarrassed, which can hurt the friendship, and that coworkers may resent two friends working closely together.",
+  "sources": [
+    "https://entrepreneur.com/growing-a-business/the-many-ways-recommending-your-best-friend-to-your/274240"
+  ],
+  "fits": ["work-community", "home"],
+  "slots": ["{position}"],
+  "gates": [
+    "A friend has asked for a job.",
+    "The worker is insecure in their own job."
+  ],
+  "weights": ["Worker's standing", "Closeness of the friend"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: the worker's job-security record read when the favor is refused.",
+  "turns": [
+    {
+      "turn": "refuses",
+      "what": "The worker says no.",
+      "pulledBy": "Fear for their own job.",
+      "writesBack": "The tie cools."
+    },
+    {
+      "turn": "refers",
+      "what": "The worker vouches anyway.",
+      "pulledBy": "Strong standing and trust.",
+      "writesBack": "The friend gets an interview."
+    }
+  ]
+}

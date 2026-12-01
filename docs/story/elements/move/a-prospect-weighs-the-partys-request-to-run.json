@@ -1,0 +1,35 @@
+{
+  "id": "a-prospect-weighs-the-partys-request-to-run",
+  "kind": "move",
+  "summary": "A party asks a prospect to run for an open seat and the prospect says yes, not yet or no.",
+  "realLife": "Fox and Lawless surveyed about 2,000 men and 2,000 women in law, business, education and politics, and report that when a political leader or elected official urges a woman to run, many more say they would be receptive. Their paper on recruitment finds that even highly qualified, well-connected women are less likely than similar men to be recruited to run, and less likely to be recruited intensely or by multiple sources.",
+  "sources": [
+    "https://batten.virginia.edu/news/to-run-or-not-to-run-not-enough-women-consider-political-office-in-the-first-place/",
+    "https://digitalcommons.lmu.edu/poli_fac/13"
+  ],
+  "fits": ["campaign"],
+  "slots": ["{recruiter}", "{prospect}", "{office}", "{party}"],
+  "gates": ["A seat is open and the party lacks a candidate."],
+  "weights": [
+    "The prospect's ambition",
+    "Time and money",
+    "Party standing in the district"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "An open-seat record, the party's candidate search and the prospect's ambition and ties carry it.",
+  "turns": [
+    {
+      "turn": "agrees-to-run",
+      "what": "The prospect says yes and files.",
+      "pulledBy": "The party's backing and a free year.",
+      "writesBack": "A filing record under the party."
+    },
+    {
+      "turn": "declines-this-time",
+      "what": "The prospect says not this time.",
+      "pulledBy": "Family needs or a sense of not being ready.",
+      "writesBack": "A declined-ask note and a later re-ask."
+    }
+  ]
+}

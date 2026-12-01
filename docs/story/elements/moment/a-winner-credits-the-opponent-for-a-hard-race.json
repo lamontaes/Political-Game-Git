@@ -1,0 +1,31 @@
+{
+  "id": "a-winner-credits-the-opponent-for-a-hard-race",
+  "kind": "moment",
+  "summary": "A winner on election night says their opponent ran a hard race and that they respect it.",
+  "realLife": "In his 1996 concession speech Robert Dole said he had repeatedly described the president as his opponent, not his enemy, and wished him well. On one election night, a congressional winner called her opponent \"a formidable and articulate challenger\" and his congratulating call very gracious; a news report said the crowd booed when the loser said he had called her.",
+  "sources": [
+    "https://www.presidency.ucsb.edu/node/216683",
+    "https://www.wlrn.org/politics/2012-11-07/frankel-wins-congressional-seat-pleads-let-the-bickering-end"
+  ],
+  "fits": ["speeches", "news", "campaign", "journal"],
+  "slots": ["{opponent}", "{place}"],
+  "gates": ["An election has just been decided between two candidates."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: the election result and the opponent's finish.",
+  "turns": [
+    {
+      "turn": "crowd-applauds",
+      "what": "The room applauds the gracious word.",
+      "pulledBy": "The race was clean and the room is relaxed.",
+      "writesBack": "The opponent's people soften toward the winner."
+    },
+    {
+      "turn": "crowd-boos",
+      "what": "The winner's own side boos the praise.",
+      "pulledBy": "The race was bitter.",
+      "writesBack": "The winner's supporters remember it and the paper notes it."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "an-undecided-voter-asks-to-hear-the-other-side-before-answering",
+  "kind": "moment",
+  "summary": "A voter tells a candidate or canvasser they will think about {cause} or hear {rival} first, and to ask again.",
+  "realLife": "An NGP VAN canvassing script has volunteers say they understand a voter may want to learn more about the candidate before deciding. If the voter is still undecided, the volunteer thanks them and offers more information. The guide says to leave literature at every door, record every response so follow-up is informed, and sort voters into mobilization and persuasion groups. A CallHub script offers more details if the voter shares a phone number, and its guide advises following up afterward by voice or text.",
+  "sources": [
+    "https://www.ngpvan.com/blog/canvassing-script-example/",
+    "https://callhub.io/blog/canvassing/sample-canvassing-scripts/"
+  ],
+  "fits": ["campaign", "home"],
+  "slots": ["{cause}", "{rival}"],
+  "gates": ["A voter is undecided."],
+  "weights": ["How well the voter knows the rival"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The voter's stance record and the rival's contact record carry it.",
+  "turns": [
+    {
+      "turn": "asks-again",
+      "what": "The voter asks to be contacted again.",
+      "pulledBy": "Open mind.",
+      "writesBack": "A follow-up on the persuasion list."
+    },
+    {
+      "turn": "decides-now",
+      "what": "The voter commits at the door.",
+      "pulledBy": "Strong feeling.",
+      "writesBack": "A supporter record."
+    }
+  ]
+}

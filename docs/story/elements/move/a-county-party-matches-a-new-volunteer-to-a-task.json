@@ -1,0 +1,31 @@
+{
+  "id": "a-county-party-matches-a-new-volunteer-to-a-task",
+  "kind": "move",
+  "summary": "A local party officer asks a new member how long they have been with the party and what they want from it, then says who to put them with.",
+  "realLife": "One Democratic party's page has interested people submit a volunteer form to its Party Executive Committee and says it works with precinct committee persons to match their effort to their ability to volunteer. Another Democratic party's page invites people to say how they would like to help, listing roles such as phone calls, community booths and voter registration, and says it will be in touch or they can contact the party leader responsible for the activity they prefer.",
+  "sources": [
+    "https://floyddems.com/precinct-committee-person",
+    "https://www.jcdp.org/get-involved"
+  ],
+  "fits": ["campaign", "work-community", "office"],
+  "slots": ["{party}", "{new member}", "{officer}", "{committee}"],
+  "gates": ["The new member has joined or visited a local party."],
+  "weights": ["Member's experience", "Tasks open", "Time the member can give"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The party's roster, its open posts and the member's skills and time carry it.",
+  "turns": [
+    {
+      "turn": "placed-in-a-task",
+      "what": "The member is matched to a committee or precinct.",
+      "pulledBy": "The officer has an open post.",
+      "writesBack": "A membership record with a role."
+    },
+    {
+      "turn": "left-without-a-role",
+      "what": "The member is told someone will call.",
+      "pulledBy": "No open post.",
+      "writesBack": "A name on a list; the member's interest cools."
+    }
+  ]
+}

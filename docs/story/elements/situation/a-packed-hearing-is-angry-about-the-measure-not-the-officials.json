@@ -1,0 +1,33 @@
+{
+  "id": "a-packed-hearing-is-angry-about-the-measure-not-the-officials",
+  "kind": "situation",
+  "summary": "A big crowd fills a public meeting, and an official says they are unsure what the crowd will do or that the anger is at the bill, not at them.",
+  "realLife": "A standing-room-only crowd of hundreds filled a DeKalb County town meeting for about three hours over water bills that at times topped $1,000; commissioners and staff apologized and pledged to improve, though many homeowners said they did not believe it would be fixed. In Jersey City, residents packed a meeting to voice anger over a proposed 20 percent tax increase, and the mayor who hosted it blamed the previous administration.",
+  "sources": [
+    "https://www.ajc.com/news/local-govt--politics/upset-crowd-confronts-dekalb-government-over-high-water-bills/oGV1zwUEto3GEXcZe6km8N/",
+    "https://newyork.news12.com/jersey-city-residents-push-back-against-proposed-tax-increase-amid-citys-multi-million-dollar-budget-crisis"
+  ],
+  "fits": ["office", "news", "journal", "campaign"],
+  "slots": ["{place}", "{bill}", "{official}"],
+  "gates": [
+    "A public meeting has a crowd well above the usual turnout over a bill or rate."
+  ],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: the meeting's turnout, the measure and the officials' prior stance.",
+  "turns": [
+    {
+      "turn": "anger-at-the-bill",
+      "what": "The crowd's anger stays on the measure and the officials hear it.",
+      "pulledBy": "The measure is the sole grievance.",
+      "writesBack": "The measure is changed and trust holds."
+    },
+    {
+      "turn": "anger-at-them",
+      "what": "The anger turns on the officials themselves.",
+      "pulledBy": "The officials are seen as dismissive.",
+      "writesBack": "Challengers file for their seats."
+    }
+  ]
+}

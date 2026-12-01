@@ -1,0 +1,34 @@
+{
+  "id": "a-canvass-shift-runs-a-few-hours-and-answers-come-slowly",
+  "kind": "detail",
+  "summary": "A canvass shift is a few hours of walking, and the early doors and the later doors feel different to the one walking them.",
+  "realLife": "A campaign-software guide describes a standard three-hour canvass shift at roughly twenty doors an hour, about sixty doors per volunteer. Another post from the same vendor puts the canvassing contact rate at 25 to 30 percent. A Phoenix feature followed a canvasser out eight hours a day, six days a week, and a resident there guessed that probably not a lot of people open the door.",
+  "sources": [
+    "https://callhub.io/blog/canvassing/gotv-canvassing/",
+    "https://callhub.io/blog/phone-banking/phone-banking-vs-canvassing/",
+    "https://www.yahoo.com/news/canvassers-descend-phoenix-one-last-200537117.html"
+  ],
+  "fits": ["campaign", "journal"],
+  "slots": ["{session-hours}", "{the resident}"],
+  "gates": [
+    "A canvass shift is under way and the player has been out some time."
+  ],
+  "weights": ["Hours into the shift", "Doors tried against doors answered"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A canvass shift record with hours walked and doors tried carries it; the ask-support scene reads the session hours.",
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "Early in the shift the first answers come quickly and the canvasser is fresh.",
+      "pulledBy": "Few hours walked.",
+      "writesBack": "The scene's narration marks a fresh start."
+    },
+    {
+      "turn": "late",
+      "what": "Hours in, the answers thin out and each one counts for more.",
+      "pulledBy": "Many hours walked and few doors opened.",
+      "writesBack": "The shift record shows tired hours; later talks are shorter."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "a-local-figure-lends-their-name-to-a-candidate",
+  "kind": "move",
+  "summary": "A local leader publicly backs a candidate and says why in terms the neighborhood knows.",
+  "realLife": "A Crown Heights council candidate announced endorsements from a pastor, tenant association presidents and a block association president. An HOA president endorsed a Manassas council challenger, citing his work on neighborhood safety. A D.C. council member endorsed a Ward 1 candidate for her work in local housing fights, saying she had been in the trenches on it all along.",
+  "sources": [
+    "https://bklyner.com/crown-heights-council-candidate-crystal-hudson-unveils-endorsements-from-local-tenant-and-community-leaders",
+    "https://patch.com/virginia/manassas/point-of-woods-president-endorses-lovejoy",
+    "https://www.washingtoninformer.com/?p=1238892"
+  ],
+  "fits": ["campaign", "news"],
+  "slots": ["{endorser}", "{candidate}", "{office}", "{place}", "{vote-day}"],
+  "gates": [
+    "The endorser has a following or a seat.",
+    "The candidate has asked."
+  ],
+  "weights": [
+    "Size of the endorser's following",
+    "Closeness of the tie",
+    "Days to the vote"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A tie between the endorser and the candidate, an endorsement record and the endorser's standing in the place carry it.",
+  "turns": [
+    {
+      "turn": "says-yes-and-says-why",
+      "what": "The endorser puts their name on it and tells people why.",
+      "pulledBy": "They believe in the candidate and the vote is near.",
+      "writesBack": "An endorsement record and a lift among the endorser's circle."
+    },
+    {
+      "turn": "stays-out",
+      "what": "The endorser says they will not take sides.",
+      "pulledBy": "A job that forbids it or a tie to the rival.",
+      "writesBack": "A declined-endorsement note."
+    }
+  ]
+}

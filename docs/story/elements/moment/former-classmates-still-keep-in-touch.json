@@ -1,0 +1,31 @@
+{
+  "id": "former-classmates-still-keep-in-touch",
+  "kind": "moment",
+  "summary": "Someone says whether they stayed in touch with the people from their school years.",
+  "realLife": "An essay citing researchers' work says about 25 percent of friendships remained over a 5-year period and about 20 percent of young adults' friendships over 10 years. A Good Morning America story describes over 50 graduates of one Austin high school living in the same senior community, meeting weekly and holding an annual school reunion.",
+  "sources": [
+    "https://www.nbcnews.com/think/opinion/how-hold-adult-friends-you-value-let-go-ones-you-ncna1010526",
+    "https://goodmorningamerica.com/living/story/50-former-high-school-classmates-live-same-senior-133901689"
+  ],
+  "fits": ["home", "journal", "work-community"],
+  "slots": ["{school}", "{classmate}"],
+  "gates": ["The two attended the same school."],
+  "weights": ["Years since school", "Distance now", "Closeness then"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "School history records on each person and the tie between them carry it.",
+  "turns": [
+    {
+      "turn": "a-few-still-meet",
+      "what": "They say a few of the class still see each other.",
+      "pulledBy": "Shared town and early closeness.",
+      "writesBack": "A renewed tie."
+    },
+    {
+      "turn": "lost-touch",
+      "what": "They have not kept up with anyone.",
+      "pulledBy": "A move away and a thin tie.",
+      "writesBack": "A cold tie note."
+    }
+  ]
+}

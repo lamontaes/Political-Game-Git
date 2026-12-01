@@ -1,0 +1,31 @@
+{
+  "id": "a-new-hire-says-what-they-know-and-learns-the-place-first",
+  "kind": "voice",
+  "summary": "On the first day a new hire answers what experience they bring and says they will watch before changing anything.",
+  "realLife": "A Hays guide to settling into a new team says \"Listen first, suggest second - note how decisions get made before proposing changes,\" and that the early weeks are \"your time to learn, not to fix.\" A newspaper column on joining an existing culture says to treat the early months as learning time, build trust by asking people what works and what slows them down, and to \"assume that every system, habit or quirk exists for a reason.\"",
+  "sources": [
+    "https://www.hays.co.uk/career-advice/report/settling-into-a-new-team",
+    "https://www.heraldextra.com/health/2025/nov/05/health-and-wellness-how-to-positively-contribute-as-a-new-employee-to-an-existing-culture/"
+  ],
+  "fits": ["work-community"],
+  "slots": ["{position}", "{workplace}"],
+  "gates": ["It is the first days in a job."],
+  "weights": ["Prior jobs", "Confidence", "The manager's welcome"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The new job record, prior jobs on the person's work history and traits carry it.",
+  "turns": [
+    {
+      "turn": "confident-about-the-basics",
+      "what": "The new hire says the basics are already familiar.",
+      "pulledBy": "Related past work.",
+      "writesBack": "A trust note from the coworker."
+    },
+    {
+      "turn": "admits-the-gap",
+      "what": "The new hire says they have not done this exact job.",
+      "pulledBy": "A different past trade.",
+      "writesBack": "A request for a longer walk-through."
+    }
+  ]
+}

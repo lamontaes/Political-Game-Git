@@ -1,0 +1,31 @@
+{
+  "id": "the-winner-says-they-will-call-the-loser-once-things-are-quiet",
+  "kind": "move",
+  "summary": "On the night of the result the winner says the call to the loser will come in the morning.",
+  "realLife": "A news article describes the traditional order of election night as the losing candidate calling the winner. After a close 2014 New York House race, the winner said the loser's call came around midday on the Wednesday, about an hour after the AP declared him the winner. In 2000 Gore conceded, retracted, then conceded again more than a month later.",
+  "sources": [
+    "https://www.turnto23.com/news/election-2020/the-history-of-concession-speeches-and-calls",
+    "https://www.wamc.org/post/hayworth-concedes-18th-congressional-district-race"
+  ],
+  "fits": ["campaign", "news"],
+  "slots": ["{opponent}"],
+  "gates": ["A race has just been called."],
+  "weights": ["Margin of the result", "Mood of the crowd", "Time of night"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A race result record, a tie between the two candidates and a calendar note carry it.",
+  "turns": [
+    {
+      "turn": "calls-that-night",
+      "what": "The winner calls before the party ends.",
+      "pulledBy": "A graceful temper and a clear margin.",
+      "writesBack": "A call record that night."
+    },
+    {
+      "turn": "never-calls",
+      "what": "The call never happens.",
+      "pulledBy": "Bitterness in the race.",
+      "writesBack": "A cold tie."
+    }
+  ]
+}

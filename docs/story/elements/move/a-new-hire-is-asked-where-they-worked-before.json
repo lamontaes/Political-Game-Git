@@ -1,0 +1,36 @@
+{
+  "id": "a-new-hire-is-asked-where-they-worked-before",
+  "kind": "move",
+  "summary": "A coworker or interviewer asks a new hire what they did before {employer}, and how far back to start.",
+  "realLife": "Interview advice republished by TIME says to start from your current role, cover the past briefly, and that the question is \"not an invitation to recite your entire life story\"; it advises stressing the experience most relevant to the job. Résumé guides say to go back about 10 to 15 years, and one says early-career applicants should include all the experience they have. Both give exceptions for older roles that still matter to the job.",
+  "sources": [
+    "https://time.com/3654475/tell-me-about-yourself-formula",
+    "https://www.jobscan.co/blog/how-far-back-should-a-resume-go/",
+    "https://resumegenius.com/blog/resume-help/how-far-back-should-a-resume-go"
+  ],
+  "fits": ["work-community", "home"],
+  "slots": ["{new hire}", "{asker}", "{employer}", "{position}"],
+  "gates": ["The asker does not already know the hire's work history."],
+  "weights": [
+    "Length of the hire's work history",
+    "Whether the earlier jobs are related",
+    "Asker's interest"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The person's job history records, with employer and dates, carry it; the answer is read from the history table.",
+  "turns": [
+    {
+      "turn": "short-answer",
+      "what": "The hire gives only the last job before this one.",
+      "pulledBy": "The asker only wants to place them.",
+      "writesBack": "The asker learns one prior employer."
+    },
+    {
+      "turn": "long-answer",
+      "what": "The hire walks through their earlier work.",
+      "pulledBy": "The asker keeps asking.",
+      "writesBack": "The asker learns more prior jobs and a tie forms."
+    }
+  ]
+}

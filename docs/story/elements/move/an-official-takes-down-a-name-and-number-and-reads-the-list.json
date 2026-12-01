@@ -1,0 +1,32 @@
+{
+  "id": "an-official-takes-down-a-name-and-number-and-reads-the-list",
+  "kind": "move",
+  "summary": "After a town hall an official takes a resident's name and number, asks for their written list on {issue}, and promises to read it and call back.",
+  "realLife": "At a Cleveland community meeting a council member said he would follow up with a resident about a missing curb. At another, a city housing official asked a resident for a problem property's address and said she would follow up. After listening sessions, a council member's staff set up meetings with the residents who attended and worked on the problems they raised.",
+  "sources": [
+    "https://signalcleveland.org/cleveland-council-member-ward-2-takes-questions-on-homelessness/",
+    "https://signalcleveland.org/cleveland-problem-properties-focus-of-west-side-meeting/",
+    "https://www.wvxu.org/post/seelbach-discusses-recent-public-safety-listening-sessions"
+  ],
+  "fits": ["office", "campaign", "news"],
+  "slots": ["{issue}"],
+  "gates": ["A resident has raised {issue} at a public meeting."],
+  "weights": ["Official's staff", "Time since the meeting"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a follow-up promise record with a due date, settled by a call or a reply.",
+  "turns": [
+    {
+      "turn": "calls-back",
+      "what": "The official calls within the week.",
+      "pulledBy": "A staffed office.",
+      "writesBack": "The promise closes with a call."
+    },
+    {
+      "turn": "slow-reply",
+      "what": "The reply takes weeks.",
+      "pulledBy": "A busy office.",
+      "writesBack": "The resident follows up again."
+    }
+  ]
+}

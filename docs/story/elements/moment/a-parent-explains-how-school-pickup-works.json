@@ -1,0 +1,35 @@
+{
+  "id": "a-parent-explains-how-school-pickup-works",
+  "kind": "moment",
+  "summary": "A parent explains how the school's pickup line runs, or says they cannot because the kids take the bus.",
+  "realLife": "Pelican Marsh Elementary gives dismissal parents a sign listing each child's first and last names and grade, to display in the right windshield, and calls students to the zone nearest their car. Eastwood Elementary in the Granite district asks drivers to display the child's name in the car window, park in single file, and says staff help get the child to the vehicle. Louisville parents said pickup lines were backed up at a high school on the second day of the school year, though they were improving.",
+  "sources": [
+    "https://pme.collierschools.com/p/~board/pelican-marsh-elementary-parent-information/post/05-car-riders",
+    "https://schools.graniteschools.org/eastwood/about-us/parking-lot-procedure",
+    "https://spectrumnews1.com/ky/louisville/news/2024/08/09/parents-say-long-jcps-pickup-lines-are-improving"
+  ],
+  "fits": ["home", "work-community"],
+  "slots": ["{school}", "{parent}"],
+  "gates": ["A school has an afternoon pickup."],
+  "weights": [
+    "Whether the parent's children use the line",
+    "How long the parent has known the school"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A parent's household record, a child's school enrollment and the school's pickup routine carry it.",
+  "turns": [
+    {
+      "turn": "explains-the-line",
+      "what": "The parent lays out the steps in a few sentences.",
+      "pulledBy": "Experience with the line.",
+      "writesBack": "A helpful-neighbor note."
+    },
+    {
+      "turn": "rides-the-bus",
+      "what": "The parent says their kids ride the bus and cannot help.",
+      "pulledBy": "A bus route.",
+      "writesBack": "No tie change."
+    }
+  ]
+}

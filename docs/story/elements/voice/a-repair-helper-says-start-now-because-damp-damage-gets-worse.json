@@ -1,0 +1,32 @@
+{
+  "id": "a-repair-helper-says-start-now-because-damp-damage-gets-worse",
+  "kind": "voice",
+  "summary": "Someone who knows repairs promises to start on {home} first thing and tells the owner not to wait, because the damage only grows.",
+  "realLife": "The CDC says to clean and dry or remove wet items within 24 to 48 hours of water entering a home to prevent mold. The EPA's guide says to respond to water damage within 24 to 48 hours, treats that as a guideline rather than a hard cutoff, and says materials still wet after 48 hours may already have mold. NC State Extension says mold can begin to grow within 2 to 3 days on wet materials and advises beginning cleanup as soon as it is safe.",
+  "sources": [
+    "https://www.cdc.gov/natural-disasters/psa-toolkit/dry-off-wet-items-after-a-storm.html",
+    "https://epa.gov/mold/mold-remediation-schools-and-commercial-buildings-guide-chapter-4",
+    "https://ncdisaster.ces.ncsu.edu/2024/11/flooded-homes-require-prompt-and-safe-mold-cleanup"
+  ],
+  "fits": ["home", "news"],
+  "slots": ["{home}"],
+  "gates": ["A home is damaged by water."],
+  "weights": ["Days since the damage", "Water type"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The home's damage record and its worsening over days carry it.",
+  "turns": [
+    {
+      "turn": "starts-now",
+      "what": "Work starts at once.",
+      "pulledBy": "A helper with time and tools.",
+      "writesBack": "The damage record stops growing."
+    },
+    {
+      "turn": "waits",
+      "what": "The owner waits on money or paperwork.",
+      "pulledBy": "No aid yet.",
+      "writesBack": "Damage worsens and the bill rises."
+    }
+  ]
+}

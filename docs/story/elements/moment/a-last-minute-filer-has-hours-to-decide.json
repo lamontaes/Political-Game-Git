@@ -1,0 +1,38 @@
+{
+  "id": "a-last-minute-filer-has-hours-to-decide",
+  "kind": "moment",
+  "summary": "Someone is asked on the eve of the filing deadline in {place} and has only hours to say whether they will run.",
+  "realLife": "A Cambridge candidate entered a school committee race on the final filing day after learning a sitting member would not run. With encouragement from friends and her husband and a Facebook signature drive, she gathered enough signatures in about three hours. An Alaska borough candidate decided to run the weekend before the filing deadline and filed that Monday.",
+  "sources": [
+    "https://www.cambridgeday.com/2019/07/31/november-election-shapes-up-23-for-council-11-for-school-committee-with-three-new-faces/",
+    "https://www.peninsulaclarion.com/news/two-intended-candidates-miss-filing-deadline-for-assembly"
+  ],
+  "fits": ["campaign", "home", "news"],
+  "slots": ["{asker}", "{possible candidate}", "{office}", "{place}"],
+  "gates": [
+    "The filing window is about to close.",
+    "No one else has filed for the seat."
+  ],
+  "weights": [
+    "Hours left",
+    "Papers and fee already in hand",
+    "Support promised by the party"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The filing-window dates, the open seat and the person's household obligations carry it.",
+  "turns": [
+    {
+      "turn": "files-on-the-last-day",
+      "what": "The person goes to the clerk before closing.",
+      "pulledBy": "Papers were ready and family agreed.",
+      "writesBack": "A filing record on the last day."
+    },
+    {
+      "turn": "lets-it-pass",
+      "what": "The deadline passes with no answer.",
+      "pulledBy": "The person could not clear work or family in time.",
+      "writesBack": "No filing; the seat goes uncontested or to a write-in."
+    }
+  ]
+}

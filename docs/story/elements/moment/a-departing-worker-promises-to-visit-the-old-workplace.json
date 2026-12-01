@@ -1,0 +1,31 @@
+{
+  "id": "a-departing-worker-promises-to-visit-the-old-workplace",
+  "kind": "moment",
+  "summary": "On their last day a worker tells coworkers they will come back to see how the place gets on without them.",
+  "realLife": "Sample farewell messages for coworkers include lines such as \"Please stay in touch!\" and \"Don't be a stranger,\" and one says the writer will be around. Another guide's sample tells colleagues the writer is a message or email away and that they can reach out for help with tasks the writer worked on.",
+  "sources": [
+    "https://www.calm.com/blog/retirement-message-for-coworker",
+    "https://www.ringcentral.com/gb/en/blog/leaving-message-for-work-colleagues/"
+  ],
+  "fits": ["work-community", "journal"],
+  "slots": ["{employer}"],
+  "gates": ["A worker is leaving."],
+  "weights": ["Tenure", "Closeness to coworkers"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a leaving record that keeps the tie to the old workplace.",
+  "turns": [
+    {
+      "turn": "visits",
+      "what": "They return as promised.",
+      "pulledBy": "Friends who stayed.",
+      "writesBack": "The tie stays warm."
+    },
+    {
+      "turn": "fades",
+      "what": "They never come back.",
+      "pulledBy": "A new job and new circle.",
+      "writesBack": "The tie weakens."
+    }
+  ]
+}

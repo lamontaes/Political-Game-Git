@@ -1,0 +1,39 @@
+{
+  "id": "a-council-member-carries-a-residents-budget-cut-complaint-back",
+  "kind": "moment",
+  "summary": "A council member tells residents upset about a budget cut that they will bring it back to the council and try to restore it.",
+  "realLife": "In Jacksonville, speakers during public comment before a budget vote urged the council to restore a $4.9 million cut to an affordable housing fund, and a councilman said he would offer an amendment on Sept. 22 to restore it; the finance chair said he hoped a member would lead with what the offset is. In Milwaukee, residents spoke against library cuts and the budget director said the city would work with council members on areas they thought it went too far. In Washington, D.C., after days of community testimony, a councilmember found $6.5 million to keep libraries open despite a mayoral proposal to cut their hours by a third.",
+  "sources": [
+    "https://www.news4jax.com/news/local/2026/09/09/49m-affordable-housing-cut-sparks-calls-for-changes-ahead-of-jacksonville-budget-vote/",
+    "https://www.yahoo.com/news/public-outcry-milwaukee-city-officials-194717936.html",
+    "https://wjla.com/news/local/dc-vital-services-assistance-families-libraries-tanf-cuts-remain-housing-trust-fund-deficit-mayor-muriel-bowser-frumlin-future-council-washington-board-core-programs-workforce-youth-community"
+  ],
+  "fits": ["office", "news"],
+  "slots": ["{council member}", "{line}", "{resident}", "{place}"],
+  "gates": [
+    "A budget cut to a named line is proposed or adopted.",
+    "A resident raises it."
+  ],
+  "weights": [
+    "Size of the cut",
+    "Number of residents who spoke",
+    "Council member's committee seat"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A budget line record, a cut and the council member's amendment carry it.",
+  "turns": [
+    {
+      "turn": "amendment-offered",
+      "what": "The council member files an amendment to restore the line.",
+      "pulledBy": "Residents showed up and the member has a seat on the committee.",
+      "writesBack": "An amendment record on the budget."
+    },
+    {
+      "turn": "no-votes-for-it",
+      "what": "The amendment fails and the cut stands.",
+      "pulledBy": "Other members back the cut.",
+      "writesBack": "A failed-amendment note and a cooled resident."
+    }
+  ]
+}

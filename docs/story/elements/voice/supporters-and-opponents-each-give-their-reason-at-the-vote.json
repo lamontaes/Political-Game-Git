@@ -1,0 +1,38 @@
+{
+  "id": "supporters-and-opponents-each-give-their-reason-at-the-vote",
+  "kind": "voice",
+  "summary": "On the night of a contested council vote, people on each side say the one reason behind their stand, for it or against it.",
+  "realLife": "After Kansas City's council passed a ban on sales of certain single-shot liquor bottles in designated areas by a 7-6 vote, the bill's sponsor said staff had recommended regulating alcohol to address nuisances in the area, while a store owner said the ordinance would do nothing to solve the problems they face and businesses said the ban could cut sales by up to 50%. After League City's council voted 5-3 to create a committee reviewing library books, an opponent said she was proud of the turnout but frustrated that the council ignored residents, and others questioned the need for the committee.",
+  "sources": [
+    "https://www.kshb.com/news/local-news/kcmo-city-council-passes-ordinance-to-ban-sales-of-single-shot-liquor-bottles-in-certain-neighborhoods",
+    "https://communityimpact.com/bay-area/government/opponents-of-league-city-book-review-committee-plan-to-continue-fight/"
+  ],
+  "fits": ["campaign", "news", "office", "journal", "home"],
+  "slots": ["{person}", "{item}", "{reason-for}", "{reason-against}"],
+  "gates": [
+    "A contested item the person has a stand on.",
+    "The person has a reason on record for the stand (work or money)."
+  ],
+  "weights": [
+    "Whether the reason touches the speaker's own work or money",
+    "Whether the speaker shares the other person's stand",
+    "How long they have held it"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "Each person's stand on an item with its reason on record (work or money) carries it; the speaker says the reason when asked or when it matches or differs from the listener's.",
+  "turns": [
+    {
+      "turn": "shared-reason",
+      "what": "A speaker finds the listener holds the same stand and names the same reason, without arguing.",
+      "pulledBy": "The two stands match and the reasons match.",
+      "writesBack": "A shared-stand note and a small warm step in their tie."
+    },
+    {
+      "turn": "different-reason",
+      "what": "A speaker says they see it differently and gives the opposite reason plainly.",
+      "pulledBy": "The stands differ and the speaker's reason touches their own work or money.",
+      "writesBack": "A differing-stand note; the listener now knows the reason, not just the side."
+    }
+  ]
+}
