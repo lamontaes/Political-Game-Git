@@ -1,6 +1,6 @@
 # How every session in the Dec 1 wave works
 
-Written by the CTO on Dec 1, 2026, after the owner's sitting and two playthroughs of v0.115.2 (main 6cd0c92b). This page replaces `docs/coordination/refactor/check-in.md` for this wave. There is no timer: everything below happens **after each finished item**.
+Written by the CTO on Dec 1, 2026, after the owner's sitting and two playthroughs of v0.115.2 (main 6cd0c92b). This page replaces `docs/coordination/refactor/check-in.md` for this wave. There is no timer for the work: the skill check, the thread read and the post happen **after each finished item**. The only timer is the Story sessions' wake after the usage limit (below).
 
 The owner, Dec 1: "make sure they can all complete their assignments without a ton of stuff from you." Nothing you do waits on the CTO.
 
@@ -8,6 +8,16 @@ The owner, Dec 1: "make sure they can all complete their assignments without a t
 
 - **This page and `assignments.md` win over `notes/`.** The notes were written before the owner said go. Where they say "not yet", "nothing goes to the crew", offer a stand-in he refused, or give an older done-when, they're out of date. The Dec 1 rulings in `OWNER-DECISIONS.md` are current.
 - **This page wins where `AGENTS.md` differs for this wave.** The thread is #10703, not #10377. Your work is your section, with no pool claims.
+
+## The wake (the Story sessions on the Max account only)
+
+The owner, Dec 1: "So currently on that account, the 5-hour limit resets at 10:20 p.m. Eastern. So the first trigger will be for 10:22, and then every 5 hours after that."
+
+- **As your first step,** run `date` and `TZ=America/New_York date`. CronCreate uses the session's local time, so convert. Then create a one-shot wake (CronCreate, `recurring: false`) for **10:22 p.m. ET on Dec 1**, with the prompt: `WAKE: read docs/coordination/wave-dec1/check-in.md, "The wake", and do it.`
+- **When it fires,** first set the next one-shot wake exactly 5 hours later. The times are 3:22 a.m., 8:22 a.m., 1:22 p.m., 6:22 p.m. and 11:22 p.m., then 4:22 a.m., and so on. Then pick up your goal where you stopped, read #10703 since your last read, and post that you're back.
+- **After any restart,** check CronList. If no wake is set, set the next time in the chain.
+- **The wake is only for coming back after the limit.** Never stop working to wait for it. A wake that fires while you're working just sets the next one, and you keep going.
+- The Ultra sessions have no wake: they have no session limit.
 
 ## Start (once)
 
@@ -90,14 +100,15 @@ The owner, Dec 1: "they will all have fable advisor so tell them to abuse the bu
 
 ## Who's who
 
-| Session                                          | Account | Work                                                                       | Files it owns                                                                                                                                                      |
-| ------------------------------------------------ | ------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Story lead and its writers (names start "Story") | Max     | Silent scenes (assignment 1); the one planner and the words (assignment 3) | `data/english/**`, `src/english/**`, `src/director/journal.ts`, `src/director/filing-visit.ts`, `docs/roadmap/features.json` (M0-14), the new silent-purpose guard |
-| Elections                                        | Ultra   | Elections and campaign rules (2)                                           | see `assignments.md`                                                                                                                                               |
-| Reader                                           | Ultra   | Reader checks (4)                                                          | see `assignments.md`                                                                                                                                               |
-| Screens                                          | Ultra   | Screens look, wave 2 (5)                                                   | see `assignments.md`                                                                                                                                               |
-| Speed                                            | Ultra   | Continue and screen lag (6)                                                | measurement under `scripts/`                                                                                                                                       |
-| Congress                                         | Ultra   | Is Congress legislating (7)                                                | measurement under `scripts/`                                                                                                                                       |
+| Session                                                               | Account | Work                                                                                                            | Files it owns                                                                                        |
+| --------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Story lead                                                            | Max     | The engine: the web inside scenes, the planner's paragraph step, the read-loop check, the board moved onto main | `src/director/`, `src/english/outline-planner.ts`, `data/english/outlines.json`, `scripts/sameness/` |
+| Story Home, Story Filing, Story Campaign, Story Night, Story Speeches | Max     | The words, from Start Game to election night, one stretch each (assignments, "The five writers")                | `data/english/**` (append only), `src/director/filing-visit.ts` words (Story Filing)                 |
+| Elections                                                             | Ultra   | Elections and campaign rules (2)                                                                                | see `assignments.md`                                                                                 |
+| Reader                                                                | Ultra   | Reader checks (4)                                                                                               | see `assignments.md`                                                                                 |
+| Screens                                                               | Ultra   | Screens look, wave 2 (5)                                                                                        | see `assignments.md`                                                                                 |
+| Speed                                                                 | Ultra   | Continue and screen lag (6)                                                                                     | measurement under `scripts/`                                                                         |
+| Congress                                                              | Ultra   | Is Congress legislating (7)                                                                                     | measurement under `scripts/`                                                                         |
 
 ## Notes and evidence
 
