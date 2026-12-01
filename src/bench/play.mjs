@@ -6990,29 +6990,36 @@ function growIntoRoom(box) {
   const sheet = $("sheet");
   const tallest = parseFloat(getComputedStyle(sheet).maxHeight);
   if (!Number.isFinite(tallest)) return;
+  // A refit (fonts and pictures arriving after the first) starts from the
+  // box's own size and gap again, so the room it measures is the room there is.
+  const grid = box.firstElementChild;
+  if (grid && grid.dataset.baseGap === undefined)
+    grid.dataset.baseGap = String(
+      parseFloat(getComputedStyle(grid).rowGap) || 0,
+    );
+  if (grid) grid.style.rowGap = `${grid.dataset.baseGap}px`;
+  box.setRows?.(box.rowCount());
   const hidden = box.scrollHeight - box.clientHeight;
   const room = tallest - sheet.getBoundingClientRect().height / uiScale();
   if (hidden <= 1 || room <= 1) return;
   const target = box.clientHeight + Math.min(hidden, Math.floor(room));
-  // A list of headlines ends on a whole row: the box takes the room only as far
-  // as the last row that fits (the rest scrolls inside it).
+  box.style.maxHeight = `${Math.ceil(target)}px`;
+  // A list of headlines ends on a whole row: the rows that fit share the room
+  // a whole row could not use as the space between them, so the list fills its
+  // box exactly and the panel keeps its full height (the rest scrolls inside).
   const rows = box.querySelectorAll(".news-row");
+  if (!grid || rows.length < 2) return;
+  const top = box.getBoundingClientRect().top;
   let fitted = 0;
-  if (rows.length) {
-    const top = box.getBoundingClientRect().top;
-    for (const row of rows) {
-      const bottom = (row.getBoundingClientRect().bottom - top) / uiScale();
-      if (bottom > target + 0.5) break;
-      fitted = bottom;
-    }
+  let count = 0;
+  for (const row of rows) {
+    const bottom = (row.getBoundingClientRect().bottom - top) / uiScale();
+    if (bottom > target + 0.5) break;
+    fitted = bottom;
+    count += 1;
   }
-  box.style.maxHeight = `${Math.ceil(fitted || target)}px`;
-  box.style.paddingBottom = "";
-  // The room a whole row could not use stays the panel's, under the list: the
-  // panel keeps its full height and the list still ends on a whole row.
-  box.style.marginBottom = "";
-  const left = tallest - sheet.getBoundingClientRect().height / uiScale();
-  if (fitted && left > 1) box.style.marginBottom = `${Math.floor(left)}px`;
+  if (count > 1 && fitted < target)
+    grid.style.rowGap = `${Number(grid.dataset.baseGap) + (target - fitted) / (count - 1)}px`;
 }
 function fitPagersNow(root, waits = 30) {
   window.requestAnimationFrame(() => {
