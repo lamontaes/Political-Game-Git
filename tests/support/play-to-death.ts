@@ -39,7 +39,7 @@ export function playToDeathAsPlayer(
   setStops(
     api,
     playerId,
-    Object.fromEntries(stopKinds().map((k) => [k, keep.includes(k)])),
+    Object.fromEntries(stopKinds(core).map((k) => [k, keep.includes(k)])),
   );
   // The health engine reads its data on its first day: on the opening day
   // nobody can fall ill yet, so that day is played first.

@@ -14,7 +14,6 @@ import { addDays, daysBetweenText, makeIsoDate } from "../kernel/dates";
 import { SeededRng } from "../kernel/rng";
 import { chooseAct, decisionFromScores, scoreOffers } from "../choice";
 import jobsData from "../data/jobs/jobs.json" with { type: "json" };
-import ageUnemployment from "../data/jobs/age-unemployment.json" with { type: "json" };
 import jobsParameters from "../data/jobs/parameters.json" with { type: "json" };
 import seasonal from "../data/jobs/seasonal.json" with { type: "json" };
 import vacancyDuration from "../data/jobs/vacancy-duration.json" with { type: "json" };
@@ -96,9 +95,12 @@ import {
 import { livesElsewhere } from "./people";
 import {
   findPerQuarter,
+  historyOf,
   layoffPerQuarter,
   workAgeFactor,
   workLeans,
+  type HistoryRow,
+  type HistorySource,
 } from "../past";
 import { townOutsideOf } from "../opening-outside-market";
 import { townJobRate, townPayPercentile } from "../town-pay";
@@ -121,10 +123,11 @@ import type {
   CoreEventInput,
   CoreModule,
   CoreState,
+  IsoDate,
   JobInput,
   OrganizationInput,
+  PersonId,
   WorkCommitmentInput,
-  PersonState,
   Source,
 } from "../types";
 import type { WorkPayrollCalendarInput } from "../work-pay-period";
@@ -133,9 +136,9 @@ import {
   snapshotExplicitControlV1,
 } from "../player-control-state-v1";
 import { DEFAULT_HEALTH_DATA, severityImpulse } from "./health";
-import { fillInPerson, personOrFillIn } from "../state";
+import { coreAPI, fillInPerson, personOrFillIn } from "../state";
 import { bookkeeping } from "../bookkeeping";
-import { worldOffsetShare, worldOffsetUnit, worldRate } from "../world-draw";
+import { worldOffsetShare, worldOffsetUnit } from "../world-draw";
 
 export const JOBS_MODULE_ID = "jobs";
 export const JOBS_PARAMETERS = jobsParameters as unknown as Readonly<
@@ -213,13 +216,6 @@ interface SeekerRow {
 interface EmployerRow {
   id: string;
   openingStaff: number;
-  /**
-   * How many jobs each of its opening job records stood for, on average (one
-   * at the sample size). Its books are kept at one worker per record, so
-   * receipts taken in at the town's weight are read against them divided by
-   * this.
-   */
-  openingScale?: number;
   /** Fractional staffing need carried between reviews: positive hires, negative lays off. */
   need: number;
   /** Sales-supported staff, smoothed as receipts arrive across paydays. */
@@ -677,247 +673,6 @@ function endSpell(api: CoreAPI, personId: string): void {
 }
 
 /**
- * The unemployment rate in a place at the opening, in percent: its region's
- * (the regional series, from the state's and county's labor statistics), else
- * the nation's where the place has no region, else the long-run rate.
- */
-function openingRate(api: CoreAPI, placeId: string): number {
-  const c = core(api);
-  const macro = c.modules.has("macro")
-    ? (api.moduleState("macro").table("state").get("macro:state") as
-        { latestMonth: string } | undefined)
-    : undefined;
-  if (macro) {
-    const regional = c.modules.has("regional")
-      ? regionalMonth(api, placeId, macro.latestMonth)
-      : undefined;
-    if (regional?.unemploymentPct !== undefined)
-      return regional.unemploymentPct;
-    const nation = api
-      .moduleState("macro")
-      .table("months")
-      .get(`macro-month:${macro.latestMonth}`) as
-      { unemploymentPct: number } | undefined;
-    if (nation) return nation.unemploymentPct;
-  }
-  return api.parameter("macroNaturalUnemploymentPct");
-}
-
-/** An age's band in the labor-force table. */
-function ageBand(age: number): number {
-  const index = ageUnemployment.bands.findIndex(
-    (band) => age >= band.from && age < band.to,
-  );
-  return Math.max(0, index);
-}
-
-/** A band's published unemployment rate over the overall rate (calibration). */
-export function publishedBandRatio(index: number): number {
-  const band = ageUnemployment.bands[index]!,
-    total = ageUnemployment.total;
-  return (
-    band.unemployed / band.laborForce / (total.unemployed / total.laborForce)
-  );
-}
-
-/**
- * A band's unemployment rate over the overall rate in this world; a place's
- * rate times it is the band's rate there. The band's rate is the published
- * one moved once by the world's offset, relative to its nearer bound (owner,
- * Oct 27: realistic, not real).
- */
-export function bandRatio(index: number, seed: string): number {
-  const band = ageUnemployment.bands[index]!,
-    total = ageUnemployment.total;
-  return (
-    worldRate(
-      band.unemployed / band.laborForce,
-      seed,
-      `age-unemployment:${index}`,
-      "jobsWorldAgeRateSpreadShare",
-    ) /
-    (total.unemployed / total.laborForce)
-  );
-}
-
-/** The fraction of a place's expected seekers the opening has rounded away so far, by place. */
-const owedAtOpening = new WeakMap<CoreState, Map<string, number>>();
-function openingOwed(c: CoreState): Map<string, number> {
-  let owed = owedAtOpening.get(c);
-  if (!owed) owedAtOpening.set(c, (owed = new Map()));
-  return owed;
-}
-
-/**
- * The seekers each age band holds in each place: a band's jobs held times its
- * rate over one minus its rate, the place's rate scaled by the band's ratio.
- * A place's seekers are the sum over its bands, rounded once, and handed to
- * the bands by largest remainder, so a small place keeps its seekers.
- * `held` is keyed `place|band`; the result is keyed the same way.
- */
-// stopgapId: SG-LABOR-opening-band-ratios-town-mix (the bands' ratios are scaled to the town's own worker age mix, not the county's)
-function bandQuotas(
-  api: CoreAPI,
-  held: Map<string, number>,
-): Map<string, number> {
-  stopgap("SG-LABOR-opening-band-ratios-town-mix");
-  const hundred = api.parameter("macroHundred"),
-    byPlace = new Map<string, { key: string; exact: number }[]>();
-  // The region's rate already holds the region's own age mix, so the bands'
-  // ratios are scaled to average one over the jobs held (SG-LABOR-opening-band-ratios-town-mix:
-  // the town's own mix stands for the county's, which the opening does not read).
-  const weighted = new Map<string, { jobs: number; ratio: number }>();
-  for (const [key, jobs] of held) {
-    const [placeId, index] = key.split("|") as [string, string];
-    const row = weighted.get(placeId) ?? { jobs: 0, ratio: 0 };
-    row.jobs += jobs;
-    row.ratio += jobs * bandRatio(Number(index), core(api).seed);
-    weighted.set(placeId, row);
-  }
-  for (const [key, jobs] of [...held].sort(([a], [b]) => a.localeCompare(b))) {
-    const [placeId, index] = key.split("|") as [string, string];
-    const mix = weighted.get(placeId)!;
-    const mean = mix.jobs > 0 ? mix.ratio / mix.jobs : 1;
-    const rate =
-      (bandRatio(Number(index), core(api).seed) / mean) *
-      openingRate(api, placeId);
-    byPlace.set(placeId, [
-      ...(byPlace.get(placeId) ?? []),
-      { key, exact: (jobs * rate) / (hundred - rate) },
-    ]);
-  }
-  const quotas = new Map<string, number>();
-  const owed = openingOwed(core(api));
-  for (const [placeId, rows] of byPlace) {
-    // The named and the counted are two calls on one place's rate: the
-    // fraction one call rounds away is carried into the next, so together
-    // they hold the place's whole expected count (2.6% of 102 workers is
-    // three seekers, not one and one).
-    const exact = rows.reduce((sum, row) => sum + row.exact, 0);
-    const whole = Math.round(exact + (owed.get(placeId) ?? 0));
-    owed.set(placeId, exact + (owed.get(placeId) ?? 0) - whole);
-    let left =
-      whole - rows.reduce((sum, row) => sum + Math.floor(row.exact), 0);
-    for (const row of rows) quotas.set(row.key, Math.floor(row.exact));
-    for (const row of [...rows].sort(
-      (a, b) => (b.exact % 1) - (a.exact % 1) || a.key.localeCompare(b.key),
-    )) {
-      if (left <= 0) break;
-      quotas.set(row.key, quotas.get(row.key)! + 1);
-      left--;
-    }
-  }
-  return quotas;
-}
-
-/**
- * Who among a place's jobless counted adults the opening makes seekers: each age band takes
- * as many as its quota, the neediest first; a band with fewer jobless adults
- * than its quota (a town whose workers are mostly middle-aged and whose
- * jobless are young) hands the rest to the place's other jobless adults, in
- * the same order, so the place keeps the seekers its rate implies.
- */
-function pickSeekers<T>(
-  candidates: readonly T[],
-  keyOf: (row: T) => string,
-  order: (a: T, b: T) => number,
-  quotas: ReadonlyMap<string, number>,
-): T[] {
-  const placeOf = (key: string) => key.split("|")[0]!;
-  const picked: T[] = [];
-  const taken = new Set<T>();
-  const left = new Map<string, number>();
-  for (const [key, quota] of quotas)
-    left.set(placeOf(key), (left.get(placeOf(key)) ?? 0) + quota);
-  for (const key of [...new Set(candidates.map(keyOf))].sort()) {
-    const take = [...candidates]
-      .filter((row) => keyOf(row) === key)
-      .sort(order)
-      .slice(0, quotas.get(key) ?? 0);
-    for (const row of take) {
-      picked.push(row);
-      taken.add(row);
-    }
-    left.set(placeOf(key), (left.get(placeOf(key)) ?? 0) - take.length);
-  }
-  for (const [placeId, more] of [...left].sort(([a], [b]) =>
-    a.localeCompare(b),
-  ))
-    if (more > 0)
-      picked.push(
-        ...candidates
-          .filter((row) => placeOf(keyOf(row)) === placeId && !taken.has(row))
-          .sort(order)
-          .slice(0, more),
-      );
-  return picked;
-}
-
-/**
- * The opening's seekers among the named people: jobless working-age adults
- * with the most pressing need to work, in each place as many as that place's
- * rate implies against the jobs its named workers hold. (The wider
- * population's seekers are chosen the same way by `openCountedSeekers`.)
- */
-function openSeekers(api: CoreAPI): void {
-  const c = core(api),
-    [young, old] = jobsData.workingAge as [number, number];
-  const ageOf = (person: PersonState) =>
-    daysBetweenText(person.birthDate, c.date) /
-    api.parameter("jobsDaysPerYear");
-  // The jobs held, counted by place and age band: the place's labor force.
-  const heldBy = new Map<string, number>();
-  for (const job of c.jobs.values()) {
-    if (job.endsAt !== undefined) continue;
-    const holder = c.people.get(job.personId);
-    if (!holder) continue;
-    const key = `${holder.placeId}|${ageBand(ageOf(holder))}`;
-    heldBy.set(key, (heldBy.get(key) ?? 0) + 1);
-  }
-  const jobless = [...c.people.values()].filter((person) => {
-    const age = ageOf(person);
-    return (
-      person.alive &&
-      !person.jobId &&
-      !controlled(c, person.id) &&
-      !livesElsewhere(c, person) &&
-      age >= young &&
-      age < old &&
-      c.households.has(person.householdId)
-    );
-  });
-  // Need to work: the fewest days the person's money covers.
-  const days = (person: PersonState) =>
-    person.livingCostDailyMinor > 0
-      ? person.liquidMinor / person.livingCostDailyMinor
-      : Number.POSITIVE_INFINITY;
-  // In each place and age band, as many as the band's rate there implies
-  // against the jobs held in the band; the neediest within the band seek.
-  const groups = new Map<string, PersonState[]>();
-  for (const person of jobless) {
-    const key = `${person.placeId}|${ageBand(ageOf(person))}`;
-    groups.set(key, [...(groups.get(key) ?? []), person]);
-  }
-  const quotas = bandQuotas(api, heldBy);
-  for (const key of [...groups.keys()].sort()) {
-    groups
-      .get(key)!
-      .sort((a, b) => days(a) - days(b) || a.id.localeCompare(b.id))
-      .slice(0, quotas.get(key) ?? 0)
-      .forEach((person) =>
-        startSeeking(
-          api,
-          person.id,
-          false,
-          OPENING_UNEMPLOYED,
-          0,
-          openingProgress(c, person.id),
-        ),
-      );
-  }
-}
-
-/**
  * Which of a counted household's working-age members without a recorded job
  * are at work through its out-of-town workers (`unplacedWorkers`, workers per
  * household of the record, as its members are): they hold jobs, so they are
@@ -940,82 +695,6 @@ function awayByShare(
   );
   carry.placed += away.size;
   return away;
-}
-
-/** The wider population's seekers at the opening: jobless working-age adults in the households with the fewest earners, as many as the rate implies. */
-function openCountedSeekers(api: CoreAPI): void {
-  const c = core(api),
-    rt = residentsRuntime(c);
-  if (!rt) return;
-  const [young, old] = jobsData.workingAge as [number, number];
-  const working = new Set(
-    [...rt.wageFlowByJob.keys()].map((id) => rt.jobs.get(id)?.personId),
-  );
-  const candidates: {
-    personId: string;
-    placeId: string;
-    share: number;
-    band: number;
-  }[] = [];
-  const workingBy = new Map<string, number>();
-  const counted = rt.store;
-  const ageAt = (m: number) =>
-    daysBetweenText(counted.born[m]!, c.date) /
-    api.parameter("jobsDaysPerYear");
-  const carry = { unplaced: 0, placed: 0 };
-  for (const h of counted.liveHouseholds()) {
-    // People in custody or in the armed forces seek no civilian work.
-    if (outsideLaborForce(h.quarters)) continue;
-    const adults = counted.countedMembers(h).filter((m) => {
-      const age = ageAt(m);
-      return age >= young && age < old;
-    });
-    if (!adults.length) continue;
-    // The opening's employment target also puts working-age members of the
-    // household to work outside a recorded job (they take a commuter job
-    // when the household is filled in): they hold jobs, so they are in the
-    // band's jobs and not among the jobless. Whole workers by a running
-    // carry through the households in order, never a roll.
-    const idle = adults.filter((m) => !working.has(counted.ids[m]!));
-    const away = awayByShare(counted, h, idle, h.unplacedWorkers, carry);
-    const share =
-      adults.filter((m) => working.has(counted.ids[m]!) || away.has(m)).length /
-      adults.length;
-    for (const m of adults) {
-      const personId = counted.ids[m]!;
-      const placeId = counted.strings[counted.placeIx[m]!]!,
-        band = ageBand(ageAt(m));
-      if (working.has(personId) || away.has(m)) {
-        const key = `${placeId}|${band}`;
-        workingBy.set(key, (workingBy.get(key) ?? 0) + 1);
-      }
-      if (!working.has(personId) && !away.has(m) && !inCustody(api, personId))
-        candidates.push({ personId, placeId, share, band });
-    }
-  }
-  // In each place and age band, as many as the band's rate there implies
-  // against the jobs its counted workers hold: the same rule as the named
-  // people, times the count.
-  const quotas = bandQuotas(api, workingBy);
-  for (const row of pickSeekers(
-    candidates,
-    (row) => `${row.placeId}|${row.band}`,
-    (a, b) => a.share - b.share || a.personId.localeCompare(b.personId),
-    quotas,
-  ))
-    store(api)
-      .table("countedSeekers")
-      .put({
-        id: row.personId,
-        isSeeker: true,
-        personId: row.personId,
-        placeId: row.placeId,
-        employed: false,
-        since: c.date,
-        reasonKey: OPENING_UNEMPLOYED,
-        referenceHourlyMinor: 0,
-        regionalPull: openingProgress(c, row.personId),
-      });
 }
 
 /**
@@ -1133,7 +812,6 @@ function open(api: CoreAPI): void {
     if (book.closedAt) continue;
     const jobs = currentJobs(api, id);
     const heads = staffHeads(c, jobs);
-    const scale = jobs.length ? heads / jobs.length : 1;
     store(api)
       .table("employers")
       .put({
@@ -1141,14 +819,11 @@ function open(api: CoreAPI): void {
         isEmployer: true,
         // Its staff and the jobs it has standing open: the work its books call for.
         openingStaff: heads + (posted.get(id) ?? 0),
-        ...(scale !== 1 ? { openingScale: scale } : {}),
         need: 0,
         mix: roleMix(jobs, fullJobs(api, id), (job) => headsOf(c, job)),
       });
   }
-  openCountedSeekers(api);
-  openSeekers(api);
-  // The adults who would be looking at the opening are found now, partway through their spells, not all at the first monthly review with their progress at zero.
+  // The adults who would be looking at the opening are found now, by the same entry choice the monthly review makes, partway through their spells, not all at the first monthly review with their progress at zero.
   reviewCountedEntry(api, true);
   reviewJobless(api, true);
   store(api).table("state").put({ id: "jobs:state", openedAt: c.date });
@@ -1460,6 +1135,13 @@ export function affordableStaff(
  * - Who decides: the owner's open-handedness, from the shared chooser
  *   (`decisionLean`), scales what they will add; a stubborn owner adds
  *   nothing.
+ * - Who a raise could draw: pay fills a seat only through a job-seeker who is
+ *   ready to apply (`findingReady`) near the employer. The raise is scaled by
+ *   the share of the place's fillable openings those ready seekers could take
+ *   (their count over the openings, at most one): where no one is ready to
+ *   look, a higher offer draws no one and none is made (Nov 18: a cashier's
+ *   posted pay went from $15.98 to $111.01 an hour in one review with no
+ *   seeker in town ready to apply).
  * The added monthly cost is the least of those three and the room the last
  * month's trading left, which raises already given this review use up. An
  * opening a counted worker will fill stands for their household's weight, so
@@ -1497,6 +1179,23 @@ export function raiseUnfilledPay(
       perMonth) /
     heads;
   if (carriesMonthly <= 0) return;
+  // How far a raise could draw anyone, read once for the review and only when a seat is to be priced.
+  let drawn: number | undefined;
+  const drawnShare = (): number => {
+    if (drawn !== undefined) return drawn;
+    const placeId = c.organizations.get(organizationId)?.placeId;
+    let ready = 0;
+    for (const table of ["seekers", "countedSeekers"] as const)
+      for (const seeker of store(api)
+        .table(table)
+        .query("all", [true]) as unknown as SeekerRow[])
+        if (seeker.placeId === placeId && findingReady(seeker)) ready += 1;
+    const openings = fillableOpenings(api).filter(
+      (row) => row.placeId === placeId,
+    ).length;
+    drawn = openings > 0 ? Math.min(api.parameter("one"), ready / openings) : 0;
+    return drawn;
+  };
   for (const [at, position] of positions.entries()) {
     if (position.status !== "open" || position.offeredTo) continue;
     const hours = jobById(api, position.templateJobId)?.hoursDaily ?? 0;
@@ -1519,7 +1218,7 @@ export function raiseUnfilledPay(
     const added = Math.min(
       room / seats,
       carriesMonthly - paysMonthly,
-      lost * openHanded,
+      lost * openHanded * drawnShare(),
     );
     const next = position.hourlyMinor + Math.floor(added / (hours * monthDays));
     if (next <= position.hourlyMinor) continue;
@@ -1601,9 +1300,21 @@ function reviewHours(
   return factor;
 }
 
+/** What one employer's staffing review reads this month: its demand's staffing, the sales that staffing implies, and the target the two make. */
+interface StaffingRead {
+  readonly projected: number;
+  readonly trading: BusinessTradingMonth | undefined;
+  readonly observedStaff: number;
+  readonly salesStaff: number;
+  readonly target: number;
+}
+
+type BookOf = NonNullable<
+  ReturnType<CoreState["finance"]["businesses"]["get"]>
+>;
+
 function reviewEmployers(api: CoreAPI): void {
-  const c = core(api),
-    p = (key: string) => api.parameter(key);
+  const c = core(api);
   const opened =
     (
       store(api).table("state").get("jobs:state") as
@@ -1613,6 +1324,13 @@ function reviewEmployers(api: CoreAPI): void {
     .table("employers")
     .query("all", [true]) as unknown as EmployerRow[]) {
     const book = c.finance.businesses.get(row.id);
+    // A closed business posts no work: its openings are withdrawn (one held for the player's answer stands until they give it), so the matching and the town's open-position count stop reading them.
+    if (book?.closedAt)
+      for (const position of openPositions(api, row.id))
+        if (!position.offeredTo)
+          store(api)
+            .table("positions")
+            .put({ ...position, status: "withdrawn" });
     if (!book || book.closedAt) continue;
     const jobs = currentJobs(api, row.id),
       // A position held for the player's answer goes first, so it is the last withdrawn: never while they decide.
@@ -1630,294 +1348,461 @@ function reviewEmployers(api: CoreAPI): void {
       staff,
     );
     let posted = positions.reduce((n, row) => n + positionHeads(row), 0);
-    const projected =
-      (book.capacityMinor > 0
-        ? // Real demand: the books' demand in the business's own opening prices.
-          (row.openingStaff * book.annualDemandMinor) /
-          ((book.price / book.anchorPrice || 1) * book.capacityMinor)
-        : row.openingStaff) *
-      // The season: the industry's staffing this month against the opening's (BLS CES seasonal factors).
-      seasonalStaffing(book.kindId, c.date, opened, c.seed);
-    const trading = businessTradingMonth(api, row.id);
-    raiseUnfilledPay(api, row.id, positions, trading, staff);
-    // A new business still hiring has made no sales of its own to read: it plans from its books' demand.
-    const observedStaff =
-      !row.hiring && trading && trading.days > 0 && book.capacityMinor > 0
-        ? (row.openingStaff * trading.salesMinor * p("jobsDaysPerYear")) /
-          (trading.days *
-            (book.price / book.anchorPrice || 1) *
-            book.capacityMinor *
-            (row.openingScale ?? 1))
-        : projected;
-    const previousSalesStaff = row.salesStaff ?? projected;
-    const salesStaff =
-      previousSalesStaff +
-      p("jobsStaffGapActedPerMonth") * (observedStaff - previousSalesStaff);
-    // The market forecast already reads regional and national conditions.
-    // Actual receipts let firms diverge when customers pay different sellers.
-    // A higher wage floor reaches the employer through its own books: the
-    // payroll it raises is paid out of the same receipts the staffing target
-    // and the loss memory (`affordableStaff`) read, and its prices follow its
-    // costs. No separate factor moves the target.
-    const demandTarget =
-      projected * (1 - p("jobsSalesForecastWeight")) +
-      salesStaff * p("jobsSalesForecastWeight");
-    const target =
-      trading && trading.lossMonths > 0
-        ? affordableStaff(demandTarget, staff, trading)
-        : demandTarget;
-    // Demand that falls short of the staff is split between everyone's hours and their heads, smoothly (see reviewHours).
-    const hoursFactor = reviewHours(
+    const reading = readStaffingTarget(
+      api,
+      row,
+      book,
+      positions,
+      staff,
+      opened,
+    );
+    const { projected, observedStaff, salesStaff, target } = reading;
+    const surplus = withdrawSurplus(
+      api,
+      row,
+      book,
+      jobs,
+      positions,
+      withdrawable,
+      staff,
+      posted,
+      reading,
+    );
+    const { hoursFactor, effectiveStaff, carry } = surplus;
+    posted = surplus.posted;
+    const opening = openReplacements(
       api,
       row,
       jobs,
+      positions,
+      posted,
+      surplus,
+      reading,
+    );
+    const { gap, shrinkAdjustment, leavers } = opening;
+    const shrunk = shrinkStaff(
+      api,
+      row,
+      book,
+      positions,
+      withdrawable,
+      opening.need,
+      shrinkAdjustment,
+      reading,
+    );
+    const need = shrunk.need;
+    announceStaffReduced(api, row, shrunk.jobChangeIds, reading);
+    saveEmployerReview(api, row, positions, {
       staff,
+      need,
+      salesStaff,
+      hoursFactor,
+      effectiveStaff,
       target,
-      trading?.lossMonths ?? p("zero"),
-    );
-    const effectiveStaff = staff * hoursFactor;
-    const monthlyPayroll = book.annualPayrollMinor / p("macroMonthsPerYear");
-    const cash = c.organizations.get(row.id)!.liquidMinor;
-    // Hiring leans on the cash in reach of a few months of payroll; a gap below staff needs no cash to act on.
-    const reach =
-      cash / (cash + p("jobsCashCoverMonths") * monthlyPayroll || 1);
-    // Staff and postings beyond the target lapse gradually: each position of surplus withdraws a share of a posting a month, the rest carried.
-    const excess = Math.max(
-      0,
-      Math.min(posted, effectiveStaff + posted - target),
-    );
-    let carry =
-      excess > 0
-        ? (row.withdrawCarry ?? 0) + p("jobsWithdrawActedPerMonth") * excess
-        : 0;
-    while (carry >= 1 && withdrawable()) {
-      const position = positions.pop()!;
+      projected,
+      observedStaff,
+      carry,
+      gap,
+      leavers,
+    });
+  }
+}
+
+/** The staffing an employer's demand and its own sales call for: the books' demand in the opening's prices, the season, what its sales have read, the loss memory. */
+function readStaffingTarget(
+  api: CoreAPI,
+  row: EmployerRow,
+  book: BookOf,
+  positions: PositionRow[],
+  staff: number,
+  opened: string,
+): StaffingRead {
+  const c = core(api),
+    p = (key: string) => api.parameter(key);
+  const projected =
+    (book.capacityMinor > 0
+      ? // Real demand: the books' demand in the business's own opening prices.
+        (row.openingStaff * book.annualDemandMinor) /
+        ((book.price / book.anchorPrice || 1) * book.capacityMinor)
+      : row.openingStaff) *
+    // The season: the industry's staffing this month against the opening's (BLS CES seasonal factors).
+    seasonalStaffing(book.kindId, c.date, opened, c.seed);
+  const trading = businessTradingMonth(api, row.id);
+  raiseUnfilledPay(api, row.id, positions, trading, staff);
+  // A new business still hiring has made no sales of its own to read: it plans from its books' demand.
+  const observedStaff =
+    !row.hiring && trading && trading.days > 0 && book.capacityMinor > 0
+      ? (row.openingStaff * trading.salesMinor * p("jobsDaysPerYear")) /
+        (trading.days *
+          (book.price / book.anchorPrice || 1) *
+          book.capacityMinor)
+      : projected;
+  const previousSalesStaff = row.salesStaff ?? projected;
+  const salesStaff =
+    previousSalesStaff +
+    p("jobsStaffGapActedPerMonth") * (observedStaff - previousSalesStaff);
+  // The market forecast already reads regional and national conditions.
+  // Actual receipts let firms diverge when customers pay different sellers.
+  // A higher wage floor reaches the employer through its own books: the
+  // payroll it raises is paid out of the same receipts the staffing target
+  // and the loss memory (`affordableStaff`) read, and its prices follow its
+  // costs. No separate factor moves the target.
+  const demandTarget =
+    projected * (1 - p("jobsSalesForecastWeight")) +
+    salesStaff * p("jobsSalesForecastWeight");
+  const target =
+    trading && trading.lossMonths > 0
+      ? affordableStaff(demandTarget, staff, trading)
+      : demandTarget;
+  return { projected, trading, observedStaff, salesStaff, target };
+}
+
+/** Hours before heads: demand short of the staff is split between everyone's hours and their heads, and postings past the target lapse a share a month. */
+function withdrawSurplus(
+  api: CoreAPI,
+  row: EmployerRow,
+  book: BookOf,
+  jobs: ReturnType<typeof currentJobs>,
+  positions: PositionRow[],
+  withdrawable: () => boolean,
+  staff: number,
+  postedBefore: number,
+  { target, trading }: StaffingRead,
+): {
+  hoursFactor: number;
+  effectiveStaff: number;
+  reach: number;
+  carry: number;
+  posted: number;
+} {
+  const c = core(api),
+    p = (key: string) => api.parameter(key);
+  let posted = postedBefore;
+  // Demand that falls short of the staff is split between everyone's hours and their heads, smoothly (see reviewHours).
+  const hoursFactor = reviewHours(
+    api,
+    row,
+    jobs,
+    staff,
+    target,
+    trading?.lossMonths ?? p("zero"),
+  );
+  const effectiveStaff = staff * hoursFactor;
+  const monthlyPayroll = book.annualPayrollMinor / p("macroMonthsPerYear");
+  const cash = c.organizations.get(row.id)!.liquidMinor;
+  // Hiring leans on the cash in reach of a few months of payroll; a gap below staff needs no cash to act on.
+  const reach = cash / (cash + p("jobsCashCoverMonths") * monthlyPayroll || 1);
+  // Staff and postings beyond the target lapse gradually: each position of surplus withdraws a share of a posting a month, the rest carried.
+  const excess = Math.max(
+    0,
+    Math.min(posted, effectiveStaff + posted - target),
+  );
+  let carry =
+    excess > 0
+      ? (row.withdrawCarry ?? 0) + p("jobsWithdrawActedPerMonth") * excess
+      : 0;
+  while (carry >= 1 && withdrawable()) {
+    const position = positions.pop()!;
+    store(api)
+      .table("positions")
+      .put({ ...position, status: "withdrawn" });
+    carry -= positionHeads(position);
+    posted -= positionHeads(position);
+  }
+  if (!positions.length || excess === 0) carry = 0;
+  return { hoursFactor, effectiveStaff, reach, carry, posted };
+}
+
+/** The month's gap in heads and the postings it opens: leavers' roles first, then the role furthest below the mix. */
+function openReplacements(
+  api: CoreAPI,
+  row: EmployerRow,
+  jobs: ReturnType<typeof currentJobs>,
+  positions: PositionRow[],
+  posted: number,
+  { effectiveStaff, reach }: { effectiveStaff: number; reach: number },
+  { target, trading }: StaffingRead,
+): {
+  need: number;
+  gap: number;
+  shrinkAdjustment: number;
+  leavers: NonNullable<EmployerRow["leavers"]>;
+} {
+  const c = core(api),
+    p = (key: string) => api.parameter(key);
+  const gap = target - effectiveStaff - posted;
+  // A firm losing money cannot defer the unaffordable payroll as long as
+  // an ordinary demand adjustment. The same loss memory that supports a
+  // closure moves its response smoothly toward the full staffing gap.
+  const lossPressure =
+    (trading?.lossMonths ?? 0) / (1 + (trading?.lossMonths ?? 0));
+  const adjustment = p("jobsStaffGapActedPerMonth");
+  const shrinkAdjustment = adjustment + (1 - adjustment) * lossPressure;
+  // Replacements for leavers count only while staff is below target; above it, attrition does the shrinking.
+  // A shrink carried from an earlier month is stale once the firm is short of staff: a leaver's job is still owed.
+  const owed = (row.leavers ?? []).reduce((n, l) => n + (l.heads ?? 1), 0);
+  let need =
+    (gap > 0 ? Math.max(row.need, owed) : Math.min(row.need, 0)) +
+    (gap > 0 ? adjustment * gap * reach : shrinkAdjustment * gap);
+  // A new business's first roles come from its template business.
+  const from = jobs.length || !row.templateFromId ? row.id : row.templateFromId;
+  const activeTemplates = from === row.id ? jobs : currentJobs(api, from);
+  const templateEmployer =
+    from === row.id
+      ? row
+      : (store(api).table("employers").get(from) as EmployerRow | undefined);
+  // A live firm does not forget its roles when its last worker leaves.
+  // Retained jobs still supply the schedule and pay for a replacement.
+  const fromJobs = activeTemplates.length
+    ? activeTemplates
+    : Object.values(templateEmployer?.mix ?? row.mix ?? {}).flatMap((role) => {
+        const job = jobById(api, role.templateJobId);
+        return job ? [job] : [];
+      });
+  // With no role to copy, a business can't open positions; its need waits, never past its gap.
+  if (!fromJobs.length && need > 0) need = Math.min(need, Math.max(0, gap));
+  // The roles the staff is made of (cooks and servers alike, counted workers included), and what the employer holds of each now.
+  const mix =
+    row.mix ?? roleMix(fromJobs, fullJobs(api, from), (job) => headsOf(c, job));
+  const have: Record<string, number> = {};
+  for (const job of jobs)
+    have[roleOf(job)] = (have[roleOf(job)] ?? 0) + headsOf(c, job);
+  for (const position of positions)
+    have[position.occupation] =
+      (have[position.occupation] ?? 0) + positionHeads(position);
+  // What a new opening stands for when no leaver's job is being replaced: the employer's counted workers' typical weight.
+  const countedStaff = jobs.filter((job) => !c.jobs.has(job.id));
+  const typical = countedStaff.length
+    ? staffHeads(c, countedStaff) / countedStaff.length
+    : 1;
+  const live = fullJobs(api, from);
+  const copyable = (role: string): JobInput | undefined => {
+    const ofRole = fromJobs.filter((job) => roleOf(job) === role);
+    // A full person's job gives a new position its schedule and payday; a counted job when there is none.
+    const full = ofRole.filter((job) => live.some((row) => row.id === job.id));
+    const pool = full.length ? full : ofRole;
+    if (pool.length)
+      return [...pool].sort((a, b) => a.id.localeCompare(b.id))[
+        (positions.length + Math.floor(need)) % pool.length
+      ];
+    // A role nobody holds now is copied from the job that held it.
+    const id = mix[role]?.templateJobId;
+    return id
+      ? (c.jobs.get(id) ?? residentsRuntime(c)?.jobs.get(id))
+      : undefined;
+  };
+  const leavers = [...(row.leavers ?? [])];
+  // A leaver recorded with no weight stood for one job.
+  const standsFor = (leaver?: { heads?: number }) =>
+    leaver ? (leaver.heads ?? 1) : typical;
+  while (need >= standsFor(leavers[0]) && fromJobs.length) {
+    // A leaver's role is refilled first, as that role; then the role furthest below the mix.
+    const replaces = leavers.shift();
+    const stands = standsFor(replaces);
+    const left = replaces ? jobById(api, replaces.jobId) : undefined;
+    const role =
+      left && copyable(roleOf(left))
+        ? roleOf(left)
+        : rolesByDeficit(mix, have, stands).find((r) => copyable(r));
+    const template = role ? copyable(role) : undefined;
+    if (!template) {
+      if (replaces) leavers.unshift(replaces);
+      break;
+    }
+    have[roleOf(template)] = (have[roleOf(template)] ?? 0) + stands;
+    const id = `position:${row.id}:${api.state.date}:${Math.floor(need)}`;
+    store(api)
+      .table("positions")
+      .put({
+        id,
+        organizationId: row.id,
+        placeId: c.organizations.get(row.id)!.placeId,
+        templateJobId: template.id,
+        title: template.title,
+        occupation: roleOf(template),
+        hourlyMinor: payFor(api, row.id, template),
+        openedAt: api.state.date,
+        status: "open",
+        ...(stands === 1 ? {} : { heads: stands }),
+        reasonKey: replaces
+          ? jobsData.reasons.replacement
+          : jobsData.reasons.opening,
+        ...(replaces
+          ? {
+              replacesJobId: replaces.jobId,
+              replacesPersonId: replaces.personId,
+            }
+          : {}),
+        gap,
+        target,
+      });
+    need -= stands;
+  }
+  return { need, gap, shrinkAdjustment, leavers };
+}
+
+/** A shortfall of postings still owed a cut: the newest postings withdraw, then the staff is laid off, worst-placed first. */
+function shrinkStaff(
+  api: CoreAPI,
+  row: EmployerRow,
+  book: BookOf,
+  positions: PositionRow[],
+  withdrawable: () => boolean,
+  needBefore: number,
+  shrinkAdjustment: number,
+  { target, projected, observedStaff, salesStaff, trading }: StaffingRead,
+): { need: number; jobChangeIds: string[] } {
+  let need = needBefore;
+  const jobChangeIds: string[] = [];
+  for (;;) {
+    if (withdrawable()) {
+      const position = positions[positions.length - 1]!;
+      if (need > -positionHeads(position)) break;
+      positions.pop();
       store(api)
         .table("positions")
         .put({ ...position, status: "withdrawn" });
-      carry -= positionHeads(position);
-      posted -= positionHeads(position);
+      need += positionHeads(position);
+      continue;
     }
-    if (!positions.length || excess === 0) carry = 0;
-    const gap = target - effectiveStaff - posted;
-    // A firm losing money cannot defer the unaffordable payroll as long as
-    // an ordinary demand adjustment. The same loss memory that supports a
-    // closure moves its response smoothly toward the full staffing gap.
-    const lossPressure =
-      (trading?.lossMonths ?? 0) / (1 + (trading?.lossMonths ?? 0));
-    const adjustment = p("jobsStaffGapActedPerMonth");
-    const shrinkAdjustment = adjustment + (1 - adjustment) * lossPressure;
-    // Replacements for leavers count only while staff is below target; above it, attrition does the shrinking.
-    // A shrink carried from an earlier month is stale once the firm is short of staff: a leaver's job is still owed.
-    const owed = (row.leavers ?? []).reduce((n, l) => n + (l.heads ?? 1), 0);
-    let need =
-      (gap > 0 ? Math.max(row.need, owed) : Math.min(row.need, 0)) +
-      (gap > 0 ? adjustment * gap * reach : shrinkAdjustment * gap);
-    // A new business's first roles come from its template business.
-    const from =
-      jobs.length || !row.templateFromId ? row.id : row.templateFromId;
-    const activeTemplates = from === row.id ? jobs : currentJobs(api, from);
-    const templateEmployer =
-      from === row.id
-        ? row
-        : (store(api).table("employers").get(from) as EmployerRow | undefined);
-    // A live firm does not forget its roles when its last worker leaves.
-    // Retained jobs still supply the schedule and pay for a replacement.
-    const fromJobs = activeTemplates.length
-      ? activeTemplates
-      : Object.values(templateEmployer?.mix ?? row.mix ?? {}).flatMap(
-          (role) => {
-            const job = jobById(api, role.templateJobId);
-            return job ? [job] : [];
-          },
-        );
-    // With no role to copy, a business can't open positions; its need waits, never past its gap.
-    if (!fromJobs.length && need > 0) need = Math.min(need, Math.max(0, gap));
-    // The roles the staff is made of (cooks and servers alike, counted workers included), and what the employer holds of each now.
-    const mix =
-      row.mix ??
-      roleMix(fromJobs, fullJobs(api, from), (job) => headsOf(c, job));
-    const have: Record<string, number> = {};
-    for (const job of jobs)
-      have[roleOf(job)] = (have[roleOf(job)] ?? 0) + headsOf(c, job);
-    for (const position of positions)
-      have[position.occupation] =
-        (have[position.occupation] ?? 0) + positionHeads(position);
-    // What a new opening stands for when no leaver's job is being replaced: the employer's counted workers' typical weight.
-    const countedStaff = jobs.filter((job) => !c.jobs.has(job.id));
-    const typical = countedStaff.length
-      ? staffHeads(c, countedStaff) / countedStaff.length
-      : 1;
-    const live = fullJobs(api, from);
-    const copyable = (role: string): JobInput | undefined => {
-      const ofRole = fromJobs.filter((job) => roleOf(job) === role);
-      // A full person's job gives a new position its schedule and payday; a counted job when there is none.
-      const full = ofRole.filter((job) =>
-        live.some((row) => row.id === job.id),
-      );
-      const pool = full.length ? full : ofRole;
-      if (pool.length)
-        return [...pool].sort((a, b) => a.id.localeCompare(b.id))[
-          (positions.length + Math.floor(need)) % pool.length
-        ];
-      // A role nobody holds now is copied from the job that held it.
-      const id = mix[role]?.templateJobId;
-      return id
-        ? (c.jobs.get(id) ?? residentsRuntime(c)?.jobs.get(id))
-        : undefined;
-    };
-    const leavers = [...(row.leavers ?? [])];
-    // A leaver recorded with no weight stood for one job.
-    const standsFor = (leaver?: { heads?: number }) =>
-      leaver ? (leaver.heads ?? 1) : typical;
-    while (need >= standsFor(leavers[0]) && fromJobs.length) {
-      // A leaver's role is refilled first, as that role; then the role furthest below the mix.
-      const replaces = leavers.shift();
-      const stands = standsFor(replaces);
-      const left = replaces ? jobById(api, replaces.jobId) : undefined;
-      const role =
-        left && copyable(roleOf(left))
-          ? roleOf(left)
-          : rolesByDeficit(mix, have, stands).find((r) => copyable(r));
-      const template = role ? copyable(role) : undefined;
-      if (!template) {
-        if (replaces) leavers.unshift(replaces);
-        break;
-      }
-      have[roleOf(template)] = (have[roleOf(template)] ?? 0) + stands;
-      const id = `position:${row.id}:${api.state.date}:${Math.floor(need)}`;
-      store(api)
-        .table("positions")
-        .put({
-          id,
-          organizationId: row.id,
-          placeId: c.organizations.get(row.id)!.placeId,
-          templateJobId: template.id,
-          title: template.title,
-          occupation: roleOf(template),
-          hourlyMinor: payFor(api, row.id, template),
-          openedAt: api.state.date,
-          status: "open",
-          ...(stands === 1 ? {} : { heads: stands }),
-          reasonKey: replaces
-            ? jobsData.reasons.replacement
-            : jobsData.reasons.opening,
-          ...(replaces
-            ? {
-                replacesJobId: replaces.jobId,
-                replacesPersonId: replaces.personId,
-              }
-            : {}),
-          gap,
-          target,
-        });
-      need -= stands;
-    }
-    const jobChangeIds: string[] = [];
-    for (;;) {
-      if (withdrawable()) {
-        const position = positions[positions.length - 1]!;
-        if (need > -positionHeads(position)) break;
-        positions.pop();
-        store(api)
-          .table("positions")
-          .put({ ...position, status: "withdrawn" });
-        need += positionHeads(position);
-        continue;
-      }
-      if (need > -1) break;
-      const staff = currentJobs(api, row.id);
-      if (!staff.length) break;
-      const laid = layOff(
-        api,
-        row.id,
-        staff,
-        -need,
-        {
-          target,
-          projected,
-          observedStaff,
-          salesStaff,
-          shrinkAdjustment,
-          demand: book.annualDemandMinor,
-          capacity: book.capacityMinor,
-          ...(trading
-            ? {
-                salesMinor: trading.salesMinor,
-                payrollMinor: trading.payrollMinor,
-                costsMinor: trading.costsMinor,
-                complianceMinor: trading.complianceMinor,
-                lossMonths: trading.lossMonths,
-              }
-            : {}),
-        },
-        trading?.id,
-      );
-      // The next worker to go stands for more jobs than the staff is over by,
-      // or worked today already: wait for the next review.
-      if (laid === "over" || laid === undefined) break;
-      if (laid?.id) jobChangeIds.push(laid.id);
-      need += laid?.heads ?? 1;
-    }
-    if (jobChangeIds.length) {
-      // The employer's staffing announcement goes to the existing press wire;
-      // reporters decide whether to cover it. Private claims are not published.
-      const owner = ownerOf(api, row.id);
-      api.emit({
-        id: `event:business.staff-reduced:${row.id}:${c.date}`,
-        date: c.date,
-        kind: "business.staff-reduced",
-        personIds: owner && c.people.has(owner) ? [owner] : [],
-        placeId: c.organizations.get(row.id)!.placeId,
-        topic: row.id,
-        publicRecord: true,
-        facts: {
-          organizationId: row.id,
-          jobChangeIds: JSON.stringify(jobChangeIds),
-          jobsLost: String(jobChangeIds.length),
-          projectedStaff: String(projected),
-          targetStaff: String(target),
-          // The staff the business has after the cut, from its own jobs: what a story says still work there.
-          staffAfter: String(staffHeads(c, currentJobs(api, row.id))),
-          ...(trading
-            ? {
-                tradingId: trading.id,
-                salesMinor: String(trading.salesMinor),
-                costsMinor: String(trading.costsMinor),
-                lossMonths: String(trading.lossMonths),
-              }
-            : {}),
-        },
-        source: source(
-          api,
-          "The employer's staffing decision and completed trading month.",
-        ),
-      });
-    }
-    // A new business is hiring while its opening postings stand; its first hire, or the postings lapsing, ends it.
-    const { hiring, ...kept } = row;
-    const stillHiring =
-      hiring && !(staff > 0) && (!row.staffing || positions.length > 0);
-    // Leavers not refilled this month wait while staff is below target; above it, attrition does the shrinking.
-    store(api)
-      .table("employers")
-      .put({
-        ...kept,
-        ...(stillHiring ? { hiring: true as const } : {}),
-        need,
+    if (need > -1) break;
+    const staff = currentJobs(api, row.id);
+    if (!staff.length) break;
+    const laid = layOff(
+      api,
+      row.id,
+      staff,
+      -need,
+      {
+        target,
+        projected,
+        observedStaff,
         salesStaff,
-        hoursFactor,
-        staffing: {
-          staff: effectiveStaff,
-          target,
-          projected,
-          observedStaff,
-          at: c.date,
-        },
-        withdrawCarry: carry,
-        leavers: gap > 0 ? leavers : [],
-      });
+        shrinkAdjustment,
+        demand: book.annualDemandMinor,
+        capacity: book.capacityMinor,
+        ...(trading
+          ? {
+              salesMinor: trading.salesMinor,
+              payrollMinor: trading.payrollMinor,
+              costsMinor: trading.costsMinor,
+              complianceMinor: trading.complianceMinor,
+              lossMonths: trading.lossMonths,
+            }
+          : {}),
+      },
+      trading?.id,
+    );
+    // The next worker to go stands for more jobs than the staff is over by,
+    // or worked today already: wait for the next review.
+    if (laid === "over" || laid === undefined) break;
+    if (laid?.id) jobChangeIds.push(laid.id);
+    need += laid?.heads ?? 1;
   }
+  return { need, jobChangeIds };
+}
+
+/** The employer's staffing announcement goes to the press wire; reporters decide whether to cover it. */
+function announceStaffReduced(
+  api: CoreAPI,
+  row: EmployerRow,
+  jobChangeIds: readonly string[],
+  { projected, target, trading }: StaffingRead,
+): void {
+  const c = core(api);
+  if (jobChangeIds.length) {
+    // The employer's staffing announcement goes to the existing press wire;
+    // reporters decide whether to cover it. Private claims are not published.
+    const owner = ownerOf(api, row.id);
+    api.emit({
+      id: `event:business.staff-reduced:${row.id}:${c.date}`,
+      date: c.date,
+      kind: "business.staff-reduced",
+      personIds: owner && c.people.has(owner) ? [owner] : [],
+      placeId: c.organizations.get(row.id)!.placeId,
+      topic: row.id,
+      publicRecord: true,
+      facts: {
+        organizationId: row.id,
+        jobChangeIds: JSON.stringify(jobChangeIds),
+        jobsLost: String(jobChangeIds.length),
+        projectedStaff: String(projected),
+        targetStaff: String(target),
+        // The staff the business has after the cut, from its own jobs: what a story says still work there.
+        staffAfter: String(staffHeads(c, currentJobs(api, row.id))),
+        ...(trading
+          ? {
+              tradingId: trading.id,
+              salesMinor: String(trading.salesMinor),
+              costsMinor: String(trading.costsMinor),
+              lossMonths: String(trading.lossMonths),
+            }
+          : {}),
+      },
+      source: source(
+        api,
+        "The employer's staffing decision and completed trading month.",
+      ),
+    });
+  }
+}
+
+/** What the review leaves on the employer's row: its staffing reading, what it still needs, the hours factor and the leavers it did not refill. */
+function saveEmployerReview(
+  api: CoreAPI,
+  row: EmployerRow,
+  positions: readonly PositionRow[],
+  review: {
+    staff: number;
+    need: number;
+    salesStaff: number;
+    hoursFactor: number;
+    effectiveStaff: number;
+    target: number;
+    projected: number;
+    observedStaff: number;
+    carry: number;
+    gap: number;
+    leavers: NonNullable<EmployerRow["leavers"]>;
+  },
+): void {
+  const c = core(api);
+  const {
+    staff,
+    need,
+    salesStaff,
+    hoursFactor,
+    effectiveStaff,
+    target,
+    projected,
+    observedStaff,
+    carry,
+    gap,
+    leavers,
+  } = review;
+  // A new business is hiring while its opening postings stand; its first hire, or the postings lapsing, ends it.
+  const { hiring, ...kept } = row;
+  const stillHiring =
+    hiring && !(staff > 0) && (!row.staffing || positions.length > 0);
+  // Leavers not refilled this month wait while staff is below target; above it, attrition does the shrinking.
+  store(api)
+    .table("employers")
+    .put({
+      ...kept,
+      ...(stillHiring ? { hiring: true as const } : {}),
+      need,
+      salesStaff,
+      hoursFactor,
+      staffing: {
+        staff: effectiveStaff,
+        target,
+        projected,
+        observedStaff,
+        at: c.date,
+      },
+      withdrawCarry: carry,
+      leavers: gap > 0 ? leavers : [],
+    });
 }
 
 /** What an employer's last staffing review read, in jobs: who works there (hours-weighted), what its demand needs, and the two demand readings that make the target. */
@@ -2566,7 +2451,12 @@ function reviewRegionalFinds(api: CoreAPI): void {
         : undefined;
       const pull =
         (seeker.regionalPull ?? p("zero")) +
-        findPerQuarter(api, at.meanOverNow, lean, age) * month;
+        findPerQuarter(api, at.meanOverNow, lean, age) *
+          month *
+          // A household a few days from the rent searches up to twice as hard as one with a year of money behind it (its need as a share of the most need can be): the same need the apply and look choices read, so spells differ by person (a long tail and a quick find) instead of every search ending the same month.
+          (p("one") +
+            Math.max(p("zero"), unemployedNeed(api, seeker.personId)) /
+              p("jobsUnemployedNeedWeight"));
       if (pull >= p("one")) {
         // Progress at one: an opening near them is theirs to win in the weekly matching; with none, the job is a regional one.
         // A month of weekly matching is theirs; if it did not hire them, the job is a regional one.
@@ -2574,7 +2464,13 @@ function reviewRegionalFinds(api: CoreAPI): void {
           store(api)
             .table(table)
             .put({ ...seeker, regionalPull: pull, localTried: true } as never);
-        else found.push(seeker);
+        else {
+          // The pull built so far is theirs even if no regional job takes them this month.
+          store(api)
+            .table(table)
+            .put({ ...seeker, regionalPull: pull } as never);
+          found.push(seeker);
+        }
       } else
         store(api)
           .table(table)
@@ -3405,7 +3301,7 @@ export function reviewJobless(api: CoreAPI, opening = false): void {
           api,
           person.id,
           false,
-          jobsData.reasons.startedLooking,
+          opening ? OPENING_UNEMPLOYED : jobsData.reasons.startedLooking,
           lastPay(api, person.id),
           opening ? openingProgress(c, person.id) : undefined,
         ),
@@ -3601,15 +3497,35 @@ function vacancyDays(api: CoreAPI, position: PositionRow): number {
 
 /** Seekers apply; employers offer their best-placed applicant; applicants accept or decline. */
 function runWeek(api: CoreAPI): void {
-  const c = core(api),
-    p = (key: string) => api.parameter(key);
+  const c = core(api);
   // A position held for the player's answer is no one else's this week.
   const positions = fillableOpenings(api);
   if (!positions.length) return;
-  const byPlace = new Map<string, PositionRow[]>();
-  for (const row of positions)
-    byPlace.set(row.placeId, [...(byPlace.get(row.placeId) ?? []), row]);
-  // The player's applications stand while their opening does: one for a filled or withdrawn opening is dropped.
+  dropStalePlayerApplications(api);
+  const { applications, counted } = collectApplications(api, positions);
+  const countedExperience = countedExperienceOf(api, counted);
+  // Each seeker's fit for an occupation, worked out once a week.
+  const fits = new Map<string, number>();
+  for (const position of positions) {
+    // A full person can take only a role whose schedule is on record.
+    const fullRole = roleTemplate(c, position) !== undefined;
+    const applicants = applications
+      .get(position.id)
+      ?.filter((row) => fullRole || isCounted(api, row.personId));
+    if (!applicants?.length) continue;
+    hireForPosition(
+      api,
+      position,
+      applicants,
+      fits,
+      countedExperience,
+      applications,
+    );
+  }
+}
+
+/** The player's applications stand while their opening does: one for a filled or withdrawn opening is dropped. */
+function dropStalePlayerApplications(api: CoreAPI): void {
   const applied = store(api).table("playerApplications");
   for (const row of applied.rows()) {
     const held = store(api)
@@ -3617,6 +3533,18 @@ function runWeek(api: CoreAPI): void {
       .get(row.id as string) as PositionRow | undefined;
     if (held?.status !== "open") applied.remove(row.id as string);
   }
+}
+
+/** Every seeker, the player and every counted seeker weigh the openings near them and apply; the week's applications by position. */
+function collectApplications(
+  api: CoreAPI,
+  positions: readonly PositionRow[],
+): { applications: Map<string, SeekerRow[]>; counted: SeekerRow[] } {
+  const c = core(api),
+    p = (key: string) => api.parameter(key);
+  const byPlace = new Map<string, PositionRow[]>();
+  for (const row of positions)
+    byPlace.set(row.placeId, [...(byPlace.get(row.placeId) ?? []), row]);
   const applications = new Map<string, SeekerRow[]>();
   const apply = (positionId: string, seeker: SeekerRow) => {
     if (outOfCivilianWork(api, seeker.personId)) return;
@@ -3707,8 +3635,16 @@ function runWeek(api: CoreAPI): void {
     const nearby = byPlace.get(seeker.placeId);
     if (nearby && findingReady(seeker)) consider(seeker, nearby);
   }
-  // Counted applicants retain their work history. Read it once for this
-  // matching round, including jobs hired and ended during play.
+  return { applications, counted };
+}
+
+/** Counted applicants retain their work history, read once for this matching round. */
+function countedExperienceOf(
+  api: CoreAPI,
+  counted: readonly SeekerRow[],
+): Map<string, number> {
+  const c = core(api),
+    p = (key: string) => api.parameter(key);
   const countedExperience = new Map<string, number>();
   const rt = residentsRuntime(c);
   if (rt && counted.length) {
@@ -3728,226 +3664,209 @@ function runWeek(api: CoreAPI): void {
       countedExperience.set(key, (countedExperience.get(key) ?? 0) + years);
     }
   }
-  // Each seeker's fit for an occupation, worked out once a week.
-  const fits = new Map<string, number>();
-  for (const position of positions) {
-    // A full person can take only a role whose schedule is on record.
-    const fullRole = roleTemplate(c, position) !== undefined;
-    const applicants = applications
-      .get(position.id)
-      ?.filter((row) => fullRole || isCounted(api, row.personId));
-    if (!applicants?.length) continue;
-    const fit = (seeker: SeekerRow) => {
-      const key = `${seeker.personId}|${position.occupation}`;
-      let value = fits.get(key);
-      if (value === undefined)
-        fits.set(
-          key,
-          (value =
-            p("jobsFitExperienceWeight") *
-              (isCounted(api, seeker.personId)
-                ? (countedExperience.get(key) ?? 0)
-                : experienceYears(api, seeker.personId, position.occupation)) +
-            howTheyWork(api, seeker.personId) +
-            // An official's word for them counts as one more reason, and
-            // fades the longer ago it was given.
-            p("jobsFitReferralWeight") *
-              referralStanding(api, seeker.personId)),
+  return countedExperience;
+}
+
+/** One opening's week: its applicants ranked by fit, offered the job in order until one takes it. */
+function hireForPosition(
+  api: CoreAPI,
+  position: PositionRow,
+  applicants: readonly SeekerRow[],
+  fits: Map<string, number>,
+  countedExperience: ReadonlyMap<string, number>,
+  applications: Map<string, SeekerRow[]>,
+): void {
+  const c = core(api),
+    p = (key: string) => api.parameter(key);
+  const fit = (seeker: SeekerRow) => {
+    const key = `${seeker.personId}|${position.occupation}`;
+    let value = fits.get(key);
+    if (value === undefined)
+      fits.set(
+        key,
+        (value =
+          p("jobsFitExperienceWeight") *
+            (isCounted(api, seeker.personId)
+              ? (countedExperience.get(key) ?? 0)
+              : experienceYears(api, seeker.personId, position.occupation)) +
+          howTheyWork(api, seeker.personId) +
+          // An official's word for them counts as one more reason, and
+          // fades the longer ago it was given.
+          p("jobsFitReferralWeight") * referralStanding(api, seeker.personId)),
+      );
+    return value;
+  };
+  // Where no law bars it, a small employer weighs an older applicant down;
+  // a ban in the town takes that off, and the pick is made on fit alone.
+  const bias = ageBiasAt(
+    api,
+    position.placeId,
+    staffHeads(c, currentJobs(api, position.organizationId)),
+  );
+  const birthOf = (personId: string) =>
+    c.people.get(personId)?.birthDate ?? residentFacts(c, personId)?.birthDate;
+  // A public employer that may ask about a criminal record weighs an applicant
+  // with a conviction down; a ban-the-box law in the town takes that off.
+  const recordBias = recordBiasAt(
+    api,
+    position.organizationId,
+    position.placeId,
+  );
+  const weighed = (seeker: SeekerRow, penalized: boolean) => {
+    const born = penalized && bias ? birthOf(seeker.personId) : undefined;
+    return (
+      fit(seeker) -
+      (born && bias ? bias.penaltyOf(born) : 0) -
+      (recordBias && !recordBias.ban
+        ? recordBias.penaltyOf(seeker.personId)
+        : 0)
+    );
+  };
+  // Under a ban-the-box law: who the penalty would have chosen, to tell whether the ban changed the hire.
+  const unbanned = (seeker: SeekerRow) =>
+    weighed(seeker, !bias?.ban) -
+    (recordBias?.ban ? recordBias.penaltyOf(seeker.personId) : 0);
+  const pick = (pool: readonly SeekerRow[], penalized: boolean) => {
+    let top = pool[0]!;
+    for (const row of pool) {
+      const gap = weighed(row, penalized) - weighed(top, penalized);
+      if (gap > 0 || (gap === 0 && row.id.localeCompare(top.id) < 0)) top = row;
+    }
+    return top;
+  };
+  // An opening that stands for several jobs stays open after a hire; one who already held a job of it is not offered it again.
+  // A declined offer leaves the opening available to the next applicant.
+  let pool = applicants.filter(
+    (row) => !c.jobs.has(`job:${position.id}:${row.personId}`),
+  );
+  // Nothing the loop below does (an offer, a decline, a placement that
+  // fails) changes a remaining applicant's fit, kept in `fits`, or their
+  // birth date, so each is weighed once and the employer works down the
+  // ranking, picking whom the scan would. Where no ranking stands
+  // (`rankedOrder`), the scan picks; bookkeeping runs it beside the
+  // ranking and throws on any difference.
+  // A public opening's ranking is kept by record: each applicant's place and weight, and whether a conviction is on their record, so the law's reach reads in the order itself.
+  if (recordBias)
+    recordRanking(
+      api,
+      recordBias,
+      position.id,
+      pool.map((row) => ({
+        personId: row.personId,
+        weight: weighed(row, !bias?.ban),
+      })),
+    );
+  const order = rankedOrder(pool, (row) => weighed(row, !bias?.ban));
+  const penalizedOrder =
+    order && bias?.ban
+      ? rankedOrder(pool, (row) => weighed(row, true))
+      : undefined;
+  const ranked = order && (!bias?.ban || penalizedOrder) ? pool : undefined;
+  const taken = new Uint8Array(ranked?.length ?? 0);
+  const top = order && ranked && walkRanking(order, taken);
+  const topPenalized = penalizedOrder && walkRanking(penalizedOrder, taken);
+  const scanning = !ranked || bookkeeping();
+  let left = ranked?.length ?? 0;
+  while (ranked ? left : pool.length) {
+    const at = top ? top() : -1;
+    const best = ranked ? ranked[at]! : pick(pool, !bias?.ban);
+    // Under the ban: would the penalty have chosen someone else?
+    const overruled =
+      !!bias?.ban &&
+      (ranked ? ranked[topPenalized!()]! : pick(pool, true)).id !== best.id;
+    if (ranked) {
+      taken[at] = 1;
+      left--;
+    }
+    if (scanning) {
+      if (
+        ranked &&
+        (pick(pool, !bias?.ban) !== best ||
+          (!!bias?.ban && pick(pool, true).id !== best.id) !== overruled)
+      )
+        throw new Error(
+          `Hiring for ${position.id}: the ranking picked ${best.id}, the scan another.`,
         );
-      return value;
-    };
-    // Where no law bars it, a small employer weighs an older applicant down;
-    // a ban in the town takes that off, and the pick is made on fit alone.
-    const bias = ageBiasAt(
-      api,
-      position.placeId,
-      staffHeads(c, currentJobs(api, position.organizationId)),
-    );
-    const birthOf = (personId: string) =>
-      c.people.get(personId)?.birthDate ??
-      residentFacts(c, personId)?.birthDate;
-    // A public employer that may ask about a criminal record weighs an applicant
-    // with a conviction down; a ban-the-box law in the town takes that off.
-    const recordBias = recordBiasAt(
-      api,
-      position.organizationId,
-      position.placeId,
-    );
-    const weighed = (seeker: SeekerRow, penalized: boolean) => {
-      const born = penalized && bias ? birthOf(seeker.personId) : undefined;
-      return (
-        fit(seeker) -
-        (born && bias ? bias.penaltyOf(born) : 0) -
-        (recordBias && !recordBias.ban
-          ? recordBias.penaltyOf(seeker.personId)
-          : 0)
-      );
-    };
-    // Under a ban-the-box law: who the penalty would have chosen, to tell whether the ban changed the hire.
-    const unbanned = (seeker: SeekerRow) =>
-      weighed(seeker, !bias?.ban) -
-      (recordBias?.ban ? recordBias.penaltyOf(seeker.personId) : 0);
-    const pick = (pool: readonly SeekerRow[], penalized: boolean) => {
-      let top = pool[0]!;
-      for (const row of pool) {
-        const gap = weighed(row, penalized) - weighed(top, penalized);
-        if (gap > 0 || (gap === 0 && row.id.localeCompare(top.id) < 0))
-          top = row;
-      }
-      return top;
-    };
-    // An opening that stands for several jobs stays open after a hire; one who already held a job of it is not offered it again.
-    // A declined offer leaves the opening available to the next applicant.
-    let pool = applicants.filter(
-      (row) => !c.jobs.has(`job:${position.id}:${row.personId}`),
-    );
-    // Nothing the loop below does (an offer, a decline, a placement that
-    // fails) changes a remaining applicant's fit, kept in `fits`, or their
-    // birth date, so each is weighed once and the employer works down the
-    // ranking, picking whom the scan would. Where no ranking stands
-    // (`rankedOrder`), the scan picks; bookkeeping runs it beside the
-    // ranking and throws on any difference.
-    // A public opening's ranking is kept by record: each applicant's place and weight, and whether a conviction is on their record, so the law's reach reads in the order itself.
-    if (recordBias)
-      recordRanking(
-        api,
-        recordBias,
-        position.id,
-        pool.map((row) => ({
-          personId: row.personId,
-          weight: weighed(row, !bias?.ban),
-        })),
-      );
-    const order = rankedOrder(pool, (row) => weighed(row, !bias?.ban));
-    const penalizedOrder =
-      order && bias?.ban
-        ? rankedOrder(pool, (row) => weighed(row, true))
+      pool = pool.filter((row) => row !== best);
+      if (ranked && pool.length !== left)
+        throw new Error(
+          `Hiring for ${position.id}: the ranking holds ${left} applicants, the scan ${pool.length}.`,
+        );
+    }
+    let placed = false;
+    if (isCounted(api, best.personId)) {
+      // A counted seeker answers the offer by the same reasons a full person
+      // weighs, every trait included.
+      const person = {
+        id: best.personId,
+        traits: traitsOf(api, best.personId),
+      };
+      // An employed worker measures the offer against the job they hold now, and moving costs something.
+      const current = best.employed
+        ? countedJobOfPerson(c, best.personId)?.hourlyMinor
         : undefined;
-    const ranked = order && (!bias?.ban || penalizedOrder) ? pool : undefined;
-    const taken = new Uint8Array(ranked?.length ?? 0);
-    const top = order && ranked && walkRanking(order, taken);
-    const topPenalized = penalizedOrder && walkRanking(penalizedOrder, taken);
-    const scanning = !ranked || bookkeeping();
-    let left = ranked?.length ?? 0;
-    while (ranked ? left : pool.length) {
-      const at = top ? top() : -1;
-      const best = ranked ? ranked[at]! : pick(pool, !bias?.ban);
-      // Under the ban: would the penalty have chosen someone else?
-      const overruled =
-        !!bias?.ban &&
-        (ranked ? ranked[topPenalized!()]! : pick(pool, true)).id !== best.id;
-      if (ranked) {
-        taken[at] = 1;
-        left--;
-      }
-      if (scanning) {
-        if (
-          ranked &&
-          (pick(pool, !bias?.ban) !== best ||
-            (!!bias?.ban && pick(pool, true).id !== best.id) !== overruled)
-        )
-          throw new Error(
-            `Hiring for ${position.id}: the ranking picked ${best.id}, the scan another.`,
-          );
-        pool = pool.filter((row) => row !== best);
-        if (ranked && pool.length !== left)
-          throw new Error(
-            `Hiring for ${position.id}: the ranking holds ${left} applicants, the scan ${pool.length}.`,
-          );
-      }
-      let placed = false;
-      if (isCounted(api, best.personId)) {
-        // A counted seeker answers the offer by the same reasons a full person
-        // weighs, every trait included.
-        const person = {
-          id: best.personId,
-          traits: traitsOf(api, best.personId),
-        };
-        // An employed worker measures the offer against the job they hold now, and moving costs something.
-        const current = best.employed
-          ? countedJobOfPerson(c, best.personId)?.hourlyMinor
-          : undefined;
-        const reference = current ?? best.referenceHourlyMinor;
-        const accepts = leanedByKinds(
-          c,
-          person,
-          "jobs.counted-accept",
-          jobsData.actions.accept.actKinds,
-          jobsData.actions.decline.actKinds,
-          acceptScore(p, position.hourlyMinor, reference, best.employed),
-        );
-        placed = accepts && hireCounted(api, position, best, fit(best));
-      } else if (controlled(c, best.personId)) {
-        // A past decline or lapse is an answer, not a permanent hold, but the
-        // employer asks again only with something changed since.
-        if (
-          store(api)
-            .table("offers")
-            .get(`job-offer:${position.id}:${best.personId}`) ||
-          !offerChanged(api, position, best.personId)
-        )
-          continue;
-        offerToPlayer(api, position, best.personId, fit(best));
-        placed = true;
-      } else {
-        const held = best.employed
-          ? c.jobs.get(c.people.get(best.personId)?.jobId ?? "")
-          : undefined;
-        const reference = held?.hourlyMinor ?? best.referenceHourlyMinor;
-        const answer = chooseAct(c, best.personId, [
-          offer("decline", position.id, {}),
-          offer("accept", position.id, {
-            baseline: p("jobsAcceptBaseline"),
-            switchCost: best.employed ? p("jobsSwitchCost") : 0,
-            pay:
-              p("jobsApplyPayWeight") *
-              (reference > 0 ? position.hourlyMinor / reference - 1 : 0),
-            needWork: best.employed ? 0 : p("jobsUnemployedNeedWeight"),
-          }),
-        ]);
-        if (answer.selected!.definition.id !== jobsData.actions.accept.id)
-          continue;
-        hire(api, position, best, fit(best));
-        placed =
-          c.people.get(best.personId)?.jobId ===
-          `job:${position.id}:${best.personId}`;
-      }
-      if (!placed) continue;
-      if (recordBias?.ban && recordBias.hasRecord(best.personId)) {
-        // Would the penalty have chosen someone else among those still in the pool?
-        const rivals = applicants.filter(
-          (row) =>
-            row !== best && !c.jobs.has(`job:${position.id}:${row.personId}`),
-        );
-        if (
-          rivals.some((row) => unbanned(row) > unbanned(best)) &&
-          !isCounted(api, best.personId)
-        )
-          recordHiredWithRecordUnderBan(
-            api,
-            recordBias,
-            {
-              personId: best.personId,
-              organizationId: position.organizationId,
-            },
-            Math.round(
-              position.hourlyMinor *
-                ((
-                  c.jobs.get(position.templateJobId) ??
-                  residentsRuntime(c)?.jobs.get(position.templateJobId)
-                )?.hoursDaily ?? 0) *
-                p("jobsDaysPerYear"),
-            ),
-          );
-      }
-      if (overruled && bias)
-        recordHiredUnderBan(
+      const reference = current ?? best.referenceHourlyMinor;
+      const accepts = leanedByKinds(
+        c,
+        person,
+        "jobs.counted-accept",
+        jobsData.actions.accept.actKinds,
+        jobsData.actions.decline.actKinds,
+        acceptScore(p, position.hourlyMinor, reference, best.employed),
+      );
+      placed = accepts && hireCounted(api, position, best, fit(best));
+    } else if (controlled(c, best.personId)) {
+      // A past decline or lapse is an answer, not a permanent hold, but the
+      // employer asks again only with something changed since.
+      if (
+        store(api)
+          .table("offers")
+          .get(`job-offer:${position.id}:${best.personId}`) ||
+        !offerChanged(api, position, best.personId)
+      )
+        continue;
+      offerToPlayer(api, position, best.personId, fit(best));
+      placed = true;
+    } else {
+      const held = best.employed
+        ? c.jobs.get(c.people.get(best.personId)?.jobId ?? "")
+        : undefined;
+      const reference = held?.hourlyMinor ?? best.referenceHourlyMinor;
+      const answer = chooseAct(c, best.personId, [
+        offer("decline", position.id, {}),
+        offer("accept", position.id, {
+          baseline: p("jobsAcceptBaseline"),
+          switchCost: best.employed ? p("jobsSwitchCost") : 0,
+          pay:
+            p("jobsApplyPayWeight") *
+            (reference > 0 ? position.hourlyMinor / reference - 1 : 0),
+          needWork: best.employed ? 0 : p("jobsUnemployedNeedWeight"),
+        }),
+      ]);
+      if (answer.selected!.definition.id !== jobsData.actions.accept.id)
+        continue;
+      hire(api, position, best, fit(best));
+      placed =
+        c.people.get(best.personId)?.jobId ===
+        `job:${position.id}:${best.personId}`;
+    }
+    if (!placed) continue;
+    if (recordBias?.ban && recordBias.hasRecord(best.personId)) {
+      // Would the penalty have chosen someone else among those still in the pool?
+      const rivals = applicants.filter(
+        (row) =>
+          row !== best && !c.jobs.has(`job:${position.id}:${row.personId}`),
+      );
+      if (
+        rivals.some((row) => unbanned(row) > unbanned(best)) &&
+        !isCounted(api, best.personId)
+      )
+        recordHiredWithRecordUnderBan(
           api,
-          bias,
+          recordBias,
           {
             personId: best.personId,
-            counted: isCounted(api, best.personId),
-            heads: positionHeads(position),
+            organizationId: position.organizationId,
           },
           Math.round(
             position.hourlyMinor *
@@ -3958,11 +3877,29 @@ function runWeek(api: CoreAPI): void {
               p("jobsDaysPerYear"),
           ),
         );
-      for (const row of applications.values())
-        for (let i = row.length - 1; i >= 0; i--)
-          if (row[i]!.personId === best.personId) row.splice(i, 1);
-      break;
     }
+    if (overruled && bias)
+      recordHiredUnderBan(
+        api,
+        bias,
+        {
+          personId: best.personId,
+          counted: isCounted(api, best.personId),
+          heads: positionHeads(position),
+        },
+        Math.round(
+          position.hourlyMinor *
+            ((
+              c.jobs.get(position.templateJobId) ??
+              residentsRuntime(c)?.jobs.get(position.templateJobId)
+            )?.hoursDaily ?? 0) *
+            p("jobsDaysPerYear"),
+        ),
+      );
+    for (const row of applications.values())
+      for (let i = row.length - 1; i >= 0; i--)
+        if (row[i]!.personId === best.personId) row.splice(i, 1);
+    break;
   }
 }
 
@@ -4116,9 +4053,14 @@ export function schoolingOn(
         : "some-college"
       : "no-college";
   }
+  // The education record they were built with, through the one history
+  // reader; someone still counted has none, and reads their profile.
   return (
-    (person.pastFacts?.find((row) => row.kind === PROFILE_FACT_KINDS.education)
-      ?.facts?.level as string | undefined) ??
+    (historyOf(
+      c,
+      { person: personId as PersonId },
+      { kinds: [PROFILE_FACT_KINDS.education], from: "built" },
+    )[0]?.facts?.level as string | undefined) ??
     profileFor(person, c.seed, makeIsoDate(date))?.education
   );
 }
@@ -4661,8 +4603,8 @@ export function reviewCountedEntry(api: CoreAPI, opening = false): void {
     // People in custody or in the armed forces seek no civilian work.
     if (outsideLaborForce(h.quarters)) continue;
     let days: number | undefined;
-    // The household's out-of-town workers hold jobs (the opening's rule,
-    // `openCountedSeekers`): those members are not jobless, so they neither
+    // The household's out-of-town workers hold jobs (the same rule at the
+    // opening and after it): those members are not jobless, so they neither
     // wait nor look. A member in regional work is one of those workers by
     // name; the rest of the household's workers are its first free members.
     const members = counted.countedMembers(h);
@@ -4733,7 +4675,9 @@ export function reviewCountedEntry(api: CoreAPI, opening = false): void {
             placeId,
             employed: false,
             since: c.date,
-            reasonKey: jobsData.reasons.startedLooking,
+            reasonKey: opening
+              ? OPENING_UNEMPLOYED
+              : jobsData.reasons.startedLooking,
             referenceHourlyMinor: 0,
             reasons: reasonsOf(result),
             ...(opening ? { regionalPull: openingProgress(c, personId) } : {}),
@@ -5586,8 +5530,79 @@ export function layOffWorker(
   );
 }
 
+/** A job change as the one history reader tells it (src/core2/past-history.ts). */
+interface ChangeRecord {
+  readonly id: string;
+  readonly date: IsoDate;
+  readonly kind: string;
+  readonly jobId: string;
+  readonly organizationId: string;
+  readonly personId: PersonId;
+  readonly reasonKey: string;
+  readonly decidedBy?: string;
+}
+
+function changeHistory(row: ChangeRecord): HistoryRow {
+  return {
+    id: row.id,
+    date: row.date,
+    life: "work",
+    what: row.kind,
+    record: `job-change:${row.kind}`,
+    from: "played",
+    personIds: [row.personId],
+    withIds: [row.personId],
+    facts: {
+      organizationId: row.organizationId,
+      jobId: row.jobId,
+      reasonKey: row.reasonKey,
+      ...(row.decidedBy ? { decidedBy: row.decidedBy } : {}),
+    },
+  };
+}
+
+/**
+ * The jobs engine's change table (every hire, layoff, quit, retirement and
+ * closing it made) is history: a person's, a household's or an employer's,
+ * read by kind (`job-change:<kind>`).
+ */
+const JOBS_HISTORY: HistorySource = {
+  id: JOBS_MODULE_ID,
+  rows(core, scope, ask) {
+    if (!core.modules.has(JOBS_MODULE_ID)) return [];
+    if (ask.kinds && !ask.kinds.some((kind) => kind.startsWith("job-change:")))
+      return [];
+    const changes = store(coreAPI(core)).table("changes");
+    const people =
+      "person" in scope
+        ? [scope.person]
+        : "household" in scope
+          ? (core.households.get(scope.household)?.memberIds ?? [])
+          : [];
+    const rows = ("employer" in scope
+      ? changes
+          .rows()
+          .filter(
+            (row) =>
+              (row as unknown as ChangeRecord).organizationId ===
+              scope.employer,
+          )
+      : people.flatMap((id) =>
+          changes.query("byPerson", [id]),
+        )) as unknown as ChangeRecord[];
+    return rows.map(changeHistory);
+  },
+  row(core, id) {
+    if (!id.startsWith("job-change:") || !core.modules.has(JOBS_MODULE_ID))
+      return undefined;
+    const row = store(coreAPI(core)).table("changes").get(id);
+    return row ? changeHistory(row as unknown as ChangeRecord) : undefined;
+  },
+};
+
 export const JOBS_MODULE: CoreModule = {
   id: JOBS_MODULE_ID,
+  history: JOBS_HISTORY,
   state: {
     schemaVersion: 1,
     tables: {
@@ -5812,20 +5827,12 @@ export function registerEmployer(
   templateFromId?: string,
 ): void {
   if (!store(api).table("state").get("jobs:state")) return;
-  // Its books are sized like its template's (a business of its kind in the same town), at the same scale.
-  const scale = templateFromId
-    ? (
-        store(api).table("employers").get(templateFromId) as
-          EmployerRow | undefined
-      )?.openingScale
-    : undefined;
   store(api)
     .table("employers")
     .put({
       id: organizationId,
       isEmployer: true,
       openingStaff,
-      ...(scale !== undefined ? { openingScale: scale } : {}),
       // It posts its opening staff at its first review, as a new business hires before it opens.
       need: openingStaff,
       hiring: true,

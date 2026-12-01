@@ -1,0 +1,33 @@
+{
+  "id": "a-voters-choice-turns-on-one-issue",
+  "kind": "voice",
+  "summary": "A voter's choice turns on one issue, and the voter says whether the candidate shares the stand.",
+  "realLife": "NBC News reported on late-deciding voters who named the issue that settled their choice, from personal finances to one foreign-policy stand that ruled out a major candidate.",
+  "sources": [
+    "https://www.nbcnews.com/politics/2024-election/final-undecided-voters-sway-election-re-not-wild-choice-rcna177667"
+  ],
+  "fits": ["campaign"],
+  "slots": ["{voter}", "{issue}", "{place}"],
+  "gates": [
+    "The voter holds a stance on an issue.",
+    "The candidate's stand is on record."
+  ],
+  "weights": ["Strength of the voter's stance", "How far apart the stands are"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The voter's issue stances against the candidate's stands carry it.",
+  "turns": [
+    {
+      "turn": "shared-stand",
+      "what": "The voter says they want the same thing and that is reason enough to vote for the candidate.",
+      "pulledBy": "The candidate and voter agree on the issue.",
+      "writesBack": "The voter's lean toward the candidate rises."
+    },
+    {
+      "turn": "opposed-stand",
+      "what": "The voter says the candidate's stand rules out the vote.",
+      "pulledBy": "The stands differ on the issue the voter cares about most.",
+      "writesBack": "A firm no is recorded."
+    }
+  ]
+}
