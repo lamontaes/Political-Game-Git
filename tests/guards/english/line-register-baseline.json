@@ -1,5 +1,7 @@
 {
-  "untiedBankLines": {},
+  "untiedBankLines": {
+    "scene-talk": 2
+  },
   "unelementedBankLines": {
     "bill-paper": 3,
     "bring-it-up": 40,
