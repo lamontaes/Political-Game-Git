@@ -98,6 +98,13 @@ it("the executive's budget act opens in its season and its changes are what the 
       continue;
     }
     const mayorId = memberKey(mayor.holder!);
+    // A mayor with no serving term on this date (the seat is held over or filled for a later start, as at
+    // Millville, Delaware) has no office the office day can act from: no budget is due from them. That place
+    // is named and another drawn.
+    if (!officeHost.officesOf(api, mayorId).length) {
+      tried.push(`${where}: the mayor holds no serving term on ${core.date}`);
+      continue;
+    }
     // Go to the first day of the season: the lead time before the next fiscal year.
     const lead = api.parameter("budgetProposalLeadDays");
     const year = Number(core.date.slice(0, 4));
