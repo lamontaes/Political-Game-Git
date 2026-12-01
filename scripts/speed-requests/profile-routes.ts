@@ -57,12 +57,15 @@ await session.post("Profiler.setSamplingInterval", { interval: 1000 });
 await session.post("Profiler.start");
 for (const route of routes)
   for (let n = 0; n < repeat; n += 1) {
+    // "POST:/api/advance?mode=day" runs a POST (once, whatever the repeat) so a read can follow it.
+    const method = route.startsWith("POST:") ? "POST" : "GET";
+    if (method === "POST" && n > 0) continue;
     const url = new URL(
-      route.replace("{id}", encodeURIComponent(id)),
+      route.replace(/^POST:/, "").replace("{id}", encodeURIComponent(id)),
       "http://bench",
     );
     const t0 = performance.now();
-    const reply = await benchRequest("GET", url, { developer: false });
+    const reply = await benchRequest(method, url, { developer: false });
     console.log(
       `${Math.round(performance.now() - t0)} ms  ${route}  status ${reply.status}`,
     );
