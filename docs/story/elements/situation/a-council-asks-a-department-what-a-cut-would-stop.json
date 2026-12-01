@@ -1,0 +1,36 @@
+{
+  "id": "a-council-asks-a-department-what-a-cut-would-stop",
+  "kind": "situation",
+  "summary": "A council member asks a department head what stops first, in numbers, if the {line} budget is cut.",
+  "realLife": "At budget hearings council members ask each department head what a five or ten percent cut would do, and the answers describe slower services, held vacancies or delayed hiring rather than a clean list.",
+  "sources": [
+    "https://www.culvercrescent.com/councilmember-fish-framing-budget-discussions/",
+    "https://citizenportal.ai/articles/8010496/ohio/hamilton-county/cincinnati/cincinnati-city-council/city-solicitor-warns-51-cut-would-slow-public-records-hearings-and-litigation-work",
+    "https://www.wvxu.org/politics/2026-03-30/budget-cut-cincinnati-police-layoffs"
+  ],
+  "fits": ["office", "news", "campaign"],
+  "slots": ["{council member}", "{department head}", "{line}", "{amount}"],
+  "gates": ["A cut to a department's budget line is on the table."],
+  "weights": [
+    "Size of the cut",
+    "Department's fixed costs",
+    "Council member's trust in the figures"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The department's budget lines, staffing and the proposed cut carry it; the answer is read from the line records.",
+  "turns": [
+    {
+      "turn": "numbers-given",
+      "what": "The department head lists the held posts and services that slow.",
+      "pulledBy": "The head came with figures.",
+      "writesBack": "The council sees a table of services and costs; the vote follows from it."
+    },
+    {
+      "turn": "numbers-withheld",
+      "what": "The head says it depends and promises figures later.",
+      "pulledBy": "No analysis ready.",
+      "writesBack": "The council pushes the vote or doubts the head."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "a-voter-gives-the-vote-to-the-candidate-who-came-to-the-door",
+  "kind": "moment",
+  "summary": "A voter decides a candidate has earned the vote because the candidate came in person.",
+  "realLife": "A field experiment in New Haven found that door-to-door contact raised turnout by several points, while phone calls did nothing and mail helped little. Voters who got a personal visit were the ones moved.",
+  "sources": [
+    "https://www.povertyactionlab.org/evaluation/effects-canvassing-phone-calls-and-direct-mail-voter-turnout-united-states",
+    "https://www.cambridge.org/core/journals/american-political-science-review/article/abs/effects-of-canvassing-telephone-calls-and-direct-mail-on-voter-turnout-a-field-experiment/E7C645533F3B750E599BAFE710B477BF"
+  ],
+  "fits": ["campaign"],
+  "slots": ["{voter}", "{candidate}", "{place}"],
+  "gates": [
+    "The candidate made a personal visit.",
+    "The voter is not already committed elsewhere."
+  ],
+  "weights": [
+    "Whether anyone else called on the voter",
+    "How the visit went",
+    "The voter's habit of voting"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A canvass visit record, the voter's stance on the candidate and a voting-intent record carry it; the visit writes a lean toward the candidate.",
+  "turns": [
+    {
+      "turn": "thanks-but-unmoved",
+      "what": "The voter appreciates the visit but keeps the choice open.",
+      "pulledBy": "The voter's mind is already made up elsewhere.",
+      "writesBack": "A friendly-contact note and no change of stance."
+    },
+    {
+      "turn": "gives-the-vote",
+      "what": "The voter says the visit earned the vote.",
+      "pulledBy": "Nobody else came, and the candidate listened.",
+      "writesBack": "The voter's lean toward the candidate rises and a promised-vote note is kept."
+    }
+  ]
+}

@@ -27,7 +27,14 @@ export { townMetrics } from "./world-metrics";
 /** The town's disasters, read through this family's entry. */
 export { DISASTERS_MODULE_ID, townDisasters } from "./disasters";
 import { PLACE_PRICES_MODULE, PRICES_PARAMETERS } from "./place-prices";
-import { withMembershipDues } from "../membership-dues";
+import { withMembershipDues } from "./campaigns";
+export {
+  advancePlayerV1,
+  earliestPlayerStopV1,
+  resumePlayerV1,
+  retirePlayerV1,
+} from "../player-v1";
+export type { PlayerMomentV1, PlayerPacketV1 } from "../player-v1";
 
 export const WORLD_MODULES = [
   MACRO_MODULE,
@@ -96,4 +103,4 @@ export function worldGameOptions(custom: { economy?: CustomEconomy } = {}): {
   };
 }
 // Re-exported so the world build opens the climate through this entry (families guard).
-export { openClimate } from "./climate";
+export { CLIMATE_MODULE } from "./climate";

@@ -1,3 +1,4 @@
+import { historyOf } from "../core2/past";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
 import { CLOSENESS, familyFactsOf } from "../core2/modules/people";
 import { bodyOf, nextSittingOf } from "../core2/modules/legislature";
@@ -14,6 +15,7 @@ import { wordArchiveStory, wordPrintedStory } from "./archive-words";
 import { snapshotExplicitControlV1 } from "../core2/player-control-state-v1";
 import { coreAPI } from "../core2/state";
 import {
+  allContests,
   standing,
   type ContestRow,
   type FilingRow,
@@ -101,9 +103,7 @@ export function calendarItems(
         own: boolean;
       }
     >();
-    for (const contest of elections
-      .table("contests")
-      .rows() as unknown as ContestRow[])
+    for (const contest of allContests(api) as unknown as ContestRow[])
       for (const kind of ICON_KINDS) {
         const date = {
           "filing-opens": contest.filingOpens,
@@ -343,7 +343,10 @@ function newsVisibility(core: CoreState, row: LogRecord) {
 
 /** Public records and news the player can know, newest first. */
 export function newsItems(core: CoreState) {
-  return [...core.durableLog.values()]
+  // The nation's history of play (everything public), as recorded.
+  return historyOf(core, { nation: true }, { from: "played" })
+    .map((event) => core.durableLog.get(event.id as never)!)
+    .filter(Boolean)
     .map((row) => ({ row, visibility: newsVisibility(core, row) }))
     .filter(
       ({ visibility }) => visibility === "public" || visibility === "news",

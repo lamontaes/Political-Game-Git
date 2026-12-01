@@ -22,20 +22,21 @@ import countyVotes from "./data/county-presidential-2024.json" with { type: "jso
 import { centuryRace, centurySeatRace } from "./modules/elections";
 import tenure from "./data/offices/tenure.json" with { type: "json" };
 import territoryBallots from "../../data/research/elections/territory-ballots.json" with { type: "json" };
-import { partySide } from "./appointments";
-import { questionAxis } from "./campaign-views";
-import { novemberGeneralElectionDay } from "./gov-rules/town-election-calendar";
+import { novemberGeneralElectionDay, partySide } from "./modules/offices";
+import { countedResidents, questionAxis } from "./modules/campaigns";
 import { CAMPAIGNS_MODULE_ID, type PromiseRow } from "./modules/campaigns";
 import { leanOf } from "./modules/legislature";
 import {
   CORPUS,
-  OFFICES_MODULE_ID,
   realResult,
   worldWinnerShare,
   type TermRow,
+  recordTermElection,
+  servingTermsOnSeat,
+  officeSeats,
 } from "./modules/offices";
 import { officialOf } from "./modules/officials";
-import { POLICY_QUESTIONS } from "./policy-answers";
+import { POLICY_QUESTIONS } from "./modules/laws-reads";
 import type { ModuleRow } from "./module-data";
 import {
   pastIdentityName,
@@ -54,9 +55,8 @@ import {
   type PastElectionRow,
 } from "./past-module";
 import { ageOnDate, makeIsoDate } from "./kernel/dates";
-import { countedResidents } from "./electorate";
-import { cpsAgeBand, cpsTurnout } from "./electorate-places";
-import { viewOf } from "./modules/views";
+import { cpsAgeBand, cpsTurnout } from "./modules/elections";
+import { viewOf } from "./modules/views-reads";
 import { worldLevel } from "./world-draw";
 import viewsData from "./data/views/views.json" with { type: "json" };
 import type { CoreAPI, CoreState, PersonId } from "./types";
@@ -77,17 +77,11 @@ const TENURE = (
 ).parameters;
 
 function terms(api: CoreAPI, seatId: string): readonly TermRow[] {
-  return api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("terms")
-    .query("bySeatStatus", [seatId, "serving"]) as unknown as TermRow[];
+  return servingTermsOnSeat(api, seatId) as unknown as TermRow[];
 }
 
 function seatsOf(api: CoreAPI, officeId: string) {
-  return api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("seats")
-    .query("byOffice", [officeId]) as unknown as {
+  return officeSeats(api, officeId) as unknown as {
     id: string;
     district: string | null;
     coversTown: boolean;
@@ -404,6 +398,9 @@ function pastChallenger(
   return fits[0]?.id ?? null;
 }
 
+/** How the past names a race it held before day one: `prior-election:<seat id>:<day>`. */
+export const PRIOR_ELECTION = "prior-election:";
+
 /** The record kind of a race lost before the game began, told on the loser's own list (src/core2/data/life/remembered.json). */
 export const PAST_RACE_LOST = "election.lost-before-start";
 
@@ -447,7 +444,7 @@ export function buildPriorElections(
               : null
             : null);
         if (!date || date >= town.opening) continue;
-        const id = `prior-election:${seat.id}:${date}`;
+        const id = `${PRIOR_ELECTION}${seat.id}:${date}`;
         const key = `${seat.id}:${date}`;
         // The presidency's and Congress's races are the century's (electorate-century.ts): its
         // share and votes cast are the count's, with no drift; "today" reads the real result.
@@ -564,13 +561,7 @@ export function buildPriorElections(
         // federal executive's) keeps this one, so the race's share is read
         // from the term like every other seat's (offices.ts pastElections).
         if (!term.elected)
-          api
-            .moduleState(OFFICES_MODULE_ID)
-            .table("terms")
-            .put({
-              ...term,
-              elected: { date, share: winnerShare },
-            } as unknown as ModuleRow);
+          recordTermElection(api, term, { date, share: winnerShare });
         const candidates: PastCandidate[] = [
           {
             personId: winnerId,

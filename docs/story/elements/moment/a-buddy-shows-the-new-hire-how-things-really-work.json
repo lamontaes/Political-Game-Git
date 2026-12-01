@@ -1,0 +1,34 @@
+{
+  "id": "a-buddy-shows-the-new-hire-how-things-really-work",
+  "kind": "moment",
+  "summary": "On a new hire's first day a coworker explains the schedule grumbling, who likes whom and where to eat near {workplace}.",
+  "realLife": "Onboarding programs pair a new hire with a peer buddy whose job is to explain how things really work, introduce people and share a coffee or lunch on day one.",
+  "sources": [
+    "https://www.shrm.org/topics-tools/news/organizational-employee-development/work-buddies-can-help-new-employees-transition-job-organizational-culture",
+    "https://www.mentornity.com/guides/onboarding-buddy-program/",
+    "https://eddy.com/hr-encyclopedia/onboarding-buddy/"
+  ],
+  "fits": ["work-community", "home"],
+  "slots": ["{buddy}", "{new hire}", "{workplace}"],
+  "gates": [
+    "A new hire's first week at a workplace with a peer willing to show them around."
+  ],
+  "weights": ["Coworker's warmth", "Shift overlap", "Workplace's size"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A new hire's job record, the coworkers on the same shifts and their regard for the workplace carry it.",
+  "turns": [
+    {
+      "turn": "buddy-warms-the-room",
+      "what": "The buddy gives the real picture, complaints and friendships.",
+      "pulledBy": "The buddy likes the job and wants the hire to stay.",
+      "writesBack": "The new hire's regard for the workplace and a coworker tie."
+    },
+    {
+      "turn": "buddy-is-guarded",
+      "what": "The buddy says little and the new hire learns it alone.",
+      "pulledBy": "Cold shift or high turnover.",
+      "writesBack": "A thin tie; the new hire asks someone else later."
+    }
+  ]
+}

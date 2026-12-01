@@ -28,7 +28,7 @@ import {
   type GovernmentRow,
 } from "../modules/budgets";
 import { enactLaw, lawChain, lawInForce, lawRows } from "../modules/laws";
-import { lawRowIsLater } from "../laws-in-force";
+import { lawRowIsLater } from "../laws-resolve";
 import {
   countedJob,
   residentsRuntime,
@@ -43,7 +43,7 @@ import {
   type ResidentFacts,
   type TownFacts,
 } from "./group-b-people";
-import { flowWeights, fundOf, peopleInGroup } from "../counted-money";
+import { flowWeights, fundOf, peopleInGroup } from "../counted-money-reads";
 import {
   getRow,
   putRow,
@@ -51,13 +51,13 @@ import {
   reachTable,
   rowsOf,
 } from "./group-b-store";
+import { ASSISTANCE_INCOME_ROW } from "./group-b-store-constants";
 import type { ModuleRow } from "../module-data";
 import {
   budgetInForce,
   federalLineLevel,
   fundFederalStanding,
   noteLinePaid,
-  registerLinePayments,
 } from "../budgets-treasury";
 import tuition from "../data/opening-private-tuition.json" with { type: "json" };
 import expansionMatch from "../data/laws/medicaid-expansion-match.json" with { type: "json" };
@@ -426,7 +426,11 @@ function benefitLineOf(api: CoreAPI, gov: { readonly id: string }): string {
   return BENEFIT_LINES.find((line) => line in lines) ?? BENEFIT_LINES[0];
 }
 
-registerLinePayments((api, gov) => {
+/** The lines the law reach's benefits pay this month without a payday (the host's `linePayments`). */
+export function benefitLinePayments(
+  api: CoreAPI,
+  gov: GovernmentRow,
+): Record<string, number> {
   const accounts = api.accounts();
   const out: Record<string, number> = {};
   for (const row of rowsOf<BenefitRow>(api, "taken")) {
@@ -444,7 +448,7 @@ registerLinePayments((api, gov) => {
     out[line] = (out[line] ?? 0) + row.amountMinor;
   }
   return out;
-});
+}
 
 /**
  * The monthly payments a law has a treasury owe, kept as accounts obligations:
@@ -845,30 +849,11 @@ export function assistanceIncomeByHousehold(
   const row = getRow<{ monthlyByHousehold: Record<string, number> }>(
     coreAPI(core),
     "taken",
-    "assist|budget-line:welfareAndMedicaid",
+    ASSISTANCE_INCOME_ROW,
   );
   for (const [id, monthly] of Object.entries(row?.monthlyByHousehold ?? {}))
     out.set(id, monthly * reachParameter("monthsPerYear"));
   return out;
-}
-
-/**
- * What the welfare line pays one household a year, read from the same record
- * (a lookup, never the whole map): the counted households' income reads it a
- * household at a time.
- */
-export function assistanceIncomeOf(
-  core: CoreState,
-  householdId: string,
-): number {
-  if (!core.modules.has(REACH_B_MODULE_ID)) return 0;
-  const row = getRow<{ monthlyByHousehold: Record<string, number> }>(
-    coreAPI(core),
-    "taken",
-    "assist|budget-line:welfareAndMedicaid",
-  );
-  const monthly = row?.monthlyByHousehold?.[householdId];
-  return monthly === undefined ? 0 : monthly * reachParameter("monthsPerYear");
 }
 
 /**
@@ -1575,6 +1560,10 @@ export function paySsi(
   const want = new Map<string, number>();
   const named = new Map<string, Record<string, number>>();
   let counted = 0;
+  // Each household's month of SSI, named and counted alike: the poverty count
+  // reads it as income (the Census counts Supplemental Security Income), never
+  // the means test here, so a benefit does not cut the next month's benefit.
+  const monthlyByHousehold: Record<string, number> = {};
   if (input.inForce && payer) {
     const cents = reachParameter("centsPerDollar");
     const months = reachParameter("monthsPerYear");
@@ -1610,6 +1599,7 @@ export function paySsi(
       const monthly = Math.round(base * line.level);
       if (monthly <= 0) continue;
       if (!household.named) {
+        monthlyByHousehold[household.id] = monthly;
         const weight = household.scale ?? 1;
         countedMinor += monthly * weight;
         countedBaseMinor += base * weight;
@@ -1618,6 +1608,7 @@ export function paySsi(
       }
       const head = heads.get(household.id);
       if (!head) continue;
+      monthlyByHousehold[household.id] = monthly;
       want.set(`${payer.id}|${head.id}`, monthly);
       named.set(head.id, { monthlyMinor: monthly });
       recordApplied(api, {
@@ -1660,6 +1651,11 @@ export function paySsi(
       });
     }
   }
+  putRow(api, "taken", {
+    id: SSI_INCOME_ROW,
+    key: "ssi",
+    monthlyByHousehold,
+  });
   reconcileObligations(api, {
     rowKind: "ssi",
     key: input.key,
@@ -1669,6 +1665,28 @@ export function paySsi(
     citation: `Supplemental Security Income (${input.key}): the federal Treasury pays the federal benefit rate less countable income to aged residents`,
   });
   return { named, counted };
+}
+
+/** The record of each household's month of SSI (the reach's `taken` table). */
+const SSI_INCOME_ROW = `ssi|${INCOME_SECURITY_KEY}`;
+
+/**
+ * What SSI pays each household a year, in minor units, named households and
+ * counted records alike: the poverty measure reads it as income.
+ */
+export function ssiIncomeByHousehold(
+  core: CoreState,
+): ReadonlyMap<string, number> {
+  const out = new Map<string, number>();
+  if (!core.modules.has(REACH_B_MODULE_ID)) return out;
+  const row = getRow<{ monthlyByHousehold: Record<string, number> }>(
+    coreAPI(core),
+    "taken",
+    SSI_INCOME_ROW,
+  );
+  for (const [id, monthly] of Object.entries(row?.monthlyByHousehold ?? {}))
+    out.set(id, monthly * reachParameter("monthsPerYear"));
+  return out;
 }
 
 /**

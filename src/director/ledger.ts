@@ -13,7 +13,7 @@
  */
 import { recordYearlyAddress } from "./yearly-address";
 import { recordLocalAddresses } from "./local-address";
-import { SCHOOL_STARTED, preStartHistory } from "../core2/past";
+import { SCHOOL_STARTED, historyOf as theHistory } from "../core2/past";
 import { addDays, daysBetween, makeIsoDate } from "../core2/kernel/dates";
 import type { EventAppraisal } from "../core2/emotion";
 import { familyFactsOf, formerKin, lastMetOnRow } from "../core2/closeness";
@@ -55,7 +55,7 @@ import { schoolFinished } from "./school";
 import { scheduleMoment, SITUATION_LIBRARY } from "./scheduling";
 import { saidOf } from "./address-render";
 import type { ScheduleEntry } from "./scheduling";
-import { directorStopgap } from "./stopgaps";
+import { stopgap } from "../core2/stopgaps";
 import { promisesBetween } from "../core2/modules/promises";
 import { coreAPI } from "../core2/state";
 import type {
@@ -353,7 +353,8 @@ export function createDirector(
   const param = (key: string): number => {
     const row = data.parameters[key];
     if (!row) throw new Error(`Untagged director parameter: ${key}`);
-    if (row.stopgapId) directorStopgap(row.stopgapId, ledger.stopgapHits);
+    if (row.stopgapId)
+      stopgap(row.stopgapId, { stopgapHits: ledger.stopgapHits });
     if (!Number.isFinite(row.value))
       throw new Error(`Non-finite director parameter: ${key}`);
     return row.value;
@@ -522,8 +523,12 @@ export function createDirector(
     // Someone first followed partway through a day still meets what already
     // happened to them that day (the address given the morning they begin to
     // be followed), read from the log's own index of them.
-    for (const id of core.logByPerson.get(personId) ?? []) {
-      const record = core.durableLog.get(id);
+    for (const today of theHistory(
+      core as CoreState,
+      { person: personId },
+      { from: "played", since: core.date, through: core.date },
+    )) {
+      const record = core.durableLog.get(today.id);
       if (
         record?.date === core.date &&
         (record.personIds.includes(personId) ||
@@ -598,25 +603,34 @@ export function createDirector(
     // opening describe the life as play starts and score nothing.
     // With the schools the engine ran for the years before the start.
     const past = [
-      ...(actor.pastFacts ?? []),
-      ...preStartHistory(core as CoreState, {
-        kind: SCHOOL_STARTED,
-        personId,
-      }),
+      ...theHistory(core as CoreState, { person: personId }, { from: "built" }),
+      ...theHistory(
+        core as CoreState,
+        { person: personId },
+        { kinds: [SCHOOL_STARTED], from: "past" },
+      ),
     ]
+      .map((event) => ({
+        id: event.id,
+        date: event.date,
+        kind: event.record,
+        mattered: event.mattered,
+      }))
       .filter((fact) => fact.date < core.startedAt)
       .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
     for (const fact of past) {
+      // How much it mattered is the reader's one score (src/core2/data/history/mattered.json);
+      // a fact the reader gives no score scores nothing.
+      if (fact.mattered === undefined) continue;
       const row = data.pastFactMoments.find((entry) =>
         fact.kind.startsWith(entry.kindPrefix),
       );
-      if (!row) continue;
       const related = [...kin]
         .filter(([otherId, relations]) => {
           const other = core.people.get(otherId);
-          if (row.counterpart === "partner")
+          if (row?.counterpart === "partner")
             return relations.includes("partner");
-          if (row.counterpart === "child-born-that-day")
+          if (row?.counterpart === "child-born-that-day")
             return (
               relations.includes("child") && other?.birthDate === fact.date
             );
@@ -627,7 +641,7 @@ export function createDirector(
         book,
         fact,
         fact.kind,
-        row.parameter,
+        fact.mattered,
         related.length === one ? related : [],
       );
     }
@@ -643,10 +657,9 @@ export function createDirector(
     book: PersonLedger,
     fact: { id: string; date: IsoDate },
     kind: string,
-    parameter: string,
+    impact: number,
     counterpartIds: PersonId[],
   ): void {
-    const impact = param(parameter);
     const moment: Moment = {
       id: `${book.personId}:${fact.date}:past:${fact.id}:${kind}`,
       personId: book.personId,
@@ -1049,8 +1062,11 @@ export function createDirector(
         // A share of it the event's own fact gives, on a sliding scale.
         if (rule.scaleFact) {
           const share = Number(row.event.facts?.[rule.scaleFact]);
+          const full = rule.scaleFullParameter
+            ? param(rule.scaleFullParameter)
+            : one;
           raw *= Number.isFinite(share)
-            ? Math.max(zero, Math.min(one, share))
+            ? Math.max(zero, Math.min(one, share / full))
             : zero;
         }
         if (
