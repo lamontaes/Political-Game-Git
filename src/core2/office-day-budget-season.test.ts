@@ -23,6 +23,7 @@ import {
   budgetPriorities,
   budgetsOf,
   governments,
+  lineBeforeBill,
 } from "./modules/budgets";
 import {
   lineForPost,
@@ -285,9 +286,12 @@ it("the executive's budget act opens in its season and its changes are what the 
     // The line as the budget in force carries it at the close (an act may
     // have amended it since the vote; the treasury reads it then).
     const inForce = budgetsOf(api, city.id).find((b) => b.id === adopted!.id)!;
+    // Against the line as it stood before this year's own bill (the engine's one reading of it), not
+    // against last year's row: a line's base moves with the world from year to year (Fort Collins, 2025 to
+    // 2026: 3,502,274 of 47,150,438,908 on schools beside the 1,000,000 passed), and only the bill's change is the council's.
     expect(
       (inForce.spendingMinor[line] ?? 0) -
-        (oldBudget!.spendingMinor[line] ?? 0),
+        lineBeforeBill(api, city, fiscalYear, line),
       `${where}: ${line} moved by the passed change`,
     ).toBe(passed);
     expect(passed, `${where}: a change on ${line} passed`).not.toBe(0);
