@@ -1,0 +1,38 @@
+{
+  "id": "a-household-says-the-rent-is-set-aside-before-it-is-due",
+  "kind": "voice",
+  "summary": "On the day before rent is due, a person tells the household the money for it is already set aside, so there is nothing to worry about.",
+  "realLife": "The Federal Reserve's household survey found 19% of renters were behind on rent at some point in 2023, with median rent at $1,100 and up 10% in a year, and 63% of adults said they would cover a $400 emergency with cash. Households that kept a cushion could say the rent was covered while others could not.",
+  "sources": [
+    "https://www.federalreserve.gov/publications/2024-economic-well-being-of-us-households-in-2023-executive-summary.htm",
+    "https://www.federalreserve.gov/publications/2023-economic-well-being-of-us-households-in-2022-expenses.htm"
+  ],
+  "fits": ["home", "journal", "work-community"],
+  "slots": ["{rent}", "{due}", "{rent_again}"],
+  "gates": [
+    "The household pays rent.",
+    "Savings are enough to cover the next rent."
+  ],
+  "weights": [
+    "Months of expenses in savings",
+    "Whether anyone's income has just been interrupted",
+    "The speaker's worry trait"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "Household rent due date, cash savings on the household ledger and the rent paid last month carry it; the line is said only when savings cover the next rent.",
+  "turns": [
+    {
+      "turn": "covered-and-calm",
+      "what": "The person says rent is due and the money is set aside, and is not worried.",
+      "pulledBy": "Savings cover the next rent.",
+      "writesBack": "A rent-covered note on the home log."
+    },
+    {
+      "turn": "short-this-month",
+      "what": "The person admits the money is not all there and asks for help or time.",
+      "pulledBy": "Savings do not cover the rent.",
+      "writesBack": "A rent-shortfall note that the landlord record can read."
+    }
+  ]
+}

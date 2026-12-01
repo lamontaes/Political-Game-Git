@@ -1,0 +1,31 @@
+{
+  "id": "a-candidate-is-still-short-of-signatures-with-days-left",
+  "kind": "moment",
+  "summary": "A candidate with a petition mostly blank counts the sheets and the days left, and works through the last stretch.",
+  "realLife": "A governor candidate in Utah was about three thousand names short days before the filing deadline, and a Flint mayoral hopeful fell short of the valid signatures needed.",
+  "sources": [
+    "https://sltrib.com/news/politics/2020/04/10/jon-huntsmans-campaign",
+    "https://www.michiganpublic.org/politics-government/2015-05-26/flint-mayoral-candidate-hoping-to-find-enough-valid-signatures-to-get-on-the-ballot"
+  ],
+  "fits": ["campaign", "journal"],
+  "slots": ["{the petition}", "{the deadline}"],
+  "gates": ["A filing needs signatures and the deadline is near."],
+  "weights": ["Days left", "Signatures gathered", "Volunteers"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A filing record that needs signatures; the count of valid names so far is on the candidate's record.",
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "The sheets fill up in the last days and the candidate files with a margin.",
+      "pulledBy": "Many volunteers.",
+      "writesBack": "A filed-with-margin entry."
+    },
+    {
+      "turn": "another-way",
+      "what": "The count falls short and the candidate does not qualify.",
+      "pulledBy": "Few volunteers.",
+      "writesBack": "A not-on-the-ballot record."
+    }
+  ]
+}

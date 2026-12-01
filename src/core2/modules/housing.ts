@@ -15,7 +15,8 @@ import { lawApplied } from "../law-reach/applied";
 import { payRentAssistance } from "../housing-assistance";
 import { governmentUnitsForState } from "../reference/government-units";
 import { placeCounty, placeStateKey } from "../place-map";
-import { fullRelativesOf } from "../births-counted";
+import { householdDailyCostMinor } from "../household-cost";
+import { fullRelativesOf } from "../residents-reads";
 import {
   corePlaceByKey,
   corePlaceByJurisdictionId,
@@ -29,29 +30,32 @@ import {
 } from "../kernel/dates";
 import countyNeighbors from "../data/housing/county-neighbors.json" with { type: "json" };
 import { decisionLean } from "../trait-decisions";
+import evictionSteps from "../../../data/research/housing/eviction-steps-2026.json" with { type: "json" };
 import housingData from "../data/housing/housing.json" with { type: "json" };
 import housingParameters from "../data/housing/parameters.json" with { type: "json" };
 import type { Parameter } from "../parameters";
 import { stopgap } from "../stopgaps";
 import { bookkeeping } from "../bookkeeping";
-import { depositsHeld, withdrawSavings } from "../accounts";
-import { transferCash } from "../world-transfer";
+import { depositsHeld, withdrawSavings } from "./budgets";
+import { transferCash } from "../budgets-treasury";
 import { countedHousingInArrears, countedPayment } from "../counted-money";
-import { COUNTED_PLACE_PREFIX, type CountedHousehold } from "../counted-groups";
+import { realPlaceOf, type CountedHousehold } from "../counted-groups";
 import type { FinanceContractInput } from "../finance-types";
+import { awardYearMinor, DAYS_PER_YEAR } from "../household-income";
 import { unplacedPoolOf, type ResidentFlowInput } from "../residents";
-import { MACRO_PARAMETERS } from "./macro";
+import { MACRO_PARAMETERS } from "../macro-reads";
+import { latestMacroMonth, macroMonthAt } from "../macro-reads";
 import { formerHome } from "../housing-former-home";
 import type { ModuleRow } from "../module-data";
 import type { EntityId } from "../kernel/brands";
-import { bankYes, lendMortgage, monthlyIncome, mortgageRoom } from "./credit";
+import { bankYes, lendMortgage, monthlyIncome, mortgageRoom } from "./business";
 import { BUY_PULL, buyMarket, weighHome } from "../housing-buy";
 import {
   buyCountedHomes,
   type CountedBuyWorld,
   settleCountedNewcomers,
 } from "../housing-counted-buy";
-import { CREDIT_PARAMETERS } from "./credit";
+import { CREDIT_PARAMETERS } from "./business";
 import { DEFAULT_DATA } from "../data";
 import {
   MORTGAGE_PREFIX,
@@ -59,7 +63,7 @@ import {
   openingMortgages,
   type MortgageTerms,
 } from "../housing-mortgages";
-import { endFlowPart } from "../residents-economy";
+import { endFlowPart } from "../resident-flows";
 import { withoutOutsideShelter } from "../housing-shelter";
 import { billPropertyTax, stateEffectiveRate } from "../housing-property-tax";
 import {
@@ -94,12 +98,8 @@ import {
   type CompletedRentalOffer,
   renewRentalLeases,
 } from "../housing-occupancy";
-import {
-  DAYS_PER_YEAR,
-  openingUnplaced,
-  regroupHousehold,
-  residentsRuntime,
-} from "./residents";
+import { openingUnplaced, regroupHousehold } from "../resident-households";
+import { residentsRuntime } from "../residents-reads";
 import { LAWS_MODULE_ID, lawChain, lawInForce, webReach } from "./laws";
 import { BUDGETS_MODULE_ID, governments } from "./budgets";
 import lawParameters from "../data/laws/reach-group-a-parameters.json" with { type: "json" };
@@ -128,15 +128,70 @@ import type {
   JobInput,
   Source,
 } from "../types";
+import { DWELLINGS_KEY } from "../housing-reads";
+import {
+  HOUSING_MODULE_ID,
+  collectRents,
+  core,
+  countedHousehold,
+  median,
+  ownedHomes,
+  townFiguresByPlace,
+  townPayByPlace,
+} from "../housing-reads";
+export {
+  HOUSING_MODULE_ID,
+  dwellingKind,
+  dwellingMovedIn,
+  homePaidDailyMinor,
+  ownedHomes,
+  townFiguresByPlace,
+} from "../housing-reads";
+export { openingTenureOf } from "../housing-reads";
 
-export const HOUSING_MODULE_ID = "housing";
+function store(api: CoreAPI) {
+  return api.moduleState(HOUSING_MODULE_ID);
+}
+
 /** The record a household is served notice by: pay what is owed or leave. */
 export const NOTICE_SERVED_EVENT = "housing.notice-served";
 export const HOUSING_PARAMETERS = housingParameters as unknown as Readonly<
   Record<string, Parameter>
 >;
-type Steps = (typeof housingData.eviction)[keyof typeof housingData.eviction];
-const EVICTION = housingData.eviction as Record<string, Steps>;
+/** A place's eviction steps, as the engine reads them. */
+export interface Steps {
+  readonly noticeDays: number;
+  readonly cureAllowed: boolean;
+  readonly gracePeriodDays: number;
+  readonly hearingDays: number;
+  readonly stayDays: number;
+  readonly statute: string;
+  readonly confidence: string;
+  readonly estimatedFields: readonly string[];
+}
+/**
+ * Each place's eviction steps by its two-letter code, from the one research
+ * record of them (data/research/housing/eviction-steps-2026.json, reconciled
+ * with the statute reads; CTO, Nov 26, 9:14 p.m.: one source, no hand copy).
+ */
+export const EVICTION_STEPS: Readonly<Record<string, Steps>> =
+  Object.fromEntries(
+    Object.entries(
+      evictionSteps.places as unknown as Record<string, Steps>,
+    ).map(([key, place]) => [
+      key.replace(/^US-/, ""),
+      {
+        noticeDays: place.noticeDays,
+        cureAllowed: place.cureAllowed,
+        gracePeriodDays: place.gracePeriodDays,
+        hearingDays: place.hearingDays,
+        stayDays: place.stayDays,
+        statute: place.statute,
+        confidence: place.confidence,
+        estimatedFields: place.estimatedFields,
+      },
+    ]),
+  );
 const RENT_VALUE = housingData.countyRentValue as unknown as Record<
   string,
   [number | null, number | null]
@@ -328,7 +383,7 @@ export function publishedRentValueOf(
     NATIONAL.rentValue;
   return [row?.[0] || state[0], row?.[1] || state[1]];
 }
-const DWELLINGS_KEY = "housingDwellings";
+
 /** The year each owner bought its home (the opening's draw from ACS B25038), read by the housing history. */
 const HOME_BOUGHT_KEY = "housingHomeBought";
 /** Housing's numbers with the economy's and credit's beside them (the price path and the mortgages read both). */
@@ -516,15 +571,37 @@ function groupDwellings(
   });
 }
 
-/** Annual pay of a household's members from their recorded current jobs. */
+/**
+ * What a household has coming in a day on the opening's records: its members'
+ * recorded current jobs plus the income awards paid to it (retirement,
+ * survivors; `household-income.ts`). The award is the part a household living
+ * on retirement has, so it is ranked and priced by what it is paid and not as
+ * one that earns nothing.
+ */
 function householdIncome(
   jobs: readonly JobInput[],
   memberIds: readonly string[],
+  awardsDaily: number,
 ): number {
   const members = new Set(memberIds);
-  return jobs
-    .filter((job) => members.has(job.personId) && job.endsAt === undefined)
-    .reduce((sum, job) => sum + job.wageDailyMinor, 0);
+  return (
+    jobs
+      .filter((job) => members.has(job.personId) && job.endsAt === undefined)
+      .reduce((sum, job) => sum + job.wageDailyMinor, 0) + awardsDaily
+  );
+}
+
+/** The daily pay of the income awards among `contracts`, by the household each is paid to. */
+function awardsDailyByHousehold(
+  contracts: readonly FinanceContractInput[],
+): ReadonlyMap<string, number> {
+  const out = new Map<string, number>();
+  for (const row of contracts) {
+    const home = row.recipientIncome?.householdId;
+    if (home)
+      out.set(home, (out.get(home) ?? 0) + awardYearMinor(row) / DAYS_PER_YEAR);
+  }
+  return out;
 }
 
 /**
@@ -599,20 +676,6 @@ export function expectedRenterHouseholds(
   return homes.length - Math.round((homes.length * tenure[1]) / tenure[0]);
 }
 
-/** Each town home's tenure as the opening wrote it (`withHousing`), by household id; empty before it. */
-export function openingTenureOf(world: {
-  readonly placeMetadata?: Readonly<Record<string, string>>;
-}): ReadonlyMap<string, "own" | "rent"> {
-  const rows = JSON.parse(world.placeMetadata?.[DWELLINGS_KEY] ?? "[]") as [
-    string,
-    string,
-  ][];
-  const tenure = new Map<string, "own" | "rent">();
-  for (const [id, kind] of rows)
-    if (kind === "own" || kind === "rent") tenure.set(id, kind);
-  return tenure;
-}
-
 export function withHousing(input: CoreInput): CoreInput {
   const town = housingTownOf(input);
   if (!town) return input;
@@ -624,6 +687,7 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
   const [medianRent] = rentValueOf(town.county, input.seed);
   if (!tenure || !medianRent) return input;
   const people = new Map(input.people.map((row) => [row.id, row]));
+  const fullAwards = awardsDailyByHousehold(input.finance?.contracts ?? []);
   const oldestOf = (births: readonly string[]) =>
     Math.min(...births.map((date) => Number(date.slice(0, 4))));
   const unplaced = input.residents
@@ -642,7 +706,11 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
         id: row.id,
         counted: false,
         memberIds: row.memberIds,
-        income: householdIncome(input.jobs, row.memberIds),
+        income: householdIncome(
+          input.jobs,
+          row.memberIds,
+          fullAwards.get(row.id) ?? 0,
+        ),
         oldest: oldestOf(
           row.memberIds.map((id) => people.get(id)?.birthDate ?? "9999"),
         ),
@@ -665,7 +733,11 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
         // What the household will be paid, as the residents' opening counts it:
         // its recorded jobs and its share of the place's unplaced workers.
         income:
-          householdIncome(row.jobs, row.household.memberIds) +
+          householdIncome(
+            row.jobs,
+            row.household.memberIds,
+            awardsDailyByHousehold(row.contracts).get(row.household.id) ?? 0,
+          ) +
           ((unplaced?.workers.get(row.household.id) ?? 0) *
             (unplaced?.payByPool.get(
               unplacedPoolOf(row.household.placeId, false),
@@ -895,11 +967,6 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
   );
 }
 
-function store(api: CoreAPI) {
-  return api.moduleState(HOUSING_MODULE_ID);
-}
-const core = (api: CoreAPI) => api.state as CoreState;
-
 /** Opening kin and officials can arrive after the town's housing input was built. */
 function openMissingHomes(api: CoreAPI): void {
   const c = core(api);
@@ -914,6 +981,8 @@ function openMissingHomes(api: CoreAPI): void {
   }
   const jobs = [...c.jobs.values()].filter((row) => !row.endsAt);
   const leases = new Map<string, FinanceContractInput>();
+  // A household already paying for its home, or one whose money no engine
+  // runs, is given no lease or mortgage here.
   const contracted = new Set<string>();
   for (const row of c.finance.contracts.values()) {
     if (!row.householdId || row.endedAt) continue;
@@ -921,6 +990,26 @@ function openMissingHomes(api: CoreAPI): void {
     if (row.id.startsWith("lease:") || row.id.startsWith(MORTGAGE_PREFIX))
       contracted.add(row.householdId);
   }
+  // Someone filled in far from the town with no pay and no cost of living
+  // (a passed-over nominee, a reserve bank's president) has a home on
+  // record, but no money moves for them (SG-WORLD-coarse-place-no-payroll,
+  // kept as the game's answer, owner, Nov 10), so no rent or mortgage is
+  // owed that nothing could pay.
+  const paid = new Set(
+    jobs.filter((row) => row.wageDailyMinor > 0).map((row) => row.personId),
+  );
+  for (const households of missing.values())
+    for (const household of households)
+      if (
+        !household.memberIds.some((id) => {
+          const person = c.people.get(id);
+          return (
+            person?.alive &&
+            (person.livingCostDailyMinor > 0 || paid.has(person.id))
+          );
+        })
+      )
+        contracted.add(household.id);
   for (const [placeId, households] of missing) {
     const place = corePlaceByJurisdictionId(placeId as EntityId);
     const stateKey = placeStateKey(placeId) ?? undefined;
@@ -938,6 +1027,14 @@ function openMissingHomes(api: CoreAPI): void {
       (place ? mapCountyGeoid(place.key) : undefined) ??
       (stateCounty ? `${stateCounty.slice(0, 2)}000` : `${NATION}:${usps}`);
     const memberIds = new Set(households.flatMap((row) => row.memberIds));
+    const homeIds = new Set(households.map((row) => row.id));
+    const liveAwards = [...c.finance.contracts.values()].filter(
+      (row) =>
+        !row.endedAt &&
+        row.recipientIncome &&
+        homeIds.has(row.recipientIncome.householdId),
+    ) as unknown as FinanceContractInput[];
+    const fullAwards = awardsDailyByHousehold(liveAwards);
     const input: CoreInput = {
       seed: c.seed,
       startedAt: makeIsoDate(c.date),
@@ -957,7 +1054,10 @@ function openMissingHomes(api: CoreAPI): void {
       jobs: jobs.filter((row) => memberIds.has(row.personId)),
       organizations: [...c.organizations.values()],
       finance: {
-        contracts: [],
+        // The income awards its households are paid, so a retired household
+        // is ranked and priced by them (`householdIncome`); only newly made
+        // leases and mortgages are added to the world from what comes back.
+        contracts: liveAwards,
         facilities: [],
         businesses: [...c.finance.businesses.values()],
         gaps: [],
@@ -1013,7 +1113,11 @@ function openMissingHomes(api: CoreAPI): void {
       county,
       households.map((row) => ({
         ...row,
-        income: householdIncome(input.jobs, row.memberIds),
+        income: householdIncome(
+          input.jobs,
+          row.memberIds,
+          fullAwards.get(row.id) ?? 0,
+        ),
       })),
       dwellings,
     ))
@@ -1043,19 +1147,11 @@ function housingPlace(
   };
 }
 
-/** A counted household's record in the groups' store, by household id (never built as a person record). */
-function countedHousehold(c: CoreState, householdId: string) {
-  const store = residentsRuntime(c)?.store;
-  const at = store?.householdOf.get(householdId);
-  const h = at === undefined ? undefined : store!.households[at];
-  return h && !h.gone ? h : undefined;
-}
-
 function steps(
   api: CoreAPI,
   usps = api.state.placeMetadata?.housingState ?? "",
 ): Steps & { usps: string } {
-  const row = EVICTION[usps];
+  const row = EVICTION_STEPS[usps];
   if (!row) throw new Error("No recorded eviction steps for this place.");
   // Steps below "high" confidence are recalled, not read from the statute text yet.
   if (row.confidence !== "high") stopgap("SG-WORLD-housing-eviction-steps");
@@ -1076,7 +1172,7 @@ function householdSteps(
     home?.usps ?? api.state.placeMetadata?.housingState ?? "",
   );
   // A national-only address has no recorded state eviction law.
-  return EVICTION[usps] ? steps(api, usps) : undefined;
+  return EVICTION_STEPS[usps] ? steps(api, usps) : undefined;
 }
 
 function schedule(
@@ -1401,12 +1497,8 @@ function landlordPayout(api: CoreAPI): void {
 /** The economy's consumer price level by month (history and simulated), for prices past the published data. */
 function macroPrices(api: CoreAPI): PriceLevel | undefined {
   if (!(api.state as CoreState).modules.has("macro")) return undefined;
-  const months = api.moduleState("macro").table("months");
   return (date) =>
-    (
-      months.get(`macro-month:${date.slice(0, "YYYY-MM".length)}`) as
-        { priceIndex: number } | undefined
-    )?.priceIndex;
+    macroMonthAt(api, date.slice(0, "YYYY-MM".length))?.priceIndex;
 }
 
 /** Members under 18, from their birth dates. */
@@ -1724,8 +1816,7 @@ function countedBuyWorld(api: CoreAPI): CountedBuyWorld {
 }
 
 function review(api: CoreAPI): void {
-  const c = core(api),
-    law = steps(api);
+  const law = steps(api);
   releaseVacatedRentals(api);
   rehouse(api);
   renewRentalLeases(api);
@@ -1764,11 +1855,70 @@ function review(api: CoreAPI): void {
   landlordPayout(api);
   buyHomes(api);
   weighCountedBuyers(api);
+  // Late rent is weighed on each state's own day: the day after its grace
+  // period ends (CTO, Nov 26, 7:15 p.m.), scheduled a month ahead.
+  scheduleArrearsReviews(api, nextMonthFirst(api));
+}
+
+/** The 1st of next month. */
+function nextMonthFirst(api: CoreAPI): ReturnType<typeof makeIsoDate> {
+  return makeIsoDate(
+    `${addDays(makeIsoDate(`${api.state.date.slice(0, "YYYY-MM".length)}-01`), 32).slice(0, "YYYY-MM".length)}-01`,
+  );
+}
+
+/** The calendar work that weighs one grace period's late rent. */
+const ARREARS_REVIEW = "housing-arrears-review";
+
+/**
+ * Each grace period the housing engine's households live under, once: the
+ * town's state's, and the state of every home on record (an official's
+ * household elsewhere is under its own state's law).
+ */
+function gracePeriods(api: CoreAPI): ReadonlySet<number> {
+  const states = new Set<string>([
+    String(api.state.placeMetadata?.housingState ?? ""),
+  ]);
+  for (const row of store(api).table("dwellings").rows())
+    if (row.usps) states.add(String(row.usps));
+  const graces = new Set<number>();
+  for (const usps of states)
+    if (EVICTION_STEPS[usps]) graces.add(steps(api, usps).gracePeriodDays);
+  return graces;
+}
+
+/**
+ * Schedules a month's late-rent reviews: rent falls due on the 1st, so each
+ * grace period's leases are weighed the day after it ends (a 5-day grace on
+ * the 7th, none on the 2nd).
+ */
+function scheduleArrearsReviews(
+  api: CoreAPI,
+  monthFirst: ReturnType<typeof makeIsoDate>,
+): void {
+  const calendar = api.moduleCalendar(HOUSING_MODULE_ID);
+  for (const grace of gracePeriods(api)) {
+    const date = addDays(monthFirst, grace + 1);
+    const key = `arrears:${grace}:${date}`;
+    if (date <= api.state.date || calendar.get(key)) continue;
+    schedule(api, key, date, ARREARS_REVIEW, "housing:state");
+  }
+}
+
+/** Weighs the late rent of the leases under one grace period: each household settles what it can, then the landlord weighs the leases past their grace. */
+function reviewArrears(api: CoreAPI, grace: number): void {
+  const c = core(api);
   // A household behind on rent weighs settling part of it from its spare cash before the landlord weighs the lease.
   for (const [id, row] of [...c.finance.contracts].sort((a, b) =>
     a[0].localeCompare(b[0]),
   ))
-    if (id.startsWith("lease:") && !row.endedAt && row.arrearsMinor > 0) {
+    if (
+      id.startsWith("lease:") &&
+      !row.endedAt &&
+      row.arrearsMinor > 0 &&
+      row.householdId &&
+      householdSteps(api, row.householdId)?.gracePeriodDays === grace
+    ) {
       const settled = settleArrears(api, id, "arrears-settled");
       // What the household owed, held and was willing to settle this month (paid 0 when it holds nothing beyond a month's living); a payment's ledger entries are `arrears-settled:<lease>:<date>:<payer>`.
       store(api)
@@ -1798,7 +1948,12 @@ function review(api: CoreAPI): void {
     const leaseLaw = row.householdId
       ? householdSteps(api, row.householdId)
       : undefined;
-    if (!leaseLaw || days <= leaseLaw.gracePeriodDays) continue;
+    if (
+      !leaseLaw ||
+      leaseLaw.gracePeriodDays !== grace ||
+      days <= leaseLaw.gracePeriodDays
+    )
+      continue;
     const owed = row.amountMinor > 0 ? row.arrearsMinor / row.amountMinor : 0;
     const months = days / daysPerMonth(api);
     late.push({
@@ -1811,7 +1966,11 @@ function review(api: CoreAPI): void {
     });
   }
   // Counted households behind on rent, by their group's arrears, weighed by the same reasons.
-  const town = c.placeMetadata?.housingTown;
+  // Counted households live in the town, under its state's law.
+  const town =
+    steps(api).gracePeriodDays === grace
+      ? c.placeMetadata?.housingTown
+      : undefined;
   const counted = new Map(
     (town
       ? countedLate(
@@ -2146,45 +2305,6 @@ function daysPerMonth(api: CoreAPI): number {
   );
 }
 
-const median = (values: number[]) => {
-  const sorted = values.filter((v) => v > 0).sort((a, b) => a - b);
-  return sorted.length ? sorted[Math.floor(sorted.length / 2)]! : 0;
-};
-
-/**
- * Each requested place's rents (a renting household's lease while it runs,
- * else the rent on its dwelling) and the renting households they stand for:
- * a counted household counts as many as its weight says.
- */
-function collectRents(
-  api: CoreAPI,
-  places: ReadonlyMap<string, { rents: number[]; renters: number }>,
-): void {
-  const c = core(api),
-    residents = residentsRuntime(c);
-  for (const row of store(api).table("dwellings").rows() as unknown as {
-    householdId: string;
-    tenure: string;
-    rentMinor?: number;
-  }[]) {
-    if (row.tenure !== "rent") continue;
-    const at =
-      c.households.get(row.householdId)?.placeId ??
-      countedHousehold(c, row.householdId)?.placeId;
-    const place = at === undefined ? undefined : places.get(at);
-    if (!place) continue;
-    const lease = c.finance.contracts.get(`lease:${row.householdId}`);
-    place.rents.push(
-      lease && !lease.endedAt ? lease.amountMinor : (row.rentMinor ?? 0),
-    );
-    const counted = residents?.store.householdOf.get(row.householdId);
-    place.renters +=
-      counted === undefined
-        ? 1
-        : residents!.store.weightOf(residents!.store.households[counted]!);
-  }
-}
-
 /** A town's typical monthly rent alone: `townFigures`' rent, without reading home values and pay. */
 function townRentMinor(api: CoreAPI, placeId: string): number {
   const place = { rents: [] as number[], renters: 0 };
@@ -2197,63 +2317,6 @@ export interface TownHousingFigures {
   rentMinor: number;
   monthlyPayMinor: number;
   renters: number;
-}
-
-/** Read the requested places together without rescanning every dwelling for each place. */
-export function townFiguresByPlace(
-  api: CoreAPI,
-  placeIds: ReadonlySet<string>,
-): Map<string, TownHousingFigures> {
-  const grouped = new Map(
-    [...placeIds].map((id) => [
-      id,
-      {
-        values: [] as number[],
-        rents: [] as number[],
-        // The renting households these rents stand for: a counted household
-        // counts as many as its weight says.
-        renters: 0,
-      },
-    ]),
-  );
-  if (!grouped.size) return new Map();
-  const homes = ownedHomes(
-    api,
-    placeIds.size === 1 ? placeIds.values().next().value : undefined,
-  );
-  for (const row of homes)
-    grouped.get(row.placeId)?.values.push(row.valueMinor);
-  collectRents(api, grouped);
-  const pay = townPayByPlace(api, placeIds);
-  return new Map(
-    [...grouped].map(([id, row]) => [
-      id,
-      {
-        homeValueMinor: median(row.values),
-        rentMinor: median(row.rents),
-        monthlyPayMinor: pay.get(id) ?? 0,
-        renters: row.renters,
-      },
-    ]),
-  );
-}
-
-/** Each place's median monthly pay at the jobs its firms hold. */
-function townPayByPlace(
-  api: CoreAPI,
-  placeIds: ReadonlySet<string>,
-): Map<string, number> {
-  const c = core(api);
-  const pay = new Map<string, number[]>([...placeIds].map((id) => [id, []]));
-  const days = api.parameter("jobsDaysPerYear"),
-    months = api.parameter("macroMonthsPerYear");
-  for (const job of c.jobs.values()) {
-    if (job.endsAt !== undefined) continue;
-    const at = c.organizations.get(job.organizationId)?.placeId;
-    if (at !== undefined)
-      pay.get(at)?.push((job.wageDailyMinor * days) / months);
-  }
-  return new Map([...pay].map(([id, rows]) => [id, median(rows)]));
 }
 
 /**
@@ -2294,17 +2357,7 @@ function stepPriceLevels(api: CoreAPI): void {
     );
   }
   const month = c.date.slice(0, "YYYY-MM".length);
-  const latest = c.modules.has("macro")
-    ? (
-        api.moduleState("macro").table("state").get("macro:state") as
-          { latestMonth: string } | undefined
-      )?.latestMonth
-    : undefined;
-  const macroMonth = latest
-    ? (api.moduleState("macro").table("months").get(`macro-month:${latest}`) as
-        | { id: string; mortgage30Pct: number; hourlyEarnings: number }
-        | undefined)
-    : undefined;
+  const macroMonth = latestMacroMonth(api);
   const p = (key: string) => api.parameter(key);
   const opened =
     (
@@ -2489,9 +2542,7 @@ function countedCaseWeight(api: CoreAPI, householdId: string): number {
 function payCounsel(api: CoreAPI, caseId: string, caseSite: string) {
   const c = core(api);
   // A counted household's place is the town's counted tier (`counted:<town>`); its case is the town's like a full household's.
-  const placeId = caseSite.startsWith(COUNTED_PLACE_PREFIX)
-    ? caseSite.slice(COUNTED_PLACE_PREFIX.length)
-    : caseSite;
+  const placeId = realPlaceOf(caseSite);
   const row = store(api).table("counsel").get(placeId) as
     { inForce?: boolean; fundedById?: string } | undefined;
   const statute =
@@ -2767,7 +2818,8 @@ function remove(api: CoreAPI, caseId: string, owed: number): void {
 
 /**
  * A household behind on rent settles part of what it owes: the cash its
- * members hold beyond a month of living cost, times how far their traits lean
+ * members hold beyond a month of what living costs them besides the home
+ * (never less than the everyday basket), times how far their traits lean
  * toward settling what is owed over letting it lapse (a sliding scale, no
  * fixed share). It runs each month for every full household with rent owed,
  * and once when a counted household behind is filled in (its group's arrears
@@ -2783,6 +2835,7 @@ function settleArrears(
   read: {
     cashMinor: number;
     livingMonthMinor: number;
+    keptMinor: number;
     willingness: number;
     owedMinor: number;
   };
@@ -2814,7 +2867,29 @@ function settleArrears(
     : api.parameter("zero");
   const willingness = (api.parameter("one") + lean) / 2;
   const owedMinor = lease.arrearsMinor;
-  const spare = Math.max(0, cashMinor - livingMonthMinor);
+  // Shelter is paid once (housing-shelter): what the household keeps back is
+  // a month of what living costs beyond the home it owes for, never less
+  // than a month of the everyday basket for its size. Keeping back the whole
+  // month, rent and all, left a household that held what it owed paying none.
+  const basketMonthMinor = Math.round(
+    (householdDailyCostMinor({
+      seed: c.seed,
+      stateKey: placeStateKey(
+        c.households.get(lease.householdId ?? "")?.placeId,
+      ),
+      size: Math.max(members.length, api.parameter("one")),
+      rent: null,
+      parameter: (key) => api.parameter(key),
+    }) *
+      api.parameter("jobsDaysPerYear")) /
+      api.parameter("macroMonthsPerYear"),
+  );
+  const keptMinor = Math.max(
+    basketMonthMinor,
+    livingMonthMinor -
+      Math.round(lease.amountMinor / Math.max(lease.periodMonths, 1)),
+  );
+  const spare = Math.max(0, cashMinor - keptMinor);
   const paidMinor =
     owedMinor > 0
       ? payArrears(
@@ -2826,7 +2901,7 @@ function settleArrears(
       : 0;
   return {
     paidMinor,
-    read: { cashMinor, livingMonthMinor, willingness, owedMinor },
+    read: { cashMinor, livingMonthMinor, keptMinor, willingness, owedMinor },
   };
 }
 
@@ -2907,6 +2982,12 @@ export function openHousing(api: CoreAPI): void {
     });
   }
   scheduleReview(api);
+  // This month's late-rent reviews still to come, and next month's.
+  scheduleArrearsReviews(
+    api,
+    makeIsoDate(`${api.state.date.slice(0, "YYYY-MM".length)}-01`),
+  );
+  scheduleArrearsReviews(api, nextMonthFirst(api));
 }
 
 export const HOUSING_MODULE: PreStartModule = {
@@ -3003,6 +3084,8 @@ export const HOUSING_MODULE: PreStartModule = {
     if (work.kind === "housing-review") {
       review(api);
       scheduleReview(api);
+    } else if (work.kind === ARREARS_REVIEW) {
+      reviewArrears(api, Number(work.key.split(":")[1]));
     } else if (work.kind === "housing-foreclosure-sale") {
       const caseId = work.sourceRecordIds[0]!;
       const removalAt = foreclosureSale(api, caseId);
@@ -3032,89 +3115,3 @@ export const HOUSING_MODULE: PreStartModule = {
     openHousing(api);
   },
 };
-
-/** Owned homes for property tax (OPUS-GOV): each owner household's place and the home's value today. */
-export function ownedHomes(
-  api: CoreAPI,
-  atPlaceId?: string,
-): { householdId: string; placeId: string; valueMinor: number }[] {
-  const c = api.state as CoreState;
-  if (!c.modules.has(HOUSING_MODULE_ID)) return [];
-  const out: { householdId: string; placeId: string; valueMinor: number }[] =
-    [];
-  for (const row of store(api).table("dwellings").rows() as unknown as {
-    householdId: string;
-    tenure: string;
-    valueMinor?: number;
-    priceLevel?: number;
-  }[]) {
-    if (row.tenure !== "own" || !row.valueMinor) continue;
-    const placeId =
-      c.households.get(row.householdId)?.placeId ??
-      countedHousehold(c, row.householdId)?.placeId;
-    if (!placeId || (atPlaceId !== undefined && placeId !== atPlaceId))
-      continue;
-    // The one value rule: the value when valued times the place's level now
-    // over its level then (an opening home, the opening's level).
-    out.push({
-      householdId: row.householdId,
-      placeId,
-      valueMinor: homeValueToday(api, placeId, row.valueMinor, row.priceLevel),
-    });
-  }
-  return out;
-}
-
-/**
- * Whether a household owns or rents its home, from its dwelling record, and
- * for a renter the rent it pays (the dwelling's, else its lease's); undefined
- * with no dwelling.
- */
-export function dwellingTenure(
-  api: CoreAPI,
-  householdId: string,
-):
-  { tenure: "own" | "rent"; recordId: string; rentMinor?: number } | undefined {
-  const c = api.state as CoreState;
-  if (!c.modules.has(HOUSING_MODULE_ID)) return undefined;
-  const recordId = `dwelling:${householdId}`;
-  const row = store(api).table("dwellings").get(recordId) as
-    { tenure?: string; rentMinor?: number } | undefined;
-  if (row?.tenure === "own") return { tenure: "own", recordId };
-  if (row?.tenure !== "rent") return undefined;
-  const rentMinor =
-    row.rentMinor ??
-    c.finance.contracts.get(`lease:${householdId}`)?.amountMinor;
-  return { tenure: "rent", recordId, ...(rentMinor ? { rentMinor } : {}) };
-}
-
-/**
- * The day a household began living in its present home, where it changed
- * homes in play (rented again after an eviction, bought a house): the
- * record's own date. Undefined for the home it opened in, whose date the
- * past moves hold, so a reader (voter registration) takes the address as
- * changed only by a move on record.
- */
-export function dwellingMovedIn(
-  api: CoreAPI,
-  householdId: string,
-): string | undefined {
-  if (!(api.state as CoreState).modules.has(HOUSING_MODULE_ID))
-    return undefined;
-  const row = store(api).table("dwellings").get(`dwelling:${householdId}`) as
-    { since?: string; basis?: string } | undefined;
-  return row?.basis && row.basis !== "opening" ? row.since : undefined;
-}
-
-/** The kind of home a household lives in (house, rowhouse, apartment, mobile-home, farmhouse), for the home picture. */
-export function dwellingKind(
-  api: CoreAPI,
-  householdId: string,
-): string | undefined {
-  if (!(api.state as CoreState).modules.has(HOUSING_MODULE_ID))
-    return undefined;
-  return (
-    store(api).table("dwellings").get(`dwelling:${householdId}`) as
-      { kind?: string } | undefined
-  )?.kind;
-}

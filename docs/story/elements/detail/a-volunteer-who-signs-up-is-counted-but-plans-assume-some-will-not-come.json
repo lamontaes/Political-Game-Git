@@ -1,0 +1,31 @@
+{
+  "id": "a-volunteer-who-signs-up-is-counted-but-plans-assume-some-will-not-come",
+  "kind": "detail",
+  "summary": "{name} signs up for a shift and goes on the list, and the campaign plans for fewer people than the list shows.",
+  "realLife": "Organizing guides say to expect a share of signed-up volunteers not to show, from about a fifth to a half depending on the guide, and say to call or text before the shift and size the work to those who confirm.",
+  "sources": [
+    "https://www.thecampaignworkshop.com/blog/grassroots/grassroots-campaign",
+    "https://callhub.io/blog/phone-banking/manage-phone-bank-volunteers/"
+  ],
+  "fits": ["campaign", "journal"],
+  "slots": ["{name}", "{shift}"],
+  "gates": ["The volunteer has said yes to a shift or to giving time."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a volunteer shift record that separates signed on from showed up; the sign-on itself is the volunteer-yes entry.",
+  "turns": [
+    {
+      "turn": "reminded-and-shows",
+      "what": "A reminder the week before and the day before brings them in.",
+      "pulledBy": "The campaign called or texted them.",
+      "writesBack": "The shift is worked and the person stays on the roster."
+    },
+    {
+      "turn": "signed-on-and-fades",
+      "what": "They do not come and are not reached again.",
+      "pulledBy": "No one followed up, or other work took the time.",
+      "writesBack": "The roster still lists them but no time was worked."
+    }
+  ]
+}
