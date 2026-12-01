@@ -5,6 +5,7 @@ import {
   drawBirthday,
   ageAtStart,
   birthYears,
+  creatorPlaceSearch,
   creatorStates,
   creatorTowns,
 } from "../creator";
@@ -63,6 +64,8 @@ export const pageRoutes: readonly Route[] = [
           years: birthYears(Number(q.get("month")), Number(q.get("day"))),
         });
       else if (route === "states") send(200, creatorStates());
+      else if (route === "places")
+        send(200, creatorPlaceSearch(q.get("q") ?? "", seed));
       else if (route === "towns")
         send(200, creatorTowns(q.get("state") ?? "", q.get("q") ?? "", seed));
       else if (route === "appearance") {

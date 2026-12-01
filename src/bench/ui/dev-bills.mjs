@@ -39,13 +39,11 @@ export async function devBillsPanel({ labels, onDone }) {
   const memberBox = select({ label: labels.sponsor, value: "", options: [] });
   const fillMembers = () => {
     const body = bodies.find((b) => b.id === bodyBox.value);
-    memberBox.replaceChildren(
-      ...body.members.map((m) =>
-        el("option", {
-          value: m.key,
-          textContent: `${m.givenName} ${m.familyName}${m.party ? ` · ${m.party}` : ""}`,
-        }),
-      ),
+    memberBox.setOptions(
+      body.members.map((m) => ({
+        value: m.key,
+        label: `${m.givenName} ${m.familyName}${m.party ? ` · ${m.party}` : ""}`,
+      })),
     );
   };
   bodyBox.addEventListener("change", fillMembers);

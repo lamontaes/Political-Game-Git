@@ -244,17 +244,71 @@ export function creatorTowns(stateKey: string, query: string, seed: string) {
   return searchCorePlaces(query, Infinity, {
     stateJurisdictionKey: stateKey,
     scope: "locality",
-  }).map((place) => {
-    const population = place.sourceGeoid
-      ? placeReferencePopulation(place.sourceGeoid, seed)
-      : null;
-    const county = apart.get(place.key);
+  }).map((place) => townEntry(place, apart.get(place.key), seed));
+}
+
+/** One town as the creator lists it: name, population, and the county where the name is repeated. */
+function townEntry(
+  place: ReturnType<typeof searchCorePlaces>[number],
+  county: string | undefined,
+  seed: string,
+) {
+  const population = place.sourceGeoid
+    ? placeReferencePopulation(place.sourceGeoid, seed)
+    : null;
+  return {
+    key: place.key,
+    name: place.displayName,
+    population: population ? population.value : parameter("targetPopulation"),
+    ...(population ? {} : { estimated: true }),
+    ...(county ? { county } : {}),
+  };
+}
+
+/** How many places the typed town field offers at once, so the list never needs to scroll. */
+export const PLACE_SUGGESTIONS = 6;
+
+/**
+ * Places matching what the player typed in the creator's one town field,
+ * from every state at once ("Marietta", "Marietta, Ohio" or "Ohio"), the
+ * best few only so the list fits and never scrolls. Each carries its state,
+ * so choosing one fills the state too. A name the state repeats carries its
+ * county, read only for the states the few results touch.
+ */
+export function creatorPlaceSearch(query: string, seed: string) {
+  const typed = query.replace(/,/g, " ").replace(/\s+/g, " ").trim();
+  if (typed.length === 0) return [];
+  const states = new Map(
+    corePlaceStateIdentities().map((row) => [row.jurisdictionKey, row]),
+  );
+  const found = searchCorePlaces(typed, PLACE_SUGGESTIONS, {
+    scope: "locality",
+  });
+  // Where the same name shows twice in one state, the county tells them apart.
+  const repeated = new Set(
+    found
+      .filter(
+        (place, at) =>
+          found.findIndex(
+            (other) =>
+              other.displayName === place.displayName &&
+              other.stateJurisdictionKey === place.stateJurisdictionKey,
+          ) !== at,
+      )
+      .map((place) => place.stateJurisdictionKey ?? ""),
+  );
+  return found.map((place) => {
+    const stateKey = place.stateJurisdictionKey ?? "";
+    const county = repeated.has(stateKey)
+      ? stateTownFacts(stateKey).get(place.key)
+      : undefined;
     return {
-      key: place.key,
-      name: place.displayName,
-      population: population ? population.value : parameter("targetPopulation"),
-      ...(population ? {} : { estimated: true }),
-      ...(county ? { county } : {}),
+      ...townEntry(place, county, seed),
+      state: {
+        key: stateKey,
+        name: states.get(stateKey)?.name ?? stateKey,
+        capitol: stateCapitolPicture(stateKey || null),
+      },
     };
   });
 }

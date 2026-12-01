@@ -8,6 +8,8 @@
 import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { numberBox } from "./fields.mjs";
+import { datePicker } from "./date-picker.mjs";
+import { MONTH_NAMES } from "../../english/plain-words.mjs";
 import { rosterScreen } from "./roster-screen.mjs";
 import { rosterTitle, stripSection } from "./strips.mjs";
 
@@ -64,12 +66,18 @@ export function draftCard({ groups, words, today = "", onDraft }) {
       });
     let firstDate = null;
     const dateField = (name) => {
-      const field = el("input", {
-        type: "date",
-        className: "draft-step-date",
-        ariaLabel: name,
+      const field = datePicker({
+        labels: words.datePicker,
+        monthNames: MONTH_NAMES,
+        empty: name,
+        // The years from the day after today on.
+        yearsFor: async () =>
+          Array.from({ length: 31 }, (_, i) => {
+            const year = Number((tomorrow || today || "2025").slice(0, 4)) + i;
+            return { year, label: String(year) };
+          }),
       });
-      if (tomorrow) field.min = tomorrow;
+      field.classList.add("draft-step-date");
       field.addEventListener("input", () => checkRise());
       return field;
     };
