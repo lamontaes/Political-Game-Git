@@ -8,12 +8,12 @@
  */
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { buildBenchWorld } from "../bench/world";
-import { gameStartDate } from "./game-start";
-import { drawPlace } from "../../scripts/core2-year/place";
-import { setBookkeeping } from "./bookkeeping";
-import { coreAPI } from "./state";
-import { giveControlledJobFullWeek } from "./modules/jobs";
+import { buildBenchWorld } from "../../../src/bench/world";
+import { gameStartDate } from "../../../src/core2/game-start";
+import { drawPlace } from "../../../scripts/core2-year/place";
+import { setBookkeeping } from "../../../src/core2/bookkeeping";
+import { coreAPI } from "../../../src/core2/state";
+import { giveControlledJobFullWeek } from "../../../src/core2/modules/jobs";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
 

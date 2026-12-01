@@ -36,4 +36,4 @@ The job the player already holds when they are picked takes the same week throug
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/jobs.ts, src/core2/data/jobs/parameters.json, src/bench/card.ts, src/bench/openings.ts, src/bench/play.mjs, src/bench/data/controls.json, src/core2/jobs-player-offers.test.ts, src/core2/jobs-player-week.test.ts (new), src/core2/work-state.ts, src/core2/state.ts, src/core2/types.ts, src/bench/world.ts
+**Files.** src/core2/modules/jobs.ts, src/core2/data/jobs/parameters.json, src/bench/card.ts, src/bench/openings.ts, src/bench/play.mjs, src/bench/data/controls.json, tests/src/core2/jobs-player-offers.test.ts, tests/src/core2/jobs-player-week.test.ts (new), src/core2/work-state.ts, src/core2/state.ts, src/core2/types.ts, src/bench/world.ts
