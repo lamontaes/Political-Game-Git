@@ -16,7 +16,14 @@
  * Part 4: after a death, relatives grieve (grief.ts); grief pulls toward rest
  * and family and holds back organizing as it fades.
  */
-import { REMEMBERED_RECORD_KINDS, rememberEvent } from "../person-life";
+import {
+  REMEMBERED_RECORD_KINDS,
+  builtFactsOf,
+  keptEventsOf,
+  lifeOf,
+  lifeWordsOf,
+  rememberEvent,
+} from "../person-life";
 import {
   addDays,
   daysBetween,
@@ -36,7 +43,7 @@ import {
 } from "../closeness";
 import type { ModuleRow } from "../module-data";
 import { careNeedOf } from "./health";
-import { GRIEF, griefToday, recordDeath } from "../grief";
+import { GRIEF, griefToday, recordDeath, withGrief } from "../grief";
 import { ENCOUNTERS } from "../encounters";
 import { OPENING_KIN } from "../opening-kin";
 import {
@@ -64,10 +71,12 @@ import {
   pastServiceFor,
   prisonTermOf,
   wholePastOpened,
+  type HistorySource,
 } from "../past-module";
 import type {
   ActOffer,
   CoreAPI,
+  CoreEventInput,
   CoreState,
   OfferRound,
   PersonId,
@@ -89,7 +98,7 @@ import {
 /** The id a seat's holder is made under: `official:` and their term's id (officials.ts seatOfficial). */
 const OFFICIAL_PREFIX = "official:";
 import { departureRateFor, livesElsewhere, withinCountyRateFor } from "./moves";
-import { coreAPI } from "../state";
+import { coreAPI, openOpeningPeerTies } from "../state";
 import { pastViewShifts, setPastViewShifts } from "./views";
 import { pairKey } from "../kernel/ids";
 import { bookkeeping } from "../bookkeeping";
@@ -212,6 +221,9 @@ export {
 export {
   RECORD_MODULE_ID,
   promisesOf,
+  VOTE_CAST,
+  voteById,
+  votesCast,
   votesOf,
   type VoteRecordRow,
 } from "./record";
@@ -223,7 +235,10 @@ export { MOVED_AWAY_EVENT } from "./moves";
 // A business's staff in heads and the limit on its outside orders, for dev mode's Businesses.
 export { countedHeadcountOf, limitOutsideSales } from "../residents-economy";
 // A person's life as one list, for the screens that tell it (the card, the You screen).
+// The people family's face for its own tests and tools: a view reads a
+// person's past through historyOf (tests/guards/one-history.test.ts holds it).
 export { lifeOf, type LifeEvent } from "../person-life";
+
 export { heldDrivesOf } from "./drives";
 // A relative's letter and a missed family gathering, for the director's letter scene.
 export { FAMILY_CONTACT, FAMILY_GATHERING_MISSED } from "./kin-contact";
@@ -809,8 +824,46 @@ export function openStartingCircle(core: CoreState): void {
   }
 }
 
+/**
+ * A person's life, as the one history reader tells it for a person
+ * (src/core2/past-history.ts): their whole past written first, once, so
+ * every reader cites the same records (a card, the loading story and the
+ * Journal read the same rows), then what they went through in order.
+ */
+const LIFE_HISTORY: HistorySource = {
+  id: "life",
+  life: true,
+  open: (core, personId) => openWholePast(core, personId),
+  // The records of play a person keeps that the log let go.
+  kept: (core, personId) => keptEventsOf(core, personId),
+  // A record read by kind is told in the words the person's own list tells it in.
+  words: (core, personId, record, from) =>
+    lifeWordsOf(core, personId, record as unknown as CoreEventInput, from),
+  rows(core, scope, ask) {
+    if (!("person" in scope)) return [];
+    // A read by kind takes only the facts the person was made with of those
+    // kinds; the records of the past and of play come from the records
+    // themselves, so a lookup never builds the whole life.
+    if (ask.kinds || ask.from === "built")
+      return builtFactsOf(core, scope.person, ask.kinds);
+    return lifeOf(core, scope.person).map((event) => ({
+      ...event,
+      personIds: [scope.person, ...event.withIds],
+    }));
+  },
+};
+
 export const PEOPLE_MODULE: PreStartModule = {
   id: PEOPLE_MODULE_ID,
+  history: LIFE_HISTORY,
+  // The acts grief bears on carry its reason because this engine is loaded.
+  dataFor: withGrief,
+  // Townspeople open tied to the classmates and coworkers the records name.
+  onOpen: (core) => {
+    const opening = coreAPI(core);
+    for (const actor of core.people.values())
+      openOpeningPeerTies(core, opening, actor);
+  },
   // One row per household, replaced each week: what its time at home was made of.
   state: { schemaVersion: 1, tables: { [HOME_TIME_TABLE]: {} } },
   preStart: { phase: "people", run: peopleHistory },
