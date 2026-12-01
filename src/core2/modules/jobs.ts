@@ -5243,6 +5243,35 @@ function playerWorkWeek(api: CoreAPI, anchor: string) {
   };
 }
 
+/**
+ * The job the player already holds when they are picked takes the same
+ * full-time week as a job they are hired into (owner, Nov 24: "it should be 40
+ * hours a week, 9 to 5"), whatever way they got it. Other people's jobs keep
+ * the hours their role's schedule gives.
+ */
+export function giveControlledJobFullWeek(
+  api: CoreAPI,
+  personId: string,
+): void {
+  const c = core(api);
+  const job = c.people.get(personId as PersonId)?.jobId
+    ? c.jobs.get(c.people.get(personId as PersonId)!.jobId!)
+    : undefined;
+  if (!job || job.endsAt !== undefined || !controlled(c, personId)) return;
+  const commitment = [
+    ...(c.work.commitmentsByPerson.get(personId as PersonId) ?? []),
+  ]
+    .map((id) => c.work.commitments.get(id)!)
+    .find((row) => row.jobId === job.id && row.endsAt === undefined);
+  if (!commitment) return;
+  const week = playerWorkWeek(api, commitment.anchorDate);
+  api.reweekJob(
+    job.id,
+    week,
+    source(api, "The job the player holds is a full-time week, nine to five."),
+  );
+}
+
 function hire(
   api: CoreAPI,
   position: PositionRow,

@@ -26,6 +26,8 @@ claimed-at:
 
 **Fix.** In hire, a person the player controls gets a Monday-to-Friday week of nine to five on the commitment (parameters jobsPlayerWorkdayStartMinute, jobsPlayerWorkdayMinutes, jobsPlayerWorkdaysPerWeek), with hoursDaily following from it so the day's wage is the hour's pay times those hours; the card carries the commitment's week and the Jobs screen words it from the controls file; the openings view and list drop the hours row.
 
+The job the player already holds when they are picked takes the same week through a new `reweekJob` seam (giveControlledJobFullWeek, called in buildBenchWorld after the identity is chosen).
+
 **Time box.** 2 hours.
 
 **Rules.** Wire to the world: the hours are on the job record and its work commitment, and pay, the commitment and the screen all read that one record; other people's jobs keep their simulated hours.
@@ -34,4 +36,4 @@ claimed-at:
 
 **Waits on.** Nothing.
 
-**Files.** src/core2/modules/jobs.ts, src/core2/data/jobs/parameters.json, src/bench/card.ts, src/bench/openings.ts, src/bench/play.mjs, src/bench/data/controls.json, src/core2/jobs-player-offers.test.ts
+**Files.** src/core2/modules/jobs.ts, src/core2/data/jobs/parameters.json, src/bench/card.ts, src/bench/openings.ts, src/bench/play.mjs, src/bench/data/controls.json, src/core2/jobs-player-offers.test.ts, src/core2/jobs-player-week.test.ts (new), src/core2/work-state.ts, src/core2/state.ts, src/core2/types.ts, src/bench/world.ts
