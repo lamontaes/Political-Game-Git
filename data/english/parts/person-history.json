@@ -578,7 +578,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "person-history.story.partner.met.third.w2",
@@ -587,7 +588,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "person-history.story.partner.met.third.w3",
@@ -596,7 +598,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "person-history.story.partner.met.third.w4",
@@ -605,7 +608,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "person-history.story.partner.met.they",
@@ -614,7 +618,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "person-history.story.partner.met.they.w2",
@@ -623,7 +628,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "person-history.story.partner.met.they.w3",
@@ -632,7 +638,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "person-history.story.partner.met.they.w4",
@@ -641,7 +648,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "person-history.story.partner.met.i",
@@ -650,7 +658,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "person-history.story.partner.met.i.w2",
@@ -659,7 +668,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "person-history.story.partner.met.i.w3",
@@ -668,7 +678,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "person-history.story.partner.met.i.w4",
@@ -677,7 +688,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "person-history.story.partner.met-you.third",
@@ -704,7 +716,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-05-under-one-roof-or-not"]
     },
     {
       "key": "person-history.story.partner.home.third.w2",
@@ -713,7 +726,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-05-under-one-roof-or-not"]
     },
     {
       "key": "person-history.story.partner.home.third.w3",
@@ -722,7 +736,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-05-under-one-roof-or-not"]
     },
     {
       "key": "person-history.story.partner.home.third.w4",
@@ -731,7 +746,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-05-under-one-roof-or-not"]
     },
     {
       "key": "person-history.story.partner.home.they",
@@ -740,7 +756,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-05-under-one-roof-or-not"]
     },
     {
       "key": "person-history.story.partner.home.they.w2",
@@ -749,7 +766,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-05-under-one-roof-or-not"]
     },
     {
       "key": "person-history.story.partner.home.they.w3",
@@ -758,7 +776,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-05-under-one-roof-or-not"]
     },
     {
       "key": "person-history.story.partner.home.they.w4",
@@ -767,7 +786,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-05-under-one-roof-or-not"]
     },
     {
       "key": "person-history.story.partner.home.i",
@@ -776,7 +796,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-05-under-one-roof-or-not"]
     },
     {
       "key": "person-history.story.partner.home.i.w2",
@@ -785,7 +806,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-05-under-one-roof-or-not"]
     },
     {
       "key": "person-history.story.partner.home.i.w3",
@@ -794,7 +816,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-05-under-one-roof-or-not"]
     },
     {
       "key": "person-history.story.partner.home.i.w4",
@@ -803,7 +826,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-05-under-one-roof-or-not"]
     },
     {
       "key": "person-history.story.work.started.third",
@@ -1001,7 +1025,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.parent.third.w2",
@@ -1010,7 +1035,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.parent.third.w3",
@@ -1019,7 +1045,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.parent.third.w4",
@@ -1028,7 +1055,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.parent.they",
@@ -1037,7 +1065,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.parent.they.w2",
@@ -1046,7 +1075,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.parent.they.w3",
@@ -1055,7 +1085,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.parent.they.w4",
@@ -1064,7 +1095,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.parent.i",
@@ -1073,7 +1105,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.parent.i.w2",
@@ -1082,7 +1115,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.parent.i.w3",
@@ -1091,7 +1125,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.parent.i.w4",
@@ -1100,7 +1135,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.office.elected.third",
@@ -1217,7 +1253,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["the-first-loss-comes-before-the-first-win"]
     },
     {
       "key": "person-history.story.office.elected-again.they",
@@ -1226,7 +1263,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["the-first-loss-comes-before-the-first-win"]
     },
     {
       "key": "person-history.story.office.elected-again.i",
@@ -1235,7 +1273,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["the-first-loss-comes-before-the-first-win"]
     },
     {
       "key": "person-history.story.office.appointed.third",
@@ -1388,7 +1427,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b41-the-oath"]
     },
     {
       "key": "person-history.story.office.entered.third.w3",
@@ -1424,7 +1464,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b41-the-oath"]
     },
     {
       "key": "person-history.story.office.entered.they.w3",
@@ -1460,7 +1501,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b41-the-oath"]
     },
     {
       "key": "person-history.story.office.entered.i.w3",
@@ -1487,7 +1529,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["the-first-loss-comes-before-the-first-win"]
     },
     {
       "key": "person-history.story.office.entered-again.they",
@@ -1496,7 +1539,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["the-first-loss-comes-before-the-first-win"]
     },
     {
       "key": "person-history.story.office.entered-again.i",
@@ -1505,7 +1549,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["the-first-loss-comes-before-the-first-win"]
     },
     {
       "key": "person-history.story.office.elected-always.third",
@@ -1514,7 +1559,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["the-first-loss-comes-before-the-first-win"]
     },
     {
       "key": "person-history.story.office.elected-always.they",
@@ -1523,7 +1569,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["the-first-loss-comes-before-the-first-win"]
     },
     {
       "key": "person-history.story.office.elected-always.i",
@@ -1532,7 +1579,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["the-first-loss-comes-before-the-first-win"]
     },
     {
       "key": "person-history.story.office.appointed-always.third",
@@ -1568,7 +1616,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["the-first-loss-comes-before-the-first-win"]
     },
     {
       "key": "person-history.story.office.entered-always.they",
@@ -1577,7 +1626,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["the-first-loss-comes-before-the-first-win"]
     },
     {
       "key": "person-history.story.office.entered-always.i",
@@ -1586,7 +1636,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["the-first-loss-comes-before-the-first-win"]
     },
     {
       "key": "person-history.story.partner.moved-in.third",
@@ -1604,7 +1655,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-05-under-one-roof-or-not"]
     },
     {
       "key": "person-history.story.partner.moved-in.third.w3",
@@ -1676,7 +1728,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-05-under-one-roof-or-not"]
     },
     {
       "key": "person-history.story.partner.moved-in.i.w3",
@@ -1730,7 +1783,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "marries-a-few-years-after-graduating",
+        "pattern-b5-05-under-one-roof-or-not"
+      ]
     },
     {
       "key": "person-history.story.partner.married.third.w2",
@@ -1739,7 +1796,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "marries-a-few-years-after-graduating",
+        "pattern-b5-05-under-one-roof-or-not"
+      ]
     },
     {
       "key": "person-history.story.partner.married.third.w3",
@@ -1748,7 +1809,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "marries-a-few-years-after-graduating",
+        "pattern-b5-05-under-one-roof-or-not"
+      ]
     },
     {
       "key": "person-history.story.partner.married.third.w4",
@@ -1766,7 +1831,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "marries-a-few-years-after-graduating",
+        "pattern-b5-05-under-one-roof-or-not"
+      ]
     },
     {
       "key": "person-history.story.partner.married.they.w2",
@@ -1775,7 +1844,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "marries-a-few-years-after-graduating",
+        "pattern-b5-05-under-one-roof-or-not"
+      ]
     },
     {
       "key": "person-history.story.partner.married.they.w3",
@@ -1784,7 +1857,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "marries-a-few-years-after-graduating",
+        "pattern-b5-05-under-one-roof-or-not"
+      ]
     },
     {
       "key": "person-history.story.partner.married.they.w4",
@@ -1793,7 +1870,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "marries-a-few-years-after-graduating",
+        "pattern-b5-05-under-one-roof-or-not"
+      ]
     },
     {
       "key": "person-history.story.partner.married.i",
@@ -1802,7 +1883,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "marries-a-few-years-after-graduating",
+        "pattern-b5-05-under-one-roof-or-not"
+      ]
     },
     {
       "key": "person-history.story.partner.married.i.w2",
@@ -1811,7 +1896,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "marries-a-few-years-after-graduating",
+        "pattern-b5-05-under-one-roof-or-not"
+      ]
     },
     {
       "key": "person-history.story.partner.married.i.w3",
@@ -1820,7 +1909,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "marries-a-few-years-after-graduating",
+        "pattern-b5-05-under-one-roof-or-not"
+      ]
     },
     {
       "key": "person-history.story.partner.married.i.w4",
@@ -1829,7 +1922,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "marries-a-few-years-after-graduating",
+        "pattern-b5-05-under-one-roof-or-not"
+      ]
     },
     {
       "key": "person-history.story.partner.separated.third",
@@ -1865,7 +1962,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.died.third.w2",
@@ -1874,7 +1972,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.died.third.w3",
@@ -1883,7 +1982,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.died.third.w4",
@@ -1892,7 +1992,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.died.they",
@@ -1901,7 +2002,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.died.they.w2",
@@ -1910,7 +2012,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.died.they.w3",
@@ -1919,7 +2022,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.died.they.w4",
@@ -1928,7 +2032,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.died.i",
@@ -1937,7 +2042,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.died.i.w2",
@@ -1946,7 +2052,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.died.i.w3",
@@ -1955,7 +2062,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.loss.died.i.w4",
@@ -1964,7 +2072,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-04-someone-dying-someone-buried"]
     },
     {
       "key": "person-history.story.health.ill.third",
@@ -2027,7 +2136,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-c23-the-case-against-you"]
     },
     {
       "key": "person-history.story.law.accused.they",
@@ -2036,7 +2146,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-c23-the-case-against-you"]
     },
     {
       "key": "person-history.story.law.accused.i",
@@ -2045,7 +2156,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-c23-the-case-against-you"]
     },
     {
       "key": "person-history.story.law.arrested.third",
@@ -2054,7 +2166,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "arrest-follows-a-week-of-damaged-cars",
+        "arrests-come-months-after-a-vandalism-spree"
+      ]
     },
     {
       "key": "person-history.story.law.arrested.they",
@@ -2063,7 +2179,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "arrest-follows-a-week-of-damaged-cars",
+        "arrests-come-months-after-a-vandalism-spree"
+      ]
     },
     {
       "key": "person-history.story.law.arrested.i",
@@ -2072,7 +2192,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "arrest-follows-a-week-of-damaged-cars",
+        "arrests-come-months-after-a-vandalism-spree"
+      ]
     },
     {
       "key": "person-history.story.law.charged.third",
@@ -2081,7 +2205,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-c23-the-case-against-you"]
     },
     {
       "key": "person-history.story.law.charged.they",
@@ -2090,7 +2215,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-c23-the-case-against-you"]
     },
     {
       "key": "person-history.story.law.charged.i",
@@ -2099,7 +2225,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-c23-the-case-against-you"]
     },
     {
       "key": "person-history.story.law.convicted.third",
@@ -2162,7 +2289,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-01-home-with-a-record"]
     },
     {
       "key": "person-history.story.law.released.they",
@@ -2171,7 +2299,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-01-home-with-a-record"]
     },
     {
       "key": "person-history.story.law.released.i",
@@ -2180,7 +2309,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-b5-01-home-with-a-record"]
     },
     {
       "key": "person-history.story.work.job-lost.third",
@@ -2729,7 +2859,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["home-bought-years-after-the-wedding"]
     },
     {
       "key": "person-history.story.home.bought.they",
@@ -2738,7 +2869,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["home-bought-years-after-the-wedding"]
     },
     {
       "key": "person-history.story.home.bought.i",
@@ -2747,7 +2879,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["home-bought-years-after-the-wedding"]
     },
     {
       "key": "person-history.story.home.evicted.third",
@@ -2756,7 +2889,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["parents-lose-their-home-when-the-bank-closes"]
     },
     {
       "key": "person-history.story.home.evicted.they",
@@ -2765,7 +2899,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["parents-lose-their-home-when-the-bank-closes"]
     },
     {
       "key": "person-history.story.home.evicted.i",
@@ -2774,7 +2909,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["parents-lose-their-home-when-the-bank-closes"]
     },
     {
       "key": "person-history.story.home.damaged.third",
@@ -2918,7 +3054,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "person-history.story.office.filed.they",
@@ -2927,7 +3064,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "person-history.story.office.filed.i",
@@ -2936,7 +3074,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "person-history.story.office.left.third",
@@ -2945,7 +3084,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-c42-leaving-before-the-term-ends"]
     },
     {
       "key": "person-history.story.office.left.they",
@@ -2954,7 +3094,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-c42-leaving-before-the-term-ends"]
     },
     {
       "key": "person-history.story.office.left.i",
@@ -2963,7 +3104,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-c42-leaving-before-the-term-ends"]
     },
     {
       "key": "person-history.story.business.founded.third",
@@ -3458,7 +3600,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-first-race-lost-then-governor"]
     },
     {
       "key": "person-history.story.office.lost.they",
@@ -3467,7 +3610,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-first-race-lost-then-governor"]
     },
     {
       "key": "person-history.story.office.lost.i",
@@ -3476,7 +3620,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["a-first-race-lost-then-governor"]
     },
     {
       "key": "person-history.story.work.quit.third",
@@ -3620,7 +3765,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "pattern-c28-a-challenger-from-your-own-side",
+        "pattern-c29-the-leader-s-word-in-your-primary"
+      ]
     },
     {
       "key": "person-history.story.office.lost-primary.they",
@@ -3629,7 +3778,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "pattern-c28-a-challenger-from-your-own-side",
+        "pattern-c29-the-leader-s-word-in-your-primary"
+      ]
     },
     {
       "key": "person-history.story.office.lost-primary.i",
@@ -3638,7 +3791,11 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": [
+        "pattern-c28-a-challenger-from-your-own-side",
+        "pattern-c29-the-leader-s-word-in-your-primary"
+      ]
     },
     {
       "key": "person-history.story.work.raised.third",
@@ -4970,7 +5127,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-a37-the-seat-and-the-funeral"]
     },
     {
       "key": "person-history.story.partner.died.they",
@@ -4979,7 +5137,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-a37-the-seat-and-the-funeral"]
     },
     {
       "key": "person-history.story.partner.died.i",
@@ -4988,7 +5147,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-a37-the-seat-and-the-funeral"]
     },
     {
       "key": "person-history.story.partner.died.parent.third",
@@ -5006,7 +5166,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["pattern-a37-the-seat-and-the-funeral"]
     },
     {
       "key": "person-history.story.partner.died.parent.i",
@@ -5456,7 +5617,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["hometown-question-has-one-factual-answer"]
     },
     {
       "key": "person-history.summary.born.place.you",
@@ -5474,7 +5636,8 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
-      "kind": "written"
+      "kind": "written",
+      "elements": ["hometown-question-has-one-factual-answer"]
     },
     {
       "key": "person-history.summary.born.year",
