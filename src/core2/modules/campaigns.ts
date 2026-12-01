@@ -1883,6 +1883,7 @@ export function knockDoors(
       kind: CANVASS_MESSAGE_KIND,
       id: `${CANVASS_MESSAGE_KIND}:${campaign.id}:${api.state.date}:${campaign.doorsKnockedCount ?? 0}`,
       witnessIds: met.map((c) => c.voterId),
+      countedWitnesses: walk.counted,
     });
   return met;
 }
@@ -2722,6 +2723,12 @@ export interface MessageRow {
   /** Which side of the topic the message argued: above zero for the change, below for keeping things as they are. */
   readonly position?: number;
   readonly witnessIds: readonly string[];
+  /**
+   * How many counted residents (the two-level population's records, not full
+   * people) were there to hear it, a count like their other reach: the
+   * wider population hears a message as a group, never as a named witness.
+   */
+  readonly countedWitnesses?: number;
 }
 
 /**
@@ -5786,12 +5793,15 @@ function emitMessage(
     readonly kind: string;
     readonly id: string;
     readonly witnessIds: readonly string[];
+    /** Counted residents who heard it, kept as a count beside the named witnesses. */
+    readonly countedWitnesses?: number;
   },
 ): void {
   const witnessIds = [...new Set(input.witnessIds)].filter(
     (id) => id !== campaign.candidateId && api.state.people.has(id),
   );
-  if (!witnessIds.length) return;
+  const counted = input.countedWitnesses ?? 0;
+  if (!witnessIds.length && counted <= 0) return;
   const lead = nextTopic(api, campaign, input.kind);
   if (!lead) return;
   const messages = table(api, "messages");
@@ -5805,6 +5815,7 @@ function emitMessage(
     topic: lead.question,
     position: lead.position,
     witnessIds,
+    ...(counted > 0 ? { countedWitnesses: counted } : {}),
   } as unknown as ModuleRow);
   // The contest's latest message date moves with the row
   // (`latestMessageDates`); one that no longer matches the table is dropped,

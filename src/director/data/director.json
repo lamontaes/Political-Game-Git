@@ -876,6 +876,12 @@
       "citation": "A resident standing up to speak at a public meeting before a vote. No Social Readjustment Rating Scale item covers it (Holmes and Rahe 1967); sized like an officeholder's act (0.15), below filing to run (0.28), so it reaches the speaker's journal and can become a hearing scene without interrupting play (interrupt line 0.5). Checked by the comment appearing as a hearing scene in a played year.",
       "estimatedFrom": "Holmes and Rahe (1967), no matching item; spread 0.05 to 0.28"
     },
+    "directorDeepCutShare": {
+      "value": 0.03,
+      "tag": "ESTIMATED",
+      "citation": "The share of a budget line that a cut takes before the department head's visit counts in full: a sliver of a line is a smaller moment and a deep cut a whole one, on a sliding scale, never a dollar gate (CTO, Nov 29, on #10377). Sized from the cuts the played worlds make: at Springville, Utah (seed cutA) the cuts a town government adopted took 0.07% to 3.2% of their lines, so 3% of a line is a deep cut there.",
+      "estimatedFrom": "The shares of the local cuts printed at three drawn places (Springville, Utah, seed cutA; Pollocksville and Boonville, North Carolina, seeds cut29 and cutC), 0.07% to 0.88% of their lines; spread 0.001 to 0.05"
+    },
     "directorOfficeActImpact": {
       "value": 0.15,
       "tag": "ESTIMATED",
@@ -1497,7 +1503,9 @@
     {
       "eventKind": "budget-line-changed",
       "channel": "cause",
-      "impactParameter": "directorOfficeActImpact"
+      "impactParameter": "directorOfficeActImpact",
+      "scaleFact": "share",
+      "scaleFullParameter": "directorDeepCutShare"
     },
     {
       "eventKind": "interview-invited",
