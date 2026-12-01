@@ -24,6 +24,7 @@ import {
   allOffices,
 } from "../core2/modules/offices";
 import {
+  bodyRow,
   floorCountOf,
   floorDateOf,
   LEGISLATURE_MODULE_ID,
@@ -215,21 +216,30 @@ function partiesOf(members: readonly { party: string | null }[]) {
 export function recentVotesOf(api: Api, officeId: string) {
   if (!api.state.modules.has(RECORD_MODULE_ID)) return [];
   const core = api.state as CoreState;
+  // A federal chamber is the nation's one body: its floor writes each roll
+  // under the nation's own id for it (`federal:us-house`), not under the
+  // state seat's office row this page draws it from, so a vote taken in play
+  // is asked for by both ids (the Bills tab already reads the nation's).
+  const nationId = bodyRow(
+    (officeById(api, officeId) as { kind?: string } | undefined)?.kind ?? "",
+  )?.chamberId;
+  const bodies = new Set(nationId ? [officeId, nationId] : [officeId]);
   // The body's votes, as the one history reader tells them: those before day
   // one, then those in play, each in the order the record keeps them (a read
   // of one source keeps its order, so two bills voted the same day stay in
   // the order they were taken up).
   const measures = new Map<string, VoteRecordRow[]>();
-  for (const from of ["past", "played"] as const)
-    for (const event of historyOf(
-      core,
-      { nation: true },
-      { kinds: [VOTE_CAST], about: officeId, from },
-    )) {
-      const row = voteById(api, event.id);
-      if (row?.body === officeId)
-        measures.set(row.billId, [...(measures.get(row.billId) ?? []), row]);
-    }
+  for (const body of bodies)
+    for (const from of ["past", "played"] as const)
+      for (const event of historyOf(
+        core,
+        { nation: true },
+        { kinds: [VOTE_CAST], about: body, from },
+      )) {
+        const row = voteById(api, event.id);
+        if (row?.body === body)
+          measures.set(row.billId, [...(measures.get(row.billId) ?? []), row]);
+      }
   // Last term's bills, with the whole roll call the world kept: a body whose
   // members all took their seats since has them here and no member rows.
   const kept = new Map(
@@ -267,7 +277,10 @@ export function recentVotesOf(api: Api, officeId: string) {
       // This term's bill: the floor's own count, and whether the body
       // carried it, as the floor decided (a tie broken against it or a
       // cloture shortfall fails a bill more voted for).
-      const counted = bill ? floorCountOf(api, billId, officeId) : null;
+      const counted = bill
+        ? (floorCountOf(api, billId, officeId) ??
+          (nationId ? floorCountOf(api, billId, nationId) : null))
+        : null;
       // A past measure: the roll call the world kept, the seats' earlier
       // holders counted with the members.
       const passed = counted
