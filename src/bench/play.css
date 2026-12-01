@@ -4337,9 +4337,10 @@ details.entry[open] {
   max-height: none;
   overflow: visible;
 }
-/* Patch notes and the journal run long: their page scrolls inside its own box, never the sheet. */
+/* Patch notes, the journal and the Guide run long: their page scrolls inside its own box, never the sheet. */
 .roster-screen.patch-notes .roster-page,
-.roster-screen.journal .roster-page {
+.roster-screen.journal .roster-page,
+.roster-screen.guide .roster-page {
   max-height: calc(100vh - 250px);
   overflow-y: auto;
   scrollbar-width: thin;
