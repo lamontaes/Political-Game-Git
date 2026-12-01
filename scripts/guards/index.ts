@@ -72,6 +72,26 @@ export const GUARDS: readonly Guard[] = [
     command: vitest("tests/guards/families.test.ts"),
   },
   {
+    id: "engine-tables",
+    rule: "One engine does not open another engine's records: no new module table opened, row put or removed, state map written or state row edited in place from another family; the counts only shrink.",
+    readMore:
+      "scripts/guards/engine-tables.ts, its header; tests/guards/engine-tables-baseline.json",
+    command: vitest("tests/guards/engine-tables.test.ts"),
+  },
+  {
+    id: "duplicate-exports",
+    rule: "Two engine families must not define an exported function with the same name and body.",
+    readMore: "docs/design/guards.md, One engine per mechanic",
+    command: vitest("tests/guards/duplicate-exports.test.ts"),
+  },
+  {
+    id: "core-imports-no-engine",
+    rule: "The core imports no engine; engines plug in: no file of the core family imports a file of an engine family, and the counts only shrink.",
+    readMore:
+      "tests/guards/core-imports-no-engine.test.ts, its header; tests/guards/families.json, the core family",
+    command: vitest("tests/guards/core-imports-no-engine.test.ts"),
+  },
+  {
     id: "two-seeds-differ",
     rule: "Realistic, not real: no statistic but law opens on its published value, and two worlds never open on the same one; the known copies only shrink.",
     readMore:
@@ -99,11 +119,25 @@ export const GUARDS: readonly Guard[] = [
     command: vitest("tests/guards/one-history.test.ts"),
   },
   {
+    id: "determinism",
+    rule: "Determinism holds: game code reads no Math.random, randomBytes, randomUUID, Date.now, performance.now or argument-less new Date() outside the dev panels and the play server; the tools still in src only shrink.",
+    readMore:
+      "tests/guards/determinism.test.ts, its header; the core audit, row K11",
+    command: vitest("tests/guards/determinism.test.ts"),
+  },
+  {
     id: "scene-pictures",
     rule: "Every scene type is mapped to a picture in the one list, and a missing picture never holds work back: a scene with no fitting picture ships on its fallback with a line in the pictures-wanted list.",
     readMore:
       ".agents/rules/scene-pictures.md; skill scene-pictures; docs/art/SCENE-PICTURES.md",
     command: vitest("tests/guards/scene-pictures.test.ts"),
+  },
+  {
+    id: "test-in-a-shard",
+    rule: "Every test file is run by some shard, or names what runs it: a test file the hosted full run does not discover is on a list with its command, and the list only shrinks.",
+    readMore:
+      "tests/guards/test-in-a-shard.test.ts, its header; tests/guards/test-runners.json",
+    command: vitest("tests/guards/test-in-a-shard.test.ts"),
   },
   {
     id: "bring-it-up-lean",
@@ -152,6 +186,13 @@ export const GUARDS: readonly Guard[] = [
     readMore:
       "tests/guards/person-card-headings.test.ts, its header; skill player-screen-text",
     command: vitest("tests/guards/person-card-headings.test.ts"),
+  },
+  {
+    id: "import-cycles",
+    rule: "One order to load in: source files that import each other in a ring load in an order nobody chose; the imports on a cycle only shrink.",
+    readMore:
+      "tests/guards/import-cycles-baseline.json; tests/guards/import-cycles.test.ts",
+    command: vitest("tests/guards/import-cycles.test.ts"),
   },
   {
     id: "ui-tokens",
