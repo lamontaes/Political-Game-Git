@@ -65,6 +65,13 @@ His sitting notes, line by line, are in `docs/coordination/wave-dec1/notes/`. Th
 - "this stuff should affect the entire engine, but the specific lines and the responses, like, this will inform future stuff"
 - "it needs to be like a real game, like a web or like a tree with a ton of decisions. I've outlined this so many times before."
 
+**The road to election night** (voice note, 6:40 p.m.):
+
+- "this mentor thing, I specified that it shouldn't happen every time and only certain instances, but maybe, there should be multiple things, like maybe a party official... let's just say that they go to the clerk's office a lot to use RAN, and then a party or two reaches out to you and says, do you want to run for me... Because I never even thought about registering... So maybe, the clerk can be like, maybe you should check out the county Democrats or whatever."
+- "it's not just that, it's like the speeches too, the speech and the dialogue between people and things like that. So like there's multiple problems."
+- "when I said everything up to election night, I mean like once you click start game, like everything leading up to that. So conversations you have while you're filing, a bunch of different things that can happen while you're filing."
+- "A lot of these don't need new systems. It's just writing and outcomes. Or personalities or memories, etc."
+
 ## Nov 17, 2026, afternoon: menus, the Desk, announcing (owner, verbatim; recorded by the CTO)
 
 - **Menu test round 1 rejected** (about 2:25 p.m.): "Okay, I don't really like any of these, to be honest. They still have a ton of empty space in the menus. Or, yeah, in the screens. Like, it's just a transparent screen with stuff pasted on it. It's been the problem the entire time. I mean, I guess it's better with not looking like Excel, but still." The CTO's brief had required one see-through panel over the room. That rule produced this look, and it is dropped for menu mock-ups.
