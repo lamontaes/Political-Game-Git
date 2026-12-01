@@ -1,0 +1,37 @@
+{
+  "id": "a-supporter-tells-the-critic-to-come-see-for-themselves",
+  "kind": "move",
+  "summary": "A supporter answers a critic of a law by saying the critic is not seeing what the affected place sees, and inviting them to look.",
+  "realLife": "When a state representative filed an amendment to override Kansas City's liquor-bottle ban, saying it would hurt small businesses, the mayor answered by inviting him to visit the neighborhoods the ordinance was meant to help.",
+  "sources": [
+    "https://www.kshb.com/news/local-news/kcmo-city-council-passes-ordinance-to-ban-sales-of-single-shot-liquor-bottles-in-certain-neighborhoods"
+  ],
+  "fits": ["news", "campaign", "office", "speeches", "home"],
+  "slots": ["{supporter}", "{critic}", "{place}", "{reason-for}"],
+  "gates": [
+    "The item is decided or moving.",
+    "The supporter's stand differs from the critic's."
+  ],
+  "weights": [
+    "Whether the supporter lives or works where the law applies",
+    "Whether the critic is from elsewhere",
+    "The supporter's trait for bluntness"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "Two people's stands on the same item with their ties to the place carry it; the supporter says their reason and why the critic may not see it.",
+  "turns": [
+    {
+      "turn": "critic-visits",
+      "what": "The critic takes the invitation and looks for themselves.",
+      "pulledBy": "The critic is curious or politically exposed.",
+      "writesBack": "A visit record and a possible change in the critic's stand."
+    },
+    {
+      "turn": "critic-waves-it-off",
+      "what": "The critic keeps their view and does not go.",
+      "pulledBy": "The critic is sure and the vote is not theirs.",
+      "writesBack": "The disagreement stays on record between the two."
+    }
+  ]
+}

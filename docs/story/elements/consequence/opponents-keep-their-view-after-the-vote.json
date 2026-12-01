@@ -1,0 +1,38 @@
+{
+  "id": "opponents-keep-their-view-after-the-vote",
+  "kind": "consequence",
+  "summary": "After the vote is final, an opponent says they have not changed their mind and will keep saying so.",
+  "realLife": "After League City's council passed the book review ordinance, one organizer said the alliance would keep opposing it and that the fight was not over, and another resident said he would support the effort and watch council members. After Kansas City's 7-6 vote, a store owner said he would challenge the ban in court.",
+  "sources": [
+    "https://communityimpact.com/bay-area/government/opponents-of-league-city-book-review-committee-plan-to-continue-fight/",
+    "https://www.kshb.com/news/local-news/kcmo-city-council-passes-ordinance-to-ban-sales-of-single-shot-liquor-bottles-in-certain-neighborhoods"
+  ],
+  "fits": ["news", "campaign", "journal", "office", "home"],
+  "slots": ["{item}", "{person}", "{reason-for}", "{reason-against}"],
+  "gates": [
+    "The item has been decided.",
+    "The person's stand is firm and on record."
+  ],
+  "weights": [
+    "Principles the person holds",
+    "How much the outcome cost them",
+    "Whether they are organized with others"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A decided item and a firm stand with its reason on record carry it; a person with a firm view says so again to someone who disagrees, after the outcome.",
+  "turns": [
+    {
+      "turn": "keeps-fighting",
+      "what": "The person says they will keep opposing it and watch the members who voted for it.",
+      "pulledBy": "Their stand is firm and others share it.",
+      "writesBack": "A standing-opposition note the next election can read."
+    },
+    {
+      "turn": "accepts-it",
+      "what": "The person says it is done and they will live with it.",
+      "pulledBy": "Their stand is soft or the cost to them is small.",
+      "writesBack": "The opposition note is closed."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "a-news-outlet-sets-the-terms-for-a-debate",
+  "kind": "situation",
+  "summary": "A paper or station that wants to host a debate sets the format and invites every candidate, and a campaign asks what it wants.",
+  "realLife": "Civic groups and outlets that host debates send the rules to campaigns in writing with the invitation and set time limits, rounds and an empty podium for anyone who declines.",
+  "sources": [
+    "https://my.lwv.org/sites/default/files/leagues/wysiwyg/[current-user:og-user-node:1:title]/debate_planning_for_ll_voter_service_chairs.pdf",
+    "https://atlantapressclub.org/debates/",
+    "https://chucktodd.substack.com/p/how-to-reimagine-the-campaign-debate"
+  ],
+  "fits": ["campaign", "news"],
+  "slots": ["{outlet}", "{candidates}", "{format}"],
+  "gates": ["An outlet has invited candidates in a contested race."],
+  "weights": [
+    "Whether the incumbent will attend",
+    "Time limits",
+    "Whether the outlet has a past record on the race"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The outlet's record, its invitations and each candidate's answer carry it.",
+  "turns": [
+    {
+      "turn": "all-agree",
+      "what": "Every candidate accepts the format.",
+      "pulledBy": "Each expects to benefit.",
+      "writesBack": "A debate event with an agreed format."
+    },
+    {
+      "turn": "one-declines",
+      "what": "One candidate refuses and the outlet keeps the empty podium.",
+      "pulledBy": "The front-runner sees no gain.",
+      "writesBack": "The debate goes on with a note of the absence."
+    }
+  ]
+}
