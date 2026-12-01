@@ -328,7 +328,5 @@ function secondAskIsRemembered(pin: (typeof PINS)[number]): void {
 
 for (const pin of PINS) {
   const name = `a colleague asked again for their vote says they were asked before (${pin.name})`;
-  const run = () => secondAskIsRemembered(pin);
-  if (pin.name.startsWith("Banks")) it.fails(name, { timeout: 170_000 }, run);
-  else it(name, { timeout: 170_000 }, run);
+  it(name, { timeout: 170_000 }, () => secondAskIsRemembered(pin));
 }
