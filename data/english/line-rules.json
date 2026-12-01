@@ -265,6 +265,36 @@
       }
     },
     {
+      "id": "no-line-that-only-restates-the-date",
+      "says": "No line is nothing but the date or the place the screen already shows (\"It's January 2025.\"); a line that names the evening while telling what is happening then is fine.",
+      "judges": "line",
+      "from": [
+        {
+          "date": "2026-11-24",
+          "words": "shouldn't really say this because the date is in the bottom left",
+          "via": "the owner's grade of \"It's January 2025.\" (bad) and of 1.14 \"It's the evening of January 20. The news replays...\" (passed); the CTO's reading, 7142760180 on #10377"
+        }
+      ],
+      "status": "enforced",
+      "failsBuild": true,
+      "test": {
+        "kind": "patterns",
+        "patterns": [
+          "^(?:It's|It is|Today is)\\s+(?:the\\s+\\w+\\s+of\\s+)?(?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)|\\{(?:weekday|day|month|date|start-month)\\})(?:\\s+\\d{1,2}(?:st|nd|rd|th)?)?(?:,?\\s+(?:\\d{4}|\\{(?:year|start-year)\\}))?\\.$",
+          "^(?:You're|You are|We're|We are)\\s+(?:in|at)\\s+\\{(?:place|town|city)\\}\\.$"
+        ]
+      },
+      "catches": [
+        "It's January 2025.",
+        "It's {start-month} {start-year}.",
+        "You're in {place}."
+      ],
+      "spares": [
+        "It's the evening of January 20. The news replays President Simon's noon speech.",
+        "In {start-month} {start-year} you have no job yet."
+      ]
+    },
+    {
       "id": "no-day-or-place-in-scene-words",
       "says": "Scene words never name the day, the date, the time or the place; the screen already shows them.",
       "judges": "line",
@@ -5764,8 +5794,8 @@
           "via": "2026-11-12-life-1 voice note"
         }
       ],
-      "note": "Composed check: an answer of three words or fewer that only acknowledges what the player said, and a talk that closes on a promise to talk again. Sample: it reports, it pulls no bank line. An answer to an agreeing or disagreeing reply that only says they agree or differ is caught too (answer-adds-something).",
-      "status": "sample",
+      "note": "Composed check: an answer of three words or fewer that only acknowledges what the player said, and a talk that closes on a promise to talk again. Enforced over the composed reply sets (tests/guards/english/composed-reply-sets.test.ts): a reply play can offer that only acknowledges fails the build, apart from the known list that only shrinks; the talk-level counts stay npm run words:composed. An answer to an agreeing or disagreeing reply that only says they agree or differ is caught too (answer-adds-something).",
+      "status": "enforced",
       "test": {
         "kind": "composed",
         "check": ["no-non-reply", "answer-adds-something"],

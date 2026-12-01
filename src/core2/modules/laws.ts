@@ -11,12 +11,14 @@
 import { FEE_LEVEL_SERIES } from "../fee-levels";
 import { addDays, makeIsoDate } from "../kernel/dates";
 export { billLevelJurisdiction, billValueInForce } from "../laws-bill-values";
-import type {
-  HistoryWriter,
-  PreStartModule,
-  PreStartWindow,
-} from "../pre-start";
-import { lawHistory } from "../past-module";
+import type { PreStartModule } from "../pre-start";
+import { historyOf } from "../past";
+import {
+  PAST_LAW_ENACTED,
+  SESSION_FACT,
+  type HistoryRow,
+  type HistorySource,
+} from "../past-module";
 import { coreAPI, registerModule } from "../state";
 import type { CoreAPI, CoreState, Source } from "../types";
 import type { ModuleCalendarWork } from "../module-calendar";
@@ -73,7 +75,10 @@ export { webReach, webFactorFor } from "../outcome-web-reach";
 export { townFacts, townStatePlaces } from "../law-reach/group-b-people";
 /** Who a law reached, by key, for the speeches that say what a law did. */
 export { reachedBy, reachOn } from "../law-reach/host";
-export { assistanceIncomeByHousehold } from "../law-reach/group-b-money";
+export {
+  assistanceIncomeByHousehold,
+  ssiIncomeByHousehold,
+} from "../law-reach/group-b-money";
 export { veteransIncomeByHousehold } from "../law-reach/group-b-veterans";
 /** The poverty guideline for a household, for the medical bills' weighing of a household's income. */
 export { povertyLineDollars } from "../law-reach/poverty-line";
@@ -96,50 +101,138 @@ export {
   type CoverageSpell,
 } from "../law-reach/group-b-money";
 
-export const LAWS_MODULE_ID = "core2-laws-v1";
+// The module id lives with the read doors (laws-reads.ts), which import nothing
+// at run time, so a reader can use the doors without joining the laws engine's
+// import ring.
+export { LAWS_MODULE_ID } from "./laws-reads";
+import { LAWS_MODULE_ID } from "./laws-reads";
 const CHAIN_ID = "chain";
 /** The count of laws enacted in play, across every series: their order. */
 const ORDER_ID = "enactment-order";
 /** The calibration date the starting policy answers are read as of. */
 const ANSWERS_AS_OF = "2024-07-01";
 
+/** The record kind of a law a body passed, as the one history reader tells it. */
+export const LAW_ENACTED = "law.enacted";
+/** A law row, the statute's own record, on the day it governs from (`statuteHistory`). */
+export const LAW_STATUTE = "law.statute";
+
 /**
- * Pre-start government pass (M1-14): every dated phase of a law that took
- * effect between the window's start and day one is entered in the history,
- * from the law row's own dates and source, so "in force since" can be asked
- * of the world's past. Nothing is generated.
+ * A law a body passed, told on the day it passed (the row's own `retrieved`
+ * day, src/core2/modules/laws.ts enactLaw): what it changed, where, when it
+ * takes effect and, for a state's session, each chamber's count.
  */
-function lawHistoryPass(
-  api: CoreAPI,
-  window: PreStartWindow,
-  history: HistoryWriter,
-): void {
-  for (const row of api.moduleState(LAWS_MODULE_ID).table("laws").rows()) {
-    const law = row as unknown as LawRowInput;
-    if (law.effectiveDate < window.from || law.effectiveDate > window.through)
-      continue;
-    history.record({
-      id: `law-phase:${law.id}`,
-      date: makeIsoDate(law.effectiveDate),
-      kind: "law.phase",
-      facts: {
-        lawId: law.id,
-        series: law.series,
-        level: law.level,
-        jurisdiction: law.jurisdiction,
-        ...(law.value === null || law.value === undefined
-          ? {}
-          : { value: law.value }),
-      },
-      publicRecord: true,
-      source: sourceOf(law, api.state.date),
-    });
-  }
+function enactedHistory(core: CoreState, row: LawRowInput): HistoryRow {
+  const terms = row.terms ?? {};
+  const session = typeof terms.session === "string" ? terms.session : null;
+  return {
+    id: row.id,
+    date: row.retrieved as HistoryRow["date"],
+    life: "law",
+    what: "enacted",
+    record: LAW_ENACTED,
+    from: row.retrieved < core.startedAt ? "past" : "played",
+    personIds: [],
+    withIds: [],
+    facts: {
+      lawId: row.id,
+      jurisdiction: row.jurisdiction,
+      level: row.level,
+      series: row.series,
+      effectiveDate: row.effectiveDate,
+      enactedBy: String(terms.enactedBy),
+      ...(session
+        ? {
+            session,
+            bodies: String(terms.bodies ?? ""),
+            chambers: String(terms.chambers ?? ""),
+            direction: String(terms.direction ?? ""),
+          }
+        : {}),
+    },
+    publicRecord: true,
+  };
 }
 
-export const LAWS_MODULE: PreStartModule = {
+/**
+ * Every law row, the statute's own record, told on the day it governs from: a
+ * law a body passed, one in force before the game, or a step its own statute
+ * scheduled. A row not yet in force is told on the day it will take effect, so
+ * a read `through` today leaves it out. This is the laws table itself; the
+ * log's `law-took-effect` is the town's event, written only when a row starts
+ * to govern in play, with what it replaced. Its id is the row's own after the
+ * kind, so it never shares one with the row's `law.enacted`.
+ */
+function statuteHistory(core: CoreState, row: LawRowInput): HistoryRow {
+  const terms = row.terms ?? {};
+  const enacted = terms.enactedBy !== undefined;
+  return {
+    id: `${LAW_STATUTE}:${row.id}`,
+    date: row.effectiveDate as HistoryRow["date"],
+    life: "law",
+    what: "statute",
+    record: LAW_STATUTE,
+    from: enacted && row.retrieved >= core.startedAt ? "played" : "past",
+    personIds: [],
+    withIds: [],
+    facts: {
+      lawId: row.id,
+      jurisdiction: row.jurisdiction,
+      level: row.level,
+      series: row.series,
+      effectiveDate: row.effectiveDate,
+      ...(enacted ? { enactedBy: String(terms.enactedBy) } : {}),
+      ...(typeof terms.enactedByBill === "string"
+        ? { enactedByBill: terms.enactedByBill }
+        : {}),
+    },
+    publicRecord: true,
+  };
+}
+
+/** The laws are history: the nation's, a state's or a place's, read by kind. */
+const LAWS_HISTORY: HistorySource = {
   id: LAWS_MODULE_ID,
-  preStart: { phase: "government", run: lawHistoryPass },
+  rows(core, scope, ask) {
+    const enacted = ask.kinds?.includes(LAW_ENACTED) === true;
+    const statutes = ask.kinds?.includes(LAW_STATUTE) === true;
+    if ((!enacted && !statutes) || !core.modules.has(LAWS_MODULE_ID)) return [];
+    if ("person" in scope || "household" in scope || "employer" in scope)
+      return [];
+    const rows = coreAPI(core)
+      .moduleState(LAWS_MODULE_ID)
+      .table("laws")
+      .rows() as unknown as LawRowInput[];
+    return [
+      ...(enacted
+        ? rows
+            .filter((row) => row.terms?.enactedBy !== undefined)
+            .map((row) => enactedHistory(core, row))
+        : []),
+      ...(statutes ? rows.map((row) => statuteHistory(core, row)) : []),
+    ];
+  },
+  row(core, id) {
+    if (!core.modules.has(LAWS_MODULE_ID)) return undefined;
+    const table = coreAPI(core).moduleState(LAWS_MODULE_ID).table("laws");
+    const prefix = `${LAW_STATUTE}:`;
+    if (id.startsWith(prefix)) {
+      const row = table.get(id.slice(prefix.length)) as unknown as
+        LawRowInput | undefined;
+      return row ? statuteHistory(core, row) : undefined;
+    }
+    const row = table.get(id) as unknown as LawRowInput | undefined;
+    return row?.terms?.enactedBy !== undefined
+      ? enactedHistory(core, row)
+      : undefined;
+  },
+};
+
+export const LAWS_MODULE: PreStartModule = {
+  // A law's dated changes before day one are its statutes, read through the
+  // one history reader (`law.statute`); no copy is kept in the past's table.
+  history: LAWS_HISTORY,
+  id: LAWS_MODULE_ID,
   state: {
     schemaVersion: 1,
     tables: {
@@ -562,16 +655,23 @@ export function enactmentOf(
       session: null,
     };
   }
-  const history = lawHistory(api, row.id);
+  // A day-one law's history, from the one history reader by its law id.
+  const [history] = historyOf(
+    api.state as CoreState,
+    { nation: true },
+    { kinds: [PAST_LAW_ENACTED], about: row.id },
+  ).filter((event) => event.facts?.lawId === row.id);
   if (!history) return null;
-  const margins = history.rollCalls.map(
-    (c) => (c.yes - c.no) / Math.max(1, c.yes + c.no),
-  );
+  const facts = history.facts ?? {};
   return {
-    passedOn: history.enactedOn,
-    margin: margins.length ? Math.min(...margins) : 0,
-    body: history.body,
-    session: history.session,
+    passedOn: history.date,
+    margin: Number(facts.margin ?? 0),
+    body: facts.body ?? null,
+    session: Object.fromEntries(
+      Object.entries(facts)
+        .filter(([key]) => key.startsWith(SESSION_FACT))
+        .map(([key, value]) => [key.slice(SESSION_FACT.length), value]),
+    ),
   };
 }
 
