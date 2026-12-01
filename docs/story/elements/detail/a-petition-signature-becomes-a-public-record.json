@@ -1,0 +1,39 @@
+{
+  "id": "a-petition-signature-becomes-a-public-record",
+  "kind": "detail",
+  "summary": "A voter hesitates over a petition sheet because the names on it can be requested and read by anyone.",
+  "realLife": "The Supreme Court held in 2010 that a state may release the names and addresses of referendum petition signers under its public records law, with room for individuals who can show real threats to challenge it for themselves.",
+  "sources": [
+    "https://www.law.cornell.edu/supremecourt/text/09-559",
+    "https://supreme.justia.com/cases/federal/us/561/186",
+    "https://ballotpedia.org/Doe_v._Reed"
+  ],
+  "fits": ["campaign", "news", "office"],
+  "slots": ["{signer}", "{clerk}", "{petition}"],
+  "gates": [
+    "The petition is filed with a public office.",
+    "The state treats filed petitions as open records."
+  ],
+  "weights": [
+    "Whether the race is contested",
+    "Signer's job or neighbors",
+    "Whether the petition is for a person or a ballot question"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A filed petition sheet in the clerk's office with a public-record flag carries it.",
+  "turns": [
+    {
+      "turn": "signs-anyway",
+      "what": "The signer decides the name is nothing to hide and signs.",
+      "pulledBy": "A neighbor already signed, or the signer is not worried who reads it.",
+      "writesBack": "A signed line that anyone may later request."
+    },
+    {
+      "turn": "signs-and-is-asked-about-it",
+      "what": "A neighbor reads the sheet and brings it up at the door.",
+      "pulledBy": "Someone pulled the filed names for their own reasons.",
+      "writesBack": "A conversation that mentions the signature; the signer's regard moves."
+    }
+  ]
+}

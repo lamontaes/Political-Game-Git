@@ -1,0 +1,35 @@
+{
+  "id": "a-candidate-holds-open-sessions-before-naming-a-plan",
+  "kind": "move",
+  "summary": "A candidate lists the events in {place} up to the vote and asks residents which ones matter before saying what they would do first.",
+  "realLife": "Candidates stage listening tours: a short introduction, coffee, then the floor opened for residents to name affordability, schools and roads. Critics call some of them positioning, while others use them to learn what to put first.",
+  "sources": [
+    "https://www.kolotv.com/2026/03/19/gubernatorial-candidate-miqehl-bayfield-hold-listening-tour-stop-library-saturday/",
+    "https://politicaldictionary.com/words/listening-tour/"
+  ],
+  "fits": ["campaign", "speeches", "work-community"],
+  "slots": ["{candidate}", "{place}", "{event}", "{resident}"],
+  "gates": ["The candidate is new or lacks a record on local issues."],
+  "weights": [
+    "Number of events before the vote",
+    "Whether residents show up",
+    "Candidate's trait for listening against being sure"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The campaign calendar and the issues residents raise at each stop carry it; the issues raised become the candidate's stated first items.",
+  "turns": [
+    {
+      "turn": "a-plan-follows",
+      "what": "The candidate names a first act drawn from what residents raised.",
+      "pulledBy": "Several stops raised the same issue.",
+      "writesBack": "A stated first act on the campaign record, tied to the stops that raised it."
+    },
+    {
+      "turn": "stops-draw-nobody",
+      "what": "The sessions are thinly attended and the candidate has little to add.",
+      "pulledBy": "Bad timing or low interest in a minor race.",
+      "writesBack": "A thin record of residents' concerns; the paper notes the empty room."
+    }
+  ]
+}

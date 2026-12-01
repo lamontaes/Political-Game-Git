@@ -74,6 +74,8 @@ export interface DirectorData {
      * this fact (a gift's share of what others have given a campaign).
      */
     scaleFact?: string;
+    /** The parameter that names the fact's value at which the event counts in full (a share of 0.2 counts as 1). */
+    scaleFullParameter?: string;
     /** The fact naming who the moment is about (the baby at a birth), when not the event's people. */
     counterpartFact?: string;
     /**

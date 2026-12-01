@@ -1,0 +1,31 @@
+{
+  "id": "the-phone-lights-up-when-the-race-is-called",
+  "kind": "moment",
+  "summary": "Once the race is called, calls and texts come in so fast that the winner or the people around them have to decide which to answer.",
+  "realLife": "A North Carolina winner kept his phone off on election night because friends would text every few minutes. A presidential campaign's aides said calls and texts poured in from old colleagues and friends once a state was called.",
+  "sources": [
+    "https://jeffjacksonnc.substack.com/p/our-election-night",
+    "https://www.yahoo.com/news/grief-relief-jubilation-bidens-team-033359012.html"
+  ],
+  "fits": ["journal", "campaign", "news"],
+  "slots": ["{the office}", "{the callers}"],
+  "gates": ["The race for the player's office has been called for the player."],
+  "weights": ["Number of contacts", "Who calls first"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A race result record and the player's contacts; the scene lists the first callers by tie strength.",
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "The player's phone stays quiet and only the campaign manager calls.",
+      "pulledBy": "Few contacts.",
+      "writesBack": "A quiet-night entry."
+    },
+    {
+      "turn": "partial",
+      "what": "The phone is kept off until the speech.",
+      "pulledBy": "A player wary of the noise.",
+      "writesBack": "A delayed-call note."
+    }
+  ]
+}

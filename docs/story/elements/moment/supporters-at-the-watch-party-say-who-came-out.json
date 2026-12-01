@@ -1,0 +1,36 @@
+{
+  "id": "supporters-at-the-watch-party-say-who-came-out",
+  "kind": "moment",
+  "summary": "At the watch party supporters tell the candidate that people in {place} came out for them and would do so again.",
+  "realLife": "Campaigns hold election-night parties to thank the volunteers who canvassed and called, and local candidates meet supporters there while the results come in.",
+  "sources": [
+    "https://www.mobilize.us/georgiademocrats/event/1072362/",
+    "https://www.postbulletin.com/news/local/photos-jess-garcia-election-night-watch-party-on-nov-3-2026",
+    "https://www.yahoo.com/news/politics/articles/7-sacramento-area-election-night-195500336.html"
+  ],
+  "fits": ["campaign", "journal", "speeches"],
+  "slots": ["{candidate}", "{supporter}", "{place}", "{office}"],
+  "gates": ["It is election night and the campaign has a gathering."],
+  "weights": [
+    "Result so far",
+    "Number of volunteers present",
+    "Candidate's ties to the room"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The campaign's volunteer records and the precinct results as they come in carry it.",
+  "turns": [
+    {
+      "turn": "room-celebrates",
+      "what": "The room reports that neighbors turned out.",
+      "pulledBy": "Results are good.",
+      "writesBack": "Volunteer regard rises and the speech thanks them."
+    },
+    {
+      "turn": "room-is-quiet",
+      "what": "The supporters say little and wait.",
+      "pulledBy": "Results trail.",
+      "writesBack": "A subdued room; the candidate thanks those who stayed."
+    }
+  ]
+}
