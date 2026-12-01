@@ -32,4 +32,4 @@ source: "Owner, Nov 16 00:59Z (cmsg_01TQLdz583SA7sRfRB4dFowZ3UgS4n8K2932PQhmyxdR
 
 **Waits on.** #9629 (accepted 37035bb8).
 
-**Files.** src/bench/dev-industries.ts, src/bench/ui/dev-industries.mjs, src/bench/dev-views/industries.ts, src/bench/dev-industries.test.ts, src/bench/dev-industries.browser.mjs
+**Files.** src/bench/dev-industries.ts, src/bench/ui/dev-industries.mjs, src/bench/dev-views/industries.ts, tests/src/bench/dev-industries.test.ts, tests/src/bench/dev-industries.browser.mjs
