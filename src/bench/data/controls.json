@@ -468,8 +468,23 @@
   },
   "polling": {
     "leaveBlank": "Leave blank",
+    "leaveRestBlank": "Leave the rest blank",
     "leave": "Leave",
     "forRace": "For {title}",
+    "voteFor": "Vote for {n}",
+    "numbers": [
+      "none",
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine",
+      "ten"
+    ],
     "forTicket": "For {title} and {ticket}",
     "ticket": "{name} and {mate}",
     "know": "What I know about them"

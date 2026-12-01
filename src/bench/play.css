@@ -5923,6 +5923,13 @@ select.release-pick {
   text-transform: uppercase;
   color: var(--cream);
 }
+.ballot-count {
+  margin: 0 0 2px;
+  font: 600 var(--t-ui) var(--ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
 #ballot .ballot-sheet .ballot-choice {
   display: flex;
   align-items: center;

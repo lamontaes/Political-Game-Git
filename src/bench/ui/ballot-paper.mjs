@@ -14,6 +14,9 @@ import { stripSection, introText } from "./strips.mjs";
  * the law elects on its ticket is one block, each line the candidate and their running mate, one
  * mark for both; `onMark(contestId, candidateId)`
  * (null for leave blank); `know(personId) -> { name, face, summary }`; `onLeave()`.
+ * A race that fills several seats at once is one block ("Vote for three"): `seats` is how many,
+ * every candidate of the field is listed, and each mark takes one of the places; `marked` is
+ * `{ candidateIds, done }`, and Leave blank closes the places not yet marked.
  */
 export function ballotPaper({ contests, labels, onMark, know, onLeave }) {
   const side = el("div", { className: "ballot-know strip-screen strips" });
@@ -49,9 +52,12 @@ export function ballotPaper({ contests, labels, onMark, know, onLeave }) {
         el("span", { className: "oval" }),
         el("span", { textContent: text }),
       );
-      const picked = contest.marked?.candidateId === candidateId;
+      const picked =
+        candidateId !== null &&
+        contest.marked?.candidateIds.includes(candidateId);
       node.setAttribute("aria-pressed", String(Boolean(picked)));
-      if (contest.marked) node.disabled = true;
+      // A candidate already marked, or a race with every place taken, is no longer a choice.
+      if (contest.marked?.done || picked) node.disabled = true;
       else
         node.addEventListener("click", () => onMark(contest.id, candidateId));
       if (candidates) {
@@ -73,6 +79,17 @@ export function ballotPaper({ contests, labels, onMark, know, onLeave }) {
               .replace("{ticket}", contest.ticketTitle)
           : labels.forRace.replace("{title}", contest.title),
       }),
+      ...(contest.seats > 1
+        ? [
+            el("p", {
+              className: "ballot-count",
+              textContent: labels.voteFor.replace(
+                "{n}",
+                labels.numbers?.[contest.seats] ?? String(contest.seats),
+              ),
+            }),
+          ]
+        : []),
       ...contest.candidates.map((c) =>
         choice(
           c.runningMate
@@ -84,7 +101,12 @@ export function ballotPaper({ contests, labels, onMark, know, onLeave }) {
           contest.candidates.flatMap(known),
         ),
       ),
-      choice(labels.blank, null),
+      choice(
+        contest.marked?.candidateIds.length && !contest.marked.done
+          ? labels.blankRest
+          : labels.blank,
+        null,
+      ),
     );
   }
   const leave = makeButton({ className: "action", textContent: labels.leave });
