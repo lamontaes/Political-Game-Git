@@ -22,12 +22,12 @@ import { defaultPreStart } from "../core2/saves";
 import { createDirector, type Director } from "../director/ledger";
 import { wordPrintedStory } from "./archive-words";
 import {
-  openClimate,
+  CLIMATE_MODULE,
   WORLD_MODULES,
   withWorldEconomy,
   worldCoreData,
 } from "../core2/modules/world";
-import { openLaws } from "../core2/modules/laws";
+import { openLaws, openLawReach } from "../core2/modules/laws";
 import {
   applyPastSessionLaws,
   lastSittingBefore,
@@ -46,7 +46,7 @@ import {
 import { openCampaigns } from "../core2/modules/campaigns";
 import { openParties } from "../core2/modules/campaigns";
 import { openVoting, openWorldRaces } from "../core2/modules/voting";
-import { openRecord } from "../core2/modules/record";
+import { RECORD_MODULE } from "../core2/modules/record";
 import { openBudgets } from "../core2/modules/budgets";
 import { openOutsideBudgets } from "../core2/budgets-treasury";
 import { openOfficialPay } from "../core2/modules/executive";
@@ -62,7 +62,6 @@ import { openContracts } from "../core2/budgets-treasury";
 import { openProjects } from "../core2/budgets-treasury";
 import { openLegislature } from "../core2/modules/legislature";
 import { openOfficials } from "../core2/modules/officials";
-import { openLawReach } from "../core2/modules/justice";
 import { OUTCOME_WEB_MODULE } from "../core2/modules/outcome-web";
 import { openStaff } from "../core2/modules/staff";
 import { SERVE_ASKS_MODULE } from "../core2/modules/serve-asks";
@@ -74,7 +73,7 @@ import { openInterestGroups } from "../core2/modules/campaigns";
 import { openPublicAction } from "../core2/modules/health";
 import { NATIONAL_OPINION_MODULE } from "../core2/modules/national-opinion";
 import { FEDERAL_COURTS_MODULE } from "../core2/modules/federal-courts";
-import { openNationalEvents } from "../core2/modules/national-events";
+import { NATIONAL_EVENTS_MODULE } from "../core2/modules/national-events";
 import {
   openSittingSessions,
   openWorldLegislating,
@@ -816,7 +815,7 @@ function* benchWorldStages(
   openCampaigns(core);
   openParties(core);
   openVoting(core);
-  openRecord(core);
+  installEngines(core, [RECORD_MODULE]);
   yield "budgets";
   openBudgets(core);
   // Every other state's budget, in the same store, moved by the state's own economy.
@@ -869,8 +868,7 @@ function* benchWorldStages(
   // The country's approval of its president, from the economy and what happened.
   installEngines(core, [NATIONAL_OPINION_MODULE]);
   // What happens in the rest of the country, as results (disasters from FEMA's record).
-  openNationalEvents(core);
-  openClimate(core);
+  installEngines(core, [NATIONAL_EVENTS_MODULE, CLIMATE_MODULE]);
   // The officeholder's day (OFFICE-LOCAL): each local body's own meeting
   // calendar, the meeting as a scene, the player's chosen stops and the
   // character's own votes and desk decisions when the player does not stop.

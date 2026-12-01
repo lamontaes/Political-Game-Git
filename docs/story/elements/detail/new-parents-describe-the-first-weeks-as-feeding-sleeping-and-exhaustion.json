@@ -1,0 +1,31 @@
+{
+  "id": "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion",
+  "kind": "detail",
+  "summary": "A new parent sums up the early weeks plainly: the baby eats, sleeps and stares, and the parents are worn out but glad.",
+  "realLife": "A national health service guide says newborns wake often and do not tell day from night, and that new parents swing between happy and worried and feel exhausted. Sleep comes in long stretches only after weeks or months.",
+  "sources": [
+    "https://www.hse.ie/pregnancy-birth/newborns/life-with-newborn/",
+    "https://www.healthychildren.org/English/ages-stages/baby/Pages/The-4th-Trimester-Navigating-Your-First-Few-Months-With-a-New-Baby-.aspx"
+  ],
+  "fits": ["home", "journal", "work-community"],
+  "slots": ["{kid}", "{parent}", "{weeks}"],
+  "gates": ["A household has a baby under a few months old."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: baby's age and the parents' sleep on the household record.",
+  "turns": [
+    {
+      "turn": "glad-and-worn",
+      "what": "The parent says they are tired and would not trade it.",
+      "pulledBy": "The parent is sleep-short but the baby is healthy.",
+      "writesBack": "The friend offers a night of help."
+    },
+    {
+      "turn": "only-worn",
+      "what": "The parent says only that it is hard and does not mention gladness.",
+      "pulledBy": "The parent has had several broken nights in a row.",
+      "writesBack": "The friend asks what the household needs."
+    }
+  ]
+}
