@@ -91260,7 +91260,10 @@
       "tag": {
         "move": "narrate",
         "key": "colleague-word"
-      }
+      },
+      "elements": [
+        "the-study-chair-names-the-topic-and-the-members-after-the-vote-sends-it-to-study"
+      ]
     },
     {
       "key": "scene-talk.reply-agree.a-study-is-fair-i-d-rather-got-a-real-look-first",
@@ -91337,7 +91340,10 @@
       "tag": {
         "move": "ask",
         "key": "colleague-word"
-      }
+      },
+      "elements": [
+        "the-study-chair-names-the-topic-and-the-members-after-the-vote-sends-it-to-study"
+      ]
     }
   ]
 }
