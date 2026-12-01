@@ -27,7 +27,10 @@ import {
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { CAMPAIGNS_MODULE_ID } from "../../../src/core2/modules/campaigns";
-import { petitionOf, type FilingRow } from "../../../src/core2/modules/elections";
+import {
+  petitionOf,
+  type FilingRow,
+} from "../../../src/core2/modules/elections";
 import { coreAPI } from "../../../src/core2/state";
 import { purposeScene } from "../../../src/director/purpose-scene";
 
