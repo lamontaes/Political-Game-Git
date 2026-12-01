@@ -1096,8 +1096,7 @@ export function runDesk(
     : null;
   const bindsTown = (lawId: string): boolean => {
     if (!chainJurisdictions) return true;
-    const row = api.moduleState(LAWS_MODULE_ID).table("laws").get(lawId) as
-      { jurisdiction?: string } | undefined;
+    const row = lawRowById(api, lawId) as { jurisdiction?: string } | undefined;
     return !row?.jurisdiction || chainJurisdictions.has(row.jurisdiction);
   };
   const open = wire.filter(
@@ -1170,14 +1169,6 @@ export function runDesk(
   // full follower.
   // The jurisdictions whose law binds the town: the nation, its state, its
   // county, its township and the town itself (the laws engine's chain).
-  const chainJurisdictions = api.state.modules.has(LAWS_MODULE_ID)
-    ? new Set(lawChain(api).levels.map((level) => level.jurisdiction))
-    : null;
-  const bindsTown = (lawId: string): boolean => {
-    if (!chainJurisdictions) return true;
-    const row = lawRowById(api, lawId) as { jurisdiction?: string } | undefined;
-    return !row?.jurisdiction || chainJurisdictions.has(row.jurisdiction);
-  };
   // Who a count's result concerns: the named voters on its roll.
   const countRoll = (item: WireItem): ((id: string) => boolean) | null => {
     const facts = item.facts ?? {};
