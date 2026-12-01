@@ -15,21 +15,21 @@
  */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
-import { drawPlace } from "../../scripts/core2-year/place";
-import { campaignDay } from "../bench/campaign";
-import { announceForOffice, localRaces } from "../bench/government";
-import { BenchPlayer } from "../bench/player";
+import { drawPlace } from "../../../scripts/core2-year/place";
+import { campaignDay } from "../../../src/bench/campaign";
+import { announceForOffice, localRaces } from "../../../src/bench/government";
+import { BenchPlayer } from "../../../src/bench/player";
 import {
   buildBenchWorld,
   NoPlayerHereError,
   OPENING_WARMUP_DAYS,
-} from "../bench/world";
-import { setBookkeeping } from "../core2/bookkeeping";
-import { gameStartDate } from "../core2/game-start";
-import { CAMPAIGNS_MODULE_ID } from "../core2/modules/campaigns";
-import { petitionOf, type FilingRow } from "../core2/modules/elections";
-import { coreAPI } from "../core2/state";
-import { purposeScene } from "./purpose-scene";
+} from "../../../src/bench/world";
+import { setBookkeeping } from "../../../src/core2/bookkeeping";
+import { gameStartDate } from "../../../src/core2/game-start";
+import { CAMPAIGNS_MODULE_ID } from "../../../src/core2/modules/campaigns";
+import { petitionOf, type FilingRow } from "../../../src/core2/modules/elections";
+import { coreAPI } from "../../../src/core2/state";
+import { purposeScene } from "../../../src/director/purpose-scene";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const DRAWS = 4;
