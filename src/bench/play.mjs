@@ -225,9 +225,6 @@ const screenContext = {
   get lifeParagraphs() {
     return lifeParagraphs;
   },
-  get markLife() {
-    return markLife;
-  },
   get me() {
     return me;
   },
@@ -2548,26 +2545,6 @@ async function personCardNode(...args) {
 }
 /** The person card's bust column, in pixels: --card-bust in play.css. */
 const PERSON_CARD_BUST = 440;
-/** A card's life story section, marked so the card can set it in its second column. */
-function markLife(node) {
-  node.dataset.life = "1";
-  return node;
-}
-/**
- * A card never runs past its panel (owner's menu rule; CTO, Nov 18). The life
- * story sits under the bust; when it does not fit there it moves to the card's
- * second column, which has the room, and stays under the bust when the panel
- * holds it either way.
- */
-function fitLifeStory(facts) {
-  const life = facts.querySelector('[data-life="1"]');
-  if (!life || life.closest(".mx3col")) return;
-  const panel = $("person").getBoundingClientRect();
-  if (life.getBoundingClientRect().bottom <= panel.bottom - 8) return;
-  const columns = facts.querySelectorAll(".mx3col");
-  const target = columns[columns.length - 1];
-  if (target) target.append(life);
-}
 async function showPerson(person) {
   const request = ++personRequest;
   const opener = document.activeElement;
@@ -2578,7 +2555,6 @@ async function showPerson(person) {
   $("person-name").textContent = card.name;
   $("person-facts").replaceChildren(card.node);
   show("person", true);
-  fitLifeStory($("person-facts"));
   $("game").classList.add("person-open");
   $("person-close").focus();
 }
