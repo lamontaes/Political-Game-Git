@@ -1,0 +1,34 @@
+{
+  "id": "a-canvasser-asks-after-the-residents-health-before-any-ask",
+  "summary": "A canvasser at the door asks how the resident is feeling and says {office} can wait, putting the person ahead of the pitch.",
+  "realLife": "A canvassing guide says people tell you what they think only if they feel listened to, and advises opening with a short question about them.",
+  "sources": [
+    "https://commonslibrary.org/tools-roundup-canvassing-and-door-knocking/",
+    "https://ngpvan.com/blog/canvassing-dos-and-donts"
+  ],
+  "fits": ["campaign", "home"],
+  "slots": ["{office}"],
+  "gates": ["The resident is visibly or admittedly unwell."],
+  "weights": [
+    "Patience of the canvasser",
+    "How long the resident has lived there"
+  ],
+  "inGame": "canvass contact record plus the resident's health; the canvasser's trait for patience.",
+  "turns": [
+    {
+      "turn": "resident-warms",
+      "what": "The resident tells how they have been and remembers the visitor kindly.",
+      "pulledBy": "A canvasser who listens before asking.",
+      "writesBack": "A softer contact entry and a standing invitation to come back."
+    },
+    {
+      "turn": "resident-wants-it-over",
+      "what": "The resident says they are fine and would rather not talk at all.",
+      "pulledBy": "A private person or a bad day.",
+      "writesBack": "A brief contact logged with no ask made."
+    }
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "kind": "move"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "a-family-asked-for-an-interview-in-bad-days-says-no-and-the-reporter-has-to-decide",
+  "summary": "Asked for an interview at a hard moment, a person says a plain no, and the one who asked has to choose between going away and pressing.",
+  "realLife": "A former Detroit reporter wrote that a sailor's father asked for privacy in 1987; she went anyway and later decided pressing grieving families was wrong.",
+  "sources": [
+    "https://ethicscasestudies.mediaschool.indiana.edu/cases/invading-privacy/intruding-on-grief.html"
+  ],
+  "fits": ["news", "campaign", "journal"],
+  "slots": ["{asker}", "{person}"],
+  "gates": [
+    "An interview has been asked for.",
+    "The person asked is in a hard stretch."
+  ],
+  "weights": [
+    "How raw the event is",
+    "How long the asker has known the person"
+  ],
+  "inGame": "needs: the invite-interview contact and the person's state of mind from their records.",
+  "turns": [
+    {
+      "turn": "the-asker-leaves",
+      "what": "The asker accepts the no and goes away.",
+      "pulledBy": "A patient asker or an editor who allows it.",
+      "writesBack": "A story with no quote from them, and a better opinion of the asker afterward."
+    },
+    {
+      "turn": "the-asker-presses-and-is-let-in",
+      "what": "The person gives a short statement to be rid of the pressure.",
+      "pulledBy": "A deadline and a polite person who cannot say no twice.",
+      "writesBack": "A thin quote and a lasting resentment."
+    }
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "kind": "moment"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "a-housemate-backs-the-president-and-still-disagrees-with-one-stand",
+  "summary": "A housemate who does not simply follow {president} says they do not think the household or the country should {to}.",
+  "realLife": "Swing voters interviewed by NBC kept backing the president but called his deportation approach heavy-handed, or a major bill a hard pill to swallow.",
+  "sources": [
+    "https://www.nbcnews.com/politics/trump-administration/swing-voters-key-trump-2024-mixed-reviews-far-rcna219646",
+    "https://komonews.com/news/nation-world/poll-finds-most-parents-and-kids-agree-on-trump-economy"
+  ],
+  "fits": ["home", "journal"],
+  "slots": ["{president}", "{to}", "{you}"],
+  "gates": [
+    "The president has taken a public stand.",
+    "The household member has a view of their own on it."
+  ],
+  "weights": [
+    "How strongly the housemate holds the view",
+    "Whether the household shares one party"
+  ],
+  "inGame": "needs: the president's stand record and each household member's stance on it.",
+  "turns": [
+    {
+      "turn": "housemate-says-it-aloud",
+      "what": "The housemate states the disagreement at home, aimed at the policy and not the person.",
+      "pulledBy": "A close, safe household and a stance different from the president's.",
+      "writesBack": "The household knows where each stands on the stand."
+    },
+    {
+      "turn": "housemate-keeps-quiet",
+      "what": "The housemate keeps the view to themselves to avoid a fight.",
+      "pulledBy": "Past arguments at home over politics.",
+      "writesBack": "No spoken disagreement is on record."
+    }
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "kind": "situation"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "a-sick-voter-still-says-they-will-vote-and-the-ballot-rules-leave-room",
+  "summary": "A resident who has been ill tells the campaign they will still vote for them on {vote-day}, and the rules for voters who fall sick leave them a way to do it.",
+  "realLife": "Thirty-nine states run emergency absentee processes for voters who become ill after the regular deadline; Pennsylvania takes applications up to election night for unexpected illness.",
+  "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8328173",
+    "https://www.pa.gov/agencies/vote/voter-support/mail-in-and-absentee-ballot/emergency-absentee-ballot.html"
+  ],
+  "fits": ["campaign", "home", "news"],
+  "slots": ["{vote-day}", "{resident}"],
+  "gates": [
+    "The resident is ill before the election.",
+    "The place has an emergency ballot route for illness."
+  ],
+  "weights": ["Days left", "Whether the resident has applied by mail"],
+  "inGame": "needs: voter health record and the place's emergency absentee rule, both read when the ballot is cast.",
+  "turns": [
+    {
+      "turn": "ballot-cast-from-home",
+      "what": "The resident applies for the emergency ballot and the vote is counted.",
+      "pulledBy": "A rule in force for illness and someone to carry the application.",
+      "writesBack": "A ballot on the election record from a resident who stayed home."
+    },
+    {
+      "turn": "illness-keeps-them-from-the-vote",
+      "what": "The resident misses the application window and does not vote.",
+      "pulledBy": "Illness lasting past the deadline or no one to help.",
+      "writesBack": "The promise of a vote is never counted."
+    }
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "kind": "moment"
+}

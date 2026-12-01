@@ -1,0 +1,38 @@
+{
+  "id": "a-resident-answers-the-door-unwell-and-the-campaign-is-the-last-thing-on-their-mind",
+  "summary": "A resident answers the door unwell, and the canvasser or petitioner's ask for {office} meets someone who cannot give the race any attention today.",
+  "realLife": "A neighborhood-etiquette column's readers noted that an unannounced caller may reach someone sick in bed; canvass guides tell workers to thank the person and move on.",
+  "sources": [
+    "https://new.patch.com/us/across-america/doorbell-rings-do-you-answer-or-has-etiquette-changed-block-talk",
+    "https://ngpvan.com/blog/canvassing-dos-and-donts",
+    "https://commonslibrary.org/tools-roundup-canvassing-and-door-knocking/"
+  ],
+  "fits": ["campaign", "home", "journal"],
+  "slots": ["{resident}", "{office}"],
+  "gates": [
+    "The resident is ill at the time of the visit.",
+    "The visitor is asking about a race or a petition."
+  ],
+  "weights": [
+    "How sick the resident is",
+    "Whether the resident knows the visitor"
+  ],
+  "inGame": "needs: the resident's health record read at the door scene; the canvass contact record carries the outcome.",
+  "turns": [
+    {
+      "turn": "the-ask-is-set-aside",
+      "what": "The resident says plainly they cannot think about the race today, and the visitor leaves it there.",
+      "pulledBy": "A visible illness and a visitor who is patient.",
+      "writesBack": "The contact is logged as not today, with no verdict on the candidate."
+    },
+    {
+      "turn": "the-resident-answers-anyway",
+      "what": "The resident, though unwell, gives a short answer and the visit ends quickly.",
+      "pulledBy": "A resident who already knows how they lean.",
+      "writesBack": "The contact is logged with their stand and a short visit."
+    }
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "kind": "moment"
+}

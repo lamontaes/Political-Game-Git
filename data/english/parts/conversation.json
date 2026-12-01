@@ -37133,6 +37133,58 @@
       "author": "the talk at home writer",
       "date": "2026-11-24",
       "bearing": "calm"
+    },
+    {
+      "key": "conversation.address-point-core-against.i-don-t-think-we-should-to-whatever-president-says",
+      "move": "address-point-core-against",
+      "kind": "spoken",
+      "text": "I don't think we should {to}, whatever {president} says.",
+      "uses": [
+        {
+          "move": "address-point-core-against",
+          "subject": "address-point",
+          "role": "core",
+          "requiresFacts": ["president-for", "about"],
+          "stages": ["against"]
+        }
+      ],
+      "piece": {
+        "of": "address-point",
+        "part": "core",
+        "required": true
+      },
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story lead (Fable)",
+      "date": "2026-11-18",
+      "elements": [
+        "a-housemate-backs-the-president-and-still-disagrees-with-one-stand"
+      ]
+    },
+    {
+      "key": "conversation.address-point-back-disagree.you-ll-come-around-you-or-i-will",
+      "move": "address-point-back-disagree",
+      "kind": "spoken",
+      "text": "You'll come around, {you}. Or I will.",
+      "uses": [
+        {
+          "move": "address-point-back-disagree",
+          "subject": "address-point-back",
+          "role": "core",
+          "stages": ["disagree"],
+          "requiresFacts": ["policy-point"]
+        }
+      ],
+      "piece": {
+        "of": "address-point-back",
+        "part": "core",
+        "required": true
+      },
+      "bearing": "glad",
+      "origin": "authored",
+      "author": "Story lead (Fable)",
+      "date": "2026-11-18",
+      "elements": ["in-a-household-each-side-expects-to-persuade-the-other"]
     }
   ]
 }
