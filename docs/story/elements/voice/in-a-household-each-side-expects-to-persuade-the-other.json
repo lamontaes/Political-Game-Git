@@ -1,0 +1,30 @@
+{
+  "id": "in-a-household-each-side-expects-to-persuade-the-other",
+  "summary": "People in a household who disagree about politics expect to change each other's minds eventually, or to change their own.",
+  "realLife": "An AP-NORC poll of young people and parents found most can sometimes, though not always, persuade each other, and about one in ten had a holiday ruined by politics.",
+  "sources": [
+    "https://komonews.com/news/nation-world/poll-finds-most-parents-and-kids-agree-on-trump-economy"
+  ],
+  "fits": ["home", "journal"],
+  "slots": ["{you}"],
+  "gates": ["Two people in one household disagree on a political point."],
+  "weights": ["Closeness of the pair", "How often they argue"],
+  "inGame": "needs: the household's stance records on the same issue; a changed stance later is the writeback.",
+  "turns": [
+    {
+      "turn": "one-of-them-comes-around",
+      "what": "One of the two shifts position after a few weeks.",
+      "pulledBy": "News that bears on the household's own life.",
+      "writesBack": "The stance record changes and the household agrees."
+    },
+    {
+      "turn": "neither-gives",
+      "what": "Neither moves and the subject is dropped.",
+      "pulledBy": "Pride and a past fight.",
+      "writesBack": "The topic is avoided at home and stays on record as unsettled."
+    }
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "kind": "voice"
+}

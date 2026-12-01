@@ -1,0 +1,33 @@
+{
+  "id": "a-sick-resident-signs-the-sheet-anyway-and-the-circulator-certifies-it",
+  "summary": "An unwell resident signs the petition for {office} despite feeling poorly, and the circulator dates the sheet and attests the signers are voters.",
+  "realLife": "Wisconsin's 2020 petition guidance had supporters sign a single sheet, the circulator complete the dated certification, and the sheet go back by mail or hand delivery.",
+  "sources": [
+    "https://urbanmilwaukee.com/2020/04/20/the-state-of-politics-politicians-need-virus-weary-voters-signatures/"
+  ],
+  "fits": ["campaign", "office"],
+  "slots": ["{office}", "{resident}"],
+  "gates": [
+    "The petition needs signatures from registered voters.",
+    "The resident is registered at the address."
+  ],
+  "weights": ["Days to the deadline", "How sick the resident is"],
+  "inGame": "The filing record's signature list; the circulator's certification on each sheet.",
+  "turns": [
+    {
+      "turn": "signed-and-counted",
+      "what": "The resident signs and the line is counted toward the filing.",
+      "pulledBy": "A registered voter who wants the candidate on the ballot.",
+      "writesBack": "One more valid name on the petition."
+    },
+    {
+      "turn": "signed-but-struck",
+      "what": "The line is later struck because the circulator's certification is incomplete.",
+      "pulledBy": "A sheet carried out without the witness's attestation.",
+      "writesBack": "The count falls short by that name."
+    }
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "kind": "move"
+}
