@@ -7182,6 +7182,11 @@ export function causeSummariesOf(
   ]) as unknown as CauseSummaryRow[];
 }
 
+/** One cause row by its id, where the campaign still keeps it (not folded). */
+export function causeOf(api: CoreAPI, causeId: string): CauseRow | undefined {
+  return table(api, "causes").get(causeId) as unknown as CauseRow | undefined;
+}
+
 /** One voter's folded causes for a candidate. */
 export function causeSummaryOf(
   api: CoreAPI,

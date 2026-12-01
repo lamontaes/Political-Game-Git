@@ -34,7 +34,7 @@ import {
   petitionOf,
   petitionSignerIds,
 } from "../core2/modules/elections";
-import { CAMPAIGNS_MODULE_ID } from "../core2/modules/campaigns";
+import { CAMPAIGNS_MODULE_ID, causeOf } from "../core2/modules/campaigns";
 import { VOTING_MODULE_ID, ballotOf } from "../core2/modules/voting";
 import { VIEWS_MODULE_ID, viewOf, viewOn } from "../core2/modules/views";
 import { ageOnDate } from "../core2/kernel/dates";
@@ -187,10 +187,7 @@ export function doorReads(
   }
   // How far into the canvassing session the door opened (its cause record).
   if (core.modules.has(CAMPAIGNS_MODULE_ID)) {
-    const minuteIn = (
-      api.moduleState(CAMPAIGNS_MODULE_ID).table("causes").get(causeId) as
-        { minuteIn?: number } | undefined
-    )?.minuteIn;
+    const minuteIn = causeOf(api, causeId)?.minuteIn;
     // From half an hour in, the hours as people say them; before, early on.
     const halfHour = P.minutesPerHour / (P.one + P.one);
     if (minuteIn !== undefined)
