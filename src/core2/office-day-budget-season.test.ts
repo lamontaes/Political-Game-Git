@@ -43,6 +43,7 @@ import {
 import { hireStaff, servingStaffOf, staffCandidates } from "./modules/staff";
 import { budgetProposalDue, officeActHandlers } from "./office-day-acts";
 import { budgetHearingOf } from "./modules/legislature";
+import { countedResidents } from "./campaigns";
 import { coreAPI, registerModule } from "./state";
 import type { CoreModule } from "./types";
 
@@ -226,9 +227,15 @@ it("the executive's budget act opens in its season and its changes are what the 
     expect(hearing!.billId, `${where}: the vote is on the heard bill`).toBe(
       bill!.id,
     );
-    // Every speaker at it is a person on the record of the bill they spoke on.
+    // Every speaker at it is a person on the record of the bill they spoke on: a named person, or a resident
+    // of the wider population who speaks from their counted record and is filled in only when the player
+    // attends (two-level population, owner, Oct 11; the meetings engine's public comment).
+    const counted = new Set(countedResidents(core).map((v) => v.id));
     for (const id of hearing!.speakerIds)
-      expect(api.state.people.has(id), `${where} speaker ${id}`).toBe(true);
+      expect(
+        api.state.people.has(id) || counted.has(id),
+        `${where} speaker ${id}`,
+      ).toBe(true);
     // The priorities are spent once the budget is voted.
     expect(budgetPriorities(api, city.id), where).toBeNull();
     const adopted = budgetsOf(api, city.id).find(
