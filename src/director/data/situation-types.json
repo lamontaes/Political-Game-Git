@@ -109,7 +109,6 @@
       }
     ],
     "householdScenes": [
-      "money:job-ended",
       "feeling:event:life.death",
       "feeling:event:health.serious-illness"
     ],
@@ -326,19 +325,6 @@
         },
         {
           "match": {
-            "label": "money:job-ended",
-            "counterpart": "none"
-          },
-          "bind": {
-            "bearer": "subject",
-            "receiver": "household",
-            "about": "subject"
-          },
-          "opener": "bearer",
-          "opening": "tell"
-        },
-        {
-          "match": {
             "label": "cause:event:law.effect-learned",
             "counterpart": "none"
           },
@@ -362,19 +348,6 @@
             "label": "feeling:event:justice.imprisoned",
             "counterpart": "none"
           }
-        },
-        {
-          "match": {
-            "label": "money:job-ended",
-            "counterpart": "some"
-          },
-          "bind": {
-            "bearer": "counterpart",
-            "receiver": "subject",
-            "about": "counterpart"
-          },
-          "opener": "bearer",
-          "opening": "tell"
         },
         {
           "match": {

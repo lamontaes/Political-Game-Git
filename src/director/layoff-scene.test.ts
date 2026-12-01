@@ -1,8 +1,10 @@
 /**
  * A layoff happens in the background (owner, Nov 24: "they just need to
  * happen in the background so your character can get money"): the jobs
- * engine's own record (`work.job-lost`) stops the worker for no talk at work.
- * A worker with a household still hears it at home, from the household's news.
+ * engine's own record (`work.job-lost`) stops the worker for no talk at work,
+ * and a household member's layoff is no news scene at home either (CTO
+ * 7151024200 on #10377: the family's money changes, and the Journal and the
+ * person card record it).
  * The fixture world stands in for the jobs engine; a drawn place proves the
  * engine's own record in jobs-layoff-decider.
  */
@@ -155,10 +157,8 @@ describe("a layoff scene", () => {
     expect(entry?.bindings ?? [], JSON.stringify(entry)).toEqual([]);
   });
 
-  it("gives a worker with a household the one family scene at home", () => {
+  it("stages no news scene at home for a worker with a household", () => {
     const { entry } = run(true);
-    expect(entry).toBeDefined();
-    const kinds = entry!.bindings.map((row) => row.typeKey);
-    expect(kinds).toEqual(["news-arrives"]);
+    expect(entry?.bindings ?? [], JSON.stringify(entry)).toEqual([]);
   });
 });

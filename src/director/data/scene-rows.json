@@ -17,7 +17,6 @@
   ],
   "causes": [
     "tie:contact",
-    "money:job-ended",
     "money:job-started",
     "home:moved",
     "feeling:event:life.death",
