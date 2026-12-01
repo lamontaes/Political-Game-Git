@@ -42,6 +42,7 @@ import { gameStartDate } from "../core2/game-start";
 import { personCard } from "./card";
 import { openingArrivalMinute, openingFrames } from "./opening";
 import { loadingStory } from "./loading";
+import { heardItems } from "./calendar";
 import { faceOf, scenePlace } from "./scene";
 import { TITLE_ROTATE_SECONDS, titleRotation } from "./title";
 
