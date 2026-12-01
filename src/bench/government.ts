@@ -53,9 +53,11 @@ import {
 } from "../core2/modules/voting";
 import { platformForContest } from "../core2/modules/candidacy";
 import {
+  LOCAL_LEVELS,
   PARTIES_MODULE_ID,
   partiesHere,
   partyTie,
+  playerRaceReachable,
 } from "../core2/modules/elections";
 import {
   joinParty,
@@ -67,8 +69,6 @@ import {
 import { policyNames, standWords } from "./words";
 import type { CoreAPI, CoreState } from "../core2/types";
 import { ownRace } from "./results";
-
-const LOCAL_LEVELS = new Set(["city", "township", "county"]);
 
 /** A state's seats in Congress, as the offices engine kinds them. */
 const CONGRESS_KINDS = new Set(["us-senate", "us-house"]);
@@ -476,15 +476,22 @@ function nextFiling(core: CoreState) {
 export function localRaces(core: CoreState) {
   const api = coreAPI(core);
   if (!core.modules.has(ELECTIONS)) return { date: null, races: [] };
+  // The town's own races, and above it the ones the player could run in (the engine's
+  // one rule, `playerRaceReachable`): a state legislature's and Congress's seats at home.
   const contests = (allContests(api) as unknown as ContestRow[]).filter(
     (contest) =>
-      LOCAL_LEVELS.has(contest.level) && contest.electionDate >= core.date,
+      contest.electionDate >= core.date &&
+      (LOCAL_LEVELS.has(contest.level) || playerRaceReachable(api, contest.id)),
   );
-  const date = contests.reduce<string | null>(
-    (first, contest) =>
-      !first || contest.electionDate < first ? contest.electionDate : first,
-    null,
-  );
+  // The town's next ballot day is its own local elections' (the day the page names); a state or
+  // federal race the player could run in joins it by its office's own next election below.
+  const date = contests
+    .filter((contest) => LOCAL_LEVELS.has(contest.level))
+    .reduce<string | null>(
+      (first, contest) =>
+        !first || contest.electionDate < first ? contest.electionDate : first,
+      null,
+    );
   // The viewer's room, for the candidates' headshots (the same faces the
   // People map draws).
   const place = facePlace(core, core.playerId ?? undefined);
@@ -735,8 +742,7 @@ function nextOwnContests(
   const first = new Map<string, string>();
   for (const contest of contests)
     if (
-      playerFilingBar(api, contest.id) !== "not-your-office" &&
-      !seatIsAnotherDistrict(api, contest.id) &&
+      playerRaceReachable(api, contest.id) &&
       (!first.has(contest.officeId) ||
         contest.electionDate < first.get(contest.officeId)!)
     )
