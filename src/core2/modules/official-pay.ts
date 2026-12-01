@@ -8,6 +8,15 @@
  * governments, and the federal one holds the town's share). Each payday is a gross
  * paycheck from the treasury, and the taxes the law in force says come out
  * of it go to each government with a treasury, as for any paycheck.
+ * One payer per seat (OF6b, measured Nov 27: two played places over a year, no
+ * person or seat on both lists): the office day pays only the local kinds its
+ * pay table names (council, township board, mayor, county board, county
+ * executive), to a resident whose term names them (`office-day-pay.ts`,
+ * `reviewOfficeJobs`); this module pays the rows of the officials engine,
+ * which seats state and federal officials and other places' members, so a
+ * local seat is not on its list unless the officials engine seated a named
+ * official there (a vacancy no resident accepted; not reached in the two
+ * played years).
  * Salaries come from `data/research/offices/official-salaries-2026.json`:
  * a governor's is sourced, the rest are estimates with a spread; an office
  * the table lacks (an auditor, a public service commissioner) is paid the
@@ -67,6 +76,9 @@ const FEDERAL_KEYS: Readonly<Record<string, string>> = {
   "vice-president": "vicePresident",
   "us-senate": "senator",
   "us-house": "representative",
+  // A cabinet secretary is paid at the Executive Schedule's Level I by the
+  // federal government, not as the played state's treasurer by its treasury.
+  "cabinet-secretary": "cabinetSecretary",
 };
 const STATE_KEYS: Readonly<Record<string, string>> = {
   governor: "governor",
@@ -182,7 +194,7 @@ export function officialSalary(
     return typeof dollars === "number"
       ? {
           annualMinor: dollars * 100,
-          citation: `${federal}: ${TABLE.federal.source}`,
+          citation: `${federal}: ${TABLE.federal[`${federal}Source`] ?? TABLE.federal.source}`,
           tag: "SOURCED",
         }
       : null;

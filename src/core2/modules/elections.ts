@@ -17,6 +17,7 @@
  * charged. The filing becomes a record; an unmet rule comes back as
  * structured reasons the English engine words.
  */
+import { carriersOf } from "../module-fields";
 import { countyPlaceOfWorld } from "../electorate-places";
 import { bookkeeping } from "../bookkeeping";
 import { registerElectorate } from "../electorate";
@@ -39,7 +40,7 @@ import { ACCEPTING_MOVES, REFUSING_MOVES } from "../scene-replies";
 /** The parties module's id and readers, for readers outside the elections family (the director's party veterans, a first meeting's shared party) to take from the family's entry. */
 export { PARTIES_MODULE_ID, partiesHere, partyTie };
 export type { TieRow } from "./parties";
-import { partyName } from "../appointments";
+import { partyName } from "../party-sides";
 import fallbackData from "../data/elections/filing-fallbacks.json" with { type: "json" };
 import playerOffices from "../data/offices/player-offices.json" with { type: "json" };
 import federalQualifications from "../data/elections/federal-qualifications.json" with { type: "json" };
@@ -47,6 +48,19 @@ import filingTerms from "../../../data/research/elections/candidate-filing-terms
 import petitionRules from "../data/elections/petition-rules.json" with { type: "json" };
 import filingRequirementResearch from "../../../data/research/elections/filing-requirements.json" with { type: "json" };
 import filingOffice from "../../../data/research/elections/filing-office.json" with { type: "json" };
+import {
+  centuryLegislatures,
+  centuryOf,
+  historyMode,
+  type CenturyCongress,
+  type CenturyFounding,
+  type CenturyParty,
+  type CenturyPresidency,
+  type CenturySeat,
+  type CenturySeatRace,
+} from "../electorate-century";
+import type { HistoryRow, HistorySource } from "../past";
+import { novemberGeneralElectionDay } from "../elections-calendar";
 import { coreAPI, registerModule } from "../state";
 import type { CoreAPI, CoreModule, CoreState, PersonState } from "../types";
 import type { ModuleRow } from "../module-data";
@@ -71,13 +85,19 @@ import { seatParty } from "../candidate-pool";
 import {
   answerVacancyOffer,
   governorTicketStage,
-  OFFICES_MODULE_ID,
-  registerVacancyOffer,
+  servingTermsOf,
   townSeats,
   type GovernorTicketStage,
   type OfficeInput,
   type SeatInput,
   type TermRow,
+  vacancyById,
+  seatById,
+  servingTermsOnSeat,
+  termsOfPerson,
+  officeById,
+  termById,
+  townOffices,
 } from "./offices";
 import { stableHash } from "../kernel/ids";
 import { placeStateKey } from "../place-map";
@@ -102,6 +122,7 @@ export {
 /** The century before day one (electorate-century.ts), for the engines that seat and record its result. */
 export {
   centuryCongressSeat,
+  centurySeatKeys,
   centuryLaw,
   centuryLegislatures,
   centuryParties,
@@ -308,8 +329,319 @@ export interface FilingRow {
   readonly ticketWith?: string;
 }
 
+/** A presidency of the century as the one history reader tells it: the term, from the day it began. */
+function presidencyHistory(row: CenturyPresidency): HistoryRow {
+  return {
+    id: row.id,
+    date: row.termStart as HistoryRow["date"],
+    life: "politics",
+    what: "presidency",
+    record: "century.presidency",
+    from: "past",
+    personIds: [],
+    withIds: [],
+    publicRecord: true,
+    facts: {
+      year: String(row.year),
+      termStart: row.termStart,
+      termEnd: row.termEnd,
+      winnerParty: row.winnerParty,
+      presidentId: row.presidentId,
+      personTerms: String(row.personTerms),
+      partyTerms: String(row.partyTerms),
+      incumbentRan: String(row.incumbentRan),
+      winnerSide: String(row.winnerSide),
+      winnerShare: String(row.winnerShare),
+      republicanShare: String(row.republicanShare),
+      electorsRepublican: String(row.electoral.republican),
+      electorsDemocratic: String(row.electoral.democratic),
+      timeForChangeSide: String(row.timeForChange.side),
+      timeForChangeShare: String(row.timeForChange.share),
+      ...(row.foundedParty
+        ? {
+            foundedPartyId: row.foundedParty.id,
+            foundedPartyShare: String(row.foundedParty.share),
+          }
+        : {}),
+    },
+  };
+}
+
+/** The record kind of each Congress the century's November elections seated, as the reader tells it. */
+const CENTURY_CONGRESS = "century.congress";
+
+/** A Congress the century seated: each chamber's party count after the year's November election. */
+function congressHistory(row: CenturyCongress): HistoryRow {
+  return {
+    id: row.id,
+    date: novemberGeneralElectionDay(row.year),
+    life: "politics",
+    what: "congress",
+    record: CENTURY_CONGRESS,
+    from: "past",
+    personIds: [],
+    withIds: [],
+    publicRecord: true,
+    facts: {
+      year: String(row.year),
+      houseRepublican: String(row.house.republican),
+      houseDemocratic: String(row.house.democratic),
+      senateRepublican: String(row.senate.republican),
+      senateDemocratic: String(row.senate.democratic),
+    },
+  };
+}
+
+/**
+ * The century the world ran from 1925 is the nation's history: every
+ * presidency, and each Congress read by its kind, read by the one history
+ * reader (src/core2/past-history.ts). A world that opened on today's real
+ * record ran no century and has none.
+ */
+/** The record kinds of the century's parties, their foundings and its seats, as the reader tells them. */
+const CENTURY_PARTY_STANCE = "century.party-stance";
+const CENTURY_PARTY_FOUNDED = "century.party-founded";
+const CENTURY_SEAT_WON = "century.seat-won";
+const CENTURY_SEAT_RACE = "century.seat-race";
+
+/** A party's stance in a year the century counted it. */
+function partyStanceHistory(
+  party: CenturyParty,
+  at: CenturyParty["positions"][number],
+): HistoryRow {
+  return {
+    id: `century:party:${party.id}:${at.year}`,
+    date: novemberGeneralElectionDay(at.year),
+    life: "politics",
+    what: "party-stance",
+    record: CENTURY_PARTY_STANCE,
+    from: "past",
+    personIds: [],
+    withIds: [],
+    publicRecord: true,
+    facts: {
+      partyId: party.id,
+      name: party.name,
+      side: String(party.side),
+      ...(party.founded !== null ? { founded: String(party.founded) } : {}),
+      year: String(at.year),
+      position: String(at.position),
+    },
+  };
+}
+
+/** A party the century's voters founded, in the year of its first race. */
+function foundingHistory(founding: CenturyFounding): HistoryRow {
+  return {
+    id: founding.id,
+    date: novemberGeneralElectionDay(founding.year),
+    life: "politics",
+    what: "party-founded",
+    record: CENTURY_PARTY_FOUNDED,
+    from: "past",
+    personIds: [],
+    withIds: [],
+    publicRecord: true,
+    facts: {
+      year: String(founding.year),
+      position: String(founding.position),
+      side: String(founding.side),
+      pressure: String(founding.pressure),
+      cost: String(founding.cost),
+      unreachedShare: String(founding.unreachedShare),
+      ...(founding.endedYear ? { endedYear: String(founding.endedYear) } : {}),
+      ...(founding.mergedInto ? { mergedInto: founding.mergedInto } : {}),
+    },
+  };
+}
+
+/** A seat as the century left it: its holder's side, from the year they first won it. */
+function seatWonHistory(seat: CenturySeat): HistoryRow {
+  return {
+    id: `century:${seat.key}`,
+    date: novemberGeneralElectionDay(seat.firstWon),
+    life: "politics",
+    what: "seat-won",
+    record: CENTURY_SEAT_WON,
+    from: "past",
+    personIds: [],
+    withIds: [],
+    publicRecord: true,
+    facts: {
+      seatKey: seat.key,
+      stateKey: seat.stateKey,
+      chamber: seat.chamber,
+      rosterKey: seat.rosterKey,
+      ...(seat.rosterChamber ? { rosterChamber: seat.rosterChamber } : {}),
+      ...(seat.hidden ? { hidden: "true" } : {}),
+      side: String(seat.side),
+      holderId: seat.holderId,
+      firstWon: String(seat.firstWon),
+      termsWon: String(seat.termsWon),
+    },
+  };
+}
+
+/** One of a seat's races the century kept. */
+function seatRaceHistory(seat: CenturySeat, race: CenturySeatRace): HistoryRow {
+  return {
+    id: race.id,
+    date: novemberGeneralElectionDay(race.year),
+    life: "politics",
+    what: "seat-race",
+    record: CENTURY_SEAT_RACE,
+    from: "past",
+    personIds: [],
+    withIds: [],
+    publicRecord: true,
+    facts: {
+      seatKey: seat.key,
+      year: String(race.year),
+      winnerSide: String(race.winnerSide),
+      winnerShare: String(race.winnerShare),
+      votes: String(race.votes),
+      incumbentRan: String(race.incumbentRan),
+    },
+  };
+}
+
+/** Every seat the century elects: Congress and the statewide executives, then each state's legislature. */
+function centurySeats(core: CoreState): CenturySeat[] {
+  return [
+    ...centuryOf(core.seed, core.startedAt).seats.values(),
+    ...centuryLegislatures(core.seed, core.startedAt).values(),
+  ];
+}
+
+/** The century's rows of the kinds asked, in the century's own order. */
+function centuryRows(core: CoreState, kinds?: readonly string[]): HistoryRow[] {
+  const century = centuryOf(core.seed, core.startedAt);
+  const wants = (kind: string) => !!kinds?.includes(kind);
+  return [
+    ...(!kinds || kinds.includes("century.presidency")
+      ? century.presidencies.map(presidencyHistory)
+      : []),
+    ...(wants(CENTURY_CONGRESS) ? century.congresses.map(congressHistory) : []),
+    ...(wants(CENTURY_PARTY_STANCE)
+      ? century.parties.flatMap((party) =>
+          party.positions.map((at) => partyStanceHistory(party, at)),
+        )
+      : []),
+    ...(wants(CENTURY_PARTY_FOUNDED)
+      ? century.foundings.map(foundingHistory)
+      : []),
+    ...(wants(CENTURY_SEAT_WON) || wants(CENTURY_SEAT_RACE)
+      ? centurySeats(core).flatMap((seat) => [
+          ...(wants(CENTURY_SEAT_WON) ? [seatWonHistory(seat)] : []),
+          ...(wants(CENTURY_SEAT_RACE)
+            ? seat.races.map((race) => seatRaceHistory(seat, race))
+            : []),
+        ])
+      : []),
+  ];
+}
+
+/** The record kind of a race the elections engine holds (its contests table), as the one history reader tells it. */
+export const CONTEST_HELD = "election.contest";
+
+/**
+ * A race told on its election day: its office, seat and title. A race still to
+ * come is told on the day it will be held, so a read `through` today leaves it
+ * out.
+ */
+function contestHistory(core: CoreState, contest: ContestRow): HistoryRow {
+  return {
+    id: contest.id,
+    date: contest.electionDate as HistoryRow["date"],
+    life: "politics",
+    what: "election",
+    record: CONTEST_HELD,
+    from: contest.electionDate < core.startedAt ? "past" : "played",
+    personIds: [],
+    withIds: [],
+    facts: {
+      contestId: contest.id,
+      officeId: contest.officeId,
+      seatId: contest.seatId,
+      title: contest.title,
+      level: contest.level,
+    },
+    publicRecord: true,
+  };
+}
+
+/** The races the elections engine holds, an office's (by the reader's `about`) or every one. */
+function contestRows(core: CoreState, about?: string): HistoryRow[] {
+  if (!core.modules.has(ELECTIONS_MODULE_ID)) return [];
+  const contests = coreAPI(core)
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("contests");
+  const rows = (about
+    ? contests.query("byOffice", [about])
+    : []) as unknown as ContestRow[];
+  return (
+    rows.length ? rows : (contests.rows() as unknown as ContestRow[])
+  ).map((contest) => contestHistory(core, contest));
+}
+
+const centuryIds = new WeakMap<CoreState, Map<string, HistoryRow>>();
+
+/**
+ * The century the world ran from 1925 is the nation's history: every
+ * presidency, and by its kind each Congress, each party's stance by year, the
+ * parties founded, each seat as the century left it and the races each seat
+ * kept, read by the one history reader (src/core2/past-history.ts). A world
+ * that opened on today's real record ran no century and has none. The races
+ * the elections engine holds are history too (`election.contest`).
+ */
+const CENTURY_HISTORY: HistorySource = {
+  id: "century",
+  rows(core, scope, ask) {
+    if (!("nation" in scope)) return [];
+    return [
+      ...(ask.kinds?.includes(CONTEST_HELD)
+        ? contestRows(core, ask.about)
+        : []),
+      ...(historyMode(core.seed) === "century"
+        ? centuryRows(core, ask.kinds)
+        : []),
+    ];
+  },
+  row(core, id) {
+    if (core.modules.has(ELECTIONS_MODULE_ID)) {
+      const contest = coreAPI(core)
+        .moduleState(ELECTIONS_MODULE_ID)
+        .table("contests")
+        .get(id) as unknown as ContestRow | undefined;
+      if (contest) return contestHistory(core, contest);
+    }
+    if (historyMode(core.seed) !== "century") return undefined;
+    let ids = centuryIds.get(core);
+    if (!ids) {
+      ids = new Map(
+        centuryRows(core, [
+          "century.presidency",
+          CENTURY_CONGRESS,
+          CENTURY_PARTY_STANCE,
+          CENTURY_PARTY_FOUNDED,
+          CENTURY_SEAT_WON,
+          CENTURY_SEAT_RACE,
+        ]).map((row) => [row.id, row]),
+      );
+      centuryIds.set(core, ids);
+    }
+    return ids.get(id);
+  },
+};
+
 export const ELECTIONS_MODULE: CoreModule = {
   id: ELECTIONS_MODULE_ID,
+  history: CENTURY_HISTORY,
+  // A town seat the law fills by appointment may be offered to the player first
+  // (once the town is opened: `openElections` writes its town row).
+  vacancyOffer: (api, input: Parameters<typeof offerSeatToPlayer>[1]) =>
+    table(api, "town").get("town") !== undefined &&
+    offerSeatToPlayer(api, input),
   state: {
     schemaVersion: 1,
     tables: {
@@ -762,8 +1094,6 @@ export function openElections(core: CoreState): void {
     const contest = contestFor(api, entry);
     if (contest) table(api, "contests").put(contest as unknown as ModuleRow);
   }
-  // A town seat the law fills by appointment may be offered to the player first.
-  registerVacancyOffer(offerSeatToPlayer);
 }
 
 /** The record of an appointing body offering the player a vacant seat (a scene stages from it). */
@@ -836,15 +1166,7 @@ const offerSeatToPlayer = (
   if (!playerMayFileForKind(office.kind, townLocalKinds(api))) return false;
   // One seat at a time: a player serving in an office is not offered another, as the body's own pick
   // passes over anyone serving.
-  if (
-    (
-      api
-        .moduleState(OFFICES_MODULE_ID)
-        .table("terms")
-        .query("byPerson", [player.id]) as unknown as TermRow[]
-    ).some((term) => term.status === "serving")
-  )
-    return false;
+  if (servingTermsOf(api, player.id).length > 0) return false;
   const district = (seat as { district?: string | null }).district;
   if (
     district &&
@@ -952,11 +1274,7 @@ function contestFor(
   // The vice president is the president's running mate, not a race.
   if (!office.elected || office.kind === "vice-president") return null;
   const { stateKey, geoid } = town(api);
-  const tomorrow = new Date(
-    Date.parse(`${api.state.date}T00:00:00Z`) + 86_400_000,
-  )
-    .toISOString()
-    .slice(0, 10);
+  const tomorrow = addDays(makeIsoDate(api.state.date), 1);
   const at = (termEnd: string | null, onDate = api.state.date) =>
     nextElectionForSeat({
       office,
@@ -1074,10 +1392,8 @@ export function specialContestFor(
   if (!entry || !entry.office.elected) return null;
   const family = officeFamily(entry.office);
   const { stateKey } = town(api);
-  const vacancy = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("vacancies")
-    .get(race.vacancyId) as unknown as { since: string } | undefined;
+  const vacancy = vacancyById(api, race.vacancyId) as unknown as
+    { since: string } | undefined;
   // The election day is the state's law for this office (or the estimate);
   // a town's filing closes by its own state rule where read.
   const day = specialElectionDate({
@@ -1198,11 +1514,10 @@ export function atLargeGroup(
   api: CoreAPI,
   contest: ContestRow,
 ): readonly ContestRow[] {
-  const seatsTable = api.moduleState(OFFICES_MODULE_ID).table("seats");
   const atLarge = (row: ContestRow) =>
     !row.special &&
     !row.primaryDate &&
-    !(seatsTable.get(row.seatId) as { district?: string | null } | undefined)
+    !(seatById(api, row.seatId) as { district?: string | null } | undefined)
       ?.district;
   if (!atLarge(contest)) return [contest];
   const group = (
@@ -1284,10 +1599,7 @@ export function playerMayFileForKind(
  */
 function townLocalKinds(api: CoreAPI): readonly string[] {
   return (
-    api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("offices")
-      .query("byTown", [true]) as unknown as {
+    townOffices(api) as unknown as {
       level: string;
       kind: string;
     }[]
@@ -1384,12 +1696,11 @@ export function playerFilingBar(
   const contest = table(api, "contests").get(contestId) as unknown as
     ContestRow | undefined;
   if (!contest) return "not-your-office";
-  const offices = api.moduleState(OFFICES_MODULE_ID);
-  const office = offices.table("offices").get(contest.officeId) as
+  const office = officeById(api, contest.officeId) as
     PlayerSeatOffice | undefined;
   if (!playerMayFileForKind(office?.kind ?? "", localKinds))
     return "not-your-office";
-  const seat = offices.table("seats").get(contest.seatId) as
+  const seat = seatById(api, contest.seatId) as
     { coversTown?: boolean; district?: string | null } | undefined;
   if (seat?.coversTown === false) return "not-your-town";
   const takes = (other: ContestRow) =>
@@ -1430,7 +1741,7 @@ export function playerFilingBar(
   // open, and runs against the whole field for all of its seats.
   const atLarge = sameDay
     .filter((other) => {
-      const s = offices.table("seats").get(other.seatId) as
+      const s = seatById(api, other.seatId) as
         { district?: string | null; index?: number } | undefined;
       return !s?.district && takes(other);
     })
@@ -1460,14 +1771,13 @@ export function notYourOfficeWhy(
     return null;
   const contest = table(api, "contests").get(contestId) as unknown as
     ContestRow | undefined;
-  const offices = api.moduleState(OFFICES_MODULE_ID).table("offices");
   const office = contest
-    ? (offices.get(contest.officeId) as PlayerSeatOffice | undefined)
+    ? (officeById(api, contest.officeId) as PlayerSeatOffice | undefined)
     : undefined;
   if (!office) return null;
   // The home's own local offices, in id order: the town's, its township's and its county's.
   const own = (
-    offices.query("byTown", [true]) as unknown as {
+    townOffices(api) as unknown as {
       id: string;
       level: string;
       kind: string;
@@ -1505,10 +1815,9 @@ export function seatIsAnotherDistrict(
   const contest = table(api, "contests").get(contestId) as unknown as
     ContestRow | undefined;
   if (!contest) return false;
-  const offices = api.moduleState(OFFICES_MODULE_ID);
-  const office = offices.table("offices").get(contest.officeId) as
+  const office = officeById(api, contest.officeId) as
     PlayerSeatOffice | undefined;
-  const seat = offices.table("seats").get(contest.seatId) as
+  const seat = seatById(api, contest.seatId) as
     { district?: string | null } | undefined;
   if (!office || !seat?.district || !LOCAL_LEVELS.has(office.level ?? ""))
     return false;
@@ -1551,6 +1860,75 @@ export function playerContests(api: CoreAPI): readonly ContestRow[] {
   );
 }
 
+/** A contest by its id, as its record stands; none for an id that is not one. */
+export function contestOf(
+  api: CoreAPI,
+  contestId: string,
+): ContestRow | undefined {
+  return table(api, "contests").get(contestId) as unknown as
+    ContestRow | undefined;
+}
+
+/** A filing by its id; none for an id that is not one. */
+export function filingOf(
+  api: CoreAPI,
+  filingId: string,
+): FilingRow | undefined {
+  return table(api, "filings").get(filingId) as unknown as
+    FilingRow | undefined;
+}
+
+/** Every filing in a contest, in any status. */
+export function filingsInContest(
+  api: CoreAPI,
+  contestId: string,
+): readonly FilingRow[] {
+  return table(api, "filings").query("byContest", [
+    contestId,
+  ]) as unknown as FilingRow[];
+}
+
+/** Every contest, as the records stand (the calendar, filing and the count read them one by one). */
+export function allContests(api: CoreAPI): readonly ContestRow[] {
+  return table(api, "contests").rows() as unknown as ContestRow[];
+}
+
+/** Every filing a person has made or announced, in any status. */
+export function filingsOfPerson(
+  api: CoreAPI,
+  personId: string,
+): readonly FilingRow[] {
+  return table(api, "filings").query("byPerson", [
+    personId,
+  ]) as unknown as FilingRow[];
+}
+
+/**
+ * The races a person may file for today, the filing counter's choices: the
+ * contests open for filing that the player-offices rule offers (`playerContests`),
+ * less any race the person already stands in (a filing petitioning or on the
+ * ballot, so a race filed in is never offered again). With `filedWith`, only
+ * the races whose filings that office takes. No eligibility check is made here;
+ * `checkEligibility` answers that for each race.
+ */
+export function racesOpenTo(
+  api: CoreAPI,
+  personId: string,
+  filedWith?: string,
+): readonly ContestRow[] {
+  const standingIn = new Set(
+    filingsOfPerson(api, personId)
+      .filter(standing)
+      .map((row) => row.contestId),
+  );
+  return playerContests(api).filter(
+    (row) =>
+      !standingIn.has(row.id) &&
+      (filedWith === undefined ||
+        filingOfficeFor(api, row.id).filedWith === filedWith),
+  );
+}
+
 /** Where a contest's filings are taken, and what that place requires. */
 export function filingOfficeFor(
   api: CoreAPI,
@@ -1566,19 +1944,15 @@ export function filingOfficeFor(
 /**
  * The ward a ward seat represents and the ward a person lives in, null for an
  * at-large seat or a person whose home is not placed. The voting engine holds
- * the town's wards and registers the lookup.
+ * the town's wards and carries the lookup as the module's `wardResidency`.
  */
-let wardResidency:
-  | ((
-      api: CoreAPI,
-      contest: ContestRow,
-      person: Readonly<PersonState>,
-    ) => { readonly seatWard: number; readonly homeWard: number } | null)
-  | null = null;
-export function registerWardResidency(
-  lookup: NonNullable<typeof wardResidency>,
-): void {
-  wardResidency = lookup;
+function wardResidencyOf(
+  api: CoreAPI,
+  contest: ContestRow,
+  person: Readonly<PersonState>,
+): { readonly seatWard: number; readonly homeWard: number } | null {
+  const carrier = carriersOf(api.state, "wardResidency")[0];
+  return carrier?.wardResidency!(api, contest, person) ?? null;
 }
 
 /** The day someone born on `birthDate` turns `years` (a February 29 birthday counts on March 1 in a common year). */
@@ -1612,15 +1986,9 @@ function servesSeat(
   contest: Pick<ContestRow, "seatId">,
   personId: string,
 ): boolean {
-  return (
-    api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("terms")
-      .query("bySeatStatus", [
-        contest.seatId,
-        "serving",
-      ]) as unknown as TermRow[]
-  ).some((t) => t.personId === personId);
+  return (servingTermsOnSeat(api, contest.seatId) as unknown as TermRow[]).some(
+    (t) => t.personId === personId,
+  );
 }
 
 /**
@@ -1736,9 +2104,7 @@ export function checkEligibility(
   // come from the English engine.
   // stopgapId: SG-GOV-ward-residency
   const wards =
-    resident && !holdsSeat
-      ? (wardResidency?.(api, contest, person) ?? null)
-      : null;
+    resident && !holdsSeat ? wardResidencyOf(api, contest, person) : null;
   if (wards !== null) {
     api.stopgap("SG-GOV-ward-residency");
     checks.push({
@@ -1761,12 +2127,9 @@ export function checkEligibility(
   if (party && party !== "party" && api.state.modules.has(PARTIES_MODULE_ID)) {
     const tie = partyTie(api, personId);
     // An officeholder elected or appointed under the label is its member.
-    const held = (
-      api
-        .moduleState(OFFICES_MODULE_ID)
-        .table("terms")
-        .query("byPerson", [personId]) as unknown as TermRow[]
-    ).some((t) => partyName(t.party) === partyName(party));
+    const held = (termsOfPerson(api, personId) as unknown as TermRow[]).some(
+      (t) => partyName(t.party) === partyName(party),
+    );
     const member =
       held || (tie?.tie === "party" && partyIdFor(api, party) === tie.partyId);
     checks.push({
@@ -2196,10 +2559,7 @@ function contestOffice(
   api: CoreAPI,
   contest: Pick<ContestRow, "officeId">,
 ): { readonly kind: string; readonly jurisdiction: string } | undefined {
-  return api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("offices")
-    .get(contest.officeId) as unknown as
+  return officeById(api, contest.officeId) as unknown as
     { readonly kind: string; readonly jurisdiction: string } | undefined;
 }
 
@@ -2540,10 +2900,7 @@ export function keepPetitionCheck(
 
 /** The term serving on a seat today, or null. */
 function servingTerm(api: CoreAPI, seatId: string): TermRow | null {
-  return (api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("terms")
-    .query("bySeatStatus", [seatId, "serving"])[0] ?? null) as TermRow | null;
+  return (servingTermsOnSeat(api, seatId)[0] ?? null) as TermRow | null;
 }
 
 /**
@@ -2582,10 +2939,7 @@ export function incumbentOf(api: CoreAPI, contestId: string): TermRow | null {
   const found = table(api, "contests").get(contestId) as unknown as ContestRow;
   const contest = syncIncumbent(api, found);
   return contest.incumbentTermId
-    ? (api
-        .moduleState(OFFICES_MODULE_ID)
-        .table("terms")
-        .get(contest.incumbentTermId) as unknown as TermRow)
+    ? (termById(api, contest.incumbentTermId) as unknown as TermRow)
     : null;
 }
 
@@ -2600,6 +2954,12 @@ export {
   countyOf,
   countyPlaceIdOf,
   countyPlaceOfWorld,
+  cpsAgeBand,
+  cpsTurnout,
   statePlaces,
+  townBodyParties,
+  townRightShare,
 } from "../electorate-places";
 export { BALLOT_MEASURES_MODULE_ID, measureVoteOf } from "./ballot-measures";
+/** The party a person files under (candidate-pool.ts), the elections family's face for readers outside it. */
+export { partyOf } from "../candidate-pool";
