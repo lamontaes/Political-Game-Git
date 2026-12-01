@@ -32,7 +32,10 @@
  * there is the same dated record, witnessed by their relatives in town; it
  * moves no money and fills nobody in (two-level population).
  */
+import { DAYS_PER_YEAR } from "../household-income";
+import { dwellingTenure } from "../housing-reads";
 import { MOVED_AWAY_EVENT } from "../moved-away-event";
+import { officeholderIds } from "./offices";
 import { worldRateFactor } from "../world-base-rates";
 import { addDays, ageOnDate, makeIsoDate } from "../kernel/dates";
 import {
@@ -49,7 +52,7 @@ import {
 } from "../trait-decisions";
 import { MORTGAGE_PREFIX } from "../housing-mortgages";
 import { sellHome } from "../housing-sale";
-import { endLivingPlan } from "../cost-of-living";
+import { endLivingPlan } from "./business";
 import { OUTSIDE_MARKET_KIND } from "../opening-outside-market";
 import { currentCloseness } from "../closeness";
 import {
@@ -57,7 +60,8 @@ import {
   destinationWeights,
   placeLeavingConditions,
 } from "./counted-moves";
-import { webReach, type Subject } from "../outcome-web-reach";
+import { webReach } from "../outcome-web-reach";
+import { type Subject } from "../laws-in-force";
 import { registerModule } from "../state";
 import { isDemoted } from "../counted-groups";
 import { townPlaceOf } from "./residents";
@@ -72,11 +76,9 @@ import type {
   CoreState,
   PersonId,
   PersonState,
-  Source,
 } from "../types";
 import { placeStateKey } from "../place-map";
 import { ageOfMajority } from "../age-of-majority";
-import { registerReturnedMembersLeave } from "../returned-members-move";
 
 export const MOVES_MODULE_ID = "moves";
 export const MOVES_PARAMETERS = rows as unknown as Readonly<
@@ -391,44 +393,9 @@ function wholeHouseholdGoes(
 
 function ownsHome(api: CoreAPI, householdId: string): boolean {
   const core = api.state as CoreState;
-  if (core.modules.has("housing")) {
-    const row = api
-      .moduleState("housing")
-      .table("dwellings")
-      .get(`dwelling:${householdId}`) as { tenure?: string } | undefined;
-    if (row?.tenure) return row.tenure === "own";
-  }
+  const held = dwellingTenure(api, householdId);
+  if (held) return held.tenure === "own";
   return ownsWithMortgage(core, householdId);
-}
-
-/**
- * Who holds an office today: the officials roster's seated members and the
- * offices engine's serving terms. Read by module id: the offices engine
- * imports this one.
- */
-const officeByCore = new WeakMap<
-  CoreState,
-  { date: string; ids: Set<string> }
->();
-function officeholders(api: CoreAPI): ReadonlySet<PersonId> {
-  const core = api.state as CoreState;
-  const held = officeByCore.get(core);
-  if (held?.date === core.date) return held.ids;
-  const ids = new Set<string>();
-  if (core.modules.has("core2-officials-v1"))
-    for (const row of api
-      .moduleState("core2-officials-v1")
-      .table("officials")
-      .rows())
-      if (row.ended === null) ids.add(row.id);
-  if (core.modules.has("core2-offices-v1"))
-    for (const row of api
-      .moduleState("core2-offices-v1")
-      .table("terms")
-      .query("byStatus", ["serving"]))
-      if (typeof row.personId === "string") ids.add(row.personId);
-  officeByCore.set(core, { date: core.date, ids });
-  return ids;
 }
 
 /** What holds this person in town, each a weight against the pull. */
@@ -476,10 +443,10 @@ export function holdsOf(
     kin: m(api, "movesKinHold") * diminishing(api, relatives),
     // Holding office is a job, and the strongest hold: leaving town gives up the seat.
     job:
-      person.jobId || officeholders(api).has(person.id)
+      person.jobId || officeholderIds(api).has(person.id)
         ? m(api, "movesJobHold")
         : zero,
-    office: officeholders(api).has(person.id)
+    office: officeholderIds(api).has(person.id)
       ? m(api, "movesOfficeHold")
       : zero,
     // A lean toward change and risk loosens the hold; one toward keeping
@@ -538,7 +505,7 @@ export function householdIncome(
   const ids: string[] = [];
   const wages: { personId: string; minor: number }[] = [];
   let minor = api.parameter("zero");
-  const perMonth = m(api, "movesDaysPerYear") / api.parameter("monthsPerYear");
+  const perMonth = DAYS_PER_YEAR / api.parameter("monthsPerYear");
   for (const id of core.households.get(householdId)?.memberIds ?? []) {
     const member = core.people.get(id);
     if (!member?.alive) continue;
@@ -794,8 +761,8 @@ function action(id: string, leaving: boolean): ActionDefinition {
     ],
   };
 }
-export const MOVE_AWAY = action("move-away", true);
-export const STAY_PUT = action("stay-put", false);
+const MOVE_AWAY = action("move-away", true);
+const STAY_PUT = action("stay-put", false);
 
 /** Where they go: a relative living elsewhere, else the state the destination weighing ranks highest, else their own state. */
 function destinationFor(
@@ -1276,7 +1243,7 @@ function accumulate(
   if (!band) return;
   // A seat holds its holder: only a recorded event (a job lost, a death at
   // home, an eviction, kin leaving) builds their pull while they serve.
-  if (officeholders(api).has(person.id)) return;
+  if (officeholderIds(api).has(person.id)) return;
   const pull = pullOf(api, person);
   const { factor, pushes } = netFactor(api, person);
   const conditions = place ?? placeConditions(api, person.placeId);
@@ -1325,7 +1292,7 @@ function accumulate(
 function openingPulls(api: CoreAPI, adults: readonly PersonState[]): void {
   const zero = api.parameter("zero");
   const one = api.parameter("one");
-  const seated = officeholders(api);
+  const seated = officeholderIds(api);
   const rows = adults
     .filter((person) => bandOf(api, person) && !seated.has(person.id))
     .map((person) => {
@@ -1464,7 +1431,7 @@ function decide(api: CoreAPI, person: Readonly<PersonState>): Departure | null {
   }
   // An officeholder in the household leaves only for a recorded cause (an
   // event's pull), never on a partner's stage of life alone.
-  const seated = officeholders(api);
+  const seated = officeholderIds(api);
   if (
     going.some((id) => seated.has(id)) &&
     !Object.keys(pull.causes).some((key) => EVENT_PULLS[key] !== undefined)
@@ -1840,71 +1807,3 @@ export const movesModule: CoreModule = {
     },
   },
 };
-
-/**
- * The people of a departed counted household who keep their own records
- * leave with it: their records move to the state the household went to, as a
- * full mover's do (`destinationFor`'s state basis), and the move is
- * told as a full mover's is, so every engine holding their records lets them
- * go (a search for work, an office, a party). Without it a record stayed in
- * the counted town with no household behind it, a hire named that person, and
- * the press's fill-in of the new hire stopped the game (pool item
- * core-press-staff-counted-job-not-resident; Montpelier, Vermont, seed mont1,
- * 2027; South Hero, Vermont, seed 9bf1ede27ce5a00e).
- */
-function returnedMembersLeave(
-  api: CoreAPI,
-  people: readonly PersonState[],
-  fromPlace: string,
-  toUsps: string,
-): void {
-  if (!people.length) return;
-  const core = api.state as CoreState;
-  const date = core.date;
-  const destination =
-    coreStateJurisdiction(`US-${toUsps}`)?.id ??
-    coreStateJurisdiction(placeStateKey(fromPlace) ?? "")?.id;
-  if (!destination) return;
-  const source: Source = {
-    tag: "ESTIMATED",
-    asOf: date,
-    citation: `Moved away with their counted household (${toUsps}).`,
-    estimatedFrom: "Counted moves: the household's destination state",
-  };
-  // One relocation per household record they share.
-  const byHousehold = new Map<string, PersonState[]>();
-  for (const person of people)
-    byHousehold.set(person.householdId, [
-      ...(byHousehold.get(person.householdId) ?? []),
-      person,
-    ]);
-  for (const [householdId, movers] of byHousehold) {
-    const ids = movers.map((person) => person.id);
-    const home = core.households.get(householdId);
-    const whole =
-      home?.memberIds
-        .filter((id) => core.people.get(id)?.alive)
-        .every((id) => ids.includes(id as PersonId)) ?? false;
-    api.relocatePeopleV1({
-      personIds: ids,
-      placeId: destination,
-      householdId: whole ? householdId : `${householdId}:moved:${date}`,
-      source,
-    });
-  }
-  api.emit({
-    id: `${MOVED_AWAY_EVENT}:counted:${people[0]!.id}:${date}`,
-    date,
-    kind: MOVED_AWAY_EVENT,
-    personIds: people.map((person) => person.id),
-    placeId: fromPlace,
-    publicRecord: false,
-    topic: destination,
-    source,
-    facts: Object.fromEntries(
-      people.map((person) => [`person:${person.id}:residence`, destination]),
-    ),
-  });
-}
-
-registerReturnedMembersLeave(returnedMembersLeave);

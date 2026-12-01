@@ -13,7 +13,7 @@
  * bribe a little smaller than another is a little more of a gift.
  *
  * This is the one engine for every kind. A kind with no row in
- * `data/arc-variants.json` plays its purpose's single arc as before. The
+ * `src/director/data/arc-variants.json` plays its purpose's single arc as before. The
  * variant's arc (state, replies, follow, again, endings) is a row of the same
  * data; the words are the scene bank's, by the variant's own purpose id, and
  * the family's pieces serve where a variant has none of its own
@@ -25,12 +25,13 @@
  * cause's day), so the tree the player sees is the tree their reply is
  * matched against.
  */
+import { historyOf } from "../core2/past";
 import { P, parameter } from "../core2/parameters";
 import { closenessBetween } from "../core2/closeness";
 import { daysBetweenText } from "../core2/kernel/dates";
 import { outletsHere } from "../core2/modules/press";
 import { careNeedOf } from "../core2/modules/health";
-import { votesOf } from "../core2/modules/people";
+import { votesCast } from "../core2/modules/people";
 import {
   LEADERSHIP_MODULE_ID,
   LEGISLATURE_MODULE_ID,
@@ -43,9 +44,10 @@ import { partyTie } from "../core2/modules/elections";
 import { electorateSides, scandalStoriesOf } from "../core2/modules/voting";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
-import { directorStopgap, WORDS_STOPGAP_HITS } from "./stopgaps";
+import { stopgap, WORDS_STOPGAP_HITS } from "../core2/stopgaps";
 import variantFile from "./data/arc-variants.json" with { type: "json" };
 import arcsFile from "./data/purpose-arcs.json" with { type: "json" };
+import { allLeadershipPosts } from "../core2/modules/bodies-reads";
 
 interface Tagged {
   value: number;
@@ -321,7 +323,7 @@ export function favorsGiven(
     return cast ? cast.vote === "yes" : position > P.zero;
   };
   const seen = new Set<string>();
-  return votesOf(api, askerId)
+  return votesCast(api.state as CoreState, askerId)
     .filter((row) => {
       if (
         row.date >= before ||
@@ -548,11 +550,9 @@ function readOf(
   }
   if (spec.kind === "holds-post") {
     if (!core.modules.has(LEADERSHIP_MODULE_ID)) return P.zero;
-    const post = coreAPI(core as CoreState)
-      .moduleState(LEADERSHIP_MODULE_ID)
-      .table("posts")
-      .rows()
-      .find((row) => (row as { holderId?: string }).holderId === input.askerId);
+    const post = allLeadershipPosts(coreAPI(core as CoreState)).find(
+      (row) => (row as { holderId?: string }).holderId === input.askerId,
+    );
     if (!post) return P.zero;
     recordIds.add(post.id);
     return P.one;
@@ -623,7 +623,7 @@ function readOf(
   if (spec.kind === "town-against") {
     const billId = input.cause.facts.billId;
     const vote = billId
-      ? votesOf(coreAPI(core as CoreState), input.askedId).find(
+      ? votesCast(core as CoreState, input.askedId).find(
           (row) => row.billId === billId,
         )
       : undefined;
@@ -657,8 +657,12 @@ function readOf(
     const own = input.cause.facts[spec.exceptSameFact];
     let count = P.zero;
     for (const kind of spec.events)
-      for (const id of core.logByKind.get(kind) ?? []) {
-        const event = core.durableLog.get(id);
+      for (const earlier of historyOf(
+        core as CoreState,
+        { nation: true },
+        { kinds: [kind], from: "played" },
+      )) {
+        const event = core.durableLog.get(earlier.id);
         if (!event || event.id === input.cause.id) continue;
         if (event.date >= input.cause.date) continue;
         if (
@@ -773,7 +777,7 @@ export function chooseVariant(
     variantOpen(row, input.cause.facts),
   );
   if (!open.length) return null;
-  directorStopgap("SG-STORY-arc-variant-weights", WORDS_STOPGAP_HITS);
+  stopgap("SG-STORY-arc-variant-weights", { stopgapHits: WORDS_STOPGAP_HITS });
   const recordIds = new Set<string>();
   const reads: Record<string, number> = {};
   const read = (name: string) =>

@@ -7,7 +7,7 @@
 //   BENCH_BROWSER=/opt/pw-browsers/chromium PLACE_KEY=4745100 node src/bench/elections-offers.browser.mjs [shots dir]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { finishTalk, startLife } from "./start-life.mjs";
+import { finishTalk, startLife } from "../../tests/support/start-life.mjs";
 
 const [shots] = process.argv.slice(2);
 const days = (process.env.RUN_TO ?? "2025-06-01,2026-06-25").split(",");
@@ -35,9 +35,6 @@ async function elections(tag) {
   await page.locator('#sheet-tabs [data-tab="campaigns"]').click();
   await page.locator("#sheet-body .roster-row").first().waitFor();
   const read = await page.evaluate(() => ({
-    groups: [...document.querySelectorAll("#sheet-body .roster-group")].map(
-      (g) => g.innerText.replace(/\s+/g, " ").trim(),
-    ),
     rows: [...document.querySelectorAll("#sheet-body .roster-row")].map((e) =>
       e.innerText.replace(/\s+/g, " ").trim(),
     ),

@@ -4,7 +4,7 @@ Over 20 game years in three random towns, the national economy never left its re
 
 ## What the runs show
 
-All figures come from `src/core2/tooling/world-drift.ts`, one 20-year run per town, saved as `drift-<key>.json`.
+All figures come from `scripts/core2/tooling/world-drift.ts`, one 20-year run per town, saved as `drift-<key>.json`.
 
 **The national economy stays inside its real ranges (measured).** In each town the tool made 766 checks: every 12-month change in each national monthly and quarterly series, against the 1990–2026 bands (`src/core2/macro-model.ts:249`). None of the 766 fell outside, in any of the three towns.
 
@@ -33,7 +33,7 @@ Only the mortgage rate keeps moving, rising a few hundredths of a point a year. 
 - Floyd, New Mexico: $630 million held, $625 million paid in
 - Shumway, Illinois: $531 million held, $525 million paid in
 
-In Absecon, New Jersey (a three-year run on October 12, 2026), most of the growth came from one wholesaler. In 2021 its sales were $157.6 million against $84.0 million of yearly demand for its goods, nearly twice what the market wanted, and it paid none of its $75.5 million operating costs. The same happens with the core alone, without the economy engines. It sits in the core's outside-market stand-in (`SG-CORE-outside-market` in `src/core2/data/stopgaps.json`), and the request to the core team is in `docs/coordination/world.md` under "Needs from other sessions".
+In Absecon, New Jersey (a three-year run on October 12, 2026), most of the growth came from one wholesaler. In 2021 its sales were $157.6 million against $84.0 million of yearly demand for its goods, nearly twice what the market wanted, and it paid none of its $75.5 million operating costs. The same happens with the core alone, without the economy engines. It sits in the core's outside-market stand-in (`SG-CORE-outside-market` in `src/core2/data/stopgaps.json` (removed)), and the request to the core team is in `docs/coordination/world.md` under "Needs from other sessions".
 
 **The town income figure fed to the national economy swung from −22% to +41% a year (measured, fixed).** The calculation compared one month's income with the same month a year earlier, so a month with three biweekly paydays read as growth. It now compares the last twelve months with the twelve before them (`src/core2/modules/macro.ts:109`).
 
