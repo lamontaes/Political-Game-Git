@@ -19,6 +19,7 @@ import type { OfficeInput } from "./modules/offices";
 import { POLICY_QUESTIONS } from "./modules/laws";
 import { LEGISLATURE_MODULE_ID, type BillRow } from "./modules/legislature";
 import { ELECTIONS_MODULE_ID, contestOf } from "./modules/elections";
+import { billById } from "./modules/bodies-reads";
 
 export type WireLevel = "town" | "county" | "state" | "nation";
 
@@ -138,10 +139,7 @@ function raceLevel(
 function billTopic(api: CoreAPI, billId: string | undefined) {
   const bill =
     billId && api.state.modules.has(LEGISLATURE_MODULE_ID)
-      ? (api
-          .moduleState(LEGISLATURE_MODULE_ID)
-          .table("bills")
-          .get(billId) as unknown as BillRow | undefined)
+      ? (billById(api, billId) as unknown as BillRow | undefined)
       : undefined;
   const first = bill?.provisions[0];
   const topic = first
