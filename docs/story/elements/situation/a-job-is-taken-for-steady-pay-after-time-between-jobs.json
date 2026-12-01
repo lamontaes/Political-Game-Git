@@ -1,0 +1,33 @@
+{
+  "id": "a-job-is-taken-for-steady-pay-after-time-between-jobs",
+  "kind": "situation",
+  "summary": "A person says they took a job because it was steady, or that they are glad to be working again after a gap, and still want to do it well.",
+  "realLife": "A Pew survey found about half of workers see their job as a career, nearly a third as just a job to get by, and most jobs carry benefits such as health insurance. Gallup lists pay, benefits and security among the top reasons people take a new job.",
+  "sources": [
+    "https://www.pewresearch.org/social-trends/2016/10/06/3-how-americans-view-their-jobs/",
+    "https://www.gallup.com/workplace/656906/top-four-reasons-taking-new-job.aspx"
+  ],
+  "fits": ["work-community", "journal", "home"],
+  "slots": ["{employer}", "{position}"],
+  "gates": [
+    "A person has just started a job after unemployment or a lower-paid job."
+  ],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: a person's job history showing a gap and the new job's pay.",
+  "turns": [
+    {
+      "turn": "steady-and-proud",
+      "what": "The worker takes pride in the steady job and wants to be good at it.",
+      "pulledBy": "The job pays the bills and the worker finds some meaning in it.",
+      "writesBack": "The worker's record shows a stable first year."
+    },
+    {
+      "turn": "just-a-paycheck",
+      "what": "The worker says only that they needed the money.",
+      "pulledBy": "The job is a stopgap and a better one is wanted.",
+      "writesBack": "The worker keeps looking and may leave."
+    }
+  ]
+}
