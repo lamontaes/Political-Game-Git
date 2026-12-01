@@ -1,0 +1,39 @@
+{
+  "id": "a-department-head-says-the-cut-leaves-a-line-short",
+  "kind": "voice",
+  "summary": "A department head or member says the cut leaves {line} short and asks to see the plan or where the rest comes from.",
+  "realLife": "A council member told police leaders that holding a recruit class would just raise the overtime bill, and council members in other cities have pushed back on a mayor's across-the-board cut by pointing to the services each line covers.",
+  "sources": [
+    "https://www.wvxu.org/politics/2026-03-30/budget-cut-cincinnati-police-layoffs",
+    "https://ny1.com/nyc/all-boroughs/politics/2023/12/12/city-council-pushes-back-against-mayor-eric-adams-budget-cuts",
+    "https://streetsensemedia.org/article/in-budget-hearings-councilmembers-question-cuts-to-city-services-aiding-d-c-s-most-vulnerable/"
+  ],
+  "fits": ["office", "news", "campaign"],
+  "slots": ["{member}", "{line}", "{plan}"],
+  "gates": [
+    "A cut is proposed to a named line.",
+    "The member's district depends on it."
+  ],
+  "weights": [
+    "Whether the line is staffed",
+    "Member's stake in the district",
+    "Whether a plan was posted"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The budget line, its staffing and the plan record carry it; the shortfall is computed from the line.",
+  "turns": [
+    {
+      "turn": "plan-shown",
+      "what": "The sponsor shows how the line is covered.",
+      "pulledBy": "A plan exists.",
+      "writesBack": "The member's vote may move toward yes."
+    },
+    {
+      "turn": "no-plan",
+      "what": "The sponsor has no plan to show.",
+      "pulledBy": "The cut was a placeholder.",
+      "writesBack": "The member votes no and says why on the record."
+    }
+  ]
+}
