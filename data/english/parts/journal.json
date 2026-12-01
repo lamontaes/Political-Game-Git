@@ -193,7 +193,8 @@
       "date": "2026-11-15",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["petition-short-by-a-few-names"]
     },
     {
       "key": "journal.scene-line-petition-not-today.other-said-my-petition-was-short-i-let-it-wait",
@@ -219,7 +220,8 @@
       "date": "2026-11-15",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["petition-short-by-a-few-names"]
     },
     {
       "key": "journal.scene-line-petition-not-today.clerk-said-my-office-petition-was-short-i-waited",
@@ -245,7 +247,8 @@
       "date": "2026-11-15",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["petition-can-be-contested"]
     },
     {
       "key": "journal.school-line-started.i-went-to-school",
@@ -900,7 +903,8 @@
       "tag": {
         "move": "tell",
         "key": "arrival"
-      }
+      },
+      "elements": ["new-job-at-the-same-pay-after-a-layoff"]
     },
     {
       "key": "journal.work-line-again.employer-took-me-on",
@@ -981,7 +985,8 @@
       "tag": {
         "move": "tell",
         "key": "arrival"
-      }
+      },
+      "elements": ["new-job-at-the-same-pay-after-a-layoff"]
     },
     {
       "key": "journal.work-line-lost.employer-let-me-go",
@@ -1448,7 +1453,8 @@
       "tag": {
         "move": "tell",
         "key": "arrival"
-      }
+      },
+      "elements": ["births-and-deaths-in-the-family-set-down-plainly"]
     },
     {
       "key": "journal.family-line-born.we-welcomed-named",
@@ -1479,7 +1485,8 @@
       "tag": {
         "move": "tell",
         "key": "arrival"
-      }
+      },
+      "elements": ["births-and-deaths-in-the-family-set-down-plainly"]
     },
     {
       "key": "journal.family-line-born.named-came-into-the-world",
@@ -1510,7 +1517,8 @@
       "tag": {
         "move": "tell",
         "key": "arrival"
-      }
+      },
+      "elements": ["births-and-deaths-in-the-family-set-down-plainly"]
     },
     {
       "key": "journal.family-line-born.i-became-a-parent-when-named-was-born",
@@ -1568,7 +1576,8 @@
       "tag": {
         "move": "tell",
         "key": "loss"
-      }
+      },
+      "elements": ["births-and-deaths-in-the-family-set-down-plainly"]
     },
     {
       "key": "journal.death-line-died.other-passed-away",
@@ -1595,7 +1604,8 @@
       "tag": {
         "move": "tell",
         "key": "loss"
-      }
+      },
+      "elements": ["births-and-deaths-in-the-family-set-down-plainly"]
     },
     {
       "key": "journal.death-line-died.i-lost-other",
@@ -1648,7 +1658,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "journal.home-met-met.other-and-i-met-in-place",
@@ -1674,7 +1685,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "journal.home-met-met.i-first-saw-other-in-place",
@@ -2489,7 +2501,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["pattern-b5-06-the-one-you-fell-out-with"]
     },
     {
       "key": "journal.scene-line-relationship-strained.other-and-i-left-things-unsettled",
@@ -2515,7 +2528,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["pattern-b5-06-the-one-you-fell-out-with"]
     },
     {
       "key": "journal.scene-line-relationship-strained.other-and-i-ended-the-talk-without-agreeing",
@@ -4393,7 +4407,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "journal.home-parents-met-school.my-parents-first-met-at-school",
@@ -4419,7 +4434,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "journal.home-parents-met-school.school-is-where-my-parents-met",
@@ -4445,7 +4461,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["partners-met-at-school"]
     },
     {
       "key": "journal.home-raised-by-raised-by.named-raised-me",
@@ -4965,7 +4982,11 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": [
+        "first-vote-at-eighteen",
+        "coming-of-age-brings-a-say-in-local-elections"
+      ]
     },
     {
       "key": "journal.life-line-came-of-age.voting-age-came",
@@ -4991,7 +5012,11 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": [
+        "first-vote-at-eighteen",
+        "coming-of-age-brings-a-say-in-local-elections"
+      ]
     },
     {
       "key": "journal.home-line-born.i-was-born-in-place",
@@ -5017,7 +5042,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["hometown-question-has-one-factual-answer"]
     },
     {
       "key": "journal.home-line-born.my-family-lived-in-place-when-i-was-born",
@@ -5043,7 +5069,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["hometown-question-has-one-factual-answer"]
     },
     {
       "key": "journal.home-line-born.place-is-where-i-was-born",
@@ -5069,7 +5096,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["hometown-question-has-one-factual-answer"]
     },
     {
       "key": "journal.memoir-whenAge.when-i-was-age",
@@ -6057,7 +6085,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["births-and-deaths-in-the-family-set-down-plainly"]
     },
     {
       "key": "journal.memoir-deathAge.other-was-death-age-that-day",
@@ -6343,7 +6372,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["births-and-deaths-in-the-family-set-down-plainly"]
     },
     {
       "key": "journal.memoir-birthAge.name-came-along-when-i-was-age-then",
@@ -6369,7 +6399,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["births-and-deaths-in-the-family-set-down-plainly"]
     },
     {
       "key": "journal.memoir-birthAge.age-then-was-my-age-when-name-arrived",
@@ -6499,7 +6530,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["first-pay-told-as-a-weekly-or-hourly-sum"]
     },
     {
       "key": "journal.memoir-firstPay.wage-an-hour-was-my-first-pay",
@@ -6525,7 +6557,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["first-pay-told-as-a-weekly-or-hourly-sum"]
     },
     {
       "key": "journal.memoir-firstPay.employer-started-me-at-wage-an-hour",
@@ -6551,7 +6584,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["first-pay-told-as-a-weekly-or-hourly-sum"]
     },
     {
       "key": "journal.memoir-againPay.employer-offered-wage-an-hour",
@@ -6603,7 +6637,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["new-job-at-the-same-pay-after-a-layoff"]
     },
     {
       "key": "journal.memoir-againPay.wage-an-hour-was-what-the-job-paid",
@@ -6629,7 +6664,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["new-job-at-the-same-pay-after-a-layoff"]
     },
     {
       "key": "journal.memoir-againPay.wage-an-hour-was-more-than-the-paid-more-than-before",
@@ -7435,7 +7471,11 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": [
+        "narrow-loss-then-a-clear-win-in-the-rematch",
+        "lost-by-a-handful-of-votes-to-a-write-in"
+      ]
     },
     {
       "key": "journal.office-own-lost-close.the-race-for-office-was-close-and-i-lost",
@@ -7465,7 +7505,11 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": [
+        "narrow-loss-then-a-clear-win-in-the-rematch",
+        "lost-by-a-handful-of-votes-to-a-write-in"
+      ]
     },
     {
       "key": "journal.office-own-lost-close.i-lost-office-by-a-small-margin-and-it-was-close",
@@ -7495,7 +7539,11 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": [
+        "narrow-loss-then-a-clear-win-in-the-rematch",
+        "lost-by-a-handful-of-votes-to-a-write-in"
+      ]
     },
     {
       "key": "journal.office-own-won-wide.i-won-the-race-for-office-and-it-wasn-t-close",
@@ -7615,7 +7663,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["lincoln-lost-his-first-race"]
     },
     {
       "key": "journal.office-own-lost-wide.the-race-for-office-wasn-t-close-and-i-lost",
@@ -7645,7 +7694,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["lincoln-lost-his-first-race"]
     },
     {
       "key": "journal.office-own-lost-wide.i-lost-office-by-a-wide-margin-and-it-wasn-t-close",
@@ -7675,7 +7725,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["lincoln-lost-his-first-race"]
     },
     {
       "key": "journal.office-other-won.other-won-the-race-for-office",
@@ -7881,7 +7932,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["petition-struck-names-decide-it"]
     },
     {
       "key": "journal.office-line-petition-checked.my-petition-for-office-counted-valid-good-names-with-needed-needed",
@@ -7907,7 +7959,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["petition-struck-names-decide-it"]
     },
     {
       "key": "journal.office-line-petition-checked.my-petition-for-office-went-through-a-check-valid-good-names-needed-needed",
@@ -7933,7 +7986,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["petition-struck-names-decide-it"]
     },
     {
       "key": "journal.office-line-petition-checked.other-s-petition-for-office-had-valid-good-names-it-needed-needed",
@@ -7959,7 +8013,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["petition-struck-names-decide-it"]
     },
     {
       "key": "journal.office-line-petition-checked.other-had-valid-good-names-on-the-petition-for-office-with-needed-needed",
@@ -7985,7 +8040,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["petition-struck-names-decide-it"]
     },
     {
       "key": "journal.office-line-petition-checked.the-petition-other-filed-for-office-had-valid-good-names-it-needed-needed",
@@ -8011,7 +8067,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["petition-struck-names-decide-it"]
     },
     {
       "key": "journal.office-line-volunteer-shift.other-knocked-on-doors-doors-in-the-race-for-office",
@@ -8037,7 +8094,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["door-count-is-how-people-measure-effort"]
     },
     {
       "key": "journal.office-line-volunteer-shift.in-the-race-for-office-other-knocked-on-doors-doors-in-one-evening",
@@ -8063,7 +8121,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["door-count-is-how-people-measure-effort"]
     },
     {
       "key": "journal.office-line-volunteer-shift.other-spent-an-evening-on-doors-doors-in-the-race-for-office",
@@ -8089,7 +8148,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["door-count-is-how-people-measure-effort"]
     },
     {
       "key": "journal.office-line-volunteer-shift.a-volunteer-knocked-on-doors-doors-in-the-race-for-office",
@@ -8115,7 +8175,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["door-count-is-how-people-measure-effort"]
     },
     {
       "key": "journal.office-line-volunteer-shift.one-evening-doors-doors-were-knocked-on-for-office",
@@ -8141,7 +8202,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["door-count-is-how-people-measure-effort"]
     },
     {
       "key": "journal.office-line-volunteer-shift.a-volunteer-worked-doors-doors-one-evening-for-office",
@@ -8167,7 +8229,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["door-count-is-how-people-measure-effort"]
     },
     {
       "key": "journal.office-line-law-learned.i-learned-that-law-was-in-effect",
@@ -8219,7 +8282,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["annual-law-roundup-on-the-effective-date"]
     },
     {
       "key": "journal.office-line-law-learned.i-was-told-law-was-in-effect",
@@ -8323,7 +8387,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["annual-law-roundup-on-the-effective-date"]
     },
     {
       "key": "journal.office-line-took-office.i-took-office-as-office",
@@ -8375,7 +8440,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["repeat-the-oath-at-the-clerks-prompt"]
     },
     {
       "key": "journal.office-line-took-office.i-started-my-term-as-office",
@@ -8427,7 +8493,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["repeat-the-oath-at-the-clerks-prompt"]
     },
     {
       "key": "journal.office-other-took-office.other-took-office-as-office",
@@ -8843,7 +8910,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["petition-short-by-a-few-names"]
     },
     {
       "key": "journal.scene-line-petition-going-out.i-set-out-to-collect-more-names-for-office",
@@ -8869,7 +8937,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["petition-short-by-a-few-names"]
     },
     {
       "key": "journal.scene-line-petition-going-out.my-office-petition-went-out-again-for-signatures",
@@ -8895,7 +8964,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["petition-short-by-a-few-names"]
     },
     {
       "key": "journal.scene-line-petition-going-out.i-talked-with-other-then-went-out-for-more-names",
@@ -8921,7 +8991,8 @@
       "date": "2026-11-19",
       "tag": {
         "move": "tell"
-      }
+      },
+      "elements": ["petition-short-by-a-few-names"]
     },
     {
       "key": "journal.scene-line-petition-not-today.i-held-off-on-more-names-for-my-office-petition",

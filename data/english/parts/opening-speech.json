@@ -626,7 +626,11 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Words lead (turn, event and close lines, Nov 16), added by the desk",
-      "date": "2026-11-16"
+      "date": "2026-11-16",
+      "elements": [
+        "sotu-close-thanks-and-says-good-evening",
+        "stump-ends-on-thanks-or-an-inclusive-promise"
+      ]
     },
     {
       "key": "opening-speech.close.ld-you-know-what-i-m-asking-for-on-so-hold-me-to-it",
@@ -1329,7 +1333,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.story-open.polished-hard-run-fed-for-run-span-working-families-have-watched-their-pay",
@@ -1369,7 +1374,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.story-open.polished-hard-run-fed-the-last-run-span-asked-too-much-of-people",
@@ -1409,7 +1415,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.story-open.plain-hard-run-fed-for-run-span-prices-ran-ahead-of-paychecks-and",
@@ -1449,7 +1456,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.story-open.plain-hard-run-fed-for-run-span-your-pay-went-up-and-still",
@@ -1489,7 +1497,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.story-open.plain-hard-run-fed-the-last-run-span-were-hard-on-working-people",
@@ -1529,7 +1538,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.story-open.polished-hard-run-fed-over-the-last-run-span-more-americans-lost-work",
@@ -1569,7 +1579,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.story-open.polished-hard-run-fed-the-last-run-span-left-more-people-out-of",
@@ -1609,7 +1620,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.story-open.polished-hard-run-fed-for-run-span-the-jobs-this-country-needed-did",
@@ -1649,7 +1661,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.story-open.plain-hard-run-fed-over-the-last-run-span-more-folks-lost-jobs",
@@ -1689,7 +1702,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.story-open.plain-hard-run-fed-the-last-run-span-left-more-people-out-of",
@@ -1729,7 +1743,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.story-open.plain-hard-run-fed-for-run-span-good-jobs-got-harder-to-find",
@@ -1769,7 +1784,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.story-open.polished-hard-run-fed-i-won-t-stand-here-and-tell-you-the",
@@ -1809,7 +1825,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.story-open.polished-hard-run-fed-the-last-run-span-have-been-harder-than-any",
@@ -1839,7 +1856,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.story-open.polished-hard-run-fed-i-will-not-pretend-the-last-run-span-went",
@@ -1869,7 +1887,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["takes-blame-for-the-biggest-failure-first"]
     },
     {
       "key": "opening-speech.story-open.plain-hard-run-fed-let-s-be-straight-about-the-last-run-span",
@@ -1909,7 +1928,11 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": [
+        "diagnosis-before-acts",
+        "takes-blame-for-the-biggest-failure-first"
+      ]
     },
     {
       "key": "opening-speech.story-open.plain-hard-run-fed-these-last-run-span-have-been-tougher-than-i",
@@ -1939,7 +1962,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.story-open.plain-hard-run-fed-i-m-not-going-to-stand-up-here-and",
@@ -1969,7 +1993,8 @@
       "topic": "hard-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.story-turn.polished-hard-run-fed-i-have-term-left-to-turn-that-around-and",
@@ -2379,7 +2404,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-open.polished-good-run-fed-this-country-comes-into-this-term-stronger-than-it",
@@ -2421,7 +2447,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-open.polished-good-run-fed-over-the-last-run-span-american-workers-earned-their",
@@ -2461,7 +2488,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-open.plain-good-run-fed-for-run-span-pay-has-been-beating-prices-that",
@@ -2501,7 +2529,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-open.plain-good-run-fed-we-re-starting-this-term-in-better-shape-than",
@@ -2541,7 +2570,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-open.plain-good-run-fed-the-last-run-span-were-good-to-working-people",
@@ -2571,7 +2601,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-open.polished-good-run-fed-over-the-last-run-span-more-americans-went-back",
@@ -2611,7 +2642,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-open.polished-good-run-fed-the-last-run-span-gave-working-families-something-to",
@@ -2641,7 +2673,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-open.polished-good-run-fed-this-country-comes-into-this-term-in-better-shape",
@@ -2671,7 +2704,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-open.plain-good-run-fed-over-the-last-run-span-a-lot-of-folks",
@@ -2711,7 +2745,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-open.plain-good-run-fed-we-re-in-better-shape-than-we-were-run",
@@ -2741,7 +2776,11 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": [
+        "sotu-opens-on-economic-figures",
+        "inaugural-point-opens-on-a-contrast"
+      ]
     },
     {
       "key": "opening-speech.story-open.polished-good-run-fed-look-at-the-last-run-span-more-people-are",
@@ -2783,7 +2822,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-open.polished-good-run-fed-the-last-run-span-have-been-good-ones-for",
@@ -2843,7 +2883,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-open.plain-good-run-fed-look-at-the-last-run-span-more-folks-are",
@@ -2885,7 +2926,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-open.plain-good-run-fed-over-the-last-run-span-pay-got-ahead-of",
@@ -2915,7 +2957,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-open.plain-good-run-fed-the-last-run-span-have-been-good-to-working",
@@ -2975,7 +3018,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.story-turn.polished-good-run-fed-i-have-term-left-to-build-on-it-and",
@@ -3005,7 +3049,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sots-close-states-intent-to-serve-the-term"]
     },
     {
       "key": "opening-speech.story-turn.polished-good-run-fed-good-years-are-when-you-fix-the-roof-and",
@@ -3065,7 +3110,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sots-close-states-intent-to-serve-the-term"]
     },
     {
       "key": "opening-speech.story-turn.plain-good-run-fed-good-times-are-when-you-fix-the-roof-i",
@@ -3125,7 +3171,8 @@
       "topic": "good-run",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.story-open.polished-disaster-fed-before-anything-else-i-want-to-speak-to-the",
@@ -3155,7 +3202,11 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": [
+        "sotu-opens-on-a-shared-trouble",
+        "mayor-after-a-storm-says-i-see-you-then-gives-the-practical-orders"
+      ]
     },
     {
       "key": "opening-speech.story-open.polished-disaster-fed-the-story-disaster-in-disaster-where-showed-us-how",
@@ -3185,7 +3236,8 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "opening-speech.story-open.polished-disaster-fed-this-past-year-the-story-disaster-in-disaster-where",
@@ -3223,7 +3275,8 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "opening-speech.story-open.plain-disaster-fed-before-anything-else-i-want-to-talk-to-the",
@@ -3253,7 +3306,8 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "opening-speech.story-open.plain-disaster-fed-the-story-disaster-in-disaster-where-turned-a-lot",
@@ -3283,7 +3337,8 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "opening-speech.story-open.plain-disaster-fed-it-s-been-a-year-of-disasters-and-the",
@@ -3321,7 +3376,8 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["what-a-year-it-has-been", "sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "opening-speech.story-turn.polished-disaster-fed-we-will-rebuild-in-disaster-where-and-we-will",
@@ -3351,7 +3407,10 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": [
+        "mayor-after-a-storm-says-i-see-you-then-gives-the-practical-orders"
+      ]
     },
     {
       "key": "opening-speech.story-turn.polished-disaster-fed-the-people-of-disaster-where-will-not-rebuild-alone",
@@ -3381,7 +3440,8 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "opening-speech.story-turn.polished-disaster-fed-whatever-it-takes-to-bring-disaster-where-back-this",
@@ -3411,7 +3471,10 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": [
+        "mayor-after-a-storm-says-i-see-you-then-gives-the-practical-orders"
+      ]
     },
     {
       "key": "opening-speech.story-turn.plain-disaster-fed-we-ll-rebuild-disaster-where-and-this-time-we",
@@ -3441,7 +3504,10 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": [
+        "mayor-after-a-storm-says-i-see-you-then-gives-the-practical-orders"
+      ]
     },
     {
       "key": "opening-speech.story-turn.plain-disaster-fed-whatever-disaster-where-needs-to-get-back-on-its",
@@ -3471,7 +3537,10 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": [
+        "mayor-after-a-storm-says-i-see-you-then-gives-the-practical-orders"
+      ]
     },
     {
       "key": "opening-speech.story-turn.plain-disaster-fed-nobody-in-disaster-where-is-rebuilding-alone-the-whole",
@@ -3531,7 +3600,11 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": [
+        "sotu-opens-on-a-shared-trouble",
+        "mayor-after-a-storm-says-i-see-you-then-gives-the-practical-orders"
+      ]
     },
     {
       "key": "opening-speech.story-open.polished-disaster-twn-this-past-year-the-story-disaster-tested-realm-name",
@@ -3561,7 +3634,8 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["what-a-year-it-has-been", "sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "opening-speech.story-open.polished-disaster-twn-no-part-of-this-year-matters-more-than-the",
@@ -3591,7 +3665,8 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "opening-speech.story-open.plain-disaster-twn-i-want-to-start-with-the-story-disaster-a",
@@ -3621,7 +3696,10 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": [
+        "mayor-after-a-storm-says-i-see-you-then-gives-the-practical-orders"
+      ]
     },
     {
       "key": "opening-speech.story-open.plain-disaster-twn-the-story-disaster-hit-realm-name-hard-this-year",
@@ -3651,7 +3729,8 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["what-a-year-it-has-been"]
     },
     {
       "key": "opening-speech.story-open.plain-disaster-twn-first-the-story-disaster-some-of-you-lost-a",
@@ -3681,7 +3760,10 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": [
+        "mayor-after-a-storm-says-i-see-you-then-gives-the-practical-orders"
+      ]
     },
     {
       "key": "opening-speech.story-turn.polished-disaster-twn-rebuilding-realm-name-comes-first-this-year-and-the",
@@ -3741,7 +3823,10 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": [
+        "mayor-after-a-storm-says-i-see-you-then-gives-the-practical-orders"
+      ]
     },
     {
       "key": "opening-speech.story-turn.polished-disaster-twn-the-work-of-bringing-realm-name-back-is-not",
@@ -3801,7 +3886,10 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": [
+        "mayor-after-a-storm-says-i-see-you-then-gives-the-practical-orders"
+      ]
     },
     {
       "key": "opening-speech.story-turn.plain-disaster-twn-we-re-rebuilding-realm-name-and-we-re-going",
@@ -3831,7 +3919,10 @@
       "topic": "disaster",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": [
+        "mayor-after-a-storm-says-i-see-you-then-gives-the-practical-orders"
+      ]
     },
     {
       "key": "opening-speech.story-turn.plain-disaster-twn-bringing-realm-name-back-isn-t-done-yet-and",
@@ -4191,7 +4282,8 @@
       "topic": "scandal",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; draft for the Story lead)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["mayor-owns-the-mistake-and-says-what-she-assumed"]
     },
     {
       "key": "opening-speech.story-turn.plain-scandal-twn-before-i-ask-body-for-a-single-thing-you",
@@ -4251,7 +4343,8 @@
       "topic": "inflation",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; signed by the Story lead Nov 17)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.context.plain-inflation-up-worded-for-context-years-years-now-prices-just-keep",
@@ -4281,7 +4374,8 @@
       "topic": "inflation",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; signed by the Story lead Nov 17)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.context.polished-unemployment-up-worded-over-the-last-context-years-years-more-people",
@@ -4319,7 +4413,8 @@
       "topic": "unemployment",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; signed by the Story lead Nov 17)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.context.polished-unemployment-down-worded-over-the-last-context-years-years-more-people",
@@ -4357,7 +4452,8 @@
       "topic": "unemployment",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; signed by the Story lead Nov 17)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.context.plain-unemployment-up-worded-for-context-years-years-more-folks-have-been",
@@ -4395,7 +4491,8 @@
       "topic": "unemployment",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; signed by the Story lead Nov 17)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.context.plain-unemployment-down-worded-these-last-context-years-years-a-lot-of",
@@ -4433,7 +4530,8 @@
       "topic": "unemployment",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; signed by the Story lead Nov 17)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.context.polished-mortgage-up-worded-for-context-years-years-a-home-loan-has",
@@ -4463,7 +4561,8 @@
       "topic": "mortgage",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; signed by the Story lead Nov 17)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.context.plain-mortgage-up-worded-for-context-years-years-mortgages-kept-getting-pricier",
@@ -4493,7 +4592,8 @@
       "topic": "mortgage",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; signed by the Story lead Nov 17)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.context.polished-wages-up-worded-over-the-last-context-years-years-pay-has",
@@ -4583,7 +4683,8 @@
       "topic": "growth",
       "origin": "authored",
       "author": "Claude Opus 5.5 (Story builder, addresses; signed by the Story lead Nov 17)",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.context.plain-growth-up-worded-the-economy-has-grown-these-last-context-years",
@@ -4637,7 +4738,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
     },
     {
       "key": "opening-speech.salutation.n19-polished-speaker-addressed-distinguished-guests-and-my-fellow-citizen",
@@ -4669,7 +4771,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
     },
     {
       "key": "opening-speech.salutation.n19-polished-vice-president-addressed-speaker-addressed-and-my-fellow-ame",
@@ -4701,7 +4804,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
     },
     {
       "key": "opening-speech.salutation.n19-plain-speaker-addressed-members-of-congress-and-everyone-watching-",
@@ -4733,7 +4837,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
     },
     {
       "key": "opening-speech.salutation.n19-plain-speaker-addressed-friends-and-fellow-americans",
@@ -4765,7 +4870,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
     },
     {
       "key": "opening-speech.salutation.n19-plain-vice-president-addressed-speaker-addressed-and-folks-at-home",
@@ -4797,7 +4903,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
     },
     {
       "key": "opening-speech.salutation.n19-polished-i-stand-here-with-vice-president-object-ready-to-get-to-work",
@@ -4861,7 +4968,8 @@
       "bearing": "glad",
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
     },
     {
       "key": "opening-speech.salutation.n19-polished-vice-president-object-and-i-come-to-this-work-with-our-eyes-",
@@ -4957,7 +5065,8 @@
       "bearing": "glad",
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
     },
     {
       "key": "opening-speech.salutation.n19-plain-i-m-proud-to-have-vice-president-object-beside-me-tonight",
@@ -4989,7 +5098,8 @@
       "bearing": "glad",
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sots-opens-with-a-salutation-to-named-officials"]
     },
     {
       "key": "opening-speech.today.n19-polished-here-is-where-we-stand-today-clause",
@@ -5503,7 +5613,8 @@
       },
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["trade-deal-asked-then-passes-with-both-parties"]
     },
     {
       "key": "opening-speech.ask.n19-polished-this-administration-will-work-to-to-and-i-will-sign-the-bill",
@@ -5577,7 +5688,8 @@
       },
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["ask-in-the-middle-belief-after"]
     },
     {
       "key": "opening-speech.ask.n19-polished-i-believe-belief-and-so-i-ask-this-congress-to-to",
@@ -5620,7 +5732,8 @@
       },
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["trade-deal-asked-then-passes-with-both-parties"]
     },
     {
       "key": "opening-speech.ask.n19-plain-send-me-a-bill-to-to-and-i-ll-sign-it-the-day-it-lands",
@@ -5682,7 +5795,8 @@
       },
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["trade-deal-asked-then-passes-with-both-parties"]
     },
     {
       "key": "opening-speech.ask.n19-plain-i-believe-belief-that-s-why-i-want-congress-to-to",
@@ -6095,7 +6209,8 @@
       },
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.n19-polished-i-will-work-to-undo-law-name-and-i-ask-congress-to-join-me",
@@ -6126,7 +6241,8 @@
       },
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.n19-polished-i-will-ask-congress-to-repeal-law-name-because-i-believe-bel",
@@ -6169,7 +6285,11 @@
       },
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "repeal-pledge-passes-but-waits-on-certification",
+        "ask-in-the-middle-belief-after"
+      ]
     },
     {
       "key": "opening-speech.ask.n19-plain-law-name-has-to-go-and-i-m-asking-congress-to-repeal-it",
@@ -6200,7 +6320,8 @@
       },
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.n19-plain-send-me-a-repeal-of-law-name-and-i-ll-sign-it",
@@ -6231,7 +6352,8 @@
       },
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.n19-plain-i-want-law-name-repealed-because-i-believe-belief",
@@ -6274,7 +6396,11 @@
       },
       "origin": "authored",
       "author": "Story lead (opening evening, Nov 19)",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "repeal-pledge-passes-but-waits-on-certification",
+        "ask-in-the-middle-belief-after"
+      ]
     },
     {
       "key": "opening-speech.ask.n19-polished-i-will-defend-law-name-and-i-will-veto-any-bill-that-would-r",
@@ -7221,7 +7347,8 @@
       "topic": "prices",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.both-the-month-stretches-less-far-in-realm-name-now-because-prices-keep-cli",
@@ -7491,7 +7618,8 @@
       "topic": "jobs",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.both-neighbors-tell-me-every-week-that-work-is-scarce-in-realm-name-and-i-h",
@@ -7551,7 +7679,8 @@
       "topic": "jobs",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.both-good-jobs-are-harder-to-find-across-realm-name-than-when-this-term-beg",
@@ -7581,7 +7710,8 @@
       "topic": "jobs",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.both-fewer-people-in-realm-name-have-jobs-than-when-this-term-began-and-too",
@@ -7611,7 +7741,8 @@
       "topic": "jobs",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.both-shoppers-notice-it-at-the-register-where-good-name-have-come-down",
@@ -7731,7 +7862,8 @@
       "topic": "pay",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.both-families-have-more-left-at-the-end-of-the-month-now-that-good-name-has",
@@ -7821,7 +7953,8 @@
       "topic": "jobs",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.both-more-families-have-a-paycheck-coming-in-because-good-name-are-there-to",
@@ -7851,7 +7984,8 @@
       "topic": "jobs",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.both-good-name-are-easier-to-find-than-when-this-term-began-and-more-people",
@@ -7881,7 +8015,8 @@
       "topic": "jobs",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.plain-parents-can-tell-their-kids-are-learning-more-and-good-name-deserve-th",
@@ -8073,7 +8208,8 @@
       "topic": "roads",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.both-drivers-can-see-what-the-repairs-to-good-name-have-done-and-fewer-are",
@@ -8103,7 +8239,8 @@
       "topic": "roads",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.both-renters-are-breathing-easier-and-the-drop-in-good-name-is-why",
@@ -8403,7 +8540,8 @@
       "topic": "environment",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.polished-families-can-see-the-difference-in-good-name-and-children-are-breathin",
@@ -8574,7 +8712,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sots-opens-with-a-salutation-to-named-officials"]
     },
     {
       "key": "opening-speech.salutation.plain-folks-in-this-chamber-and-neighbors-all-across-realm-name",
@@ -8616,7 +8755,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sots-opens-with-a-salutation-to-named-officials"]
     },
     {
       "key": "opening-speech.story-says.both-in-my-time-in-this-office-we-have-watched-condition-measure-rise-condi-5",
@@ -8654,7 +8794,8 @@
       "topic": "environment",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.both-in-my-time-in-this-office-we-have-watched-condition-measure-rise-condi-4",
@@ -8692,7 +8833,8 @@
       "topic": "roads",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.both-in-my-time-in-this-office-we-have-watched-condition-measure-rise-condi-3",
@@ -8730,7 +8872,8 @@
       "topic": "health",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.both-in-my-time-in-this-office-we-have-watched-condition-measure-fall-condi",
@@ -8768,7 +8911,8 @@
       "topic": "schools",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.both-in-my-time-in-this-office-we-have-watched-condition-measure-rise-condi-2",
@@ -8806,7 +8950,8 @@
       "topic": "crime",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.both-in-my-time-in-this-office-we-have-watched-condition-measure-rise-condi",
@@ -9010,7 +9155,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.plain-i-d-like-law-name-gone-because-belief-and-ask-body-name-to-drop-it",
@@ -9044,7 +9190,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.plain-i-ll-stand-by-law-name-while-i-m-office-title-because-belief",
@@ -9143,7 +9290,11 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "repeal-pledge-passes-but-waits-on-certification",
+        "ask-in-the-middle-belief-after"
+      ]
     },
     {
       "key": "opening-speech.ask.polished-i-will-urge-body-name-to-do-away-with-law-name-because-belief",
@@ -9176,7 +9327,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.polished-i-will-ask-body-name-to-end-law-name-because-belief",
@@ -9209,7 +9361,11 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "repeal-pledge-passes-but-waits-on-certification",
+        "ask-in-the-middle-belief-after"
+      ]
     },
     {
       "key": "opening-speech.ask.polished-i-will-stand-up-for-law-name-before-body-name-because-belief",
@@ -9658,7 +9814,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.plain-i-d-like-the-legislature-to-end-law-name-because-belief-and-i-ll-sign",
@@ -9722,7 +9879,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.polished-law-name-should-go-because-belief-and-i-will-sign-the-repeal",
@@ -9754,7 +9912,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.polished-i-would-like-the-legislature-to-end-law-name-because-belief-and-i-will",
@@ -9818,7 +9977,11 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "repeal-pledge-passes-but-waits-on-certification",
+        "ask-in-the-middle-belief-after"
+      ]
     },
     {
       "key": "opening-speech.ask.plain-i-m-against-about-because-belief-i-ll-ask-body-name-to-vote-them-down",
@@ -9852,7 +10015,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["floor-the-ask-is-to-the-body"]
     },
     {
       "key": "opening-speech.ask.polished-i-oppose-about-because-belief-and-i-ask-body-name-to-reject-them",
@@ -10054,7 +10218,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["ask-in-the-middle-belief-after"]
     },
     {
       "key": "opening-speech.ask.polished-i-back-about-because-belief-and-i-am-asking-body-name-to-side-this-yea",
@@ -10410,7 +10575,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["floor-the-ask-is-to-the-body"]
     },
     {
       "key": "opening-speech.ask.polished-i-oppose-about-because-belief-and-i-ask-body-name-to-reject-it",
@@ -10614,7 +10780,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sots-opens-with-a-salutation-to-named-officials"]
     },
     {
       "key": "opening-speech.salutation.plain-members-of-the-realm-bare-legislature-and-folks-watching-at-home",
@@ -10635,7 +10802,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sots-opens-with-a-salutation-to-named-officials"]
     },
     {
       "key": "opening-speech.salutation.polished-lawmakers-of-realm-bare-and-the-people-we-work-for",
@@ -10656,7 +10824,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sots-opens-with-a-salutation-to-named-officials"]
     },
     {
       "key": "opening-speech.salutation.polished-members-of-the-realm-bare-legislature-and-the-people-we-answer-to",
@@ -10677,7 +10846,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sots-opens-with-a-salutation-to-named-officials"]
     },
     {
       "key": "opening-speech.budget-condition.plain-we-broke-about-even-for-budget-year-but-there-s-less-to-spare-than-las",
@@ -10702,7 +10872,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.polished-our-budget-year-books-balance-about-even-though-with-less-to-spare-tha",
@@ -10727,7 +10898,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.plain-we-came-out-about-even-for-budget-year-and-that-s-better-than-last-yea",
@@ -10752,7 +10924,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.polished-our-books-balance-about-even-for-budget-year-a-step-up-from-the-year-b",
@@ -10777,7 +10950,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.plain-we-re-taking-in-budget-gap-more-than-we-spend-in-budget-year-and-i-d-l",
@@ -10803,7 +10977,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.polished-in-budget-year-we-are-bringing-in-budget-gap-more-than-we-spend-and-i",
@@ -10829,7 +11004,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.plain-realm-name-broke-about-even-for-budget-year-with-less-cushion-than-las",
@@ -10855,7 +11031,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.polished-realm-name-came-out-about-even-in-budget-year-though-with-less-to-spar",
@@ -10881,7 +11058,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.plain-realm-name-came-out-about-even-for-budget-year-and-that-s-better-than",
@@ -10907,7 +11085,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.polished-realm-name-came-out-about-even-in-budget-year-a-step-up-from-the-year",
@@ -10933,7 +11112,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.plain-budget-year-landed-about-even-so-there-s-not-much-to-spare",
@@ -10970,7 +11150,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.plain-we-broke-about-even-in-budget-year-so-any-new-spending-has-to-come-fro",
@@ -11007,7 +11188,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.polished-the-budget-year-budget-balances-out-and-it-leaves-little-room-for-new",
@@ -11044,7 +11226,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.polished-we-came-out-about-even-in-budget-year-so-anything-new-has-to-be-paid-f",
@@ -11081,7 +11264,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.plain-we-ended-up-budget-gap-short-for-budget-year-worse-than-last-year-and",
@@ -11120,7 +11304,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.budget-condition.plain-we-re-budget-gap-short-in-budget-year-a-bigger-hole-than-last-year-and",
@@ -11159,7 +11344,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.budget-condition.polished-budget-year-left-us-budget-gap-short-worse-than-last-year-and-i-will-n",
@@ -11198,7 +11384,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.budget-condition.polished-we-are-budget-gap-short-for-budget-year-a-bigger-hole-than-the-year-be",
@@ -11237,7 +11424,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.budget-condition.plain-we-re-budget-gap-short-in-budget-year-though-that-s-better-than-last-y",
@@ -11276,7 +11464,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.budget-condition.plain-we-re-still-budget-gap-short-for-budget-year-but-the-hole-is-smaller-t",
@@ -11315,7 +11504,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.budget-condition.polished-the-budget-year-budget-is-still-budget-gap-short-but-by-less-than-the",
@@ -11354,7 +11544,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.budget-condition.plain-realm-name-is-spending-budget-gap-more-than-it-takes-in-for-budget-yea",
@@ -11420,7 +11611,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.budget-condition.polished-the-budget-year-budget-spends-budget-gap-more-than-it-brings-in-and-i",
@@ -11459,7 +11651,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.budget-condition.polished-for-budget-year-our-spending-runs-budget-gap-past-our-income-and-closi",
@@ -11498,7 +11691,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.budget-condition.plain-we-ve-got-budget-gap-to-spare-for-budget-year-but-less-than-last-year",
@@ -11537,7 +11731,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.plain-we-re-still-budget-gap-ahead-in-budget-year-but-the-cushion-is-thinner",
@@ -11576,7 +11771,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.polished-our-budget-year-books-show-budget-gap-to-spare-less-than-the-year-befo",
@@ -11615,7 +11811,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.polished-the-budget-year-budget-is-still-budget-gap-in-the-black-though-the-cus",
@@ -11654,7 +11851,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.plain-we-came-out-budget-gap-ahead-in-budget-year-better-than-last-year-and",
@@ -11693,7 +11891,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.plain-we-closed-out-budget-year-budget-gap-ahead-a-better-year-than-the-last",
@@ -11732,7 +11931,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.polished-the-budget-year-budget-ended-budget-gap-ahead-better-than-the-year-bef",
@@ -11771,7 +11971,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.polished-we-finished-budget-year-budget-gap-ahead-better-than-the-year-before-a",
@@ -11810,7 +12011,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-budget-as-saved-balanced-or-held-flat"]
     },
     {
       "key": "opening-speech.budget-condition.plain-realm-name-is-bringing-in-budget-gap-more-than-it-spends-for-budget-ye",
@@ -11866,7 +12068,11 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "sotu-close-looks-ahead",
+        "sotu-close-thanks-and-says-good-evening"
+      ]
     },
     {
       "key": "opening-speech.close.polished-if-we-act-first-after-thank-you-realm-bare",
@@ -11895,7 +12101,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-thanks-and-says-good-evening"]
     },
     {
       "key": "opening-speech.close.plain-it-comes-down-to-this-first-reason-good-night-realm-bare",
@@ -11926,7 +12133,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-thanks-and-says-good-evening"]
     },
     {
       "key": "opening-speech.close.polished-my-reason-is-first-reason-good-night-and-thank-you-realm-bare",
@@ -11957,7 +12165,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-thanks-and-says-good-evening"]
     },
     {
       "key": "opening-speech.close.polished-you-have-my-word-on-theme-short-realm-bare-and-my-thanks",
@@ -11986,7 +12195,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
     },
     {
       "key": "opening-speech.close.plain-thanks-for-listening-realm-bare-and-good-night",
@@ -12017,7 +12227,11 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "sotu-close-thanks-and-says-good-evening",
+        "stump-ends-on-thanks-or-an-inclusive-promise"
+      ]
     },
     {
       "key": "opening-speech.close.polished-good-night-realm-bare-and-thank-you-for-listening",
@@ -12048,7 +12262,11 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "sotu-close-thanks-and-says-good-evening",
+        "stump-ends-on-thanks-or-an-inclusive-promise"
+      ]
     },
     {
       "key": "opening-speech.ask.plain-i-d-like-law-name-gone-and-ask-body-name-to-drop-them",
@@ -12080,7 +12298,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.plain-i-d-like-law-name-gone-and-ask-body-name-to-drop-it",
@@ -12112,7 +12331,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.plain-i-ll-stand-by-law-name-while-i-m-office-title",
@@ -12205,7 +12425,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.polished-i-will-urge-body-name-to-do-away-with-law-name",
@@ -12236,7 +12457,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.polished-i-will-ask-body-name-to-end-law-name",
@@ -12267,7 +12489,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.polished-i-will-stand-up-for-law-name-before-body-name",
@@ -12840,7 +13063,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.plain-i-d-like-the-legislature-to-end-law-name-and-i-ll-sign-the-bill-that-d",
@@ -12866,7 +13090,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.plain-i-ll-sign-a-repeal-of-law-name-as-soon-as-the-legislature-sends-one",
@@ -12892,7 +13117,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.polished-law-name-should-go-and-i-will-sign-the-repeal",
@@ -12918,7 +13144,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.ask.polished-i-would-like-the-legislature-to-end-law-name-and-i-will-sign-the-bill",
@@ -12970,7 +13197,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["repeal-pledge-passes-but-waits-on-certification"]
     },
     {
       "key": "opening-speech.question.plain-is-it-okay-with-you-that-today-question-third",
@@ -13048,7 +13276,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.plain-is-it-okay-with-you-that-today-question-second",
@@ -13087,7 +13316,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.polished-is-this-the-best-we-can-do-when-today-question-second",
@@ -13126,7 +13356,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.plain-who-wants-to-throw-that-away-when-today-question-third",
@@ -13331,7 +13562,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.polished-what-is-gained-by-changing-things-when-today-question-third",
@@ -13413,7 +13645,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.polished-what-is-gained-by-changing-things-when-today-question-second",
@@ -13493,7 +13726,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.polished-can-we-accept-that-today-question-third",
@@ -13532,7 +13766,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.plain-does-anybody-think-it-s-right-that-today-question-second",
@@ -13571,7 +13806,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.polished-can-we-accept-that-today-question-second",
@@ -14345,7 +14581,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.polished-is-this-the-best-we-can-do-when-today-question",
@@ -14384,7 +14621,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.plain-who-wants-to-throw-that-away-when-today-question",
@@ -14507,7 +14745,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.polished-what-is-gained-by-changing-things-when-today-question",
@@ -14587,7 +14826,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.polished-can-we-accept-that-today-question",
@@ -14626,7 +14866,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.tie.plain-what-we-ve-seen-on-context-name-should-teach-us-something",
@@ -15555,7 +15796,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["floor-the-ask-is-to-the-body"]
     },
     {
       "key": "opening-speech.ask.polished-i-oppose-about-and-i-ask-body-name-to-reject-them",
@@ -17420,7 +17662,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["floor-the-ask-is-to-the-body"]
     },
     {
       "key": "opening-speech.ask.polished-i-oppose-about-and-i-ask-body-name-to-reject-it",
@@ -17552,7 +17795,8 @@
       "topic": "environment",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.context.polished-over-the-context-years-years-i-have-held-this-office-our-air-and-water",
@@ -17590,7 +17834,8 @@
       "topic": "environment",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.context.plain-in-the-context-years-years-i-ve-had-this-job-the-roads-have-worn-out-f",
@@ -17680,7 +17925,11 @@
       "topic": "health",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "mayor-admits-a-setback-briefly",
+        "takes-blame-for-the-biggest-failure-first"
+      ]
     },
     {
       "key": "opening-speech.context.polished-over-the-context-years-years-i-have-held-this-office-health-has-gotten",
@@ -17710,7 +17959,8 @@
       "topic": "health",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["takes-blame-for-the-biggest-failure-first"]
     },
     {
       "key": "opening-speech.context.plain-our-schools-have-slipped-in-the-context-years-years-i-ve-had-this-job",
@@ -17748,7 +17998,8 @@
       "topic": "schools",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.context.polished-over-the-context-years-years-i-have-held-this-office-our-schools-have",
@@ -17786,7 +18037,8 @@
       "topic": "schools",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.context.plain-crime-has-gone-up-in-the-context-years-years-i-ve-had-this-job-and-fol",
@@ -17816,7 +18068,8 @@
       "topic": "crime",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.context.polished-over-the-context-years-years-i-have-held-this-office-crime-has-risen-a",
@@ -17846,7 +18099,8 @@
       "topic": "crime",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.context.plain-rents-have-kept-going-up-in-the-context-years-years-i-ve-had-this-job",
@@ -17876,7 +18130,8 @@
       "topic": "rent",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.context.polished-over-the-context-years-years-i-have-held-this-office-rents-have-kept-r",
@@ -17906,7 +18161,8 @@
       "topic": "rent",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.ask.plain-i-m-asking-body-name-to-to-and-i-m-not-letting-up",
@@ -17958,7 +18214,8 @@
       "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-tax-request-refused-but-state-funds-the-program"]
     },
     {
       "key": "opening-speech.story-says.plain-our-kids-are-learning-more-than-they-did-context-years-years-ago-and-t",
@@ -18024,7 +18281,11 @@
       "topic": "schools",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "mayor-admits-a-setback-briefly",
+        "stump-reason-to-run-is-the-place-could-do-better"
+      ]
     },
     {
       "key": "opening-speech.story-says.polished-our-schools-are-giving-our-children-less-than-they-did-context-years-y",
@@ -18046,7 +18307,8 @@
       "topic": "schools",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.salutation.polished-members-of-body-name-and-everyone-gathered-here",
@@ -18465,7 +18727,8 @@
       "topic": "schools",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.plain-our-schools-are-giving-our-kids-less-than-they-used-to-and-realm-name",
@@ -18487,7 +18750,8 @@
       "topic": "schools",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.polished-our-schools-are-giving-our-children-less-than-they-used-to-and-realm-n",
@@ -18509,7 +18773,8 @@
       "topic": "schools",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.both-prices-have-eased-over-these-context-years-years-and-a-paycheck-goes-a",
@@ -18629,7 +18894,8 @@
       "topic": "pay",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.both-pay-across-realm-name-has-gone-up-since-this-term-began-and-families-h",
@@ -18711,7 +18977,8 @@
       "topic": "jobs",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.plain-our-air-and-water-are-cleaner-than-context-years-years-ago-and-familie",
@@ -18771,7 +19038,8 @@
       "topic": "environment",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.plain-our-air-and-water-are-dirtier-than-context-years-years-ago-and-our-kid",
@@ -18801,7 +19069,8 @@
       "topic": "environment",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.polished-our-air-and-water-are-dirtier-than-context-years-years-ago-and-our-chi",
@@ -18861,7 +19130,8 @@
       "topic": "roads",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.both-our-roads-and-bridges-are-in-rougher-shape-than-context-years-years-ag",
@@ -18891,7 +19161,8 @@
       "topic": "roads",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.both-getting-in-to-see-a-doctor-is-easier-than-it-was-context-years-years-a",
@@ -19041,7 +19312,8 @@
       "topic": "crime",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.both-rents-have-come-down-over-these-context-years-years-and-some-families",
@@ -19227,7 +19499,8 @@
       "bearing": "braced",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sots-opens-with-a-salutation-to-named-officials"]
     },
     {
       "key": "opening-speech.change.faintly",
@@ -23312,7 +23585,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.occasion.this-country-has-had-a-hard-year-and-hardest",
@@ -23347,7 +23621,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-a-shared-trouble", "diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.occasion.i-come-to-this-office-from-serving-as-prior",
@@ -23697,7 +23972,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["opens-on-the-occasion"]
     },
     {
       "key": "opening-speech.occasion.i-stand-here-beside-vice-president-object-ready-to-2",
@@ -23732,7 +24008,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-speaks-first-to-the-room-not-to-policy"]
     },
     {
       "key": "opening-speech.occasion.i-came-to-this-office-from-home-state-and-3",
@@ -23942,7 +24219,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.occasion.i-owe-you-the-plain-truth-about-hardest-i-2",
@@ -24012,7 +24290,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.occasion.this-is-a-day-to-be-honest-about-hardest-3",
@@ -24047,7 +24326,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.occasion.i-come-with-good-news-about-best-and-i-2",
@@ -24082,7 +24362,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.occasion.we-gather-with-real-gains-to-point-to-on-2",
@@ -24117,7 +24398,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["opens-on-the-occasion"]
     },
     {
       "key": "opening-speech.occasion.this-country-has-reason-to-be-proud-of-its",
@@ -24292,7 +24574,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-a-shared-trouble", "diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.occasion.i-m-here-because-hardest-is-hitting-people-hard",
@@ -24327,7 +24610,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts", "sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "opening-speech.occasion.vice-president-and-i-are-here-to-get-to",
@@ -24537,7 +24821,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.occasion.vice-president-and-i-are-here-to-get-to-3",
@@ -24642,7 +24927,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.occasion.i-m-standing-here-with-vice-president-object-ready",
@@ -24677,7 +24963,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-speaks-first-to-the-room-not-to-policy"]
     },
     {
       "key": "opening-speech.occasion.i-m-from-home-state-and-i-haven-t-3",
@@ -24782,7 +25069,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "opening-speech.occasion.we-ll-keep-best-going-while-we-grieve-we",
@@ -24922,7 +25210,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-a-shared-trouble", "diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.occasion.i-m-here-because-hardest-is-hitting-people-hard-4",
@@ -24957,7 +25246,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts", "sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "opening-speech.occasion.i-m-here-with-some-good-news-on-best-2",
@@ -25027,7 +25317,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.occasion.vice-president-and-i-are-here-to-get-to-5",
@@ -25240,7 +25531,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.oath.i-took-an-oath-today-and-it-covers-hardest",
@@ -25348,7 +25640,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.oath.this-oath-asks-me-to-answer-for-hardest-hope",
@@ -25672,7 +25965,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-with-a-tribute-to-the-dead"]
     },
     {
       "key": "opening-speech.oath.this-oath-means-i-owe-you-real-effort-on",
@@ -25834,7 +26128,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-first-words-to-those-who-did-not-vote-for-you"]
     },
     {
       "key": "opening-speech.oath.i-swore-today-as-a-person-from-home-state",
@@ -25942,7 +26237,11 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "vow-pinned-to-a-dated-deliverable",
+        "inaugural-vows-as-we-will-promises"
+      ]
     },
     {
       "key": "opening-speech.oath.i-swore-today-to-take-on-hardest",
@@ -26347,7 +26646,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-first-words-to-those-who-did-not-vote-for-you"]
     },
     {
       "key": "opening-speech.oath.the-oath-i-took-covers-hardest-too-thank-you",
@@ -26428,7 +26728,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-first-words-to-those-who-did-not-vote-for-you"]
     },
     {
       "key": "opening-speech.oath.i-just-took-an-oath-and-hardest-is-part",
@@ -26482,7 +26783,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-with-a-tribute-to-the-dead"]
     },
     {
       "key": "opening-speech.oath.the-oath-i-took-covers-hardest-too",
@@ -26617,7 +26919,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-first-words-to-those-who-did-not-vote-for-you"]
     },
     {
       "key": "opening-speech.oath.i-m-from-home-state-and-my-oath-is",
@@ -26671,7 +26974,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-first-words-to-those-who-did-not-vote-for-you"]
     },
     {
       "key": "opening-speech.oath.my-oath-means-keeping-best-going-plain-steps-plain",
@@ -28501,7 +28805,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-appeals-to-the-whole-people"]
     },
     {
       "key": "opening-speech.creed.we-can-solve-hardest-together-i-will-not-pretend",
@@ -28536,7 +28841,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-appeals-to-the-whole-people"]
     },
     {
       "key": "opening-speech.creed.we-serve-home-state-and-the-nation-hold-steady",
@@ -28711,7 +29017,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-appeals-to-the-whole-people"]
     },
     {
       "key": "opening-speech.creed.nobody-should-have-to-take-on-hardest-alone-stick",
@@ -28746,7 +29053,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-appeals-to-the-whole-people"]
     },
     {
       "key": "opening-speech.creed.i-believe-in-fairness-for-home-state-we-ll",
@@ -28886,7 +29194,11 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "stump-ends-on-thanks-or-an-inclusive-promise",
+        "sotu-close-appeals-to-the-whole-people"
+      ]
     },
     {
       "key": "opening-speech.creed.more-freedom-is-the-answer-on-hardest",
@@ -29131,7 +29443,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-a-bipartisan-gesture"]
     },
     {
       "key": "opening-speech.creed.we-serve-home-state-and-the-nation-stand-firm",
@@ -29726,7 +30039,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["retiring-mayor-credits-the-team-not-the-legacy"]
     },
     {
       "key": "opening-speech.creed.we-serve-home-state-and-the-nation-look-ahead",
@@ -29796,7 +30110,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-appeals-to-the-whole-people"]
     },
     {
       "key": "opening-speech.creed.we-can-thank-hard-work-for-best",
@@ -30006,7 +30321,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-appeals-to-the-whole-people"]
     },
     {
       "key": "opening-speech.creed.everyone-from-every-side-helped-with-best",
@@ -30076,7 +30392,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
     },
     {
       "key": "opening-speech.creed.we-can-fix-hardest-together-brighter-days-are-coming",
@@ -30356,7 +30673,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["retiring-mayor-credits-the-team-not-the-legacy"]
     },
     {
       "key": "opening-speech.creed.we-serve-home-state-and-the-nation-we-are",
@@ -30671,7 +30989,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["retiring-mayor-credits-the-team-not-the-legacy"]
     },
     {
       "key": "opening-speech.creed.i-work-for-home-state-and-everyone-we-re",
@@ -30706,7 +31025,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
     },
     {
       "key": "opening-speech.creed.we-can-fix-hardest-together-it-feels-good-and",
@@ -30951,7 +31271,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-with-a-tribute-to-the-dead"]
     },
     {
       "key": "opening-speech.creed.we-can-solve-hardest-together-we-mourn-them",
@@ -32526,7 +32847,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
     },
     {
       "key": "opening-speech.creed.we-all-had-a-hand-in-best-i-ll",
@@ -32666,7 +32988,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.i-hope-for-families-in-home-state-and-beyond",
@@ -32771,7 +33094,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.vice-president-and-i-will-keep-working-until-hardest-2",
@@ -32806,7 +33130,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.i-want-folks-in-home-state-to-feel-hopeful",
@@ -32911,7 +33236,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.vice-president-and-i-will-make-that-hope-real",
@@ -33156,7 +33482,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.our-gains-on-best-give-me-hope-for-what",
@@ -33296,7 +33623,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.i-think-best-is-only-the-start",
@@ -33471,7 +33799,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.vice-president-and-i-will-make-that-hope-real-3",
@@ -33681,7 +34010,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.we-will-do-as-well-on-hardest-as-we-2",
@@ -33856,7 +34186,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "opening-speech.hope.i-really-think-we-can-beat-hardest",
@@ -34241,7 +34572,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.the-start-we-have-made-on-best-can-grow",
@@ -34276,7 +34608,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.it-will-get-better-on-hardest-count-on-details",
@@ -34311,7 +34644,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.we-are-going-to-get-past-hardest-watch-what",
@@ -34556,7 +34890,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.we-are-on-a-good-path-with-best-count",
@@ -34626,7 +34961,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.story-says.throughout-the-land",
@@ -34720,7 +35056,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-unemployment-rate-declined-change-unemployment-over-the-past",
@@ -34754,7 +35091,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures", "inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.the-number-of-people-out-of-work-fell-change",
@@ -34788,7 +35126,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-number-of-people-out-of-work-declined-change",
@@ -34822,7 +35161,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures", "inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.more-people-are-working-than-a-year-ago-in",
@@ -34924,7 +35264,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-jobless-count-came-down-change-unemployment-this-past",
@@ -34958,7 +35299,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-count-of-folks-without-a-job-dropped-change",
@@ -34992,7 +35334,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures", "inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.the-count-of-folks-without-a-job-came-down",
@@ -35026,7 +35369,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.more-folks-are-working-than-last-year-in-home",
@@ -35094,7 +35438,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.more-folks-are-working-than-last-year-in-home-2",
@@ -35128,7 +35473,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.it-is-also-true-that-unemployment-climbed-change-unemployment",
@@ -35170,7 +35516,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.there-is-more-to-the-picture-unemployment-rose-change",
@@ -35212,7 +35559,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.we-cannot-ignore-that-unemployment-rose-change-unemployment-over",
@@ -35254,7 +35602,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.we-have-also-seen-unemployment-climb-change-unemployment-over",
@@ -35296,7 +35645,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.we-also-see-more-people-out-of-work-than",
@@ -35338,7 +35688,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.there-are-also-more-people-out-of-work-from",
@@ -35422,7 +35773,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.the-number-of-people-out-of-work-has-also",
@@ -35506,7 +35858,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.on-top-of-that-unemployment-went-up-change-unemployment",
@@ -35548,7 +35901,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.there-is-more-to-the-picture-unemployment-went-up",
@@ -35590,7 +35944,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.we-can-t-ignore-that-unemployment-went-up-change",
@@ -35632,7 +35987,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.we-also-see-more-folks-out-of-work-than",
@@ -35674,7 +36030,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.there-are-also-more-people-out-of-work-from-2",
@@ -35758,7 +36115,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.that-said-unemployment-rose-change-unemployment-over-the-past",
@@ -35842,7 +36200,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.that-is-not-the-whole-story-because-unemployment-rose",
@@ -35926,7 +36285,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.that-said-more-people-are-out-of-work-than",
@@ -36346,7 +36706,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.it-s-also-true-that-unemployment-went-up-change",
@@ -36388,7 +36749,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.there-is-a-rough-side-to-it-too-unemployment",
@@ -36430,7 +36792,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.the-rate-of-inflation-climbed-change-inflation-over-the",
@@ -37008,7 +37371,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-rate-of-inflation-fell-change-inflation-over-the-2",
@@ -37110,7 +37474,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-price-of-everyday-goods-is-still-rising-only",
@@ -37280,7 +37645,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-inflation-rate-cooled-change-inflation-this-past-year-2",
@@ -37382,7 +37748,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.everyone-still-pays-more-just-at-a-slower-pace",
@@ -38062,7 +38429,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.the-typical-wage-rose-change-wages-over-the-past",
@@ -38130,7 +38498,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-typical-wage-climbed-change-wages-during-the-past",
@@ -38164,7 +38533,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-pay-of-working-people-climbed-change-wages-over",
@@ -38198,7 +38568,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-typical-paycheck-has-outrun-prices-in-home-state",
@@ -38232,7 +38603,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures", "inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.the-pay-of-working-people-has-gained-on-prices",
@@ -38266,7 +38638,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.the-typical-paycheck-has-outrun-prices-in-home-state-2",
@@ -38334,7 +38707,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures", "inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.our-paychecks-grew-change-wages-this-past-year",
@@ -38368,7 +38742,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.our-paychecks-grew-change-wages-this-past-year-faster",
@@ -38402,7 +38777,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.a-typical-paycheck-went-up-change-wages-this-past",
@@ -38436,7 +38812,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.our-paychecks-went-up-change-wages-over-the-past",
@@ -38470,7 +38847,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.a-paycheck-goes-further-than-it-did-a-year",
@@ -38606,7 +38984,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-typical-wage-rose-change-wages-over-the-past-3",
@@ -38640,7 +39019,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.the-pay-of-working-people-rose-change-wages-during",
@@ -38674,7 +39054,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-typical-paycheck-has-fallen-behind-prices-in-home",
@@ -38742,7 +39123,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.a-typical-paycheck-went-up-change-wages-over-the",
@@ -38776,7 +39158,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.a-typical-paycheck-grew-change-wages-this-past-year",
@@ -38878,7 +39261,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures", "inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.the-economy-expanded-change-growth-over-the-past-year",
@@ -38912,7 +39296,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-nation-s-output-grew-change-growth-over-the",
@@ -38946,7 +39331,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-nation-s-output-expanded-change-growth-over-the",
@@ -38980,7 +39366,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-nation-s-economy-has-grown-in-home-state",
@@ -39014,7 +39401,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures", "inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.the-economy-is-larger-than-it-was-a-year",
@@ -39048,7 +39436,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-nation-s-economy-has-grown-in-home-state-2",
@@ -39116,7 +39505,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-economy-picked-up-change-growth-this-past-year",
@@ -39150,7 +39540,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.our-businesses-grew-change-growth-this-past-year",
@@ -39184,7 +39575,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.our-businesses-picked-up-change-growth-this-past-year",
@@ -39252,7 +39644,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.there-is-more-business-going-on-than-last-year",
@@ -39286,7 +39679,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures", "inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.the-economy-is-bigger-than-it-was-last-year-2",
@@ -39388,7 +39782,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mortgage-quotes-turn-up-as-trading-thins"]
     },
     {
       "key": "opening-speech.story-says.the-cost-of-a-mortgage-climbed-change-mortgage-over",
@@ -39422,7 +39817,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mortgage-quotes-turn-up-as-trading-thins"]
     },
     {
       "key": "opening-speech.story-says.a-home-loan-costs-more-than-it-did-a",
@@ -39592,7 +39988,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mortgage-quotes-turn-up-as-trading-thins"]
     },
     {
       "key": "opening-speech.story-says.the-price-of-a-home-loan-jumped-change-mortgage",
@@ -39626,7 +40023,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mortgage-quotes-turn-up-as-trading-thins"]
     },
     {
       "key": "opening-speech.story-says.the-price-of-a-mortgage-went-up-change-mortgage",
@@ -39660,7 +40058,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mortgage-quotes-turn-up-as-trading-thins"]
     },
     {
       "key": "opening-speech.story-says.the-cost-of-a-mortgage-fell-change-mortgage-over",
@@ -39694,7 +40093,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-cost-of-a-mortgage-declined-change-mortgage-over",
@@ -39762,7 +40162,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-cost-of-a-home-loan-declined-change-mortgage",
@@ -39796,7 +40197,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures", "inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.a-home-loan-costs-less-than-it-did-a",
@@ -39864,7 +40266,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures", "inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.the-price-of-a-mortgage-came-down-change-mortgage",
@@ -39898,7 +40301,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.the-price-of-a-home-loan-dropped-change-mortgage",
@@ -40000,7 +40404,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-job-market-rose-change-jobs-over-the-past",
@@ -40034,7 +40439,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-number-of-jobs-grew-change-jobs-during-the",
@@ -40068,7 +40474,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures", "inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.the-number-of-jobs-rose-change-jobs-during-the",
@@ -40102,7 +40509,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.there-are-more-jobs-than-there-were-a-year",
@@ -40170,7 +40578,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.there-are-more-jobs-than-there-were-a-year-2",
@@ -40238,7 +40647,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.more-folks-have-jobs-than-last-year-in-home",
@@ -40272,7 +40682,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.there-are-more-jobs-out-there-than-last-year",
@@ -40306,7 +40717,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures", "inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.more-folks-have-jobs-than-last-year-in-home-2",
@@ -40340,7 +40752,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.there-are-more-jobs-out-there-than-last-year-2",
@@ -40408,7 +40821,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-job-count-grew-change-jobs-over-the-past",
@@ -40476,7 +40890,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-hiring-we-ve-seen-grew-change-jobs-over",
@@ -40510,7 +40925,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.story-says.the-cost-of-housing-has-climbed-change-rent-since",
@@ -40680,7 +41096,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["a-rent-cap-formula-lags-a-retirees-income"]
     },
     {
       "key": "opening-speech.story-says.the-cost-of-a-roof-has-grown-heavier-than",
@@ -40782,7 +41199,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.the-rent-bill-has-gone-up-change-rent-since",
@@ -41360,7 +41778,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.the-safety-of-our-streets-has-slipped-change-crime",
@@ -41394,7 +41813,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.our-streets-are-less-safe-than-before-in-home",
@@ -41666,7 +42086,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.the-safety-of-our-streets-has-improved-change-crime",
@@ -41734,7 +42155,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.our-streets-are-safer-than-before-in-home-state",
@@ -41972,7 +42394,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.the-learning-in-our-schools-has-worsened-change-schools",
@@ -42312,7 +42735,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.the-learning-in-our-schools-has-advanced-change-schools",
@@ -42346,7 +42770,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.our-children-are-learning-more-in-school-than-before",
@@ -42550,7 +42975,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.our-schools-has-picked-up-change-schools-since-this",
@@ -43128,7 +43554,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.the-care-people-can-reach-and-afford-has-advanced",
@@ -43400,7 +43827,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.the-state-of-our-roads-has-worsened-change-roads",
@@ -43842,7 +44270,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.the-state-of-our-roads-has-advanced-change-roads",
@@ -44488,7 +44917,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.our-air-and-water-has-gotten-worse-change-environment",
@@ -44658,7 +45088,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.the-health-of-our-air-and-water-has-improved",
@@ -44828,7 +45259,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inventory-of-wins"]
     },
     {
       "key": "opening-speech.story-says.our-air-and-water-are-cleaner-than-they-were",
@@ -45068,7 +45500,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.pledge.we-will-hold-on-to-the-progress-on-best",
@@ -45313,7 +45746,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-will-carry-the-needs-of-home-state-into",
@@ -45873,7 +46307,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-won-t-let-best-slip",
@@ -46363,7 +46798,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["vote-it-up-or-down-and-put-country-before-party"]
     },
     {
       "key": "opening-speech.pledge.i-will-not-rest-until-hardest-is-behind-us-4",
@@ -46573,7 +47009,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["address-leaves-the-details-for-the-budget-week-after"]
     },
     {
       "key": "opening-speech.pledge.i-m-not-quitting-on-hardest-every-promise-gets",
@@ -46608,7 +47045,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["vow-pinned-to-a-dated-deliverable"]
     },
     {
       "key": "opening-speech.pledge.i-ll-give-hardest-everything-i-ve-got-if",
@@ -46678,7 +47116,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["vow-pinned-to-a-dated-deliverable"]
     },
     {
       "key": "opening-speech.pledge.i-won-t-let-best-slip-if-it-doesn",
@@ -46783,7 +47222,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["vow-pinned-to-a-dated-deliverable"]
     },
     {
       "key": "opening-speech.pledge.the-work-on-hardest-should-reach-home-state-and",
@@ -46818,7 +47258,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
     },
     {
       "key": "opening-speech.pledge.i-will-make-sure-our-work-on-hardest-reaches-2",
@@ -47203,7 +47644,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.let-s-get-congress-to-first-to-paychecks-should",
@@ -47588,7 +48030,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-first-act-is-about-what-people-pay"]
     },
     {
       "key": "opening-speech.pledge.i-think-of-home-state-and-every-state-rent",
@@ -47868,7 +48311,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-ll-ask-congress-to-first-to-safe-neighborhoods",
@@ -49894,7 +50338,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["visit-supporters-across-the-state"]
     },
     {
       "key": "opening-speech.people.everybody-wanted-to-talk-about-hardest",
@@ -49960,7 +50405,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["visit-supporters-across-the-state"]
     },
     {
       "key": "opening-speech.people.i-heard-plenty-about-hardest-on-the-road",
@@ -49993,7 +50439,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["visit-supporters-across-the-state"]
     },
     {
       "key": "opening-speech.people.i-heard-about-hardest-from-just-about-everyone-i",
@@ -50320,7 +50767,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-contrast"]
     },
     {
       "key": "opening-speech.history.there-have-been-hard-years-before-and-hardest-is",
@@ -50386,7 +50834,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-contrast"]
     },
     {
       "key": "opening-speech.history.our-history-includes-the-long-work-of-home-state",
@@ -50419,7 +50868,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sots-opens-on-heritage-or-identity"]
     },
     {
       "key": "opening-speech.history.the-story-of-home-state-is-part-of-the",
@@ -50452,7 +50902,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sots-opens-on-heritage-or-identity"]
     },
     {
       "key": "opening-speech.history.there-have-been-people-from-home-state-in-every",
@@ -50485,7 +50936,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sots-opens-on-heritage-or-identity"]
     },
     {
       "key": "opening-speech.history.the-people-of-home-state-have-helped-shape-this",
@@ -50518,7 +50970,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sots-opens-on-heritage-or-identity"]
     },
     {
       "key": "opening-speech.history.there-is-a-long-record-of-work-behind-best",
@@ -50617,7 +51070,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["retiring-mayor-credits-the-team-not-the-legacy"]
     },
     {
       "key": "opening-speech.history.our-grandparents-had-their-hard-times-and-hardest-is",
@@ -50650,7 +51104,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-contrast"]
     },
     {
       "key": "opening-speech.history.there-is-nothing-new-about-hard-problems-and-hardest",
@@ -50716,7 +51171,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-contrast"]
     },
     {
       "key": "opening-speech.history.there-is-a-long-line-of-people-who-got",
@@ -50782,7 +51238,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sots-opens-on-heritage-or-identity"]
     },
     {
       "key": "opening-speech.history.there-is-a-lot-of-home-state-in-our",
@@ -50815,7 +51272,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sots-opens-on-heritage-or-identity"]
     },
     {
       "key": "opening-speech.history.the-folks-of-home-state-have-pulled-their-weight",
@@ -50848,7 +51306,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sots-opens-on-heritage-or-identity"]
     },
     {
       "key": "opening-speech.history.best-came-from-a-lot-of-hands-past-and",
@@ -50881,7 +51340,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["retiring-mayor-credits-the-team-not-the-legacy"]
     },
     {
       "key": "opening-speech.history.a-lot-of-people-over-the-years-made-best",
@@ -50914,7 +51374,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["retiring-mayor-credits-the-team-not-the-legacy"]
     },
     {
       "key": "opening-speech.history.there-is-a-long-line-of-folks-who-worked",
@@ -52729,7 +53190,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["stump-the-vote-ask-is-soft"]
     },
     {
       "key": "opening-speech.call.any-of-you-can-help-with-hardest-starting-with",
@@ -52762,7 +53224,11 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "ask-of-listeners-comes-last",
+        "balanced-pairs-with-a-direct-ask"
+      ]
     },
     {
       "key": "opening-speech.call.get-involved-on-hardest-and-stay-involved-after-tonight",
@@ -52795,7 +53261,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-closes-on-community-with-an-invitation"]
     },
     {
       "key": "opening-speech.call.get-involved-so-that-best-lasts",
@@ -52828,7 +53295,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-closes-on-community-with-an-invitation"]
     },
     {
       "key": "opening-speech.call.you-can-protect-the-progress-on-best-by-staying",
@@ -52861,7 +53329,11 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "mayor-closes-on-community-with-an-invitation",
+        "stump-the-vote-ask-is-soft"
+      ]
     },
     {
       "key": "opening-speech.call.any-of-you-can-help-guard-best",
@@ -52894,7 +53366,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["balanced-pairs-with-a-direct-ask"]
     },
     {
       "key": "opening-speech.call.send-your-thanks-to-the-people-behind-best",
@@ -52960,7 +53433,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["balanced-pairs-with-a-direct-ask"]
     },
     {
       "key": "opening-speech.call.you-can-serve-your-community-in-home-state-or",
@@ -52993,7 +53467,11 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "stump-the-vote-ask-is-soft",
+        "mayor-closes-on-community-with-an-invitation"
+      ]
     },
     {
       "key": "opening-speech.call.get-to-know-your-neighbors-in-home-state-or",
@@ -53026,7 +53504,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-closes-on-community-with-an-invitation"]
     },
     {
       "key": "opening-speech.call.get-your-neighbors-talking-about-hardest",
@@ -53059,7 +53538,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["stump-the-vote-ask-is-soft"]
     },
     {
       "key": "opening-speech.call.send-a-letter-about-hardest-and-keep-sending-them",
@@ -53125,7 +53605,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["balanced-pairs-with-a-direct-ask"]
     },
     {
       "key": "opening-speech.call.don-t-sit-out-the-debate-on-hardest",
@@ -53158,7 +53639,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["balanced-pairs-with-a-direct-ask"]
     },
     {
       "key": "opening-speech.call.don-t-let-best-slip-while-nobody-s-looking",
@@ -53257,7 +53739,11 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "mayor-closes-on-community-with-an-invitation",
+        "stump-the-vote-ask-is-soft"
+      ]
     },
     {
       "key": "opening-speech.call.you-can-help-a-neighbor-in-home-state-or",
@@ -53323,7 +53809,11 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "mayor-closes-on-community-with-an-invitation",
+        "stump-the-vote-ask-is-soft"
+      ]
     },
     {
       "key": "opening-speech.call.don-t-wait-to-be-asked-in-home-state",
@@ -53356,7 +53846,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["stump-the-vote-ask-is-soft"]
     },
     {
       "key": "opening-speech.families.to-every-family",
@@ -53386,7 +53877,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["parallel-run-of-to-those-addresses"]
     },
     {
       "key": "opening-speech.families.to-households-everywhere",
@@ -53416,7 +53908,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["parallel-run-of-to-those-addresses"]
     },
     {
       "key": "opening-speech.families.to-families-everywhere",
@@ -53446,7 +53939,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["parallel-run-of-to-those-addresses"]
     },
     {
       "key": "opening-speech.families.to-the-families-listening",
@@ -53476,7 +53970,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["parallel-run-of-to-those-addresses"]
     },
     {
       "key": "opening-speech.families.to-everyone-at-home",
@@ -53566,7 +54061,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["parallel-run-of-to-those-addresses"]
     },
     {
       "key": "opening-speech.families.to-you-at-the-kitchen-table",
@@ -53596,7 +54092,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["parallel-run-of-to-those-addresses"]
     },
     {
       "key": "opening-speech.families.to-folks-at-home",
@@ -53626,7 +54123,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["parallel-run-of-to-those-addresses"]
     },
     {
       "key": "opening-speech.families.i-know-hardest-weighs-on-your-household-budget",
@@ -54784,7 +55282,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.i-believe-we-can-turn-hardest-around-i-will",
@@ -54852,7 +55351,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.i-really-think-we-can-beat-hardest-count-on",
@@ -54988,7 +55488,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.i-expect-the-work-on-best-to-carry-us",
@@ -55056,7 +55557,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.each-child-in-home-state-can-expect-better-we",
@@ -55090,7 +55592,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.the-people-of-home-state-will-see-promises-kept-2",
@@ -55158,7 +55661,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.i-think-best-is-only-the-start-i-m",
@@ -55260,7 +55764,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.best-gives-me-hope-and-i-hope-it-gives",
@@ -55328,7 +55833,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.each-child-in-home-state-can-expect-better-onward",
@@ -55362,7 +55868,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.every-family-in-home-state-can-look-ahead-this",
@@ -55600,7 +56107,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.each-kid-in-home-state-has-good-days-ahead",
@@ -55668,7 +56176,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.occasion.vice-president-and-i-are-here-to-serve-you-4",
@@ -55736,7 +56245,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-a-shared-trouble", "diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.occasion.i-stand-here-as-someone-from-home-state-speaking",
@@ -55804,7 +56314,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.occasion.i-am-here-to-keep-the-progress-on-best-2",
@@ -55906,7 +56417,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.occasion.vice-president-and-i-stand-ready-for-the-work-3",
@@ -56076,7 +56588,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["opens-on-the-occasion"]
     },
     {
       "key": "opening-speech.occasion.vice-president-and-i-are-here-to-serve-you-6",
@@ -56110,7 +56623,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-with-a-tribute-to-the-dead"]
     },
     {
       "key": "opening-speech.occasion.i-have-come-to-say-what-has-to-be",
@@ -56280,7 +56794,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "opening-speech.occasion.there-is-no-use-pretending-hardest-isn-t-a-2",
@@ -56348,7 +56863,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-a-shared-trouble", "diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.occasion.vice-president-and-i-are-ready-to-roll-up",
@@ -56484,7 +57000,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.occasion.we-have-made-real-headway-on-best-and-i",
@@ -56620,7 +57137,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-economic-figures"]
     },
     {
       "key": "opening-speech.occasion.my-neighbors-back-in-home-state-taught-me-to",
@@ -56688,7 +57206,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "opening-speech.occasion.i-won-t-do-this-alone-and-vice-president-3",
@@ -56756,7 +57275,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-a-shared-trouble", "diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.occasion.let-s-start-with-what-s-working-and-that-4",
@@ -57024,7 +57544,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.oath.the-oath-vice-president-and-i-swore-is-a-2",
@@ -57284,7 +57805,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.oath.i-swore-today-to-hold-on-to-what-s",
@@ -57570,7 +58092,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-first-words-to-those-who-did-not-vote-for-you"]
     },
     {
       "key": "opening-speech.oath.i-ll-keep-my-oath-by-working-on-hardest",
@@ -58634,7 +59157,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-appeals-to-the-whole-people"]
     },
     {
       "key": "opening-speech.creed.we-believe-a-fair-shot-should-not-depend-on",
@@ -58702,7 +59226,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-a-bipartisan-gesture"]
     },
     {
       "key": "opening-speech.creed.there-is-nothing-red-or-blue-about-hardest-stand",
@@ -59042,7 +59567,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["vote-it-up-or-down-and-put-country-before-party"]
     },
     {
       "key": "opening-speech.creed.we-believe-in-shared-effort-on-hardest-stand-firm",
@@ -59144,7 +59670,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["jokes-then-offers-the-opposition-a-meeting"]
     },
     {
       "key": "opening-speech.creed.you-can-t-fix-hardest-by-letting-government-take-2",
@@ -60028,7 +60555,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-appeals-to-the-whole-people"]
     },
     {
       "key": "opening-speech.creed.the-progress-on-best-belongs-to-the-people-who",
@@ -60062,7 +60590,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-ends-on-a-call-to-work"]
     },
     {
       "key": "opening-speech.creed.the-gains-on-best-came-from-effort-we-are",
@@ -60198,7 +60727,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-ends-on-a-call-to-work"]
     },
     {
       "key": "opening-speech.creed.i-want-people-free-to-keep-best-growing-it",
@@ -60266,7 +60796,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-ends-on-a-call-to-work"]
     },
     {
       "key": "opening-speech.creed.the-good-news-on-best-shows-a-fair-shot-2",
@@ -60368,7 +60899,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["retiring-mayor-credits-the-team-not-the-legacy"]
     },
     {
       "key": "opening-speech.creed.the-answer-on-hardest-starts-with-people-not-programs-3",
@@ -61422,7 +61954,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["vote-it-up-or-down-and-put-country-before-party"]
     },
     {
       "key": "opening-speech.pledge.best-gives-us-something-to-stand-on-we-ll",
@@ -61932,7 +62465,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.pledge.i-ll-keep-hardest-at-the-top-of-my",
@@ -62000,7 +62534,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.pledge.i-ll-keep-hardest-at-the-top-of-my-2",
@@ -62238,7 +62773,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-will-give-hardest-the-attention-it-deserves-grief",
@@ -62442,7 +62978,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["vow-pinned-to-a-dated-deliverable"]
     },
     {
       "key": "opening-speech.pledge.i-will-put-say-unemployment-first-work-should-come",
@@ -62476,7 +63013,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-will-make-say-unemployment-a-test-of-every",
@@ -62510,7 +63048,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-will-give-say-unemployment-my-full-attention-everyone",
@@ -62544,7 +63083,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-will-not-let-say-unemployment-wait-a-steady",
@@ -62612,7 +63152,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["balanced-pairs-with-a-direct-ask"]
     },
     {
       "key": "opening-speech.pledge.i-ll-make-say-unemployment-a-priority-jobs-come",
@@ -62646,7 +63187,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-m-putting-say-unemployment-at-the-top-folks",
@@ -62816,7 +63358,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-will-make-say-wages-a-test-of-every",
@@ -62850,7 +63393,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-will-give-say-wages-my-full-attention-pay",
@@ -62918,7 +63462,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.this-matters-in-home-state-and-beyond-wages-should",
@@ -63088,7 +63633,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-m-thinking-about-home-state-and-about-everybody",
@@ -63156,7 +63702,11 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "inaugural-vows-as-we-will-promises",
+        "victory-first-act-is-about-what-people-pay"
+      ]
     },
     {
       "key": "opening-speech.pledge.i-will-make-say-inflation-a-test-of-every",
@@ -63292,7 +63842,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["balanced-pairs-with-a-direct-ask"]
     },
     {
       "key": "opening-speech.pledge.i-will-send-congress-a-plan-to-first-to-2",
@@ -63360,7 +63911,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-first-act-is-about-what-people-pay"]
     },
     {
       "key": "opening-speech.pledge.i-m-putting-say-inflation-at-the-top-folks",
@@ -63394,7 +63946,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-first-act-is-about-what-people-pay"]
     },
     {
       "key": "opening-speech.pledge.i-ll-give-say-inflation-everything-i-ve-got",
@@ -63462,7 +64015,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-m-asking-congress-to-first-to-groceries-shouldn",
@@ -63496,7 +64050,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-first-act-is-about-what-people-pay"]
     },
     {
       "key": "opening-speech.pledge.i-ll-ask-congress-to-first-to-prices-need",
@@ -63564,7 +64119,11 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "inaugural-vows-as-we-will-promises",
+        "victory-first-act-is-about-what-people-pay"
+      ]
     },
     {
       "key": "opening-speech.pledge.i-will-make-say-rent-a-test-of-every",
@@ -63598,7 +64157,11 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "inaugural-vows-as-we-will-promises",
+        "victory-first-act-is-about-what-people-pay"
+      ]
     },
     {
       "key": "opening-speech.pledge.this-matters-in-home-state-and-beyond-homes-should",
@@ -63666,7 +64229,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-first-act-is-about-what-people-pay"]
     },
     {
       "key": "opening-speech.pledge.i-m-putting-say-rent-at-the-top-housing",
@@ -63700,7 +64264,11 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "inaugural-vows-as-we-will-promises",
+        "victory-first-act-is-about-what-people-pay"
+      ]
     },
     {
       "key": "opening-speech.pledge.i-will-put-say-crime-first-streets-should-be",
@@ -63734,7 +64302,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-will-make-say-crime-a-test-of-every",
@@ -63802,7 +64371,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["balanced-pairs-with-a-direct-ask"]
     },
     {
       "key": "opening-speech.pledge.i-ll-make-say-crime-a-priority-streets-have",
@@ -63870,7 +64440,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-will-put-say-schools-first-schools-should-serve",
@@ -63904,7 +64475,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-will-make-say-schools-a-test-of-every",
@@ -63972,7 +64544,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["balanced-pairs-with-a-direct-ask"]
     },
     {
       "key": "opening-speech.pledge.i-ll-make-say-schools-a-priority-kids-need",
@@ -64006,7 +64579,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-m-asking-congress-to-first-to-kids-need",
@@ -64074,7 +64648,11 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "ask-of-listeners-comes-last",
+        "balanced-pairs-with-a-direct-ask"
+      ]
     },
     {
       "key": "opening-speech.pledge.this-matters-in-home-state-and-beyond-health-care",
@@ -64312,7 +64890,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-m-putting-say-roads-at-the-top-bridges",
@@ -64346,7 +64925,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-will-put-say-environment-first-air-and-water",
@@ -64380,7 +64960,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-ask-you-to-first-to-and-i-ask-6",
@@ -64414,7 +64995,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["balanced-pairs-with-a-direct-ask"]
     },
     {
       "key": "opening-speech.pledge.i-ll-make-say-environment-a-priority-clean-air",
@@ -64482,7 +65064,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-m-asking-congress-to-first-to-clean-air",
@@ -64746,7 +65329,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-first-words-to-those-who-did-not-vote-for-you"]
     },
     {
       "key": "opening-speech.oath.this-oath-asks-me-to-build-on-the-progress",
@@ -64824,7 +65408,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.oath.my-oath-belongs-to-home-state-and-to-everyone-3",
@@ -64850,7 +65435,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-first-words-to-those-who-did-not-vote-for-you"]
     },
     {
       "key": "opening-speech.oath.the-oath-i-swore-reaches-beyond-home-state-to-2",
@@ -64902,7 +65488,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-first-words-to-those-who-did-not-vote-for-you"]
     },
     {
       "key": "opening-speech.unity.i-will-serve-every-american-on-hardest-whoever-they-3",
@@ -65222,7 +65809,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-appeals-to-the-whole-people"]
     },
     {
       "key": "opening-speech.creed.the-people-of-home-state-want-results-not-labels",
@@ -65256,7 +65844,11 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": [
+        "balanced-pairs-with-a-direct-ask",
+        "sotu-close-appeals-to-the-whole-people"
+      ]
     },
     {
       "key": "opening-speech.creed.nobody-in-home-state-waits-around-for-somebody-to",
@@ -65358,7 +65950,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-appeals-to-the-whole-people"]
     },
     {
       "key": "opening-speech.creed.nobody-in-home-state-waits-for-rescue-they-rely",
@@ -66336,7 +66929,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-on-a-bipartisan-gesture"]
     },
     {
       "key": "opening-speech.creed.i-answer-to-home-state-and-the-whole-country-3",
@@ -66686,7 +67280,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-ends-on-a-call-to-work"]
     },
     {
       "key": "opening-speech.creed.nobody-in-home-state-waits-for-rescue-they-rely-3",
@@ -66822,7 +67417,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-opens-with-a-tribute-to-the-dead"]
     },
     {
       "key": "opening-speech.creed.i-trust-home-state-to-run-itself-we-ll",
@@ -67162,7 +67758,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["vote-it-up-or-down-and-put-country-before-party"]
     },
     {
       "key": "opening-speech.pledge.i-will-remember-whom-i-answer-to-in-home",
@@ -67196,7 +67793,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
     },
     {
       "key": "opening-speech.pledge.i-will-remember-whom-i-answer-to-in-home-2",
@@ -67538,7 +68136,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.oath.i-just-took-an-oath-and-hardest-is-part-3",
@@ -67616,7 +68215,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["victory-first-words-to-those-who-did-not-vote-for-you"]
     },
     {
       "key": "opening-speech.oath.my-oath-goes-further-than-home-state-it-covers-4",
@@ -68112,7 +68712,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.creed.nobody-in-home-state-should-have-to-go-it-3",
@@ -68554,7 +69155,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["blame-shared-by-both-sides"]
     },
     {
       "key": "opening-speech.hope.i-will-ask-vice-president-object-to-help-me",
@@ -68622,7 +69224,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.a-year-from-now-hardest-can-look-very-different-3",
@@ -68656,7 +69259,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.i-really-think-we-can-beat-hardest-i-m",
@@ -68758,7 +69362,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["sotu-close-looks-ahead"]
     },
     {
       "key": "opening-speech.hope.we-are-going-to-get-past-hardest-we-ll",
@@ -68928,7 +69533,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
       "key": "opening-speech.pledge.i-won-t-forget-the-folks-back-in-home",
@@ -69462,7 +70068,8 @@
       },
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
     },
     {
       "key": "opening-speech.pledge.i-will-ask-vice-president-object-to-work-with",
@@ -69676,7 +70283,8 @@
       "topic": "rent",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.context.for-context-years-years-now-rent-has-kept-going",
@@ -69706,7 +70314,8 @@
       "topic": "rent",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.context.in-the-last-context-years-years-crime-has-grown",
@@ -69736,7 +70345,8 @@
       "topic": "crime",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.context.for-context-years-years-crime-has-gone-up-and",
@@ -69766,7 +70376,8 @@
       "topic": "crime",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.context.across-context-years-years-our-schools-have-slipped-and",
@@ -69804,7 +70415,8 @@
       "topic": "schools",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.context.these-past-context-years-years-schools-have-slipped-and",
@@ -69842,7 +70454,8 @@
       "topic": "schools",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.context.across-context-years-years-health-care-has-grown-harder",
@@ -69872,7 +70485,8 @@
       "topic": "health",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.context.for-context-years-years-it-s-gotten-harder-to",
@@ -69902,7 +70516,8 @@
       "topic": "health",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.context.over-context-years-years-our-roads-and-bridges-have",
@@ -69932,7 +70547,8 @@
       "topic": "roads",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.context.in-context-years-years-our-roads-and-bridges-have",
@@ -69962,7 +70578,8 @@
       "topic": "roads",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts"]
     },
     {
       "key": "opening-speech.context.in-the-last-context-years-years-our-air-and",
@@ -70000,7 +70617,8 @@
       "topic": "environment",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.context.these-last-context-years-years-our-air-and-water",
@@ -70038,7 +70656,8 @@
       "topic": "environment",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["diagnosis-before-acts", "hard-year-names-the-trouble-first"]
     },
     {
       "key": "opening-speech.meaning.for-families-context-name-shows-up-at-every-register",
@@ -71985,7 +72604,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.why-change-it-when-today-question",
@@ -72106,7 +72726,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.are-we-okay-with-that-when-today-question",
@@ -72223,7 +72844,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.why-change-it-when-today-question-second",
@@ -72465,7 +73087,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.are-we-okay-with-that-when-today-question-second",
@@ -72504,7 +73127,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.are-we-okay-with-that-when-today-question-third",
@@ -72543,7 +73167,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.is-it-right-that-today-question",
@@ -72582,7 +73207,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.is-it-right-that-today-question-second",
@@ -72621,7 +73247,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.is-it-right-that-today-question-third",
@@ -72660,7 +73287,8 @@
       "bearing": "firm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
       "key": "opening-speech.question.why-change-course-when-today-question",
@@ -72982,7 +73610,8 @@
       "topic": "crime",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.condition-measure-has-fallen-condition-change-since-i-took",
@@ -73020,7 +73649,8 @@
       "topic": "schools",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.condition-measure-has-risen-condition-change-since-i-took-2",
@@ -73058,7 +73688,8 @@
       "topic": "health",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.condition-measure-has-risen-condition-change-since-i-took-3",
@@ -73096,7 +73727,8 @@
       "topic": "roads",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     },
     {
       "key": "opening-speech.story-says.condition-measure-has-risen-condition-change-since-i-took-4",
@@ -73134,7 +73766,8 @@
       "topic": "environment",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "elements": ["mayor-admits-a-setback-briefly"]
     }
   ]
 }
