@@ -315,6 +315,9 @@ const screenContext = {
   get volunteerCount() {
     return volunteerCount;
   },
+  get endorsementCount() {
+    return endorsementCount;
+  },
   get voteWords() {
     return voteWords;
   },
@@ -2127,6 +2130,12 @@ function stackRight(columns) {
 }
 
 /** The campaign record's count of volunteers, worded (one count for every line that shows it). */
+/** The campaign record's count of endorsements, worded (as the volunteers' is). */
+function endorsementCount(n) {
+  return n === 1
+    ? controls.campaignEndorsements.one
+    : controls.campaignEndorsements.other.replace("{n}", String(n));
+}
 function volunteerCount(n) {
   return n === 1
     ? controls.campaignVolunteers.one
@@ -2151,7 +2160,10 @@ let speechState = null;
  * the last the total in the narrator's voice. An evening of donor calls and a
  * volunteer shift are this.
  */
-function playAsks({ asked, summary, scene }) {
+function playAsks({ asked: answers, summary, scene, said = [] }) {
+  // Someone with nothing worded to say is not drawn as an empty speech; the count after them
+  // is the record's.
+  const asked = answers.filter((answer) => answer.line);
   closeSheet();
   renderTalk(undefined);
   if (scene) {
@@ -2173,8 +2185,11 @@ function playAsks({ asked, summary, scene }) {
       return;
     }
     setWho(null, null);
+    // Who said yes, then the campaign's count.
     fillTalk({
-      lines: [talkLine({ kind: "speech narration", text: summary })],
+      lines: [...said, summary].map((text) =>
+        talkLine({ kind: "speech narration", text }),
+      ),
       replies: [],
     });
   };
