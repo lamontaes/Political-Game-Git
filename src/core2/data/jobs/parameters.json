@@ -605,16 +605,19 @@
   "jobsPlayerWorkdayStartMinute": {
     "value": 540,
     "tag": "SOURCED",
-    "citation": "The owner's ruling of Nov 24, 2026 (docs/coordination/OWNER-DECISIONS.md): \"it should be 40 hours a week, 9 to 5.\" The job the player takes is full time: eight hours, nine to five, Monday to Friday. Other people's jobs keep their simulated hours. Nine in the morning, in minutes after midnight."
+    "citation": "The owner's ruling of Nov 24, 2026 (docs/coordination/OWNER-DECISIONS.md): \"it should be 40 hours a week, 9 to 5.\" The job the player takes is full time: eight hours, nine to five, Monday to Friday. Other people's jobs keep their simulated hours. Nine in the morning, in minutes after midnight.",
+    "role": "law"
   },
   "jobsPlayerWorkdayMinutes": {
     "value": 480,
     "tag": "SOURCED",
-    "citation": "The owner's ruling of Nov 24, 2026 (docs/coordination/OWNER-DECISIONS.md): \"it should be 40 hours a week, 9 to 5.\" The job the player takes is full time: eight hours, nine to five, Monday to Friday. Other people's jobs keep their simulated hours. Nine to five is eight hours."
+    "citation": "The owner's ruling of Nov 24, 2026 (docs/coordination/OWNER-DECISIONS.md): \"it should be 40 hours a week, 9 to 5.\" The job the player takes is full time: eight hours, nine to five, Monday to Friday. Other people's jobs keep their simulated hours. Nine to five is eight hours.",
+    "role": "law"
   },
   "jobsPlayerWorkdaysPerWeek": {
     "value": 5,
     "tag": "SOURCED",
-    "citation": "The owner's ruling of Nov 24, 2026 (docs/coordination/OWNER-DECISIONS.md): \"it should be 40 hours a week, 9 to 5.\" The job the player takes is full time: eight hours, nine to five, Monday to Friday. Other people's jobs keep their simulated hours. Monday to Friday: the last weekday worked, Sunday being zero."
+    "citation": "The owner's ruling of Nov 24, 2026 (docs/coordination/OWNER-DECISIONS.md): \"it should be 40 hours a week, 9 to 5.\" The job the player takes is full time: eight hours, nine to five, Monday to Friday. Other people's jobs keep their simulated hours. Monday to Friday: the last weekday worked, Sunday being zero.",
+    "role": "law"
   }
 }
