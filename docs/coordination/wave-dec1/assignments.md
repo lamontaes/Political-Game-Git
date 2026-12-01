@@ -38,7 +38,7 @@ The owner's process ruling (Dec 1): each topic's session does "every reach-in re
 - These scene kinds, with lines: ask-to-run, offer-to-run, party-welcome, family-filing, petition-short, ask-signature, ask-support, donor-ask, ask-endorsement, invite-debate, invite-interview, town-hall-question, concession-call, victory-night.
 - The engine's `rounds` and `follow` tables, which already allow more than one exchange.
 - The person's traits and the ledger of what passed between two people.
-- The 27 real-life "on-ramp" patterns ("The party asks you to run", "Someone put your name in", "The mentor who makes a call", "Register them first").
+- The 27 real-life "on-ramp" patterns ("The party asks you to run", "Someone put your name in", "The mentor who makes a call"). "Register them first" is a campaign pattern, for Story Campaign.
 - The sameness gate (`scripts/sameness/`), the pre-grade (skill `pre-grade`) and the played packet.
 
 **Rules for all six:**
@@ -46,6 +46,9 @@ The owner's process ruling (Dec 1): each topic's session does "every reach-in re
 - New lines are added to the banks. Never delete or edit a bank line (owner, Nov 25), and choosing between old and new is the engine's job.
 - Many writers append to `data/english/parts/scene-talk.json`. Only append, never reorder or reformat, and the CTO merges banks by key.
 - Words land in batches after the sameness gate, the pre-grade and a played check at three drawn places (owner, Nov 26).
+- **Who pre-grades whose batch** (the skill says a session that didn't write the lines): Story Home grades Story Filing's batches, Story Filing grades Story Campaign's, Story Campaign grades Story Night's, Story Night grades Story Speeches', and Story Speeches grades Story Home's. Story lead checks each grade before a batch's PR is marked ready. Post "<grader>: graded <writer> batch <n>" with the verdicts.
+- **Until the read loop exists,** a talk batch is gated by the ring's pre-grade on the played packet at three drawn places, plus the English guards. The sameness gate covers speeches, news and loading only.
+- **Landing:** the CTO folds each passed batch and asks the owner's yes for the merge.
 - Elements and their ties stay his rule (Nov 18 and Nov 24). Ground each scene in its real-life pattern, and keep the element work to what the guards need.
 
 ### Story lead (Opus): the engine
@@ -106,7 +109,11 @@ The owner's process ruling (Dec 1): each topic's session does "every reach-in re
 - across lives the stretch plays in visibly different ways;
 - the batch passes the sameness gate and the pre-grade.
 
-W2 also: in Renee's save, replayed to the filing window, the clerk speaks and offers the filing.
+**Story Filing also:**
+
+- **The clerk's mechanism.** The counter builds its choices from `filing-clerk` lines for the moves `greet-counter` and `pick-office` (`src/director/filing-visit.ts`, `visitLine` and `wordSceneMove`); with no line, no choice is offered.
+- **Done when:** `tests/src/bench/filing-walkthrough.test.ts` ("Not an offered choice.") and `tests/src/bench/filing-rule-office.test.ts` (expected text "with the board of elections") pass, after being red since at least Nov 26. And in Renee's save, replayed to the filing window, the clerk speaks and offers the filing.
+- **Registering with a party:** no registration record was found for the player. Ask Story lead where that outcome is written before you write it.
 
 ## 2. Elections (Ultra): elections and campaign rules
 
