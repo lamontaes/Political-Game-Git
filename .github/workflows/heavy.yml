@@ -18,7 +18,15 @@ on:
   schedule:
     - cron: "41 4 * * *"
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
+    paths-ignore:
+      # Story element and owner-idea files are research rows no client reads;
+      # a pull request that changes only these starts none of these checks
+      # (CTO order 7138036301 on #10377). validate.yml is left alone: its
+      # required checks must report on every pull request.
+      - "docs/story/elements/**"
+      - "docs/story/owner-ideas/**"
   workflow_dispatch:
     inputs:
       long_game:
@@ -33,7 +41,7 @@ concurrency:
 jobs:
   full-suite:
     name: full suite ${{ matrix.shard }} of 12
-    if: github.event_name != 'pull_request' || startsWith(github.head_ref, 'train/')
+    if: ${{ (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && (github.event_name != 'pull_request' || startsWith(github.head_ref, 'train/')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
     strategy:
@@ -64,7 +72,7 @@ jobs:
 
   calibration:
     name: calibration lane
-    if: github.event_name != 'pull_request' || startsWith(github.head_ref, 'train/')
+    if: ${{ (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && (github.event_name != 'pull_request' || startsWith(github.head_ref, 'train/')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
@@ -82,13 +90,15 @@ jobs:
   slowest:
     name: slowest test files
     needs: full-suite
-    if: always() && (github.event_name != 'pull_request' || startsWith(github.head_ref, 'train/'))
+    if: ${{ (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && (always() && (github.event_name != 'pull_request' || startsWith(github.head_ref, 'train/'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
-          sparse-checkout: scripts/heavy
+          sparse-checkout: |
+            scripts/heavy
+            tests/guards
       - uses: actions/setup-node@v7
         with:
           node-version: 22.13.0
@@ -97,8 +107,17 @@ jobs:
           pattern: suite-times-*
           path: suite-times
           merge-multiple: true
-      - name: Add up the times
-        run: node scripts/heavy/suite-times.mjs suite-times >> "$GITHUB_STEP_SUMMARY"
+      - name: Add up the times and flag new nightly failures
+        if: always()
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          mkdir -p suite-times
+          args=()
+          if [[ "$EVENT_NAME" == "schedule" ]]; then
+            args+=(--nightly 12)
+          fi
+          node scripts/heavy/suite-times.mjs suite-times "${args[@]}" >> "$GITHUB_STEP_SUMMARY"
 
   twenty-years:
     name: twenty years

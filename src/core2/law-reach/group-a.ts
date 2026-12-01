@@ -1,7 +1,7 @@
 /**
  * Law reach, group A (see index.ts): labor, business, housing, justice,
  * rights, technology and government policies. Every policy in
- * `data/laws/reach-group-a.json` puts its effect on the records of the named
+ * `src/core2/data/laws/reach-group-a.json` puts its effect on the records of the named
  * people, organizations, officeholders and counted groups it reaches; where
  * a mechanic runs (minimum wages, the leave premium, budget lines' staff and
  * money, election costs) it runs through the engine that owns the thing.
@@ -20,10 +20,10 @@ import {
   parksFunding,
 } from "./group-a-money";
 import { staffing } from "./group-a-staffing";
-import { registerVotingMonthlyProgram, votingLaw } from "./group-a-voting";
+import { votingLaw } from "./group-a-voting";
 import { rightToWork } from "./group-a-union";
 import { publicBargaining } from "./group-a-bargaining";
-import { lawInForce, yesLevels } from "../modules/laws";
+import { lawInForce, yesLevels } from "../modules/laws-reads";
 
 const records: PolicyHandler = (api, change) => {
   const levels = POLICIES[change.key]?.effectLevels;
@@ -100,7 +100,6 @@ const MECHANICS: Readonly<Record<string, readonly PolicyHandler[]>> = {
 };
 
 export function registerGroupA(): void {
-  registerVotingMonthlyProgram();
   for (const [key, policy] of Object.entries(POLICIES)) {
     // The minimum wage as an amount runs in the laws engine itself.
     if (!policy.reaches.length && policy.mechanic === "none") continue;

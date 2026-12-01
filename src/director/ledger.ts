@@ -13,7 +13,7 @@
  */
 import { recordYearlyAddress } from "./yearly-address";
 import { recordLocalAddresses } from "./local-address";
-import { SCHOOL_STARTED, preStartHistory } from "../core2/past";
+import { SCHOOL_STARTED, historyOf as theHistory } from "../core2/past";
 import { addDays, daysBetween, makeIsoDate } from "../core2/kernel/dates";
 import type { EventAppraisal } from "../core2/emotion";
 import { familyFactsOf, formerKin, lastMetOnRow } from "../core2/closeness";
@@ -55,7 +55,7 @@ import { schoolFinished } from "./school";
 import { scheduleMoment, SITUATION_LIBRARY } from "./scheduling";
 import { saidOf } from "./address-render";
 import type { ScheduleEntry } from "./scheduling";
-import { directorStopgap } from "./stopgaps";
+import { stopgap } from "../core2/stopgaps";
 import { promisesBetween } from "../core2/modules/promises";
 import { coreAPI } from "../core2/state";
 import type {
@@ -156,6 +156,12 @@ export interface Director {
    * already staged a scene today stages no second one.
    */
   stageDoors(core: CoreState, outingPlayerId?: PersonId): void;
+  /**
+   * The player whose story goes on while dev mode runs the world's clock
+   * without them (undefined when the run ends): their scenes from
+   * circumstance stage as on the player's own clock.
+   */
+  runningFor(personId: PersonId | undefined): void;
   /**
    * The player's interrupt setting: the scene kinds allowed to stop their
    * day (situation-type keys), or null for every kind. Read by scheduling.
@@ -347,7 +353,8 @@ export function createDirector(
   const param = (key: string): number => {
     const row = data.parameters[key];
     if (!row) throw new Error(`Untagged director parameter: ${key}`);
-    if (row.stopgapId) directorStopgap(row.stopgapId, ledger.stopgapHits);
+    if (row.stopgapId)
+      stopgap(row.stopgapId, { stopgapHits: ledger.stopgapHits });
     if (!Number.isFinite(row.value))
       throw new Error(`Non-finite director parameter: ${key}`);
     return row.value;
@@ -516,8 +523,12 @@ export function createDirector(
     // Someone first followed partway through a day still meets what already
     // happened to them that day (the address given the morning they begin to
     // be followed), read from the log's own index of them.
-    for (const id of core.logByPerson.get(personId) ?? []) {
-      const record = core.durableLog.get(id);
+    for (const today of theHistory(
+      core as CoreState,
+      { person: personId },
+      { from: "played", since: core.date, through: core.date },
+    )) {
+      const record = core.durableLog.get(today.id);
       if (
         record?.date === core.date &&
         (record.personIds.includes(personId) ||
@@ -592,25 +603,34 @@ export function createDirector(
     // opening describe the life as play starts and score nothing.
     // With the schools the engine ran for the years before the start.
     const past = [
-      ...(actor.pastFacts ?? []),
-      ...preStartHistory(core as CoreState, {
-        kind: SCHOOL_STARTED,
-        personId,
-      }),
+      ...theHistory(core as CoreState, { person: personId }, { from: "built" }),
+      ...theHistory(
+        core as CoreState,
+        { person: personId },
+        { kinds: [SCHOOL_STARTED], from: "past" },
+      ),
     ]
+      .map((event) => ({
+        id: event.id,
+        date: event.date,
+        kind: event.record,
+        mattered: event.mattered,
+      }))
       .filter((fact) => fact.date < core.startedAt)
       .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
     for (const fact of past) {
+      // How much it mattered is the reader's one score (src/core2/data/history/mattered.json);
+      // a fact the reader gives no score scores nothing.
+      if (fact.mattered === undefined) continue;
       const row = data.pastFactMoments.find((entry) =>
         fact.kind.startsWith(entry.kindPrefix),
       );
-      if (!row) continue;
       const related = [...kin]
         .filter(([otherId, relations]) => {
           const other = core.people.get(otherId);
-          if (row.counterpart === "partner")
+          if (row?.counterpart === "partner")
             return relations.includes("partner");
-          if (row.counterpart === "child-born-that-day")
+          if (row?.counterpart === "child-born-that-day")
             return (
               relations.includes("child") && other?.birthDate === fact.date
             );
@@ -621,7 +641,7 @@ export function createDirector(
         book,
         fact,
         fact.kind,
-        row.parameter,
+        fact.mattered,
         related.length === one ? related : [],
       );
     }
@@ -637,10 +657,9 @@ export function createDirector(
     book: PersonLedger,
     fact: { id: string; date: IsoDate },
     kind: string,
-    parameter: string,
+    impact: number,
     counterpartIds: PersonId[],
   ): void {
-    const impact = param(parameter);
     const moment: Moment = {
       id: `${book.personId}:${fact.date}:past:${fact.id}:${kind}`,
       personId: book.personId,
@@ -1043,8 +1062,11 @@ export function createDirector(
         // A share of it the event's own fact gives, on a sliding scale.
         if (rule.scaleFact) {
           const share = Number(row.event.facts?.[rule.scaleFact]);
+          const full = rule.scaleFullParameter
+            ? param(rule.scaleFullParameter)
+            : one;
           raw *= Number.isFinite(share)
-            ? Math.max(zero, Math.min(one, share))
+            ? Math.max(zero, Math.min(one, share / full))
             : zero;
         }
         if (
@@ -1205,16 +1227,30 @@ export function createDirector(
             : !priorJob && nowJob
               ? "job-started"
               : "job-changed";
-        change(
+        // The person's own job is sized by their own pay as well as the
+        // household's: a first job beside earning parents is a whole change
+        // for the one who took it, a small one for the house. Daily pay is
+        // read as `householdPay` reads it (`wageDailyMinor`).
+        const daily = (id: string | undefined) =>
+          (id ? core.jobs.get(id)?.wageDailyMinor : undefined) ?? zero;
+        const ownBase = Math.max(daily(priorJob), daily(nowJob));
+        const own =
+          memberId === book.personId && ownBase > zero
+            ? Math.abs(daily(nowJob) - daily(priorJob)) / ownBase
+            : zero;
+        const made = change(
           named ? named.event.id : (priorJob ?? nowJob)!,
           kind,
           "money",
-          raw,
+          Math.max(raw, own),
           memberId === book.personId ? [] : [memberId],
           named && ledger.broadEvents.has(named.event.id)
             ? named.event.id
             : undefined,
         );
+        // The person's own job starting or ending is their own record: met
+        // where its scene is set (a first day at work stops the day there).
+        if (memberId === book.personId) made.selfNamed = true;
         break;
       }
     }
@@ -1599,8 +1635,17 @@ export function createDirector(
    * for staging its porch scene and registering its stop (P41).
    */
   let outingPlayer: PersonId | undefined;
+  /**
+   * The player dev mode runs the world's clock for (`runningFor`): dev mode
+   * lets go of the player's clock while it runs days, so without this the
+   * player's scenes from circumstance (a new coworker, a friend's call) never
+   * staged in a dev run.
+   */
+  let runPlayer: PersonId | undefined;
   const controlled = (core: Readonly<CoreState>, personId: PersonId) =>
-    personId === outingPlayer || isExplicitlyControlledPersonV1(core, personId);
+    personId === outingPlayer ||
+    personId === runPlayer ||
+    isExplicitlyControlledPersonV1(core, personId);
 
   /**
    * Scenes from circumstance (circumstance.ts): for each controlled person,
@@ -1888,14 +1933,30 @@ export function createDirector(
         entry.closed = data.waitingStop.nothingSaid;
         continue;
       }
-      const at = openedAt(
+      const frontier = playerClockFrontierV1(core, moment.personId);
+      const opened = openedAt(
         core,
-        playerClockFrontierV1(core, moment.personId) ?? {
+        frontier ?? {
           date: addDays(makeIsoDate(core.date), one),
           minuteOfDay: zero,
         },
         entry.bindings[zero]?.setting.kind,
       );
+      // A moment made while the clock is paused (a reply said in a scene: an
+      // offer taken on the call) would stop it at the very minute of that
+      // pause, and answering the pause acknowledges every stop there: it
+      // stops the clock the next minute instead (a first day lost, Nov 24).
+      const atPause =
+        frontier !== undefined &&
+        opened.date === frontier.date &&
+        opened.minuteOfDay === frontier.minuteOfDay;
+      const at = atPause
+        ? openedAt(
+            core,
+            { date: opened.date, minuteOfDay: opened.minuteOfDay + one },
+            entry.bindings[zero]?.setting.kind,
+          )
+        : opened;
       registerModuleStopV1(core, {
         moduleId: module.id,
         recordId: moment.id,
@@ -2336,6 +2397,9 @@ export function createDirector(
       } finally {
         outingPlayer = undefined;
       }
+    },
+    runningFor(personId) {
+      runPlayer = personId;
     },
     setSceneFilter(personId, allowedKinds, date) {
       if (!allowedKinds) {

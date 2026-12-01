@@ -8,9 +8,10 @@
  * Read-only views spend no game time and write nothing. Words come from the
  * English engine; this returns record data and ids only.
  */
+import { historyOf } from "../core2/past";
 import type { GovernmentLevel } from "../core2/government-level";
 import billCatalogData from "../core2/data/legislature/bill-catalog.json" with { type: "json" };
-import { moneySince, watchMoney } from "../core2/tooling/money-watch";
+import { moneySince, watchMoney } from "./dev-money-watch";
 import { ownUpkeep, reserveHours } from "../core2/free-block";
 import { homeUpkeep } from "../core2/closeness";
 import { heldDrivesOf, PEOPLE_MODULE_ID } from "../core2/modules/people";
@@ -19,6 +20,7 @@ import { journalCheckCounts } from "../core2/journal";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
 import { parameter } from "../core2/parameters";
 import { coreAPI, personOrFillIn } from "../core2/state";
+import { openingsView } from "./openings";
 import { isForgetDay } from "../core2/knowledge-retention";
 import {
   advanceCore,
@@ -28,6 +30,7 @@ import {
 } from "../core2/life";
 import { STOPGAPS } from "../core2/stopgaps";
 import {
+  LAW_STATUTE,
   considerBribe,
   bribeRefusal,
   CORRUPTION_MODULE_ID,
@@ -38,11 +41,11 @@ import {
   reachOn,
 } from "../core2/modules/laws";
 import { inForceOn, inTownChain, LAW_SERIES } from "../core2/laws-in-force";
-import type { LawRowInput } from "../core2/laws-starting";
-import { POLICY_QUESTIONS } from "../core2/policy-answers";
-import { POLICIES as REACH_A_POLICIES } from "../core2/law-reach/group-a-records";
+import type { LawRowInput } from "../core2/laws-in-force";
+import { POLICY_QUESTIONS } from "../core2/modules/laws";
+import { POLICIES as REACH_A_POLICIES } from "../core2/law-reach/group-a-reads";
 import { GROUP_B_KEYS } from "../core2/law-reach/group-b";
-import { jobsAt } from "../core2/law-reach/group-b-money";
+import { jobsAt } from "../core2/laws-in-force";
 import { organizationName } from "../core2/past";
 import { lawReach } from "../core2/law-reach/applied";
 import {
@@ -58,6 +61,7 @@ import {
 import { PAID_LEAVE_PREMIUM } from "../core2/modules/laws";
 import { DEBT_LIMIT } from "../core2/budgets-treasury";
 import {
+  BILL_INTRODUCED,
   billEnding,
   billJurisdiction,
   bodyOf,
@@ -86,13 +90,20 @@ import {
   members,
   memberKey,
 } from "../core2/modules/legislature";
-import { isOutsideOffice, OFFICES_MODULE_ID } from "../core2/modules/offices";
+import {
+  isOutsideOffice,
+  OFFICES_MODULE_ID,
+  allOffices,
+  officeById,
+  openVacancies,
+} from "../core2/modules/offices";
 import { governmentOfJurisdiction } from "../core2/modules/budgets";
 import { budgetInForce } from "../core2/budgets-treasury";
 import {
   ELECTIONS_MODULE_ID,
   petitionOf,
   playerContests,
+  contestOf,
 } from "../core2/modules/elections";
 import {
   campaignFor,
@@ -112,7 +123,8 @@ import {
 import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import type { EntityId } from "../core2/kernel/brands";
 import { isDemoted, residentsRuntime } from "../core2/modules/residents";
-import { layOffWorker } from "../core2/modules/jobs";
+import { applyForOpening, layOffWorker } from "../core2/modules/jobs";
+import { leaveJobAs } from "./openings";
 import {
   beginSeriousIllness,
   COVERAGE_MODULE_ID,
@@ -129,7 +141,21 @@ import { budgetView } from "./budget";
 import { decisionPanels, type WhyPanel } from "./dev-why";
 import { traceNode, type TraceNode } from "./dev-trace";
 import { newsItems } from "./calendar";
+import { personWorkOf } from "../core2/person-work";
+import { CIRCUMSTANCES } from "../director/circumstance";
 import { causeMatches, SITUATION_LIBRARY } from "../director/scheduling";
+import {
+  allLawRows,
+  lawRowById,
+  storedLawRowsOfSeries,
+} from "../core2/modules/laws-reads";
+import {
+  allBills,
+  billById,
+  memberChoiceOn,
+} from "../core2/modules/bodies-reads";
+import { allCreditLoans } from "../core2/credit-reads";
+import { placePriceRules } from "../core2/prices-reads";
 
 /** The mark every dev-mode write carries. */
 /** The events a run can stop on, each as the record kinds the game logs when it happens. */
@@ -151,6 +177,12 @@ const SCENE_RECIPES: Readonly<Record<string, string>> = {
   "life.death": "death",
   "work.job-lost": "layoff",
   "health.serious-illness": "illness",
+  // A job the player leaves by their own press (the last day at work): the
+  // moment's label, since the job record also causes a first meeting.
+  "money:job-left": "quit",
+  // An offer comes only to a player who applied (owner, Nov 16): apply for the
+  // town's openings each day, the Openings screen's own call, until one calls.
+  "job-offered": "apply",
 };
 
 export const DEV_MODE = "dev-mode";
@@ -313,16 +345,26 @@ function healthCase(core: CoreState, personId: string) {
   );
 }
 
+/** The ids of every record of one kind in play, as the log recorded them, from the nation's history. */
+function playedOfKind(core: CoreState, kind: string): string[] {
+  return historyOf(
+    core,
+    { nation: true },
+    { kinds: [kind], from: "played" },
+  ).map((event) => event.id);
+}
+
 /** Every dev-mode record the world carries: law rows and change records. */
 export function devModeMarks(core: CoreState): readonly string[] {
   const out: string[] = [];
-  for (const row of core.durableLog.values())
-    if (row.kind === DEV_MODE_RECORD) out.push(row.id);
+  for (const row of historyOf(
+    core,
+    { nation: true },
+    { kinds: [DEV_MODE_RECORD], from: "played" },
+  ))
+    out.push(row.id);
   if (has(core, LAWS_MODULE_ID))
-    for (const row of coreAPI(core)
-      .moduleState(LAWS_MODULE_ID)
-      .table("laws")
-      .rows() as unknown as LawRowInput[])
+    for (const row of allLawRows(coreAPI(core)) as unknown as LawRowInput[])
       if (row.terms?.provenance === DEV_MODE) out.push(row.id);
   return out;
 }
@@ -364,10 +406,7 @@ export function lawSeriesCatalog(api: CoreAPI): readonly string[] {
     ...Object.keys(REACH_A_POLICIES),
     ...GROUP_B_KEYS.filter((key) => !key.startsWith("budget-line:")),
   ]);
-  for (const row of api
-    .moduleState(LAWS_MODULE_ID)
-    .table("laws")
-    .rows() as unknown as LawRowInput[])
+  for (const row of allLawRows(api) as unknown as LawRowInput[])
     out.add(row.series);
   return [...out].sort();
 }
@@ -396,21 +435,17 @@ function seatsHeldOpen(
   roster: readonly { readonly seatId: string }[],
 ): number {
   const kinds = new Set(roster.map((term) => term.seatId.split(":")[2]));
-  const vacancies = api.moduleState(OFFICES_MODULE_ID).table("vacancies");
-  return (["open", "awaiting-election"] as const)
-    .flatMap(
-      (status) =>
-        vacancies.query("byStatus", [status]) as unknown as {
-          officeId: string;
-          seatId: string;
-          unheld?: unknown;
-        }[],
-    )
-    .filter(
-      (row) =>
-        row.officeId === chamber ||
-        (row.unheld !== undefined && kinds.has(row.seatId.split(":")[2])),
-    ).length;
+  return (
+    openVacancies(api, ["open", "awaiting-election"]) as unknown as {
+      officeId: string;
+      seatId: string;
+      unheld?: unknown;
+    }[]
+  ).filter(
+    (row) =>
+      row.officeId === chamber ||
+      (row.unheld !== undefined && kinds.has(row.seatId.split(":")[2])),
+  ).length;
 }
 
 function wholeMoney(unit: string | undefined, value: number): void {
@@ -518,8 +553,12 @@ export class DevMode {
 
   /** Every dev-mode change so far, oldest first. */
   marks(): readonly DevMark[] {
-    return [...this.core.durableLog.values()]
-      .filter((row) => row.kind === DEV_MODE_RECORD)
+    return historyOf(
+      this.core,
+      { nation: true },
+      { kinds: [DEV_MODE_RECORD], from: "played" },
+    )
+      .flatMap((event) => this.core.durableLog.get(event.id as never) ?? [])
       .map((row) => {
         const facts = (row.facts ?? {}) as Record<string, string>;
         return {
@@ -543,7 +582,6 @@ export class DevMode {
   laws() {
     const api = this.api;
     const chain = lawChain(api);
-    const table = api.moduleState(LAWS_MODULE_ID).table("laws");
     const date = this.core.date;
     return {
       date,
@@ -559,10 +597,11 @@ export class DevMode {
           doctrine: LAW_SERIES[series] ?? null,
           combined: answer?.value ?? null,
           levels: chain.levels.map(({ level, jurisdiction }) => {
-            const rows = table.query("bySeries", [
-              jurisdiction,
+            const rows = storedLawRowsOfSeries(
+              api,
               series,
-            ]) as unknown as LawRowInput[];
+              jurisdiction,
+            ) as unknown as LawRowInput[];
             const row = levelRow(rows, date);
             return {
               level,
@@ -629,10 +668,7 @@ export class DevMode {
     const unit =
       input.unit ??
       (
-        api
-          .moduleState(LAWS_MODULE_ID)
-          .table("laws")
-          .query("bySeriesOnly", [input.series]) as unknown as LawRowInput[]
+        storedLawRowsOfSeries(api, input.series) as unknown as LawRowInput[]
       ).find((row) => row.unit)?.unit ??
       (input.series === PUBLIC_PAY_FLOOR ? PUBLIC_PAY_FLOOR_UNIT : undefined);
     wholeMoney(unit, value);
@@ -677,10 +713,7 @@ export class DevMode {
     if (!has(this.core, LAWS_MODULE_ID)) return [];
     const before = addDays(makeIsoDate(row.effectiveDate), -1);
     return (
-      this.api
-        .moduleState(LAWS_MODULE_ID)
-        .table("laws")
-        .query("bySeriesOnly", [row.series]) as unknown as LawRowInput[]
+      storedLawRowsOfSeries(this.api, row.series) as unknown as LawRowInput[]
     ).filter(
       (other) =>
         other.id !== row.id &&
@@ -745,16 +778,10 @@ export class DevMode {
    */
   billOutcome(billId: string) {
     const api = this.api;
-    const bill = api
-      .moduleState(LEGISLATURE_MODULE_ID)
-      .table("bills")
-      .get(billId) as unknown as BillRow | undefined;
+    const bill = billById(api, billId) as unknown as BillRow | undefined;
     if (!bill) throw new Error("No such bill.");
     const rows = has(this.core, LAWS_MODULE_ID)
-      ? (api
-          .moduleState(LAWS_MODULE_ID)
-          .table("laws")
-          .rows() as unknown as LawRowInput[])
+      ? (allLawRows(api) as unknown as LawRowInput[])
       : [];
     const laws = rows.filter((row) =>
       // The bill's own id where the law row keeps it; else the body's designation.
@@ -1020,14 +1047,18 @@ export class DevMode {
   bodies() {
     if (!has(this.core, LEGISLATURE_MODULE_ID)) return [];
     const api = this.api;
-    const offices = api.moduleState(OFFICES_MODULE_ID).table("offices");
-    const choices = api.moduleState(LEGISLATURE_MODULE_ID).table("choices");
+    // Every bill as the legislature's history tells it (`bill.introduced`),
+    // each opened by its id.
     return (
       (
-        api
-          .moduleState(LEGISLATURE_MODULE_ID)
-          .table("bills")
-          .rows() as unknown as {
+        historyOf(
+          this.core,
+          { nation: true },
+          { kinds: [BILL_INTRODUCED] },
+        ).flatMap((event) => {
+          const bill = billById(api, event.id);
+          return bill ? [bill] : [];
+        }) as unknown as {
           id: string;
           number: string;
           bodyOfficeId: string;
@@ -1052,7 +1083,7 @@ export class DevMode {
         .map(({ bill, open }) => ({
           open,
           ...bill,
-          office: offices.get(bill.bodyOfficeId) ?? null,
+          office: officeById(api, bill.bodyOfficeId) ?? null,
           members: members(api, bill.bodyOfficeId).map((term) => {
             const key = memberKey(term);
             return {
@@ -1062,7 +1093,7 @@ export class DevMode {
               familyName: term.identity.familyName,
               vote:
                 (
-                  choices.get(`${bill.id}|${key}`) as
+                  memberChoiceOn(api, bill.id, key) as
                     { vote?: string } | undefined
                 )?.vote ?? null,
             };
@@ -1075,10 +1106,10 @@ export class DevMode {
   lawmakingBodies() {
     if (!has(this.core, LEGISLATURE_MODULE_ID)) return [];
     const api = this.api;
-    const offices = api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("offices")
-      .rows() as unknown as { id: string; kind: string }[];
+    const offices = allOffices(api) as unknown as {
+      id: string;
+      kind: string;
+    }[];
     const ids = [
       ...offices.filter((o) => bodyRow(o.kind)).map((o) => o.id),
       FEDERAL_HOUSE,
@@ -1129,10 +1160,8 @@ export class DevMode {
     let provisions: Provision[];
     let sponsorId = input.sponsorId;
     if (input.billId) {
-      const shown = this.api
-        .moduleState(LEGISLATURE_MODULE_ID)
-        .table("bills")
-        .get(input.billId) as unknown as BillRow | undefined;
+      const shown = billById(this.api, input.billId) as unknown as
+        BillRow | undefined;
       if (!shown) throw new Error("No such bill.");
       provisions = shown.provisions.map((p) => ({ ...p }));
       const roster = members(this.api, input.bodyOfficeId);
@@ -1171,10 +1200,7 @@ export class DevMode {
       wholeMoney(
         input.unit ??
           (
-            this.api
-              .moduleState(LAWS_MODULE_ID)
-              .table("laws")
-              .query("bySeriesOnly", [series]) as unknown as LawRowInput[]
+            storedLawRowsOfSeries(this.api, series) as unknown as LawRowInput[]
           ).find((row) => row.unit)?.unit,
         value,
       );
@@ -1230,8 +1256,7 @@ export class DevMode {
     } = {},
   ) {
     const api = this.api;
-    const table = api.moduleState(LEGISLATURE_MODULE_ID).table("bills");
-    const bill = table.get(billId) as unknown as BillRow | undefined;
+    const bill = billById(api, billId) as unknown as BillRow | undefined;
     if (!bill) throw new Error("No such bill.");
     const tallies: {
       chamber: string;
@@ -1275,12 +1300,11 @@ export class DevMode {
       // stands as named: dev mode never overwrites the player's press (Account lead, Nov 16).
       const player = this.player?.personId ?? (api.state as CoreState).playerId;
       const pressed = player
-        ? (api
-            .moduleState(LEGISLATURE_MODULE_ID)
-            .table("choices")
-            .get(
-              `${billId}|${player}${override ? "|override" : ""}`,
-            ) as unknown as { vote?: string } | undefined)
+        ? (memberChoiceOn(
+            api,
+            billId,
+            `${player}${override ? "|override" : ""}`,
+          ) as unknown as { vote?: string } | undefined)
         : undefined;
       const named: Readonly<Record<string, "yes" | "no" | "abstain">> = {
         ...(options.votes ?? {}),
@@ -1446,6 +1470,24 @@ export class DevMode {
    * record of why, the work.job-lost event, the state claim and the news follow as for any layoff. A
    * worker who played today's day is let go the next day, which this says.
    */
+  /**
+   * The player leaves their job by their own press, the game's own call (`leaveJobAs`, the same as
+   * the Leave work control): the jobs engine ends it as a job left, never lost, and the household,
+   * the coworkers' farewell and the Journal read it so.
+   */
+  forceQuit(personId: string) {
+    const person = personOrFillIn(this.core, personId);
+    if (!person) throw new Error("No such person.");
+    const jobId = person.jobId;
+    if (!jobId) throw new Error("They have no job to leave.");
+    const out = leaveJobAs(this.core, personId);
+    if (!out.left) throw new Error(`The job stays: ${out.why}.`);
+    return {
+      mark: this.mark("quit", [personId], { personId, jobId }),
+      quit: out,
+    };
+  }
+
   forceLayoff(personId: string) {
     const person = personOrFillIn(this.core, personId);
     if (!person) throw new Error("No such person.");
@@ -1508,7 +1550,7 @@ export class DevMode {
       // until its cause record comes, or nothing (no engine writes its cause yet).
       const state = !recipe
         ? ("none" as const)
-        : recipe === "wait" || recipe === "moment"
+        : recipe === "wait" || recipe === "moment" || recipe === "apply"
           ? ("waits" as const)
           : ("plays" as const);
       return { key: type.key, causeRecords, recipe, state };
@@ -1649,13 +1691,48 @@ export class DevMode {
         ran,
       };
     }
+    if (scene.recipe === "apply") {
+      // The player applies for every opening in town they have not applied
+      // for, each day, and the world runs until an employer calls them.
+      if (!player) throw new Error("There is no player to run the world for.");
+      if (player.jobId)
+        throw new Error("They have a job: an offer comes to someone looking.");
+      const cap = input.cap ?? 366;
+      const from = this.core.date;
+      let applied = 0;
+      let days = 0;
+      let ran: ReturnType<DevMode["runUntil"]> | undefined;
+      while (days < cap) {
+        for (const row of openingsView(this.core, player.id).openings)
+          if (!row.applied && applyForOpening(this.api, row.recordId))
+            applied += 1;
+        ran = this.runUntil({
+          kind: scene.causeRecords[0],
+          person: player.id,
+          scene: scene.key,
+          days: 1,
+        });
+        days += ran.days;
+        if (ran.reason === "event") break;
+      }
+      return {
+        recipe: scene.recipe,
+        personId: player.id,
+        causeRecords: scene.causeRecords,
+        applied,
+        ran: { ...ran!, from, days },
+      };
+    }
     if (scene.recipe === "wait") {
       // The cause is a record an engine writes on its own schedule: run the world until one names the
       // player, and the director stages the scene from it the ordinary way.
       if (!player) throw new Error("There is no player to run the world for.");
+      // A cause from circumstance is a record naming someone else (a new
+      // coworker's job): the director's moment for the player stops the run too.
       const ran = this.runUntil({
         kind: scene.causeRecords[0],
         person: player.id,
+        scene: scene.key,
         cap: input.cap ?? 366,
       });
       return {
@@ -1670,10 +1747,57 @@ export class DevMode {
           (id) => id !== player.id && this.core.people.get(id)?.alive,
         )
       : [];
+    // A call from someone who lives apart (a circumstance row whose counterpart is apart, such as a
+    // friend who lost their job that day) comes from the player's circle outside their home: with no one
+    // picked, dev mode lays off the first such person who works and can be laid off today, through the
+    // jobs engine's own call.
+    const fromApart =
+      scene.recipe === "layoff" &&
+      !input.forId &&
+      !input.personId &&
+      CIRCUMSTANCES.rows.some(
+        (row) =>
+          row.typeKey === input.typeKey && row.receive?.counterpart === "apart",
+      );
+    if (fromApart && player) {
+      const apart = circle
+        .filter((id) => {
+          const other = this.core.people.get(id);
+          const job = other?.jobId
+            ? this.core.jobs.get(other.jobId)
+            : undefined;
+          // A job, not an office's own seat: no one is laid off from an office they were elected to.
+          return (
+            other?.householdId !== player.householdId &&
+            !!job &&
+            job.endsAt === undefined &&
+            personWorkOf(this.core, id).job !== null
+          );
+        })
+        .sort();
+      const refused: string[] = [];
+      for (const id of apart) {
+        try {
+          return {
+            ...this.forceLayoff(id),
+            recipe: scene.recipe,
+            personId: id,
+            causeRecords: scene.causeRecords,
+          };
+        } catch (error) {
+          refused.push((error as Error).message);
+        }
+      }
+      throw new Error(
+        `No one the player knows in another home can be laid off today${refused.length ? ` (${[...new Set(refused)].join("; ")})` : ""}.`,
+      );
+    }
     // A layoff is the player's own where they have a job, else a worker in their circle's.
     const personId =
       (scene.recipe === "death" ? input.mournedId : input.forId) ??
       input.personId ??
+      // The player leaves their own job.
+      (scene.recipe === "quit" ? player?.id : undefined) ??
       (scene.recipe === "layoff"
         ? [player?.id, ...circle].find(
             (id) => id && this.core.people.get(id)?.jobId,
@@ -1697,7 +1821,9 @@ export class DevMode {
     const out =
       scene.recipe === "layoff"
         ? this.forceLayoff(personId)
-        : this.forceIllness(personId);
+        : scene.recipe === "quit"
+          ? this.forceQuit(personId)
+          : this.forceIllness(personId);
     // An illness is the player's own where the type is about them, or one at home's where the type is
     // about the one who comes to them (a care visit), so the scene follows from it.
     return {
@@ -1716,7 +1842,7 @@ export class DevMode {
   smallDollarLoans() {
     if (!has(this.core, "credit")) return [];
     return (
-      this.api.moduleState("credit").table("loans").rows() as unknown as {
+      allCreditLoans(this.api) as unknown as {
         id: string;
         kind: string;
         askedMinor?: number;
@@ -1867,10 +1993,7 @@ export class DevMode {
   /** Who has a say on a bill: the members of each chamber it passes through and the executive who signs it. */
   billDeciders(billId: string) {
     const api = this.api;
-    const bill = api
-      .moduleState(LEGISLATURE_MODULE_ID)
-      .table("bills")
-      .get(billId) as unknown as BillRow | undefined;
+    const bill = billById(api, billId) as unknown as BillRow | undefined;
     if (!bill) throw new Error("No such bill.");
     const out: { personId: string; name: string; body: string }[] = [];
     for (const chamber of chambersOf(api, bill)) {
@@ -1987,10 +2110,7 @@ export class DevMode {
    * "what members told you" have something to read. The sponsor is the one who learns.
    */
   learnStakes(billId: string, memberId?: string) {
-    const bill = this.api
-      .moduleState(LEGISLATURE_MODULE_ID)
-      .table("bills")
-      .get(billId) as unknown as BillRow | undefined;
+    const bill = billById(this.api, billId) as unknown as BillRow | undefined;
     if (!bill) throw new Error(`No bill ${billId}.`);
     const told = (
       memberId
@@ -2066,15 +2186,22 @@ export class DevMode {
       return offered ? key : undefined;
     };
     if (!this.watch.length) this.snapshot();
-    while (this.core.date < target) {
-      const month = this.core.date.slice(0, 7);
-      const next = addDays(makeIsoDate(this.core.date), 1);
-      advanceCore(this.core, next, this.pending.size ? { controller } : {});
-      for (const row of this.applied.splice(0))
-        this.mark("decision", [row.personId], { ...row });
-      for (const row of this.dropped.splice(0))
-        this.mark("decision-not-offered", [row.personId], { ...row });
-      if (this.core.date.slice(0, 7) !== month) this.snapshot();
+    // The player's story goes on while the world has the clock: their scenes
+    // from circumstance stage as on their own clock.
+    this.director?.runningFor(playerId as PersonId | undefined);
+    try {
+      while (this.core.date < target) {
+        const month = this.core.date.slice(0, 7);
+        const next = addDays(makeIsoDate(this.core.date), 1);
+        advanceCore(this.core, next, this.pending.size ? { controller } : {});
+        for (const row of this.applied.splice(0))
+          this.mark("decision", [row.personId], { ...row });
+        for (const row of this.dropped.splice(0))
+          this.mark("decision-not-offered", [row.personId], { ...row });
+        if (this.core.date.slice(0, 7) !== month) this.snapshot();
+      }
+    } finally {
+      this.director?.runningFor(undefined);
     }
     return {
       from,
@@ -2239,16 +2366,14 @@ export class DevMode {
     };
     const count = () =>
       (kinds ?? []).reduce(
-        (n, kind) => n + (this.core.logByKind.get(kind)?.size ?? 0),
+        (n, kind) => n + playedOfKind(this.core, kind).length,
         0,
       );
     const sceneCount = () =>
       this.director?.ledger.people.get(this.player?.personId ?? "")?.moments
         .length ?? 0;
     const seen = new Set(
-      (kinds ?? []).flatMap((kind) => [
-        ...(this.core.logByKind.get(kind) ?? []),
-      ]),
+      (kinds ?? []).flatMap((kind) => playedOfKind(this.core, kind)),
     );
     const mine = input.where !== "anywhere";
     const chain = has(this.core, LAWS_MODULE_ID) ? lawChain(this.api) : null;
@@ -2279,16 +2404,11 @@ export class DevMode {
         has(this.core, OFFICES_MODULE_ID)
       ) {
         const contest = has(this.core, ELECTIONS_MODULE_ID)
-          ? (this.api
-              .moduleState(ELECTIONS_MODULE_ID)
-              .table("contests")
-              .get(facts.contestId) as { officeId?: string } | undefined)
+          ? (contestOf(this.api, facts.contestId) as
+              { officeId?: string } | undefined)
           : undefined;
         const office = contest?.officeId
-          ? this.api
-              .moduleState(OFFICES_MODULE_ID)
-              .table("offices")
-              .get(contest.officeId)
+          ? officeById(this.api, contest.officeId)
           : undefined;
         if (office) return !isOutsideOffice(this.api, office);
       }
@@ -2306,10 +2426,7 @@ export class DevMode {
         : null;
     const billRows = () =>
       billEvent && has(this.core, LEGISLATURE_MODULE_ID)
-        ? (this.api
-            .moduleState(LEGISLATURE_MODULE_ID)
-            .table("bills")
-            .rows() as unknown as BillRow[])
+        ? (allBills(this.api) as unknown as BillRow[])
         : [];
     const statusBefore = new Map(billRows().map((b) => [b.id, b.status]));
     const billsEnded = () => {
@@ -2382,9 +2499,7 @@ export class DevMode {
           break;
         }
       } else if (kinds && count() > before) {
-        const all = kinds.flatMap((kind) => [
-          ...(this.core.logByKind.get(kind) ?? []),
-        ]);
+        const all = kinds.flatMap((kind) => playedOfKind(this.core, kind));
         const fresh = all.filter((id) => !seen.has(id) && wanted(id));
         // An event somewhere else, or another person's, is passed over; this run waits for the one asked for.
         for (const id of all) seen.add(id);
@@ -2412,8 +2527,7 @@ export class DevMode {
   private voteDown(series: readonly string[], done: Set<string>) {
     if (!has(this.core, LEGISLATURE_MODULE_ID)) return;
     const api = this.api;
-    const bills = api.moduleState(LEGISLATURE_MODULE_ID).table("bills");
-    for (const bill of bills.rows() as unknown as BillRow[]) {
+    for (const bill of allBills(api) as unknown as BillRow[]) {
       if (bill.status !== "drafted" || done.has(bill.id)) continue;
       if (
         !bill.provisions.some((p) =>
@@ -2525,9 +2639,13 @@ export class DevMode {
         .map((id) => core.cashJournal.detailedReceipts.get(id))
         .filter((row) => row !== undefined),
       director: this.director?.ledger.people.get(personId) ?? null,
-      records: [...(core.logByPerson.get(personId) ?? [])]
+      records: historyOf(
+        core,
+        { person: personId as PersonId },
+        { from: "played" },
+      )
         .slice(-100)
-        .map((id) => core.durableLog.get(id))
+        .map((event) => core.durableLog.get(event.id as never))
         .filter((row) => row !== undefined),
       pending: this.pending.get(personId) ?? null,
       laws: this.lawsOn(personId, person.householdId),
@@ -2556,11 +2674,11 @@ export class DevMode {
    */
   private lawsOn(personId: string, householdId: string) {
     const api = this.api;
-    const laws = has(this.core, LAWS_MODULE_ID)
-      ? api.moduleState(LAWS_MODULE_ID).table("laws")
-      : null;
+    const hasLaws = has(this.core, LAWS_MODULE_ID);
     const reached = reachOn(api, personId).map((row) => {
-      const law = laws?.get(row.lawId) as unknown as LawRowInput | undefined;
+      const law = (hasLaws
+        ? lawRowById(api, row.lawId)
+        : undefined) as unknown as LawRowInput | undefined;
       return {
         ...row,
         law: law
@@ -2658,9 +2776,7 @@ export class DevMode {
           )
         : [],
       budgets: budgetView(this.core, this.player?.personId ?? "").governments,
-      prices: has(this.core, "place-prices")
-        ? api.moduleState("place-prices").table("rules").rows()
-        : [],
+      prices: placePriceRules(api),
       news: newsItems(this.core)
         .filter((row) => row.date >= from)
         .slice(0, 200),
@@ -2672,21 +2788,28 @@ export class DevMode {
   /**
    * Laws other states' legislatures changed, by the year they passed: how many
    * and in how many states, with the law rows (each keeps what carried it onto
-   * its session's agenda). Read from the laws engine's rows.
+   * its session's agenda). Read from the laws engine's history.
    */
   otherStatesByYear() {
     if (!has(this.core, "core2-laws-v1")) return [];
     const byYear = new Map<string, { ids: string[]; states: Set<string> }>();
-    for (const row of this.api
-      .moduleState("core2-laws-v1")
-      .table("laws")
-      .rows() as unknown as {
+    // The law rows as the laws engine's history tells them (`law.statute`),
+    // each opened by its id.
+    const rows = historyOf(
+      this.core,
+      { nation: true },
+      { kinds: [LAW_STATUTE] },
+    ).flatMap((event) => {
+      const row = lawRowById(this.api, event.facts?.lawId ?? "");
+      return row ? [row] : [];
+    }) as unknown as {
       id: string;
       jurisdiction: string;
       /** The day the row was written: the day it passed. */
       retrieved?: string;
       terms?: { session?: unknown };
-    }[]) {
+    }[];
+    for (const row of rows) {
       if (typeof row.terms?.session !== "string" || row.jurisdiction === "US")
         continue;
       const year = String(row.retrieved ?? "").slice(0, 4);

@@ -1809,8 +1809,8 @@
     "id": "SG-GOV-platform-record-term-left-out",
     "kind": "missing-mechanic",
     "file": "src/core2/campaign-stances.ts",
-    "line": 371,
-    "whatItFakes": "A candidate's platform score leaves out the research rule's record factor, (1 + platformRecordWeight x record(q)): a question the candidate's own votes, job or past acts bear on favorably scores no higher than one they have no record on.",
+    "line": 438,
+    "whatItFakes": "A candidate's platform score leaves out the research rule's record weighting, (1 + platformRecordWeight x record(q)): the record only gates the choice (a question their own record gives no reason for is not run on, `StanceReader.ground`), and a question their record bears on strongly scores no higher than one it bears on barely.",
     "why": "The research (docs/research/platform-emphasis-2026-10-30.md, section 1 and the verified P4) multiplies the score by the record term with platformRecordWeight 0.5, TUNABLE, spread 0 to 1, from Sellers (APSR 1998), which gives only the direction; the first version scores conviction and support only.",
     "addedBy": "governing lead",
     "addedAt": "2026-10-30",
@@ -2151,5 +2151,29 @@
     "addedBy": "Elections",
     "addedAt": "2026-11-24",
     "replacement": "Each state's row in data/research/local-government/county-governing-bodies.json carries its presiding title and who presides, read from statute; where the executive presides, the chair post is that executive's, and the news reads the post's title from the record."
+  },
+  {
+    "id": "SG-GOV-office-areas-estimated",
+    "kind": "assumed-data",
+    "file": "src/core2/contest-positions.ts",
+    "line": 131,
+    "whatItFakes": "The policy areas and budget lines each county row office (sheriff, prosecutor, clerk, treasurer, assessor, coroner) can run on are estimated from what every state's county code gives the office, in src/core2/data/campaigns/office-areas.json, not read office by office and state by state; and which question families a local budget line is about (src/core2/data/campaigns/budget-line-areas.json), so a council or board runs on schools, higher education, health and hospitals or welfare only where its state lets it decide a question of that family.",
+    "why": "The Nov 23 sitting (P28, C11): a coroner ran on immigration enforcement and every county seat ran on budget lines. The county codes' duties are not yet compiled per state.",
+    "addedBy": "Stands lane",
+    "addedAt": "2026-11-24",
+    "replacement": "A per-state read of each row office's duties (the county row-office rules' duties, CO-4), through the researcher.",
+    "status": "open"
+  },
+  {
+    "id": "SG-GOV-island-municipality-budget",
+    "kind": "assumed-data",
+    "file": "src/core2/modules/budgets.ts",
+    "line": 861,
+    "whatItFakes": "An island municipality's budget (Guam's villages, the Northern Marianas' municipalities). The Census finance files cover the states only, so the area's file holds one government row for the area and none for its municipalities. A municipality's budget is the area's own local aid a resident times the residents it governs (every village it covers, from the 2020 Island Areas counts), taken as its intergovernmental revenue and spent on its administration, with revenue equal to spending.",
+    "why": "Without a row the municipality's treasury is empty and its council, mayor and departments cannot be paid; sized by the one village the town is, it left a municipality of several villages a monthly public-pay shortfall that grew.",
+    "addedBy": "Offices",
+    "addedAt": "2026-11-28",
+    "replacement": "Each island municipality's own approved budget by function and its revenue by source, from the area's budget documents, as a city row in public-budget-bases.json.",
+    "status": "open"
   }
 ]

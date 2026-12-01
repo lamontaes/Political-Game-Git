@@ -20,6 +20,8 @@ import {
   seatsOfOffices,
   townSeats,
   type TermRow,
+  officeById,
+  allOffices,
 } from "../core2/modules/offices";
 import {
   floorCountOf,
@@ -30,6 +32,8 @@ import {
 import {
   keyPeopleOf,
   RECORD_MODULE_ID,
+  VOTE_CAST,
+  voteById,
   type VoteRecordRow,
 } from "../core2/modules/people";
 import type { ContestRow } from "../core2/modules/elections";
@@ -40,12 +44,15 @@ import { capitolPlaceFor } from "./backdrop-places";
 import { calendarItems } from "./calendar";
 import { facePlace, holderFace, homeStateOf } from "./government";
 import { policyNames } from "./words";
+import { historyOf, PAST_BILL_VOTED } from "../core2/past-module";
 import { chamberChanges } from "./states";
 import {
   headsExecutive,
   headsLocalExecutive,
   nationalExecutive,
 } from "../core2/offices-executives";
+import { allBills, billById } from "../core2/modules/bodies-reads";
+import { allContests } from "../core2/modules/elections";
 
 const LOCAL_LEVELS = new Set(["city", "township", "county"]);
 /** A town's own government before the county's. */
@@ -106,7 +113,7 @@ function roomPlace(office: Office, usps: string | null): string {
     ? capitolPlaceFor(usps)
     : office.level === "federal"
       ? CONGRESS_KINDS.has(office.kind)
-        ? "state-capitol-dome"
+        ? "us-capitol-exterior"
         : "oval-office-standard"
       : office.kind === "governor"
         ? "governor-office"
@@ -131,10 +138,7 @@ function roomPlace(office: Office, usps: string | null): string {
 export function officeRoom(core: CoreState, officeId: string): string | null {
   const api = coreAPI(core);
   if (!api.state.modules.has(OFFICES_MODULE_ID)) return null;
-  const office = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("offices")
-    .get(officeId) as unknown as
+  const office = officeById(api, officeId) as unknown as
     (Office & { jurisdiction?: string }) | undefined;
   if (!office) return null;
   const state = /^US-([A-Z]{2})/.exec(office.jurisdiction ?? "")?.[1] ?? null;
@@ -156,10 +160,7 @@ export function governmentRoom(
   const api = coreAPI(core);
   if (!api.state.modules.has(OFFICES_MODULE_ID)) return null;
   const body = (
-    api
-      .moduleState(OFFICES_MODULE_ID)
-      .table("offices")
-      .rows() as unknown as (Office & { jurisdiction?: string })[]
+    allOffices(api) as unknown as (Office & { jurisdiction?: string })[]
   )
     .filter(
       (office) =>
@@ -213,37 +214,72 @@ function partiesOf(members: readonly { party: string | null }[]) {
  */
 export function recentVotesOf(api: Api, officeId: string) {
   if (!api.state.modules.has(RECORD_MODULE_ID)) return [];
-  const rows = api
-    .moduleState(RECORD_MODULE_ID)
-    .table("votes")
-    .rows() as unknown as VoteRecordRow[];
+  const core = api.state as CoreState;
+  // The body's votes, as the one history reader tells them: those before day
+  // one, then those in play, each in the order the record keeps them (a read
+  // of one source keeps its order, so two bills voted the same day stay in
+  // the order they were taken up).
   const measures = new Map<string, VoteRecordRow[]>();
-  for (const row of rows)
-    if (row.body === officeId)
-      measures.set(row.billId, [...(measures.get(row.billId) ?? []), row]);
-  const bills = api.state.modules.has(LEGISLATURE_MODULE_ID)
-    ? api.moduleState(LEGISLATURE_MODULE_ID).table("bills")
-    : null;
+  for (const from of ["past", "played"] as const)
+    for (const event of historyOf(
+      core,
+      { nation: true },
+      { kinds: [VOTE_CAST], about: officeId, from },
+    )) {
+      const row = voteById(api, event.id);
+      if (row?.body === officeId)
+        measures.set(row.billId, [...(measures.get(row.billId) ?? []), row]);
+    }
+  // Last term's bills, with the whole roll call the world kept: a body whose
+  // members all took their seats since has them here and no member rows.
+  const kept = new Map(
+    historyOf(
+      core,
+      { nation: true },
+      { kinds: [PAST_BILL_VOTED], about: officeId, from: "past" },
+    )
+      .filter((event) => event.facts?.officeId === officeId)
+      .map((event) => [
+        event.facts!.billId!,
+        {
+          question: event.facts!.question!,
+          date: event.date as string,
+          passed: event.facts!.passed === "true",
+          yes: Number(event.facts!.yes),
+          no: Number(event.facts!.no),
+        },
+      ]),
+  );
+  for (const id of kept.keys()) if (!measures.has(id)) measures.set(id, []);
+  const hasBills = api.state.modules.has(LEGISLATURE_MODULE_ID);
   const names = policyNames();
   return [...measures]
     .map(([billId, all]) => {
+      const past = kept.get(billId);
       // A bill with several sections leaves a record per question; the date
       // and the past count read the first question's, one row per voter.
-      const question = all[0]!.stance.question;
+      const question = past?.question ?? all[0]!.stance.question;
       const votes = all.filter((v) => v.stance.question === question);
-      const date = votes.reduce((d, v) => (v.date > d ? v.date : d), "");
-      const bill = bills?.get(billId) as unknown as BillRow | undefined;
+      const date =
+        past?.date ?? votes.reduce((d, v) => (v.date > d ? v.date : d), "");
+      const bill = (hasBills ? billById(api, billId) : undefined) as unknown as
+        BillRow | undefined;
       // This term's bill: the floor's own count, and whether the body
       // carried it, as the floor decided (a tie broken against it or a
       // cloture shortfall fails a bill more voted for).
       const counted = bill ? floorCountOf(api, billId, officeId) : null;
-      // A past measure: voters split by the sign of their stance on the
+      // A past measure: the roll call the world kept, the seats' earlier
+      // holders counted with the members.
+      const passed = counted
+        ? counted.carried
+        : past
+          ? past.passed
+          : votes.some((v) => v.passed === true);
+      // A measure with no kept roll call (a past measure from a world saved
+      // before it was kept): voters split by the sign of their stance on the
       // measure's question; the side that carried a passed measure is its yes.
       const plus = votes.filter((v) => v.stance.position > 0).length;
       const minus = votes.length - plus;
-      const passed = counted
-        ? counted.carried
-        : votes.some((v) => v.passed === true);
       const larger = Math.max(plus, minus);
       const smaller = Math.min(plus, minus);
       return {
@@ -256,8 +292,14 @@ export function recentVotesOf(api: Api, officeId: string) {
           ? (billTitleOf(bill)?.title ?? null)
           : (names[question] ?? null),
         passed,
-        yes: counted ? counted.yes : passed ? larger : smaller,
-        no: counted ? counted.no : passed ? smaller : larger,
+        yes: counted
+          ? counted.yes
+          : past
+            ? past.yes
+            : passed
+              ? larger
+              : smaller,
+        no: counted ? counted.no : past ? past.no : passed ? smaller : larger,
       };
     })
     .filter((m) => m.title)
@@ -286,10 +328,7 @@ function comingUpFor(
   const meeting = office.seats > 1 ? upcomingMeeting(api, office.id) : null;
   if (meeting) items.push({ date: meeting.date, kind: "meeting", title: null });
   if (api.state.modules.has(LEGISLATURE_MODULE_ID))
-    for (const bill of api
-      .moduleState(LEGISLATURE_MODULE_ID)
-      .table("bills")
-      .rows() as unknown as BillRow[]) {
+    for (const bill of allBills(api) as unknown as BillRow[]) {
       if (bill.bodyOfficeId !== office.id || bill.status !== "drafted")
         continue;
       const date = floorDateOf(api, bill.id) ?? meeting?.date ?? null;
@@ -319,12 +358,7 @@ function comingUpFor(
   // calendar's own lines (the English engine's words), for its contests.
   const contests = new Set(
     api.state.modules.has(ELECTIONS)
-      ? (
-          api
-            .moduleState(ELECTIONS)
-            .table("contests")
-            .rows() as unknown as ContestRow[]
-        )
+      ? (allContests(api) as unknown as ContestRow[])
           .filter((c) => c.officeId === office.id)
           .map((c) => c.id)
       : [],
@@ -383,12 +417,9 @@ export function governmentBodies(
   // state's members of Congress.
   const national =
     level === "federal"
-      ? (
-          api
-            .moduleState(OFFICES_MODULE_ID)
-            .table("offices")
-            .rows() as unknown as Office[]
-        ).filter((o) => nationalExecutive(o.kind))
+      ? (allOffices(api) as unknown as Office[]).filter((o) =>
+          nationalExecutive(o.kind),
+        )
       : [];
   const rows: SeatRow[] =
     level === "local"

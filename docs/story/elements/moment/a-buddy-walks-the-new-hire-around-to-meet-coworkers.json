@@ -1,0 +1,32 @@
+{
+  "id": "a-buddy-walks-the-new-hire-around-to-meet-coworkers",
+  "kind": "moment",
+  "summary": "A coworker assigned to the new hire walks them around and introduces them one at a time, starting with whoever sits nearest.",
+  "realLife": "Onboarding guides say a buddy introduces the new hire to coworkers, shows them the workspace and sets up a coffee or lunch in the first week so they are not alone.",
+  "sources": [
+    "https://hr.psu.edu/sites/hr/files/onboarding_buddy_manager_quick_guide.pdf",
+    "https://www.predictiveindex.com/learn/hire/lessons/make-onboarding-a-team-effort/",
+    "https://employmenthero.com/en-ca/resources/onboarding-buddy/"
+  ],
+  "fits": ["work-community", "journal"],
+  "slots": ["{the buddy}", "{the employer}"],
+  "gates": ["The player starts a job at an employer with coworkers."],
+  "weights": ["Employer size", "Buddy's friendliness"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A new job record on the employer's staff list; coworkers are filled in as the player meets them.",
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "No one is assigned and the player finds the desk alone.",
+      "pulledBy": "A small or busy employer.",
+      "writesBack": "A thin-first-week note."
+    },
+    {
+      "turn": "partial",
+      "what": "The buddy introduces two people and is then called away.",
+      "pulledBy": "A busy day.",
+      "writesBack": "Two new ties."
+    }
+  ]
+}
