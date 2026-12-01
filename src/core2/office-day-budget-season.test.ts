@@ -11,6 +11,7 @@ import { expect, it } from "vitest";
 import { drawPlace } from "../../scripts/core2-year/place";
 import { budgetLinePick, officeView } from "../bench/office";
 import { buildBenchWorld } from "../bench/world";
+import { campaignParameter } from "./campaign-data";
 import { gameStartDate } from "./game-start";
 import { addDays, makeIsoDate } from "./kernel/dates";
 import { advanceCore } from "./life";
@@ -23,6 +24,7 @@ import {
   budgetPriorities,
   budgetsOf,
   governments,
+  lineBeforeBill,
 } from "./modules/budgets";
 import {
   lineForPost,
@@ -170,7 +172,7 @@ it("the executive's budget act opens in its season and its changes are what the 
       `${where}: the screen no longer offers the sent budget`,
     ).toBeNull();
     expect(budgetPriorities(api, city.id)?.changes, where).toEqual({
-      [line]: 1_000_000,
+      [line]: sent,
     });
     const kept = officeActsOf(api, mayorId).filter(
       (r) => r.kind === "propose-budget",
@@ -556,27 +558,10 @@ it.each(ADVICE_PINS)(
 // drawn from all 56 on the seed until one does; the changed amount, not the
 // sent one, is then followed to the line the treasury pays.
 const AMEND_DRAWS = 14;
-/**
- * A council amends only where its members back the line change weakly, which
- * is rare (none in 14 places drawn on one random seed), so the case starts
- * from the place a measured run found amending: Ortley, South Dakota, where
- * the council cut the mayor's +1,000,000 to half. Places drawn from the seed
- * follow it if it ever stops amending.
- */
-const AMENDING = {
-  key: "4647660",
-  seed: "ad21e095df9375889ae526b13cc8d8a0c45d0d59ba33c7f0bd3bb98e12f86348",
-  name: "Ortley",
-  state: "US-SD",
-};
-
 it("as mayor, a budget the council amends is voted at the amended amount, and the amended line is what the treasury pays", () => {
   const tried: string[] = [];
   for (let draw = 0; draw < AMEND_DRAWS; draw += 1) {
-    const place =
-      draw === 0
-        ? AMENDING
-        : drawPlace(`${seed}:amend:${draw}`, "budget-season-amend");
+    const place = drawPlace(`${seed}:amend:${draw}`, "budget-season-amend");
     const where = `${place.name} (${place.key}), seed ${place.seed}`;
     const { core } = buildBenchWorld(place.seed, gameStartDate(), {
       twoLevel: true,
@@ -606,18 +591,34 @@ it("as mayor, a budget the council amends is voted at the amended amount, and th
       `${where}: the season opened on ${open}`,
     ).not.toBeNull();
     const spending = budgetsOf(api, city.id)[0]!.spendingMinor;
-    const line = Object.keys(spending).sort(
-      (a, b) => spending[b]! - spending[a]! || a.localeCompare(b),
-    )[0];
-    if (!line) {
-      tried.push(`${where}: the city budget has no lines`);
+    // The change the mayor sends: the line and direction the sitting council's own views, and their
+    // constituents', oppose most (the engine's reading of each member's stake on a line change,
+    // `budgetLineStakes`), at the size the engine counts as a full stance. The council's first vote on it
+    // can then fail and the negotiation amend it, in any drawn place and with no place named.
+    const fullStance = campaignParameter("budgetFullStanceShare");
+    let pick: { line: string; sent: number; stake: number } | undefined;
+    for (const candidate of Object.keys(spending).sort()) {
+      for (const sign of [1, -1]) {
+        const delta =
+          sign * Math.round((spending[candidate] ?? 0) * fullStance);
+        if (delta === 0) continue;
+        const stakes = budgetLineStakes(api, city.id, candidate, delta);
+        if (!stakes?.length) continue;
+        const stake = stakes.reduce((sum, m) => sum + m.stake, 0);
+        if (!pick || stake < pick.stake)
+          pick = { line: candidate, sent: delta, stake };
+      }
+    }
+    if (!pick) {
+      tried.push(`${where}: no body votes the city budget, or it has no lines`);
       continue;
     }
+    const { line, sent } = pick;
     // The player's route, as in the case above.
-    budgetLinePick(core, mayorId, line, 1_000_000);
+    budgetLinePick(core, mayorId, line, sent);
     officeActHandlers(officeHost)["propose-budget"]!(api, mayorId, {} as never);
     expect(budgetPriorities(api, city.id)?.changes, where).toEqual({
-      [line]: 1_000_000,
+      [line]: sent,
     });
     advanceCore(core, addDays(makeIsoDate(next), 1));
     const adopted = budgetsOf(api, city.id).find(
@@ -651,8 +652,11 @@ it("as mayor, a budget the council amends is voted at the amended amount, and th
       .get(hearing!.billId) as unknown as BillRow;
     expect(bill.sponsorId, where).toBe(mayorId);
     // The amended amount: what the vote reduced it to, which is not what was sent.
-    const amended = 1_000_000 / 2 ** halved.times;
-    expect(amended, where).toBeLessThan(1_000_000);
+    // Each round halves the change, rounded to a whole cent (the budget vote's negotiation).
+    let amended = sent;
+    for (let round = 0; round < halved.times; round += 1)
+      amended = Math.round(amended / 2);
+    expect(Math.abs(amended), where).toBeLessThan(Math.abs(sent));
     // The bill the council voted carries the amended amount, not the one sent
     // (the sent amount is the one the mayor's priorities held, asserted above).
     expect(
@@ -660,17 +664,11 @@ it("as mayor, a budget the council amends is voted at the amended amount, and th
         ?.value,
       `${where}: the bill carries the amended amount`,
     ).toBe(amended);
-    const previous = budgetsOf(api, city.id)
-      .filter((b) => b.id !== adopted!.id && b.startsOn < next)
-      .sort((x, y) => x.startsOn.localeCompare(y.startsOn))
-      .at(-1);
-    expect(
-      previous,
-      `${where}: the budget before ${adopted!.id}`,
-    ).toBeDefined();
+    // Against the line as it stood before this year's own bill, not last year's row: a line's base
+    // moves with the world from year to year, and only the bill's change is the council's.
     expect(
       (adopted!.spendingMinor[line] ?? 0) -
-        (previous!.spendingMinor[line] ?? 0),
+        lineBeforeBill(api, city, fiscalYear, line),
       `${where}: ${line} moved by the amended amount, ${adopted!.adoptedBy}`,
     ).toBe(amended);
     // The treasury pays the amended line: the first month under it owes the
@@ -699,7 +697,7 @@ it("as mayor, a budget the council amends is voted at the amended amount, and th
       ),
     );
     process.stdout.write(
-      `BUDGET AMENDED ${where}: mayor ${mayorId} sent ${line} +1000000 in hearing ${hearing!.id} on bill ${bill.id}; ${adopted!.id} (${adopted!.adoptedBy}) passed +${amended}; ${month!.id} owes ${month!.lines[line]!.dueMinor} on ${line}\n`,
+      `BUDGET AMENDED ${where}: mayor ${mayorId} sent ${line} ${sent} in hearing ${hearing!.id} on bill ${bill.id}; ${adopted!.id} (${adopted!.adoptedBy}) passed ${amended}; ${month!.id} owes ${month!.lines[line]!.dueMinor} on ${line}\n`,
     );
     return;
   }
