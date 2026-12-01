@@ -1,10 +1,12 @@
 // "What changed": each law that took effect while you played, and who in town
 // it reached, from the law-reach records. Read-only.
+import { historyOf } from "../core2/past";
 import { coreAPI } from "../core2/state";
 import { reachedBy } from "../core2/law-reach/host";
-import { LAWS_MODULE_ID } from "../core2/modules/laws";
+import { LAW_STATUTE, LAWS_MODULE_ID } from "../core2/modules/laws";
 import type { LawRowInput } from "../core2/laws-starting";
 import type { CoreState } from "../core2/types";
+import { allLawRows, lawRowById } from "../core2/modules/laws-reads";
 
 // Engineering page size for the names shown per law, not a model value.
 const NAMED = 4;
@@ -13,10 +15,7 @@ const NAMED = 4;
 function enactedAhead(core: CoreState) {
   if (!core.modules.has(LAWS_MODULE_ID)) return [];
   return (
-    coreAPI(core)
-      .moduleState(LAWS_MODULE_ID)
-      .table("laws")
-      .rows() as unknown as (LawRowInput & {
+    allLawRows(coreAPI(core)) as unknown as (LawRowInput & {
       terms?: { enactedBy?: string };
     })[]
   )
@@ -40,8 +39,35 @@ export function lawChanges(core: CoreState, personId: string) {
 
 function lawsTook(core: CoreState, personId: string) {
   const api = coreAPI(core);
-  return [...(core.logByKind.get("law-took-effect") ?? [])]
-    .map((id) => core.durableLog.get(id)!)
+  // A series' law rows as the laws engine's history tells them (`law.statute`),
+  // each opened by its id, read once a series.
+  const hasLaws = core.modules.has(LAWS_MODULE_ID);
+  const statutes = new Map<string, LawRowInput[]>();
+  const statutesOf = (series: string): LawRowInput[] => {
+    if (!hasLaws || !series) return [];
+    let rows = statutes.get(series);
+    if (!rows) {
+      rows = historyOf(
+        core,
+        { nation: true },
+        { kinds: [LAW_STATUTE], about: series },
+      )
+        .filter((event) => event.facts?.series === series)
+        .flatMap((event) => {
+          const law = lawRowById(api, event.facts?.lawId ?? "") as unknown as
+            LawRowInput | undefined;
+          return law ? [law] : [];
+        });
+      statutes.set(series, rows);
+    }
+    return rows;
+  };
+  return historyOf(
+    core,
+    { nation: true },
+    { kinds: ["law-took-effect"], from: "played" },
+  )
+    .map((event) => core.durableLog.get(event.id as never)!)
     .filter(Boolean)
     .reverse()
     .map((row) => {
@@ -60,20 +86,15 @@ function lawsTook(core: CoreState, personId: string) {
           what: row.what,
         };
       });
-      // An amount (a wage, a tax rate) shows what it was before.
-      const earlier = core.modules.has(LAWS_MODULE_ID)
-        ? (
-            coreAPI(core)
-              .moduleState(LAWS_MODULE_ID)
-              .table("laws")
-              .query("bySeries", [
-                facts.jurisdiction ?? null,
-                facts.series ?? null,
-              ]) as unknown as LawRowInput[]
-          )
-            .filter((law) => law.effectiveDate < row.date)
-            .sort((a, b) => b.effectiveDate.localeCompare(a.effectiveDate))[0]
-        : undefined;
+      // An amount (a wage, a tax rate) shows what it was before: the series'
+      // law in the same jurisdiction that governed from the latest day before.
+      const earlier = statutesOf(facts.series ?? "")
+        .filter(
+          (law) =>
+            law.jurisdiction === facts.jurisdiction &&
+            law.effectiveDate < row.date,
+        )
+        .sort((a, b) => b.effectiveDate.localeCompare(a.effectiveDate))[0];
       return {
         id: row.id,
         was: earlier ? String(earlier.value) : null,
