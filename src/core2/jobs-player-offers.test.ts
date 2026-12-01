@@ -140,7 +140,25 @@ describe("the player's job offers", { timeout: 900_000 }, () => {
       expect(
         (jobs.table("offers").get(offer.id) as unknown as JobOfferRow).status,
       ).toBe("accepted");
-      console.log(`player-job-offers: accepted ${offer.id} as ${job.id}`);
+      // The job the player takes is full time (owner, Nov 24: "it should be 40
+      // hours a week, 9 to 5"): the record says forty hours, Monday to Friday,
+      // nine to five, and the day's pay is the hour's pay times those hours.
+      const commitment = core.work.commitments.get(
+        `work-commitment:${job.id}`,
+      )!;
+      expect(job.hoursDaily * api.parameter("daysPerWeek")).toBeCloseTo(40, 6);
+      expect(commitment.expectedWeeklyMinutes).toBe(40 * 60);
+      expect(commitment.slots.length).toBe(5);
+      for (const slot of commitment.slots) {
+        expect(slot.startMinute).toBe(9 * 60);
+        expect(slot.minutes).toBe(8 * 60);
+      }
+      expect(job.wageDailyMinor).toBe(
+        Math.round(job.hourlyMinor! * job.hoursDaily),
+      );
+      console.log(
+        `player-job-offers: accepted ${offer.id} as ${job.id}: ${job.hoursDaily * api.parameter("daysPerWeek")} hours a week, ${job.wageDailyMinor} a day at ${job.hourlyMinor} an hour`,
+      );
       return;
     }
     throw new Error(

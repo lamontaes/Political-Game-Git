@@ -128,6 +128,7 @@ import type {
   OrganizationInput,
   PersonId,
   WorkCommitmentInput,
+  WorkScheduleSlot,
   Source,
 } from "../types";
 import type { WorkPayrollCalendarInput } from "../work-pay-period";
@@ -5216,6 +5217,32 @@ export function coworkersToMeet(
   return ids;
 }
 
+/**
+ * The full-time week of the job the player takes: Monday to Friday, nine to
+ * five (owner, Nov 24). Slots count from the anchor date, a week long.
+ */
+function playerWorkWeek(api: CoreAPI, anchor: string) {
+  const periodDays = api.parameter("daysPerWeek");
+  const slots: WorkScheduleSlot[] = [];
+  for (let offset = 0; offset < periodDays; offset += 1) {
+    const weekday = new Date(
+      `${addDays(makeIsoDate(anchor), offset)}T12:00:00Z`,
+    ).getUTCDay();
+    if (weekday >= 1 && weekday <= api.parameter("jobsPlayerWorkdaysPerWeek"))
+      slots.push({
+        offsetDays: offset,
+        startMinute: api.parameter("jobsPlayerWorkdayStartMinute"),
+        minutes: api.parameter("jobsPlayerWorkdayMinutes"),
+      });
+  }
+  return {
+    anchorDate: makeIsoDate(anchor),
+    periodDays,
+    slots,
+    weeklyMinutes: slots.reduce((sum, slot) => sum + slot.minutes, 0),
+  };
+}
+
 function hire(
   api: CoreAPI,
   position: PositionRow,
@@ -5260,6 +5287,13 @@ function hire(
     api,
     `Hired to ${position.id} at the business's own pay for the role.`,
   );
+  // The job the player takes is full time (owner, Nov 24: "it should be 40 hours a
+  // week, 9 to 5"): Monday to Friday, nine to five. The record carries it, so pay,
+  // the commitment and every screen read the one schedule; other people's jobs keep
+  // the hours their role's schedule gives.
+  const playerWeek = controlled(c, person.id)
+    ? playerWorkWeek(api, templateCommitment.anchorDate)
+    : undefined;
   // The job states the week the schedule it copies runs (a counted template's
   // own row can state another), so the stated pay is what payroll pays.
   const templateHours =
@@ -5274,10 +5308,13 @@ function hire(
       { hours?: number } | undefined
   )?.hours;
   // (A counted template's schedule is the opening's, already the full week.)
-  const hoursDaily =
-    keptHours &&
-    template.hoursDaily > 0 &&
-    Math.abs(templateHours - template.hoursDaily) < 1e-9
+  const hoursDaily = playerWeek
+    ? playerWeek.weeklyMinutes /
+      api.parameter("minutesPerHour") /
+      api.parameter("daysPerWeek")
+    : keptHours &&
+        template.hoursDaily > 0 &&
+        Math.abs(templateHours - template.hoursDaily) < 1e-9
       ? keptHours
       : templateHours;
   const job: JobInput = {
@@ -5316,6 +5353,14 @@ function hire(
       personId: person.id,
       payrollCalendarId: newCalendar.id,
       startsAt,
+      ...(playerWeek
+        ? {
+            anchorDate: playerWeek.anchorDate,
+            periodDays: playerWeek.periodDays,
+            slots: playerWeek.slots,
+            expectedWeeklyMinutes: playerWeek.weeklyMinutes,
+          }
+        : {}),
       heldSince: undefined,
       endsAt: undefined,
       hourlyMinor: pay,
