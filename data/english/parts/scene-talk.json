@@ -91209,10 +91209,7 @@
         "move": "narrate",
         "key": "colleague-word"
       },
-      "elements": [
-        "pattern-b7-08-send-it-to-study",
-        "the-study-chair-names-the-topic-and-the-members-after-the-vote-sends-it-to-study"
-      ]
+      "elements": ["pattern-b7-08-send-it-to-study"]
     },
     {
       "key": "scene-talk.narrate-narrate.the-sent-to-study-and-finds-you-the-morning-after",
@@ -91263,10 +91260,7 @@
       "tag": {
         "move": "narrate",
         "key": "colleague-word"
-      },
-      "elements": [
-        "the-study-chair-names-the-topic-and-the-members-after-the-vote-sends-it-to-study"
-      ]
+      }
     },
     {
       "key": "scene-talk.reply-agree.a-study-is-fair-i-d-rather-got-a-real-look-first",
@@ -91343,10 +91337,7 @@
       "tag": {
         "move": "ask",
         "key": "colleague-word"
-      },
-      "elements": [
-        "the-study-chair-names-the-topic-and-the-members-after-the-vote-sends-it-to-study"
-      ]
+      }
     }
   ]
 }
