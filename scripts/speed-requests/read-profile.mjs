@@ -31,7 +31,8 @@ profile.samples.forEach((id, i) =>
 const label = (node) => {
   const f = node.callFrame;
   const where = f.url.replace(/^file:\/\/.*\/Political-Game-Git\//, "");
-  return `${f.functionName || "(anonymous)"}  ${where}:${f.lineNumber + 1}`;
+  // tsx hands V8 one long line per file, so a line number would only say 1: find the line by the function name.
+  return `${f.functionName || "(anonymous)"}  ${where}`;
 };
 const selfBy = new Map();
 const inclusiveBy = new Map();

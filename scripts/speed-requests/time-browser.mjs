@@ -26,7 +26,12 @@ if (!save || !out) throw new Error("Usage: --save <id> --out <file>");
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const settleMs = 400;
 
-const browser = await chromium.launch();
+// The cloud container keeps its own Chromium; the repo pins another Playwright build.
+const browser = await chromium.launch(
+  process.env.BENCH_BROWSER
+    ? { executablePath: process.env.BENCH_BROWSER }
+    : {},
+);
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 page.setDefaultTimeout(180_000);
 const errors = [];
