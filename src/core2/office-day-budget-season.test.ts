@@ -190,19 +190,26 @@ it("the executive's budget act opens in its season and its changes are what the 
     ).toEqual([`priorities:${city.id}`]);
     // Sent: the act is not offered again this season.
     expect(budgetProposalDue(api, officeHost, mayorId), where).toBeNull();
-    // What each line fell short at the last close before the year starts:
-    // the first month under the new budget pays it on top of its twelfth.
-    advanceCore(core, addDays(makeIsoDate(next), -1));
-    // The council votes the budget at the year's start with the executive's changes in its bill.
-    advanceCore(core, addDays(makeIsoDate(next), 1));
-    // What the treasury still owed on each line when the vote was done: the month that closed under the
-    // old budget on the year's first day added to it, so the first month under the new one carries this, not
-    // what was owed when the season opened.
-    const arrearsBefore =
-      (
+    // What each line had fallen short as each day began: the first month under the new budget pays what the
+    // line owed when its own close day began on top of its twelfth, and that day is the vote's day in a place
+    // whose year starts with a close and a month later in another, so it is read from the day, not guessed.
+    const arrearsNow = () => ({
+      ...((
         api.moduleState(BUDGETS_MODULE_ID).table("arrears").get(city.id) as
           { lines: Record<string, number> } | undefined
-      )?.lines ?? {};
+      )?.lines ?? {}),
+    });
+    const began = new Map<string, Record<string, number>>();
+    const advanceDaily = (through: string) => {
+      while (core.date < through) {
+        const day = addDays(makeIsoDate(core.date), 1);
+        began.set(day, arrearsNow());
+        advanceCore(core, day);
+      }
+    };
+    advanceDaily(addDays(makeIsoDate(next), -1));
+    // The council votes the budget at the year's start with the executive's changes in its bill.
+    advanceDaily(addDays(makeIsoDate(next), 1));
     // The budget bill the council voted carries the executive's line change, sponsored by the executive.
     const bill = (
       api
@@ -260,16 +267,16 @@ it("the executive's budget act opens in its season and its changes are what the 
     expect(adopted, `${where}: the ${fiscalYear} budget adopted`).toBeDefined();
     // The treasury reads the passed budget when it pays: the first month
     // closed under it pays the line's twelfth plus what it fell short before.
-    const owedBefore = arrearsBefore[line] ?? 0;
     const paidUnder = () =>
       treasuryMonthsOf(api, city.id).find((m) => m.budgetId === adopted!.id);
     for (let day = 0; day < 45 && !paidUnder(); day += 1)
-      advanceCore(core, addDays(makeIsoDate(core.date), 1));
+      advanceDaily(addDays(makeIsoDate(core.date), 1));
     const month = paidUnder();
     expect(
       month,
       `${where}: a treasury month under ${adopted!.id}`,
     ).toBeDefined();
+    const owedBefore = began.get(month!.date)?.[line] ?? 0;
     const paidLine = month!.lines[line]!;
     // The change the council passed on the line is what moved it: the line
     // in force is last year's plus the passed change, and the month below
