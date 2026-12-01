@@ -37,19 +37,19 @@ import {
 
 // Screens read a full person's circumstances through the views engine.
 export { fullLifeStake };
-import { stableHash, pairKey } from "../kernel/ids";
-import { livedQuestion } from "../outcome-news";
+import { stableHash } from "../kernel/ids";
+import { livedQuestion } from "./press";
 import { addDays, ageOnDate, daysBetween, makeIsoDate } from "../kernel/dates";
 import { PROFILE_FACT_KINDS, profileFor } from "../opening-profile";
 import {
   groupStance,
   personLean,
-  personStance,
   popularity,
   STANCE_LOADINGS,
   type StanceProfile,
-} from "../campaign-views";
-import { currentCloseness } from "../closeness";
+} from "./campaigns";
+import { personStance } from "./elections";
+import { feelingBetween } from "../closeness";
 import viewsJson from "../data/views/views.json" with { type: "json" };
 import drivesJson from "../data/drives.json" with { type: "json" };
 import type {
@@ -67,15 +67,18 @@ import {
 } from "../trait-decisions";
 import { keepsWhy } from "../why-kept";
 import { placeStateKey } from "../place-map";
-import { registerStanceListener, stanceMoved } from "../stance-listeners";
+import { stanceMoved } from "../stance-listeners";
 import { VIEWS_KEYS, type CellKey } from "../views-keys";
-import { PAST_WORK_SPELL, pastWorkOf } from "../past-module";
+import { PAST_WORK_SPELL } from "../past-module";
+import { historyOf } from "../past";
 import {
   countedGroupStance,
   countedStancesOfHousehold,
   liveCountedCrime,
   type CountedCrimeTally,
 } from "../counted-news-views";
+import { VIEWS_MODULE_ID } from "./views-constants";
+export { VIEWS_MODULE_ID };
 
 export const VIEWS_DATA = viewsJson as {
   version: string;
@@ -89,8 +92,6 @@ const v = (key: string): number => {
     throw new Error(`Untagged views parameter: ${key}`);
   return row.value;
 };
-
-export const VIEWS_MODULE_ID = "views";
 const DRIVE_MOMENTS = new Set<string>(
   Object.entries(
     (drivesJson as { eventKinds: Record<string, string> }).eventKinds,
@@ -245,8 +246,27 @@ export function ageBand(age: number): string {
   return VIEWS_KEYS.ageBands[v("zero")]!;
 }
 
+/**
+ * One of a person's built facts (their education, their faith), through the
+ * one history reader. Someone still counted has none, and reads their profile.
+ */
+function builtFact(
+  core: CoreState,
+  personId: string,
+  kind: string,
+  key: string,
+): string | undefined {
+  // An education level or a faith group, as the fact was written.
+  return historyOf(
+    core,
+    { person: personId as PersonId },
+    { kinds: [kind], from: "built" },
+  )[0]?.facts?.[key] as string | undefined;
+}
+
 /** The CES cell a person's opening view is read from, and how it was chosen. */
 export function viewCell(
+  core: CoreState,
   person: PersonState,
   date: string,
   seed: string,
@@ -260,7 +280,7 @@ export function viewCell(
   // national lean, less what the place's mix of profiles at that age averages
   // (the state's, or the nation's where the survey has no state sample).
   const fact = (kind: string, key: string) =>
-    person.pastFacts?.find((row) => row.kind === kind)?.facts?.[key];
+    builtFact(core, person.id, kind, key);
   const profile = profileFor(person, seed, date);
   const educ =
     fact(PROFILE_FACT_KINDS.education, "level") ?? profile?.education;
@@ -345,7 +365,12 @@ export function countedEngagement(
       placeId: voter.placeId,
       traits: voter.traits,
     } as unknown as PersonState;
-    const { cell } = viewCell(person, api.state.startedAt, api.state.seed);
+    const { cell } = viewCell(
+      api.state as CoreState,
+      person,
+      api.state.startedAt,
+      api.state.seed,
+    );
     mean = cell.engagement ?? VIEWS_KEYS.national.engagement!;
     cache.set(key, mean);
   }
@@ -354,13 +379,13 @@ export function countedEngagement(
 
 /** A person's faith and degree against the average of their age band in their state, from their profile. */
 function profileFromAverage(
-  person: Pick<PersonState, "id" | "householdId" | "birthDate" | "placeId"> &
-    Partial<Pick<PersonState, "pastFacts">>,
+  core: CoreState,
+  person: Pick<PersonState, "id" | "householdId" | "birthDate" | "placeId">,
   date: string,
   seed: string,
 ): StanceProfile {
   const fact = (kind: string, key: string) =>
-    person.pastFacts?.find((row) => row.kind === kind)?.facts?.[key];
+    builtFact(core, person.id, kind, key);
   const profile = profileFor(person, seed, date);
   const educ =
     fact(PROFILE_FACT_KINDS.education, "level") ?? profile?.education;
@@ -392,11 +417,12 @@ function profileFromAverage(
  * key. A counted resident opens where they will when filled in.
  */
 function openingLean(
+  core: CoreState,
   person: PersonState,
   startedAt: string,
   seed: string,
 ): ReturnType<typeof viewCell> & { lean: number } {
-  const found = viewCell(person, startedAt, seed);
+  const found = viewCell(core, person, startedAt, seed);
   const share = v("householdShare");
   const z =
     share * normal(`${seed}:views:home:${person.householdId}`) +
@@ -432,6 +458,7 @@ export function countedLean(
   const kept = held.get(voter.id);
   if (kept !== undefined) return kept;
   const { lean } = openingLean(
+    api.state as CoreState,
     voter as unknown as PersonState,
     api.state.startedAt,
     api.state.seed,
@@ -450,6 +477,7 @@ export function viewOf(api: CoreAPI, personId: PersonId): PersonView | null {
   api.stopgap(VIEWS_DATA.stopgapId);
   const seed = api.state.seed;
   const { lean, cell, shares, basis } = openingLean(
+    api.state as CoreState,
     person,
     api.state.startedAt,
     seed,
@@ -472,7 +500,12 @@ export function viewOf(api: CoreAPI, personId: PersonId): PersonView | null {
     label,
     basis,
     formedAt: api.state.date,
-    ...profileFromAverage(person, api.state.startedAt, seed),
+    ...profileFromAverage(
+      api.state as CoreState,
+      person,
+      api.state.startedAt,
+      seed,
+    ),
   };
   table.put(view as unknown as { id: string });
   return view;
@@ -512,6 +545,7 @@ function leanAndEngagement(
   const held = api.state.people.has(person.id) ? viewOf(api, person.id) : null;
   if (held) return held;
   const { lean, cell } = openingLean(
+    api.state as CoreState,
     person,
     api.state.startedAt,
     api.state.seed,
@@ -528,8 +562,13 @@ function leanAndEngagement(
 
 /** The layoffs among a person's work spells before the start, oldest first, with the day each ended and the day they next started work. */
 function layoffsOf(api: CoreAPI, personId: PersonId) {
-  const spells = pastWorkOf(api.state, personId)
-    .filter((row) => row.kind === PAST_WORK_SPELL)
+  // The work spells of the simulated past, from the one history reader.
+  const spells = historyOf(
+    api.state as CoreState,
+    { person: personId },
+    { kinds: [PAST_WORK_SPELL], from: "past" },
+  )
+    .map((event) => ({ id: event.id, facts: event.facts ?? {} }))
     .sort((a, b) =>
       String(a.facts.startedAt).localeCompare(String(b.facts.startedAt)),
     );
@@ -571,7 +610,12 @@ export function pastViewShifts(
   const start = api.state.startedAt;
   const born = makeIsoDate(person.birthDate);
   const grown = v("pastFormativeAge");
-  const { lean } = openingLean(person, start, api.state.seed);
+  const { lean } = openingLean(
+    api.state as CoreState,
+    person,
+    start,
+    api.state.seed,
+  );
   const shifts: PastShift[] = [];
   for (const parent of parents) {
     const lost = layoffsOf(api, parent.id).find((row) => {
@@ -677,7 +721,8 @@ function direction(desiredChange: string): number {
 /**
  * A speaker's standing with a listener on a question, 0 to 1: how near their
  * views are (people trust those who think as they do), how close the two are
- * today, whether they share a party (half for anyone not tied to one), and
+ * today (less any grudge the listener holds, and never below none), whether
+ * they share a party (half for anyone not tied to one), and
  * how the speaker has voted on the question before (half with no record).
  * Each part slides; the weights are the views table's.
  */
@@ -739,12 +784,13 @@ export function standingWith(
       withTerm ? trust : nearTrust,
     );
   }
-  const tie =
-    groupCloseness === undefined
-      ? api.state.relationships.get(pairKey(listener.id, speakerId))
-      : undefined;
+  // How the listener feels about the speaker: the one read (the tie row, the
+  // hours other engines register for two people with no tie row, such as
+  // members who sit together, less the listener's grudge), floored at none so
+  // the term stays 0 to 1 inside its fitted weight.
   const closeness =
-    groupCloseness ?? (tie ? currentCloseness(api.state, tie) : v("zero"));
+    groupCloseness ??
+    Math.max(v("zero"), feelingBetween(api.state, listener.id, speakerId));
   const partyOf = (id: string) =>
     api.state.modules.has(PARTIES_STORE)
       ? ((
@@ -1001,7 +1047,12 @@ export function countedStanceProfile(
   if (!kept) {
     const id = voter.id;
     kept = {
-      ...profileFromAverage(voter, api.state.startedAt, api.state.seed),
+      ...profileFromAverage(
+        api.state as CoreState,
+        voter,
+        api.state.startedAt,
+        api.state.seed,
+      ),
       seed: api.state.seed,
       // What their group has heard or lived since, read as a full person's
       // own stance is in `viewOn` (src/core2/counted-news-views.ts).
@@ -1083,9 +1134,9 @@ export function agreementWith(
   return Math.max(-v("one"), Math.min(v("one"), sum / platform.length));
 }
 
-// Engines that act on the day a stance moves register in a file of their own
-// (../stance-listeners), so registering while they load never waits on this one.
-export { registerStanceListener, VIEWS_KEYS };
+// Engines that act on the day a stance moves carry the listener on their module
+// (`stanceListener`); `stanceMoved` (../stance-listeners) tells each installed one.
+export { VIEWS_KEYS };
 
 export function stancesOf(api: CoreAPI, personId: PersonId): Stance[] {
   return stancesTable(api).query("byPerson", [personId]) as unknown as Stance[];

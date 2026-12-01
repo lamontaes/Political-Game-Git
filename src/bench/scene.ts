@@ -1,4 +1,6 @@
-import { servingTermsOf } from "../core2/modules/offices";
+import { historyOf } from "../core2/past";
+import { officeById, servingTermsOf, termById } from "../core2/modules/offices";
+import { roleWord } from "./card";
 import { hash as fnv, readRecipe } from "./appearance";
 import { ageOnDate } from "../core2/kernel/dates";
 import manifest from "../../art/backdrops/manifest.json" with { type: "json" };
@@ -9,7 +11,7 @@ import {
 } from "./backdrop-places";
 import { backdropStaging } from "./staging";
 import { isOnShift } from "./shift";
-import type { CoreState, PersonState } from "../core2/types";
+import type { CoreState, PersonId, PersonState } from "../core2/types";
 import { coreAPI, fillInPerson } from "../core2/state";
 import { residentsRuntime } from "../core2/modules/residents";
 import { HOUSING_MODULE_ID, dwellingKind } from "../core2/modules/housing";
@@ -110,13 +112,12 @@ const OFFICE_WORK = scenePlaces.officeWorkplaces as unknown as Record<
 
 /** The kinds of office a person is serving in now. */
 function servingOfficeKinds(core: CoreState, personId: string): string[] {
-  const state = core.modules.has(OFFICES)
-    ? coreAPI(core).moduleState(OFFICES)
-    : null;
-  return servingTermsOf(coreAPI(core), personId).map(
+  const api = coreAPI(core);
+  const known = core.modules.has(OFFICES);
+  return servingTermsOf(api, personId).map(
     (term) =>
       (
-        state?.table("offices").get(term.officeId) as
+        (known ? officeById(api, term.officeId) : undefined) as
           { kind?: string } | undefined
       )?.kind ?? "",
   );
@@ -454,9 +455,13 @@ function doing(
 ): { actionId: string; targetId?: string } | undefined {
   if (packet?.kind === "choice" && packet.choiceKind === "committed")
     return { actionId: "work-shift" };
-  const ids = [...(core.logByPerson.get(personId) ?? [])];
+  const ids = historyOf(
+    core,
+    { person: personId as PersonId },
+    { kinds: ["person.acted"], from: "played" },
+  ).map((event) => event.id);
   for (let i = ids.length - 1; i >= 0; i--) {
-    const row = core.durableLog.get(ids[i]!) as
+    const row = core.durableLog.get(ids[i]! as never) as
       | {
           kind: string;
           date: string;
@@ -687,7 +692,7 @@ export function looksOf(core: CoreState, id: string): Looks | null {
       ...(look ? { look } : {}),
     };
   }
-  const term = coreAPI(core).moduleState(OFFICES).table("terms").get(id) as
+  const term = termById(coreAPI(core), id) as
     | {
         identity?: { birthDate: string; gender: string };
       }
@@ -709,7 +714,7 @@ const PLATED = new Set(
   plates().map((plate) => placeOfBackdrop(plate.backdrop)),
 );
 
-/** How many people the who's-here strip names before it counts the rest (data/whole-figures.json). */
+/** How many people the who's-here strip names before it counts the rest (src/bench/data/whole-figures.json). */
 const HERE_SHOWN = figureRules.here.shown;
 /** The reasons that put someone first in the strip: the scene is about them. */
 const FRONT: ReadonlySet<StageReason> = new Set(["act", "moment", "clerk"]);
@@ -746,8 +751,19 @@ export function peopleHere(
     if (!reason || reason === "you" || seen.has(id)) return [];
     seen.add(id);
     const face = faceOf(core, id, place, formal);
+    // Under their name: the office the scene names them by, else their tie to the
+    // viewer or the office they serve in now (mock C).
+    const under = role ?? roleWord(core, viewer ?? "", id);
     return face
-      ? [{ personId: id, name, reason, face, ...(role ? { role } : {}) }]
+      ? [
+          {
+            personId: id,
+            name,
+            reason,
+            face,
+            ...(under ? { role: under } : {}),
+          },
+        ]
       : [];
   });
   // First whoever speaks and whoever the scene is about, then the people the
