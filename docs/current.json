@@ -2210,6 +2210,24 @@
       "now": "src/core2/person-invented-age.ts",
       "when": "2026-11-27",
       "why": "How an invented person gets an age is the people engine's; the Lawmaking scope correction sends it there."
+    },
+    {
+      "old": "src/director/tooling/director-report.ts",
+      "now": "scripts/director/tooling/director-report.ts",
+      "when": "2026-11-27",
+      "why": "Core item 2 (core audit K9): the workshop is out of the game's source; scripts/core/move-workshop.ts made the move."
+    },
+    {
+      "old": "src/director/tooling/director-year.ts",
+      "now": "scripts/director/tooling/director-year.ts",
+      "when": "2026-11-27",
+      "why": "Core item 2 (core audit K9): the workshop is out of the game's source; scripts/core/move-workshop.ts made the move."
+    },
+    {
+      "old": "tests/src/core2/world-races-no-district.test.ts",
+      "now": "tests/src/core2/world-races.test.ts and world-races-fold.test.ts: they run the world races' count of every seat a town does not cover at the coarser level in every drawn world; no town in the states, D.C. or Puerto Rico sits in no district any more (the district files place every one)",
+      "when": "2026-11-28",
+      "why": "The test drew a town placed in no district of either chamber; none exists, so it could not stage its case (Green main, World's vote)."
     }
   ]
 }

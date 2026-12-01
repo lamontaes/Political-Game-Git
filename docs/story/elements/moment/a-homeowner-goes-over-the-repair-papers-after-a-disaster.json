@@ -1,0 +1,31 @@
+{
+  "id": "a-homeowner-goes-over-the-repair-papers-after-a-disaster",
+  "kind": "moment",
+  "summary": "After a disaster damages a home, the owner goes over the repair estimates, insurance letters and aid decisions again and again, looking for a way to cover the cost.",
+  "realLife": "FEMA tells applicants to read the decision letter from beginning to end and gather repair receipts, estimates and insurance letters for an appeal within sixty days, and state emergency offices publish tips for the same.",
+  "sources": [
+    "https://fema.gov/assistance/individual/after-applying/appeals",
+    "https://www.tn.gov/tema/news/2021/5/26/fact-sheet-03---7-tips-to-appeal-a-fema-decision.html"
+  ],
+  "fits": ["home", "journal", "office"],
+  "slots": ["{the home}", "{the disaster}"],
+  "gates": ["A home has damage from a disaster and a repair cost on record."],
+  "weights": ["Repair cost", "Insurance cover", "Aid decision"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A home damage record with a repair bill and an aid decision; the scene reads the open balance.",
+  "turns": [
+    {
+      "turn": "opposite",
+      "what": "Insurance and aid cover the repair and the papers are filed away.",
+      "pulledBy": "Full insurance cover.",
+      "writesBack": "A paid-in-full entry."
+    },
+    {
+      "turn": "another-way",
+      "what": "The aid is denied and the owner files an appeal.",
+      "pulledBy": "An ineligible finding.",
+      "writesBack": "An appeal on the record and a call to the player."
+    }
+  ]
+}

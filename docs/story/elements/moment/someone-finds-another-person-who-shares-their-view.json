@@ -1,0 +1,37 @@
+{
+  "id": "someone-finds-another-person-who-shares-their-view",
+  "kind": "moment",
+  "summary": "A person who expected to be alone with their view on {item} finds someone who shares it and lets out a breath.",
+  "realLife": "Pew found that about 65% of Americans who think their political opponents do not share their other values find talking politics with those who disagree stressful, versus about 53% of those who think opponents do. A shared view lowers the cost of saying it out loud.",
+  "sources": [
+    "https://www.pewresearch.org/short-reads/2021/11/23/republicans-and-democrats-alike-say-its-stressful-to-talk-politics-with-people-who-disagree/"
+  ],
+  "fits": ["campaign", "home", "journal", "work-community"],
+  "slots": ["{person}", "{item}", "{reason-for}", "{reason-against}"],
+  "gates": [
+    "Two people with stands on the same item on record.",
+    "The speaker has felt alone with the view."
+  ],
+  "weights": [
+    "How many nearby people disagree",
+    "How careful the speaker is",
+    "The tie between them"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "Each person's stand with its reason on record and the count of people near them who share it carry it; the speaker is relieved when the listener's stand matches.",
+  "turns": [
+    {
+      "turn": "relief-and-warmth",
+      "what": "The speaker says they were relieved and keeps talking.",
+      "pulledBy": "Stands match and few around them agree.",
+      "writesBack": "A shared-stand note and a warmer tie."
+    },
+    {
+      "turn": "stays-careful",
+      "what": "The speaker is polite but does not open up.",
+      "pulledBy": "Their guard is up from past quarrels.",
+      "writesBack": "No change; the stand stays unsaid."
+    }
+  ]
+}
