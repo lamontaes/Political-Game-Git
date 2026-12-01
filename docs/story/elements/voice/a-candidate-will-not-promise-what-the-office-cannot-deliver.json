@@ -1,0 +1,36 @@
+{
+  "id": "a-candidate-will-not-promise-what-the-office-cannot-deliver",
+  "kind": "voice",
+  "summary": "A candidate tells a hall they cannot promise a result on the issue but will not pretend it is not there.",
+  "realLife": "Editorials and columns urge voters to check promises against the office's actual powers and urge candidates to promise only what they can keep. A University of Illinois study found lawmakers who keep promises do better at the next election.",
+  "sources": [
+    "https://www.courierherald.com/?p=28644",
+    "https://news.illinois.edu/do-a-candidates-promises-match-their-deeds-when-elected/",
+    "https://www.abbynews.com/opinion/editorial-dont-over-promise-1745993"
+  ],
+  "fits": ["campaign", "speeches"],
+  "slots": ["{issue}", "{place}"],
+  "gates": ["A resident asks about an issue the office may not control."],
+  "weights": [
+    "The office's real powers",
+    "Candidate's honesty trait",
+    "Audience mood"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "The office's powers, the candidate's honesty trait and a promise record carry it.",
+  "turns": [
+    {
+      "turn": "tells-it-straight",
+      "what": "The candidate says what they can and cannot do.",
+      "pulledBy": "Honesty and a clear sense of the office.",
+      "writesBack": "No broken promise on file and some trust earned."
+    },
+    {
+      "turn": "promises-anyway",
+      "what": "The candidate promises a result.",
+      "pulledBy": "A wish to please the room.",
+      "writesBack": "A promise record that may later be broken."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "a-neighbor-signs-so-a-name-can-be-on-the-ballot",
+  "kind": "moment",
+  "summary": "A resident signs a nominating petition so the candidate can appear on the ballot, without promising a vote.",
+  "realLife": "Election offices describe a signature as authorizing the candidate to appear on the ballot, and a court summary says signers are saying only that they want the name on the ballot.",
+  "sources": [
+    "https://portal.ct.gov/-/media/SOTS/ElectionServices/Nominating_Petitions_Info/2020/Frequently_asked_questions_nominating_petition.pdf?la=en",
+    "https://ballot-access.org/?p=3886"
+  ],
+  "fits": ["campaign"],
+  "slots": ["{signer}", "{candidate}", "{office}", "{place}"],
+  "gates": [
+    "A petition is open for the office.",
+    "The signer is a registered voter in the district."
+  ],
+  "weights": [
+    "Whether the signer knows the candidate",
+    "Whether the signer already signed for another",
+    "Time the circulator has"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A petition sheet, a circulator's visit and the clerk's check of signers against the voter roll carry it.",
+  "turns": [
+    {
+      "turn": "signs-on-the-spot",
+      "what": "The resident signs and goes back to what they were doing.",
+      "pulledBy": "A circulator at the door and a belief that voters should have a choice.",
+      "writesBack": "A signature line on the sheet."
+    },
+    {
+      "turn": "reads-first",
+      "what": "The resident asks who the candidate is before signing.",
+      "pulledBy": "Little knowledge of the candidate.",
+      "writesBack": "A short talk and a signature or a pass."
+    }
+  ]
+}
