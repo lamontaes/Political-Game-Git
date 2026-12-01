@@ -445,7 +445,9 @@ it("the executive's budget act opens in its season and its changes are what the 
     expect(person!.gained, `${where}: ${person!.receiptId}`).toBeGreaterThan(0);
     // The rest of the year: the amended line stays in force and every month
     // under it pays the firm its purchases.
-    advanceCore(core, addDays(gameStartDate(), 365));
+    // To the last day of the adopted budget's year, whenever in the calendar that year starts.
+    const yearEnd = addDays(makeIsoDate(next), 364);
+    if (core.date < yearEnd) advanceCore(core, yearEnd);
     const under = treasuryMonthsOf(api, city.id).filter(
       (m) => m.budgetId === adopted!.id,
     );
