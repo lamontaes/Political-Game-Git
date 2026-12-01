@@ -38,7 +38,6 @@ export function openingsView(core: CoreState, personId: string) {
         // follows an application offers the same pay (owner's ruling, R16:
         // "Listings show actual pay and hours").
         hourlyMinor: hirePay(coreAPI(core), row, personId),
-        hoursDaily: core.jobs.get(row.templateJobId)?.hoursDaily ?? null,
         applied: hasApplied(api, row.id),
       })),
   };
