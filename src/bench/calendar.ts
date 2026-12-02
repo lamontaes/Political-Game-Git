@@ -21,6 +21,7 @@ import {
   filingOfficeFor,
   LOCAL_LEVELS,
   playerFilingBar,
+  playerRaceReachable,
   standing,
   type ContestRow,
   type FilingRow,
@@ -179,6 +180,14 @@ export function calendarItems(
           election: contest.electionDate,
         }[kind];
         if (!inWindow(date)) continue;
+        // The player's own calendar tells them "you can start filing" only for a race the
+        // elections engine says they could run in (one who-can-run rule); an election day is public.
+        if (
+          (kind === "filing-opens" || kind === "filing-deadline") &&
+          personId === core.playerId &&
+          !playerRaceReachable(api, contest.id)
+        )
+          continue;
         const own = filed.has(contest.id);
         // The player's own race stands alone; other seats of one office share a line.
         const key = own
