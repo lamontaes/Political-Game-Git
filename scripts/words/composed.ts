@@ -221,7 +221,11 @@ export function fewestReplies(node: Json | null | undefined): number {
 export async function playLife(
   draw: Draw,
   days: number,
-  options: { road?: boolean; force?: boolean } = {},
+  options: {
+    road?: boolean;
+    force?: boolean;
+    yesTo?: readonly string[];
+  } = {},
 ): Promise<PlayedLife> {
   const life = (await ask(
     "POST",
@@ -238,6 +242,13 @@ export async function playLife(
   let askedBy: string | undefined;
   /** The reply played at a turn: by turn, but on the road the first ask to run is taken up. */
   const replyOn = (replies: Json[], turn: number, purpose: string) => {
+    // A purpose the run says yes to (`--yes-to`): its first agreeing reply.
+    if (options.yesTo?.includes(purpose)) {
+      const yes = replies.findIndex((reply) =>
+        /agree|accept/.test(String(reply.line.move)),
+      );
+      if (yes >= 0) return yes;
+    }
     if (options.road && purpose === "ask-to-run" && !askedBy) {
       const yes = replies.findIndex((reply) =>
         /agree/.test(String(reply.line.move)),
@@ -1146,6 +1157,7 @@ function args(argv: readonly string[]) {
   let check = false;
   let road = false;
   let force = false;
+  const yesTo: string[] = [];
   let save: string | undefined;
   let from: string | undefined;
   let print: string | undefined;
@@ -1161,6 +1173,7 @@ function args(argv: readonly string[]) {
     else if (flag === "--check") check = true;
     else if (flag === "--road") road = true;
     else if (flag === "--force") force = true;
+    else if (flag === "--yes-to") yesTo.push(next());
     else if (flag === "--save") save = next();
     else if (flag === "--from") from = next();
     else if (flag === "--print") print = next();
@@ -1175,6 +1188,7 @@ function args(argv: readonly string[]) {
     check,
     road,
     force,
+    yesTo,
     save,
     from,
     print,
@@ -1237,6 +1251,7 @@ async function main() {
       (await playLife(draw, days, {
         road: options.road,
         force: options.force,
+        yesTo: options.yesTo,
       }));
     if (options.save && !saved.has(draw.seed)) {
       mkdirSync(options.save, { recursive: true });
