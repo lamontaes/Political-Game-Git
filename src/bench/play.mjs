@@ -5378,7 +5378,12 @@ const sheets = {
           setBy(d.level),
           [
             d.repeal ? w.repealed : lawText(law, d.value, d.unit),
-            fill(w.from, { date: dateWords(d.effectiveDate) }),
+            // The law in force already says its start date under "In force": said once.
+            ...(!d.replacedOn &&
+            law.levels.find((l) => l.level === d.level)?.row?.effectiveDate ===
+              d.effectiveDate
+              ? []
+              : [fill(w.from, { date: dateWords(d.effectiveDate) })]),
             ...(d.replacedOn
               ? [fill(w.until, { date: dateWords(d.replacedOn) })]
               : []),
@@ -5473,21 +5478,39 @@ const sheets = {
           `${lawText(law, pending.value, pending.unit)} · ${dateWords(pending.effectiveDate)}`,
         ),
       );
-      // A change names the measure that made it by its paper's title, never its id.
-      const changed = await Promise.all(
+      // A change names the measure that made it by its paper's title, never its id, and what it set
+      // at which level; changes on one day are one row, so a date is said once.
+      const changeParts = await Promise.all(
         [...changes.took, ...changes.ahead]
-          .filter((c) => c.series === law.series)
+          // A law that took effect at the value it already had changed nothing.
+          .filter(
+            (c) =>
+              c.series === law.series && !(c.was != null && c.was === c.value),
+          )
           .map(async (change) => {
             const paper = change.measure
               ? await api(
                   `/api/bill?billId=${encodeURIComponent(change.measure)}`,
                 ).catch(() => null)
               : null;
-            return row(
-              dateWords(change.date),
-              [paper?.title, change.what].filter(Boolean).join(" · "),
-            );
+            return {
+              date: change.date,
+              text: [
+                paper?.title,
+                `${setBy(change.level)} ${lawText(law, Number(change.value), change.unit)}`,
+              ]
+                .filter(Boolean)
+                .join(" · "),
+            };
           }),
+      );
+      const byDate = new Map();
+      for (const part of changeParts)
+        byDate.set(part.date, [
+          ...new Set([...(byDate.get(part.date) ?? []), part.text]),
+        ]);
+      const changed = [...byDate].map(([date, texts]) =>
+        row(dateWords(date), texts.join(" · ")),
       );
       const did = await didSection(law);
       const votes = (law.votes ?? []).map((vote) =>
