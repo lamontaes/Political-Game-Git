@@ -696,6 +696,17 @@ function composeBinding(
       sourceRecordIds: [askerId],
     },
     first: { text: asked.givenName, sourceRecordIds: [askedId] },
+    // Which record called the scene (`cause-<kind>`): one kind of scene can
+    // have several causes (the mentor's advice: a work mentorship, or the
+    // party's ask), and a line says the one that fired (Story Filing, Dec 2).
+    ...(record?.kind
+      ? {
+          [`cause-${record.kind}`]: {
+            text: "yes",
+            sourceRecordIds: [moment.causeId],
+          },
+        }
+      : {}),
   };
   const town = corePlaceByJurisdictionId(asked.placeId as never);
   if (town)
