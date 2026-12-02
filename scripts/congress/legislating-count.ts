@@ -206,6 +206,11 @@ if (process.env.DETAIL) {
             ),
           ],
           intro: b.introduced,
+          sponsor: api.state.people.get(b.sponsorId)?.party ?? "?",
+          deals: b.deals.map(
+            (d) =>
+              `${d.stage ?? "?"} ${d.kind} ${d.status ?? "accepted"} ${short(d.chamber ?? "")} support ${d.reasons?.support.before ?? "?"}->${d.reasons?.support.after ?? "?"}`,
+          ),
           status: b.status,
           failedOn: b.failedOn,
           moot: b.moot ? b.moot.question : undefined,
@@ -216,7 +221,7 @@ if (process.env.DETAIL) {
             .filter((c) => c.billId === b.id)
             .map(
               (c) =>
-                `${short(c.chamber)} heard=${c.heard} reported=${c.reported} ${c.yes}-${c.no}`,
+                `${short(c.chamber)} heard=${c.heard} reported=${c.reported} ${c.yes}-${c.no} chair ${api.state.people.get(c.chairId)?.party ?? "?"} position ${c.chairReasons.position.total.toFixed(2)} trait ${c.chairReasons.hearingTrait.toFixed(2)} cosponsors ${(c.chairReasons.cosponsorPull ?? 0).toFixed(2)}`,
             ),
         }),
       );
