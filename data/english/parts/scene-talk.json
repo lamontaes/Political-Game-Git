@@ -94713,10 +94713,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-of-letters-in-away-that-i-never-sent-i-ll-show-you-if-you-want",
+      "key": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-in-my-head-in-away-that-i-never-said-i-ll-tell-you-some-if-you-wan",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I wrote a lot of letters in {away} that I never sent. I'll show you if you want.",
+      "text": "I wrote a lot in my head in {away} that I never said. I'll tell you some if you want.",
       "uses": [
         {
           "subject": "scene",
@@ -94774,10 +94774,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-of-letters-i-never-sent-i-ll-show-you-if-you-want-once-we-re-settl",
+      "key": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-in-my-head-that-i-never-said-i-ll-tell-you-some-if-you-want-once-w",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I wrote a lot of letters I never sent. I'll show you if you want, once we're settled in {place}.",
+      "text": "I wrote a lot in my head that I never said. I'll tell you some if you want, once we're settled in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -98036,10 +98036,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.care-visit-past-the-school-past-the-river-back-to-the-same-corner-in-place-i-couldn-t-make",
+      "key": "scene-talk.follow-answer.care-visit-around-and-around-place-and-back-to-the-same-corner-i-couldn-t-make-myself-turn",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Past the school, past the river, back to the same corner in {place}. I couldn't make myself turn in.",
+      "text": "Around and around {place}, and back to the same corner. I couldn't make myself turn in.",
       "uses": [
         {
           "subject": "scene",
@@ -99086,10 +99086,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-story.friend-ask-the-last-time-i-did-something-like-this-was-before-i-came-to-place-i-wasn-t-sure",
+      "key": "scene-talk.continue-story.friend-ask-it-s-been-a-long-time-since-i-asked-anyone-in-place-to-anything-i-wasn-t-sure-i",
       "move": "continue-story",
       "kind": "spoken",
-      "text": "The last time I did something like this was before I came to {place}. I wasn't sure I remembered how.",
+      "text": "It's been a long time since I asked anyone in {place} to anything. I wasn't sure I remembered how.",
       "uses": [
         {
           "subject": "scene",
@@ -99116,10 +99116,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.friend-ask-before-you-came-to-place-what-was-that-like",
+      "key": "scene-talk.reply-ask.friend-ask-a-long-time-what-was-it-like-before-here-in-place",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Before you came to {place}? What was that like?",
+      "text": "A long time? What was it like before, here in {place}?",
       "uses": [
         {
           "subject": "scene",
@@ -99128,7 +99128,7 @@
           "role": "asked",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.continue-story.friend-ask-the-last-time-i-did-something-like-this-was-before-i-came-to-place-i-wasn-t-sure",
+          "after": "scene-talk.continue-story.friend-ask-it-s-been-a-long-time-since-i-asked-anyone-in-place-to-anything-i-wasn-t-sure-i",
           "beat": "story"
         }
       ],
@@ -99158,7 +99158,7 @@
           "role": "asked",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.continue-story.friend-ask-the-last-time-i-did-something-like-this-was-before-i-came-to-place-i-wasn-t-sure",
+          "after": "scene-talk.continue-story.friend-ask-it-s-been-a-long-time-since-i-asked-anyone-in-place-to-anything-i-wasn-t-sure-i",
           "beat": "story"
         }
       ],
@@ -99188,7 +99188,7 @@
           "role": "asked",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.continue-story.friend-ask-the-last-time-i-did-something-like-this-was-before-i-came-to-place-i-wasn-t-sure",
+          "after": "scene-talk.continue-story.friend-ask-it-s-been-a-long-time-since-i-asked-anyone-in-place-to-anything-i-wasn-t-sure-i",
           "beat": "story"
         }
       ],
@@ -99206,10 +99206,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.friend-ask-louder-mostly-and-longer-nobody-left-early-here-in-place-i-keep-checking-the-tim",
+      "key": "scene-talk.follow-answer.friend-ask-louder-mostly-and-longer-nobody-left-early-now-i-keep-checking-the-time-in-place",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Louder, mostly, and longer. Nobody left early. Here in {place} I keep checking the time.",
+      "text": "Louder, mostly, and longer. Nobody left early. Now I keep checking the time in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -99218,7 +99218,7 @@
           "role": "asker",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.reply-ask.friend-ask-before-you-came-to-place-what-was-that-like",
+          "after": "scene-talk.reply-ask.friend-ask-a-long-time-what-was-it-like-before-here-in-place",
           "beat": "story"
         }
       ],
@@ -100231,10 +100231,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.proposal-ask-the-yard-or-the-front-room-a-few-chairs-and-a-cake-from-the-bakery-in-place",
+      "key": "scene-talk.follow-answer.proposal-ask-the-yard-or-the-front-room-a-few-chairs-and-a-cake-nothing-that-needs-all-of-pla",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "The yard or the front room, a few chairs, and a cake from the bakery in {place}.",
+      "text": "The yard or the front room, a few chairs, and a cake. Nothing that needs all of {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -100321,10 +100321,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-worry.proposal-ask-i-m-scared-i-ll-be-a-bad-husband-or-wife-the-first-time-something-goes-wrong-in",
+      "key": "scene-talk.continue-worry.proposal-ask-i-m-scared-i-ll-be-a-bad-partner-the-first-time-something-goes-wrong-in-place",
       "move": "continue-worry",
       "kind": "spoken",
-      "text": "I'm scared I'll be a bad husband or wife the first time something goes wrong in {place}.",
+      "text": "I'm scared I'll be a bad partner the first time something goes wrong in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -100394,7 +100394,7 @@
           "role": "asked",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.continue-worry.proposal-ask-i-m-scared-i-ll-be-a-bad-husband-or-wife-the-first-time-something-goes-wrong-in",
+          "after": "scene-talk.continue-worry.proposal-ask-i-m-scared-i-ll-be-a-bad-partner-the-first-time-something-goes-wrong-in-place",
           "beat": "worry"
         }
       ],
@@ -100455,7 +100455,7 @@
           "role": "asked",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.continue-worry.proposal-ask-i-m-scared-i-ll-be-a-bad-husband-or-wife-the-first-time-something-goes-wrong-in",
+          "after": "scene-talk.continue-worry.proposal-ask-i-m-scared-i-ll-be-a-bad-partner-the-first-time-something-goes-wrong-in-place",
           "beat": "worry"
         }
       ],
@@ -100516,7 +100516,7 @@
           "role": "asked",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.continue-worry.proposal-ask-i-m-scared-i-ll-be-a-bad-husband-or-wife-the-first-time-something-goes-wrong-in",
+          "after": "scene-talk.continue-worry.proposal-ask-i-m-scared-i-ll-be-a-bad-partner-the-first-time-something-goes-wrong-in-place",
           "beat": "worry"
         }
       ],
@@ -100577,7 +100577,7 @@
           "role": "asked",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.continue-worry.proposal-ask-i-m-scared-i-ll-be-a-bad-husband-or-wife-the-first-time-something-goes-wrong-in",
+          "after": "scene-talk.continue-worry.proposal-ask-i-m-scared-i-ll-be-a-bad-partner-the-first-time-something-goes-wrong-in-place",
           "beat": "worry",
           "requiresFacts": ["child"]
         }
@@ -102662,7 +102662,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-of-letters-in-away-that-i-never-sent-i-ll-show-you-if-you-want",
+          "after": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-in-my-head-in-away-that-i-never-said-i-ll-tell-you-some-if-you-wan",
           "beat": "story"
         },
         {
@@ -102682,7 +102682,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-of-letters-i-never-sent-i-ll-show-you-if-you-want-once-we-re-settl",
+          "after": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-in-my-head-that-i-never-said-i-ll-tell-you-some-if-you-want-once-w",
           "beat": "story"
         }
       ],
@@ -102992,7 +102992,7 @@
           "role": "asked",
           "purpose": "care-visit",
           "key": "routine",
-          "after": "scene-talk.follow-answer.care-visit-past-the-school-past-the-river-back-to-the-same-corner-in-place-i-couldn-t-make",
+          "after": "scene-talk.follow-answer.care-visit-around-and-around-place-and-back-to-the-same-corner-i-couldn-t-make-myself-turn",
           "beat": "story"
         }
       ],
@@ -103154,7 +103154,7 @@
           "role": "asked",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.follow-answer.friend-ask-louder-mostly-and-longer-nobody-left-early-here-in-place-i-keep-checking-the-tim",
+          "after": "scene-talk.follow-answer.friend-ask-louder-mostly-and-longer-nobody-left-early-now-i-keep-checking-the-time-in-place",
           "beat": "story"
         }
       ],
@@ -105086,6 +105086,567 @@
         "key": "routine"
       },
       "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.follow-thank.homecoming-then-that-s-settled-for-tonight-i-m-glad-we-got-that-far-with-child-asleep-down",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then that's settled for tonight. I'm glad we got that far, with {child} asleep down the hall.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-that-works-for-me-we-ll-go-that-way-a-day-at-a-time-here-in-place",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-that-works-for-me-we-ll-go-that-way-a-day-at-a-time-here-in-place",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-that-works-for-me-we-ll-go-that-way-a-day-at-a-time-here-in-place",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back-in-place",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back-in-place",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back-in-place",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back-in-place",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "arrival"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.follow-thank.homecoming-i-m-glad-you-asked-and-i-m-glad-i-could-say-it-to-you-after-away",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I'm glad you asked, and I'm glad I could say it to you after {away}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-answer.homecoming-that-you-d-have-stopped-waiting-i-m-still-a-little-afraid-of-it-here-in-place",
+          "beat": "worry",
+          "requiresFacts": ["away"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-answer.homecoming-i-didn-t-know-how-to-say-it-i-m-saying-it-now-in-place",
+          "beat": "story",
+          "requiresFacts": ["away"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "arrival"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.follow-thank.move-in-ask-then-it-s-settled-between-us-i-ll-go-and-tell-asked-has-family",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then it's settled between us. I'll go and tell {asked-has-family}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-agree.move-in-ask-that-works-for-me-we-ll-go-that-way-and-see-how-place-feels",
+          "beat": "suggest",
+          "requiresFacts": ["asked-has-family"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-agree.move-in-ask-that-works-for-me-we-ll-go-that-way-and-see-how-place-feels",
+          "beat": "suggest",
+          "requiresFacts": ["asked-has-family"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-agree.move-in-ask-thank-you-for-telling-me-how-you-got-to-my-door-in-place-i-m-glad-i-asked",
+          "beat": "story",
+          "requiresFacts": ["asked-has-family"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-agree.move-in-ask-thank-you-for-telling-me-how-you-got-to-my-door-in-place-i-m-glad-i-asked",
+          "beat": "story",
+          "requiresFacts": ["asked-has-family"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.follow-thank.move-in-ask-thank-you-for-hearing-it-i-feel-lighter-for-having-said-it-to-you-here-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you for hearing it. I feel lighter for having said it to you, here in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-answer.move-in-ask-half-empty-i-cleared-it-myself-so-you-d-see-i-meant-it-here-in-place",
+          "beat": "worry"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-answer.move-in-ask-a-few-weeks-ago-on-the-drive-past-your-block-in-place-i-nearly-turned-around",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.follow-thank.care-visit-then-it-s-settled-i-ll-leave-the-telling-of-relative-to-you-and-i-ll-rest",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then it's settled. I'll leave the telling of {relative} to you, and I'll rest.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "scene-talk.reply-agree.care-visit-that-works-for-me-we-ll-tell-it-that-way-and-keep-place-out-of-it",
+          "beat": "suggest",
+          "requiresFacts": ["relative"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "scene-talk.reply-agree.care-visit-that-works-for-me-we-ll-tell-it-that-way-and-keep-place-out-of-it",
+          "beat": "suggest",
+          "requiresFacts": ["relative"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-that-i-m-glad-i-asked-and-i-m-here-in-place",
+          "beat": "story",
+          "requiresFacts": ["relative"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-that-i-m-glad-i-asked-and-i-m-here-in-place",
+          "beat": "story",
+          "requiresFacts": ["relative"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.follow-thank.care-visit-thank-you-for-listening-i-haven-t-said-that-aloud-to-anyone-but-relative",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you for listening. I haven't said that aloud to anyone but {relative}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "scene-talk.reply-answer.care-visit-as-long-as-i-could-stand-it-longer-than-i-should-have-in-place",
+          "beat": "worry",
+          "requiresFacts": ["relative"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "scene-talk.reply-answer.care-visit-only-because-i-ve-had-practice-hiding-it-in-place-it-isn-t-as-easy-as-it-looks",
+          "beat": "story",
+          "requiresFacts": ["relative"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.follow-thank.friend-ask-then-we-have-a-plan-i-ll-see-you-in-place-and-i-ll-try-not-to-talk-about-work",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then we have a plan. I'll see you in {place}, and I'll try not to talk about work.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.reply-agree.friend-ask-that-works-for-me-we-ll-keep-it-easy-and-unhurried-in-place",
+          "beat": "suggest"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.reply-agree.friend-ask-thank-you-for-telling-me-that-it-helps-me-know-who-you-are-in-place",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": ["friendship-began-on-the-job"]
+    },
+    {
+      "key": "scene-talk.follow-thank.friend-ask-thanks-for-asking-i-d-forgotten-how-good-it-is-to-be-asked-something-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thanks for asking. I'd forgotten how good it is to be asked something in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.reply-answer.friend-ask-the-first-sentence-over-and-over-all-the-way-across-place-after-that-i-m-on-my-o",
+          "beat": "worry"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.reply-answer.friend-ask-somebody-i-knew-before-place-we-lost-touch-and-i-let-it-go-too-long",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": ["friendship-began-on-the-job"]
+    },
+    {
+      "key": "scene-talk.follow-thank.proposal-ask-then-we-re-agreed-i-ll-tell-child-first-and-i-ll-tell-everyone-else-after",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then we're agreed. I'll tell {child} first, and I'll tell everyone else after.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-agree.proposal-ask-that-works-for-me-we-ll-go-that-way-with-no-rush-from-place",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-agree.proposal-ask-thank-you-for-telling-me-how-you-got-here-i-m-glad-i-asked-in-place",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.follow-thank.proposal-ask-thank-you-for-letting-me-say-it-child-is-lucky-to-have-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you for letting me say it. {child} is lucky to have you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-answer.proposal-ask-getting-it-wrong-in-front-of-child-in-place-where-everyone-watches",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-answer.proposal-ask-quiet-mostly-i-said-it-to-the-mirror-in-place-and-it-came-out-as-a-whisper",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.follow-thank.rescue-ask-then-we-ll-do-it-that-way-child-will-hear-it-from-both-of-us",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then we'll do it that way. {child} will hear it from both of us.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.reply-agree.rescue-ask-that-works-for-me-we-ll-go-that-way-and-give-place-nothing-to-say",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.reply-agree.rescue-ask-thank-you-for-telling-me-what-that-night-was-like-in-place-i-m-glad-i-asked",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.follow-thank.rescue-ask-thank-you-for-listening-i-couldn-t-have-said-it-to-anyone-but-you-about-child",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you for listening. I couldn't have said it to anyone but you, about {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.reply-answer.rescue-ask-about-a-week-of-waking-at-every-sound-in-place-then-a-little-less-each-night",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.reply-answer.rescue-ask-past-the-second-light-on-the-road-through-place-after-that-i-stopped-counting",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
     }
   ]
 }
