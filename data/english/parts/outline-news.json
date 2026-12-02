@@ -3524,44 +3524,6 @@
       "elements": ["ends-on-the-next-step"]
     },
     {
-      "key": "outline-news.next.news-address-sp-until-a-bill-on-about-reaches-the-desk-the-stand-is-a-statement-of-where-the-pre",
-      "move": "next",
-      "kind": "written",
-      "text": "Until a bill on {about} reaches the desk, the stand is a statement of where the president is.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "next",
-          "tie": "record",
-          "requiresFacts": ["about"]
-        }
-      ],
-      "after": ["lede"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["ends-on-the-next-step"]
-    },
-    {
-      "key": "outline-news.next.news-address-sp-surname-s-stand-does-not-change-about-by-itself-only-congress-can",
-      "move": "next",
-      "kind": "written",
-      "text": "{surname}'s stand does not change {about} by itself; only Congress can.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "next",
-          "tie": "record",
-          "requiresFacts": ["surname", "about"]
-        }
-      ],
-      "after": ["lede"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["ends-on-the-next-step"]
-    },
-    {
       "key": "outline-news.next.news-address-sp-a-bill-on-about-would-start-in-congress-not-at-the-white-house",
       "move": "next",
       "kind": "written",
@@ -3663,44 +3625,6 @@
       "elements": ["plain-attribution", "paraphrase-then-quote"]
     },
     {
-      "key": "outline-news.voice.news-address-sp-one-line-of-the-address-was-remembered-afterward-quote",
-      "move": "voice",
-      "kind": "written",
-      "text": "One line of the address was remembered afterward: “{quote}”",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution", "paraphrase-then-quote"]
-    },
-    {
-      "key": "outline-news.voice.news-address-sp-among-the-lines-people-could-repeat-afterward-was-this-one-quote",
-      "move": "voice",
-      "kind": "written",
-      "text": "Among the lines people could repeat afterward was this one: “{quote}”",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution", "paraphrase-then-quote"]
-    },
-    {
       "key": "outline-news.voice.news-address-sp-a-line-from-the-address-in-surname-s-words-quote",
       "move": "voice",
       "kind": "written",
@@ -3724,44 +3648,6 @@
       "move": "voice",
       "kind": "written",
       "text": "{surname} said: “{quote}”",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote", "surname"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution", "paraphrase-then-quote"]
-    },
-    {
-      "key": "outline-news.voice.news-address-sp-listeners-could-repeat-this-line-afterward-quote",
-      "move": "voice",
-      "kind": "written",
-      "text": "Listeners could repeat this line afterward: “{quote}”",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution", "paraphrase-then-quote"]
-    },
-    {
-      "key": "outline-news.voice.news-address-sp-the-sentence-from-the-address-that-was-remembered-was-surname-s-quote",
-      "move": "voice",
-      "kind": "written",
-      "text": "The sentence from the address that was remembered was {surname}'s: “{quote}”",
       "uses": [
         {
           "subject": "news-address",
