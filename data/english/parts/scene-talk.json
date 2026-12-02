@@ -102000,7 +102000,7 @@
   "key": "scene-talk.follow-thank.thank-you-that-s-all-asks-of-anyone-running-for",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. That's all {outlet} asks of anyone running for {office}.",
+  "text": "That's kind of you. That's all {outlet} asks of anyone running for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -102583,7 +102583,7 @@
   "key": "scene-talk.follow-thank.thank-you-will-call-when-it-s-quiet-for-you",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. {outlet} will call when it's quiet for you.",
+  "text": "Much appreciated. {outlet} will call when it's quiet for you.",
   "uses": [
     {
       "subject": "scene",
@@ -102808,7 +102808,7 @@
   "key": "scene-talk.follow-thank.thank-you-will-print-it-as-sent",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. {outlet} will print it as sent.",
+  "text": "That helps. {outlet} will print it as sent.",
   "uses": [
     {
       "subject": "scene",
@@ -103356,7 +103356,7 @@
   "key": "scene-talk.follow-thank.thank-you-that-helps-the-whole-debate",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. That helps the whole {outlet} debate.",
+  "text": "I appreciate it. That helps the whole {outlet} debate.",
   "uses": [
     {
       "subject": "scene",
@@ -103581,7 +103581,7 @@
   "key": "scene-talk.follow-thank.thank-you-will-put-it-to-the-whole-stage",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. {outlet} will put it to the whole stage.",
+  "text": "That means a lot. {outlet} will put it to the whole stage.",
   "uses": [
     {
       "subject": "scene",
@@ -104002,7 +104002,7 @@
   "key": "scene-talk.follow-thank.thank-you-will-send-the-rules-for-today",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. {outlet} will send the rules for {office} soon.",
+  "text": "I'm glad to hear it. {outlet} will send the rules for {office} soon.",
   "uses": [
     {
       "subject": "scene",
@@ -104227,7 +104227,7 @@
   "key": "scene-talk.follow-thank.thank-you-will-seat-them-with-the-candidates",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. {outlet} will seat them with the candidates.",
+  "text": "That's kind of you. {outlet} will seat them with the candidates.",
   "uses": [
     {
       "subject": "scene",
@@ -104997,7 +104997,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-bring-them-saturday-for",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll bring them Saturday for {office}.",
+  "text": "Much appreciated. I'll bring them Saturday for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -105413,7 +105413,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-be-there-at-nine-for",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll be there at nine for {office}.",
+  "text": "That helps. I'll be there at nine for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -105637,7 +105637,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-go-this-week-for",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll go and ask for {office}.",
+  "text": "I appreciate it. I'll go and ask for {office}.",
   "uses": [
     {
       "subject": "scene",
