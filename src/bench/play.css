@@ -1374,7 +1374,9 @@ input[type="range"]::-moz-range-thumb {
 }
 /* A picked button is a lit brass fill: no corner mark on any control (owner, Nov 5). */
 .action[aria-pressed="true"],
-.action[aria-pressed="true"]:hover {
+.action[aria-pressed="true"]:hover,
+#sheet-body .action[aria-pressed="true"],
+#sheet-body .action[aria-pressed="true"]:hover {
   color: var(--iron);
   text-shadow: none;
   border-color: transparent;
