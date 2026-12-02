@@ -6284,6 +6284,33 @@
           "speech:player"
         ]
       }
+    },
+    {
+      "id": "call-is-said-in-the-returns-room",
+      "says": "The concession call is staged at the returns party, so no line for it puts the player in a home: no television turned down, no kitchen.",
+      "judges": "line",
+      "from": [
+        {
+          "date": "2026-12-02",
+          "words": "The concession call's room doesn't match its words. It plays in church-supper-hall__night, but the opening says \"Jason turns the television down, and the room goes quiet around you.\"",
+          "via": "#10703, the CTO's 16:07 UTC reading of the owner's page; the Story lead's 17:05 UTC find that a player who ran watches at the returns party (results.ts resultsScene)"
+        }
+      ],
+      "status": "enforced",
+      "note": "Story lead 17:05 UTC and CTO 12:26 p.m. ET: the call happens at the returns party. It pulls the one concession opener that describes a home; Story Night's new openers (SN1) say what happens at the party instead.",
+      "test": {
+        "kind": "patterns",
+        "patterns": [
+          "\\bturns? the television down, and the room goes quiet\\b"
+        ]
+      },
+      "catches": [
+        "Dana turns the television down, and the room goes quiet around you."
+      ],
+      "spares": [
+        "Dana turns the sound down on the screen at the back of the room.",
+        "The cheering from the other side of the room has stopped."
+      ]
     }
   ]
 }
