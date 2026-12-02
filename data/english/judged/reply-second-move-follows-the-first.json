@@ -2,7 +2,7 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7431,
+  "judged": 7408,
   "no": {
     "0d240j5aggs": {
       "keys": [
@@ -17,13 +17,6 @@
         "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
       ],
       "why": "The reply gloats about the odds and does not address what to say to those who voted the other way."
-    },
-    "0hhlqhm6dgw": {
-      "keys": [
-        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
-        "scene-talk.reply-apologize.fair-enough-i-won-t-say-anything-about-opponent-that-i-can-t-take-back"
-      ],
-      "why": "The warning is about leaving the poll out, but the reply promises not to say anything about the opponent, a subject the line before did not raise."
     },
     "0hj1vb18b54": {
       "keys": [
@@ -95,13 +88,6 @@
       ],
       "why": "The line before gives a vote detail and does not push a call, so Not yet answers nothing asked."
     },
-    "1nhs2rkxxr3": {
-      "keys": [
-        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
-        "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
-      ],
-      "why": "The warning is about leaving the poll out, but the reply offers to cut a line about the opponent, a subject the line before did not raise."
-    },
     "1yl45mnadg8": {
       "keys": [
         "scene-talk.state-ask.that-s-lead-votes-ahead-who-do-you-thank-first",
@@ -124,5 +110,5 @@
       "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
     }
   },
-  "yesHash": "1mrdk1bqmx6"
+  "yesHash": "13yegpgs2o8"
 }
