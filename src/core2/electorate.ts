@@ -43,7 +43,14 @@ import {
   eachCountedResident,
   inIdOrder,
 } from "./elections-reads";
+
 export { countedResidents } from "./elections-reads";
+
+/** The two campaign parameters every counted voter's appeal reads, read once (the table is fixed). */
+const DOOR_PLEDGE_WEIGHT = campaignParameter("doorPledgeWeight");
+const COUNTED_RECOGNITION_WEIGHT = campaignParameter(
+  "countedRecognitionWeight",
+);
 
 export interface CountedVoter {
   readonly id: string;
@@ -401,7 +408,7 @@ export function liftHeldPledges(
     { total: number; pledge?: number; pledgeLift?: number }
   >,
 ): void {
-  const weight = campaignParameter("doorPledgeWeight");
+  const weight = DOOR_PLEDGE_WEIGHT;
   if (!(weight > 0)) return;
   for (const id in appeal) {
     const own = appeal[id]!;
@@ -477,7 +484,7 @@ export function countedAppeal(
   into?: Record<string, CountedAppeal>,
 ): Record<string, CountedAppeal> {
   const appeal: Record<string, CountedAppeal> = into ?? {};
-  const pledgeWeight = campaignParameter("doorPledgeWeight");
+  const pledgeWeight = DOOR_PLEDGE_WEIGHT;
   for (const entry of field) {
     const party =
       entry.position === undefined
@@ -489,7 +496,7 @@ export function countedAppeal(
       (entry.holdsSeat ? (where.ownConditions ?? 0) : 0);
     const recognition = where.inTown
       ? entry.recognition *
-        (campaignParameter("countedRecognitionWeight") +
+        (COUNTED_RECOGNITION_WEIGHT +
           groupAgreement(lean, entry.platform, where.profile))
       : 0;
     const incumbent = entry.isIncumbent
