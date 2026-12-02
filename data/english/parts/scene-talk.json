@@ -112868,7 +112868,28 @@
           "after": "scene-talk.continue-worry.gathering-ask-i-m-afraid-absent-won-t-pick-up-or-will-and-i-won-t-know-what-i-ve-done",
           "beat": "worry",
           "requiresFacts": ["absent"]
-        },
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.gathering-ask-i-wondered-the-same-thing-and-never-asked-anyone-either-about-absent",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I wondered the same thing, and never asked anyone either, about {absent}.",
+      "uses": [
         {
           "subject": "scene",
           "step": "reply",
@@ -113986,10 +114007,31 @@
           "role": "asked",
           "purpose": "gathering-ask",
           "key": "loss",
-          "after": "scene-talk.continue-reason.gathering-ask-i-asked-because-absent-asks-about-you-when-we-speak-and-i-never-know-what-to-say",
+          "after": "scene-talk.continue-reason.gathering-ask-i-asked-because-it-s-been-long-enough-that-absent-has-stopped-bringing-it-up",
           "beat": "reason",
           "requiresFacts": ["absent"]
-        },
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.gathering-ask-knowing-they-ask-doesn-t-tell-me-what-to-say-that-s-why-i-haven-t-called-absent",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Knowing they ask doesn't tell me what to say. That's why I haven't called {absent}.",
+      "uses": [
         {
           "subject": "scene",
           "step": "reply",
@@ -113997,7 +114039,7 @@
           "role": "asked",
           "purpose": "gathering-ask",
           "key": "loss",
-          "after": "scene-talk.continue-reason.gathering-ask-i-asked-because-it-s-been-long-enough-that-absent-has-stopped-bringing-it-up",
+          "after": "scene-talk.continue-reason.gathering-ask-i-asked-because-absent-asks-about-you-when-we-speak-and-i-never-know-what-to-say",
           "beat": "reason",
           "requiresFacts": ["absent"]
         }
