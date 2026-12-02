@@ -1184,6 +1184,7 @@
         "tests/src/core2/moves-state-records.test.ts",
         "tests/src/core2/moves-web.test.ts",
         "tests/src/core2/moves.test.ts",
+        "tests/src/core2/news-history-kind-index.test.ts",
         "tests/src/core2/news-telling.test.ts",
         "tests/src/core2/news.test.ts",
         "tests/src/core2/other-state-income-tax-pull.test.ts",
