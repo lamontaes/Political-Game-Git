@@ -91150,10 +91150,10 @@
       "bearing": "braced"
     },
     {
-      "key": "scene-talk.state-greet-counter.morning-i-m-name-with-the-where-filings-for-place-come-through-me-which-office",
+      "key": "scene-talk.state-greet-counter.morning-i-m-name-you-file-with-the-where-and-filings-for-place-come-through-me-w",
       "move": "state-greet-counter",
       "kind": "spoken",
-      "text": "Morning. I'm {name}, with the {where}. Filings for {place} come through me. Which office?",
+      "text": "Morning. I'm {name}. You file with the {where}, and filings for {place} come through me. Which office?",
       "uses": [
         {
           "subject": "scene",
@@ -91169,8 +91169,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.place-filings-go-in-with-the-where-and-i-m-who-you-talk-to-what-are-you-filing-f",
@@ -91192,14 +91192,14 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-greet-counter.you-re-in-the-right-place-i-m-name-with-the-where-and-i-take-the-papers-for-plac",
+      "key": "scene-talk.state-greet-counter.you-re-in-the-right-place-i-m-name-and-you-file-with-the-where-i-take-the-papers",
       "move": "state-greet-counter",
       "kind": "spoken",
-      "text": "You're in the right place. I'm {name}, with the {where}, and I take the papers for {place}. Which race?",
+      "text": "You're in the right place. I'm {name}, and you file with the {where}. I take the papers for {place}. Which race?",
       "uses": [
         {
           "subject": "scene",
@@ -91215,8 +91215,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.i-m-name-anything-that-goes-on-the-ballot-in-place-gets-filed-with-the-where-wha",
@@ -91238,14 +91238,14 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-greet-counter.name-with-the-where-if-you-re-here-to-put-your-name-on-the-ballot-in-place-tell",
+      "key": "scene-talk.state-greet-counter.name-if-you-re-here-to-put-your-name-on-the-ballot-in-place-you-file-with-the-wh",
       "move": "state-greet-counter",
       "kind": "spoken",
-      "text": "{name}, with the {where}. If you're here to put your name on the ballot in {place}, tell me the office.",
+      "text": "{name}. If you're here to put your name on the ballot in {place}, you file with the {where}. Tell me the office.",
       "uses": [
         {
           "subject": "scene",
@@ -91261,8 +91261,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "blunt"
+      "bearing": "blunt",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.come-on-up-i-m-with-the-where-and-i-take-the-candidates-papers-for-place-what-ar",
@@ -91284,8 +91284,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.you-ll-file-with-the-where-and-i-m-the-one-who-checks-your-papers-i-m-name-which",
@@ -91307,14 +91307,14 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-greet-counter.let-s-get-you-started-i-m-name-with-the-where-which-office-in-place-are-you-fili",
+      "key": "scene-talk.state-greet-counter.let-s-get-you-started-i-m-name-and-i-handle-the-filing-with-the-where-which-offi",
       "move": "state-greet-counter",
       "kind": "spoken",
-      "text": "Let's get you started. I'm {name}, with the {where}. Which office in {place} are you filing for?",
+      "text": "Let's get you started. I'm {name}, and I handle the filing with the {where}. Which office in {place} are you filing for?",
       "uses": [
         {
           "subject": "scene",
@@ -91330,14 +91330,14 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-greet-counter.name-here-with-the-where-i-have-the-forms-for-place-tell-me-the-office-and-we-ll",
+      "key": "scene-talk.state-greet-counter.name-here-i-have-the-forms-for-place-and-they-go-in-with-the-where-tell-me-the-o",
       "move": "state-greet-counter",
       "kind": "spoken",
-      "text": "{name} here, with the {where}. I have the forms for {place}. Tell me the office and we'll go through what it takes.",
+      "text": "{name} here. I have the forms for {place}, and they go in with the {where}. Tell me the office and we'll go through what it takes.",
       "uses": [
         {
           "subject": "scene",
@@ -91353,8 +91353,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.hello-this-is-where-candidates-for-place-file-with-the-where-i-m-name-which-offi",
@@ -91376,14 +91376,14 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-greet-counter.i-m-name-with-the-where-take-your-time-which-office-are-you-thinking-about-for-p",
+      "key": "scene-talk.state-greet-counter.i-m-name-take-your-time-your-papers-go-in-with-the-where-and-i-ll-help-with-whic",
       "move": "state-greet-counter",
       "kind": "spoken",
-      "text": "I'm {name}, with the {where}. Take your time. Which office are you thinking about for {place}?",
+      "text": "I'm {name}. Take your time. Your papers go in with the {where}, and I'll help with whichever office in {place} you're thinking about.",
       "uses": [
         {
           "subject": "scene",
@@ -91399,14 +91399,14 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-greet-counter.i-m-name-with-the-where-i-do-the-filings-for-place-and-they-come-in-all-at-once",
+      "key": "scene-talk.state-greet-counter.i-m-name-i-do-the-filings-for-place-with-the-where-and-they-come-in-all-at-once",
       "move": "state-greet-counter",
       "kind": "spoken",
-      "text": "I'm {name}, with the {where}. I do the filings for {place}, and they come in all at once. Which office is yours?",
+      "text": "I'm {name}. I do the filings for {place} with the {where}, and they come in all at once. Which office is yours?",
       "uses": [
         {
           "subject": "scene",
@@ -91422,14 +91422,14 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "tired"
+      "bearing": "tired",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-greet-counter.i-m-name-with-the-where-are-you-filing-for-something-in-place-or-just-asking-wha",
+      "key": "scene-talk.state-greet-counter.i-m-name-papers-for-place-go-in-with-the-where-are-you-filing-for-something-or-j",
       "move": "state-greet-counter",
       "kind": "spoken",
-      "text": "I'm {name}, with the {where}. Are you filing for something in {place}, or just asking what it takes?",
+      "text": "I'm {name}. Papers for {place} go in with the {where}. Are you filing for something, or just asking what it takes?",
       "uses": [
         {
           "subject": "scene",
@@ -91445,8 +91445,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "curious"
+      "bearing": "curious",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.place-files-with-the-where-and-the-rules-are-the-rules-i-m-name-tell-me-the-offi",
@@ -91468,8 +91468,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "guarded"
+      "bearing": "guarded",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.morning-filings-for-place-go-in-with-the-where-which-office",
@@ -91491,8 +91491,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.you-file-with-the-where-for-place-what-are-you-filing-for",
@@ -91514,8 +91514,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.come-on-up-candidates-for-place-file-with-the-where-what-are-you-running-for",
@@ -91537,8 +91537,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.everything-for-place-that-goes-on-the-ballot-comes-through-here-with-the-where-w",
@@ -91560,8 +91560,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.morning-i-take-the-filings-for-place-which-office",
@@ -91583,8 +91583,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.come-on-up-if-you-re-running-for-something-in-place-i-have-the-papers-what-s-it",
@@ -91606,8 +91606,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.filing-for-place-tell-me-the-office-and-i-ll-start-you-on-the-forms",
@@ -91629,8 +91629,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.this-is-where-candidates-file-with-the-where-which-office",
@@ -91652,8 +91652,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.papers-for-the-ballot-go-in-with-the-where-what-are-you-filing-for",
@@ -91675,8 +91675,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.here-to-file",
@@ -91697,8 +91697,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-counter.which-office",
@@ -91719,8 +91719,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-counter", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-back.back-again-your-papers-for-filed-office-are-in-is-this-about-another-race",
@@ -91742,8 +91742,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-back", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-back.you-re-already-filed-for-filed-office-is-this-about-a-different-office",
@@ -91765,8 +91765,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-back", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-back.filed-office-is-done-and-on-the-record-which-other-office-did-you-have-in-mind",
@@ -91788,8 +91788,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-back", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-back.good-to-see-you-again-your-filing-for-filed-office-is-in-what-else-can-i-do-for",
@@ -91811,8 +91811,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-back", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-back.i-have-you-down-for-filed-office-i-take-one-filing-per-person-per-race-so-if-it",
@@ -91834,8 +91834,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-back", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-back.your-papers-for-filed-office-went-in-already-if-you-want-a-second-race-tell-me-w",
@@ -91857,8 +91857,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-back", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-greet-back.filed-office-is-in-are-you-thinking-about-a-second-race-or-did-you-come-to-check",
@@ -91880,8 +91880,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "greet-back", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "curious"
+      "bearing": "curious",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-pick-office.i-m-here-for-office",
@@ -91903,8 +91903,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "pick-office", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-pick-office.i-want-to-file-for-office",
@@ -91926,8 +91926,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "pick-office", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-pick-office.office-i-d-like-the-papers-for-that",
@@ -91949,8 +91949,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "pick-office", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-pick-office.it-s-office",
@@ -91972,8 +91972,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "pick-office", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-pick-office.i-m-running-for-office",
@@ -91995,8 +91995,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "pick-office", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "eager"
+      "bearing": "eager",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-pick-office.office-please",
@@ -92018,8 +92018,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "pick-office", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-pick-office.i-think-i-m-filing-for-office-can-you-walk-me-through-it",
@@ -92041,8 +92041,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "pick-office", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "nervous"
+      "bearing": "nervous",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-pick-office.i-ve-decided-on-office",
@@ -92064,8 +92064,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "pick-office", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-pick-office.i-d-like-to-run-for-office-where-do-i-start",
@@ -92087,8 +92087,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "pick-office", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-pick-office.put-me-down-for-office",
@@ -92110,8 +92110,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "pick-office", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-pick-office.i-m-filing-for-office-i-m-ready-when-you-are",
@@ -92133,8 +92133,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "pick-office", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "eager"
+      "bearing": "eager",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-pick-office.what-does-it-take-to-file-for-office",
@@ -92156,8 +92156,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "pick-office", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "curious"
+      "bearing": "curious",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.narrate-narrate.begins-you-walk-into-counter-name-looks-up-from-the-desk",
@@ -92172,15 +92172,16 @@
           "role": "narrator",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["begins", "name", "counter", "first-visit"]
+          "requiresFacts": ["begins", "name", "counter", "first-visit"],
+          "onlyWhen": ["post"]
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "narrate", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.narrate-narrate.begins-counter-is-quiet-when-you-come-in-and-name-is-the-one-at-the-counter",
@@ -92195,15 +92196,16 @@
           "role": "narrator",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["begins", "name", "counter", "first-visit"]
+          "requiresFacts": ["begins", "name", "counter", "first-visit"],
+          "onlyWhen": ["post"]
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "narrate", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.narrate-narrate.begins-you-wait-your-turn-at-counter-and-then-name-waves-you-up",
@@ -92218,15 +92220,16 @@
           "role": "narrator",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["begins", "name", "counter", "first-visit"]
+          "requiresFacts": ["begins", "name", "counter", "first-visit"],
+          "onlyWhen": ["post"]
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "narrate", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.narrate-narrate.begins-you-go-to-counter-name-is-the-post-and-there-is-a-stack-of-forms-by-the-p",
@@ -92248,8 +92251,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "narrate", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.narrate-narrate.begins-at-counter-the-post-is-name-and-the-forms-are-stacked-at-the-edge-of-the",
@@ -92271,8 +92274,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "narrate", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.narrate-narrate.begins-you-go-back-to-counter-name-recognizes-you-before-you-reach-the-counter",
@@ -92294,8 +92297,31 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "narrate", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.begins-you-come-back-to-counter-and-name-is-already-pulling-your-file",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{begins}. You come back to {counter}, and {name} is already pulling your file.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["begins", "name", "counter", "back-again"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "narrate", "key": "routine" },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.narrate-narrate.begins-name-is-at-counter-again-and-glances-up-when-you-come-in",
@@ -92317,8 +92343,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "narrate", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.narrate-narrate.you-step-up-to-the-counter-at-counter-name-the-post-is-writing-something-down",
@@ -92340,8 +92366,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "narrate", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.narrate-narrate.counter-name-is-the-post-and-there-is-nobody-ahead-of-you",
@@ -92363,8 +92389,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "narrate", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.narrate-narrate.you-come-back-to-counter-name-has-a-ledger-open-on-the-desk",
@@ -92386,8 +92412,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "narrate", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.narrate-narrate.begins-you-reach-counter-and-wait-for-name-to-finish-with-the-phone",
@@ -92409,8 +92435,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "narrate", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.narrate-narrate.you-go-to-counter-name-is-the-post-and-there-is-nobody-else-at-the-counter",
@@ -92432,8 +92458,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "narrate", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-running.office-then",
@@ -92455,8 +92481,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-running", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-running.so-you-re-after-office",
@@ -92478,8 +92504,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-running", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-running.office-alright-let-me-pull-what-we-have-on-it",
@@ -92501,8 +92527,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-running", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-running.good-office-it-is",
@@ -92524,8 +92550,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-running", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-running.office-is-open-this-year",
@@ -92547,8 +92573,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-running", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-running.then-we-ll-start-with-office",
@@ -92570,8 +92596,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-running", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-running.office-have-you-thought-about-it-a-while-or-did-it-come-on-you-fast",
@@ -92593,8 +92619,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-running", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "curious"
+      "bearing": "curious",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-race.i-have-filed-so-far-on-the-list-so-far-and-opponent-was-first-when",
@@ -92616,8 +92642,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-race", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-race.right-now-i-ve-got-filed-so-far-for-it-opponent-filed-when",
@@ -92639,8 +92665,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-race", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-race.so-far-it-s-filed-so-far-starting-with-opponent-who-filed-when",
@@ -92662,8 +92688,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-race", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-race.you-wouldn-t-be-alone-opponent-filed-when-and-i-have-filed-so-far-in-all",
@@ -92685,8 +92711,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-race", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "blunt"
+      "bearing": "blunt",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-race.i-have-filed-so-far-on-the-list-so-far-and-opponent-is-one-of-them",
@@ -92709,8 +92735,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-race", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-race.right-now-there-are-filed-so-far-for-it-opponent-first",
@@ -92733,8 +92759,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-race", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-race.i-have-filed-so-far-on-the-list-for-it-so-far",
@@ -92757,8 +92783,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-race", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-race.nobody-has-filed-for-office-yet-yours-would-be-the-first-name-on-my-list",
@@ -92780,8 +92806,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-race", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-race.the-list-for-office-is-empty-so-far-you-d-be-first",
@@ -92803,8 +92829,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-race", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-race.i-don-t-have-anyone-for-office-yet-that-could-change-by-the-end-of-the-week",
@@ -92826,8 +92852,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-race", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-duty.it-s-a-term-year-term",
@@ -92849,8 +92875,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-duty", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-duty.office-runs-term-years-once-you-re-in",
@@ -92872,8 +92898,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-duty", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-duty.the-term-for-office-is-term-years-so-you-d-be-signing-up-for-that-long",
@@ -92895,8 +92921,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-duty", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-duty.you-d-serve-term-years-if-you-win-office",
@@ -92918,14 +92944,14 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-duty", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-tell-duty.it-sits-on-the-body-and-it-s-term-years-at-a-time",
+      "key": "scene-talk.state-tell-duty.you-d-be-working-with-the-body-and-it-s-term-years-at-a-time",
       "move": "state-tell-duty",
       "kind": "spoken",
-      "text": "It sits on the {body}, and it's {term} years at a time.",
+      "text": "You'd be working with the {body}, and it's {term} years at a time.",
       "uses": [
         {
           "subject": "scene",
@@ -92941,8 +92967,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-duty", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-duty.you-d-be-working-with-the-body-and-the-term-is-term-years",
@@ -92964,14 +92990,14 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-duty", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-tell-duty.it-answers-to-the-body-term-years-a-term",
+      "key": "scene-talk.state-tell-duty.the-body-is-where-the-work-happens-and-the-term-is-term-years",
       "move": "state-tell-duty",
       "kind": "spoken",
-      "text": "It answers to the {body}, {term} years a term.",
+      "text": "The {body} is where the work happens, and the term is {term} years.",
       "uses": [
         {
           "subject": "scene",
@@ -92987,14 +93013,14 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-duty", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-tell-duty.it-s-a-seat-on-the-body",
+      "key": "scene-talk.state-tell-duty.you-d-be-dealing-with-the-body-on-this-one",
       "move": "state-tell-duty",
       "kind": "spoken",
-      "text": "It's a seat on the {body}.",
+      "text": "You'd be dealing with the {body} on this one.",
       "uses": [
         {
           "subject": "scene",
@@ -93011,8 +93037,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-duty", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-deadline.papers-are-due-by-deadline-the-primary-is-primary-and-the-general-is-general",
@@ -93034,8 +93060,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-deadline", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-deadline.i-need-your-papers-by-deadline-after-that-the-primary-is-primary-and-the-general",
@@ -93057,8 +93083,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-deadline", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-deadline.filing-closes-deadline-primary-is-the-primary-and-general-is-the-general",
@@ -93080,8 +93106,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-deadline", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-deadline.papers-are-due-by-deadline-there-s-no-primary-for-it-so-general-is-the-only-vote",
@@ -93103,8 +93129,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-deadline", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-deadline.i-need-your-papers-by-deadline-it-goes-straight-to-the-general-on-general",
@@ -93126,8 +93152,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-deadline", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-deadline.filing-closes-deadline-and-there-s-no-primary-general-decides-it",
@@ -93149,8 +93175,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-deadline", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell-deadline.papers-are-due-by-deadline",
@@ -93172,8 +93198,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell-deadline", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-filing-deadline.filing-for-office-closes-on-deadline-and-today-isn-t-inside-the-window-i-can-t-t",
@@ -93195,8 +93221,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-filing-deadline", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-filing-deadline.i-wish-i-could-but-the-window-for-office-runs-to-deadline-and-today-is-outside-i",
@@ -93218,8 +93244,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-filing-deadline", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-filing-deadline.the-dates-for-office-are-set-papers-up-to-deadline-today-isn-t-one-of-them-so-i",
@@ -93241,8 +93267,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-filing-deadline", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-already-filed.you-re-already-on-the-list-for-office-i-take-one-filing-per-person-for-a-race",
@@ -93264,8 +93290,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-already-filed", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-already-filed.your-name-is-in-for-office-it-only-goes-in-once-so-there-s-nothing-for-me-to-tak",
@@ -93287,8 +93313,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-already-filed", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-already-filed.good-news-actually-you-already-filed-for-office-you-don-t-need-to-do-it-twice",
@@ -93310,8 +93336,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-already-filed", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-minimum-age.office-needs-you-to-be-at-least-required-you-re-actual-so-i-can-t-take-it",
@@ -93333,8 +93359,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-minimum-age", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-minimum-age.the-age-for-office-is-required-and-up-and-my-records-have-you-at-actual",
@@ -93356,8 +93382,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-minimum-age", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-minimum-age.you-have-to-be-required-to-file-for-office-you-re-actual-that-s-all-it-comes-dow",
@@ -93379,8 +93405,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-minimum-age", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-minimum-age.i-m-sorry-office-takes-someone-who-s-required-and-you-re-actual-i-can-t-change-t",
@@ -93402,8 +93428,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-minimum-age", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-residency.you-have-to-live-in-required-to-file-for-office-and-my-records-have-you-somewher",
@@ -93425,8 +93451,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-residency", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-residency.to-file-for-office-you-have-to-live-in-required-the-records-put-you-outside-it",
@@ -93448,8 +93474,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-residency", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-residency.it-s-a-residency-rule-required-you-re-not-on-the-books-there-so-i-can-t-file-you",
@@ -93471,8 +93497,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-residency", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-district-residency.that-seat-is-for-district-required-and-you-live-in-district-actual-i-can-t-take",
@@ -93494,8 +93520,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-district-residency", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-district-residency.office-is-for-district-required-the-address-i-have-for-you-is-in-district-actual",
@@ -93517,8 +93543,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-district-residency", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-party-member.to-file-for-office-under-that-label-you-d-have-to-be-a-required-and-that-isn-t-w",
@@ -93540,8 +93566,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-party-member", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-party-member.office-under-a-party-takes-a-required-i-can-t-take-it-until-the-party-s-records",
@@ -93563,8 +93589,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-party-member", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-party-member.under-that-party-the-rule-is-that-you-have-to-be-a-required-i-don-t-have-you-as",
@@ -93586,8 +93612,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-party-member", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-one-seat-per-body.you-already-sit-on-body-and-nobody-holds-two-seats-on-one-body-i-can-t-take-offi",
@@ -93609,8 +93635,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-one-seat-per-body", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-one-seat-per-body.body-can-t-have-you-in-two-seats-and-you-re-in-one-now-that-rules-out-office",
@@ -93632,8 +93658,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-one-seat-per-body", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-one-seat-per-body.nobody-holds-two-seats-on-one-body-and-you-already-hold-one-i-can-t-take-your-pa",
@@ -93655,8 +93681,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-one-seat-per-body", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-term-limit.you-ve-served-all-the-years-the-law-allows-in-this-office-i-can-t-take-a-filing",
@@ -93678,8 +93704,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-term-limit", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-rule-term-limit.there-s-a-term-limit-on-this-office-and-your-years-are-used-up-i-can-t-file-you",
@@ -93701,8 +93727,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "rule-term-limit", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-accept-terms.i-understand-i-won-t-file-for-office-today",
@@ -93724,8 +93750,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "accept-terms", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-accept-terms.alright-thanks-for-telling-me-about-office",
@@ -93747,8 +93773,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "accept-terms", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-accept-terms.i-see-i-ll-find-out-what-i-can-do-about-office",
@@ -93770,8 +93796,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "accept-terms", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-accept-terms.that-s-not-what-i-hoped-to-hear-about-office-but-i-understand",
@@ -93793,8 +93819,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "accept-terms", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "guarded"
+      "bearing": "guarded",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-accept-terms.understood",
@@ -93815,8 +93841,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "accept-terms", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-accept-terms.i-didn-t-know-that-about-office-thank-you",
@@ -93838,8 +93864,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "accept-terms", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "nervous"
+      "bearing": "nervous",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.yes-file-me-for-office",
@@ -93861,8 +93887,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.i-m-ready-take-my-papers-for-office",
@@ -93884,8 +93910,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.i-ve-thought-it-over-and-i-m-filing-for-office",
@@ -93907,8 +93933,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.let-s-do-it-i-d-rather-file-for-office-before-deadline-gets-close",
@@ -93930,8 +93956,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "eager"
+      "bearing": "eager",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.file-it-general-is-the-general-for-office-and-i-want-my-name-on-that-ballot",
@@ -93953,8 +93979,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.i-ll-file-for-office-term-years-is-a-long-time-and-i-know-what-i-m-taking-on",
@@ -93976,8 +94002,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.i-know-opponent-is-already-in-i-m-filing-for-office-anyway",
@@ -93999,8 +94025,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.nobody-s-in-for-office-yet-let-s-get-my-name-on-the-list-first",
@@ -94022,8 +94048,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "eager"
+      "bearing": "eager",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.i-m-sure-go-ahead-and-take-my-papers-for-office",
@@ -94045,8 +94071,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.go-ahead-i-want-office-and-i-m-not-going-to-wait-for-someone-else-to-want-it",
@@ -94068,8 +94094,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.filed-so-far-is-a-crowd-but-i-m-filing-for-office-anyway",
@@ -94091,8 +94117,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.alright-that-settles-it-file-me-for-office-before-deadline",
@@ -94115,8 +94141,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.that-s-what-i-needed-to-know-take-my-papers-for-office-and-general-is-the-date-i",
@@ -94139,8 +94165,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.good-then-i-m-filing-for-office-now-and-term-years-is-a-fair-price",
@@ -94163,8 +94189,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.fair-enough-let-s-get-office-filed-before-deadline-gets-any-closer",
@@ -94187,8 +94213,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.then-file-me",
@@ -94210,8 +94236,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.okay-office-and-i-m-in-for-the-whole-run-to-general",
@@ -94234,8 +94260,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "eager"
+      "bearing": "eager",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-ask.who-else-has-filed-for-office",
@@ -94257,8 +94283,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "ask", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "curious"
+      "bearing": "curious",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-ask.when-is-the-vote-for-office-and-when-do-the-papers-have-to-be-in",
@@ -94280,8 +94306,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "ask", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-ask.how-long-would-i-be-in-office-if-i-won",
@@ -94303,8 +94329,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "ask", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "curious"
+      "bearing": "curious",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-office",
@@ -94326,8 +94352,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "ask", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "nervous"
+      "bearing": "nervous",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-office",
@@ -94349,8 +94375,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "ask", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "guarded"
+      "bearing": "guarded",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-ask.is-anyone-in-the-race-for-office-i-should-know-about",
@@ -94372,8 +94398,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "ask", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "curious"
+      "bearing": "curious",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.i-have-filed-so-far-on-the-list-opponent-filed-first-when",
@@ -94396,8 +94422,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.right-now-it-s-filed-so-far-and-opponent-was-first-in-when",
@@ -94420,8 +94446,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.filed-so-far-so-far-opponent-is-the-one-at-the-top-of-my-list",
@@ -94444,8 +94470,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.nobody-yet-whoever-files-first-sets-the-top-of-my-list-for-office-and-that-could",
@@ -94468,8 +94494,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.the-list-for-office-is-public-once-i-log-your-papers-so-you-ll-see-for-yourself",
@@ -94492,8 +94518,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.same-question-i-get-every-time-filed-so-far-on-the-list-opponent-first",
@@ -94516,8 +94542,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.i-don-t-tell-people-who-to-worry-about-i-can-tell-you-that-opponent-filed-when-a",
@@ -94540,8 +94566,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.nobody-for-office-so-far-it-s-quiet-on-that-side-of-my-book",
@@ -94564,8 +94590,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.whoever-has-filed-for-office-is-on-a-list-i-keep-and-i-give-it-to-anyone-who-ask",
@@ -94588,8 +94614,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.papers-are-due-by-deadline-the-primary-is-primary-and-the-general-is-general",
@@ -94612,8 +94638,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.general-is-the-general-i-need-your-papers-by-deadline-and-there-s-no-primary-for",
@@ -94636,8 +94662,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.papers-by-deadline-then-the-vote-is-general-and-there-s-a-primary-before-it-on-p",
@@ -94660,8 +94686,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.i-need-your-papers-by-deadline-i-d-get-them-in-before-then",
@@ -94684,8 +94710,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.term-years-and-then-it-s-up-again-you-d-have-to-run-again-to-keep-it",
@@ -94708,14 +94734,14 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.it-s-a-term-year-term-the-seat-is-on-the-body-so-you-d-be-one-voice-on-it",
+      "key": "scene-talk.follow-answer.it-s-a-term-year-term-and-the-body-is-who-you-d-be-working-with",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "It's a {term}-year term. The seat is on the {body}, so you'd be one voice on it.",
+      "text": "It's a {term}-year term, and the {body} is who you'd be working with.",
       "uses": [
         {
           "subject": "scene",
@@ -94732,8 +94758,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.term-years-that-s-a-long-time-to-answer-to-the-same-neighbors",
@@ -94756,8 +94782,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.it-s-term-years-a-term-after-that-you-stand-for-it-again-just-like-now",
@@ -94780,14 +94806,14 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.once-i-log-it-your-name-is-on-the-list-for-office-the-petition-is-what-comes-nex",
+      "key": "scene-talk.follow-answer.once-i-log-it-your-name-is-on-the-list-for-office-whatever-the-filing-calls-for",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Once I log it, your name is on the list for {office}. The petition is what comes next.",
+      "text": "Once I log it, your name is on the list for {office}. Whatever the filing calls for after that, I'll go over with you.",
       "uses": [
         {
           "subject": "scene",
@@ -94804,8 +94830,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.i-log-it-i-stamp-your-copy-and-you-re-a-candidate-for-office-the-weeks-after-tha",
@@ -94828,8 +94854,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.then-it-s-a-race-your-name-goes-on-the-list-for-office-and-every-day-after-that",
@@ -94852,8 +94878,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.i-check-the-age-and-where-you-live-first-if-those-hold-your-name-goes-in-the-boo",
@@ -94876,8 +94902,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.the-ones-i-check-are-your-age-where-you-live-and-whether-you-ve-filed-for-office",
@@ -94900,8 +94926,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.age-residency-and-one-filing-per-person-per-race-if-you-pass-all-three-for-offic",
@@ -94924,8 +94950,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.for-office-it-comes-down-to-whether-you-re-old-enough-whether-you-live-in-the-ri",
@@ -94948,8 +94974,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.nothing-i-d-hold-against-you-today-if-a-rule-stops-a-filing-for-office-i-tell-yo",
@@ -94972,8 +94998,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.i-can-tell-you-what-the-records-say-about-office-and-the-rest-is-yours-to-find-o",
@@ -94996,8 +95022,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.that-s-one-i-can-answer-once-your-papers-are-in-for-office",
@@ -95020,8 +95046,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-confront.is-office-even-worth-running-for",
@@ -95043,8 +95069,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "confront", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "guarded"
+      "bearing": "guarded",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-confront.why-does-filing-for-office-have-to-be-done-this-way",
@@ -95066,8 +95092,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "confront", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-confront.do-you-think-i-can-win-office",
@@ -95089,8 +95115,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "confront", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "nervous"
+      "bearing": "nervous",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-confront.can-t-you-just-take-the-papers-for-office-without-all-the-questions",
@@ -95112,8 +95138,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "confront", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "blunt"
+      "bearing": "blunt",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-confront.do-you-tell-everyone-who-files-for-office-the-same-thing",
@@ -95135,8 +95161,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "confront", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "guarded"
+      "bearing": "guarded",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.that-s-for-you-to-say-it-s-term-years-and-people-who-file-for-it-have-a-reason-t",
@@ -95159,8 +95185,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.i-see-the-ones-who-file-for-office-not-the-ones-who-win-if-you-want-it-the-filin",
@@ -95183,8 +95209,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.i-can-t-answer-that-for-you-i-can-tell-you-filed-so-far-have-filed-so-far-and-it",
@@ -95207,8 +95233,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.because-it-s-the-same-for-everyone-who-files-for-office-same-forms-and-dates-and",
@@ -95231,8 +95257,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.because-the-dates-and-the-rules-for-office-are-the-place-s-not-mine-i-just-keep",
@@ -95255,8 +95281,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.it-s-not-mine-to-call-and-i-d-be-guessing-i-can-tell-you-the-papers-for-office-a",
@@ -95279,8 +95305,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.i-ve-seen-people-file-for-office-on-a-hunch-and-others-who-spent-a-year-deciding",
@@ -95303,8 +95329,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.i-could-and-then-you-d-find-out-in-a-week-that-something-s-wrong-with-your-offic",
@@ -95327,8 +95353,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.the-questions-are-how-i-make-sure-your-papers-for-office-hold-up-when-the-dates",
@@ -95351,8 +95377,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.i-do-it-s-the-same-speech-to-everyone-who-files-for-office-because-the-rules-are",
@@ -95375,8 +95401,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.everyone-who-files-for-office-same-forms-same-dates-same-questions-that-s-how-it",
@@ -95399,8 +95425,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.i-can-tell-you-what-the-records-say-about-office-and-the-rest-is-yours-to-decide",
@@ -95423,8 +95449,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-accept.done-your-name-is-in-for-office",
@@ -95447,8 +95473,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "accept", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-accept.i-have-it-you-re-filed-for-office-and-general-is-the-date-to-keep-in-mind",
@@ -95471,8 +95497,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "accept", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-accept.that-s-in-your-name-is-on-the-list-for-office-along-with-filed",
@@ -95495,8 +95521,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "accept", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-accept.yours-is-the-first-name-on-the-list-for-office-that-counts-for-something",
@@ -95519,8 +95545,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "accept", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-accept.alright-office-is-yours-to-run-for-the-primary-is-primary",
@@ -95543,8 +95569,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "accept", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-accept.papers-are-in-you-re-a-candidate-for-office-as-of-today",
@@ -95567,8 +95593,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "accept", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-accept.then-it-s-on-the-record-office-filed-today",
@@ -95591,8 +95617,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "accept", "key": "routine" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due-is-t",
@@ -95615,8 +95641,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell.for-office-it-comes-down-to-names-signatures-of-them-in-by-due-have-you-done-thi",
@@ -95639,8 +95665,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
@@ -95663,8 +95689,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
@@ -95686,14 +95712,14 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "You're on file for {office}, and there's no petition to carry. The next date is {vote-day}. Is this something you've done before?",
+      "text": "You're on file for {office}, and there's no petition to carry. The next date is {vote-day}. Have you done this before?",
       "uses": [
         {
           "subject": "scene",
@@ -95709,8 +95735,188 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "tell", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Your papers for {office} are in order. The petition needs just one name, and it's due {due}. Have you run a campaign before?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "setsFacts": ["due-said"],
+          "requiresFacts": ["office", "one-signature", "due", "first-filing"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "tell", "key": "filed" },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "You're on file for {office}. The petition is one signature, in by {due}. Have you done this before?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "setsFacts": ["due-said"],
+          "requiresFacts": ["office", "one-signature", "due", "first-filing"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "tell", "key": "filed" },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-is-a-single-name-and-it-s-due-d",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Your papers for {office} are in order. The petition is a single name, and it's due {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "setsFacts": ["due-said"],
+          "requiresFacts": ["office", "one-signature", "due"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "tell", "key": "filed" },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell.you-re-on-file-for-office-one-signature-on-the-petition-by-due-and-i-ll-check-it",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "You're on file for {office}. One signature on the petition, by {due}, and I'll check it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "setsFacts": ["due-said"],
+          "requiresFacts": ["office", "one-signature", "due"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "tell", "key": "filed" },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-the-race-itself-is-ne",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Filing for {office} is done, and no signatures are asked here. The race itself is next, with the vote on {vote-day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": [
+            "office",
+            "no-petition",
+            "vote-day",
+            "repeat-filing"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "tell", "key": "filed" },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell.you-re-on-file-for-office-there-s-no-petition-to-carry-so-the-next-date-that-cou",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "You're on file for {office}. There's no petition to carry, so the next date that counts is {vote-day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": [
+            "office",
+            "no-petition",
+            "vote-day",
+            "repeat-filing"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "tell", "key": "filed" },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-tell.that-s-office-in-no-names-to-collect-for-it-the-vote-is-vote-day-and-everything",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "That's {office} in. No names to collect for it; the vote is {vote-day}, and everything until then is up to you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": [
+            "office",
+            "no-petition",
+            "vote-day",
+            "repeat-filing"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "tell", "key": "filed" },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.yes-i-ve-run-before-and-i-know-what-office-is-going-to-take",
@@ -95732,8 +95938,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "firm"
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.i-have-so-i-ll-skip-the-lesson-office-is-a-race-i-understand",
@@ -95755,8 +95961,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-agree.yes-i-ve-done-this-before-i-know-what-a-run-for-office-asks-of-a-person",
@@ -95778,8 +95984,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "agree", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "steady"
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-ask.no-i-haven-t-run-a-campaign-before-can-you-walk-me-through-what-office-will-take",
@@ -95801,8 +96007,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "ask", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "nervous"
+      "bearing": "nervous",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-ask.no-this-is-my-first-campaign-for-office-where-do-i-even-start",
@@ -95824,8 +96030,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "ask", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "curious"
+      "bearing": "curious",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-ask.not-really-i-ve-never-run-for-office-or-anything-like-it-what-should-i-know",
@@ -95847,8 +96053,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "ask", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.reply-ask.no-and-i-d-rather-hear-it-from-you-now-than-find-it-out-the-hard-way-on-office",
@@ -95870,14 +96076,14 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "ask", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "guarded"
+      "bearing": "guarded",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-answer.most-of-it-is-doors-and-money-doors-because-every-name-on-your-petition-is-a-nei",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Most of it is doors and money. Doors, because every name on your petition is a neighbor who opened one. Money, because the {outlet} sells ad time and signs and gas cost something too. And the {outlet} sends a reporter to a race like {office}, so know why you're in it.",
+      "text": "Most of it is doors and money. Doors, because every name on your petition is a neighbor who opened one. Money, because the {outlet} sells ad time and signs and gas cost something too. And the {outlet} sends a reporter to the race for {office}, so know why you're in it.",
       "uses": [
         {
           "subject": "scene",
@@ -95894,8 +96100,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["door-count-is-how-people-measure-effort"]
     },
     {
       "key": "scene-talk.follow-answer.two-things-carry-a-campaign-doors-and-money-you-knock-until-people-know-your-nam",
@@ -95918,14 +96124,14 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["door-count-is-how-people-measure-effort"]
     },
     {
-      "key": "scene-talk.follow-answer.think-of-three-things-doors-which-is-where-your-signatures-come-from-money-which",
+      "key": "scene-talk.follow-answer.think-of-three-things-doors-which-is-where-your-signatures-come-from-and-money-w",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Think of three things. Doors, which is where your signatures come from. Money, which buys ads in the {outlet} and everything else. And the reporters at the {outlet}, who cover {office} whether you call them or not.",
+      "text": "Think of three things: doors, which is where your signatures come from, and money, which buys ads in the {outlet} and everything else. Then there are the reporters at the {outlet}, who cover {office} whether you call them or not.",
       "uses": [
         {
           "subject": "scene",
@@ -95942,14 +96148,14 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["door-count-is-how-people-measure-effort"]
     },
     {
       "key": "scene-talk.follow-answer.mostly-it-s-doors-and-money-doors-because-every-name-on-your-petition-is-a-neigh",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Mostly it's doors and money. Doors, because every name on your petition is a neighbor who opened one. Money, because ads, signs and gas for {office} cost something, and nobody hands it over. Start with the doors in {place}.",
+      "text": "Mostly it's doors and money. Doors, because every name on your petition is a neighbor who opened one. Money, because ads, signs and gas for {office} cost something, and nobody hands it over. Start by knocking on doors in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -95959,15 +96165,16 @@
           "purpose": "filing-petition",
           "key": "filed",
           "after": "ask",
-          "requiresFacts": ["first-filing", "office", "place"]
+          "requiresFacts": ["first-filing", "office", "place"],
+          "excludesFacts": ["outlet"]
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["door-count-is-how-people-measure-effort"]
     },
     {
       "key": "scene-talk.follow-answer.a-campaign-comes-down-to-doors-and-money-you-knock-until-people-know-your-name-i",
@@ -95983,15 +96190,16 @@
           "purpose": "filing-petition",
           "key": "filed",
           "after": "ask",
-          "requiresFacts": ["first-filing", "office", "place"]
+          "requiresFacts": ["first-filing", "office", "place"],
+          "excludesFacts": ["outlet"]
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["door-count-is-how-people-measure-effort"]
     },
     {
       "key": "scene-talk.follow-answer.doors-and-money-doors-are-where-your-signatures-come-from-and-money-is-what-pays",
@@ -96007,15 +96215,16 @@
           "purpose": "filing-petition",
           "key": "filed",
           "after": "ask",
-          "requiresFacts": ["first-filing", "office", "place"]
+          "requiresFacts": ["first-filing", "office", "place"],
+          "excludesFacts": ["outlet"]
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "answer", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "plain"
+      "bearing": "plain",
+      "elements": ["door-count-is-how-people-measure-effort"]
     },
     {
       "key": "scene-talk.follow-thank.then-you-know-more-than-most-who-stand-at-this-counter-i-ll-keep-to-the-papers-f",
@@ -96038,8 +96247,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "thank", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "calm"
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
     },
     {
       "key": "scene-talk.follow-thank.good-then-i-ll-leave-the-campaign-to-you-and-keep-to-the-papers-for-office",
@@ -96062,8 +96271,8 @@
       "author": "Story Filing (the filing counter)",
       "date": "2026-12-01",
       "tag": { "move": "thank", "key": "filed" },
-      "elements": ["filing-at-the-clerks-counter"],
-      "bearing": "warm"
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
     }
   ]
 }
