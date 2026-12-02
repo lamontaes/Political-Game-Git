@@ -463,7 +463,15 @@ function drawTalkStrip() {
       !talkApart && cell.dataset.person === (talkPersonId ?? "-"),
     );
   const onBox = [...speaker, ...speaking];
-  if (!onBox.length) return $("talk-strip").replaceChildren();
+  if (!onBox.length) {
+    delete $("talk-strip").dataset.who;
+    return $("talk-strip").replaceChildren();
+  }
+  // The same speaker stays where they stand: the strip is drawn again only when who is on the
+  // box changes, so the bust does not fade in again at every line (Dec 1 sitting, P53).
+  const who = `${talkPersonId ?? ""}|${onBox.map((p) => p.personId).join(",")}|${JSON.stringify(speaker[0]?.face ?? "")}`;
+  if ($("talk-strip").dataset.who === who && $("talk-strip").firstChild) return;
+  $("talk-strip").dataset.who = who;
   const node = bustStrip({
     people: onBox,
     speakingId: talkPersonId,
