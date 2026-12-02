@@ -35,28 +35,6 @@ try {
     );
   }, NAMES);
 
-  // One plate behind the group: the menu panels' art, see-through, holding every person.
-  const plate = await page.evaluate(() => {
-    const strip = document.querySelector("#here .bust-strip");
-    const look = getComputedStyle(strip);
-    const at = strip.getBoundingClientRect();
-    return {
-      art: look.borderImageSource,
-      blur: look.backdropFilter,
-      inside: [...strip.querySelectorAll(".busts-person")].every((cell) => {
-        const r = cell.getBoundingClientRect();
-        return r.left >= at.left && r.right <= at.right;
-      }),
-    };
-  });
-  assert.match(
-    plate.art,
-    /panel/,
-    `the corner wears the panel art: ${plate.art}`,
-  );
-  assert.match(plate.blur, /blur/, "the plate is see-through glass");
-  assert.ok(plate.inside, "every person stands inside the plate");
-
   // No two names touch, and a long name stays inside its own cell.
   const boxes = await page.evaluate(() =>
     [...document.querySelectorAll("#here .busts-name")].map((n) => {
@@ -84,6 +62,28 @@ try {
         `${a.name} runs into ${b.name}`,
       );
   }
+  // One plate behind the group: the menu panels' art, see-through, holding every person.
+  const plate = await page.evaluate(() => {
+    const strip = document.querySelector("#here .bust-strip");
+    const look = getComputedStyle(strip);
+    const at = strip.getBoundingClientRect();
+    return {
+      art: look.borderImageSource,
+      blur: look.backdropFilter,
+      inside: [...strip.querySelectorAll(".busts-person")].every((cell) => {
+        const r = cell.getBoundingClientRect();
+        return r.left >= at.left && r.right <= at.right;
+      }),
+    };
+  });
+  assert.match(
+    plate.art,
+    /panel/,
+    `the corner wears the panel art: ${plate.art}`,
+  );
+  assert.match(plate.blur, /blur/, "the plate is see-through glass");
+  assert.ok(plate.inside, "every person stands inside the plate");
+
   if (shot) await page.screenshot({ path: shot });
 
   // Someone speaking moves to the box: the one person left, the plate goes with them.
