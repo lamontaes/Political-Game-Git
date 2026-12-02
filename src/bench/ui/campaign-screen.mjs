@@ -44,7 +44,7 @@ export function namesOpening(text, candidates, open) {
     );
 }
 
-export async function campaignParts(ctx) {
+export async function campaignParts(ctx, keep = null) {
   const v = await ctx.api(`/api/campaign?id=${encodeURIComponent(ctx.me.id)}`);
   const parts = [];
   for (const {
@@ -143,7 +143,8 @@ export async function campaignParts(ctx) {
         ctx.drawHere(result.scene, (p) => ctx.talkTo(p.personId));
       }
       if (moment) await ctx.showStory(moment.recordId);
-      if (!result.scene && !moment) ctx.reopenTrail(filing.id);
+      if (!result.scene && !moment)
+        ctx.reopenTrail(filing.id, ctx.controls.campaignOutings[outing]);
     };
     const act = async (kind, extra = {}) => {
       ctx.campaignLines = [];
@@ -193,7 +194,12 @@ export async function campaignParts(ctx) {
         ctx.drawHere(result.scene);
         return;
       }
-      ctx.reopenTrail(filing.id);
+      ctx.reopenTrail(
+        filing.id,
+        kind === "contribute"
+          ? ctx.controls.campaignContribute.give
+          : ctx.controls.campaignActs[kind],
+      );
     };
     const venue = select({
       options: (v.venues ?? []).map((place) => ({
@@ -358,13 +364,13 @@ export async function campaignParts(ctx) {
               venue,
               onBegin: async () => {
                 ctx.speechState = await ctx.post("/api/campaign/speech/begin");
-                ctx.reopenTrail(filing.id);
+                ctx.reopenTrail(filing.id, T.speech);
               },
               onPick: async (choice) => {
                 ctx.speechState = await ctx.post(
                   `/api/campaign/speech/pick?${new URLSearchParams({ key: choice.key })}`,
                 );
-                ctx.reopenTrail(filing.id);
+                ctx.reopenTrail(filing.id, T.speech);
               },
               onGive: async () => {
                 const result = await ctx.post(
@@ -409,7 +415,10 @@ export async function campaignParts(ctx) {
                     debateId: debate.id,
                   })}`,
                 );
-                ctx.reopenTrail(filing.id);
+                ctx.reopenTrail(
+                  filing.id,
+                  ctx.controls.debate.title ?? T.debate,
+                );
               },
               // No: the debate is held without the player's answers.
               onDecline: async () => {
@@ -419,7 +428,10 @@ export async function campaignParts(ctx) {
                     answers: "[]",
                   })}`,
                 );
-                ctx.reopenTrail(filing.id);
+                ctx.reopenTrail(
+                  filing.id,
+                  ctx.controls.debate.title ?? T.debate,
+                );
               },
             }),
           ],
@@ -429,6 +441,8 @@ export async function campaignParts(ctx) {
     const trail = [
       ...travelScreen({
         entries,
+        // The act that was open stays open after a step of its own (a speech's opener, a point).
+        selectedTitle: keep?.filingId === filing.id ? keep.title : undefined,
         // The only list under a trail tile is why the act is out of reach today.
         labels: { peopleOfInterest: "", whatICanDo: T.notToday },
       }),
