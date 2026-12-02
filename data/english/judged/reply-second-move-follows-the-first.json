@@ -81,6 +81,13 @@
       ],
       "why": "The line before is about calling it a win, not a line about the opponent, so cutting it has no antecedent."
     },
+    "1lkad69upzp": {
+      "keys": [
+        "scene-talk.continue-worry.i-ll-say-it-i-worry-people-will-come-once-about-and-never-again",
+        "scene-talk.reply-tell.i-ve-quit-things-like-before-i-know-what-makes-me-stay"
+      ],
+      "why": "a boast that commits to nothing for a worried asker; barred."
+    },
     "1ngwjtl1knu": {
       "keys": [
         "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
@@ -110,5 +117,5 @@
       "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
     }
   },
-  "yesHash": "0i684n16qnj"
+  "yesHash": "0g7qm7tx2x1"
 }
