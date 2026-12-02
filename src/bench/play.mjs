@@ -4769,32 +4769,51 @@ const sheets = {
         })),
         labels.nothingComing,
       );
-    const voteList = (votes) =>
+    // A body's recent votes beside what is coming up: the rows that fit the panel, whole, and the
+    // rest a scroll inside the box (the panel itself never scrolls).
+    const fitVotes = (allowance, list) =>
+      allowance
+        ? pager({
+            items: [...list.children],
+            render: (node) => node,
+            rows: allowance,
+            columns: 1,
+            rowHeight: 1,
+            gap: 0,
+            growRows: true,
+            wholeRows: true,
+            className: "vote-rows votes-pager",
+          })
+        : list;
+    const voteList = (votes, allowance = 0) =>
       votes.length
         ? [
-            voteRows(
-              votes.map((v) => ({
-                title: v.title,
-                result: `${v.repealed ? labels.repealed : v.passed ? labels.passed : labels.failed} · ${fill(labels.yesCount, { n: v.yes })}, ${fill(labels.noCount, { n: v.no })}`,
-                when: short(v.date),
-                // Another state's change: its roll call (play-states-screen-opens-any-state).
-                ...(v.rollCall
-                  ? {
-                      onOpen: () => showRollCall(v.lawId),
-                    }
-                  : {}),
-                ...(v.openable
-                  ? {
-                      onOpen: () =>
-                        openBillPaper(
-                          v.billId,
-                          (...nodes) =>
-                            $("sheet-body").replaceChildren(...nodes),
-                          () => openSheet("government"),
-                        ),
-                    }
-                  : {}),
-              })),
+            fitVotes(
+              allowance,
+              voteRows(
+                votes.map((v) => ({
+                  title: v.title,
+                  result: `${v.repealed ? labels.repealed : v.passed ? labels.passed : labels.failed} · ${fill(labels.yesCount, { n: v.yes })}, ${fill(labels.noCount, { n: v.no })}`,
+                  when: short(v.date),
+                  // Another state's change: its roll call (play-states-screen-opens-any-state).
+                  ...(v.rollCall
+                    ? {
+                        onOpen: () => showRollCall(v.lawId),
+                      }
+                    : {}),
+                  ...(v.openable
+                    ? {
+                        onOpen: () =>
+                          openBillPaper(
+                            v.billId,
+                            (...nodes) =>
+                              $("sheet-body").replaceChildren(...nodes),
+                            () => openSheet("government"),
+                          ),
+                      }
+                    : {}),
+                })),
+              ),
             ),
           ]
         : [dateList([], labels.noVotes)];
@@ -4891,7 +4910,18 @@ const sheets = {
               stripSection(
                 3,
                 labels.recentVotes,
-                ...voteList(body.recentVotes),
+                ...voteList(
+                  body.recentVotes,
+                  // The panel's height less what stands above, the heading, what is coming up (an empty
+                  // list still says so) and the chief executive's card where the level has one.
+                  Math.max(
+                    100,
+                    viewHeight() -
+                      454 -
+                      26 * Math.max(1, body.comingUp.length) -
+                      (chief?.members[0] ? 230 : 0),
+                  ),
+                ),
               ),
               stripSection(4, labels.comingUp, comingList(body.comingUp)),
               ...(chief?.members[0]
