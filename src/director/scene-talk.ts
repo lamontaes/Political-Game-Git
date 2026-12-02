@@ -23,6 +23,7 @@
  * asker's lines as the choices and the one asked answers from where they
  * stand (the arc's `asks`). One numbering and one ending decider serve both.
  */
+import { SAID_AS_DATA } from "../english/said-as";
 import { traitLean } from "../core2/choice";
 import { decisionKinds } from "../core2/trait-decision-table";
 import { P } from "../core2/parameters";
@@ -33,7 +34,6 @@ import { variantArc, variantFamilies } from "./arc-variant";
 import type { ReplyFollowsTable } from "../english/reply-follows";
 import situationFile from "./data/situation-types.json" with { type: "json" };
 import rulesFile from "./data/scene-talk-rules.json" with { type: "json" };
-import saidAsFile from "../../data/english/said-as.json" with { type: "json" };
 import {
   factsSetBy,
   pieceAnswers,
@@ -3639,15 +3639,15 @@ export function composeSceneTalk(
 
 /** The short form of a slot once a scene has said it in full (data/english/said-as.json `slotAgain`). */
 const SLOT_AGAIN_ROW = (
-  saidAsFile as unknown as {
+  SAID_AS_DATA as unknown as {
     slotAgain: Record<string, string | readonly string[]>;
   }
 ).slotAgain;
 const SLOT_AGAIN = Object.fromEntries(
-  Object.entries(SLOT_AGAIN_ROW).filter(
-    (row): row is [string, string] =>
-      row[0] !== "about" && typeof row[1] === "string",
-  ),
+  Object.entries(SLOT_AGAIN_ROW).filter((row): row is [string, string] => {
+    const [slot, short] = row;
+    return slot !== "about" && typeof short === "string";
+  }),
 );
 /** The nouns a slot names something longer with ("the {office} debate"): the slot keeps its full words before them. */
 const NOUNS_AFTER = (SLOT_AGAIN_ROW.nounsAfter ?? []) as readonly string[];
@@ -3705,8 +3705,8 @@ export function shortAfterSaid(
     if (!fact?.text) continue;
     // A person's short form is their surname: the last word of their name,
     // without the appositive that says what they are.
-    const name = fact.bare ?? fact.text.split(",")[0]!.trim();
-    const short = again.replace("{surname}", name.split(/\s+/).at(-1)!);
+    const name = fact.bare ?? fact.text.split(",").at(zero)!.trim();
+    const short = again.replace("{surname}", name.split(/\s+/).at(-one)!);
     if (fact.text === short) continue;
     const said = (text: string) =>
       text.includes(fact.text) || (!!fact.bare && text.includes(fact.bare));
