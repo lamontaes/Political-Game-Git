@@ -52,22 +52,6 @@
       <section id="desk" class="panel" hidden>
         <div id="desk-items"></div>
       </section>
-      <section id="news-reader" class="panel" hidden>
-        <div class="news-reader-main">
-          <header class="paper-masthead">
-            <h2 id="news-reader-masthead"></h2>
-            <span id="news-reader-date" class="paper-date"></span>
-          </header>
-          <h2 id="news-reader-headline" class="heading"></h2>
-          <div id="news-reader-body"></div>
-        </div>
-        <div>
-          <div class="acts">
-            <span data-close="news-reader-close"></span>
-          </div>
-          <div id="news-reader-more"></div>
-        </div>
-      </section>
 
       <section id="front" class="panel menu" data-testid="title-menu">
         <span data-close="front-close" data-testid="front-close"></span>
@@ -164,7 +148,7 @@
               <h3 class="sechead">When it starts</h3>
               <div class="secbody">
                 <label class="field"
-                  >Opening day <input id="date" type="date" readonly
+                  >Opening day <input id="date" readonly
                 /></label>
               </div>
             </section>
@@ -243,6 +227,7 @@
                     class="group row"
                     role="group"
                     aria-labelledby="cr-gender-label"
+                    data-lockable="gender"
                     data-testid="gender-choices"
                   >
                     <span id="cr-gender-label" class="label">I am</span>
@@ -273,7 +258,11 @@
                       </button>
                     </div>
                   </div>
-                  <div class="group" data-testid="creator-name">
+                  <div
+                    class="group"
+                    data-lockable="name"
+                    data-testid="creator-name"
+                  >
                     <span class="label">Name</span>
                     <label class="field"
                       >First name
@@ -288,32 +277,11 @@
                     class="group row"
                     role="group"
                     aria-labelledby="cr-birthday-label"
+                    data-lockable="birthday"
                     data-testid="creator-birthday"
                   >
                     <span id="cr-birthday-label" class="label">Birthday</span>
-                    <div class="date-row">
-                      <label class="field"
-                        >Month
-                        <select
-                          id="cr-month"
-                          data-testid="start-birth-month"
-                        ></select
-                      ></label>
-                      <label class="field"
-                        >Day
-                        <select
-                          id="cr-day"
-                          data-testid="start-birth-day"
-                        ></select
-                      ></label>
-                      <label class="field"
-                        >Year
-                        <select
-                          id="cr-year"
-                          data-testid="start-birth-year"
-                        ></select
-                      ></label>
-                    </div>
+                    <div id="cr-birthday" data-testid="start-birthday"></div>
                   </div>
                 </div>
               </div>
@@ -327,50 +295,30 @@
                     class="summary-name"
                     data-testid="creator-summary-place"
                   ></p>
-                  <div id="cr-state-pick">
-                    <label class="field" for="cr-state-search"
-                      >Choose a state</label
-                    >
-                    <input
-                      id="cr-state-search"
-                      type="search"
-                      autocomplete="off"
-                      data-testid="state-search"
-                    />
-                    <div
-                      id="cr-states"
-                      class="choice-list"
-                      data-testid="state-choices"
-                    ></div>
-                  </div>
-                  <div id="cr-town-pick" hidden>
-                    <button
-                      id="cr-state"
-                      class="summary"
-                      type="button"
-                      data-testid="creator-change-state"
-                    >
-                      <span id="cr-state-name" class="summary-value"></span
-                      ><span class="summary-edit">Change</span>
-                    </button>
-                    <label class="field" for="cr-town-search">Search</label>
+                  <div id="cr-town-pick" data-lockable="town">
+                    <label class="field label" for="cr-town-search">Town</label>
                     <input
                       id="cr-town-search"
                       type="search"
                       autocomplete="off"
+                      role="combobox"
+                      aria-expanded="false"
+                      aria-controls="cr-towns"
                       data-testid="place-search"
                     />
                     <div
                       id="cr-towns"
-                      class="choice-list"
+                      class="choice-plate town-plate"
+                      role="listbox"
                       data-testid="place-choices"
+                      hidden
                     ></div>
                   </div>
                 </div>
               </div>
             </section>
           </div>
-          <div id="cr-look-col" hidden>
+          <div id="cr-look-col" class="waiting">
             <div id="cr-figure" class="mx3left">
               <div id="cr-bust" data-testid="creator-bust"></div>
               <p id="cr-figure-name" class="strip-name"></p>
@@ -412,7 +360,7 @@
               type="button"
               data-testid="creator-random"
             >
-              Random
+              Randomize
             </button>
             <button
               id="cr-begin"

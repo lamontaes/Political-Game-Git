@@ -33,13 +33,11 @@ export const slots = {
       const { lines } = await send(
         `budget-lines?bodyOfficeId=${encodeURIComponent(bodyBox.value)}`,
       );
-      lineBox.replaceChildren(
-        ...lines.map((row) =>
-          el("option", {
-            value: row.line,
-            textContent: `${row.line} · ${labels.now} ${money(row.spendingMinor)}`,
-          }),
-        ),
+      lineBox.setOptions(
+        lines.map((row) => ({
+          value: row.line,
+          label: `${row.line} · ${labels.now} ${money(row.spendingMinor)}`,
+        })),
       );
       introduce.disabled = !lines.length;
       result.textContent = lines.length ? "" : labels.noLines;

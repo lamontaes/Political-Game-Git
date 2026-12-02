@@ -1,7 +1,7 @@
 /* global process, URL, console, document, getComputedStyle */
-// The night's news is a toast (play-first-08): it fades within ten seconds
-// untouched, a click on its close removes it at once, and the story is still
-// in News. Drawn place (New world), first evening. SHOTS=<label> saves
+// The night's news is a toast (play-first-08): untouched it stays (owner, Oct 26: a toast
+// never times out; it leaves when the player closes it), a click on its close removes it at
+// once, and the story is still in News. Drawn place (New world), first evening. SHOTS=<label> saves
 // screenshots into docs/reports/news-toast-2026-10-25/.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -77,7 +77,7 @@ const gone = (page) =>
   });
 
 try {
-  // Untouched: it fades within ten seconds.
+  // Untouched: it stays; ten seconds on it is still up, and so is the Journal's if it had one.
   const page = await browser.newPage({
     viewport: { width: 1672, height: 941 },
   });
@@ -91,43 +91,20 @@ try {
   );
   if (label)
     await page.screenshot({ path: `${dir}/${label}-1-appears-${tag}.png` });
-  const start = Date.now();
-  await page
-    .waitForFunction(
-      () => {
-        const node = document.getElementById("news-surface");
-        const style = getComputedStyle(node);
-        return (
-          node.hidden ||
-          style.display === "none" ||
-          (Number(style.opacity) === 0 && style.pointerEvents === "none")
-        );
-      },
-      undefined,
-      { timeout: 10000, polling: 100 },
-    )
-    .catch(async () => {
-      if (label)
-        await page.screenshot({
-          path: `${dir}/${label}-2-after-ten-seconds-${tag}.png`,
-        });
-      throw new Error(
-        "the news toast was still on screen ten seconds after the first evening began",
-      );
-    });
-  console.log("Faded after", ((Date.now() - start) / 1000).toFixed(1), "s");
-  // The Journal toast leaves the same way, untouched.
-  await page
-    .waitForFunction(
-      () => document.getElementById("journal-note").hidden,
-      undefined,
-      { timeout: 10000, polling: 100 },
-    )
-    .catch(() => {
-      throw new Error(
-        "the Journal toast was still on screen after ten seconds",
-      );
-    });
+  const journalShown = await page.evaluate(
+    () => !document.getElementById("journal-note").hidden,
+  );
+  await page.waitForTimeout(11000);
+  assert.equal(
+    await gone(page),
+    false,
+    "the news toast left on its own: a toast never times out",
+  );
+  assert.equal(
+    await page.evaluate(() => !document.getElementById("journal-note").hidden),
+    journalShown,
+    "the Journal toast changed on its own",
+  );
   if (label)
     await page.screenshot({
       path: `${dir}/${label}-2-after-ten-seconds-${tag}.png`,
@@ -158,8 +135,15 @@ try {
     .locator('[data-tab="news"]')
     .first()
     .evaluate((e) => e.click());
-  await second.locator(".news-board").waitFor();
-  const stories = await second.locator(".news-headline").allInnerTexts();
+  await second.locator(".news-board .news-story.lead").waitFor();
+  // Every paper's list, as the News menu draws them (one tab per paper).
+  const stories = [];
+  const tabs = second.locator(".news-board .tab-rail .tab");
+  const papers = await tabs.count();
+  for (let at = 0; at < Math.max(papers, 1); at += 1) {
+    if (papers > 1) await tabs.nth(at).click();
+    stories.push(...(await second.locator(".news-headline").allInnerTexts()));
+  }
   assert.ok(
     stories.some((text) => text.trim() === headline.trim()),
     `the toast story is missing from News: "${headline}" not in ${JSON.stringify(stories)}`,
@@ -195,7 +179,7 @@ try {
     );
   }
   assert.deepEqual(errors, []);
-  console.log("OK news toast fades, closes and stays in News");
+  console.log("OK news toast stays, closes and stays in News");
 } finally {
   await browser.close();
 }
