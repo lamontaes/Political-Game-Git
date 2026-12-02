@@ -122,17 +122,22 @@ function reasonsOf(
 /** The side a member has told the player they lean to: from the stake the player learned. */
 export type ToldSide = "for" | "against" | "open";
 
+/** A body's own name (the House of Representatives, a council), else its office's title. */
+function bodyNameOf(api: ReturnType<typeof coreAPI>, id: string): string {
+  return (
+    bodyOf(api, id)?.bodyName ??
+    (officeById(api, id) as { title?: string } | undefined)?.title ??
+    ""
+  );
+}
+
 /** `asId`: whose word-of-members to read (the player by default; a screen for another seat passes theirs). */
 export function billStage(core: CoreState, billId: string, asId?: string) {
   if (!core.modules.has(LEGISLATURE)) throw new Error("No bills on record.");
   const api = coreAPI(core);
   const bill = billById(api, billId) as unknown as BillRow | undefined;
   if (!bill) throw new Error("That bill is not before any body.");
-  // A body's own name (the House of Representatives, a council), else its office's title.
-  const title = (id: string) =>
-    bodyOf(api, id)?.bodyName ??
-    (officeById(api, id) as { title?: string } | undefined)?.title ??
-    "";
+  const title = (id: string) => bodyNameOf(api, id);
   const you =
     asId ?? snapshotExplicitControlV1(core).personId ?? core.playerId ?? "";
   // The player's own name leads a roll, so a long roll still shows where they voted.
@@ -564,6 +569,8 @@ export function followedBills(core: CoreState, asId?: string) {
         return {
           id: bill.id,
           number: spokenDesignation(bill.number, bill.form.kind),
+          // The body that has the bill: two bodies number their own ordinances alike.
+          body: bodyNameOf(api, bill.bodyOfficeId),
           title: billPaper(core, bill.id).title,
           sponsor: stage.sponsor,
           stage: stage.stage,

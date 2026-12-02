@@ -56,8 +56,11 @@ import {
 } from "./ui/palette-setting.mjs";
 import { factRow, noteLine } from "./ui/list-row.mjs";
 import { picture as pictureFrame } from "./ui/picture.mjs";
-import { select, optionsOf, numberBox, statusLine } from "./ui/fields.mjs";
+import { select, numberBox, statusLine } from "./ui/fields.mjs";
 import { lookRow } from "./ui/look-row.mjs";
+import { setChoiceWords } from "./ui/choice-menu.mjs";
+import { datePicker } from "./ui/date-picker.mjs";
+import { lockLabel, lockToggle } from "./ui/lock.mjs";
 import { fitUiScale, uiScale, viewHeight, viewWidth } from "./ui/dom.mjs";
 import { termWord } from "./ui/term.mjs";
 import { watchTerms } from "./ui/term-mark.mjs";
@@ -90,7 +93,12 @@ import { travelScreen } from "./ui/travel-screen.mjs";
 import { meetingItem } from "./ui/meeting-item.mjs";
 
 import { prose, heading, labeled, smallText } from "./ui/text.mjs";
-import { engraveMasthead, readerBody, readerMore } from "./ui/newspaper.mjs";
+import {
+  editionDate,
+  engraveMasthead,
+  readerBody,
+  readerMore,
+} from "./ui/newspaper.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
 import {
   stripScreen,
@@ -582,7 +590,12 @@ function openNewsReader(news) {
   };
   $("news-reader-masthead").textContent = outlet.name ?? controls.news.desk;
   engraveMasthead($("news-reader-masthead"), outlet);
-  $("news-reader-date").textContent = dateWords(today(), { weekday: true });
+  $("news-reader-date").textContent = dateWords(
+    editionDate(news.stories, today()),
+    {
+      weekday: true,
+    },
+  );
   $("news-reader").className = `panel paper paper-${
     ["broadsheet", "modern", "tabloid", "weekly"].includes(outlet.layout)
       ? outlet.layout
@@ -865,6 +878,7 @@ const policyLabel = (question) =>
   controls.policyNames?.[question] ?? words(question);
 const controlsReady = api("/api/controls").then((value) => {
   controls = value;
+  setChoiceWords(value.choiceMenu);
   // A dimmed title entry's reason is a control name from data, never typed here.
   for (const el of document.querySelectorAll("[data-label]"))
     el.textContent =
@@ -882,6 +896,9 @@ function renderPacket(value) {
   packet = value ?? packet;
   const open = packet?.kind === "stop";
   $("hour").disabled = $("day").disabled = $("week").disabled = busy || open;
+  // A press while a press is still running does nothing (`act` takes one at a time), so
+  // the button says so instead of looking pressable and ignoring the click.
+  $("continue").disabled = busy;
   show("continue", packet?.kind === "stop");
   if (packet) {
     clockAt = packet.at;
@@ -924,11 +941,59 @@ async function renderJournalNote() {
   }
   shownJournalLine = line;
 }
+/**
+ * A race the player announced for whose filing is open, or closes within the week, is a toast
+ * until they file: the Calendar's own line for it, and File for it opens the counter. Derived from
+ * the records on every refresh, so a game loaded onto an open window shows it too; a close is
+ * remembered for that stage of that race, and the closing week brings it back.
+ */
+const closedFilingNotes = new Set();
+// The race whose page the Elections tab opens on, once (Sim to a filing day sets it).
+let electionsFocus = null;
+// The filing morning a Sim to is running toward: its race's page opens when the clock reaches it.
+let filingJump = null;
+async function landOnFilingMorning() {
+  if (!filingJump || today() < filingJump.date || packet?.kind === "stop")
+    return false;
+  const { contestId, date } = filingJump;
+  // Past the morning (the player went on another way): nothing to land on.
+  filingJump = null;
+  if (today() > date) return false;
+  electionsFocus = contestId;
+  await openSheet("campaigns");
+  return true;
+}
+async function renderFilingNote() {
+  const notices = await api("/api/government/filing-notices").catch(() => null);
+  // A read that failed leaves the toast as it is.
+  if (!notices) return;
+  const note = notices.find(
+    (n) => !closedFilingNotes.has(`${n.contestId}:${n.stage}`),
+  );
+  if (!note) {
+    hideToast($("filing-note"));
+    return;
+  }
+  const key = `${note.contestId}:${note.stage}`;
+  $("filing-note-label").textContent = controls.localRaces.fileForIt;
+  $("filing-note-line").textContent = note.line;
+  $("filing-note-open").onclick = () => {
+    closedFilingNotes.add(key);
+    hideToast($("filing-note"));
+    openFiling(note.filedWith, note.contestId);
+  };
+  $("filing-note-close").onclick = () => {
+    closedFilingNotes.add(key);
+    hideToast($("filing-note"));
+  };
+  showToast($("filing-note"));
+}
 async function refresh(scene = {}) {
   await Promise.all([
     renderScene(scene),
     renderCard(),
     renderJournalNote(),
+    renderFilingNote(),
     markNews(false),
   ]);
   // When your character dies, carry on as someone connected to them.
@@ -951,6 +1016,7 @@ async function refresh(scene = {}) {
   // No card notice that "a law took effect" (owner, Oct 27: "Why am I getting a
   // notification that a law took effect?"): a law that reaches the player is
   // told by its own scene and story, which say how.
+  if (await landOnFilingMorning()) return;
   if (openTab) await openSheet(openTab);
 }
 
@@ -982,6 +1048,13 @@ async function act(path) {
       // (or, with no ballot here, go on with the day).
       await electionMorning(result.pollingPlace);
       busy = false;
+      // A Continue already spent the stop that brought the day here, so sending it again
+      // is refused as stale (every election morning reached by Continue, the second
+      // request of the recorded replays): take back what the server holds instead.
+      if (path.startsWith("/api/resume")) {
+        if (!(await resyncOpenStop())) await refresh();
+        return;
+      }
       return act(path);
     }
     await refresh();
@@ -1663,7 +1736,10 @@ function atThePolls(scene) {
       $("ballot").replaceChildren(
         ballotPaper({
           contests: scene.contests,
-          labels: { ...labels, blank: controls.polling?.leaveBlank },
+          labels: {
+            ...labels,
+            blank: controls.polling?.leaveBlank,
+          },
           onMark: async (contestId, candidateId) => {
             // The visit may already be over (voted, or the polls closed): the ballot closes
             // with it and goes on, never a live button on a ballot nobody is standing at.
@@ -3540,8 +3616,9 @@ const sheets = {
       calendarScreen({
         date,
         items,
-        labels,
+        labels: { ...labels, fileForIt: controls.localRaces.fileForIt },
         held: packet?.kind === "stop",
+        onFile: ({ contestId, filedWith }) => openFiling(filedWith, contestId),
         onAdvance: (day) => {
           closeSheet();
           act(`/api/advance?mode=calendar&date=${day}`);
@@ -3573,7 +3650,10 @@ const sheets = {
         : []),
       // Views registered from their own files (ui/dev-views.mjs, slot "calendar").
       ...(devModeOn()
-        ? await devViewNodes("calendar", { onDone: () => refresh() })
+        ? await devViewNodes("calendar", {
+            onDone: () => refresh(),
+            dateWords: controls.datePicker,
+          })
         : []),
     ];
   },
@@ -3864,9 +3944,6 @@ const sheets = {
         columns: [
           [
             ...(seeing.length ? [{ title: labels.seeing, rows: seeing }] : []),
-            ...(stopping.length
-              ? [{ title: labels.sceneStop, rows: stopping }]
-              : []),
             {
               title: labels.leave,
               rows: [
@@ -3874,6 +3951,9 @@ const sheets = {
               ],
             },
           ],
+          ...(stopping.length
+            ? [[{ title: labels.sceneStop, rows: stopping }]]
+            : []),
           [
             {
               title: labels.devMode,
@@ -3935,7 +4015,7 @@ const sheets = {
       trail: part,
       presentation: { imageUrl: part.picture },
       presentCount: 0,
-      presentNames: [],
+      present: [],
       reasons: [],
       organizationId: part.filing.id,
     }));
@@ -3968,42 +4048,27 @@ const sheets = {
             .replace("{day}", dateWords(hours.opens.date, { weekday: true }))
             .replace("{time}", timeWords(hours.opens.minuteOfDay))
         : "";
+      // Everyone named opens their card.
       const known = new Set((p.known ?? []).map((k) => k.name));
-      const who = peopleSentence([
-        ...(p.known ?? []).map((k) => ({
-          name: k.name,
+      const who = peopleSentence(
+        [
+          ...(p.known ?? []),
+          ...(p.present ?? []).filter((person) => !known.has(person.name)),
+        ].map((person) => ({
+          name: person.name,
           onOpen: () => {
             closeSheet();
-            showPerson({ personId: k.personId });
+            showPerson({ personId: person.personId });
           },
         })),
-        ...(p.presentNames ?? [])
-          .filter((name) => !known.has(name))
-          .map((name) => ({ name })),
-      ]);
+      );
       const open = p.filing
         ? opensLine || labels.filing
         : p.presentCount
           ? labels.open
           : labels.closed;
-      // Why it is listed (play-travel-in-a-village-lists-no-town-office): each
-      // of the records' reasons once.
-      const why = p.filing
-        ? [labels.reasons?.filing].filter(Boolean)
-        : [
-            ...new Set(
-              (p.reasons ?? [])
-                .map((r) => labels.reasons?.[r.kind])
-                .filter(Boolean),
-            ),
-          ];
       return {
-        facts: [
-          { label: labels.openLabel, value: open },
-          ...(why.length
-            ? [{ label: labels.why, value: why.join(" · ") }]
-            : []),
-        ],
+        facts: [{ label: labels.openLabel, value: open }],
         who,
         does: doHere(p),
       };
@@ -4023,7 +4088,15 @@ const sheets = {
                 // Who is there now, as every place says.
                 load: async () => ({
                   who: home.who.length
-                    ? peopleSentence(home.who.map((name) => ({ name })))
+                    ? peopleSentence(
+                        home.who.map((person) => ({
+                          name: person.name,
+                          onOpen: () => {
+                            closeSheet();
+                            showPerson({ personId: person.personId });
+                          },
+                        })),
+                      )
                     : null,
                 }),
                 go: { label: labels.goHome, onClick: goHome },
@@ -4271,32 +4344,37 @@ const sheets = {
         ),
       });
       simButton.dataset.testid = "sim-to-filing";
-      simButton.addEventListener("click", () => {
+      simButton.addEventListener("click", async () => {
         closeSheet();
-        act(`/api/advance?mode=calendar&date=${race.filingOpens}`);
+        await act(`/api/advance?mode=calendar&date=${race.filingOpens}`);
+        // Landed on the filing morning with the clock free: the race's page is open with File for it.
+        // A stop on the way (a scene, the polls) keeps the clock; the run on to that morning, once
+        // the stop is released, lands there the same way (refresh), and the toast and the Calendar
+        // offer the filing too.
+        filingJump = { contestId: race.contestId, date: race.filingOpens };
+        await landOnFilingMorning();
       });
-      // A race the player cannot run for says so on a disabled button, never on a caption under
-      // the buttons (the CTO's send-back, Nov 24; the Nov 8 no-subtext rule), and then offers no
-      // Sim to a filing date that is not theirs. A race not yet open says it through its dates
-      // and its Sim button alone.
+      // A race the player cannot file for today keeps its File for it, disabled, and says why when
+      // the pointer rests on it: the engine's reason in words (owner, Dec 1: "put the reason on the
+      // disabled button itself ... where you hover over it and then it tells you"), never a caption
+      // under the buttons (the Nov 8 no-subtext rule) and never a native title. A race whose filing
+      // hasn't opened keeps its Sim to the opening day.
+      const whyNot =
+        cannotFileWords ?? (race.bar ? closedOfficeWords(race, labels) : null);
       const refusedButton =
-        !mayFile &&
-        !race.mayAnnounce &&
-        !race.announced &&
-        !cannotFileWords &&
-        race.bar &&
-        race.bar !== "window-not-open" &&
-        labels.refusal[race.bar]
+        !filed.has(race.contestId) && !(mayFile && !cannotFile) && whyNot
           ? makeButton({
-              textContent: closedOfficeWords(race, labels),
+              textContent: labels.fileForIt,
               disabled: true,
+              reason: whyNot,
             })
           : null;
+      if (refusedButton) refusedButton.dataset.testid = "file-for-it-disabled";
       const raceButtons = [
         ...(mayFile && !cannotFile ? [fileButton] : []),
         ...(race.mayAnnounce ? [announceButton] : []),
         ...(refusedButton ? [refusedButton] : []),
-        ...(opensLater && !refusedButton ? [simButton] : []),
+        ...(opensLater && race.bar === "window-not-open" ? [simButton] : []),
       ];
       return [
         rosterTitle(
@@ -4401,9 +4479,6 @@ const sheets = {
               ]),
             ),
             ...(raceButtons.length ? [buttonRow(...raceButtons)] : []),
-            ...(cannotFileWords
-              ? [prose(cannotFileWords, "record-empty")]
-              : []),
           ),
         ),
       ];
@@ -4485,7 +4560,9 @@ const sheets = {
       aside:
         (filed.has(race.contestId)
           ? status(race)
-          : race.announced
+          : // An announced race says so only until its window opens: then the row says File for it.
+            race.announced &&
+              !(race.filingOpen && race.playerMayFile && race.filedWith)
             ? labels.youAnnounced
             : // Old enough only after this race's filing closes: filing never
               // opens for them in this race, so its line names no filing day.
@@ -4553,10 +4630,13 @@ const sheets = {
         : []),
     ];
     if (!groups.length) return [prose(labels.noBallot, "record-empty")];
+    const focus = electionsFocus;
+    electionsFocus = null;
     return rosterScreen({
       title: labels.title,
       groups,
       className: "elections-screen",
+      chosenKey: focus,
       // The tab already says Elections; every row takes its aside on its own
       // line, and the list shows whole rows only.
       headed: false,
@@ -4613,7 +4693,8 @@ const sheets = {
           .map((item) => ({
             key: item.id,
             label: item.title,
-            aside: item.number,
+            // The number and the body that has the bill: two bodies number alike.
+            aside: [item.number, item.body].filter(Boolean).join(" · "),
           })),
       })),
       render: (entry, show) => void openBillPaper(entry.key, show, () => {}),
@@ -5554,9 +5635,14 @@ const groups = {
 };
 const groupOf = (tab) =>
   Object.entries(groups).find(([, tabs]) => tabs.includes(tab))?.[0] ?? tab;
+// The Politics tab the player was last on, for this life: the rail button reopens it there
+// (owner, Dec 1, S41: "Politics always reopens on Government > Federal, never the tab I was on").
+let politicsLast = { for: undefined, tab: undefined };
 async function openSheet(tab) {
   await controlsReady;
-  if (tab === "politics") tab = "government";
+  const fromRail = tab === "politics";
+  if (fromRail)
+    tab = (politicsLast.for === me?.id && politicsLast.tab) || "government";
   openTab = tab;
   if (tab !== "news") newsShowing = null;
   if (tab === "news") {
@@ -5598,6 +5684,9 @@ async function openSheet(tab) {
         politics.filings.length > 0 ||
         politics.ofVotingAge),
   );
+  // The tab it left off on may be gone (a campaign that ended): Politics then opens on Government.
+  if (fromRail && !tabNames.includes(tab)) return openSheet("government");
+  if (group === "politics") politicsLast = { for: me?.id, tab };
   // The sheet's tabs on the one tab bar (ui/tab.mjs).
   $("sheet-tabs").replaceChildren(
     ...(tabNames.length > 1
@@ -5738,6 +5827,12 @@ function fitPagersNow(root, waits = 30) {
         break;
       }
       growIntoRoom(box);
+      // The pager cuts itself back to whole rows when its grid settles, after this fit: it asks
+      // for the room again then.
+      if (!box.dataset.grows) {
+        box.dataset.grows = "";
+        box.addEventListener("pagerfit", () => growIntoRoom(box));
+      }
     }
     // The News list is a capped list, not a pager: it takes the room the same way.
     for (const list of root.querySelectorAll(".news-list")) growIntoRoom(list);
@@ -5963,7 +6058,9 @@ if (window.location.protocol === "app:") {
 const drawSeed = () =>
   api("/api/seed").then((value) => {
     $("seed").value = value.seed;
-    $("date").value = value.date;
+    // The opening day is shown in words; the world is asked for it by its record date.
+    $("date").value = dateWords(value.date);
+    $("date").dataset.iso = value.date;
   });
 void drawSeed();
 $("seed-random").addEventListener("click", () => void drawSeed());
@@ -6082,18 +6179,7 @@ const FRONT_OUT = {
   "front-new": () => frontPanel("front-main"),
   "front-advanced": () => frontPanel("front-new"),
   "front-pick": () => frontPanel("front-advanced"),
-  "cr-screen": () => {
-    // After a state is picked, out returns to the states (owner, Oct 28, point 5), then out of
-    // the creator.
-    if (setup.state) {
-      setup.state = null;
-      setup.town = null;
-      $("cr-place-summary-name").textContent = "";
-      void showStates();
-      return;
-    }
-    frontPanel("front-new");
-  },
+  "cr-screen": () => frontPanel("front-new"),
 };
 document.getElementById("front-close")?.addEventListener("click", () => {
   const here = FRONT_PANELS.find((id) => !document.getElementById(id).hidden);
@@ -6133,49 +6219,50 @@ const setup = {
   // The creator's open tab of clothes and the look last shown, so a tab flips at once.
   lookTab: "everyday",
   lookView: null,
+  // The rows the player locked: Randomize leaves them as they are (owner, Dec 1).
+  locks: new Set(),
 };
+/** A row's lock: lit while it is locked, so Randomize skips the row. */
+function lockFor(id, rowName) {
+  return lockToggle({
+    id,
+    name: (controls.creator.lock ?? "").replace("{row}", rowName),
+    locked: setup.locks.has(id),
+    onToggle: (on) => setup.locks[on ? "add" : "delete"](id),
+  });
+}
+/** Puts each lockable row's lock before its name, once the creator's words are in. */
+function attachLocks() {
+  for (const host of document.querySelectorAll("#cr-screen [data-lockable]")) {
+    if (host.querySelector(":scope > .label-cell")) continue;
+    const id = host.dataset.lockable;
+    lockLabel(
+      host.querySelector(":scope > .label"),
+      lockFor(id, controls.creator.rows[id] ?? ""),
+    );
+  }
+}
 /** A record value as the player reads it: an ISO date in words, else as kept. */
 function dateOrValue(value) {
   return /^\d{4}-\d{2}-\d{2}$/.test(String(value)) ? dateWords(value) : value;
 }
-$("cr-month").replaceChildren(
-  ...optionsOf(MONTH_NAMES.map((name, i) => ({ value: i + 1, label: name }))),
-);
-function fillDays() {
-  const month = Number($("cr-month").value);
-  const length = new Date(Date.UTC(2001, month, 0)).getUTCDate();
-  const keep = Number($("cr-day").value) || 1;
-  $("cr-day").replaceChildren(
-    ...optionsOf(
-      Array.from({ length }, (_, i) => ({
-        value: i + 1,
-        label: String(i + 1),
-      })),
-    ),
-  );
-  $("cr-day").value = String(Math.min(keep, length));
+/** The birthday: one date picker in the game's look. The years a month and day allow come from the server. */
+let birthday = null;
+/** Draws the date picker once the creator's words are in. */
+function drawBirthday() {
+  birthday = datePicker({
+    labels: controls.datePicker,
+    monthNames: MONTH_NAMES,
+    yearsFor: async (month, day) => {
+      const { start, years } = await api(
+        `/api/creator/years?month=${month}&day=${day}`,
+      );
+      setup.start = start;
+      return years;
+    },
+  });
+  $("cr-birthday").append(birthday);
 }
-async function fillYears(keepYear) {
-  const { start, years } = await api(
-    `/api/creator/years?month=${$("cr-month").value}&day=${$("cr-day").value}`,
-  );
-  setup.start = start;
-  const want = keepYear ?? Number($("cr-year").value);
-  $("cr-year").replaceChildren(
-    ...optionsOf(years.map((row) => ({ value: row.year, label: row.label }))),
-  );
-  const nearest = years.reduce(
-    (best, row) =>
-      Math.abs(row.year - want) < Math.abs(best.year - want) ? row : best,
-    years[0],
-  );
-  $("cr-year").value = String(nearest.year);
-}
-$("cr-month").addEventListener("change", async () => {
-  fillDays();
-  await fillYears();
-});
-$("cr-day").addEventListener("change", () => fillYears());
 /** A filled field drops its missing mark and the line at the bottom. */
 function filledIn() {
   for (const group of document.querySelectorAll("#cr-screen .missing"))
@@ -6188,8 +6275,7 @@ function markGender(g) {
   setup.gender = g;
   filledIn();
   // The look, and the person in it, appear only once a gender is picked (owner, Nov 17).
-  $("cr-screen").classList.remove("no-gender");
-  show("cr-look-col", true);
+  $("cr-look-col").classList.remove("waiting");
   for (const b of document.querySelectorAll("[data-gender]")) {
     const on = b.dataset.gender === g;
     b.setAttribute("aria-pressed", String(on));
@@ -6202,25 +6288,22 @@ function pickGender(g) {
 for (const b of document.querySelectorAll("[data-gender]"))
   b.addEventListener("click", () => pickGender(b.dataset.gender));
 async function setBirthday(b) {
-  $("cr-month").value = String(b.month);
-  fillDays();
-  $("cr-day").value = String(b.day);
-  await fillYears(b.year);
+  await birthday.set(b);
 }
 /** The birthday a new creator opens on: the youngest a life may begin at, 18, unless one is picked (owner, Nov 16 and 17). */
 async function defaultBirthday() {
-  fillDays();
-  await fillYears(9999);
+  await birthday.set({ year: 9999, month: 1, day: 1 });
 }
 
 /** Opens the creator for Start a life. */
 async function openCreator() {
   // The seed Advanced holds, drawn when the page loads, draws the world.
   setup.seed = $("seed").value || (await api("/api/seed")).seed;
-  if (!$("cr-year").options.length) await defaultBirthday();
   await controlsReady;
+  if (!birthday) drawBirthday();
+  if (!birthday.get().year) await defaultBirthday();
+  attachLocks();
   frontPanel("cr-screen");
-  void showStates();
 }
 $("new-life").addEventListener("click", () => frontPanel("front-new"));
 $("new-advanced").addEventListener("click", () => {
@@ -6256,76 +6339,54 @@ function nameFigure() {
 for (const id of ["cr-given", "cr-family"])
   $(id).addEventListener("input", nameFigure);
 
-// Where are you from: a state, then a city or town with its population.
-let states = [];
-async function showStates() {
-  if (!states.length) states = await api("/api/creator/states");
-  const show2 = !setup.state;
-  show("cr-state-pick", show2);
-  show("cr-town-pick", !show2);
-  if (show2) listStates();
-  else void listTowns();
-}
-function listStates() {
-  const q = $("cr-state-search").value.trim().toLowerCase();
-  $("cr-states").replaceChildren(
-    ...states
-      .filter((s) => s.name.toLowerCase().includes(q))
-      .map((s) => {
-        const b = makeButton({
-          className: "item",
-          textContent: s.name,
-        });
-        b.dataset.testid = `state-${s.key}`;
-        b.addEventListener("click", () => {
-          setup.state = s;
-          holdCapitol(s);
-          $("cr-state-name").textContent = s.name;
-          $("cr-town-search").value = "";
-          void showStates();
-        });
-        return b;
-      }),
-  );
-}
-$("cr-state-search").addEventListener("input", listStates);
-$("cr-state").addEventListener("click", () => {
-  setup.state = null;
-  setup.town = null;
-  void showStates();
-});
+// Where are you from: one typed field. What is typed finds towns in every state (a few at a
+// time, so the list never scrolls); choosing one fills the state too (owner, Dec 1: "the town is typed").
 let townAsk = 0;
 async function listTowns() {
   const ask = ++townAsk;
+  const typed = $("cr-town-search").value.trim();
+  const plate = $("cr-towns");
+  if (!typed) {
+    plate.hidden = true;
+    return;
+  }
   const towns = await api(
-    `/api/creator/towns?${new URLSearchParams({ state: setup.state.key, q: $("cr-town-search").value, seed: setup.seed })}`,
+    `/api/creator/places?${new URLSearchParams({ q: typed, seed: setup.seed })}`,
   );
   if (ask !== townAsk) return;
   const count = new Intl.NumberFormat("en-US");
   const words = controls.creator ?? {};
-  $("cr-towns").replaceChildren(
+  plate.replaceChildren(
     ...towns.map((t) =>
       townRow(
         t,
         words,
         (n) => count.format(n),
         (town) => {
+          setup.state = town.state;
+          holdCapitol(town.state);
           setup.town = town;
           showPlaceName();
           filledIn();
+          $("cr-town-search").value = "";
+          plate.hidden = true;
         },
       ),
     ),
   );
+  plate.hidden = towns.length === 0;
 }
 $("cr-town-search").addEventListener("input", () => void listTowns());
+document.addEventListener("pointerdown", (event) => {
+  if (!$("cr-town-pick").contains(event.target)) $("cr-towns").hidden = true;
+});
 
 // The portrait's size in the creator (layout, not game rules): it starts at `start`
 // and is the one part that gives way, so a tall look (a man's or a nonbinary person's
 // extra rows) with a name filled in still fits the window, and a short one fills the
 // room it has (owner, Nov 17: no empty space in the creator; the CTO's catch, Nov 24:
 // the panel's top edge ran off screen).
-const PORTRAIT_COLUMN = { start: 230, least: 140, most: 270, margin: 24 };
+const PORTRAIT_COLUMN = { start: 186, least: 140, margin: 24, slack: 10 };
 /** Draws the portrait, keeping the one being left up until the new one has every piece, so it is never blank while the look changes (owner, Nov 16, N16-9). */
 function drawPortrait(view, tab, column) {
   const portrait = drawFace(view.faces[tab], { shape: "bust", column });
@@ -6343,21 +6404,28 @@ function drawPortrait(view, tab, column) {
 }
 /** Resizes the portrait to the room the window leaves the panel: smaller when the panel runs past the window, larger when it has room to spare. */
 function fitPortrait(view, tab) {
-  const { least, most, margin } = PORTRAIT_COLUMN;
+  const { least, margin } = PORTRAIT_COLUMN;
   const shown =
     setup.portraitShown ?? setup.portraitColumn ?? PORTRAIT_COLUMN.start;
   const room = viewHeight() - margin - $("front").offsetHeight;
+  // The portrait keeps its size; only a window too short for the panel makes it smaller, so
+  // the panel never changes size as rows come and go (owner, Dec 1: "no jumping").
   const next = Math.round(
     Math.max(
       least,
       Math.min(
-        most,
+        PORTRAIT_COLUMN.start,
         room < 0 ? shown + room : room > 40 ? shown + room - 20 : shown,
       ),
     ),
   );
   if (next === (setup.portraitColumn ?? PORTRAIT_COLUMN.start)) return;
   setup.portraitColumn = next;
+  // The room held for the portrait follows its size, so a short window shrinks the panel.
+  $("cr-figure").style.setProperty(
+    "--creator-portrait",
+    `${next + PORTRAIT_COLUMN.slack}px`,
+  );
   drawPortrait(view, tab, next);
 }
 // Character appearance: the look's bust (the one every screen will draw) and
@@ -6373,6 +6441,7 @@ function showLook(view) {
     lookRow(r, {
       onPick: (id, option) => void pickLook(id, option),
       picture: (option) => drawFace(option.face, { shape: option.picture }),
+      lock: (r) => lockFor(r.id, r.label),
     });
   const tabs = Object.entries(controls.creator.lookTabs).filter(([key]) =>
     view.rows.some((r) => r.tab === key),
@@ -6483,33 +6552,70 @@ const CAPITOL_WAIT_MS = 800;
 /** The picture to show for a state's capitol: the one already in hand, else its address. */
 const capitolSrc = (url) =>
   heldCapitol?.url === url && heldCapitol.blob ? heldCapitol.blob : url;
-// One Random draws the whole character (owner, Nov 17: "you should be able to randomize an
-// entire character"): gender, name, birthday, place and look, on the creator's seed.
+// Randomize draws the whole character (owner, Nov 17: "you should be able to randomize an
+// entire character"): gender, name, birthday, place and look, on the creator's seed. A row the
+// player locked stays as it is (owner, Dec 1). A locked look row, like a locked gender, keeps the
+// gender: the look's pictures belong to it.
 $("cr-random").addEventListener("click", async () => {
   setup.nameDraws++;
   setup.birthdayDraws++;
   setup.placeDraws++;
   setup.appearanceDraws++;
   const draw = setup.nameDraws;
+  const was = setup.lookView?.rows ?? [];
+  const lockedLook = was.filter((row) => setup.locks.has(row.id));
+  const keepGender =
+    setup.gender && (setup.locks.has("gender") || lockedLook.length > 0);
   const who = await api(
     `/api/creator/character?${new URLSearchParams({ seed: setup.seed, draw })}`,
   );
-  setup.state = who.place.state;
-  holdCapitol(setup.state);
-  setup.town = who.place.town;
-  $("cr-state-name").textContent = who.place.state.name;
-  showPlaceName();
-  $("cr-given").value = who.name.givenName;
-  $("cr-family").value = who.name.familyName;
-  nameFigure();
-  await setBirthday(who.birthday);
-  markGender(who.gender);
+  // A newer press has gone out since: its draw is the one that lands.
+  const stale = () => draw !== setup.nameDraws;
+  if (stale()) return;
+  const gender = keepGender ? setup.gender : who.gender;
+  if (!setup.locks.has("town")) {
+    setup.state = who.place.state;
+    holdCapitol(setup.state);
+    setup.town = who.place.town;
+    showPlaceName();
+  }
+  if (!setup.locks.has("name")) {
+    const name =
+      gender === who.gender
+        ? who.name
+        : await api(
+            `/api/creator/name?${new URLSearchParams({ seed: setup.seed, draw, gender })}`,
+          );
+    if (stale()) return;
+    $("cr-given").value = name.givenName;
+    $("cr-family").value = name.familyName;
+    nameFigure();
+  }
+  if (!setup.locks.has("birthday")) await setBirthday(who.birthday);
+  markGender(gender);
+  let look =
+    gender === who.gender
+      ? who.look
+      : await api(`/api/creator/appearance?${lookQuery({})}`);
+  if (stale()) return;
+  // The locked rows go back on the drawn look, each by the pick that was on it.
+  for (const row of lockedLook) {
+    const pick = row.options?.find((option) => option.chosen)?.id;
+    // Only a pick the drawn look offers goes back on: a row the look does not have (a top's color
+    // with no top yet), or a choice it does not list, is left as drawn.
+    const offered = look.rows.find((r) => r.id === row.id);
+    if (!pick || !offered?.options?.some((option) => option.id === pick))
+      continue;
+    look = await post(
+      `/api/creator/appearance?${lookQuery({ recipe: JSON.stringify(look.recipe), row: row.id, pick })}`,
+    );
+  }
+  if (stale()) return;
   setup.previous = [];
-  setup.initial = who.look.recipe;
-  showLook(who.look);
-  setup.lookGender = who.gender;
+  setup.initial = look.recipe;
+  showLook(look);
+  setup.lookGender = gender;
   filledIn();
-  await showStates();
 });
 $("cr-reset").addEventListener(
   "click",
@@ -6534,9 +6640,9 @@ $("cr-begin").addEventListener("click", () => {
       givenName: $("cr-given").value.trim(),
       familyName: $("cr-family").value.trim(),
       gender: setup.gender,
-      birthYear: Number($("cr-year").value),
-      birthMonth: Number($("cr-month").value),
-      birthDay: Number($("cr-day").value),
+      birthYear: birthday.get().year,
+      birthMonth: birthday.get().month,
+      birthDay: birthday.get().day,
       recipe: setup.recipe,
     },
   });
@@ -6795,7 +6901,7 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
     let life;
     try {
       life = await post(
-        `/api/newlife?${new URLSearchParams({ seed, date: $("date").value, ...(placeKey ? { placeKey } : {}), ...(person ? { person: JSON.stringify(person) } : {}), ...(settings ? { settings: JSON.stringify(settings) } : {}) })}`,
+        `/api/newlife?${new URLSearchParams({ seed, date: $("date").dataset.iso, ...(placeKey ? { placeKey } : {}), ...(person ? { person: JSON.stringify(person) } : {}), ...(settings ? { settings: JSON.stringify(settings) } : {}) })}`,
       );
     } finally {
       progress.stop();

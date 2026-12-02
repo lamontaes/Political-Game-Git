@@ -1,17 +1,12 @@
 import { corePlaceByJurisdictionId } from "./place-lookup";
 import mixData from "./data/household-mix.json" with { type: "json" };
 import type { EntityId } from "./kernel/brands";
+import type { HouseholdShape } from "./types";
 
 /** Where the counts came from, and how many geographies the survey gave and withheld. */
 export const HOUSEHOLD_MIX_META = mixData.meta;
 
-/** The shapes a town's households are drawn in. */
-export type HouseholdShape =
-  | "alone"
-  | "couple"
-  | "couple-with-children"
-  | "parent-with-children"
-  | "housemates";
+export type { HouseholdShape };
 
 /** In the order the generated rows list them. */
 export const HOUSEHOLD_SHAPE_ORDER: readonly HouseholdShape[] = [
