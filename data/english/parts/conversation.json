@@ -5328,10 +5328,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-disagree.on-said-it-isn-t-simple-and-i-lean-the-other-way",
+      "key": "conversation.address-point-answer-disagree.i-lean-the-other-way-on-said-but-it-isn-t-simple",
       "move": "address-point-answer-disagree",
       "kind": "spoken",
-      "text": "On {said}, it isn't simple, and I lean the other way.",
+      "text": "I lean the other way on {said}, but it isn't simple.",
       "uses": [
         {
           "move": "address-point-answer-disagree",
@@ -37587,10 +37587,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-answer-agree.on-about-people-don-t-admit-how-much-it-matters",
+      "key": "conversation.own-view-answer-agree.i-ve-felt-that-way-about-about-for-a-while",
       "move": "own-view-answer-agree",
       "kind": "spoken",
-      "text": "On {about}, people don't admit how much it matters.",
+      "text": "I've felt that way about {about} for a while.",
       "uses": [
         {
           "move": "own-view-answer-agree",
@@ -37839,10 +37839,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-answer-disagree.on-about-i-d-say-it-s-worth-a-try",
+      "key": "conversation.own-view-answer-disagree.i-d-give-about-a-try",
       "move": "own-view-answer-disagree",
       "kind": "spoken",
-      "text": "On {about}, I'd say it's worth a try.",
+      "text": "I'd give {about} a try.",
       "uses": [
         {
           "move": "own-view-answer-disagree",
@@ -37897,10 +37897,10 @@
       "elements": ["a-listener-asks-what-is-behind-a-view"]
     },
     {
-      "key": "conversation.own-view-answer-why.what-made-you-land-on-about",
+      "key": "conversation.own-view-answer-why.what-made-you-say-that-about-about",
       "move": "own-view-answer-why",
       "kind": "spoken",
-      "text": "What made you land on {about}?",
+      "text": "What made you say that about {about}?",
       "uses": [
         {
           "move": "own-view-answer-why",
@@ -37917,10 +37917,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-answer-why.why-about-of-all-things",
+      "key": "conversation.own-view-answer-why.what-got-you-thinking-about-about",
       "move": "own-view-answer-why",
       "kind": "spoken",
-      "text": "Why {about}, of all things?",
+      "text": "What got you thinking about {about}?",
       "uses": [
         {
           "move": "own-view-answer-why",
@@ -38511,29 +38511,6 @@
         }
       ],
       "bearing": "curious",
-      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02"
-    },
-    {
-      "key": "conversation.own-view-back-closer.nobody-asked-me-about-about-before-tonight",
-      "move": "own-view-back-closer",
-      "kind": "spoken",
-      "text": "Nobody asked me about {about} before tonight.",
-      "uses": [
-        {
-          "move": "own-view-back-closer",
-          "subject": "own-view-back",
-          "role": "closer",
-          "requiresFacts": ["has-reason", "about"]
-        }
-      ],
-      "piece": {
-        "of": "own-view-back",
-        "part": "closer"
-      },
-      "bearing": "tender",
       "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
       "origin": "authored",
       "author": "Story Home",
