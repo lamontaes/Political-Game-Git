@@ -673,18 +673,6 @@ export async function playLife(
       canvassUntil?: string,
     ) => {
       for (let jump = 0; jump < MOST_JUMPS && date() < target; jump += 1) {
-        // A stop left open (by the counter, a night or a scene's reply) is
-        // played first: the clock moves only from a choice or a finished day.
-        const open = world.player?.packet as Json | undefined;
-        if (open?.kind === "stop") await drive({ packet: open });
-        const held = heldOpen();
-        if (held) {
-          reach(`held: ${held}`);
-          return false;
-        }
-        // Toward the election the road goes a month at a time: the night
-        // route answers for the newest election only, so a primary's night
-        // is read before the general's day hides it.
         // While the petition can still be filled, the road goes out on doors
         // once a week, as a player gathers names (owner, Nov 14: a doors
         // outing is how signatures come in).
@@ -697,6 +685,18 @@ export async function playLife(
               `/api/campaign/day?${new URLSearchParams({ filingId, kind: "canvass" })}`,
             ).catch(() => null);
         }
+        // A stop left open (by the counter, a night or a scene's reply) is
+        // played first: the clock moves only from a choice or a finished day.
+        const open = world.player?.packet as Json | undefined;
+        if (open?.kind === "stop") await drive({ packet: open });
+        const held = heldOpen();
+        if (held) {
+          reach(`held: ${held}`);
+          return false;
+        }
+        // Toward the election the road goes a month at a time: the night
+        // route answers for the newest election only, so a primary's night
+        // is read before the general's day hides it.
         const step = [
           target,
           ...(nights ? [addDays(makeIsoDate(date()), NIGHTS_EVERY_DAYS)] : []),
