@@ -91249,10 +91249,10 @@
       "bearing": "braced"
     },
     {
-      "key": "scene-talk.state-ask.i-heard-your-answer-on-and-i-don-t-share-it-i-d-like-to-hear-why-with-nobody-cla",
+      "key": "scene-talk.state-ask.i-heard-your-answer-on-and-i-don-t-share-it-i-d-like-to-hear-why-before-everyone",
       "move": "state-ask",
       "kind": "spoken",
-      "text": "I heard your answer on {issue}, and I don't share it. I'd like to hear why, with nobody clapping.",
+      "text": "I heard your answer on {issue}, and I don't share it. I'd like to hear why, before everyone in {place} hears it secondhand.",
       "uses": [
         {
           "subject": "scene",
@@ -91261,7 +91261,7 @@
           "step": "state",
           "move": "ask",
           "role": "asker",
-          "requiresFacts": ["host-opposed", "issue"],
+          "requiresFacts": ["host-opposed", "issue", "place"],
           "excludesFacts": [
             "host-agreed",
             "host-declined",
@@ -91294,7 +91294,7 @@
           "step": "reply",
           "move": "answer",
           "role": "asked",
-          "after": "scene-talk.state-ask.i-heard-your-answer-on-and-i-don-t-share-it-i-d-like-to-hear-why-with-nobody-cla",
+          "after": "scene-talk.state-ask.i-heard-your-answer-on-and-i-don-t-share-it-i-d-like-to-hear-why-before-everyone",
           "requiresFacts": ["host-opposed", "issue"],
           "excludesFacts": [
             "host-agreed",
@@ -91328,7 +91328,7 @@
           "step": "reply",
           "move": "relent",
           "role": "asked",
-          "after": "scene-talk.state-ask.i-heard-your-answer-on-and-i-don-t-share-it-i-d-like-to-hear-why-with-nobody-cla",
+          "after": "scene-talk.state-ask.i-heard-your-answer-on-and-i-don-t-share-it-i-d-like-to-hear-why-before-everyone",
           "requiresFacts": ["host-opposed", "issue"],
           "excludesFacts": [
             "host-agreed",
@@ -91362,7 +91362,7 @@
           "step": "reply",
           "move": "offer",
           "role": "asked",
-          "after": "scene-talk.state-ask.i-heard-your-answer-on-and-i-don-t-share-it-i-d-like-to-hear-why-with-nobody-cla",
+          "after": "scene-talk.state-ask.i-heard-your-answer-on-and-i-don-t-share-it-i-d-like-to-hear-why-before-everyone",
           "requiresFacts": ["host-opposed", "issue"],
           "excludesFacts": [
             "host-agreed",
@@ -91384,10 +91384,10 @@
       "bearing": "steady"
     },
     {
-      "key": "scene-talk.state-ask.i-came-hoping-you-d-say-something-closer-to-my-side-on-was-it-ever-open-or-was-i",
+      "key": "scene-talk.state-ask.i-came-hoping-you-d-say-something-closer-to-my-side-on-was-it-ever-open-for-peop",
       "move": "state-ask",
       "kind": "spoken",
-      "text": "I came hoping you'd say something closer to my side on {issue}. Was it ever open, or was it settled before you walked in?",
+      "text": "I came hoping you'd say something closer to my side on {issue}. Was it ever open for people in {place}, or was it settled before you walked in?",
       "uses": [
         {
           "subject": "scene",
@@ -91396,7 +91396,7 @@
           "step": "state",
           "move": "ask",
           "role": "asker",
-          "requiresFacts": ["host-opposed", "issue"],
+          "requiresFacts": ["host-opposed", "issue", "place"],
           "excludesFacts": [
             "host-agreed",
             "host-declined",
@@ -91429,7 +91429,7 @@
           "step": "reply",
           "move": "answer",
           "role": "asked",
-          "after": "scene-talk.state-ask.i-came-hoping-you-d-say-something-closer-to-my-side-on-was-it-ever-open-or-was-i",
+          "after": "scene-talk.state-ask.i-came-hoping-you-d-say-something-closer-to-my-side-on-was-it-ever-open-for-peop",
           "requiresFacts": ["host-opposed", "issue"],
           "excludesFacts": [
             "host-agreed",
@@ -91463,7 +91463,7 @@
           "step": "reply",
           "move": "relent",
           "role": "asked",
-          "after": "scene-talk.state-ask.i-came-hoping-you-d-say-something-closer-to-my-side-on-was-it-ever-open-or-was-i",
+          "after": "scene-talk.state-ask.i-came-hoping-you-d-say-something-closer-to-my-side-on-was-it-ever-open-for-peop",
           "requiresFacts": ["host-opposed", "issue"],
           "excludesFacts": [
             "host-agreed",
@@ -91497,7 +91497,7 @@
           "step": "reply",
           "move": "offer",
           "role": "asked",
-          "after": "scene-talk.state-ask.i-came-hoping-you-d-say-something-closer-to-my-side-on-was-it-ever-open-or-was-i",
+          "after": "scene-talk.state-ask.i-came-hoping-you-d-say-something-closer-to-my-side-on-was-it-ever-open-for-peop",
           "requiresFacts": ["host-opposed", "issue"],
           "excludesFacts": [
             "host-agreed",
@@ -92436,176 +92436,6 @@
       "bearing": "calm"
     },
     {
-      "key": "scene-talk.close-thank.i-ll-be-at-the-next-one-if-the-answer-on-has-moved-i-ll-say-so-out-loud",
-      "move": "close-thank",
-      "kind": "spoken",
-      "text": "I'll be at the next one. If the answer on {issue} has moved, I'll say so out loud.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "town-hall-question",
-          "key": "favor-asked",
-          "step": "close",
-          "move": "thank",
-          "role": "asker",
-          "outcome": "resolved",
-          "requiresFacts": ["host-opposed", "issue"],
-          "excludesFacts": [
-            "host-agreed",
-            "host-declined",
-            "protest",
-            "strike",
-            "outdoors"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Campaign (W3, the town hall)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "favor-asked"
-      },
-      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
-      "bearing": "calm"
-    },
-    {
-      "key": "scene-talk.close-promise.if-you-bring-the-facts-on-i-ll-bring-the-neighbors-that-s-a-promise-from-me",
-      "move": "close-promise",
-      "kind": "spoken",
-      "text": "If you bring the facts on {issue}, I'll bring the neighbors. That's a promise from me.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "town-hall-question",
-          "key": "favor-asked",
-          "step": "close",
-          "move": "promise",
-          "role": "asker",
-          "outcome": "resolved",
-          "requiresFacts": ["host-opposed", "issue"],
-          "excludesFacts": [
-            "host-agreed",
-            "host-declined",
-            "protest",
-            "strike",
-            "outdoors"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Campaign (W3, the town hall)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "promise",
-        "key": "favor-asked"
-      },
-      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
-      "bearing": "firm"
-    },
-    {
-      "key": "scene-talk.close-accept.we-won-t-see-it-the-same-on-i-ll-still-show-up-next-time",
-      "move": "close-accept",
-      "kind": "spoken",
-      "text": "We won't see it the same on {issue}. I'll still show up next time.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "town-hall-question",
-          "key": "favor-asked",
-          "step": "close",
-          "move": "accept",
-          "role": "asker",
-          "outcome": "refused",
-          "requiresFacts": ["host-opposed", "issue"],
-          "excludesFacts": [
-            "host-agreed",
-            "host-declined",
-            "protest",
-            "strike",
-            "outdoors"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Campaign (W3, the town hall)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "favor-asked"
-      },
-      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
-      "bearing": "steady"
-    },
-    {
-      "key": "scene-talk.close-warn.differing-on-is-one-thing-differing-with-no-reason-and-people-will-remember",
-      "move": "close-warn",
-      "kind": "spoken",
-      "text": "Differing on {issue} is one thing. Differing with no reason, and people will remember.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "town-hall-question",
-          "key": "favor-asked",
-          "step": "close",
-          "move": "warn",
-          "role": "asker",
-          "outcome": "refused",
-          "requiresFacts": ["host-opposed", "issue"],
-          "excludesFacts": [
-            "host-agreed",
-            "host-declined",
-            "protest",
-            "strike",
-            "outdoors"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Campaign (W3, the town hall)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "warn",
-        "key": "favor-asked"
-      },
-      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
-      "bearing": "braced"
-    },
-    {
-      "key": "scene-talk.close-press.i-ll-be-waiting-for-what-you-said-you-d-bring-on",
-      "move": "close-press",
-      "kind": "spoken",
-      "text": "I'll be waiting for what you said you'd bring on {issue}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "town-hall-question",
-          "key": "favor-asked",
-          "step": "close",
-          "move": "press",
-          "role": "asker",
-          "outcome": "open",
-          "requiresFacts": ["host-opposed", "issue"],
-          "excludesFacts": [
-            "host-agreed",
-            "host-declined",
-            "protest",
-            "strike",
-            "outdoors"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Campaign (W3, the town hall)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "press",
-        "key": "favor-asked"
-      },
-      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
-      "bearing": "guarded"
-    },
-    {
       "key": "scene-talk.narrate-narrate.the-last-question-is-answered-and-is-already-walking-toward-you.agr",
       "move": "narrate-narrate",
       "kind": "spoken",
@@ -92705,10 +92535,10 @@
       "bearing": "calm"
     },
     {
-      "key": "scene-talk.state-ask.i-liked-what-you-said-on-what-happens-once-everyone-goes-home-when-the-hall-s-em.agr",
+      "key": "scene-talk.state-ask.i-liked-what-you-said-on-what-happens-once-people-in-go-home-and-somebody-pushes.agr",
       "move": "state-ask",
       "kind": "spoken",
-      "text": "I liked what you said on {issue}. What happens once everyone goes home, when the hall's empty and somebody pushes back?",
+      "text": "I liked what you said on {issue}. What happens once people in {place} go home and somebody pushes back?",
       "uses": [
         {
           "subject": "scene",
@@ -92717,7 +92547,7 @@
           "step": "state",
           "move": "ask",
           "role": "asker",
-          "requiresFacts": ["host-agreed", "issue"],
+          "requiresFacts": ["host-agreed", "issue", "place"],
           "excludesFacts": [
             "host-opposed",
             "host-declined",
@@ -92750,7 +92580,7 @@
           "step": "reply",
           "move": "answer",
           "role": "asked",
-          "after": "scene-talk.state-ask.i-liked-what-you-said-on-what-happens-once-everyone-goes-home-when-the-hall-s-em.agr",
+          "after": "scene-talk.state-ask.i-liked-what-you-said-on-what-happens-once-people-in-go-home-and-somebody-pushes.agr",
           "requiresFacts": ["host-agreed", "issue"],
           "excludesFacts": [
             "host-opposed",
@@ -92784,7 +92614,7 @@
           "step": "reply",
           "move": "relent",
           "role": "asked",
-          "after": "scene-talk.state-ask.i-liked-what-you-said-on-what-happens-once-everyone-goes-home-when-the-hall-s-em.agr",
+          "after": "scene-talk.state-ask.i-liked-what-you-said-on-what-happens-once-people-in-go-home-and-somebody-pushes.agr",
           "requiresFacts": ["host-agreed", "issue"],
           "excludesFacts": [
             "host-opposed",
@@ -92818,7 +92648,7 @@
           "step": "reply",
           "move": "offer",
           "role": "asked",
-          "after": "scene-talk.state-ask.i-liked-what-you-said-on-what-happens-once-everyone-goes-home-when-the-hall-s-em.agr",
+          "after": "scene-talk.state-ask.i-liked-what-you-said-on-what-happens-once-people-in-go-home-and-somebody-pushes.agr",
           "requiresFacts": ["host-agreed", "issue"],
           "excludesFacts": [
             "host-opposed",
@@ -92840,10 +92670,10 @@
       "bearing": "steady"
     },
     {
-      "key": "scene-talk.state-ask.you-re-with-us-on-people-like-me-have-heard-that-before-and-then-nothing-what-wi.agr",
+      "key": "scene-talk.state-ask.you-re-with-us-on-people-in-have-heard-that-before-and-then-nothing-what-will-yo.agr",
       "move": "state-ask",
       "kind": "spoken",
-      "text": "You're with us on {issue}. People like me have heard that before and then nothing. What will you actually do?",
+      "text": "You're with us on {issue}. People in {place} have heard that before and then nothing. What will you actually do?",
       "uses": [
         {
           "subject": "scene",
@@ -92852,7 +92682,7 @@
           "step": "state",
           "move": "ask",
           "role": "asker",
-          "requiresFacts": ["host-agreed", "issue"],
+          "requiresFacts": ["host-agreed", "issue", "place"],
           "excludesFacts": [
             "host-opposed",
             "host-declined",
@@ -92885,7 +92715,7 @@
           "step": "reply",
           "move": "answer",
           "role": "asked",
-          "after": "scene-talk.state-ask.you-re-with-us-on-people-like-me-have-heard-that-before-and-then-nothing-what-wi.agr",
+          "after": "scene-talk.state-ask.you-re-with-us-on-people-in-have-heard-that-before-and-then-nothing-what-will-yo.agr",
           "requiresFacts": ["host-agreed", "issue"],
           "excludesFacts": [
             "host-opposed",
@@ -92919,7 +92749,7 @@
           "step": "reply",
           "move": "relent",
           "role": "asked",
-          "after": "scene-talk.state-ask.you-re-with-us-on-people-like-me-have-heard-that-before-and-then-nothing-what-wi.agr",
+          "after": "scene-talk.state-ask.you-re-with-us-on-people-in-have-heard-that-before-and-then-nothing-what-will-yo.agr",
           "requiresFacts": ["host-agreed", "issue"],
           "excludesFacts": [
             "host-opposed",
@@ -92953,7 +92783,7 @@
           "step": "reply",
           "move": "offer",
           "role": "asked",
-          "after": "scene-talk.state-ask.you-re-with-us-on-people-like-me-have-heard-that-before-and-then-nothing-what-wi.agr",
+          "after": "scene-talk.state-ask.you-re-with-us-on-people-in-have-heard-that-before-and-then-nothing-what-will-yo.agr",
           "requiresFacts": ["host-agreed", "issue", "place"],
           "excludesFacts": [
             "host-opposed",
@@ -93722,176 +93552,6 @@
       "bearing": "hopeful"
     },
     {
-      "key": "scene-talk.close-thank.good-i-ll-tell-people-in-what-you-said-on-word-for-word.agr",
-      "move": "close-thank",
-      "kind": "spoken",
-      "text": "Good. I'll tell people in {place} what you said on {issue}, word for word.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "town-hall-question",
-          "key": "favor-asked",
-          "step": "close",
-          "move": "thank",
-          "role": "asker",
-          "outcome": "resolved",
-          "requiresFacts": ["host-agreed", "issue", "place"],
-          "excludesFacts": [
-            "host-opposed",
-            "host-declined",
-            "protest",
-            "strike",
-            "outdoors"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Campaign (W3, the town hall)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "favor-asked"
-      },
-      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
-      "bearing": "warm"
-    },
-    {
-      "key": "scene-talk.close-promise.i-ll-be-at-the-next-one-bring-the-same-answer-on-and-we-ll-get-along-fine.agr",
-      "move": "close-promise",
-      "kind": "spoken",
-      "text": "I'll be at the next one. Bring the same answer on {issue} and we'll get along fine.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "town-hall-question",
-          "key": "favor-asked",
-          "step": "close",
-          "move": "promise",
-          "role": "asker",
-          "outcome": "resolved",
-          "requiresFacts": ["host-agreed", "issue"],
-          "excludesFacts": [
-            "host-opposed",
-            "host-declined",
-            "protest",
-            "strike",
-            "outdoors"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Campaign (W3, the town hall)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "promise",
-        "key": "favor-asked"
-      },
-      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
-      "bearing": "firm"
-    },
-    {
-      "key": "scene-talk.close-accept.alright-i-ll-take-that-for-now-on-keep-it-simple-with-me-and-we-ll-be-fine.agr",
-      "move": "close-accept",
-      "kind": "spoken",
-      "text": "Alright. I'll take that for now on {issue}. Keep it simple with me and we'll be fine.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "town-hall-question",
-          "key": "favor-asked",
-          "step": "close",
-          "move": "accept",
-          "role": "asker",
-          "outcome": "refused",
-          "requiresFacts": ["host-agreed", "issue"],
-          "excludesFacts": [
-            "host-opposed",
-            "host-declined",
-            "protest",
-            "strike",
-            "outdoors"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Campaign (W3, the town hall)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "favor-asked"
-      },
-      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
-      "bearing": "calm"
-    },
-    {
-      "key": "scene-talk.close-warn.you-said-it-in-public-on-people-will-hold-you-to-every-word-of-it.agr",
-      "move": "close-warn",
-      "kind": "spoken",
-      "text": "You said it in public on {issue}. People will hold you to every word of it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "town-hall-question",
-          "key": "favor-asked",
-          "step": "close",
-          "move": "warn",
-          "role": "asker",
-          "outcome": "refused",
-          "requiresFacts": ["host-agreed", "issue"],
-          "excludesFacts": [
-            "host-opposed",
-            "host-declined",
-            "protest",
-            "strike",
-            "outdoors"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Campaign (W3, the town hall)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "warn",
-        "key": "favor-asked"
-      },
-      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
-      "bearing": "braced"
-    },
-    {
-      "key": "scene-talk.close-press.let-me-know-when-you-ve-done-it-i-ll-be-listening-for-it-on.agr",
-      "move": "close-press",
-      "kind": "spoken",
-      "text": "Let me know when you've done it. I'll be listening for it on {issue}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "town-hall-question",
-          "key": "favor-asked",
-          "step": "close",
-          "move": "press",
-          "role": "asker",
-          "outcome": "open",
-          "requiresFacts": ["host-agreed", "issue"],
-          "excludesFacts": [
-            "host-opposed",
-            "host-declined",
-            "protest",
-            "strike",
-            "outdoors"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Campaign (W3, the town hall)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "press",
-        "key": "favor-asked"
-      },
-      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
-      "bearing": "guarded"
-    },
-    {
       "key": "scene-talk.narrate-narrate.didn-t-leave-when-the-hall-emptied-and-now-comes-up-the-side-aisle.dec",
       "move": "narrate-narrate",
       "kind": "spoken",
@@ -93991,10 +93651,10 @@
       "bearing": "braced"
     },
     {
-      "key": "scene-talk.state-ask.i-asked-you-about-and-you-didn-t-answer-i-d-like-an-answer-now-please.dec",
+      "key": "scene-talk.state-ask.i-asked-you-about-and-you-didn-t-answer-i-d-like-an-answer-now-and-so-would-ever.dec",
       "move": "state-ask",
       "kind": "spoken",
-      "text": "I asked you about {issue} and you didn't answer. I'd like an answer now, please.",
+      "text": "I asked you about {issue} and you didn't answer. I'd like an answer now, and so would everyone in {place} who stayed.",
       "uses": [
         {
           "subject": "scene",
@@ -94003,7 +93663,7 @@
           "step": "state",
           "move": "ask",
           "role": "asker",
-          "requiresFacts": ["host-declined", "issue"],
+          "requiresFacts": ["host-declined", "issue", "place"],
           "excludesFacts": [
             "host-opposed",
             "host-agreed",
@@ -94036,7 +93696,7 @@
           "step": "reply",
           "move": "answer",
           "role": "asked",
-          "after": "scene-talk.state-ask.i-asked-you-about-and-you-didn-t-answer-i-d-like-an-answer-now-please.dec",
+          "after": "scene-talk.state-ask.i-asked-you-about-and-you-didn-t-answer-i-d-like-an-answer-now-and-so-would-ever.dec",
           "requiresFacts": ["host-declined", "issue"],
           "excludesFacts": [
             "host-opposed",
@@ -94070,7 +93730,7 @@
           "step": "reply",
           "move": "relent",
           "role": "asked",
-          "after": "scene-talk.state-ask.i-asked-you-about-and-you-didn-t-answer-i-d-like-an-answer-now-please.dec",
+          "after": "scene-talk.state-ask.i-asked-you-about-and-you-didn-t-answer-i-d-like-an-answer-now-and-so-would-ever.dec",
           "requiresFacts": ["host-declined", "issue"],
           "excludesFacts": [
             "host-opposed",
@@ -94104,7 +93764,7 @@
           "step": "reply",
           "move": "offer",
           "role": "asked",
-          "after": "scene-talk.state-ask.i-asked-you-about-and-you-didn-t-answer-i-d-like-an-answer-now-please.dec",
+          "after": "scene-talk.state-ask.i-asked-you-about-and-you-didn-t-answer-i-d-like-an-answer-now-and-so-would-ever.dec",
           "requiresFacts": ["host-declined", "issue"],
           "excludesFacts": [
             "host-opposed",
@@ -94126,10 +93786,10 @@
       "bearing": "steady"
     },
     {
-      "key": "scene-talk.state-ask.you-answered-everyone-else-what-s-your-position-on.dec",
+      "key": "scene-talk.state-ask.you-answered-everyone-else-what-s-your-position-on-for-the-people-in.dec",
       "move": "state-ask",
       "kind": "spoken",
-      "text": "You answered everyone else. What's your position on {issue}?",
+      "text": "You answered everyone else. What's your position on {issue}, for the people in {place}?",
       "uses": [
         {
           "subject": "scene",
@@ -94138,7 +93798,7 @@
           "step": "state",
           "move": "ask",
           "role": "asker",
-          "requiresFacts": ["host-declined", "issue"],
+          "requiresFacts": ["host-declined", "issue", "place"],
           "excludesFacts": [
             "host-opposed",
             "host-agreed",
@@ -94171,7 +93831,7 @@
           "step": "reply",
           "move": "answer",
           "role": "asked",
-          "after": "scene-talk.state-ask.you-answered-everyone-else-what-s-your-position-on.dec",
+          "after": "scene-talk.state-ask.you-answered-everyone-else-what-s-your-position-on-for-the-people-in.dec",
           "requiresFacts": ["host-declined", "issue"],
           "excludesFacts": [
             "host-opposed",
@@ -94205,7 +93865,7 @@
           "step": "reply",
           "move": "relent",
           "role": "asked",
-          "after": "scene-talk.state-ask.you-answered-everyone-else-what-s-your-position-on.dec",
+          "after": "scene-talk.state-ask.you-answered-everyone-else-what-s-your-position-on-for-the-people-in.dec",
           "requiresFacts": ["host-declined", "issue"],
           "excludesFacts": [
             "host-opposed",
@@ -94239,7 +93899,7 @@
           "step": "reply",
           "move": "offer",
           "role": "asked",
-          "after": "scene-talk.state-ask.you-answered-everyone-else-what-s-your-position-on.dec",
+          "after": "scene-talk.state-ask.you-answered-everyone-else-what-s-your-position-on-for-the-people-in.dec",
           "requiresFacts": ["host-declined", "issue"],
           "excludesFacts": [
             "host-opposed",
@@ -94261,10 +93921,10 @@
       "bearing": "calm"
     },
     {
-      "key": "scene-talk.state-ask.if-you-don-t-know-yet-on-say-that-i-d-take-that-over-a-speech.dec",
+      "key": "scene-talk.state-ask.if-you-don-t-know-yet-on-say-that-people-in-would-take-that-over-a-speech.dec",
       "move": "state-ask",
       "kind": "spoken",
-      "text": "If you don't know yet on {issue}, say that. I'd take that over a speech.",
+      "text": "If you don't know yet on {issue}, say that. People in {place} would take that over a speech.",
       "uses": [
         {
           "subject": "scene",
@@ -94273,7 +93933,7 @@
           "step": "state",
           "move": "ask",
           "role": "asker",
-          "requiresFacts": ["host-declined", "issue"],
+          "requiresFacts": ["host-declined", "issue", "place"],
           "excludesFacts": [
             "host-opposed",
             "host-agreed",
@@ -94306,7 +93966,7 @@
           "step": "reply",
           "move": "answer",
           "role": "asked",
-          "after": "scene-talk.state-ask.if-you-don-t-know-yet-on-say-that-i-d-take-that-over-a-speech.dec",
+          "after": "scene-talk.state-ask.if-you-don-t-know-yet-on-say-that-people-in-would-take-that-over-a-speech.dec",
           "requiresFacts": ["host-declined", "issue"],
           "excludesFacts": [
             "host-opposed",
@@ -94340,7 +94000,7 @@
           "step": "reply",
           "move": "relent",
           "role": "asked",
-          "after": "scene-talk.state-ask.if-you-don-t-know-yet-on-say-that-i-d-take-that-over-a-speech.dec",
+          "after": "scene-talk.state-ask.if-you-don-t-know-yet-on-say-that-people-in-would-take-that-over-a-speech.dec",
           "requiresFacts": ["host-declined", "issue"],
           "excludesFacts": [
             "host-opposed",
@@ -94374,7 +94034,7 @@
           "step": "reply",
           "move": "offer",
           "role": "asked",
-          "after": "scene-talk.state-ask.if-you-don-t-know-yet-on-say-that-i-d-take-that-over-a-speech.dec",
+          "after": "scene-talk.state-ask.if-you-don-t-know-yet-on-say-that-people-in-would-take-that-over-a-speech.dec",
           "requiresFacts": ["host-declined", "issue"],
           "excludesFacts": [
             "host-opposed",
@@ -94974,10 +94634,10 @@
       "bearing": "calm"
     },
     {
-      "key": "scene-talk.follow-thank.good-most-people-don-t-want-to-hear-how-looks-from-where-i-stand.dec",
+      "key": "scene-talk.follow-thank.good-most-people-don-t-want-to-hear-what-looks-like-from-where-i-stand.dec",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Most people don't want to hear how {issue} looks from where I stand.",
+      "text": "Good. Most people don't want to hear what {issue} looks like from where I stand.",
       "uses": [
         {
           "subject": "scene",
@@ -95006,176 +94666,6 @@
       },
       "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
       "bearing": "warm"
-    },
-    {
-      "key": "scene-talk.close-thank.i-ll-wait-for-the-call-on-thank-you-for-making-time-for-the-question.dec",
-      "move": "close-thank",
-      "kind": "spoken",
-      "text": "I'll wait for the call on {issue}. Thank you for making time for the question.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "town-hall-question",
-          "key": "favor-asked",
-          "step": "close",
-          "move": "thank",
-          "role": "asker",
-          "outcome": "resolved",
-          "requiresFacts": ["host-declined", "issue"],
-          "excludesFacts": [
-            "host-opposed",
-            "host-agreed",
-            "protest",
-            "strike",
-            "outdoors"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Campaign (W3, the town hall)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "favor-asked"
-      },
-      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
-      "bearing": "calm"
-    },
-    {
-      "key": "scene-talk.close-promise.i-ll-bring-a-few-neighbors-who-care-about-to-the-next-one-we-ll-be-loud-but-fair.dec",
-      "move": "close-promise",
-      "kind": "spoken",
-      "text": "I'll bring a few neighbors who care about {issue} to the next one. We'll be loud, but fair.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "town-hall-question",
-          "key": "favor-asked",
-          "step": "close",
-          "move": "promise",
-          "role": "asker",
-          "outcome": "resolved",
-          "requiresFacts": ["host-declined", "issue"],
-          "excludesFacts": [
-            "host-opposed",
-            "host-agreed",
-            "protest",
-            "strike",
-            "outdoors"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Campaign (W3, the town hall)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "promise",
-        "key": "favor-asked"
-      },
-      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
-      "bearing": "firm"
-    },
-    {
-      "key": "scene-talk.close-accept.i-ll-take-what-you-gave-me-on-i-won-t-stop-asking.dec",
-      "move": "close-accept",
-      "kind": "spoken",
-      "text": "I'll take what you gave me on {issue}. I won't stop asking.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "town-hall-question",
-          "key": "favor-asked",
-          "step": "close",
-          "move": "accept",
-          "role": "asker",
-          "outcome": "refused",
-          "requiresFacts": ["host-declined", "issue"],
-          "excludesFacts": [
-            "host-opposed",
-            "host-agreed",
-            "protest",
-            "strike",
-            "outdoors"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Campaign (W3, the town hall)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "favor-asked"
-      },
-      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
-      "bearing": "steady"
-    },
-    {
-      "key": "scene-talk.close-warn.a-town-hall-where-the-question-on-goes-unanswered-is-a-bad-sign-people-talk-abou.dec",
-      "move": "close-warn",
-      "kind": "spoken",
-      "text": "A town hall where the question on {issue} goes unanswered is a bad sign. People talk about it afterward.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "town-hall-question",
-          "key": "favor-asked",
-          "step": "close",
-          "move": "warn",
-          "role": "asker",
-          "outcome": "refused",
-          "requiresFacts": ["host-declined", "issue"],
-          "excludesFacts": [
-            "host-opposed",
-            "host-agreed",
-            "protest",
-            "strike",
-            "outdoors"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Campaign (W3, the town hall)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "warn",
-        "key": "favor-asked"
-      },
-      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
-      "bearing": "braced"
-    },
-    {
-      "key": "scene-talk.close-press.i-ll-ask-again-on-i-hope-the-answer-will-be-better-next-time.dec",
-      "move": "close-press",
-      "kind": "spoken",
-      "text": "I'll ask again on {issue}. I hope the answer will be better next time.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "town-hall-question",
-          "key": "favor-asked",
-          "step": "close",
-          "move": "press",
-          "role": "asker",
-          "outcome": "open",
-          "requiresFacts": ["host-declined", "issue"],
-          "excludesFacts": [
-            "host-opposed",
-            "host-agreed",
-            "protest",
-            "strike",
-            "outdoors"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Campaign (W3, the town hall)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "press",
-        "key": "favor-asked"
-      },
-      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
-      "bearing": "guarded"
     }
   ]
 }

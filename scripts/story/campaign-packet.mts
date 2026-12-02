@@ -28,16 +28,16 @@ const KEYS = process.argv.slice(2).length
     ];
 
 let leaves = 0;
-let exchanges = 0;
+const depths: number[] = [];
 function walk(node: TreeNode, indent: string, depth: number) {
+  if (node.end) {
+    leaves += 1;
+    depths.push(depth);
+  }
   for (const line of node.lines) out(`${indent}${line.role}: ${line.text}`);
   for (const reply of node.replies) {
     out(`${indent}> [${reply.line.move}] ${reply.line.text}`);
     if (reply.next) walk(reply.next, `${indent}    `, depth + 1);
-    else {
-      leaves += 1;
-      exchanges += depth + 1;
-    }
   }
   if (node.end?.close)
     out(`${indent}  (close, ${node.end.outcome}) ${node.end.close.text}`);
@@ -51,6 +51,8 @@ for (const spec of KEYS) {
   const facts = { ...fixture.facts };
   for (const edit of edits) {
     if (edit.startsWith("-")) delete facts[edit.slice(1)];
+    else if (edit.startsWith("issue="))
+      facts.issue = fixture.fact(edit.slice(6));
     else facts[edit] = fixture.fact("yes");
   }
   const type = fixture.types.find((row) => row.key === key);
@@ -60,7 +62,7 @@ for (const spec of KEYS) {
   }
   for (const [index, asker] of fixture.adults.slice(1, 3).entries()) {
     leaves = 0;
-    exchanges = 0;
+    depths.length = 0;
     const result = composeSceneTalk(
       fixture.core,
       fixture.director,
@@ -82,7 +84,7 @@ for (const spec of KEYS) {
     walk(talk.tree, "  ", 0);
     if (talk.gaps.length) out(`  GAPS: ${talk.gaps.join(" | ")}`);
     out(
-      `  [${leaves} paths, mean ${(exchanges / Math.max(leaves, 1)).toFixed(1)} replies deep]`,
+      `  [${leaves} paths; player replies per path: min ${Math.min(...depths)}, max ${Math.max(...depths)}, mean ${(depths.reduce((a, b) => a + b, 0) / Math.max(depths.length, 1)).toFixed(1)}]`,
     );
   }
 }
