@@ -2,14 +2,343 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7408,
+  "judged": 8035,
   "no": {
+    "00ag6ws2vvi": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"What I care about most is {about}. If you'll talk about...\" reverses it to a signature with no new argument made in between."
+    },
+    "00dbbhpn9se": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-decline.is-what-i-care-about-and-you-re-on-my-side-of-it-but-i-don-t-sign-petitions-at-t"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate calls it 'one more name for the sheet' and thanks {place}, so it is already signed."
+    },
+    "00rboe20404": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-for-office-i-won-t-sign"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), \"I don't follow the race for {office}. I won't sign....\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "00x77wfe34t": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll keep my word on {about}....\"), \"{about} matters to me, and I don't know where you stand...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "017uj3f2r7x": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.i-m-not-signing-ask-someone-in-place-who-knows-you-better"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll keep my word on {about}....\"), \"I'm not signing. Ask someone in {place} who knows you b...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "01d19az1yq6": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-for-office-i-won-t-sign"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), \"I don't follow the race for {office}. I won't sign....\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "01jv1bvktr3": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"I voted the last time {office} was on the ballot, and I...\" has the resident agree to sign a second time."
+    },
+    "01rg1hyzxev": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. {rival} and I will both be on the ballot for {off...\"), \"{about} matters to me, and I don't know where you stand...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "01toj12hong": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.sure-people-in-place-should-get-to-choose-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"Sure. People in {place} should get to choose who's on t...\" has the resident agree to sign a second time."
+    },
+    "01xnxvyo5b5": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "After a thank-you for a signature (\"That's one more name for my run for {office}. Thank you....\"), \"I vote every time, and I decide at the polls. I won't s...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "026rhj94yzn": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Signing again does not follow: the candidate thanks them for signing and notes he and {rival} will both be on the ballot."
+    },
+    "02pfohn7hsq": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"You came back to {place}. Okay, I'll sign....\" reverses it to a signature with no new argument made in between."
+    },
+    "02vvgpd8zgc": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "After a thank-you for a signature (\"That's one more name for the sheet. Thank you, {place}....\"), \"I vote every time, and I decide at the polls. I won't s...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "036zosyt0c0": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"You came back. Okay, I'll sign for {office}....\" has the resident agree to sign a second time."
+    },
+    "0383dsfyv9p": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"I voted the last time {office} was on the ballot, and I...\" reverses it to a signature with no new argument made in between."
+    },
+    "03j3asfx56l": {
+      "keys": [
+        "scene-talk.follow-press.here-s-where-i-am-i-d-stand",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "The candidate has just said where he stands, so 'Tell me what you'd do' asks for what was just given."
+    },
+    "03m6ozmkldt": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), \"I already signed for {rival}. I won't put my name on tw...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "04lnxpmfg2x": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"I'm against {about}. I'll sign anyway. People should ge...\" has the resident agree to sign a second time."
+    },
+    "04nu2yuoob9": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-before-vote-day"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll keep my word on {about}....\"), \"Not today, thanks. I don't know enough about the race b...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "05ds7zx3los": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"Sure. Everybody should get a shot at {office}. Give me ...\" has the resident agree to sign a second time."
+    },
+    "05hljohrm1g": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Resident reverses to a signature, but the candidate is thanking the resident for hearing him out before {vote-day}, which closes the talk on a refusal; signing now contradicts that closing."
+    },
+    "05o2528p2qm": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Signing again does not follow: the candidate says the name 'means more coming from you', so it is already given."
+    },
+    "05qkzgfdc6m": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-m-collecting-until-due-if-you-change-your-mind",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'm collecting until {due} if you change your m...\"), and \"I sat out the last one for {office}. If a petition is h...\" reverses it to a signature with no new argument made in between."
+    },
+    "06gj7sdbi5m": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll keep my word on {about}....\"), \"I already signed for {rival}. I won't put my name on tw...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "06vkcp866nm": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.sure-people-in-place-should-get-to-choose-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"Sure. People in {place} should get to choose who's on t...\" has the resident agree to sign a second time."
+    },
+    "07ngt2256k1": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.my-name-s-on-enough-lists-in-place-i-ll-pass-on-the-petition"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), \"My name's on enough lists in {place}. I'll pass on the ...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "07rpxa8myr0": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. That helps me get on the ballot for {office}....\"), so \"I sat out the last one for {office}. If a petition is h...\" has the resident agree to sign a second time."
+    },
+    "07uq33oy9ex": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. {rival} and I will both be on the ballot for {off...\"), so \"I voted the last time {office} was on the ballot, and I...\" has the resident agree to sign a second time."
+    },
+    "07vlp9xfgyy": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"I sat out the last one for {office}. If a petition is h...\" reverses it to a signature with no new argument made in between."
+    },
+    "07vwqjn39ku": {
+      "keys": [
+        "scene-talk.follow-press.you-vote-every-time-wouldn-t-you-rather-have-a-choice-on-the-ballot-for",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "\"Alright, I'll sign. You came back to {place}, and that ...\" presumes an earlier visit or an earlier refusal, but \"You vote every time. Wouldn't you rather have a choice on th...\" has the candidate meeting or pressing the resident in this same conversation."
+    },
+    "080seub8020": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"I signed for {rival} too. I'd rather see both of you on...\" has the resident agree to sign a second time."
+    },
+    "08832vgqyl2": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"You came back. Okay, I'll sign for {office}....\" reverses it to a signature with no new argument made in between."
+    },
+    "08y0gwbrl03": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.sure-everybody-in-place-should-get-a-shot-give-me-the-pen"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"Sure. Everybody in {place} should get a shot. Give me t...\" has the resident agree to sign a second time."
+    },
+    "09c774a6s2n": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. Thanks for hearing me out before {vote-day}....\"), and \"What I care about most is {about}. If you'll talk about...\" reverses it to a signature with no new argument made in between."
+    },
+    "09gnjtnuz3v": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-on-the-race-for-office",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. Thanks for hearing me out on the race for {offi...\"), and \"I signed for {rival} too. I'd rather see both of you on...\" reverses it to a signature with no new argument made in between."
+    },
+    "09gs2z1cwqy": {
+      "keys": [
+        "scene-talk.follow-press.signing-for-me-takes-nothing-from-it-only-keeps-the-ballot-open-for",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "\"You came back to {place}. Okay, I'll sign....\" presumes an earlier visit or an earlier refusal, but \"Signing for me takes nothing from {rival}. It only keeps the...\" has the candidate meeting or pressing the resident in this same conversation."
+    },
+    "09ko1vvm1jf": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"You came back to {place}. Okay, I'll sign....\" has the resident agree to sign a second time."
+    },
+    "09mo2zxxz7h": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"You came back. Okay, I'll sign for {office}....\" has the resident agree to sign a second time."
+    },
+    "09nz4hc5ict": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-i-ll-find-the-rest-of-my-names-somewhere-else-in-place",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Resident reverses to a signature, but the candidate says he will find his names elsewhere in {place}, so he has given up on this door and the resident's yes ignores that."
+    },
+    "09osa4c550c": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-i-ll-find-the-rest-of-my-names-somewhere-else-in-place",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. I'll find the rest of my names somewhere else ...\"), and \"What I care about most is {about}. If you'll talk about...\" reverses it to a signature with no new argument made in between."
+    },
+    "0b269k3r9ig": {
+      "keys": [
+        "scene-talk.follow-press.you-vote-every-time-wouldn-t-you-rather-have-a-choice-on-the-ballot-for",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "\"You came back to {place}. Okay, I'll sign....\" presumes an earlier visit or an earlier refusal, but \"You vote every time. Wouldn't you rather have a choice on th...\" has the candidate meeting or pressing the resident in this same conversation."
+    },
+    "0bkb3z88rtf": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.is-what-i-care-about-and-we-re-on-different-sides-of-it-i-can-t-sign-for-you-on"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate thanks them and hopes to see them at the polls, so the signature is already given."
+    },
+    "0bn5z63zfar": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"I sat out the last one for {office}. If a petition is h...\" has the resident agree to sign a second time."
+    },
+    "0bv6sijuztc": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thanks. That means more coming from you. Every name counts f...\"), so \"I signed for {rival} too. I'd rather see both of you on...\" has the resident agree to sign a second time."
+    },
+    "0cnwsnqof9t": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.is-what-i-care-about-and-we-re-on-different-sides-of-it-i-can-t-sign-for-you-on"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate thanks them and promises to keep his word on {about}, which presumes a signature."
+    },
+    "0csinorny6e": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. That's one more before {due}....\"), \"I vote every time, and I decide at the polls. I won't s...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
     "0d240j5aggs": {
       "keys": [
         "scene-talk.state-ask.best-place-gave-you-your-biggest-share-today-are-you-going-there-first",
         "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
       ],
       "why": "The reply gloats about the odds and does not answer whether to go to the best place first."
+    },
+    "0dp2urqc2wc": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"Sure. Everybody should get a shot at {office}. Give me ...\" has the resident agree to sign a second time."
     },
     "0eeuuqzpaud": {
       "keys": [
@@ -18,12 +347,264 @@
       ],
       "why": "The reply gloats about the odds and does not address what to say to those who voted the other way."
     },
+    "0eflo9pqcix": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-for-office"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll keep my word on {about}....\"), \"Not today, thanks. I don't know enough about the race f...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0ekr2ysyap5": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"Alright, I'll sign. You came back to {place}, and that ...\" has the resident agree to sign a second time."
+    },
+    "0enijdu21cl": {
+      "keys": [
+        "scene-talk.follow-press.signing-for-me-takes-nothing-from-it-only-keeps-the-ballot-open-for",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "\"Alright, I'll sign. You came back to {place}, and that ...\" presumes an earlier visit or an earlier refusal, but \"Signing for me takes nothing from {rival}. It only keeps the...\" has the candidate meeting or pressing the resident in this same conversation."
+    },
+    "0eoiuq2mi5j": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.fine-i-ll-put-my-name-down-for-office"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. {rival} and I will both be on the ballot for {off...\"), so \"Fine. I'll put my name down for {office}....\" has the resident agree to sign a second time."
+    },
+    "0exyo5m8iae": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.sure-everybody-in-place-should-get-a-shot-give-me-the-pen"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"Sure. Everybody in {place} should get a shot. Give me t...\" reverses it to a signature with no new argument made in between."
+    },
+    "0fxvbycuwb8": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Signing again does not follow: the candidate thanks them and says he will try to be worth their vote for {office}, which presumes a signature."
+    },
+    "0g3ykinic8a": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.is-what-i-care-about-and-you-re-on-my-side-of-it-but-i-don-t-sign-petitions-at-t"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate thanks them and says he will try to be worth their vote for {office}, which presumes a signature."
+    },
+    "0g79hkm74np": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"Sure. Everybody should get a shot at {office}. Give me ...\" has the resident agree to sign a second time."
+    },
+    "0gk882rij3k": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "After a thank-you for a signature (\"That's one more name for my run for {office}. Thank you....\"), \"I already signed for {rival}. I won't put my name on tw...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0guf0z29d1y": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-for-office-i-won-t-sign"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll keep my word on {about}....\"), \"I don't follow the race for {office}. I won't sign....\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0gz19lu5mdy": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.i-m-not-signing-ask-someone-in-place-who-knows-you-better"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), \"I'm not signing. Ask someone in {place} who knows you b...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0h4aic88104": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Resident reverses to a signature, but the candidate has just said he will ask again about {office}, a graceful exit from a no, and the resident flips to signing with no reason given."
+    },
+    "0h5qc41qc5k": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Signing again does not follow: the candidate thanks them and promises to earn their vote on {about}, so the signature is already given."
+    },
+    "0h5t7b5qhih": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.my-name-s-on-enough-lists-in-place-i-ll-pass-on-the-petition"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), \"My name's on enough lists in {place}. I'll pass on the ...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0h682j5vjqn": {
+      "keys": [
+        "scene-talk.follow-press.you-vote-every-time-wouldn-t-you-rather-have-a-choice-on-the-ballot-for",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "\"You came back. Okay, I'll sign for {office}....\" presumes an earlier visit or an earlier refusal, but \"You vote every time. Wouldn't you rather have a choice on th...\" has the candidate meeting or pressing the resident in this same conversation."
+    },
     "0hj1vb18b54": {
       "keys": [
         "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
         "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
       ],
       "why": "The line before is about the poll timing and never raises calling or thanking workers."
+    },
+    "0hjh71muik8": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-for-office"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. {rival} and I will both be on the ballot for {off...\"), \"Not today, thanks. I don't know enough about the race f...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0hjmcka4hlv": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.no-i-d-be-signing-for-someone-i-know-nothing-about-and-nobody-in-place-asked-me-to"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. {rival} and I will both be on the ballot for {off...\"), \"No. I'd be signing for someone I know nothing about, an...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0hl87wjjst3": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-i-ll-find-the-rest-of-my-names-somewhere-else-in-place",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. I'll find the rest of my names somewhere else ...\"), and \"I sat out the last one for {office}. If a petition is h...\" reverses it to a signature with no new argument made in between."
+    },
+    "0hux6p32omf": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), \"{about} matters to me, and I don't know where you stand...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0i2wiwuy2y4": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"You came back to {place}. Okay, I'll sign....\" reverses it to a signature with no new argument made in between."
+    },
+    "0ijo6k5r2ua": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Signing again does not follow: the candidate thanks them and hopes to see them at the polls, so the signature is already given."
+    },
+    "0j0otxepn4b": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "After a thank-you for a signature (\"Thanks. That means more coming from you. Every name counts f...\"), \"{about} matters to me, and I don't know where you stand...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0jakx4qc4km": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Signing again does not follow: the candidate calls it 'one more name for the sheet' and thanks {place}, so it is already signed."
+    },
+    "0jnr4lofm5x": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Signing again does not follow: the candidate calls it 'one more name for my run', so the signature is already on the sheet."
+    },
+    "0jr18mgt8sd": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-been-by-yet",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate asked whether {rival} had been by; \"I voted the last time {office} was on the ballot, and I...\" does not answer that question."
+    },
+    "0juwp4ydvju": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-i-ll-find-the-rest-of-my-names-somewhere-else-in-place",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "After the candidate accepts the no, \"{about} matters to me, and I don't know where you stand...\" does more than restate the refusal; it adds a new argument or invites more talk that the earlier line did not open."
+    },
+    "0k0w0zmrsek": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. Thanks for hearing me out before {vote-day}....\"), and \"I signed for {rival} too. I'd rather see both of you on...\" reverses it to a signature with no new argument made in between."
+    },
+    "0kc8pyb14v5": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), \"{about} matters to me, and I don't know where you stand...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0khsfmgle4h": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-before-vote-day"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), \"Not today, thanks. I don't know enough about the race b...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0klgmcvtq5j": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"I'm against {about}. I'll sign anyway. People should ge...\" reverses it to a signature with no new argument made in between."
+    },
+    "0kq2w9695ux": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.is-what-i-care-about-and-you-re-on-my-side-of-it-but-i-don-t-sign-petitions-at-t"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate thanks them and promises to earn their vote on {about}, so the signature is already given."
+    },
+    "0kumtb5nemk": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), \"I already signed for {rival}. I won't put my name on tw...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0l3i5ppsftq": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. That helps me get on the ballot in {place}....\"), so \"I signed for {rival} too. I'd rather see both of you on...\" has the resident agree to sign a second time."
+    },
+    "0le5oqbpd7i": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-m-collecting-until-due-if-you-change-your-mind",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'm collecting until {due} if you change your m...\"), and \"I voted the last time {office} was on the ballot, and I...\" reverses it to a signature with no new argument made in between."
+    },
+    "0lkoq8qi80j": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.self-you-didn-t-need-to-ask-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"{self}, you didn't need to ask. I'll sign....\" has the resident agree to sign a second time."
+    },
+    "0m2qjcuwmi3": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"I sat out the last one for {office}. If a petition is h...\" has the resident agree to sign a second time."
     },
     "0m3v4xsj57q": {
       "keys": [
@@ -32,6 +613,139 @@
       ],
       "why": "The line before never raised anything about the opponent, so cutting a line about the opponent has no antecedent."
     },
+    "0mfg5ncfagu": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-for-office"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), \"Not today, thanks. I don't know enough about the race f...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0msbs0s0x48": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "After the candidate accepts the no, \"{about} matters to me, and I don't know where you stand...\" does more than restate the refusal; it adds a new argument or invites more talk that the earlier line did not open."
+    },
+    "0msq3e9kpm7": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-on-the-race-for-office",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Resident reverses to a signature, but the candidate thanks them for hearing him out on the race, a goodbye to a refusal, so a sudden signature does not follow."
+    },
+    "0n2gx92gh9f": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-been-by-yet",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate asked whether {rival} had been by; \"What I care about most is {about}. If you'll talk about...\" does not answer that question."
+    },
+    "0n6bag8tttt": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.alright-i-ll-sign-for-office-right-here"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"Alright. I'll sign for {office} right here....\" has the resident agree to sign a second time."
+    },
+    "0ncajv9t3ly": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.my-name-s-on-enough-lists-in-place-i-ll-pass-on-the-petition"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. {rival} and I will both be on the ballot for {off...\"), \"My name's on enough lists in {place}. I'll pass on the ...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0ndz9fswlkb": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"I signed for {rival} too. I'd rather see both of you on...\" has the resident agree to sign a second time."
+    },
+    "0np5xivbvqu": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. {rival} and I will both be on the ballot for {off...\"), so \"You came back to {place}. Okay, I'll sign....\" has the resident agree to sign a second time."
+    },
+    "0nqygbx0j1b": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-m-collecting-until-due-if-you-change-your-mind",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Resident reverses to a signature, but the candidate offers to keep collecting 'if you change your mind', and the resident's immediate yes treats a courtesy as if it were a pitch that worked."
+    },
+    "0o8buz27ba1": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-m-collecting-until-due-if-you-change-your-mind",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'm collecting until {due} if you change your m...\"), and \"What I care about most is {about}. If you'll talk about...\" reverses it to a signature with no new argument made in between."
+    },
+    "0ok36bbicd5": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.you-ve-been-by-before-i-m-still-not-signing-for-office"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), \"You've been by before. I'm still not signing for {offic...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0pbtu2qo61l": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.alright-i-ll-sign-for-office-right-here"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"Alright. I'll sign for {office} right here....\" has the resident agree to sign a second time."
+    },
+    "0pcfeslwplz": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"What I care about most is {about}. If you'll talk about...\" has the resident agree to sign a second time."
+    },
+    "0pczrlncf8h": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. {rival} and I will both be on the ballot for {off...\"), so \"I sat out the last one for {office}. If a petition is h...\" has the resident agree to sign a second time."
+    },
+    "0pvlonlikgi": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-before-vote-day"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), \"Not today, thanks. I don't know enough about the race b...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0r5u3jrla7n": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.alright-i-ll-sign-for-office-right-here"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"Alright. I'll sign for {office} right here....\" has the resident agree to sign a second time."
+    },
+    "0raamzhezch": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), \"{about} matters to me, and I don't know where you stand...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0rci0evjfi2": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. That helps me get on the ballot for {office}....\"), so \"I voted the last time {office} was on the ballot, and I...\" has the resident agree to sign a second time."
+    },
+    "0rdxniwtaed": {
+      "keys": [
+        "scene-talk.follow-press.you-vote-every-time-wouldn-t-you-rather-have-a-choice-on-the-ballot-for",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The resident says they sat out the last race, contradicting the candidate's line that they vote every time."
+    },
     "0rrw8a9elcq": {
       "keys": [
         "scene-talk.state-request.the-count-is-in-opponent-ran-strongest-in-best-place-and-nobody-expects-the-numb",
@@ -39,12 +753,355 @@
       ],
       "why": "The line before reports the count and never raises calling or the workers."
     },
+    "0rzth6hc7yt": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"You came back to {place}. Okay, I'll sign....\" has the resident agree to sign a second time."
+    },
+    "0sl0c7kjuaa": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"Sure. Everybody should get a shot at {office}. Give me ...\" has the resident agree to sign a second time."
+    },
+    "0spipzx8v9q": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.sure-everyone-in-place-should-have-a-say-in-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. {rival} and I will both be on the ballot for {off...\"), so \"Sure. Everyone in {place} should have a say in who's on...\" has the resident agree to sign a second time."
+    },
+    "0syu477ve3z": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-in-place-i-won-t-sign"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), \"I don't follow the race in {place}. I won't sign....\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0t7dk0m1pej": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"I signed for {rival} too. I'd rather see both of you on...\" reverses it to a signature with no new argument made in between."
+    },
+    "0tcicpzh7pj": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. {rival} and I will both be on the ballot for {off...\"), so \"I'm against {about}. I'll sign anyway. People should ge...\" has the resident agree to sign a second time."
+    },
+    "0tl0kmlpi51": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.sure-everyone-in-place-should-have-a-say-in-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"Sure. Everyone in {place} should have a say in who's on...\" has the resident agree to sign a second time."
+    },
+    "0tn7om2i5rw": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"I voted the last time {office} was on the ballot, and I...\" has the resident agree to sign a second time."
+    },
+    "0tnislhmgm7": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-decline.is-what-i-care-about-and-we-re-on-different-sides-of-it-i-can-t-sign-for-you-on"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate calls the signature 'one more before {due}', so it is already given."
+    },
+    "0tpc5v6tq6f": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.hand-me-the-pen-i-d-like-to-see-your-name-on-the-ballot-in-place"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"Hand me the pen. I'd like to see your name on the ballo...\" has the resident agree to sign a second time."
+    },
+    "0tsg6z5x29g": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.you-ve-been-by-before-i-m-still-not-signing-for-office"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. {rival} and I will both be on the ballot for {off...\"), \"You've been by before. I'm still not signing for {offic...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0tx9b09ui34": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Resident reverses to a signature, but the candidate has just said he will ask again about {office}, a graceful exit from a no, and the resident flips to signing with no reason given."
+    },
+    "0u0oqo5h71e": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.i-m-not-signing-ask-someone-in-place-who-knows-you-better"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), \"I'm not signing. Ask someone in {place} who knows you b...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0u4spcrsmvv": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-m-collecting-until-due-if-you-change-your-mind",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Resident reverses to a signature, but the candidate offers to keep collecting 'if you change your mind', and the resident's immediate yes treats a courtesy as if it were a pitch that worked."
+    },
+    "0ubn31nu0jj": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just thanked them for signing (\"That's one more name for my run for {office}. Thank you....\"), so \"I sat out the last one for {office}. If a petition is h...\" has the resident agree to sign a second time."
+    },
+    "0uqaxcehw27": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.no-i-d-be-signing-for-someone-i-know-nothing-about-and-nobody-in-place-asked-me-to"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll keep my word on {about}....\"), \"No. I'd be signing for someone I know nothing about, an...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "0vbl9rs0wl3": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"What I care about most is {about}. If you'll talk about...\" has the resident agree to sign a second time."
+    },
+    "0vexu5i47k1": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"I signed for {rival} too. I'd rather see both of you on...\" has the resident agree to sign a second time."
+    },
+    "0vg5s0z1inm": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.hand-me-the-pen-i-d-like-to-see-your-name-on-the-ballot-in-place"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"Hand me the pen. I'd like to see your name on the ballo...\" reverses it to a signature with no new argument made in between."
+    },
+    "0vhbixwaucw": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"I'm against {about}. I'll sign anyway. People should ge...\" has the resident agree to sign a second time."
+    },
+    "0wkqoumdvze": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.hand-me-the-pen-i-d-like-to-see-your-name-on-the-ballot-in-place"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"Hand me the pen. I'd like to see your name on the ballo...\" has the resident agree to sign a second time."
+    },
+    "0x3rrcq0qhb": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. That helps me get on the ballot in {place}....\"), so \"I voted the last time {office} was on the ballot, and I...\" has the resident agree to sign a second time."
+    },
+    "0xo7r7g57jh": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-been-by-yet",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate asked whether {rival} had been by; \"I sat out the last one for {office}. If a petition is h...\" does not answer that question."
+    },
+    "0xpm22yua49": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Signing again does not follow: the candidate thanks them and promises to keep his word on {about}, which presumes a signature."
+    },
     "0xypwr6lc9q": {
       "keys": [
         "scene-talk.follow-answer.a-call-is-a-courtesy-and-a-recount-is-your-right-but-once-you-say-you-lost-the-r",
         "scene-talk.reply-agree.then-theres-nothing-to-wait-for-dial-it"
       ],
       "why": "The reply says there is nothing to wait for and to dial, but the line before warned that calling forfeits the recount, so it answers nothing raised."
+    },
+    "0y3obmxzy35": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-decline.is-what-i-care-about-and-we-re-on-different-sides-of-it-i-can-t-sign-for-you-on"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate says the signature 'helps me get on the ballot in {place}', so it is already given."
+    },
+    "0y5wo84nvqj": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"I'm against {about}. I'll sign anyway. People should ge...\" has the resident agree to sign a second time."
+    },
+    "0yh0210qwbm": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. That helps me get on the ballot in {place}....\"), so \"I sat out the last one for {office}. If a petition is h...\" has the resident agree to sign a second time."
+    },
+    "0zhcu9reukc": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-m-collecting-until-due-if-you-change-your-mind",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "After the candidate accepts the no, \"{about} matters to me, and I don't know where you stand...\" does more than restate the refusal; it adds a new argument or invites more talk that the earlier line did not open."
+    },
+    "0zthe0qzhgu": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"You came back. Okay, I'll sign for {office}....\" reverses it to a signature with no new argument made in between."
+    },
+    "0zubtrfq7p0": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.no-i-d-be-signing-for-someone-i-know-nothing-about-and-nobody-in-place-asked-me-to"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), \"No. I'd be signing for someone I know nothing about, an...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "106zk0sxqch": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.sure-everybody-in-place-should-get-a-shot-give-me-the-pen"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. {rival} and I will both be on the ballot for {off...\"), so \"Sure. Everybody in {place} should get a shot. Give me t...\" has the resident agree to sign a second time."
+    },
+    "10m3z50pyrt": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. {rival} and I will both be on the ballot for {off...\"), \"I vote every time, and I decide at the polls. I won't s...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "10qubbnvq7l": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Resident reverses to a signature, but the candidate is thanking the resident for hearing him out before {vote-day}, which closes the talk on a refusal; signing now contradicts that closing."
+    },
+    "10z8jreylqu": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.sure-everybody-in-place-should-get-a-shot-give-me-the-pen"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"Sure. Everybody in {place} should get a shot. Give me t...\" has the resident agree to sign a second time."
+    },
+    "10zrj8p0r63": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.self-you-didn-t-need-to-ask-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. {rival} and I will both be on the ballot for {off...\"), so \"{self}, you didn't need to ask. I'll sign....\" has the resident agree to sign a second time."
+    },
+    "11u3dppc5cy": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. That helps me get on the ballot in {place}....\"), \"I already signed for {rival}. I won't put my name on tw...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "11ud6vtj0hw": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "After a thank-you for a signature (\"That's one more name for my run for {office}. Thank you....\"), \"{about} matters to me, and I don't know where you stand...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "129q9iogpf7": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-decline.is-what-i-care-about-and-you-re-on-my-side-of-it-but-i-don-t-sign-petitions-at-t"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate says the signature 'helps me get on the ballot in {place}', so it is already given."
+    },
+    "12dpmcuki2o": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just thanked them for signing (\"That's one more name for the sheet. Thank you, {place}....\"), so \"I voted the last time {office} was on the ballot, and I...\" has the resident agree to sign a second time."
+    },
+    "12jgyh08sjr": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"Sure. Everybody should get a shot at {office}. Give me ...\" reverses it to a signature with no new argument made in between."
+    },
+    "12kqruxgrut": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.is-what-i-care-about-and-we-re-on-different-sides-of-it-i-can-t-sign-for-you-on"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate thanks them and says he will try to be worth their vote for {office}, which presumes a signature."
+    },
+    "12qipmzdhtx": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-decline.is-what-i-care-about-and-we-re-on-different-sides-of-it-i-can-t-sign-for-you-on"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate says the signature 'helps me get on the ballot for {office}', so it is already given."
+    },
+    "13cpbszvnge": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. That helps me get on the ballot for {office}....\"), \"{about} matters to me, and I don't know where you stand...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "13uwpu4x1om": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"I'm against {about}. I'll sign anyway. People should ge...\" reverses it to a signature with no new argument made in between."
+    },
+    "13y86kab8ak": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-m-collecting-until-due-if-you-change-your-mind",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'm collecting until {due} if you change your m...\"), and \"I signed for {rival} too. I'd rather see both of you on...\" reverses it to a signature with no new argument made in between."
+    },
+    "14i1c9w8adq": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-on-the-race-for-office",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. Thanks for hearing me out on the race for {offi...\"), and \"I sat out the last one for {office}. If a petition is h...\" reverses it to a signature with no new argument made in between."
+    },
+    "14mdbyj0prf": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Signing again does not follow: the candidate calls it 'one more name for the sheet' and thanks {place}, so it is already signed."
+    },
+    "14rhhdt4t2i": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Signing again does not follow: the candidate thanks them for signing and notes he and {rival} will both be on the ballot."
+    },
+    "14s0b1j8x0i": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.is-what-i-care-about-and-we-re-on-different-sides-of-it-i-can-t-sign-for-you-on"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate thanks them and promises to earn their vote on {about}, so the signature is already given."
     },
     "1524b77vnvj": {
       "keys": [
@@ -60,12 +1117,334 @@
       ],
       "why": "The line before explains the poll and does not push a call, so Not yet answers nothing asked."
     },
+    "15s7lte8hao": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-on-the-race-for-office",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. Thanks for hearing me out on the race for {offi...\"), and \"I voted the last time {office} was on the ballot, and I...\" reverses it to a signature with no new argument made in between."
+    },
+    "1600ov1tg3f": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. That's one more before {due}....\"), so \"What I care about most is {about}. If you'll talk about...\" has the resident agree to sign a second time."
+    },
+    "16cdbgls1rr": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.i-m-not-signing-ask-someone-in-place-who-knows-you-better"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. {rival} and I will both be on the ballot for {off...\"), \"I'm not signing. Ask someone in {place} who knows you b...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "16ujm6bpbug": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-said-where-they-stand-on-about",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "The candidate asked where {rival} stands on {about}, and the reply talks about the resident's own view instead of the rival's."
+    },
+    "16wu733qji3": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"What I care about most is {about}. If you'll talk about...\" has the resident agree to sign a second time."
+    },
+    "17jsx449ju6": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.sure-people-in-place-should-get-to-choose-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"Sure. People in {place} should get to choose who's on t...\" has the resident agree to sign a second time."
+    },
+    "17wvjuzph5l": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-said-where-they-stand-on-about",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate asked whether {rival} has said where they stand; \"I signed for {rival} too. I'd rather see both of you on...\" does not answer about the rival's stand."
+    },
+    "18bmntadpot": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thanks. That means more coming from you. Every name counts f...\"), so \"I sat out the last one for {office}. If a petition is h...\" has the resident agree to sign a second time."
+    },
+    "18cnxqluewj": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Signing again does not follow: the candidate thanks them and promises to keep his word on {about}, which presumes a signature."
+    },
+    "18ydua0sz11": {
+      "keys": [
+        "scene-talk.follow-press.here-s-where-i-am-i-d-stand",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "\"What I care about most is {about}. If you'll talk about...\" leans on {about} and the candidate's stance on it, which \"Here's where I am. I'd {stand}....\" never raised or contradicts."
+    },
+    "1981ldkze5k": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. That helps me get on the ballot for {office}....\"), so \"What I care about most is {about}. If you'll talk about...\" has the resident agree to sign a second time."
+    },
+    "19ngh4vebf9": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), \"I vote every time, and I decide at the polls. I won't s...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "19xst9wvl3l": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.sure-everyone-in-place-should-have-a-say-in-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"Sure. Everyone in {place} should have a say in who's on...\" reverses it to a signature with no new argument made in between."
+    },
+    "1a5zwn37ujw": {
+      "keys": [
+        "scene-talk.follow-press.signing-is-a-way-to-have-a-say-in-before-it-takes-a-minute",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "\"You came back to {place}. Okay, I'll sign....\" presumes an earlier visit or an earlier refusal, but \"Signing is a way to have a say in {office} before {vote-day}...\" has the candidate meeting or pressing the resident in this same conversation."
+    },
+    "1ajmhujk07c": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.sure-people-in-place-should-get-to-choose-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"Sure. People in {place} should get to choose who's on t...\" reverses it to a signature with no new argument made in between."
+    },
+    "1b3jprvph6q": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.self-you-didn-t-need-to-ask-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"{self}, you didn't need to ask. I'll sign....\" has the resident agree to sign a second time."
+    },
+    "1bum3an1kfn": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-in-place-i-won-t-sign"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll keep my word on {about}....\"), \"I don't follow the race in {place}. I won't sign....\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "1cawyw305qe": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. That helps me get on the ballot in {place}....\"), \"{about} matters to me, and I don't know where you stand...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "1cxh48dxwxp": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.sure-everyone-in-place-should-have-a-say-in-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"Sure. Everyone in {place} should have a say in who's on...\" reverses it to a signature with no new argument made in between."
+    },
+    "1d5seq9qopl": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-decline.is-what-i-care-about-and-you-re-on-my-side-of-it-but-i-don-t-sign-petitions-at-t"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate says the name 'means more coming from you', so it is already given."
+    },
+    "1deppgl3pbu": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"What I care about most is {about}. If you'll talk about...\" has the resident agree to sign a second time."
+    },
     "1deste8kses": {
       "keys": [
         "scene-talk.state-ask.before-you-go-out-the-family-wants-to-know-if-you-ll-say-their-names-when-you-th",
         "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
       ],
       "why": "The reply gloats about the odds and does not answer the family asking about saying their names."
+    },
+    "1dyibcrsn4t": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-i-ll-find-the-rest-of-my-names-somewhere-else-in-place",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Resident reverses to a signature, but the candidate says he will find his names elsewhere in {place}, so he has given up on this door and the resident's yes ignores that."
+    },
+    "1erc3saeuop": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. Thanks for hearing me out before {vote-day}....\"), and \"I voted the last time {office} was on the ballot, and I...\" reverses it to a signature with no new argument made in between."
+    },
+    "1ezqwetrbxh": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.self-you-didn-t-need-to-ask-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"{self}, you didn't need to ask. I'll sign....\" has the resident agree to sign a second time."
+    },
+    "1g1ql5bqy23": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-for-office-i-won-t-sign"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. {rival} and I will both be on the ballot for {off...\"), \"I don't follow the race for {office}. I won't sign....\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "1ga0mhcbzs7": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Signing again does not follow: the candidate calls it 'one more name for my run', so the signature is already on the sheet."
+    },
+    "1gavh2t9w1b": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate has just thanked them for signing (\"That's one more name for my run for {office}. Thank you....\"), so \"I signed for {rival} too. I'd rather see both of you on...\" has the resident agree to sign a second time."
+    },
+    "1gdcvsurxmv": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"I voted the last time {office} was on the ballot, and I...\" has the resident agree to sign a second time."
+    },
+    "1gikz5z43xe": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-been-by-yet",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "The candidate asked whether {rival} has been by, and the reply never answers whether the rival has come."
+    },
+    "1gj4x3h86jb": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-i-ll-find-the-rest-of-my-names-somewhere-else-in-place",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. I'll find the rest of my names somewhere else ...\"), and \"I signed for {rival} too. I'd rather see both of you on...\" reverses it to a signature with no new argument made in between."
+    },
+    "1gjb1wadaq8": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Signing again does not follow: the candidate says the signature 'helps me get on the ballot for {office}', so it is already given."
+    },
+    "1gjurzvpxaz": {
+      "keys": [
+        "scene-talk.follow-press.signing-is-a-way-to-have-a-say-in-before-it-takes-a-minute",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "\"You came back. Okay, I'll sign for {office}....\" presumes an earlier visit or an earlier refusal, but \"Signing is a way to have a say in {office} before {vote-day}...\" has the candidate meeting or pressing the resident in this same conversation."
+    },
+    "1gl3qgepev9": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. {rival} and I will both be on the ballot for {off...\"), so \"Sure. Everybody should get a shot at {office}. Give me ...\" has the resident agree to sign a second time."
+    },
+    "1gq1bilmi2e": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.fine-i-ll-put-my-name-down-for-office"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"Fine. I'll put my name down for {office}....\" has the resident agree to sign a second time."
+    },
+    "1gtokxkqszc": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"You came back. Okay, I'll sign for {office}....\" has the resident agree to sign a second time."
+    },
+    "1gtyrc711jc": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.hand-me-the-pen-i-d-like-to-see-your-name-on-the-ballot-in-place"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"Hand me the pen. I'd like to see your name on the ballo...\" has the resident agree to sign a second time."
+    },
+    "1gw6if1szzq": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.fine-i-ll-put-my-name-down-for-office"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"Fine. I'll put my name down for {office}....\" has the resident agree to sign a second time."
+    },
+    "1gyxkgmcmtl": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.sure-people-in-place-should-get-to-choose-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. {rival} and I will both be on the ballot for {off...\"), so \"Sure. People in {place} should get to choose who's on t...\" has the resident agree to sign a second time."
+    },
+    "1h2bgl5xdyl": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-for-office"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), \"Not today, thanks. I don't know enough about the race f...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "1hgxo5hysha": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Signing again does not follow: the candidate says the name 'means more coming from you', so it is already given."
+    },
+    "1htqu25t54n": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.fine-i-ll-put-my-name-down-for-office"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"Fine. I'll put my name down for {office}....\" reverses it to a signature with no new argument made in between."
+    },
+    "1hv6heeb0fk": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Signing again does not follow: the candidate calls the signature 'one more before {due}', so it is already given."
+    },
+    "1hvs5f3xmbg": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Signing again does not follow: the candidate thanks them and hopes to see them at the polls, so the signature is already given."
+    },
+    "1hz14gx7zlr": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.hand-me-the-pen-i-d-like-to-see-your-name-on-the-ballot-in-place"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"Hand me the pen. I'd like to see your name on the ballo...\" reverses it to a signature with no new argument made in between."
+    },
+    "1i2dje3s36s": {
+      "keys": [
+        "scene-talk.follow-press.signing-for-me-takes-nothing-from-it-only-keeps-the-ballot-open-for",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "\"You came back. Okay, I'll sign for {office}....\" presumes an earlier visit or an earlier refusal, but \"Signing for me takes nothing from {rival}. It only keeps the...\" has the candidate meeting or pressing the resident in this same conversation."
+    },
+    "1i5ugv92tfm": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just thanked them for signing (\"That's one more name for my run for {office}. Thank you....\"), so \"I voted the last time {office} was on the ballot, and I...\" has the resident agree to sign a second time."
     },
     "1iw2p8ew08x": {
       "keys": [
@@ -74,12 +1453,96 @@
       ],
       "why": "The line before advises what to say to the opponent, and the reply jumps to dialing as if a wait had been discussed."
     },
+    "1ixoa7j1ldn": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. That helps me get on the ballot for {office}....\"), \"I already signed for {rival}. I won't put my name on tw...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "1jjzesyabev": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.sure-people-in-place-should-get-to-choose-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"Sure. People in {place} should get to choose who's on t...\" has the resident agree to sign a second time."
+    },
     "1jp401xk031": {
       "keys": [
         "scene-talk.follow-warn.careful-lead-votes-is-a-win-and-some-of-the-room-didn-t-vote-for-you-say-it-like",
         "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
       ],
       "why": "The line before is about calling it a win, not a line about the opponent, so cutting it has no antecedent."
+    },
+    "1jqqgxm2j3s": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. That helps me get on the ballot for {office}....\"), so \"I signed for {rival} too. I'd rather see both of you on...\" has the resident agree to sign a second time."
+    },
+    "1jqy06ks3ex": {
+      "keys": [
+        "scene-talk.follow-press.we-can-disagree-on-and-still-give-the-ballot-a-second-name-for",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "\"Alright, I'll sign. You came back to {place}, and that ...\" presumes an earlier visit or an earlier refusal, but \"We can disagree on {about} and still give the ballot a secon...\" has the candidate meeting or pressing the resident in this same conversation."
+    },
+    "1jtj7j7bmil": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.alright-i-ll-sign-for-office-right-here"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"Alright. I'll sign for {office} right here....\" reverses it to a signature with no new argument made in between."
+    },
+    "1k4a401dv7q": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.i-m-not-signing-ask-someone-in-place-who-knows-you-better"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), \"I'm not signing. Ask someone in {place} who knows you b...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "1l9rv2e1yz2": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"Sure. Everybody should get a shot at {office}. Give me ...\" reverses it to a signature with no new argument made in between."
+    },
+    "1laicz06a0u": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), \"I vote every time, and I decide at the polls. I won't s...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "1lfitl4woyx": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.no-i-d-be-signing-for-someone-i-know-nothing-about-and-nobody-in-place-asked-me-to"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), \"No. I'd be signing for someone I know nothing about, an...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "1m1r6m5q5wi": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.hand-me-the-pen-i-d-like-to-see-your-name-on-the-ballot-in-place"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"Hand me the pen. I'd like to see your name on the ballo...\" has the resident agree to sign a second time."
+    },
+    "1mjs7n3g6ch": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.hand-me-the-pen-i-d-like-to-see-your-name-on-the-ballot-in-place"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. {rival} and I will both be on the ballot for {off...\"), so \"Hand me the pen. I'd like to see your name on the ballo...\" has the resident agree to sign a second time."
+    },
+    "1n1snnhrtw3": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-been-by-yet",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "The candidate asked whether {rival} has been by, and the reply never answers whether the rival has come."
     },
     "1ngwjtl1knu": {
       "keys": [
@@ -88,12 +1551,523 @@
       ],
       "why": "The line before gives a vote detail and does not push a call, so Not yet answers nothing asked."
     },
+    "1npwanvfbvj": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-said-where-they-stand-on-about",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate asked whether {rival} has said where they stand; \"I voted the last time {office} was on the ballot, and I...\" does not answer about the rival's stand."
+    },
+    "1nv3lk2huxi": {
+      "keys": [
+        "scene-talk.follow-press.we-can-disagree-on-and-still-give-the-ballot-a-second-name-for",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "\"You came back. Okay, I'll sign for {office}....\" presumes an earlier visit or an earlier refusal, but \"We can disagree on {about} and still give the ballot a secon...\" has the candidate meeting or pressing the resident in this same conversation."
+    },
+    "1o2dsojt08w": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-in-place-i-won-t-sign"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), \"I don't follow the race in {place}. I won't sign....\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "1oq8evjrozm": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.is-what-i-care-about-and-you-re-on-my-side-of-it-but-i-don-t-sign-petitions-at-t"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate thanks them and hopes to see them at the polls, so the signature is already given."
+    },
+    "1p40p08u5ry": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.sure-everybody-in-place-should-get-a-shot-give-me-the-pen"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"Sure. Everybody in {place} should get a shot. Give me t...\" has the resident agree to sign a second time."
+    },
+    "1phj08yseu7": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"I voted the last time {office} was on the ballot, and I...\" reverses it to a signature with no new argument made in between."
+    },
+    "1pn1eky7j67": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-decline.is-what-i-care-about-and-you-re-on-my-side-of-it-but-i-don-t-sign-petitions-at-t"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate calls it 'one more name for my run', so the signature is already on the sheet."
+    },
+    "1po8vo5ufzf": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. That's one more before {due}....\"), so \"I voted the last time {office} was on the ballot, and I...\" has the resident agree to sign a second time."
+    },
+    "1pt4gcmnuu9": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. {rival} and I will both be on the ballot for {off...\"), so \"What I care about most is {about}. If you'll talk about...\" has the resident agree to sign a second time."
+    },
+    "1pw5j8b33tp": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.my-name-s-on-enough-lists-in-place-i-ll-pass-on-the-petition"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll keep my word on {about}....\"), \"My name's on enough lists in {place}. I'll pass on the ...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "1pzyv8sw236": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-on-the-race-for-office",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Resident reverses to a signature, but the candidate thanks them for hearing him out on the race, a goodbye to a refusal, so a sudden signature does not follow."
+    },
+    "1qdlwyajssp": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"What I care about most is {about}. If you'll talk about...\" reverses it to a signature with no new argument made in between."
+    },
+    "1qenum69xr2": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-decline.is-what-i-care-about-and-you-re-on-my-side-of-it-but-i-don-t-sign-petitions-at-t"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate calls the signature 'one more before {due}', so it is already given."
+    },
+    "1r97z2702h2": {
+      "keys": [
+        "scene-talk.follow-press.we-can-disagree-on-and-still-give-the-ballot-a-second-name-for",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "\"You came back to {place}. Okay, I'll sign....\" presumes an earlier visit or an earlier refusal, but \"We can disagree on {about} and still give the ballot a secon...\" has the candidate meeting or pressing the resident in this same conversation."
+    },
+    "1rbdzmehuak": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.sure-everybody-in-place-should-get-a-shot-give-me-the-pen"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"Sure. Everybody in {place} should get a shot. Give me t...\" has the resident agree to sign a second time."
+    },
+    "1rdeb7eru3j": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.sure-everybody-in-place-should-get-a-shot-give-me-the-pen"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"Sure. Everybody in {place} should get a shot. Give me t...\" reverses it to a signature with no new argument made in between."
+    },
+    "1rgqiwqri4a": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. That helps me get on the ballot in {place}....\"), \"I vote every time, and I decide at the polls. I won't s...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "1rtstes276n": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.you-ve-been-by-before-i-m-still-not-signing-for-office"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll keep my word on {about}....\"), \"You've been by before. I'm still not signing for {offic...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "1s4uhed32ua": {
+      "keys": [
+        "scene-talk.follow-press.then-you-know-what-i-d-do-on-a-signature-only-gets-me-the-chance-to-do-it",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "presumes an earlier visit or refusal that this scene has not had; barred."
+    },
+    "1sotj62hga5": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"I'm against {about}. I'll sign anyway. People should ge...\" has the resident agree to sign a second time."
+    },
+    "1ss5huuzq43": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"I sat out the last one for {office}. If a petition is h...\" has the resident agree to sign a second time."
+    },
+    "1suvv935kx6": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "After the candidate accepts the no, \"{about} matters to me, and I don't know where you stand...\" does more than restate the refusal; it adds a new argument or invites more talk that the earlier line did not open."
+    },
+    "1sx5aq62shx": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Signing again does not follow: the candidate says the signature 'helps me get on the ballot for {office}', so it is already given."
+    },
+    "1szujxkw6zh": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-decline.is-what-i-care-about-and-we-re-on-different-sides-of-it-i-can-t-sign-for-you-on"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate calls it 'one more name for the sheet' and thanks {place}, so it is already signed."
+    },
+    "1t9xnm3tdlj": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.self-you-didn-t-need-to-ask-i-ll-sign"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"{self}, you didn't need to ask. I'll sign....\" reverses it to a signature with no new argument made in between."
+    },
+    "1uxl5qmxt7u": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"That's one more name for the sheet. Thank you, {place}....\"), so \"What I care about most is {about}. If you'll talk about...\" has the resident agree to sign a second time."
+    },
+    "1v1mxx0gj3h": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"You came back to {place}. Okay, I'll sign....\" has the resident agree to sign a second time."
+    },
+    "1v536oc7la2": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"Alright, I'll sign. You came back to {place}, and that ...\" reverses it to a signature with no new argument made in between."
+    },
+    "1vmt9eogac5": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. {rival} and I will both be on the ballot for {off...\"), \"I already signed for {rival}. I won't put my name on tw...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "1vt1nlosy7s": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. That helps me get on the ballot for {office}....\"), \"I vote every time, and I decide at the polls. I won't s...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "1x7elckqscz": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll keep my word on {about}....\"), \"I vote every time, and I decide at the polls. I won't s...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "1xsri9aesau": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"You came back to {place}. Okay, I'll sign....\" has the resident agree to sign a second time."
+    },
+    "1yelalvxx1m": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. That's one more before {due}....\"), \"I already signed for {rival}. I won't put my name on tw...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "1yj33q40jfj": {
+      "keys": [
+        "scene-talk.follow-press.signing-is-a-way-to-have-a-say-in-before-it-takes-a-minute",
+        "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
+      ],
+      "why": "\"I'm against {about}. I'll sign anyway. People should ge...\" leans on {about} and the candidate's stance on it, which \"Signing is a way to have a say in {office} before {vote-day}...\" never raised or contradicts."
+    },
     "1yl45mnadg8": {
       "keys": [
         "scene-talk.state-ask.that-s-lead-votes-ahead-who-do-you-thank-first",
         "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
       ],
       "why": "The reply does not answer who to thank first."
+    },
+    "1zmj2qb0aek": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Signing again does not follow: the candidate says the signature 'helps me get on the ballot in {place}', so it is already given."
+    },
+    "20b86ejh2sa": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. That helps me get on the ballot in {place}....\"), so \"What I care about most is {about}. If you'll talk about...\" has the resident agree to sign a second time."
+    },
+    "218l34jueeh": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "After a thank-you for a signature (\"That's one more name for the sheet. Thank you, {place}....\"), \"I already signed for {rival}. I won't put my name on tw...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "21a6p1h7zq6": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Signing again does not follow: the candidate calls the signature 'one more before {due}', so it is already given."
+    },
+    "21i7ejbg9xo": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"I sat out the last one for {office}. If a petition is h...\" reverses it to a signature with no new argument made in between."
+    },
+    "21juy3zr9bm": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.self-you-didn-t-need-to-ask-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"{self}, you didn't need to ask. I'll sign....\" has the resident agree to sign a second time."
+    },
+    "21t2223bfyx": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"Alright, I'll sign. You came back to {place}, and that ...\" has the resident agree to sign a second time."
+    },
+    "21ul67xx99d": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-decline.is-what-i-care-about-and-we-re-on-different-sides-of-it-i-can-t-sign-for-you-on"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate calls it 'one more name for my run', so the signature is already on the sheet."
+    },
+    "21zmlzup9u3": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.sure-everyone-in-place-should-have-a-say-in-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"Sure. Everyone in {place} should have a say in who's on...\" has the resident agree to sign a second time."
+    },
+    "22927sa7pm7": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.my-name-s-on-enough-lists-in-place-i-ll-pass-on-the-petition"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), \"My name's on enough lists in {place}. I'll pass on the ...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "22c9v3q1zth": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-said-where-they-stand-on-about",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "The candidate asked where {rival} stands on {about}, and the reply talks about the resident's own view instead of the rival's."
+    },
+    "22jyjycvs3z": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. That's one more before {due}....\"), \"{about} matters to me, and I don't know where you stand...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "22o1sz5xtv2": {
+      "keys": [
+        "scene-talk.follow-press.we-can-disagree-on-and-still-give-the-ballot-a-second-name-for",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "The candidate says they can disagree on {about}, but the resident answers that he is on their side of it, which contradicts him."
+    },
+    "23cfelyv4be": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thanks. That means more coming from you. Every name counts f...\"), so \"I voted the last time {office} was on the ballot, and I...\" has the resident agree to sign a second time."
+    },
+    "23g17fguxia": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-before-vote-day"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), \"Not today, thanks. I don't know enough about the race b...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "23scuww12j7": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"I voted the last time {office} was on the ballot, and I...\" has the resident agree to sign a second time."
+    },
+    "248sdobshwk": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-i-ll-find-the-rest-of-my-names-somewhere-else-in-place",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. I'll find the rest of my names somewhere else ...\"), and \"I voted the last time {office} was on the ballot, and I...\" reverses it to a signature with no new argument made in between."
+    },
+    "24ancc8ffb8": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.fine-i-ll-put-my-name-down-for-office"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"Fine. I'll put my name down for {office}....\" has the resident agree to sign a second time."
+    },
+    "24l75miyep0": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.fine-i-ll-put-my-name-down-for-office"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"Fine. I'll put my name down for {office}....\" has the resident agree to sign a second time."
+    },
+    "24lpm0ipq4c": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"I signed for {rival} too. I'd rather see both of you on...\" has the resident agree to sign a second time."
+    },
+    "24mg11any7t": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.is-what-i-care-about-and-we-re-on-different-sides-of-it-i-can-t-sign-for-you-on"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate thanks them for signing and notes he and {rival} will both be on the ballot."
+    },
+    "25ljhoupl8o": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.sure-everyone-in-place-should-have-a-say-in-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"Sure. Everyone in {place} should have a say in who's on...\" has the resident agree to sign a second time."
+    },
+    "269cvbm2tyw": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.is-what-i-care-about-and-you-re-on-my-side-of-it-but-i-don-t-sign-petitions-at-t"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate thanks them for signing and notes he and {rival} will both be on the ballot."
+    },
+    "26drpsqwv4s": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-in-place-i-won-t-sign"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. {rival} and I will both be on the ballot for {off...\"), \"I don't follow the race in {place}. I won't sign....\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "26w11mry4md": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"Alright, I'll sign. You came back to {place}, and that ...\" has the resident agree to sign a second time."
+    },
+    "2714vian2ie": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. {rival} and I will both be on the ballot for {off...\"), so \"Alright, I'll sign. You came back to {place}, and that ...\" has the resident agree to sign a second time."
+    },
+    "271df09a32r": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thanks. That means more coming from you. Every name counts f...\"), so \"What I care about most is {about}. If you'll talk about...\" has the resident agree to sign a second time."
+    },
+    "272ucp4ysck": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-said-where-they-stand-on-about",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate asked whether {rival} has said where they stand; \"I sat out the last one for {office}. If a petition is h...\" does not answer about the rival's stand."
+    },
+    "275dmrsizig": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.alright-i-ll-sign-for-office-right-here"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. {rival} and I will both be on the ballot for {off...\"), so \"Alright. I'll sign for {office} right here....\" has the resident agree to sign a second time."
+    },
+    "275qluwbf0u": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-on-the-race-for-office",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "After the candidate accepts the no, \"{about} matters to me, and I don't know where you stand...\" does more than restate the refusal; it adds a new argument or invites more talk that the earlier line did not open."
+    },
+    "27bxjqw2ei9": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.you-ve-been-by-before-i-m-still-not-signing-for-office"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), \"You've been by before. I'm still not signing for {offic...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "27hepxs3erl": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-said-where-they-stand-on-about",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate asked whether {rival} has said where they stand; \"What I care about most is {about}. If you'll talk about...\" does not answer about the rival's stand."
+    },
+    "27rpxygm5qj": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.fine-i-ll-put-my-name-down-for-office"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"Fine. I'll put my name down for {office}....\" reverses it to a signature with no new argument made in between."
+    },
+    "27whi0s5iiz": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.sure-people-in-place-should-get-to-choose-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"Sure. People in {place} should get to choose who's on t...\" reverses it to a signature with no new argument made in between."
+    },
+    "285j4s45jr9": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just thanked them for signing (\"That's one more name for the sheet. Thank you, {place}....\"), so \"I sat out the last one for {office}. If a petition is h...\" has the resident agree to sign a second time."
+    },
+    "285mixkjd3z": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.alright-i-ll-sign-for-office-right-here"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"Alright. I'll sign for {office} right here....\" reverses it to a signature with no new argument made in between."
+    },
+    "288zr0x3dqc": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-decline.is-what-i-care-about-and-you-re-on-my-side-of-it-but-i-don-t-sign-petitions-at-t"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate says the signature 'helps me get on the ballot for {office}', so it is already given."
+    },
+    "28b0g0q39ja": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-on-the-race-for-office",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. Thanks for hearing me out on the race for {offi...\"), and \"What I care about most is {about}. If you'll talk about...\" reverses it to a signature with no new argument made in between."
+    },
+    "28kx3ubn7cc": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. That's one more before {due}....\"), so \"I sat out the last one for {office}. If a petition is h...\" has the resident agree to sign a second time."
     },
     "28vfr5i79qf": {
       "keys": [
@@ -102,13 +2076,251 @@
       ],
       "why": "The line before only gives a vote detail and never raises calling, so refusing to call until thanking workers answers nothing."
     },
+    "28y4q4gkhb6": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.you-ve-been-by-before-i-m-still-not-signing-for-office"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), \"You've been by before. I'm still not signing for {offic...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "29fviisvazs": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.self-you-didn-t-need-to-ask-i-ll-sign"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"{self}, you didn't need to ask. I'll sign....\" reverses it to a signature with no new argument made in between."
+    },
+    "29il8btq864": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Resident reverses to a signature, but the candidate is parking the conversation until he comes back with an answer on {about}, so the resident signing now skips the very thing he postponed."
+    },
+    "29kg4kr7qfh": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.no-i-d-be-signing-for-someone-i-know-nothing-about-and-nobody-in-place-asked-me-to"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), \"No. I'd be signing for someone I know nothing about, an...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "29utloigdfy": {
+      "keys": [
+        "scene-talk.follow-press.signing-is-a-way-to-have-a-say-in-before-it-takes-a-minute",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "\"Alright, I'll sign. You came back to {place}, and that ...\" presumes an earlier visit or an earlier refusal, but \"Signing is a way to have a say in {office} before {vote-day}...\" has the candidate meeting or pressing the resident in this same conversation."
+    },
+    "2a6joxzt1e5": {
+      "keys": [
+        "scene-talk.follow-press.then-you-know-what-i-d-do-on-a-signature-only-gets-me-the-chance-to-do-it",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "presumes an earlier visit or refusal that this scene has not had; barred."
+    },
+    "2a6zkcsiyfd": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. Thanks for hearing me out before {vote-day}....\"), and \"I sat out the last one for {office}. If a petition is h...\" reverses it to a signature with no new argument made in between."
+    },
+    "2a8df094vsy": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"You came back. Okay, I'll sign for {office}....\" has the resident agree to sign a second time."
+    },
+    "2a9435ij9q2": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-for-office-i-won-t-sign"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), \"I don't follow the race for {office}. I won't sign....\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "2a9x756qr5g": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate has just thanked them for signing (\"That's one more name for the sheet. Thank you, {place}....\"), so \"I signed for {rival} too. I'd rather see both of you on...\" has the resident agree to sign a second time."
+    },
+    "2af8wawapim": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-decline.is-what-i-care-about-and-we-re-on-different-sides-of-it-i-can-t-sign-for-you-on"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate says the name 'means more coming from you', so it is already given."
+    },
+    "2aqquinh8hg": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), \"I already signed for {rival}. I won't put my name on tw...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "2arxvko4us3": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"That's one more name for my run for {office}. Thank you....\"), so \"What I care about most is {about}. If you'll talk about...\" has the resident agree to sign a second time."
+    },
+    "2as7jgthknf": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Resident reverses to a signature, but the candidate is parking the conversation until he comes back with an answer on {about}, so the resident signing now skips the very thing he postponed."
+    },
     "2at1r5iqink": {
       "keys": [
         "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-in-place-they-we",
         "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
       ],
       "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
+    },
+    "2ayxuvi1slc": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"Alright, I'll sign. You came back to {place}, and that ...\" reverses it to a signature with no new argument made in between."
+    },
+    "2caj2ztuyj2": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.alright-i-ll-sign-for-office-right-here"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"Alright. I'll sign for {office} right here....\" has the resident agree to sign a second time."
+    },
+    "2cprlrstjxg": {
+      "keys": [
+        "scene-talk.follow-press.signing-for-me-takes-nothing-from-it-only-keeps-the-ballot-open-for",
+        "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
+      ],
+      "why": "\"I'm against {about}. I'll sign anyway. People should ge...\" leans on {about} and the candidate's stance on it, which \"Signing for me takes nothing from {rival}. It only keeps the...\" never raised or contradicts."
+    },
+    "2cpw2q5z9pe": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Signing again does not follow: the candidate thanks them and promises to earn their vote on {about}, so the signature is already given."
+    },
+    "2cqa2aj2dcx": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"I signed for {rival} too. I'd rather see both of you on...\" reverses it to a signature with no new argument made in between."
+    },
+    "2crav9bno1w": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thanks. That means more coming from you. Every name counts f...\"), \"I vote every time, and I decide at the polls. I won't s...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "2cx8thj4x6e": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. {rival} and I will both be on the ballot for {off...\"), so \"You came back. Okay, I'll sign for {office}....\" has the resident agree to sign a second time."
+    },
+    "2cz116i8yb9": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"I sat out the last one for {office}. If a petition is h...\" has the resident agree to sign a second time."
+    },
+    "2dfix05nw2t": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), \"I vote every time, and I decide at the polls. I won't s...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "2djhgs5sdeg": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"Alright, I'll sign. You came back to {place}, and that ...\" has the resident agree to sign a second time."
+    },
+    "2dr8vfxal71": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "After a thank-you for a signature (\"Thanks. That means more coming from you. Every name counts f...\"), \"I already signed for {rival}. I won't put my name on tw...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "2ej0780go7k": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.sure-everyone-in-place-should-have-a-say-in-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"Sure. Everyone in {place} should have a say in who's on...\" has the resident agree to sign a second time."
+    },
+    "2emsrv2dyhz": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-before-vote-day"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. {rival} and I will both be on the ballot for {off...\"), \"Not today, thanks. I don't know enough about the race b...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "2eph1luhf55": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.is-what-i-care-about-and-you-re-on-my-side-of-it-but-i-don-t-sign-petitions-at-t"
+      ],
+      "why": "Declining contradicts the signature already given: the candidate thanks them and promises to keep his word on {about}, which presumes a signature."
+    },
+    "2etvgqa0nx8": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "After a thank-you for a signature (\"That's one more name for the sheet. Thank you, {place}....\"), \"{about} matters to me, and I don't know where you stand...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "2f2j4n1s6ez": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate has just thanked them for signing (\"Thank you. That's one more before {due}....\"), so \"I signed for {rival} too. I'd rather see both of you on...\" has the resident agree to sign a second time."
+    },
+    "2fn7z4yeyb4": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-for-office"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), \"Not today, thanks. I don't know enough about the race f...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "2fnpxl099wv": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-in-place-i-won-t-sign"
+      ],
+      "why": "After a thank-you for a signature (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), \"I don't follow the race in {place}. I won't sign....\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "2fquystxbav": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
+      ],
+      "why": "Signing again does not follow: the candidate thanks them and says he will try to be worth their vote for {office}, which presumes a signature."
+    },
+    "2gf7jfhrzpn": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
+      ],
+      "why": "Signing again does not follow: the candidate says the signature 'helps me get on the ballot in {place}', so it is already given."
     }
   },
-  "yesHash": "13yegpgs2o8"
+  "yesHash": "1ax684ykaar"
 }
