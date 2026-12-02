@@ -68,6 +68,7 @@ One line each: what happened, its cause, and what to do. From the crew threads (
 - Nov 17, 09:00Z (#9904): `repository` went red with "adds or changes no declaration in docs/release/changes". Cause: any change under `src/bench` needs a release declaration file (`impact: none` is allowed). Add it in the same pull request.
 - Nov 17, 08:15Z (#9913): `git checkout <branch> -- <file>` stages the file, and the next `git add` of other files commits it too. Cause: I swapped two files in for a screenshot run and committed them. Use `git show <branch>:<file> > <file>` for a temporary swap, and run `git status` before each commit.
 - Nov 17, 07:50Z: a background run died between turns. Cause: a plain `&` job is reaped when the turn ends. Start the bench and the browser check inside one command with `run_in_background`, which survives the turn.
+- Dec 1 (Screens, creator): a browser check that called `selectOption` or filled a date field broke when the creator and the dev panels moved to the game's own choice menu and date picker. Cause: no player screen may use the system's pop-up list, date field or scrolling list (guard `no-native-pop-ups`). Drive a menu with `choose` and `menuNamed` from `tests/support/choice.mjs`, and the town and birthday with `tests/support/creator.mjs`.
 
 ## More in this folder
 
