@@ -101643,2181 +101643,1909 @@
         "concession-night-situation"
       ]
     },
-{
-  "key": "scene-talk.continue-condition.good-one-condition-come-to-the-whole-meeting-on-not-the-first-ten-minutes",
-  "move": "continue-condition",
-  "kind": "spoken",
-  "text": "Good. One condition: come to the whole meeting on {cause}, not the first ten minutes.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "continue",
-      "move": "condition",
-      "role": "asker",
-      "after": "agree",
-      "beat": "condition",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "condition",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "earnest"
-},
-{
-  "key": "scene-talk.reply-agree.the-whole-meeting-i-ll-clear-the-time-for",
-  "move": "reply-agree",
-  "kind": "spoken",
-  "text": "The whole meeting. I'll clear the time for {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "agree",
-      "role": "asked",
-      "after": "scene-talk.continue-condition.good-one-condition-come-to-the-whole-meeting-on-not-the-first-ten-minutes",
-      "beat": "condition",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "agree",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "steady"
-},
-{
-  "key": "scene-talk.follow-thank.good-i-ll-save-you-a-chair-near-the-front-for",
-  "move": "follow-thank",
-  "kind": "spoken",
-  "text": "Good. I'll save you a chair near the front for {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "thank",
-      "role": "asker",
-      "after": "scene-talk.reply-agree.the-whole-meeting-i-ll-clear-the-time-for",
-      "beat": "condition",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "thank",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-bargain.i-ll-stay-the-whole-meeting-if-i-can-leave-when-the-vote-on-is-done",
-  "move": "reply-bargain",
-  "kind": "spoken",
-  "text": "I'll stay the whole meeting if I can leave when the vote on {cause} is done.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "bargain",
-      "role": "asked",
-      "after": "scene-talk.continue-condition.good-one-condition-come-to-the-whole-meeting-on-not-the-first-ten-minutes",
-      "beat": "condition",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "bargain",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.follow-accept.that-s-fair-the-vote-on-comes-last",
-  "move": "follow-accept",
-  "kind": "spoken",
-  "text": "That's fair. The vote on {cause} comes last.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "accept",
-      "role": "asker",
-      "after": "scene-talk.reply-bargain.i-ll-stay-the-whole-meeting-if-i-can-leave-when-the-vote-on-is-done",
-      "beat": "condition",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "accept",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.reply-decline.i-can-t-promise-the-whole-meeting-on-i-ll-stay-as-long-as-i-can",
-  "move": "reply-decline",
-  "kind": "spoken",
-  "text": "I can't promise the whole meeting on {cause}. I'll stay as long as I can.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "decline",
-      "role": "asked",
-      "after": "scene-talk.continue-condition.good-one-condition-come-to-the-whole-meeting-on-not-the-first-ten-minutes",
-      "beat": "condition",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "decline",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "guarded"
-},
-{
-  "key": "scene-talk.follow-accept.then-come-when-you-can-every-hour-on-helps",
-  "move": "follow-accept",
-  "kind": "spoken",
-  "text": "Then come when you can. Every hour on {cause} helps.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "accept",
-      "role": "asker",
-      "after": "scene-talk.reply-decline.i-can-t-promise-the-whole-meeting-on-i-ll-stay-as-long-as-i-can",
-      "beat": "condition",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "accept",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.continue-worry.i-ll-say-it-i-worry-people-will-come-once-about-and-never-again",
-  "move": "continue-worry",
-  "kind": "spoken",
-  "text": "I'll say it: I worry people will come once about {cause} and never again.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "continue",
-      "move": "worry",
-      "role": "asker",
-      "after": "agree",
-      "beat": "worry",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "worry",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "earnest"
-},
-{
-  "key": "scene-talk.reply-comfort.i-ll-be-back-deserves-more-than-one-meeting",
-  "move": "reply-comfort",
-  "kind": "spoken",
-  "text": "I'll be back. {cause} deserves more than one meeting.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "comfort",
-      "role": "asked",
-      "after": "scene-talk.continue-worry.i-ll-say-it-i-worry-people-will-come-once-about-and-never-again",
-      "beat": "worry",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "comfort",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "steady"
-},
-{
-  "key": "scene-talk.follow-thank.that-s-what-i-needed-to-hear-about",
-  "move": "follow-thank",
-  "kind": "spoken",
-  "text": "That's what I needed to hear about {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "thank",
-      "role": "asker",
-      "after": "scene-talk.reply-comfort.i-ll-be-back-deserves-more-than-one-meeting",
-      "beat": "worry",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "thank",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-promise.i-ll-come-to-the-next-one-too-and-i-ll-bring-someone-for",
-  "move": "reply-promise",
-  "kind": "spoken",
-  "text": "I'll come to the next one too, and I'll bring someone for {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "promise",
-      "role": "asked",
-      "after": "scene-talk.continue-worry.i-ll-say-it-i-worry-people-will-come-once-about-and-never-again",
-      "beat": "worry",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "promise",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.follow-thank.then-has-two-more-people-thank-you",
-  "move": "follow-thank",
-  "kind": "spoken",
-  "text": "Then {cause} has two more people. Thank you.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "thank",
-      "role": "asker",
-      "after": "scene-talk.reply-promise.i-ll-come-to-the-next-one-too-and-i-ll-bring-someone-for",
-      "beat": "worry",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "thank",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-tell.i-ve-quit-things-like-before-i-know-what-makes-me-stay",
-  "move": "reply-tell",
-  "kind": "spoken",
-  "text": "Causes like {cause} lose people after one meeting. I know what makes people stay.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "tell",
-      "role": "asked",
-      "after": "scene-talk.continue-worry.i-ll-say-it-i-worry-people-will-come-once-about-and-never-again",
-      "beat": "worry",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "tell",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.follow-comfort.then-you-ll-know-how-to-keep-others-on",
-  "move": "follow-comfort",
-  "kind": "spoken",
-  "text": "Then you'll know how to keep others on {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "comfort",
-      "role": "asker",
-      "after": "scene-talk.reply-tell.i-ve-quit-things-like-before-i-know-what-makes-me-stay",
-      "beat": "worry",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "comfort",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.continue-suggest.would-you-bring-a-neighbor-people-come-to-when-someone-they-know-asks",
-  "move": "continue-suggest",
-  "kind": "spoken",
-  "text": "Would you bring a neighbor? People come to {cause} when someone they know asks.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "continue",
-      "move": "suggest",
-      "role": "asker",
-      "after": "agree",
-      "beat": "suggest",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "suggest",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "hopeful"
-},
-{
-  "key": "scene-talk.reply-agree.i-ll-ask-my-neighbor-she-cares-about",
-  "move": "reply-agree",
-  "kind": "spoken",
-  "text": "I'll ask my neighbor. She cares about {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "agree",
-      "role": "asked",
-      "after": "scene-talk.continue-suggest.would-you-bring-a-neighbor-people-come-to-when-someone-they-know-asks",
-      "beat": "suggest",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "agree",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.follow-thank.thank-you-a-friendly-face-does-more-for-than-a-sheet",
-  "move": "follow-thank",
-  "kind": "spoken",
-  "text": "That means a lot. A friendly face does more for {cause} than a sheet.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "thank",
-      "role": "asker",
-      "after": "scene-talk.reply-agree.i-ll-ask-my-neighbor-she-cares-about",
-      "beat": "suggest",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "thank",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-decline.i-d-rather-not-ask-my-neighbors-about",
-  "move": "reply-decline",
-  "kind": "spoken",
-  "text": "I'd rather not ask my neighbors about {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "decline",
-      "role": "asked",
-      "after": "scene-talk.continue-suggest.would-you-bring-a-neighbor-people-come-to-when-someone-they-know-asks",
-      "beat": "suggest",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "decline",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "guarded"
-},
-{
-  "key": "scene-talk.follow-accept.understood-you-re-enough-for",
-  "move": "follow-accept",
-  "kind": "spoken",
-  "text": "Understood. You're enough for {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "accept",
-      "role": "asker",
-      "after": "scene-talk.reply-decline.i-d-rather-not-ask-my-neighbors-about",
-      "beat": "suggest",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "accept",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.continue-story.i-started-on-after-one-meeting-where-only-four-of-us-showed-we-were-enough-to-be",
-  "move": "continue-story",
-  "kind": "spoken",
-  "text": "Most causes like {cause} start small. A few people showing up is enough to begin.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "continue",
-      "move": "story",
-      "role": "asker",
-      "after": "agree",
-      "beat": "story",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "story",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "wistful"
-},
-{
-  "key": "scene-talk.reply-tell.four-is-how-most-good-things-on-start",
-  "move": "reply-tell",
-  "kind": "spoken",
-  "text": "Small is how most good things on {cause} start.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "tell",
-      "role": "asked",
-      "after": "scene-talk.continue-story.i-started-on-after-one-meeting-where-only-four-of-us-showed-we-were-enough-to-be",
-      "beat": "story",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "tell",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.follow-comfort.that-s-true-it-s-how-it-started-for-us-on",
-  "move": "follow-comfort",
-  "kind": "spoken",
-  "text": "That's true. Small starts are how {cause} grows.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "comfort",
-      "role": "asker",
-      "after": "scene-talk.reply-tell.four-is-how-most-good-things-on-start",
-      "beat": "story",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "comfort",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-m-glad-to-be-the-fifth-on",
-  "move": "reply-thank",
-  "kind": "spoken",
-  "text": "Thank you for saying so. I'm glad to be one of the few on {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "thank",
-      "role": "asked",
-      "after": "scene-talk.continue-story.i-started-on-after-one-meeting-where-only-four-of-us-showed-we-were-enough-to-be",
-      "beat": "story",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "thank",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.follow-promise.you-ll-never-be-just-the-fifth-needs-you",
-  "move": "follow-promise",
-  "kind": "spoken",
-  "text": "You'll be more than one of the few. {cause} needs you.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "promise",
-      "role": "asker",
-      "after": "scene-talk.reply-thank.thank-you-for-telling-me-i-m-glad-to-be-the-fifth-on",
-      "beat": "story",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "promise",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.continue-reason.may-i-say-why-i-asked-you-about-you-listen-and-that-s-rarer-than-people-think",
-  "move": "continue-reason",
-  "kind": "spoken",
-  "text": "May I say why I asked you about {cause}? You listen, and that's rarer than people think.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "continue",
-      "move": "reason",
-      "role": "asker",
-      "after": "decline",
-      "beat": "reason",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "reason",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "earnest"
-},
-{
-  "key": "scene-talk.reply-accept.thank-you-for-saying-so-it-s-still-a-no-on-but-it-helps",
-  "move": "reply-accept",
-  "kind": "spoken",
-  "text": "Thank you for saying so. It's still a no on {cause}, but it helps.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "accept",
-      "role": "asked",
-      "after": "scene-talk.continue-reason.may-i-say-why-i-asked-you-about-you-listen-and-that-s-rarer-than-people-think",
-      "beat": "reason",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "accept",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.follow-promise.then-the-door-s-open-come-whenever-fits",
-  "move": "follow-promise",
-  "kind": "spoken",
-  "text": "Then the door's open. Come whenever {cause} fits.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "promise",
-      "role": "asker",
-      "after": "scene-talk.reply-accept.thank-you-for-saying-so-it-s-still-a-no-on-but-it-helps",
-      "beat": "reason",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "promise",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "hopeful"
-},
-{
-  "key": "scene-talk.continue-counter.then-would-you-just-read-what-we-ve-put-together-on-no-meeting",
-  "move": "continue-counter",
-  "kind": "spoken",
-  "text": "Then would you just read what we've put together on {cause}? No meeting.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "continue",
-      "move": "counter",
-      "role": "asker",
-      "after": "decline",
-      "beat": "counter",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "counter",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "hopeful"
-},
-{
-  "key": "scene-talk.reply-agree.i-ll-read-it-leave-it-and-i-ll-look-at",
-  "move": "reply-agree",
-  "kind": "spoken",
-  "text": "I'll read it. Leave it, and I'll look at {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "agree",
-      "role": "asked",
-      "after": "scene-talk.continue-counter.then-would-you-just-read-what-we-ve-put-together-on-no-meeting",
-      "beat": "counter",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "agree",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "steady"
-},
-{
-  "key": "scene-talk.follow-thank.thank-you-i-ll-leave-it-on-your-porch-for",
-  "move": "follow-thank",
-  "kind": "spoken",
-  "text": "I'm glad to hear it. I'll leave it on your porch for {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "thank",
-      "role": "asker",
-      "after": "scene-talk.reply-agree.i-ll-read-it-leave-it-and-i-ll-look-at",
-      "beat": "counter",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "thank",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-bargain.i-ll-read-it-if-it-s-one-page-on",
-  "move": "reply-bargain",
-  "kind": "spoken",
-  "text": "I'll read it if it's one page on {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "bargain",
-      "role": "asked",
-      "after": "scene-talk.continue-counter.then-would-you-just-read-what-we-ve-put-together-on-no-meeting",
-      "beat": "counter",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "bargain",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.follow-accept.one-page-i-can-do-that-for",
-  "move": "follow-accept",
-  "kind": "spoken",
-  "text": "One page. I can do that for {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "accept",
-      "role": "asker",
-      "after": "scene-talk.reply-bargain.i-ll-read-it-if-it-s-one-page-on",
-      "beat": "counter",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "accept",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.reply-decline.no-i-m-not-ready-to-read-up-on",
-  "move": "reply-decline",
-  "kind": "spoken",
-  "text": "No, I'm not ready to read up on {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "decline",
-      "role": "asked",
-      "after": "scene-talk.continue-counter.then-would-you-just-read-what-we-ve-put-together-on-no-meeting",
-      "beat": "counter",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "decline",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "firm"
-},
-{
-  "key": "scene-talk.follow-accept.understood-the-sheet-stays-here-if-you-want-it-for",
-  "move": "follow-accept",
-  "kind": "spoken",
-  "text": "Understood. The sheet stays here if you want it for {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "accept",
-      "role": "asker",
-      "after": "scene-talk.reply-decline.no-i-m-not-ready-to-read-up-on",
-      "beat": "counter",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "accept",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.continue-suggest.then-who-do-you-know-who-might-care-about-i-d-like-to-ask-them",
-  "move": "continue-suggest",
-  "kind": "spoken",
-  "text": "Then who do you know who might care about {cause}? I'd like to ask them.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "continue",
-      "move": "suggest",
-      "role": "asker",
-      "after": "decline",
-      "beat": "suggest",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "suggest",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "hopeful"
-},
-{
-  "key": "scene-talk.reply-agree.try-my-sister-she-s-been-asking-about",
-  "move": "reply-agree",
-  "kind": "spoken",
-  "text": "Try someone I know. They've been asking about {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "agree",
-      "role": "asked",
-      "after": "scene-talk.continue-suggest.then-who-do-you-know-who-might-care-about-i-d-like-to-ask-them",
-      "beat": "suggest",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "agree",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.follow-thank.thank-you-i-ll-call-her-this-week-about",
-  "move": "follow-thank",
-  "kind": "spoken",
-  "text": "That's kind of you. I'll call them about {cause} this week.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "thank",
-      "role": "asker",
-      "after": "scene-talk.reply-agree.try-my-sister-she-s-been-asking-about",
-      "beat": "suggest",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "thank",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-decline.i-d-rather-not-give-out-names-for",
-  "move": "reply-decline",
-  "kind": "spoken",
-  "text": "I'd rather not give out names for {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "decline",
-      "role": "asked",
-      "after": "scene-talk.continue-suggest.then-who-do-you-know-who-might-care-about-i-d-like-to-ask-them",
-      "beat": "suggest",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "decline",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "guarded"
-},
-{
-  "key": "scene-talk.follow-accept.that-s-fair-i-ll-ask-around-the-neighborhood-for",
-  "move": "follow-accept",
-  "kind": "spoken",
-  "text": "That's fair. I'll ask around the neighborhood for {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "accept",
-      "role": "asker",
-      "after": "scene-talk.reply-decline.i-d-rather-not-give-out-names-for",
-      "beat": "suggest",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "accept",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.continue-story.a-woman-told-me-no-about-once-a-year-later-she-ran-the-whole-thing",
-  "move": "continue-story",
-  "kind": "spoken",
-  "text": "People who say no to {cause} sometimes end up running it a year later.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "continue",
-      "move": "story",
-      "role": "asker",
-      "after": "decline",
-      "beat": "story",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "story",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "wistful"
-},
-{
-  "key": "scene-talk.reply-tell.people-change-their-minds-i-might-on-too",
-  "move": "reply-tell",
-  "kind": "spoken",
-  "text": "People change their minds. I might on {cause} too.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "tell",
-      "role": "asked",
-      "after": "scene-talk.continue-story.a-woman-told-me-no-about-once-a-year-later-she-ran-the-whole-thing",
-      "beat": "story",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "tell",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.follow-comfort.that-s-all-i-hope-for-take-your-time-on",
-  "move": "follow-comfort",
-  "kind": "spoken",
-  "text": "That's all I hope for. Take your time on {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "comfort",
-      "role": "asker",
-      "after": "scene-talk.reply-tell.people-change-their-minds-i-might-on-too",
-      "beat": "story",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "comfort",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-m-still-a-no-on-for-now",
-  "move": "reply-thank",
-  "kind": "spoken",
-  "text": "Thank you for telling me that. I'm still a no on {cause} for now.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "thank",
-      "role": "asked",
-      "after": "scene-talk.continue-story.a-woman-told-me-no-about-once-a-year-later-she-ran-the-whole-thing",
-      "beat": "story",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "thank",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.follow-promise.then-i-ll-ask-again-in-a-year-about",
-  "move": "follow-promise",
-  "kind": "spoken",
-  "text": "Then I'll ask again in a year about {cause}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "join-cause",
-      "key": "favor-asked",
-      "step": "follow",
-      "move": "promise",
-      "role": "asker",
-      "after": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-m-still-a-no-on-for-now",
-      "beat": "story",
-      "requiresFacts": [
-        "cause"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "promise",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "hopeful"
-},
-{
-  "key": "scene-talk.continue-condition.before-you-go-bring-the-sheets-back-with-every-signer-s-address-filled-in-for-or",
-  "move": "continue-condition",
-  "kind": "spoken",
-  "text": "Before you go: bring the sheets back with every signer's address filled in for {office}, or the clerk won't count them.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "continue",
-      "move": "condition",
-      "role": "asker",
-      "after": "promise",
-      "beat": "condition",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "condition",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "earnest"
-},
-{
-  "key": "scene-talk.reply-agree.i-ll-check-every-address-on-the-sheets-for",
-  "move": "reply-agree",
-  "kind": "spoken",
-  "text": "I'll check every address on the sheets for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "reply",
-      "move": "agree",
-      "role": "asked",
-      "after": "scene-talk.continue-condition.before-you-go-bring-the-sheets-back-with-every-signer-s-address-filled-in-for-or",
-      "beat": "condition",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "agree",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "steady"
-},
-{
-  "key": "scene-talk.follow-thank.good-that-saves-you-a-second-trip-to-the-counter-for",
-  "move": "follow-thank",
-  "kind": "spoken",
-  "text": "Good. That saves you a second trip to the counter for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "follow",
-      "move": "thank",
-      "role": "asker",
-      "after": "scene-talk.reply-agree.i-ll-check-every-address-on-the-sheets-for",
-      "beat": "condition",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "thank",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-bargain.i-ll-fill-them-in-if-you-show-me-one-that-counts-for",
-  "move": "reply-bargain",
-  "kind": "spoken",
-  "text": "I'll fill them in if you show me one that counts for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "reply",
-      "move": "bargain",
-      "role": "asked",
-      "after": "scene-talk.continue-condition.before-you-go-bring-the-sheets-back-with-every-signer-s-address-filled-in-for-or",
-      "beat": "condition",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "bargain",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.follow-accept.i-ll-set-a-filled-sample-on-the-counter-for",
-  "move": "follow-accept",
-  "kind": "spoken",
-  "text": "I'll set a filled sample on the counter for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "follow",
-      "move": "accept",
-      "role": "asker",
-      "after": "scene-talk.reply-bargain.i-ll-fill-them-in-if-you-show-me-one-that-counts-for",
-      "beat": "condition",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "accept",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.reply-decline.i-can-t-promise-every-address-will-be-there-for",
-  "move": "reply-decline",
-  "kind": "spoken",
-  "text": "I can't promise every address will be there for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "reply",
-      "move": "decline",
-      "role": "asked",
-      "after": "scene-talk.continue-condition.before-you-go-bring-the-sheets-back-with-every-signer-s-address-filled-in-for-or",
-      "beat": "condition",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "decline",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "guarded"
-},
-{
-  "key": "scene-talk.follow-accept.then-bring-what-you-can-and-i-ll-tell-you-what-s-missing-for",
-  "move": "follow-accept",
-  "kind": "spoken",
-  "text": "Then bring what you can, and I'll tell you what's missing for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "follow",
-      "move": "accept",
-      "role": "asker",
-      "after": "scene-talk.reply-decline.i-can-t-promise-every-address-will-be-there-for",
-      "beat": "condition",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "accept",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.continue-worry.i-ll-say-it-i-worry-you-ll-run-out-of-days-to-get-names-for",
-  "move": "continue-worry",
-  "kind": "spoken",
-  "text": "I'll say it: I worry you'll run out of days to get names for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "continue",
-      "move": "worry",
-      "role": "asker",
-      "after": "promise",
-      "beat": "worry",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "worry",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "earnest"
-},
-{
-  "key": "scene-talk.reply-comfort.i-ll-make-the-days-count-i-ll-start-at-the-busiest-corner-in",
-  "move": "reply-comfort",
-  "kind": "spoken",
-  "text": "I'll make the days count. I'll start at the busiest corner in {place}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "reply",
-      "move": "comfort",
-      "role": "asked",
-      "after": "scene-talk.continue-worry.i-ll-say-it-i-worry-you-ll-run-out-of-days-to-get-names-for",
-      "beat": "worry",
-      "requiresFacts": [
-        "place"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "comfort",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "steady"
-},
-{
-  "key": "scene-talk.follow-thank.that-s-where-most-signers-for-are-thank-you",
-  "move": "follow-thank",
-  "kind": "spoken",
-  "text": "That's where most signers for {office} are. Thank you.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "follow",
-      "move": "thank",
-      "role": "asker",
-      "after": "scene-talk.reply-comfort.i-ll-make-the-days-count-i-ll-start-at-the-busiest-corner-in",
-      "beat": "worry",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "thank",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-promise.i-ll-bring-a-sheet-back-every-few-days-so-you-can-see-how-is-going",
-  "move": "reply-promise",
-  "kind": "spoken",
-  "text": "I'll bring a sheet back every few days, so you can see how {office} is going.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "reply",
-      "move": "promise",
-      "role": "asked",
-      "after": "scene-talk.continue-worry.i-ll-say-it-i-worry-you-ll-run-out-of-days-to-get-names-for",
-      "beat": "worry",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "promise",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.follow-thank.then-i-ll-stop-worrying-about-thank-you",
-  "move": "follow-thank",
-  "kind": "spoken",
-  "text": "Then I'll stop worrying about {office}. Thank you.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "follow",
-      "move": "thank",
-      "role": "asker",
-      "after": "scene-talk.reply-promise.i-ll-bring-a-sheet-back-every-few-days-so-you-can-see-how-is-going",
-      "beat": "worry",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "thank",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-tell.i-ve-done-this-before-i-know-where-the-names-for-come-from",
-  "move": "reply-tell",
-  "kind": "spoken",
-  "text": "I know where the names for {office} come from.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "reply",
-      "move": "tell",
-      "role": "asked",
-      "after": "scene-talk.continue-worry.i-ll-say-it-i-worry-you-ll-run-out-of-days-to-get-names-for",
-      "beat": "worry",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "tell",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.follow-comfort.then-you-re-ahead-of-most-candidates-for",
-  "move": "follow-comfort",
-  "kind": "spoken",
-  "text": "Then you're ahead of most candidates for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "follow",
-      "move": "comfort",
-      "role": "asker",
-      "after": "scene-talk.reply-tell.i-ve-done-this-before-i-know-where-the-names-for-come-from",
-      "beat": "worry",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "comfort",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.continue-suggest.would-you-ask-the-people-who-signed-for-you-before-to-sign-again-for-they-alread",
-  "move": "continue-suggest",
-  "kind": "spoken",
-  "text": "Would you ask the people who signed for you before to sign again for {office}? They already believe in you.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "continue",
-      "move": "suggest",
-      "role": "asker",
-      "after": "promise",
-      "beat": "suggest",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "suggest",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "hopeful"
-},
-{
-  "key": "scene-talk.reply-agree.i-ll-ask-them-first-that-s-the-easy-part-of",
-  "move": "reply-agree",
-  "kind": "spoken",
-  "text": "I'll ask them first. That's the easy part of {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "reply",
-      "move": "agree",
-      "role": "asked",
-      "after": "scene-talk.continue-suggest.would-you-ask-the-people-who-signed-for-you-before-to-sign-again-for-they-alread",
-      "beat": "suggest",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "agree",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "steady"
-},
-{
-  "key": "scene-talk.follow-thank.thank-you-for-starting-with-them-for",
-  "move": "follow-thank",
-  "kind": "spoken",
-  "text": "Thank you for starting with them for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "follow",
-      "move": "thank",
-      "role": "asker",
-      "after": "scene-talk.reply-agree.i-ll-ask-them-first-that-s-the-easy-part-of",
-      "beat": "suggest",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "thank",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-decline.i-d-rather-find-new-people-for-not-lean-on-the-old-ones",
-  "move": "reply-decline",
-  "kind": "spoken",
-  "text": "I'd rather find new people for {office}, not lean on the old ones.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "reply",
-      "move": "decline",
-      "role": "asked",
-      "after": "scene-talk.continue-suggest.would-you-ask-the-people-who-signed-for-you-before-to-sign-again-for-they-alread",
-      "beat": "suggest",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "decline",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "guarded"
-},
-{
-  "key": "scene-talk.follow-accept.that-s-a-harder-road-for-but-it-s-your-call",
-  "move": "follow-accept",
-  "kind": "spoken",
-  "text": "That's a harder road for {office}, but it's your call.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "follow",
-      "move": "accept",
-      "role": "asker",
-      "after": "scene-talk.reply-decline.i-d-rather-find-new-people-for-not-lean-on-the-old-ones",
-      "beat": "suggest",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "accept",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.continue-story.a-candidate-came-in-short-for-once-and-got-every-name-in-the-last-two-days-it-ca",
-  "move": "continue-story",
-  "kind": "spoken",
-  "text": "A candidate who's short for {office} can still make it with a push in the last days. It can be done.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "continue",
-      "move": "story",
-      "role": "asker",
-      "after": "promise",
-      "beat": "story",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "story",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "wistful"
-},
-{
-  "key": "scene-talk.reply-tell.i-ve-heard-of-that-i-d-like-it-to-be-me-for",
-  "move": "reply-tell",
-  "kind": "spoken",
-  "text": "It can happen. I'd like it to be me for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "reply",
-      "move": "tell",
-      "role": "asked",
-      "after": "scene-talk.continue-story.a-candidate-came-in-short-for-once-and-got-every-name-in-the-last-two-days-it-ca",
-      "beat": "story",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "tell",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.follow-comfort.it-can-be-you-for-start-today",
-  "move": "follow-comfort",
-  "kind": "spoken",
-  "text": "It can be you for {office}. Start today.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "follow",
-      "move": "comfort",
-      "role": "asker",
-      "after": "scene-talk.reply-tell.i-ve-heard-of-that-i-d-like-it-to-be-me-for",
-      "beat": "story",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "comfort",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-try-to-be-the-next-one-for",
-  "move": "reply-thank",
-  "kind": "spoken",
-  "text": "Thank you for telling me. I'll try to be the next one for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "reply",
-      "move": "thank",
-      "role": "asked",
-      "after": "scene-talk.continue-story.a-candidate-came-in-short-for-once-and-got-every-name-in-the-last-two-days-it-ca",
-      "beat": "story",
-      "requiresFacts": [
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "thank",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.follow-promise.then-i-ll-look-for-your-name-at-the-end-of-the-week-for",
-  "move": "follow-promise",
-  "kind": "spoken",
-  "text": "Then I'll look for your name at the end of the week for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "petition-short",
-      "key": "news-received",
-      "step": "follow",
-      "move": "promise",
-      "role": "asker",
-      "after": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-try-to-be-the-next-one-for",
-      "beat": "story",
-      "requiresFacts": [
-        "office"
-      ]
+    {
+      "key": "scene-talk.continue-condition.good-one-condition-come-to-the-whole-meeting-on-not-the-first-ten-minutes",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Good. One condition: come to the whole meeting on {cause}, not the first ten minutes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "earnest"
+    },
+    {
+      "key": "scene-talk.reply-agree.the-whole-meeting-i-ll-clear-the-time-for",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "The whole meeting. I'll clear the time for {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.continue-condition.good-one-condition-come-to-the-whole-meeting-on-not-the-first-ten-minutes",
+          "beat": "condition",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-thank.good-i-ll-save-you-a-chair-near-the-front-for",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. I'll save you a chair near the front for {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-agree.the-whole-meeting-i-ll-clear-the-time-for",
+          "beat": "condition",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-stay-the-whole-meeting-if-i-can-leave-when-the-vote-on-is-done",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll stay the whole meeting if I can leave when the vote on {cause} is done.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "after": "scene-talk.continue-condition.good-one-condition-come-to-the-whole-meeting-on-not-the-first-ten-minutes",
+          "beat": "condition",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-fair-the-vote-on-comes-last",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair. The vote on {cause} comes last.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-bargain.i-ll-stay-the-whole-meeting-if-i-can-leave-when-the-vote-on-is-done",
+          "beat": "condition",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-promise-the-whole-meeting-on-i-ll-stay-as-long-as-i-can",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise the whole meeting on {cause}. I'll stay as long as I can.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.continue-condition.good-one-condition-come-to-the-whole-meeting-on-not-the-first-ten-minutes",
+          "beat": "condition",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.follow-accept.then-come-when-you-can-every-hour-on-helps",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then come when you can. Every hour on {cause} helps.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-decline.i-can-t-promise-the-whole-meeting-on-i-ll-stay-as-long-as-i-can",
+          "beat": "condition",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.continue-worry.i-ll-say-it-i-worry-people-will-come-once-about-and-never-again",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'll say it: I worry people will come once about {cause} and never again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "after": "agree",
+          "beat": "worry",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "earnest"
+    },
+    {
+      "key": "scene-talk.reply-comfort.i-ll-be-back-deserves-more-than-one-meeting",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I'll be back. {cause} deserves more than one meeting.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "after": "scene-talk.continue-worry.i-ll-say-it-i-worry-people-will-come-once-about-and-never-again",
+          "beat": "worry",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-what-i-needed-to-hear-about",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's what I needed to hear about {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-comfort.i-ll-be-back-deserves-more-than-one-meeting",
+          "beat": "worry",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-come-to-the-next-one-too-and-i-ll-bring-someone-for",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll come to the next one too, and I'll bring someone for {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "after": "scene-talk.continue-worry.i-ll-say-it-i-worry-people-will-come-once-about-and-never-again",
+          "beat": "worry",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.then-has-two-more-people-thank-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then {cause} has two more people. Thank you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-promise.i-ll-come-to-the-next-one-too-and-i-ll-bring-someone-for",
+          "beat": "worry",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ve-quit-things-like-before-i-know-what-makes-me-stay",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Causes like {cause} lose people after one meeting. I know what makes people stay.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "after": "scene-talk.continue-worry.i-ll-say-it-i-worry-people-will-come-once-about-and-never-again",
+          "beat": "worry",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-comfort.then-you-ll-know-how-to-keep-others-on",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then you'll know how to keep others on {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "after": "scene-talk.reply-tell.i-ve-quit-things-like-before-i-know-what-makes-me-stay",
+          "beat": "worry",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.continue-suggest.would-you-bring-a-neighbor-people-come-to-when-someone-they-know-asks",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Would you bring a neighbor? People come to {cause} when someone they know asks.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "after": "agree",
+          "beat": "suggest",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-ask-my-neighbor-she-cares-about",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll ask my neighbor. She cares about {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.continue-suggest.would-you-bring-a-neighbor-people-come-to-when-someone-they-know-asks",
+          "beat": "suggest",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-a-friendly-face-does-more-for-than-a-sheet",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That means a lot. A friendly face does more for {cause} than a sheet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-agree.i-ll-ask-my-neighbor-she-cares-about",
+          "beat": "suggest",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-not-ask-my-neighbors-about",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not ask my neighbors about {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.continue-suggest.would-you-bring-a-neighbor-people-come-to-when-someone-they-know-asks",
+          "beat": "suggest",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.follow-accept.understood-you-re-enough-for",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Understood. You're enough for {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-decline.i-d-rather-not-ask-my-neighbors-about",
+          "beat": "suggest",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.continue-story.i-started-on-after-one-meeting-where-only-four-of-us-showed-we-were-enough-to-be",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "Most causes like {cause} start small. A few people showing up is enough to begin.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "after": "agree",
+          "beat": "story",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "wistful"
+    },
+    {
+      "key": "scene-talk.reply-tell.four-is-how-most-good-things-on-start",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Small is how most good things on {cause} start.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "after": "scene-talk.continue-story.i-started-on-after-one-meeting-where-only-four-of-us-showed-we-were-enough-to-be",
+          "beat": "story",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-comfort.that-s-true-it-s-how-it-started-for-us-on",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "That's true. Small starts are how {cause} grows.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "after": "scene-talk.reply-tell.four-is-how-most-good-things-on-start",
+          "beat": "story",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-m-glad-to-be-the-fifth-on",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for saying so. I'm glad to be one of the few on {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "after": "scene-talk.continue-story.i-started-on-after-one-meeting-where-only-four-of-us-showed-we-were-enough-to-be",
+          "beat": "story",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-promise.you-ll-never-be-just-the-fifth-needs-you",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "You'll be more than one of the few. {cause} needs you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-i-m-glad-to-be-the-fifth-on",
+          "beat": "story",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.continue-reason.may-i-say-why-i-asked-you-about-you-listen-and-that-s-rarer-than-people-think",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "May I say why I asked you about {cause}? You listen, and that's rarer than people think.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "earnest"
+    },
+    {
+      "key": "scene-talk.reply-accept.thank-you-for-saying-so-it-s-still-a-no-on-but-it-helps",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "Thank you for saying so. It's still a no on {cause}, but it helps.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "after": "scene-talk.continue-reason.may-i-say-why-i-asked-you-about-you-listen-and-that-s-rarer-than-people-think",
+          "beat": "reason",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-promise.then-the-door-s-open-come-whenever-fits",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Then the door's open. Come whenever {cause} fits.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "after": "scene-talk.reply-accept.thank-you-for-saying-so-it-s-still-a-no-on-but-it-helps",
+          "beat": "reason",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.continue-counter.then-would-you-just-read-what-we-ve-put-together-on-no-meeting",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "Then would you just read what we've put together on {cause}? No meeting.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-read-it-leave-it-and-i-ll-look-at",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll read it. Leave it, and I'll look at {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.continue-counter.then-would-you-just-read-what-we-ve-put-together-on-no-meeting",
+          "beat": "counter",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-i-ll-leave-it-on-your-porch-for",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I'm glad to hear it. I'll leave it on your porch for {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-agree.i-ll-read-it-leave-it-and-i-ll-look-at",
+          "beat": "counter",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-read-it-if-it-s-one-page-on",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll read it if it's one page on {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "after": "scene-talk.continue-counter.then-would-you-just-read-what-we-ve-put-together-on-no-meeting",
+          "beat": "counter",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-accept.one-page-i-can-do-that-for",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "One page. I can do that for {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-bargain.i-ll-read-it-if-it-s-one-page-on",
+          "beat": "counter",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-decline.no-i-m-not-ready-to-read-up-on",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "No, I'm not ready to read up on {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.continue-counter.then-would-you-just-read-what-we-ve-put-together-on-no-meeting",
+          "beat": "counter",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.follow-accept.understood-the-sheet-stays-here-if-you-want-it-for",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Understood. The sheet stays here if you want it for {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-decline.no-i-m-not-ready-to-read-up-on",
+          "beat": "counter",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.continue-suggest.then-who-do-you-know-who-might-care-about-i-d-like-to-ask-them",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Then who do you know who might care about {cause}? I'd like to ask them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.reply-agree.try-my-sister-she-s-been-asking-about",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Try someone I know. They've been asking about {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.continue-suggest.then-who-do-you-know-who-might-care-about-i-d-like-to-ask-them",
+          "beat": "suggest",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-i-ll-call-her-this-week-about",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's kind of you. I'll call them about {cause} this week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-agree.try-my-sister-she-s-been-asking-about",
+          "beat": "suggest",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-not-give-out-names-for",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not give out names for {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.continue-suggest.then-who-do-you-know-who-might-care-about-i-d-like-to-ask-them",
+          "beat": "suggest",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-fair-i-ll-ask-around-the-neighborhood-for",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair. I'll ask around the neighborhood for {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-decline.i-d-rather-not-give-out-names-for",
+          "beat": "suggest",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.continue-story.a-woman-told-me-no-about-once-a-year-later-she-ran-the-whole-thing",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "People who say no to {cause} sometimes end up running it a year later.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "after": "decline",
+          "beat": "story",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "wistful"
+    },
+    {
+      "key": "scene-talk.reply-tell.people-change-their-minds-i-might-on-too",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "People change their minds. I might on {cause} too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "after": "scene-talk.continue-story.a-woman-told-me-no-about-once-a-year-later-she-ran-the-whole-thing",
+          "beat": "story",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-comfort.that-s-all-i-hope-for-take-your-time-on",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "That's all I hope for. Take your time on {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "after": "scene-talk.reply-tell.people-change-their-minds-i-might-on-too",
+          "beat": "story",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-m-still-a-no-on-for-now",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me that. I'm still a no on {cause} for now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "after": "scene-talk.continue-story.a-woman-told-me-no-about-once-a-year-later-she-ran-the-whole-thing",
+          "beat": "story",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-promise.then-i-ll-ask-again-in-a-year-about",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Then I'll ask again in a year about {cause}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "join-cause",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-m-still-a-no-on-for-now",
+          "beat": "story",
+          "requiresFacts": ["cause"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.continue-condition.before-you-go-bring-the-sheets-back-with-every-signer-s-address-filled-in-for-or",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Before you go: bring the sheets back with every signer's address filled in for {office}, or the clerk won't count them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "after": "promise",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "earnest"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-check-every-address-on-the-sheets-for",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll check every address on the sheets for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.continue-condition.before-you-go-bring-the-sheets-back-with-every-signer-s-address-filled-in-for-or",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-thank.good-that-saves-you-a-second-trip-to-the-counter-for",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. That saves you a second trip to the counter for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-agree.i-ll-check-every-address-on-the-sheets-for",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-fill-them-in-if-you-show-me-one-that-counts-for",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll fill them in if you show me one that counts for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "after": "scene-talk.continue-condition.before-you-go-bring-the-sheets-back-with-every-signer-s-address-filled-in-for-or",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-accept.i-ll-set-a-filled-sample-on-the-counter-for",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'll set a filled sample on the counter for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-bargain.i-ll-fill-them-in-if-you-show-me-one-that-counts-for",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-promise-every-address-will-be-there-for",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise every address will be there for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.continue-condition.before-you-go-bring-the-sheets-back-with-every-signer-s-address-filled-in-for-or",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.follow-accept.then-bring-what-you-can-and-i-ll-tell-you-what-s-missing-for",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then bring what you can, and I'll tell you what's missing for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-decline.i-can-t-promise-every-address-will-be-there-for",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.continue-worry.i-ll-say-it-i-worry-you-ll-run-out-of-days-to-get-names-for",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'll say it: I worry you'll run out of days to get names for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "after": "promise",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "earnest"
+    },
+    {
+      "key": "scene-talk.reply-comfort.i-ll-make-the-days-count-i-ll-start-at-the-busiest-corner-in",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I'll make the days count. I'll start at the busiest corner in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "after": "scene-talk.continue-worry.i-ll-say-it-i-worry-you-ll-run-out-of-days-to-get-names-for",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-where-most-signers-for-are-thank-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's where most signers for {office} are. Thank you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-comfort.i-ll-make-the-days-count-i-ll-start-at-the-busiest-corner-in",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-bring-a-sheet-back-every-few-days-so-you-can-see-how-is-going",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll bring a sheet back every few days, so you can see how {office} is going.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "after": "scene-talk.continue-worry.i-ll-say-it-i-worry-you-ll-run-out-of-days-to-get-names-for",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.then-i-ll-stop-worrying-about-thank-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then I'll stop worrying about {office}. Thank you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-promise.i-ll-bring-a-sheet-back-every-few-days-so-you-can-see-how-is-going",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ve-done-this-before-i-know-where-the-names-for-come-from",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I know where the names for {office} come from.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "after": "scene-talk.continue-worry.i-ll-say-it-i-worry-you-ll-run-out-of-days-to-get-names-for",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-comfort.then-you-re-ahead-of-most-candidates-for",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then you're ahead of most candidates for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "after": "scene-talk.reply-tell.i-ve-done-this-before-i-know-where-the-names-for-come-from",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.continue-suggest.would-you-ask-the-people-who-signed-for-you-before-to-sign-again-for-they-alread",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Would you ask the people who signed for you before to sign again for {office}? They already believe in you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "after": "promise",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-ask-them-first-that-s-the-easy-part-of",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll ask them first. That's the easy part of {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.continue-suggest.would-you-ask-the-people-who-signed-for-you-before-to-sign-again-for-they-alread",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-for-starting-with-them-for",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you for starting with them for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-agree.i-ll-ask-them-first-that-s-the-easy-part-of",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-find-new-people-for-not-lean-on-the-old-ones",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather find new people for {office}, not lean on the old ones.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.continue-suggest.would-you-ask-the-people-who-signed-for-you-before-to-sign-again-for-they-alread",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-a-harder-road-for-but-it-s-your-call",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's a harder road for {office}, but it's your call.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-decline.i-d-rather-find-new-people-for-not-lean-on-the-old-ones",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.continue-story.a-candidate-came-in-short-for-once-and-got-every-name-in-the-last-two-days-it-ca",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "A candidate who's short for {office} can still make it with a push in the last days. It can be done.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "after": "promise",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "wistful"
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ve-heard-of-that-i-d-like-it-to-be-me-for",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "It can happen. I'd like it to be me for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "after": "scene-talk.continue-story.a-candidate-came-in-short-for-once-and-got-every-name-in-the-last-two-days-it-ca",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-comfort.it-can-be-you-for-start-today",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "It can be you for {office}. Start today.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "after": "scene-talk.reply-tell.i-ve-heard-of-that-i-d-like-it-to-be-me-for",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-try-to-be-the-next-one-for",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me. I'll try to be the next one for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "after": "scene-talk.continue-story.a-candidate-came-in-short-for-once-and-got-every-name-in-the-last-two-days-it-ca",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-promise.then-i-ll-look-for-your-name-at-the-end-of-the-week-for",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Then I'll look for your name at the end of the week for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "petition-short",
+          "key": "news-received",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-try-to-be-the-next-one-for",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
     }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, the campaign asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "promise",
-    "key": "news-received"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-}
   ]
 }
