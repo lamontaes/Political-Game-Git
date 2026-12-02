@@ -53,33 +53,46 @@ it("the player's own win names the count and the other side, and the winners of 
       const seats = Number(f.seats ?? 1);
       // Nobody ran against them: no count to name.
       if (field <= seats) continue;
-      const own = wordOwnResult(core, race, winner);
-      expect(own, `${where}: ${id} worded`).not.toBeNull();
-      const text = wordsOf(own!);
-      const winnerVotes = totals[winner]!;
-      const rival = race.rival!;
-      expect(
-        text,
-        `${where}: ${id} names the other side (${rival.name})`,
-      ).toContain(rival.name.split(" ").at(-1)!);
-      if (seats === 1)
+      // Every person the count seated is told their own result: the story
+      // names them, the other side, and for a race with several seats who
+      // else took a seat.
+      const seated = Object.entries(totals)
+        .filter(([pid]) => core.people.has(pid as EntityId))
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, seats)
+        .map(([pid]) => pid);
+      for (const pid of seated) {
+        const mine = ownRace(core, pid);
+        if (!mine || !mine.won) continue;
+        const own = wordOwnResult(core, mine, pid);
         expect(
-          text,
-          `${where}: ${id} names the count (${winnerVotes} to ${rival.votes})`,
-        ).toMatch(new RegExp(`\\b${winnerVotes.toLocaleString("en-US")}\\b`));
-      else {
-        // The other winners are named with them.
-        const others = Object.entries(totals)
-          .filter(([pid]) => core.people.get(pid as EntityId) && pid !== winner)
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, seats - 1)
-          .map(([pid]) => core.people.get(pid as EntityId)!.familyName);
-        expect(
-          others.filter((name) => text.includes(name)).length,
-          `${where}: ${id} names who else won (${others.join(", ")}): ${text}`,
-        ).toBeGreaterThan(0);
+          own,
+          `${where}: ${mine.recordId} worded for ${pid}`,
+        ).not.toBeNull();
+        const text = wordsOf(own!);
+        const family = core.people.get(pid as EntityId)!.familyName;
+        const rival = mine.rival!;
+        const said = `${where}: ${mine.recordId} told as ${family}'s: ${text}`;
+        expect(text, said).toContain(family);
+        if (seats === 1) {
+          const fmt = (n: number) => n.toLocaleString("en-US");
+          expect(text, `${said} (count)`).toMatch(
+            new RegExp(`\\b${fmt(mine.votes)}\\b`),
+          );
+          expect(text, `${said} (other side)`).toContain(
+            rival.name.split(" ").at(-1)!,
+          );
+        } else {
+          const others = seated
+            .filter((other) => other !== pid)
+            .map((other) => core.people.get(other as EntityId)!.familyName);
+          expect(
+            others.some((name) => text.includes(name)),
+            `${said} (who else won: ${others.join(", ")})`,
+          ).toBe(true);
+        }
+        told.push(`${mine.recordId} (${family}): ${text}`);
       }
-      told.push(`${id}: ${text}`);
     }
     if (told.length) {
       process.stdout.write(`OWN WIN ${where}\n  ${told.join("\n  ")}\n`);

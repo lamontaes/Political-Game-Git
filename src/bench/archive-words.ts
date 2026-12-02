@@ -364,7 +364,11 @@ export function wordOwnResult(
         id: `own:${record.id}`,
         kind: "press.printed",
         date: core.date,
-        facts: { sourceRecordId: record.id, winnerId: personId },
+        facts: {
+          sourceRecordId: record.id,
+          winnerId: personId,
+          subjectId: personId,
+        },
       })
     : null;
   const story =
