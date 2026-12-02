@@ -4776,17 +4776,17 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-agree.to-against-never-made-sense-to-me",
+      "key": "conversation.address-point-answer-agree.saying-no-on-said-never-made-sense-to-me",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "To {against} never made sense to me.",
+      "text": "Saying no on {said} never made sense to me.",
       "uses": [
         {
           "move": "address-point-answer-agree",
           "subject": "address-point",
           "role": "answer",
           "choice": "agree",
-          "requiresFacts": ["stand-decided", "wants-it", "against"],
+          "requiresFacts": ["stand-decided", "wants-it", "said"],
           "excludesFacts": ["law-in-force"]
         }
       ],
@@ -4824,17 +4824,17 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-agree.i-d-against-too",
+      "key": "conversation.address-point-answer-agree.i-d-say-no-on-said-too",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "I'd {against} too.",
+      "text": "I'd say no on {said} too.",
       "uses": [
         {
           "move": "address-point-answer-agree",
           "subject": "address-point",
           "role": "answer",
           "choice": "agree",
-          "requiresFacts": ["stand-decided", "wants-not", "against"],
+          "requiresFacts": ["stand-decided", "wants-not", "said"],
           "excludesFacts": ["law-in-force"]
         }
       ],
@@ -4848,17 +4848,17 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-agree.you-re-right-we-should-against",
+      "key": "conversation.address-point-answer-agree.you-re-right-we-should-say-no-on-said",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "You're right. We should {against}.",
+      "text": "You're right. We should say no on {said}.",
       "uses": [
         {
           "move": "address-point-answer-agree",
           "subject": "address-point",
           "role": "answer",
           "choice": "agree",
-          "requiresFacts": ["stand-decided", "wants-not", "against"],
+          "requiresFacts": ["stand-decided", "wants-not", "said"],
           "excludesFacts": ["law-in-force"]
         }
       ],
@@ -5117,17 +5117,17 @@
       "date": "2026-11-18"
     },
     {
-      "key": "conversation.address-point-answer-disagree.i-see-it-the-other-way-i-d-against",
+      "key": "conversation.address-point-answer-disagree.i-see-it-differently-i-d-say-no-on-said",
       "move": "address-point-answer-disagree",
       "kind": "spoken",
-      "text": "I see it the other way. I'd {against}.",
+      "text": "I see it differently. I'd say no on {said}.",
       "uses": [
         {
           "move": "address-point-answer-disagree",
           "subject": "address-point",
           "role": "answer",
           "choice": "disagree",
-          "requiresFacts": ["stand-decided", "wants-it", "against"],
+          "requiresFacts": ["stand-decided", "wants-it", "said"],
           "excludesFacts": ["law-in-force"]
         }
       ],
@@ -37590,17 +37590,17 @@
       "date": "2026-11-24"
     },
     {
-      "key": "conversation.own-view-answer-agree.i-d-want-about-even-if-nobody-asked",
+      "key": "conversation.own-view-answer-agree.i-d-want-to-to-even-if-nobody-asked",
       "move": "own-view-answer-agree",
       "kind": "spoken",
-      "text": "I'd want {about} even if nobody asked.",
+      "text": "I'd want to {to} even if nobody asked.",
       "uses": [
         {
           "move": "own-view-answer-agree",
           "subject": "own-view",
           "role": "answer",
           "choice": "agree",
-          "requiresFacts": ["my-same", "side-for", "about"]
+          "requiresFacts": ["my-same", "side-for", "to"]
         }
       ],
       "bearing": "warm",
@@ -37610,17 +37610,17 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-answer-agree.i-ve-felt-that-way-about-about-for-a-while",
+      "key": "conversation.own-view-answer-agree.i-ve-felt-that-way-about-said-for-a-while",
       "move": "own-view-answer-agree",
       "kind": "spoken",
-      "text": "I've felt that way about {about} for a while.",
+      "text": "I've felt that way about {said} for a while.",
       "uses": [
         {
           "move": "own-view-answer-agree",
           "subject": "own-view",
           "role": "answer",
           "choice": "agree",
-          "requiresFacts": ["my-same", "side-for", "about"]
+          "requiresFacts": ["my-same", "side-for", "said"]
         }
       ],
       "bearing": "calm",
@@ -37651,17 +37651,17 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-answer-agree.i-d-fight-about-too",
+      "key": "conversation.own-view-answer-agree.i-d-push-back-on-said-too",
       "move": "own-view-answer-agree",
       "kind": "spoken",
-      "text": "I'd fight {about} too.",
+      "text": "I'd push back on {said} too.",
       "uses": [
         {
           "move": "own-view-answer-agree",
           "subject": "own-view",
           "role": "answer",
           "choice": "agree",
-          "requiresFacts": ["my-same", "side-against", "about"]
+          "requiresFacts": ["my-same", "side-against", "said"]
         }
       ],
       "bearing": "braced",
@@ -37671,17 +37671,17 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-answer-agree.count-me-against-about-as-well",
+      "key": "conversation.own-view-answer-agree.put-me-down-against-it-on-said-as-well",
       "move": "own-view-answer-agree",
       "kind": "spoken",
-      "text": "Count me against {about} as well.",
+      "text": "Put me down against it on {said} as well.",
       "uses": [
         {
           "move": "own-view-answer-agree",
           "subject": "own-view",
           "role": "answer",
           "choice": "agree",
-          "requiresFacts": ["my-same", "side-against", "about"]
+          "requiresFacts": ["my-same", "side-against", "said"]
         }
       ],
       "bearing": "calm",
@@ -37802,17 +37802,17 @@
       "date": "2026-11-24"
     },
     {
-      "key": "conversation.own-view-answer-disagree.i-can-see-why-you-d-want-about-i-don-t",
+      "key": "conversation.own-view-answer-disagree.i-see-why-you-d-want-it-on-said-i-don-t",
       "move": "own-view-answer-disagree",
       "kind": "spoken",
-      "text": "I can see why you'd want {about}. I don't.",
+      "text": "I see why you'd want it on {said}. I don't.",
       "uses": [
         {
           "move": "own-view-answer-disagree",
           "subject": "own-view",
           "role": "answer",
           "choice": "disagree",
-          "requiresFacts": ["my-other", "side-for", "about"]
+          "requiresFacts": ["my-other", "side-for", "said"]
         }
       ],
       "bearing": "calm",
@@ -37822,17 +37822,17 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-answer-disagree.i-can-see-why-you-d-fear-about-i-don-t",
+      "key": "conversation.own-view-answer-disagree.i-see-why-you-d-fear-it-on-said-i-don-t",
       "move": "own-view-answer-disagree",
       "kind": "spoken",
-      "text": "I can see why you'd fear {about}. I don't.",
+      "text": "I see why you'd fear it on {said}. I don't.",
       "uses": [
         {
           "move": "own-view-answer-disagree",
           "subject": "own-view",
           "role": "answer",
           "choice": "disagree",
-          "requiresFacts": ["my-other", "side-against", "about"]
+          "requiresFacts": ["my-other", "side-against", "said"]
         }
       ],
       "bearing": "calm",
@@ -37842,17 +37842,17 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-answer-disagree.i-d-want-to-see-about-work-first",
+      "key": "conversation.own-view-answer-disagree.on-said-i-d-want-to-see-it-work-first",
       "move": "own-view-answer-disagree",
       "kind": "spoken",
-      "text": "I'd want to see {about} work first.",
+      "text": "On {said}, I'd want to see it work first.",
       "uses": [
         {
           "move": "own-view-answer-disagree",
           "subject": "own-view",
           "role": "answer",
           "choice": "disagree",
-          "requiresFacts": ["my-other", "side-for", "about"]
+          "requiresFacts": ["my-other", "side-for", "said"]
         }
       ],
       "bearing": "guarded",
@@ -37862,17 +37862,17 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-answer-disagree.i-d-give-about-a-try",
+      "key": "conversation.own-view-answer-disagree.on-said-i-d-give-it-a-try",
       "move": "own-view-answer-disagree",
       "kind": "spoken",
-      "text": "I'd give {about} a try.",
+      "text": "On {said}, I'd give it a try.",
       "uses": [
         {
           "move": "own-view-answer-disagree",
           "subject": "own-view",
           "role": "answer",
           "choice": "disagree",
-          "requiresFacts": ["my-other", "side-against", "about"]
+          "requiresFacts": ["my-other", "side-against", "said"]
         }
       ],
       "bearing": "calm",
@@ -37920,17 +37920,17 @@
       "elements": ["a-listener-asks-what-is-behind-a-view"]
     },
     {
-      "key": "conversation.own-view-answer-why.what-made-you-say-that-about-about",
+      "key": "conversation.own-view-answer-why.what-made-you-say-that-about-said",
       "move": "own-view-answer-why",
       "kind": "spoken",
-      "text": "What made you say that about {about}?",
+      "text": "What made you say that about {said}?",
       "uses": [
         {
           "move": "own-view-answer-why",
           "subject": "own-view",
           "role": "answer",
           "choice": "why",
-          "requiresFacts": ["has-reason", "about"]
+          "requiresFacts": ["has-reason", "said"]
         }
       ],
       "bearing": "curious",
@@ -37940,17 +37940,17 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-answer-why.what-got-you-thinking-about-about",
+      "key": "conversation.own-view-answer-why.what-got-you-thinking-about-said",
       "move": "own-view-answer-why",
       "kind": "spoken",
-      "text": "What got you thinking about {about}?",
+      "text": "What got you thinking about {said}?",
       "uses": [
         {
           "move": "own-view-answer-why",
           "subject": "own-view",
           "role": "answer",
           "choice": "why",
-          "requiresFacts": ["has-reason", "about"]
+          "requiresFacts": ["has-reason", "said"]
         }
       ],
       "bearing": "curious",
@@ -38374,16 +38374,16 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-take-core.i-d-rather-argue-about-about-with-you-than-agree-with-a-stranger",
+      "key": "conversation.own-view-take-core.i-d-rather-argue-about-said-with-you-than-agree-with-a-stran",
       "move": "own-view-take-core",
       "kind": "spoken",
-      "text": "I'd rather argue about {about} with you than agree with a stranger.",
+      "text": "I'd rather argue about {said} with you than agree with a stranger.",
       "uses": [
         {
           "move": "own-view-take-core",
           "subject": "own-view-take",
           "role": "core",
-          "requiresFacts": ["stand", "about"],
+          "requiresFacts": ["stand", "said"],
           "stages": ["disagree"],
           "excludesFacts": ["story-decided"]
         }
@@ -38595,16 +38595,16 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-take-closer.glad-we-got-to-about-tonight",
+      "key": "conversation.own-view-take-closer.glad-we-talked-about-said-tonight",
       "move": "own-view-take-closer",
       "kind": "spoken",
-      "text": "Glad we got to {about} tonight.",
+      "text": "Glad we talked about {said} tonight.",
       "uses": [
         {
           "move": "own-view-take-closer",
           "subject": "own-view-take",
           "role": "closer",
-          "requiresFacts": ["stand", "about"],
+          "requiresFacts": ["stand", "said"],
           "stages": ["agree"]
         }
       ],
@@ -38619,16 +38619,16 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-take-closer.we-should-talk-about-about-again-sometime",
+      "key": "conversation.own-view-take-closer.we-should-talk-about-said-again-sometime",
       "move": "own-view-take-closer",
       "kind": "spoken",
-      "text": "We should talk about {about} again sometime.",
+      "text": "We should talk about {said} again sometime.",
       "uses": [
         {
           "move": "own-view-take-closer",
           "subject": "own-view-take",
           "role": "closer",
-          "requiresFacts": ["stand", "about"],
+          "requiresFacts": ["stand", "said"],
           "stages": ["agree"]
         }
       ],
@@ -38667,16 +38667,16 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-take-closer.our-different-views-on-about-won-t-change-how-i-see-you",
+      "key": "conversation.own-view-take-closer.our-different-views-on-said-won-t-change-how-i-see-you",
       "move": "own-view-take-closer",
       "kind": "spoken",
-      "text": "Our different views on {about} won't change how I see you.",
+      "text": "Our different views on {said} won't change how I see you.",
       "uses": [
         {
           "move": "own-view-take-closer",
           "subject": "own-view-take",
           "role": "closer",
-          "requiresFacts": ["stand", "about"],
+          "requiresFacts": ["stand", "said"],
           "stages": ["disagree"]
         }
       ],
@@ -38691,16 +38691,16 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-take-closer.i-d-rather-argue-about-about-than-go-quiet",
+      "key": "conversation.own-view-take-closer.i-d-rather-argue-about-said-than-go-quiet",
       "move": "own-view-take-closer",
       "kind": "spoken",
-      "text": "I'd rather argue about {about} than go quiet.",
+      "text": "I'd rather argue about {said} than go quiet.",
       "uses": [
         {
           "move": "own-view-take-closer",
           "subject": "own-view-take",
           "role": "closer",
-          "requiresFacts": ["stand", "about"],
+          "requiresFacts": ["stand", "said"],
           "stages": ["disagree"]
         }
       ],
@@ -38715,16 +38715,16 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-take-closer.don-t-take-about-personally-i-don-t",
+      "key": "conversation.own-view-take-closer.don-t-take-it-personally-that-we-split-on-said-i-don-t",
       "move": "own-view-take-closer",
       "kind": "spoken",
-      "text": "Don't take {about} personally. I don't.",
+      "text": "Don't take it personally that we split on {said}. I don't.",
       "uses": [
         {
           "move": "own-view-take-closer",
           "subject": "own-view-take",
           "role": "closer",
-          "requiresFacts": ["stand", "about"],
+          "requiresFacts": ["stand", "said"],
           "stages": ["disagree"]
         }
       ],
@@ -38739,16 +38739,16 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-take-closer.we-can-both-be-right-about-something-besides-about",
+      "key": "conversation.own-view-take-closer.we-can-both-be-right-about-something-besides-said",
       "move": "own-view-take-closer",
       "kind": "spoken",
-      "text": "We can both be right about something besides {about}.",
+      "text": "We can both be right about something besides {said}.",
       "uses": [
         {
           "move": "own-view-take-closer",
           "subject": "own-view-take",
           "role": "closer",
-          "requiresFacts": ["stand", "about"],
+          "requiresFacts": ["stand", "said"],
           "stages": ["disagree"]
         }
       ],
