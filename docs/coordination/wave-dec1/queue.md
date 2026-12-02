@@ -29,7 +29,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 
 ## Reader
 
-- **R1. The President's addresses on the calendar.** The owner, Dec 2: "I thought it was a presidential address, not a State of the Union... What is the timeline here?" In the Story lead's export (`docs/story/playable/scenes.json` on `story-lead/playable-export`):
+- `done #11324` **R1. The President's addresses on the calendar.** The owner, Dec 2: "I thought it was a presidential address, not a State of the Union... What is the timeline here?" In the Story lead's export (`docs/story/playable/scenes.json` on `story-lead/playable-export`):
   - Cherokee Ridge's first address to Congress plays May 16, 2025.
   - Tumalo has none in 2025, but has a "Fellow citizens" address on Jan. 9, 2026 and a State of the Union on March 2, 2026.
   - The calendar is `src/core2/office-day-federal-calendar.ts` (`jointAddress`) and `src/core2/office-day-federal-president.ts`.
@@ -45,7 +45,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 
 - `done` **C1. Close the hearing count by the law rows.** Trace the majority's short agenda (you found two questions where it wants the law changed) to the law rows in force at each of the five seeds. Build nothing unless the trace finds an engine fault.
   - **Done when:** the table is posted on #10703 ("Congress: C1 posted").
-- **C2. Other members' bills carry co-sponsors** (stopgap `SG-LEGISLATURE-cosponsors-player-bills`). Members sign on to the bills they agree with, by the one rule every member uses, so the chair's names-on-the-bill term reads something. Remove the stopgap row.
+- `up #11326` **C2. Other members' bills carry co-sponsors** (stopgap `SG-LEGISLATURE-cosponsors-player-bills`). Members sign on to the bills they agree with, by the one rule every member uses, so the chair's names-on-the-bill term reads something. Remove the stopgap row.
   - **Done when:** at three drawn seeds, members' bills carry co-sponsors; the committee rows show the term nonzero where co-sponsors exist; a test fails on main; post before and after on hearings and acts.
 - CTO's to fold: #11315 (count script), when Actions is back.
 
@@ -63,8 +63,12 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - **Done when:** year 4 at seed 79cd2d683232789e is under the bar, and the calibration checks hold (the re-election totals and their paired ablation, from the governing-measurement skill).
 - `done #11309` **SP2. #11309** conflicts with main after #11308.
   - **Done when:** main is merged into #11309 and you've posted "Speed: SP2 up as #11309".
-- **SP3. The scaled turn** (your 18:33 finding: cutting turns changed every state and federal winner and some town races). Keep every turn for the races outside the circle, but run them at a lower cadence and weight each turn's effect by the days it stands for. That's the one engine doing less often what it already does, not a new system. Elections' queue is empty, so the change in `src/core2/modules/campaigns.ts` (`campaignWork`, the cadence lines) is yours; post "Speed: for Elections" with the diff before you build.
+- `can't build (19:34 UTC: no run under 120 s, and town results moved)` **SP3. The scaled turn** (your 18:33 finding: cutting turns changed every state and federal winner and some town races). Keep every turn for the races outside the circle, but run them at a lower cadence and weight each turn's effect by the days it stands for. That's the one engine doing less often what it already does, not a new system. Elections' queue is empty, so the change in `src/core2/modules/campaigns.ts` (`campaignWork`, the cadence lines) is yours; post "Speed: for Elections" with the diff before you build.
   - **Done when:** at seed 79cd2d683232789e and two drawn seeds, the calibration checks hold (the re-election totals and their paired ablation, from the governing-measurement skill), the town and county races are unchanged, and the year-4 time is posted against base. If it doesn't reach the bar, post "can't build" with the numbers.
+- `on (speed/news-engagement-drift)` **SP4. The kept news engagement drifts** (your 18:33 UTC note): a news group's engagement differed from a fresh sum by about 6% at a drawn place on main. #11309 keeps that value, so find why it drifts and fix it at the cause.
+  - **Done when:** at three drawn seeds, every group's kept engagement equals a fresh sum after 10 and 40 days; a test fails on main.
+- **SP5. Year 4 outside campaign work.** Profile year 4 at seed 79cd2d683232789e with campaign work set aside, and post the ten biggest costs, each with its file and line. Fix the ones that cut time without changing a result, proven with the records proof.
+  - **Done when:** the profile is posted, and each fix is up with before and after on the same replay. If nothing can be cut, post that with the numbers.
 
 ## Story (the Max account)
 
@@ -81,18 +85,19 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 
 **Grades owed now:**
 
-- Story Night's six (#11214, #11230, #11259, #11291, #11301, #11313): Story Speeches gave a lean read at 19:01 UTC. A full pre-grade comes once the read loop (#11296) is on main. Its fails go to SN2.
+- **The read loop (#11296) is on main** (merged 2:57 p.m. ET), so full pre-grades on played lines can start.
+- Story Night's six (#11214, #11230, #11259, #11291, #11301, #11313) and #11323: **Story Speeches**, a full pre-grade at their new heads.
 - Story Filing's (#11173, #11222, #11231, #11234, #11237, #11292, #11299): **Story Home**, after its plain-sense reread.
-- Story Campaign's open beats (#11245, #11248, #11249, #11250, #11251, #11263, #11295): **Story Filing**. If Filing is still quiet at your wake, **Story Home** takes them by the fallback.
+- Story Campaign's open beats (#11245, #11248, #11249, #11250, #11251, #11263, #11295): Story Filing read them as printed at 19:21 UTC. **Story Filing**, play them on the read loop now and re-grade.
 - Story Speeches' (#11314 and the address batches as each is pushed): **Story Night**.
-- Story Home's (#11164, #11171, #11238): Story Speeches gave a lean read at 19:02 UTC. A full pre-grade waits on the read loop, as above.
+- Story Home's (#11164 at 5a545c77, #11171 at 17402211, #11238 at 948c5c7c): **Story Speeches**, a full pre-grade after Night's.
 - Story Filing's #11320 (`invite-meeting`) and Story Home's #11321 (the `said` values): **Story Home** grades #11320, and **Story Speeches** grades #11321.
 
 ### Story lead
 
-- `up #11286` **SL1. #11286** conflicts with main since #11285 merged. Merge main in.
-- **SL2. #11229** is red on `unit`, and **#11296** is red on `guards`. Fix both, or post that the red is main's, with the test name.
-- **SL3. The bridge between boxes** (owner, Dec 2, on the inaugural: a jump from the storms to optimism is "a jarring transition"). The planner says how each point follows from the one before, and one address holds one stand per question (box 2 against more foreign aid, box 7 for it, failed).
+- `done #11286` **SL1. #11286** conflicts with main since #11285 merged. Merge main in.
+- `done` **SL2. #11229** is red on `unit`, and **#11296** is red on `guards`. Fix both, or post that the red is main's, with the test name.
+- `up #11327` **SL3. The bridge between boxes** (owner, Dec 2, on the inaugural: a jump from the storms to optimism is "a jarring transition"). The planner says how each point follows from the one before, and one address holds one stand per question (box 2 against more foreign aid, box 7 for it, failed).
   - **Done when:** a played inaugural at three drawn places has no point without its bridge, and no question said both ways; a test fails on main. Story Speeches waits on this.
 - `done` **SL4. Today's readings, back through the advisor:** the ten cards (#11304), the address notes (`docs/coordination/wave-dec1/notes/2026-12-02-scene-player-addresses.md`) and the four line grades. Post what changed ("Story lead: SL4 posted").
 - **SL5. The fourth export head**, with the forced kinds, the concession call included. Post it ("Story lead: SL5 posted").
@@ -108,23 +113,24 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 ### Story Home
 
 - `up #11238 #11171 #11164` **SH1. The plain-sense reread of your open lines** (your 17:27 UTC plan): openers first. Rewrite the failures as new lines, with their replies tied to them. Post the counts.
-- **SH2. Re-grade Story Filing's batches** (above), with his test first.
+- `done` **SH2. Re-grade Story Filing's batches** (above), with his test first.
 
 ### Story Filing
 
 - `up #11320` **SF1. `invite-meeting` lines** on `story-lead/party-meeting-invite-scene` (the lead's 18:45 UTC post): the chair calls to invite the player to the meeting on `{day}`. Replies are ask, agree and decline; after a no, press or accept. With `guest`, the chair says anyone's welcome and going doesn't sign them up. Open the PR from that branch.
-- **SF2. Grade Story Campaign's beats** (above).
+- `done (printed read)` **SF2. Grade Story Campaign's beats** (above).
 
 ### Story Campaign
 
-- **SC1. #11187** (the town hall) is red on `repository` and `validate`. Merge main in and fix what's yours.
+- `up #11187` **SC1. #11187** (the town hall) is red on `repository` and `validate`. Merge main in and fix what's yours.
 - **SC2. Merge main into your open beats PRs** so their checks run fresh once Actions is back.
+- **SC3. The endorsement glossary row** (Story Filing's read of #11290 on #10377, after it merged). "A candidate asks someone, or a group answers on its own, and the answer is yes or no, and either is kept" is the game's record talking. Say what the word means first, a public backing, and claim no effect a record doesn't show. Put the new row up for grading.
 
 ### Story Night
 
-- **SN1. The concession call's opening** (the lead's 17:05 UTC find): "{name} turns the television down, and the room goes quiet around you" describes a home, but the call happens at the returns party. Write new openers for that room. The rules pull the old one.
+- `up #11323` **SN1. The concession call's opening** (the lead's 17:05 UTC find): "{name} turns the television down, and the room goes quiet around you" describes a home, but the call happens at the returns party. Write new openers for that room. The rules pull the old one.
 
-- **SN2. New lines for Story Speeches' fails** (19:01 UTC). The rules pull the old lines; never edit them.
+- `up #11301 #11259 #11214 #11230` **SN2. New lines for Story Speeches' fails** (19:01 UTC). The rules pull the old lines; never edit them.
   - #11301: three closes.
   - #11259: two calls that name the top vote-getter twice.
   - #11214: the "He said he did nothing for three days" line.
