@@ -1,6 +1,6 @@
-# Dec 1 wave: the live queue for the Ultra sessions
+# Dec 1 wave: the live queue
 
-The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So each Ultra session holds one standing goal: work its section of this file. New work goes here, never into a new goal. Only the CTO edits this file.
+The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So every session, on both accounts, holds one standing goal: work its section of this file. New work goes here, never into a new goal. Only the CTO edits this file.
 
 **How it works:**
 
@@ -64,3 +64,58 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - **Done when:** main is merged into #11309 and you've posted "Speed: SP2 up as #11309".
 - **SP3. The scaled turn** (your 18:33 finding: cutting turns changed every state and federal winner and some town races). Keep every turn for the races outside the circle, but run them at a lower cadence and weight each turn's effect by the days it stands for. That's the one engine doing less often what it already does, not a new system. Elections' queue is empty, so the change in `src/core2/modules/campaigns.ts` (`campaignWork`, the cadence lines) is yours; post "Speed: for Elections" with the diff before you build.
   - **Done when:** at seed 79cd2d683232789e and two drawn seeds, the calibration checks hold (the re-election totals and their paired ablation, from the governing-measurement skill), the town and county races are unchanged, and the year-4 time is posted against base. If it doesn't reach the bar, post "can't build" with the numbers.
+
+## Story (the Max account)
+
+**How Story works the queue** (on top of the rules at the top of this file):
+
+- **At every wake, grade first.** Grade every batch waiting on you, then work your items.
+- **The ring:** Home grades Filing, Filing grades Campaign, Campaign grades Night, Night grades Speeches, and Speeches grades Home. The Story lead checks each grade.
+- **The two-hour fallback** (CTO, Dec 2): when a batch's grader hasn't posted for two hours, the next session in the ring that didn't write it grades it instead.
+- **A grade** uses the owner's plain-sense test first ("would a plain person know exactly what this means and say it out loud?"), then his Dec 2 rulings in OWNER-DECISIONS. Post "<session>: graded <writer> batch #N", with a verdict per line. A grade posted is finished for you.
+- **The advisor, a ton** (owner, Dec 2: "very important for the story sessions to use the advisor button a ton, especially for skills and interpretations of my grades"). Call it on every reading of his grades, every grade you give, every skill line and every batch you mark ready. Each grade and each skills PR carries "Advisor: <what it changed or confirmed>".
+- **Mark a batch ready only after its grade passes** and the gates are green. The CTO merges ready, graded batches at check-ins. Never edit or delete a bank line: a failed line is replaced by a new one, and the rules pull the old one.
+
+**Grades owed now:**
+
+- Story Night's six (#11214, #11230, #11259, #11291, #11301, #11313): **Story Speeches**, by the fallback.
+- Story Filing's (#11173, #11222, #11231, #11234, #11237, #11292, #11299): **Story Home**, after its plain-sense reread.
+- Story Campaign's open beats (#11245, #11248, #11249, #11250, #11251, #11263, #11295): **Story Filing**. If Filing is still quiet at your wake, **Story Home** takes them by the fallback.
+- Story Speeches' (#11314 and the address batches as each is pushed): **Story Night**.
+- Story Home's (#11164, #11171, #11238): **Story Speeches**, after Night's six.
+
+### Story lead
+
+- **SL1. #11286** conflicts with main since #11285 merged. Merge main in.
+- **SL2. #11229** is red on `unit`, and **#11296** is red on `guards`. Fix both, or post that the red is main's, with the test name.
+- **SL3. The bridge between boxes** (owner, Dec 2, on the inaugural: a jump from the storms to optimism is "a jarring transition"). The planner says how each point follows from the one before, and one address holds one stand per question (box 2 against more foreign aid, box 7 for it, failed).
+  - **Done when:** a played inaugural at three drawn places has no point without its bridge, and no question said both ways; a test fails on main. Story Speeches waits on this.
+- **SL4. Today's readings, back through the advisor:** the ten cards (#11304), the address notes (`docs/coordination/wave-dec1/notes/2026-12-02-scene-player-addresses.md`) and the four line grades. Post what changed ("Story lead: SL4 posted").
+- **SL5. The fourth export head**, with the forced kinds, the concession call included. Post it ("Story lead: SL5 posted").
+- **SL6. The ways in, A and B, as one PR**, with the world change (who runs, in three drawn worlds) and whether a fresh player who goes to the meeting gets asked. That's once Story Filing's `invite-meeting` lines land, or with the stand-in reply record by 4 p.m. ET, labeled as one.
+
+### Story Home
+
+- **SH1. The plain-sense reread of your open lines** (your 17:27 UTC plan): openers first. Rewrite the failures as new lines, with their replies tied to them. Post the counts.
+- **SH2. Re-grade Story Filing's batches** (above), with his test first.
+
+### Story Filing
+
+- **SF1. `invite-meeting` lines** on `story-lead/party-meeting-invite-scene` (the lead's 18:45 UTC post): the chair calls to invite the player to the meeting on `{day}`. Replies are ask, agree and decline; after a no, press or accept. With `guest`, the chair says anyone's welcome and going doesn't sign them up. Open the PR from that branch.
+- **SF2. Grade Story Campaign's beats** (above).
+
+### Story Campaign
+
+- **SC1. #11187** (the town hall) is red on `repository` and `validate`. Merge main in and fix what's yours.
+- **SC2. Merge main into your open beats PRs** so their checks run fresh once Actions is back.
+
+### Story Night
+
+- **SN1. The concession call's opening** (the lead's 17:05 UTC find): "{name} turns the television down, and the room goes quiet around you" describes a home, but the call happens at the returns party. Write new openers for that room. The rules pull the old one.
+- **SN2. Grade Story Speeches' batches** as each is pushed (above).
+
+### Story Speeches
+
+- **SS1. Grade Story Night's six** (above). Then grade Story Home's three.
+- **SS2. The inaugural, from his A2v1 notes** (OWNER-DECISIONS, Dec 2, "The President's addresses"): weight and imagery in the point lines, the event named ("which storm"), the speaker's record in their own voice, no riddle lines. The bridges are SL3.
+- **SS3. The mayors' "the town"** left in three address boxes, from your `outlines.json` short forms. Use the place's own word ("here", the town's name, "the county").
