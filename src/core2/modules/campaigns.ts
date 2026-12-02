@@ -7577,6 +7577,7 @@ export function askForSupport(api: CoreAPI, filingId: string): void {
           (id) =>
             id !== candidate.id &&
             !asked.has(id) &&
+            reachable.includes(id) &&
             !!api.state.people.get(id)?.alive,
         )
         .map((id) => ({

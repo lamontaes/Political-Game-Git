@@ -17,6 +17,7 @@ import {
   freeMinor,
   hireCirculators,
   circulatorsCanWork,
+  reachablePeople,
   statementSpeechId,
   type CauseRow,
 } from "../core2/modules/campaigns";
@@ -655,10 +656,16 @@ export function campaignAct(
   // Asking someone is dealing with them: a person the candidate knows who is
   // in the counts is filled in now (two-level rule), and an id no record
   // holds any longer is not asked.
-  const asked = () =>
-    [...(core.people.get(personId)?.knownIds ?? [])]
+  // The people the campaign can ask are the ones it can reach (`reachablePeople`):
+  // never a reporter or a rival in the race, and nobody once the race is decided.
+  const asked = () => {
+    const reachable = new Set(reachablePeople(api, campaign));
+    return [...(core.people.get(personId)?.knownIds ?? [])]
       .sort()
-      .filter((id) => personOrFillIn(core, id) !== undefined);
+      .filter(
+        (id) => reachable.has(id) && personOrFillIn(core, id) !== undefined,
+      );
+  };
   switch (input.kind) {
     case "volunteer": {
       const answers = asked().map((id) => {

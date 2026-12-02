@@ -20,6 +20,7 @@ import {
   announceCandidacy,
   type ContestRow,
 } from "../../../src/core2/modules/elections";
+import { campaignAct } from "../../../src/bench/campaign";
 import { announceForOffice, localRaces } from "../../../src/bench/government";
 import {
   buildBenchWorld,
@@ -127,6 +128,19 @@ describe("the ask lists", () => {
     for (const id of newsroom)
       expect(list.includes(id), `${where}: ${id} writes the news`).toBe(false);
     expect(list.length, `${where}: the list is empty`).toBeGreaterThan(0);
+
+    // The endorsement ask the player makes reads the same list.
+    const endorsed = (
+      campaignAct(core, playerId, { filingId, kind: "endorsement" }) as {
+        answers: { personId: string }[];
+      }
+    ).answers.map((a) => a.personId);
+    expect(endorsed.length, `${where}: nobody was asked`).toBeGreaterThan(0);
+    expect(endorsed.includes(rivalId!), `${where}: a rival was asked`).toBe(
+      false,
+    );
+    for (const id of newsroom)
+      expect(endorsed.includes(id), `${where}: ${id} was asked`).toBe(false);
 
     // The race ends: election day passes and the list is closed.
     const contest = api
