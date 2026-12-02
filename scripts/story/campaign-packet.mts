@@ -51,8 +51,10 @@ for (const spec of KEYS) {
   const facts = { ...fixture.facts };
   for (const edit of edits) {
     if (edit.startsWith("-")) delete facts[edit.slice(1)];
-    else if (edit.startsWith("issue="))
-      facts.issue = fixture.fact(edit.slice(6));
+    else if (edit.includes("="))
+      facts[edit.slice(0, edit.indexOf("="))] = fixture.fact(
+        edit.slice(edit.indexOf("=") + 1),
+      );
     else facts[edit] = fixture.fact("yes");
   }
   const type = fixture.types.find((row) => row.key === key);

@@ -40,9 +40,14 @@ for (const fill of FILLS)
     const facts = { ...fixture.facts };
     for (const edit of edits) {
       if (edit.startsWith("-")) delete facts[edit.slice(1)];
+      else if (edit.includes("="))
+        facts[edit.slice(0, edit.indexOf("="))] = fixture.fact(
+          edit.slice(edit.indexOf("=") + 1),
+        );
       else facts[edit] = fixture.fact("yes");
     }
-    facts.issue = fixture.fact(fill);
+    if (!edits.some((e) => e.startsWith("about=")))
+      facts.issue = fixture.fact(fill);
     for (const standing of [{}, { standing: { lean: -0.2, favor: 0.3 } }]) {
       const result = composeSceneTalk(
         fixture.core,
@@ -57,6 +62,7 @@ for (const fill of FILLS)
       composed += 1;
       const talk = result.talk;
       for (const k of talk.state.parts) used.add(k);
+      if (talk.open) for (const k of talk.open.parts) used.add(k);
       for (const line of talk.narration)
         for (const k of line.parts) used.add(k);
       openers.set(talk.state.text, (openers.get(talk.state.text) ?? 0) + 1);
@@ -71,7 +77,9 @@ const mine = [...textToKey.keys()].filter((k) =>
 const factKeys = new Set(
   Object.keys(fixture.facts)
     .filter((k) => !edits.includes(`-${k}`))
-    .concat(edits.filter((e) => !e.startsWith("-"))),
+    .concat(
+      edits.filter((e) => !e.startsWith("-")).map((e) => e.split("=")[0]!),
+    ),
 );
 const fits = (key: string) => {
   const use = (
