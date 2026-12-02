@@ -70,6 +70,9 @@ function shownLine(line: SceneTalkLine, why?: WhyPlaced) {
     ...(line.speakerId ? { speakerId: line.speakerId } : {}),
     role: line.role,
     text: line.text,
+    // Its move ("agree", "decline"), for a reader that answers by kind: the
+    // read loop's yes to an ask (the screen shows only the words).
+    move: line.move,
     // The pieces that said it, so a grade in play reaches them.
     parts: line.parts,
     // A piece held until the owner grades it, shown only in the grading view.
