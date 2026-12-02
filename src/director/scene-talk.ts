@@ -3565,7 +3565,9 @@ export function composeSceneTalk(
  */
 export function settledEnding(
   node: TreeNode,
-): Omit<NonNullable<NonNullable<TreeNode["end"]>["ending"]>, "beat"> | undefined {
+):
+  | Omit<NonNullable<NonNullable<TreeNode["end"]>["ending"]>, "beat">
+  | undefined {
   const ending = node.end?.ending;
   if (ending) {
     const { beat, ...own } = ending;
@@ -3573,7 +3575,9 @@ export function settledEnding(
     return own;
   }
   for (const reply of node.replies) {
-    const found = reply.next ? settledEnding(playedNode(reply.next)) : undefined;
+    const found = reply.next
+      ? settledEnding(playedNode(reply.next))
+      : undefined;
     if (found) return found;
   }
   return undefined;
