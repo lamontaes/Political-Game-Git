@@ -5361,95 +5361,6 @@
       "elements": ["stump-own-record-as-evidence"]
     },
     {
-      "key": "outline-local.charge.sp-what-i-want-to-settle-with-body-name-is-whether-to-to",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "What I want to settle with {body-name} is whether to {to}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["to", "body-name"]
-        }
-      ],
-      "after": ["report"],
-      "lean": [
-        "personality-v1:facet-work-centered",
-        "personality-v1:facet-meticulous"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
-    },
-    {
-      "key": "outline-local.charge.sp-i-ll-spend-most-of-what-i-have-to-say-on-about",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "I'll spend most of what I have to say on {about}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        }
-      ],
-      "after": ["report"],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
-    },
-    {
-      "key": "outline-local.charge.sp-if-you-remember-one-thing-from-this-make-it-about",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "If you remember one thing from this, make it {about}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        }
-      ],
-      "after": ["report"],
-      "lean": [
-        "personality-v1:facet-sincere",
-        "personality-v1:facet-duty-bound"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
-      "key": "outline-local.charge.sp-my-own-first-concern-is-about-and-i-ll-say-why",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "My own first concern is {about}, and I'll say why.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        }
-      ],
-      "after": ["report"],
-      "lean": [
-        "personality-v1:facet-assertive",
-        "personality-v1:facet-sincere"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
       "key": "outline-local.charge.sp-the-question-i-ll-put-to-body-name-is-a-plain-one-should-we-to",
       "move": "charge",
       "kind": "spoken",
@@ -5555,28 +5466,6 @@
       "lean": [
         "personality-v1:facet-friendly",
         "personality-v1:facet-charming"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
-      "key": "outline-local.address-to.sp-to-anyone-here-who-voted-for-someone-else-i-work-for-you-too-for-the-n",
-      "move": "address-to",
-      "kind": "spoken",
-      "text": "To anyone here who voted for someone else: I work for you too, for the next {term-left}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "address-to",
-          "tie": "frame",
-          "requiresFacts": ["term-left"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-humble",
-        "personality-v1:facet-fair-minded"
       ],
       "origin": "authored",
       "author": "Story Speeches",
@@ -5769,28 +5658,6 @@
       "elements": ["stump-own-record-as-evidence"]
     },
     {
-      "key": "outline-local.call.sp-show-up-on-election-day-realm-name-whoever-you-vote-for-show-up",
-      "move": "call",
-      "kind": "spoken",
-      "text": "Show up on election day, {realm-name}. Whoever you vote for, show up.",
-      "uses": [
-        {
-          "subject": "campaign-speech",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-sincere"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
-    },
-    {
       "key": "outline-local.blessing.sp-god-bless-realm-name",
       "move": "blessing",
       "kind": "spoken",
@@ -5817,145 +5684,6 @@
       "author": "Story Speeches",
       "date": "2026-12-02",
       "elements": ["state-of-the-city-situation"]
-    },
-    {
-      "key": "outline-local.blessing.sp-thank-you-and-god-bless-realm-name",
-      "move": "blessing",
-      "kind": "spoken",
-      "text": "Thank you, and God bless {realm-name}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        }
-      ],
-      "lean": ["personality-v1:facet-polite", "personality-v1:facet-humble"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
-      "key": "outline-local.blessing.sp-god-bless-realm-name-and-thank-you",
-      "move": "blessing",
-      "kind": "spoken",
-      "text": "God bless {realm-name}, and thank you.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        }
-      ],
-      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-friendly"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
-    },
-    {
-      "key": "outline-local.charge.sp-most-of-what-follows-is-about-about-because-that-is-where-body-name-ha",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "Most of what follows is about {about}, because that is where {body-name} has the most to decide.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["about", "body-name"]
-        }
-      ],
-      "after": ["report"],
-      "lean": [
-        "personality-v1:facet-analytical",
-        "personality-v1:facet-duty-bound"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
-    },
-    {
-      "key": "outline-local.charge.sp-ask-me-what-the-year-was-about-and-i-d-say-about",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "Ask me what the year was about, and I'd say {about}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        }
-      ],
-      "after": ["report"],
-      "lean": ["personality-v1:facet-calm", "personality-v1:facet-sincere"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
-      "key": "outline-local.charge.sp-i-won-t-pretend-the-year-had-one-subject-but-about-is-the-one-i-keep-r",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "I won't pretend the year had one subject, but {about} is the one I keep returning to.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        }
-      ],
-      "after": ["report"],
-      "lean": [
-        "personality-v1:facet-humble",
-        "personality-v1:facet-fair-minded"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
-      "key": "outline-local.charge.sp-for-realm-name-the-decision-this-year-is-about-and-i-d-like-to-say-whe",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "For {realm-name}, the decision this year is {about}, and I'd like to say where I stand.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["about", "realm-name"]
-        }
-      ],
-      "after": ["report"],
-      "lean": [
-        "personality-v1:facet-assertive",
-        "personality-v1:facet-duty-bound"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
     },
     {
       "key": "outline-local.charge.sp-here-is-the-choice-in-front-of-body-name-whether-to-to",
@@ -6253,31 +5981,6 @@
       "elements": ["stump-own-record-as-evidence"]
     },
     {
-      "key": "outline-local.call.sp-don-t-wait-for-a-speech-to-tell-realm-name-what-s-wrong-say-it-at-the-",
-      "move": "call",
-      "kind": "spoken",
-      "text": "Don't wait for a speech to tell {realm-name} what's wrong. Say it at the next meeting.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        }
-      ],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
       "key": "outline-local.call.sp-learn-who-represents-your-street-on-body-name-and-call-them-once-just-",
       "move": "call",
       "kind": "spoken",
@@ -6295,28 +5998,6 @@
       "author": "Story Speeches",
       "date": "2026-12-02",
       "elements": ["mayor-tours-the-departments"]
-    },
-    {
-      "key": "outline-local.call.sp-if-you-re-undecided-come-to-one-more-event-before-you-decide-realm-nam",
-      "move": "call",
-      "kind": "spoken",
-      "text": "If you're undecided, come to one more event before you decide, {realm-name}. I'll be at it.",
-      "uses": [
-        {
-          "subject": "campaign-speech",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-persistent",
-        "personality-v1:facet-friendly"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "outline-local.call.sp-take-a-flyer-for-a-neighbor-in-realm-name-who-couldn-t-come-and-tell-t",
@@ -9279,72 +8960,6 @@
       ]
     },
     {
-      "key": "outline-local.charge.sp-the-year-left-body-name-one-big-question-and-i-d-like-to-answer-it-wit",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "The year left {body-name} one big question, and I'd like to answer it with you: whether to {to}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["to", "body-name"]
-        }
-      ],
-      "after": ["report"],
-      "lean": [
-        "personality-v1:facet-sincere",
-        "personality-v1:facet-analytical"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
-    },
-    {
-      "key": "outline-local.charge.sp-i-ll-spend-my-time-here-on-about-because-that-s-what-realm-name-will-r",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "I'll spend my time here on {about}, because that's what {realm-name} will remember about this year.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["about", "realm-name"]
-        }
-      ],
-      "after": ["report"],
-      "lean": [
-        "personality-v1:facet-practical",
-        "personality-v1:facet-duty-bound"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
-      "key": "outline-local.charge.sp-let-me-put-it-plainly-what-i-want-from-this-year-in-realm-name-is-a-de",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "Let me put it plainly: what I want from this year in {realm-name} is a decision on {about}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["about", "realm-name"]
-        }
-      ],
-      "after": ["report"],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
       "key": "outline-local.charge.sp-if-i-could-settle-one-thing-before-the-year-ends-it-would-be-about",
       "move": "charge",
       "kind": "spoken",
@@ -9384,75 +8999,6 @@
       "lean": [
         "personality-v1:facet-blunt",
         "personality-v1:facet-work-centered"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
-      "key": "outline-local.charge.sp-i-came-to-this-address-with-one-question-for-body-name-should-we-to",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "I came to this address with one question for {body-name}: should we {to}?",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["to", "body-name"]
-        }
-      ],
-      "after": ["report"],
-      "lean": [
-        "personality-v1:facet-dramatic",
-        "personality-v1:facet-friendly"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
-    },
-    {
-      "key": "outline-local.charge.sp-before-the-budget-gets-here-i-want-realm-name-to-hear-where-i-stand-on",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "Before the budget gets here, I want {realm-name} to hear where I stand on {about}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["about", "realm-name"]
-        }
-      ],
-      "after": ["report"],
-      "lean": [
-        "personality-v1:facet-analytical",
-        "personality-v1:facet-duty-bound"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
-    },
-    {
-      "key": "outline-local.charge.sp-everything-i-do-next-year-starts-from-about",
-      "move": "charge",
-      "kind": "spoken",
-      "text": "Everything I do next year starts from {about}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "charge",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        }
-      ],
-      "after": ["report"],
-      "lean": [
-        "personality-v1:facet-persistent",
-        "personality-v1:facet-practical"
       ],
       "origin": "authored",
       "author": "Story Speeches",
@@ -9539,47 +9085,6 @@
       "elements": ["state-of-the-city-situation"]
     },
     {
-      "key": "outline-local.address-to.sp-to-my-critics-keep-it-up-realm-name-a-town-with-no-one-to-argue-with-h",
-      "move": "address-to",
-      "kind": "spoken",
-      "text": "To my critics: keep it up, {realm-name}. A town with no one to argue with has stopped listening to itself.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "address-to",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-fair-minded",
-        "personality-v1:facet-competitive"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
-    },
-    {
-      "key": "outline-local.address-to.sp-to-the-people-deciding-whether-to-give-me-a-chance-ask-about-my-record",
-      "move": "address-to",
-      "kind": "spoken",
-      "text": "To the people deciding whether to give me a chance: ask about my record, and ask about my plan, {realm-name}.",
-      "uses": [
-        {
-          "subject": "campaign-speech",
-          "role": "address-to",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        }
-      ],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-persistent"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
-    },
-    {
       "key": "outline-local.call.sp-come-to-a-meeting-of-body-name-with-one-question-and-don-t-leave-until",
       "move": "call",
       "kind": "spoken",
@@ -9646,62 +9151,6 @@
       "elements": ["mayor-tours-the-departments"]
     },
     {
-      "key": "outline-local.call.sp-tell-me-what-i-got-wrong-this-year-realm-name-i-d-rather-hear-it-now-t",
-      "move": "call",
-      "kind": "spoken",
-      "text": "Tell me what I got wrong this year, {realm-name}. I'd rather hear it now than at the polls.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-humble",
-        "personality-v1:facet-fair-minded"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
-      "key": "outline-local.call.sp-invite-me-to-your-street-realm-name-and-show-me-what-you-see",
-      "move": "call",
-      "kind": "spoken",
-      "text": "Invite me to your street, {realm-name}, and show me what you see.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "call",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-friendly",
-        "personality-v1:facet-charming"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
-    },
-    {
       "key": "outline-local.call.sp-bring-one-neighbor-who-disagrees-with-you-to-the-next-meeting-of-body-",
       "move": "call",
       "kind": "spoken",
@@ -9749,31 +9198,6 @@
       "elements": ["state-of-the-city-situation"]
     },
     {
-      "key": "outline-local.blessing.sp-thank-you-realm-name-and-god-bless-you",
-      "move": "blessing",
-      "kind": "spoken",
-      "text": "Thank you, {realm-name}, and God bless you.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        }
-      ],
-      "lean": ["personality-v1:facet-polite", "personality-v1:facet-friendly"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
-    },
-    {
       "key": "outline-local.blessing.sp-may-realm-name-keep-what-s-best-in-it-and-fix-what-isn-t-god-bless-you",
       "move": "blessing",
       "kind": "spoken",
@@ -9800,31 +9224,6 @@
       "author": "Story Speeches",
       "date": "2026-12-02",
       "elements": ["state-of-the-city-situation"]
-    },
-    {
-      "key": "outline-local.blessing.sp-thank-you-for-listening-realm-name-god-bless-you-all",
-      "move": "blessing",
-      "kind": "spoken",
-      "text": "Thank you for listening, {realm-name}. God bless you all.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "blessing",
-          "tie": "frame",
-          "requiresFacts": ["realm-name"]
-        }
-      ],
-      "lean": ["personality-v1:facet-humble", "personality-v1:facet-friendly"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "outline-local.blessing.sp-god-bless-realm-name-and-god-bless-everyone-who-works-for-it",
