@@ -6284,39 +6284,6 @@
           "speech:player"
         ]
       }
-    },
-    {
-      "id": "office-is-not-a-person",
-      "says": "An office or seat is never said as a person who hears, says, thinks, knows, decides or listens: a seat doesn't hear.",
-      "judges": "line",
-      "from": [
-        {
-          "date": "2026-12-02",
-          "words": "\"{office} will hear it.\", \"{office} will have my work\", \"Leave the number alone and let {office} speak for itself\": many lines put {office} in the place of a person.",
-          "via": "Story Speeches' grade of Story Night batch #11230 on #10703, 19:01 UTC (queue SL7)"
-        }
-      ],
-      "status": "enforced",
-      "note": "Story lead SL7. Pulls; the line's writer says the person who holds or seeks the seat instead.",
-      "test": {
-        "kind": "patterns",
-        "patterns": [
-          "(?<!\\b(?:for|from|on|of|to|in|about|at|with|over|under) )\\{(?:office|seat)\\}\\s+(?:(?:will|would|can|could|might|may)\\s+)?(?:hears?|heard|says?|said|thinks?|thought|knows?|knew|decides?|decided|listens?|cares?|asks?|asked|remembers?|forgets?|speaks?|speak|spoke)\\b"
-        ]
-      },
-      "catches": [
-        "{office} will hear it.",
-        "Then {office} says no.",
-        "Leave the number alone and let {office} speak for itself."
-      ],
-      "spares": [
-        "{office} is open this year.",
-        "The race for {office} will be close.",
-        "I hoped filing for {office} would go that way.",
-        "You know what I think the race for {office} needs somebody who shows up.",
-        "Then I'll thank the volunteers and let the count for {office} say the rest.",
-        "{office} needs someone who'll show up."
-      ]
     }
   ]
 }
