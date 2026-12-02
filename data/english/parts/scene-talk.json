@@ -93628,7 +93628,27 @@
           "after": "scene-talk.continue-suggest.homecoming-maybe-we-tell-child-a-little-at-a-time-and-leave-the-hard-parts-for-later",
           "beat": "suggest",
           "requiresFacts": ["child"]
-        },
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.homecoming-i-d-rather-not-hide-away-in-place-for-a-week-quiet-starts-to-feel-like-a-secret",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not hide away in {place} for a week. Quiet starts to feel like a secret.",
+      "uses": [
         {
           "subject": "scene",
           "step": "reply",
@@ -93637,8 +93657,7 @@
           "purpose": "homecoming",
           "key": "arrival",
           "after": "scene-talk.continue-suggest.homecoming-maybe-the-first-week-should-be-quiet-just-us-and-child-before-anyone-else-hears",
-          "beat": "suggest",
-          "requiresFacts": ["child"]
+          "beat": "suggest"
         }
       ],
       "bearing": "guarded",
@@ -93912,6 +93931,68 @@
           "purpose": "homecoming",
           "key": "arrival",
           "after": "scene-talk.reply-decline.homecoming-i-d-rather-tell-child-all-of-it-now-a-secret-is-worse",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.homecoming-alright-we-won-t-hide-then-we-ll-let-place-see-us-together-and-child-too",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. We won't hide, then. We'll let {place} see us together, and {child} too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-decline.homecoming-i-d-rather-not-hide-away-in-place-for-a-week-quiet-starts-to-feel-like-a-secret",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.homecoming-are-you-sure-a-quiet-week-might-be-kinder-to-child-than-place-watching",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Are you sure? A quiet week might be kinder to {child} than {place} watching.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-decline.homecoming-i-d-rather-not-hide-away-in-place-for-a-week-quiet-starts-to-feel-like-a-secret",
           "beat": "suggest",
           "requiresFacts": ["child"]
         }
@@ -95838,7 +95919,24 @@
           "key": "favor-asked",
           "after": "scene-talk.continue-suggest.move-in-ask-maybe-we-take-it-a-month-at-a-time-and-see-how-it-feels-in-place",
           "beat": "suggest"
-        },
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.reply-agree.move-in-ask-weekends-first-is-a-good-start-we-ll-see-about-the-rest-in-place-later",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Weekends first is a good start. We'll see about the rest in {place} later.",
+      "uses": [
         {
           "subject": "scene",
           "step": "reply",
@@ -96620,10 +96718,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.care-visit-i-can-t-promise-it-ll-go-the-way-you-want-relative-is-going-to-react-however-rel",
+      "key": "scene-talk.reply-decline.care-visit-i-can-t-do-it-face-to-face-i-d-rather-call-relative-so-relative-can-react-in-pri",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I can't promise it'll go the way you want. {relative} is going to react however {relative} reacts.",
+      "text": "I can't do it face to face. I'd rather call {relative}, so {relative} can react in private.",
       "uses": [
         {
           "subject": "scene",
@@ -97821,7 +97919,27 @@
           "key": "routine",
           "after": "scene-talk.continue-story.care-visit-i-kept-illness-to-myself-for-since-i-should-have-said-something-sooner",
           "beat": "story"
-        },
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.care-visit-i-d-have-driven-around-place-too-some-news-needs-a-few-miles-first",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'd have driven around {place} too. Some news needs a few miles first.",
+      "uses": [
         {
           "subject": "scene",
           "step": "reply",
