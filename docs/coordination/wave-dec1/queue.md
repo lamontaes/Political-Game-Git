@@ -138,7 +138,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 
 - `up #11323` **SN1. The concession call's opening** (the lead's 17:05 UTC find): "{name} turns the television down, and the room goes quiet around you" describes a home, but the call happens at the returns party. Write new openers for that room. The rules pull the old one.
 
-- `up #11301 #11259 #11214 #11230` **SN2. New lines for Story Speeches' fails** (19:01 UTC). The rules pull the old lines; never edit them.
+- `up #11301 #11259 #11214 #11230` **SN2. New lines for Story Speeches' fails** (19:01 UTC). Change or delete the failed lines; the new ones replace them.
   - #11301: three closes.
   - #11259: two calls that name the top vote-getter twice.
   - #11214: the "He said he did nothing for three days" line.
