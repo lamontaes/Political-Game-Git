@@ -2,7 +2,7 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7382,
+  "judged": 7415,
   "no": {
     "02hbohyr5km": {
       "keys": [
@@ -222,5 +222,5 @@
       "why": "The line is about how to word the win; a pledge about the opponent jumps to a new subject."
     }
   },
-  "yesHash": "29isk0qg9q8"
+  "yesHash": "1qi76bops5g"
 }
