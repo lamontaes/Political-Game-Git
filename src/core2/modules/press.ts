@@ -4671,8 +4671,11 @@ function pressIssue(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
       outlet,
       wire,
     );
+    // The desk wrote the outlet's own row while it sat (its race credit), so
+    // the issue's changes go on the row as it stands now.
     row = {
-      ...row,
+      ...(table(api, "outlets").get(outlet.id) as unknown as OutletRow),
+      issueKey: work.key,
       lastIssue: today,
       storyCredit: Object.fromEntries(room),
       weekFiled: spent.stories,

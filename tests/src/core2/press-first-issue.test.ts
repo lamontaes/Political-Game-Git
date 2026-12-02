@@ -16,14 +16,14 @@ import { playTownRace } from "../../support/campaign-race-test-kit";
 // The night's count runs in the paper's first issue after it (owner, Dec 2:
 // "the morning after the election the result should be in the paper"; CTO,
 // Dec 2: "a result is the night's news", the paper's own schedule). The
-// town's paper of record prints the town's own race result in the first
+// first outlet to print the town's own race result prints it in the first
 // issue after the count, within its own issue gap, not at the next weekly
-// sitting. Drawn places, a seed the builder did not choose; a place whose
+// sitting, and tells the race once. Drawn places, a seed the builder did not choose; a place whose
 // first year holds no town race is passed over and named.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const DRAWS = 8;
 
-it("prints the night's results in the paper of record's first issue after the count", () => {
+it("prints the town's race result in an outlet's first issue after the count", () => {
   setBookkeeping(false);
   const passedOver: string[] = [];
   let checked = 0;
@@ -86,6 +86,19 @@ it("prints the night's results in the paper of record's first issue after the co
         date <= addDays(makeIsoDate(played.race.electionDate), gap),
       `${where}: ${first.outlet.id} printed the result first, on ${date}; the count was ${played.race.electionDate} and its issue gap ${gap} days`,
     ).toBe(true);
+    // A race that fills several seats is one count, told once at an outlet,
+    // not again on each later issue.
+    const told = played.printed.filter((s) => {
+      const prefix = `printed:${first.outlet.id}:`;
+      return (
+        s.id.startsWith(`${prefix}election-result:`) &&
+        raceOf(s.id.slice(prefix.length)) === ours
+      );
+    });
+    expect(
+      told.map((s) => `${s.id} on ${s.date}`),
+      `${where}: ${first.outlet.id} told the race once`,
+    ).toHaveLength(1);
     process.stdout.write(
       `FIRST ISSUE ${where}: count ${played.race.electionDate}, result printed ${date}, issue gap ${gap} days\n`,
     );
