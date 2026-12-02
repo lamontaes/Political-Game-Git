@@ -790,7 +790,16 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
       // A clause is not a sentence of its own: it counts with the one after it.
       const least = section.least?.value ?? 0;
       const whole = () => saying.filter((row) => !/,$/.test(row.text)).length;
-      for (const move of section.develop ?? []) {
+      // Where the list starts is the text's own draw, so points across
+      // texts do not all go on with the same move (the sameness gate).
+      const develop = section.develop ?? [];
+      const from = develop.length
+        ? Number(
+            BigInt(`0x${stableHash(`${draw}/${section.name}/develop`)}`) %
+              BigInt(develop.length),
+          )
+        : 0;
+      for (const move of [...develop.slice(from), ...develop.slice(0, from)]) {
         if (failed || whole() >= least) break;
         if (saidMoves.includes(move)) continue;
         sayMove(move, true, false);
