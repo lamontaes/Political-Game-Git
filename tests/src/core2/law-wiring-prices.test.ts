@@ -78,7 +78,7 @@ const REPEAL_DAYS = 35;
  */
 const GAS_WINDOW_DAYS = 760;
 const GAS_STEP_DAYS = 30;
-const GAS_DRAWS = 3;
+const GAS_DRAWS = 6;
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
 
@@ -710,7 +710,7 @@ describe("the ban on new gas hookups reaches a builder and the cost of its proje
       setJournalTrace(null);
       setBookkeeping(true);
     }
-  }, 1_800_000); // up to three places of 760 days each
+  }, 3_600_000); // up to six places of 760 days each
 });
 
 interface ProjectRow {
