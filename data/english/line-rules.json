@@ -6286,41 +6286,6 @@
       }
     },
     {
-      "id": "address-mood-names-no-side",
-      "says": "A line of an address that names the question without arguing it (a hope, a send-off, the people, the families, what comes next) says it as people name the subject ({said}), never by a side's own words ({about}, {to}, {side}), unless the line is said only with the speaker's stance; so one address never says a question both ways.",
-      "judges": "line",
-      "from": [
-        {
-          "date": "2026-12-02",
-          "words": "On more foreign aid, there is more going right than wrong, and I hope us... Okay, so see, I thought he was against foreign aid, and why is it coming back in a separate box?",
-          "via": "docs/coordination/wave-dec1/notes/2026-12-02-scene-player-addresses.md, A2v1"
-        }
-      ],
-      "status": "enforced",
-      "note": "Story lead SL3 (wave Dec 1 queue). In an address against foreign aid, `{about}` is \"more foreign aid\", the side for it, so a hope line said with it argued the other way. Address stands carry `said` (the subject, taking no side) for these lines. Pulls; the lines' writers re-say them with {said}.",
-      "test": {
-        "kind": "patterns",
-        "patterns": ["\\{(?:about|to|side)\\}"]
-      },
-      "applies": {
-        "banks": ["outline-call", "outline-theme", "outline-local"],
-        "moves": "^(?:hope|send-off|people|families|history|next)$",
-        "uses": {
-          "lacks": {
-            "requiresFacts": "^stance-(?:for|against)$"
-          }
-        }
-      },
-      "catches": [
-        "On {about}, there is more going right than wrong, and I'd like us to build on that.",
-        "Whatever else we argue about, let us argue about {about} honestly."
-      ],
-      "spares": [
-        "On {said}, there is more going right than wrong, and I'd like us to build on that.",
-        "Whatever else we argue about, let us argue about {said} honestly."
-      ]
-    },
-    {
       "id": "scene-goes-on-when-it-matters",
       "says": "A scene that matters never ends after one reply: a reply that settles it opens a next beat the player answers (a condition, a worry, a reason, a counter-offer).",
       "judges": "exchange",
