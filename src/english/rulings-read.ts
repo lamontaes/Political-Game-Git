@@ -70,6 +70,15 @@ const normalWords = (text: string): string[] =>
     .match(/[a-z0-9']+/g) ?? [];
 
 const GRAM = 4;
+
+/**
+ * A voice note's heading, when he gave it and for which batch ("Oct 16,
+ * morning: batch 15 review:"), says where the note sits, not what he said:
+ * every note of a batch shares it, so a rule quoting one note of the batch
+ * shares four words with all of them ("liked" and "good" beside "a weird
+ * answer").
+ */
+const HEADING = /^(?:[^:]*:\s*)?batch \d+ review:\s*/i;
 const grams = (words: readonly string[]): string[] =>
   words
     .slice(0, Math.max(0, words.length - GRAM + 1))
@@ -94,16 +103,26 @@ export function gradeNotesOf(
  * sits inside one of them.
  */
 function noteMatcher(rules: readonly LineRule[]): (note: string) => boolean {
-  const sources = rules.flatMap((rule) => [
-    ...rule.from.map((entry) => normalWords(entry.words)),
-    ...(rule.examples ?? []).map((entry) => normalWords(entry.words)),
+  const said = rules.flatMap((rule) => [
+    ...rule.from.map((entry) => entry.words),
+    ...(rule.examples ?? []).map((entry) => entry.words),
   ]);
-  const seen = new Set(sources.flatMap(grams));
+  const sources = said.map(normalWords);
+  // The four words a note and a rule share are words he said, never the
+  // heading every note of a batch shares (`HEADING`).
+  const seen = new Set(
+    said.map((words) => normalWords(words.replace(HEADING, ""))).flatMap(grams),
+  );
   const padded = sources.map((words) => ` ${words.join(" ")} `);
   return (note) => {
     const words = normalWords(note);
     if (!words.length) return false;
-    if (grams(words).some((gram) => seen.has(gram))) return true;
+    if (
+      grams(normalWords(note.replace(HEADING, ""))).some((gram) =>
+        seen.has(gram),
+      )
+    )
+      return true;
     const whole = ` ${words.join(" ")} `;
     return padded.some((source) => source.includes(whole));
   };
