@@ -3935,7 +3935,7 @@ const sheets = {
       trail: part,
       presentation: { imageUrl: part.picture },
       presentCount: 0,
-      presentNames: [],
+      present: [],
       reasons: [],
       organizationId: part.filing.id,
     }));
@@ -3968,42 +3968,27 @@ const sheets = {
             .replace("{day}", dateWords(hours.opens.date, { weekday: true }))
             .replace("{time}", timeWords(hours.opens.minuteOfDay))
         : "";
+      // Everyone named opens their card.
       const known = new Set((p.known ?? []).map((k) => k.name));
-      const who = peopleSentence([
-        ...(p.known ?? []).map((k) => ({
-          name: k.name,
+      const who = peopleSentence(
+        [
+          ...(p.known ?? []),
+          ...(p.present ?? []).filter((person) => !known.has(person.name)),
+        ].map((person) => ({
+          name: person.name,
           onOpen: () => {
             closeSheet();
-            showPerson({ personId: k.personId });
+            showPerson({ personId: person.personId });
           },
         })),
-        ...(p.presentNames ?? [])
-          .filter((name) => !known.has(name))
-          .map((name) => ({ name })),
-      ]);
+      );
       const open = p.filing
         ? opensLine || labels.filing
         : p.presentCount
           ? labels.open
           : labels.closed;
-      // Why it is listed (play-travel-in-a-village-lists-no-town-office): each
-      // of the records' reasons once.
-      const why = p.filing
-        ? [labels.reasons?.filing].filter(Boolean)
-        : [
-            ...new Set(
-              (p.reasons ?? [])
-                .map((r) => labels.reasons?.[r.kind])
-                .filter(Boolean),
-            ),
-          ];
       return {
-        facts: [
-          { label: labels.openLabel, value: open },
-          ...(why.length
-            ? [{ label: labels.why, value: why.join(" · ") }]
-            : []),
-        ],
+        facts: [{ label: labels.openLabel, value: open }],
         who,
         does: doHere(p),
       };
@@ -4023,7 +4008,15 @@ const sheets = {
                 // Who is there now, as every place says.
                 load: async () => ({
                   who: home.who.length
-                    ? peopleSentence(home.who.map((name) => ({ name })))
+                    ? peopleSentence(
+                        home.who.map((person) => ({
+                          name: person.name,
+                          onOpen: () => {
+                            closeSheet();
+                            showPerson({ personId: person.personId });
+                          },
+                        })),
+                      )
                     : null,
                 }),
                 go: { label: labels.goHome, onClick: goHome },
