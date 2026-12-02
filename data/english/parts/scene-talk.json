@@ -104114,10 +104114,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-has-been-waiting-to-tell-you-what-opponent-s-campaign-has-been-saying-about",
+      "key": "scene-talk.narrate-narrate.name-has-something-to-say-about-opponent-s-campaign-and-issue",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "{name} has been waiting to tell you what {opponent}'s campaign has been saying about {issue}.",
+      "text": "{name} has something to say about {opponent}'s campaign and {issue}.",
       "uses": [
         {
           "subject": "scene",
@@ -104172,10 +104172,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-has-the-look-of-someone-who-heard-something-and-kept-it-for-you",
+      "key": "scene-talk.narrate-narrate.name-glances-around-before-speaking-about-opponent-s-campaign",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "{name} has the look of someone who heard something and kept it for you.",
+      "text": "{name} glances around before speaking about {opponent}'s campaign.",
       "uses": [
         {
           "subject": "scene",
@@ -104184,7 +104184,7 @@
           "role": "narrator",
           "purpose": "rival-word",
           "key": "news-received",
-          "requiresFacts": ["name"]
+          "requiresFacts": ["name", "opponent"]
         }
       ],
       "bearing": "calm",
@@ -104231,10 +104231,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.then-i-ll-answer-it-issue-is-too-close-to-people-in-place-to-leave-their-word-as",
+      "key": "scene-talk.reply-promise.then-i-ll-answer-it-issue-is-too-close-to-people-in-place-to-let-their-word-be-t",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "Then I'll answer it. {issue} is too close to people in {place} to leave their word as the last one.",
+      "text": "Then I'll answer it. {issue} is too close to people in {place} to let their word be the last one.",
       "uses": [
         {
           "subject": "scene",
@@ -104334,7 +104334,7 @@
           "role": "asker",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.reply-promise.then-i-ll-answer-it-issue-is-too-close-to-people-in-place-to-leave-their-word-as",
+          "after": "scene-talk.reply-promise.then-i-ll-answer-it-issue-is-too-close-to-people-in-place-to-let-their-word-be-t",
           "requiresFacts": ["place"]
         }
       ],
@@ -105738,10 +105738,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-disagree.people-can-see-when-you-answer-it-s-the-answer-that-counts-on-issue-not-who-aske",
+      "key": "scene-talk.reply-disagree.i-don-t-think-it-looks-that-way-people-hear-the-answer-on-issue-and-they-won-t-c",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "People can see when you answer. It's the answer that counts on {issue}, not who asked first.",
+      "text": "I don't think it looks that way. People hear the answer on {issue}, and they won't care who asked first.",
       "uses": [
         {
           "subject": "scene",
@@ -105781,7 +105781,7 @@
           "role": "asker",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.reply-disagree.people-can-see-when-you-answer-it-s-the-answer-that-counts-on-issue-not-who-aske",
+          "after": "scene-talk.reply-disagree.i-don-t-think-it-looks-that-way-people-hear-the-answer-on-issue-and-they-won-t-c",
           "beat": "worry",
           "requiresFacts": ["place"]
         }
@@ -107206,10 +107206,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.do-you-want-what-i-d-do-on-issue-first-or-what-i-d-do-if-i-couldn-t-do-that-tell",
+      "key": "scene-talk.reply-ask.do-you-want-the-answer-i-d-give-on-issue-if-i-could-do-anything-or-the-one-i-cou",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Do you want what I'd do on {issue} first, or what I'd do if I couldn't do that? Tell me which, and I'll say.",
+      "text": "Do you want the answer I'd give on {issue} if I could do anything, or the one I could deliver in {office}? I'll give you whichever you ask for.",
       "uses": [
         {
           "subject": "scene",
@@ -107220,7 +107220,7 @@
           "key": "news-received",
           "after": "scene-talk.continue-condition.i-ll-tell-people-what-i-heard-about-issue-if-you-tell-me-one-thing-first-what-wo",
           "beat": "condition",
-          "requiresFacts": ["issue"]
+          "requiresFacts": ["issue", "office"]
         }
       ],
       "bearing": "curious",
@@ -107237,10 +107237,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.the-first-one-please-if-i-hear-what-you-d-do-on-issue-when-it-s-easy-i-ll-know-w",
+      "key": "scene-talk.follow-answer.the-one-you-could-deliver-please-if-i-hear-what-you-d-do-on-issue-when-it-s-hard",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "The first one, please. If I hear what you'd do on {issue} when it's easy, I'll know what you'd do when it's hard.",
+      "text": "The one you could deliver, please. If I hear what you'd do on {issue} when it's hard, I'll trust the rest.",
       "uses": [
         {
           "subject": "scene",
@@ -107249,7 +107249,7 @@
           "role": "asker",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.reply-ask.do-you-want-what-i-d-do-on-issue-first-or-what-i-d-do-if-i-couldn-t-do-that-tell",
+          "after": "scene-talk.reply-ask.do-you-want-the-answer-i-d-give-on-issue-if-i-could-do-anything-or-the-one-i-cou",
           "beat": "condition",
           "requiresFacts": ["issue"]
         }
@@ -107268,10 +107268,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.i-d-rather-not-say-until-i-ve-talked-to-more-people-in-place-about-issue-you-d-b",
+      "key": "scene-talk.reply-decline.i-d-rather-not-say-until-i-ve-talked-to-more-people-in-place-about-issue-a-promi",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather not say until I've talked to more people in {place} about {issue}. You'd be telling a promise I haven't earned.",
+      "text": "I'd rather not say until I've talked to more people in {place} about {issue}. A promise I haven't earned is worth nothing to you.",
       "uses": [
         {
           "subject": "scene",
@@ -107311,7 +107311,7 @@
           "role": "asker",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.reply-decline.i-d-rather-not-say-until-i-ve-talked-to-more-people-in-place-about-issue-you-d-b",
+          "after": "scene-talk.reply-decline.i-d-rather-not-say-until-i-ve-talked-to-more-people-in-place-about-issue-a-promi",
           "beat": "condition",
           "requiresFacts": ["issue"]
         }
