@@ -102214,36 +102214,6 @@
       ]
     },
     {
-      "key": "scene-talk.close-thank.go-thank-the-ones-who-worked-it-first-then-opponent-s-people-margin-is-yours-and",
-      "move": "close-thank",
-      "kind": "spoken",
-      "text": "Go thank the ones who worked it first, then {opponent}'s people. {margin} is yours, and theirs.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "requiresFacts": ["opponent", "margin"],
-          "onlyWhen": ["won", "stake-worked"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "honor"
-      },
-      "elements": [
-        "concession-thanks-the-ones-who-worked",
-        "concession-night-situation"
-      ]
-    },
-    {
       "key": "scene-talk.close-thank.calling-opponent-was-the-hard-part-and-you-did-it-people-will-say-so-about-offic",
       "move": "close-thank",
       "kind": "spoken",
@@ -102424,20 +102394,20 @@
       ]
     },
     {
-      "key": "scene-talk.close-thank.thank-opponent-s-people-before-you-thank-your-own-they-ll-remember-you-started-t",
+      "key": "scene-talk.close-thank.get-some-rest-losing-office-to-opponent-by-margin-will-still-be-true-in-the-morn",
       "move": "close-thank",
       "kind": "spoken",
-      "text": "Thank {opponent}'s people before you thank your own. They'll remember you started there.",
+      "text": "Get some rest. Losing {office} to {opponent} by {margin} will still be true in the morning, and so will I.",
       "uses": [
         {
           "subject": "scene",
           "step": "close",
           "move": "thank",
           "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "requiresFacts": ["opponent"],
-          "onlyWhen": ["won"]
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["office", "opponent", "margin"],
+          "onlyWhen": ["lost"]
         }
       ],
       "bearing": "warm",
@@ -102446,7 +102416,7 @@
       "date": "2026-12-02",
       "tag": {
         "move": "thank",
-        "key": "honor"
+        "key": "loss"
       },
       "elements": [
         "concession-thanks-the-ones-who-worked",
@@ -102454,20 +102424,20 @@
       ]
     },
     {
-      "key": "scene-talk.close-thank.the-race-for-office-is-over-say-so-plainly-and-say-it-kindly-to-opponent",
+      "key": "scene-talk.close-thank.you-gave-the-race-for-office-everything-you-had-and-margin-against-opponent-does",
       "move": "close-thank",
       "kind": "spoken",
-      "text": "The race for {office} is over. Say so plainly, and say it kindly to {opponent}.",
+      "text": "You gave the race for {office} everything you had, and {margin} against {opponent} doesn't change that.",
       "uses": [
         {
           "subject": "scene",
           "step": "close",
           "move": "thank",
           "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "requiresFacts": ["office", "opponent"],
-          "onlyWhen": ["won"]
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["office", "margin", "opponent"],
+          "onlyWhen": ["lost"]
         }
       ],
       "bearing": "warm",
@@ -102476,7 +102446,67 @@
       "date": "2026-12-02",
       "tag": {
         "move": "thank",
-        "key": "honor"
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.close-thank.call-me-when-you-re-ready-to-talk-about-what-comes-next-opponent-won-office-by-m",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Call me when you're ready to talk about what comes next. {opponent} won {office} by {margin}, and I'm still on your side.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent", "office", "margin"],
+          "onlyWhen": ["lost"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.close-thank.tell-the-ones-who-worked-on-office-what-it-meant-to-you-margin-against-opponent",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Tell the ones who worked on {office} what it meant to you; {margin} against {opponent} won't change how they feel.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["office", "margin", "opponent"],
+          "onlyWhen": ["lost", "stake-worked"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
       },
       "elements": [
         "concession-thanks-the-ones-who-worked",
