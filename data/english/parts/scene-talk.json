@@ -103845,7 +103845,7 @@
       "key": "scene-talk.follow-accept.good-that-s-the-answer-i-came-for-on-i-ll-tell-people-you-said-it-where-i-could.agr",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Good. That's the answer I came for on {issue}. I'll tell people you said it where I could hear it.",
+      "text": "Right. That's the answer I came for on {issue}. I'll tell people you said it where I could hear it.",
       "uses": [
         {
           "subject": "scene",
@@ -104485,7 +104485,7 @@
       "key": "scene-talk.reply-relent.then-i-ll-say-it-i-don-t-know-yet-you-were-right-to-ask-on-and-i-should-have-sai.dec",
       "move": "reply-relent",
       "kind": "spoken",
-      "text": "Then I'll say it: I don't know yet. You were right to ask on {issue}, and I should have said so.",
+      "text": "Then I don't know yet. You were right to ask on {issue}, and I should have said so.",
       "uses": [
         {
           "subject": "scene",
@@ -105131,7 +105131,7 @@
       "key": "scene-talk.follow-thank.good-most-people-don-t-want-to-hear-what-looks-like-from-where-i-stand.dec",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Most people don't want to hear what {issue} looks like from where I stand.",
+      "text": "Glad to hear it. Most people don't want to hear what {issue} looks like from where I stand.",
       "uses": [
         {
           "subject": "scene",
