@@ -9078,6 +9078,822 @@
       "tag": {
         "move": "tell"
       }
+    },
+    {
+      "key": "journal.office-own-won.when-the-count-was-done-i-had-won-office-and-the-work-of-it-started-the-next-day",
+      "move": "office-own-won",
+      "kind": "spoken",
+      "text": "When the count was done, I had won {office}, and the work of it started the next day.",
+      "uses": [
+        {
+          "move": "office-own-won",
+          "subject": "office",
+          "role": "own",
+          "choice": "won",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "victory-night-situation",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "journal.office-own-won.i-won-office-on-the-count-and-went-home-to-a-house-that-needed-the-same-things-i",
+      "move": "office-own-won",
+      "kind": "spoken",
+      "text": "I won {office} on the count and went home to a house that needed the same things it had needed the day before.",
+      "uses": [
+        {
+          "move": "office-own-won",
+          "subject": "office",
+          "role": "own",
+          "choice": "won",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "victory-night-situation",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "journal.office-own-won.after-the-vote-i-was-elected-office-with-everything-that-came-with-it-still-to-l",
+      "move": "office-own-won",
+      "kind": "spoken",
+      "text": "After the vote I was elected {office}, with everything that came with it still to learn.",
+      "uses": [
+        {
+          "move": "office-own-won",
+          "subject": "office",
+          "role": "own",
+          "choice": "won",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "victory-night-situation",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "journal.office-own-won.once-the-last-place-reported-i-knew-i-had-won-office-and-i-read-the-count-twice",
+      "move": "office-own-won",
+      "kind": "spoken",
+      "text": "Once the last place reported, I knew I had won {office}, and I read the count twice to be sure.",
+      "uses": [
+        {
+          "move": "office-own-won",
+          "subject": "office",
+          "role": "own",
+          "choice": "won",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "victory-night-situation",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "journal.office-own-won-close.i-won-office-by-a-handful-of-votes-and-it-was-close-enough-that-i-never-forgot-h",
+      "move": "office-own-won-close",
+      "kind": "spoken",
+      "text": "I won {office} by a handful of votes, and it was close enough that I never forgot how few they were.",
+      "uses": [
+        {
+          "move": "office-own-won-close",
+          "subject": "office",
+          "role": "own",
+          "choice": "won-close",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "victory-night-situation",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "journal.office-own-won-close.the-race-for-office-was-close-and-the-few-votes-that-decided-it-were-mine-i-won",
+      "move": "office-own-won-close",
+      "kind": "spoken",
+      "text": "The race for {office} was close, and the few votes that decided it were mine; I won.",
+      "uses": [
+        {
+          "move": "office-own-won-close",
+          "subject": "office",
+          "role": "own",
+          "choice": "won-close",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "victory-night-situation",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "journal.office-own-won-close.it-was-close-for-office-close-enough-that-the-count-mattered-more-than-anything",
+      "move": "office-own-won-close",
+      "kind": "spoken",
+      "text": "It was close for {office}, close enough that the count mattered more than anything I had said, and I won.",
+      "uses": [
+        {
+          "move": "office-own-won-close",
+          "subject": "office",
+          "role": "own",
+          "choice": "won-close",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "victory-night-situation",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "journal.office-own-won-close.i-won-office-so-narrowly-in-a-race-so-close-that-i-went-over-every-place-i-had-c",
+      "move": "office-own-won-close",
+      "kind": "spoken",
+      "text": "I won {office} so narrowly, in a race so close, that I went over every place I had campaigned in.",
+      "uses": [
+        {
+          "move": "office-own-won-close",
+          "subject": "office",
+          "role": "own",
+          "choice": "won-close",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "victory-night-situation",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "journal.office-own-won-wide.office-wasn-t-close-i-won-it-by-enough-that-nobody-asked-for-the-count-to-be-che",
+      "move": "office-own-won-wide",
+      "kind": "spoken",
+      "text": "{office} wasn't close. I won it by enough that nobody asked for the count to be checked.",
+      "uses": [
+        {
+          "move": "office-own-won-wide",
+          "subject": "office",
+          "role": "own",
+          "choice": "won-wide",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "victory-night-situation",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "journal.office-own-won-wide.i-won-office-in-a-race-that-wasn-t-close-and-i-started-on-the-work-without-waiti",
+      "move": "office-own-won-wide",
+      "kind": "spoken",
+      "text": "I won {office} in a race that wasn't close, and I started on the work without waiting for anyone to say so.",
+      "uses": [
+        {
+          "move": "office-own-won-wide",
+          "subject": "office",
+          "role": "own",
+          "choice": "won-wide",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "victory-night-situation",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "journal.office-own-won-wide.the-race-for-office-wasn-t-close-and-i-won-it-by-enough-that-the-next-question-w",
+      "move": "office-own-won-wide",
+      "kind": "spoken",
+      "text": "The race for {office} wasn't close, and I won it by enough that the next question was what to do with it.",
+      "uses": [
+        {
+          "move": "office-own-won-wide",
+          "subject": "office",
+          "role": "own",
+          "choice": "won-wide",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "victory-night-situation",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "journal.office-own-won-wide.i-won-office-and-it-wasn-t-close-nobody-argued-with-the-margin",
+      "move": "office-own-won-wide",
+      "kind": "spoken",
+      "text": "I won {office}, and it wasn't close; nobody argued with the margin.",
+      "uses": [
+        {
+          "move": "office-own-won-wide",
+          "subject": "office",
+          "role": "own",
+          "choice": "won-wide",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "victory-night-situation",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "journal.office-own-lost.i-lost-office-on-the-count-and-i-went-back-to-what-i-had-before-the-race",
+      "move": "office-own-lost",
+      "kind": "spoken",
+      "text": "I lost {office} on the count, and I went back to what I had before the race.",
+      "uses": [
+        {
+          "move": "office-own-lost",
+          "subject": "office",
+          "role": "own",
+          "choice": "lost",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "journal.office-own-lost.the-count-for-office-was-not-mine-i-lost-and-that-ended-the-race-and-began-a-dif",
+      "move": "office-own-lost",
+      "kind": "spoken",
+      "text": "The count for {office} was not mine. I lost, and that ended the race and began a different year.",
+      "uses": [
+        {
+          "move": "office-own-lost",
+          "subject": "office",
+          "role": "own",
+          "choice": "lost",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "journal.office-own-lost.i-didn-t-win-office-the-count-settled-it-and-i-put-the-campaign-away",
+      "move": "office-own-lost",
+      "kind": "spoken",
+      "text": "I didn't win {office}. The count settled it, and I put the campaign away.",
+      "uses": [
+        {
+          "move": "office-own-lost",
+          "subject": "office",
+          "role": "own",
+          "choice": "lost",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "journal.office-own-lost.when-the-last-place-reported-i-had-lost-office-and-i-thanked-the-people-who-had",
+      "move": "office-own-lost",
+      "kind": "spoken",
+      "text": "When the last place reported, I had lost {office}, and I thanked the people who had helped.",
+      "uses": [
+        {
+          "move": "office-own-lost",
+          "subject": "office",
+          "role": "own",
+          "choice": "lost",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "journal.office-own-lost-close.i-lost-office-in-a-close-race-by-so-few-votes-that-i-went-over-the-count-in-my-h",
+      "move": "office-own-lost-close",
+      "kind": "spoken",
+      "text": "I lost {office} in a close race, by so few votes that I went over the count in my head for a long time.",
+      "uses": [
+        {
+          "move": "office-own-lost-close",
+          "subject": "office",
+          "role": "own",
+          "choice": "lost-close",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "journal.office-own-lost-close.i-lost-office-by-so-few-votes-that-it-was-close-enough-for-people-to-keep-bringi",
+      "move": "office-own-lost-close",
+      "kind": "spoken",
+      "text": "I lost {office} by so few votes that it was close enough for people to keep bringing it up.",
+      "uses": [
+        {
+          "move": "office-own-lost-close",
+          "subject": "office",
+          "role": "own",
+          "choice": "lost-close",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "journal.office-own-lost-close.it-was-close-for-office-and-i-lost-a-few-more-votes-and-the-year-would-have-gone",
+      "move": "office-own-lost-close",
+      "kind": "spoken",
+      "text": "It was close for {office}, and I lost. A few more votes and the year would have gone another way.",
+      "uses": [
+        {
+          "move": "office-own-lost-close",
+          "subject": "office",
+          "role": "own",
+          "choice": "lost-close",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "journal.office-own-lost-close.the-race-for-office-was-close-and-i-lost-it-by-a-few-votes-still-knowing-every-p",
+      "move": "office-own-lost-close",
+      "kind": "spoken",
+      "text": "The race for {office} was close, and I lost it by a few votes, still knowing every place I could have gone back to.",
+      "uses": [
+        {
+          "move": "office-own-lost-close",
+          "subject": "office",
+          "role": "own",
+          "choice": "lost-close",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "journal.office-own-lost-wide.i-lost-office-and-it-wasn-t-close-the-voters-had-made-up-their-minds-and-i-took",
+      "move": "office-own-lost-wide",
+      "kind": "spoken",
+      "text": "I lost {office}, and it wasn't close. The voters had made up their minds, and I took it as an answer.",
+      "uses": [
+        {
+          "move": "office-own-lost-wide",
+          "subject": "office",
+          "role": "own",
+          "choice": "lost-wide",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "journal.office-own-lost-wide.i-lost-office-in-a-race-that-wasn-t-close-and-it-told-me-more-than-a-close-one-w",
+      "move": "office-own-lost-wide",
+      "kind": "spoken",
+      "text": "I lost {office} in a race that wasn't close, and it told me more than a close one would have.",
+      "uses": [
+        {
+          "move": "office-own-lost-wide",
+          "subject": "office",
+          "role": "own",
+          "choice": "lost-wide",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "journal.office-own-lost-wide.the-race-for-office-wasn-t-close-and-i-lost-i-didn-t-need-a-recount-to-know-wher",
+      "move": "office-own-lost-wide",
+      "kind": "spoken",
+      "text": "The race for {office} wasn't close and I lost; I didn't need a recount to know where I stood.",
+      "uses": [
+        {
+          "move": "office-own-lost-wide",
+          "subject": "office",
+          "role": "own",
+          "choice": "lost-wide",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "journal.office-own-lost-wide.i-lost-office-and-it-wasn-t-close-so-i-spent-the-next-weeks-working-out-why",
+      "move": "office-own-lost-wide",
+      "kind": "spoken",
+      "text": "I lost {office}, and it wasn't close, so I spent the next weeks working out why.",
+      "uses": [
+        {
+          "move": "office-own-lost-wide",
+          "subject": "office",
+          "role": "own",
+          "choice": "lost-wide",
+          "journal": [
+            {
+              "kindPrefix": "event:election",
+              "field": "ownLine"
+            },
+            {
+              "kindPrefix": "event:election-result",
+              "field": "ownLine"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
     }
   ]
 }
