@@ -127231,6 +127231,983 @@
         "a-text-asking-if-you-want-to-talk",
         "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
       ]
+    },
+    {
+      "key": "scene-talk.continue-condition.family-absence-then-call-me-when-a-meeting-runs-long-before-i-m-sitting-here-with-the-coffee-go",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Then call me when a meeting runs long, before I'm sitting here with the coffee gone cold, wondering what {place} needs more than home.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "apologize",
+          "beat": "condition",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.continue-condition.family-absence-i-ll-take-the-sorry-but-i-d-like-one-evening-a-week-that-place-doesn-t-get-to-to",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "I'll take the sorry, but I'd like one evening a week that {place} doesn't get to touch.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "apologize",
+          "beat": "condition",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-agree.family-absence-a-call-when-it-runs-long-i-can-do-that-and-i-should-have-already",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "A call when it runs long. I can do that, and I should have already.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.continue-condition.family-absence-then-call-me-when-a-meeting-runs-long-before-i-m-sitting-here-with-the-coffee-go",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-agree.family-absence-one-evening-a-week-is-fair-tell-me-which-and-i-ll-keep-it",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "One evening a week is fair. Tell me which, and I'll keep it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.continue-condition.family-absence-i-ll-take-the-sorry-but-i-d-like-one-evening-a-week-that-place-doesn-t-get-to-to",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.family-absence-i-ll-call-when-i-can-some-nights-i-can-t-step-out-but-i-ll-try-every-time",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll call when I can. Some nights I can't step out, but I'll try every time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.continue-condition.family-absence-then-call-me-when-a-meeting-runs-long-before-i-m-sitting-here-with-the-coffee-go",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-ask.family-absence-which-evening-would-feel-like-yours-i-d-like-to-start-there",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Which evening would feel like yours? I'd like to start there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.continue-condition.family-absence-i-ll-take-the-sorry-but-i-d-like-one-evening-a-week-that-place-doesn-t-get-to-to",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-decline.family-absence-i-can-t-promise-an-evening-some-weeks-i-won-t-have-one-to-give",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise an evening. Some weeks I won't have one to give.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.continue-condition.family-absence-i-ll-take-the-sorry-but-i-d-like-one-evening-a-week-that-place-doesn-t-get-to-to",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-thank.family-absence-thank-you-that-s-all-i-was-asking-for",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's all I was asking for.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "agree",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-accept.family-absence-every-time-you-can-is-enough-i-just-don-t-want-to-be-the-last-to-know",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Every time you can is enough. I just don't want to be the last to know.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.reply-bargain.family-absence-i-ll-call-when-i-can-some-nights-i-can-t-step-out-but-i-ll-try-every-time",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-answer.family-absence-thursdays-whatever-else-is-happening-thursday-is-ours",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Thursdays. Whatever else is happening, Thursday is ours.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.reply-ask.family-absence-which-evening-would-feel-like-yours-i-d-like-to-start-there",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-accept.family-absence-alright-then-tell-me-early-which-weeks-are-impossible-so-i-can-plan-around-them",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. Then tell me early which weeks are impossible, so I can plan around them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-press.family-absence-then-give-me-something-smaller-an-hour-at-supper-a-morning-anything-i-can-count",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Then give me something smaller, an hour at supper, a morning. Anything I can count on.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.continue-worry.family-absence-i-m-not-angry-anymore-i-m-afraid-place-is-going-to-keep-asking-for-more-and-ther",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'm not angry anymore. I'm afraid {place} is going to keep asking for more, and there won't be a point where it stops.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "apologize",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-comfort.family-absence-it-will-ask-for-a-lot-but-i-m-not-going-to-let-it-have-everything-you-re-the-rea",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "It will ask for a lot, but I'm not going to let it have everything. You're the reason I'm doing this.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.continue-worry.family-absence-i-m-not-angry-anymore-i-m-afraid-place-is-going-to-keep-asking-for-more-and-ther",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-promise.family-absence-i-ll-tell-you-when-it-s-too-much-and-we-ll-decide-together-what-to-give-up",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll tell you when it's too much, and we'll decide together what to give up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.continue-worry.family-absence-i-m-not-angry-anymore-i-m-afraid-place-is-going-to-keep-asking-for-more-and-ther",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-tell.family-absence-i-m-afraid-of-that-too-i-keep-wondering-what-i-m-trading",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm afraid of that too. I keep wondering what I'm trading.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.continue-worry.family-absence-i-m-not-angry-anymore-i-m-afraid-place-is-going-to-keep-asking-for-more-and-ther",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.family-absence-it-won-t-take-over-i-won-t-let-it-and-you-ll-know-if-i-start-to",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "It won't take over. I won't let it, and you'll know if I start to.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.continue-worry.family-absence-i-m-not-angry-anymore-i-m-afraid-place-is-going-to-keep-asking-for-more-and-ther",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-thank.family-absence-thank-you-i-needed-to-hear-that-i-come-first",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I needed to hear that I come first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "comfort",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-thank.family-absence-thank-you-deciding-together-is-all-i-wanted",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. Deciding together is all I wanted.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-comfort.family-absence-then-we-re-both-afraid-of-the-same-thing-that-s-better-than-being-afraid-alone",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we're both afraid of the same thing. That's better than being afraid alone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-confront.family-absence-i-d-like-to-believe-that-show-me-and-i-will",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "I'd like to believe that. Show me, and I will.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "disagree",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.continue-suggest.family-absence-maybe-we-pick-one-night-a-week-where-no-one-in-place-gets-to-knock-on-the-door",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe we pick one night a week where no one in {place} gets to knock on the door.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "apologize",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-agree.family-absence-one-night-no-knocking-i-ll-tell-them-it-s-the-one-night-i-m-not-here",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "One night, no knocking. I'll tell them it's the one night I'm not here.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.continue-suggest.family-absence-maybe-we-pick-one-night-a-week-where-no-one-in-place-gets-to-knock-on-the-door",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-ask.family-absence-what-would-we-do-with-it-i-don-t-want-it-to-be-one-more-thing-to-get-right",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would we do with it? I don't want it to be one more thing to get right.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.continue-suggest.family-absence-maybe-we-pick-one-night-a-week-where-no-one-in-place-gets-to-knock-on-the-door",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-decline.family-absence-i-d-rather-not-name-a-night-i-ll-try-to-be-home-more-and-see-how-that-goes",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not name a night. I'll try to be home more, and see how that goes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.continue-suggest.family-absence-maybe-we-pick-one-night-a-week-where-no-one-in-place-gets-to-knock-on-the-door",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-thank.family-absence-thank-you-i-ll-hold-you-to-it-gently",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'll hold you to it, gently.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "agree",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-answer.family-absence-nothing-really-we-could-just-sit-down-to-supper-and-not-talk-about-any-of-it",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Nothing, really. We could just sit down to supper and not talk about any of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.reply-ask.family-absence-what-would-we-do-with-it-i-don-t-want-it-to-be-one-more-thing-to-get-right",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-accept.family-absence-alright-more-home-then-i-ll-notice-and-i-ll-say-so",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. More home, then. I'll notice and I'll say so.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-press.family-absence-more-home-is-a-good-start-but-a-night-would-give-us-something-to-count-on",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "More home is a good start, but a night would give us something to count on.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.continue-story.family-absence-i-sat-here-thinking-about-every-evening-someone-in-place-spends-waiting-at-a-tab",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "I sat here thinking about every evening someone in {place} spends waiting at a table for the person out doing the town's work.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "apologize",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-ask.family-absence-what-would-have-made-the-waiting-easier",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would have made the waiting easier?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.continue-story.family-absence-i-sat-here-thinking-about-every-evening-someone-in-place-spends-waiting-at-a-tab",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-tell.family-absence-i-think-i-understand-how-that-feels-now-it-s-not-a-good-way-to-learn-it",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I think I understand how that feels now. It's not a good way to learn it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.continue-story.family-absence-i-sat-here-thinking-about-every-evening-someone-in-place-spends-waiting-at-a-tab",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-thank.family-absence-thank-you-for-telling-me-that-it-helps-me-see-why-it-mattered",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me that. It helps me see why it mattered.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.continue-story.family-absence-i-sat-here-thinking-about-every-evening-someone-in-place-spends-waiting-at-a-tab",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-answer.family-absence-just-a-word-before-i-had-to-ask-that-would-have-been-enough",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Just a word before I had to ask. That would have been enough.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "scene-talk.reply-ask.family-absence-what-would-have-made-the-waiting-easier",
+          "beat": "story"
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-comfort.family-absence-then-you-understand-more-than-most-thank-you-for-hearing-it",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then you understand more than most. Thank you for hearing it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-promise.family-absence-i-ll-tell-you-more-about-it-a-little-at-a-time-when-you-want-to-hear",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll tell you more about it, a little at a time, when you want to hear.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "family-absence",
+          "key": "threat",
+          "after": "thank",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "threat"
+      },
+      "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
     }
   ]
 }
