@@ -37828,7 +37828,7 @@
       "key": "conversation.interview-take-further-reply-take.you-ve-held-that-line-on-before-voters-will-weigh-how-long-you-ve-held-it",
       "move": "interview-take-further-reply-take",
       "kind": "spoken",
-      "text": "You've held that line on {about} before. Voters will weigh how long you've held it.",
+      "text": "You've said the same thing on {about} before. Voters will weigh how long you've said it.",
       "uses": [
         {
           "move": "interview-take-further-reply-take",
@@ -38285,7 +38285,7 @@
       "key": "conversation.interview-take-brief-reply-take.that-s-the-whole-answer-on-then-the-record-will-have-to-speak-for-you",
       "move": "interview-take-brief-reply-take",
       "kind": "spoken",
-      "text": "That's the whole answer on {about}? Then the record will have to speak for you.",
+      "text": "That's the whole answer on {about}? Then voters will have to go by your record.",
       "uses": [
         {
           "move": "interview-take-brief-reply-take",
@@ -40039,7 +40039,7 @@
       "key": "conversation.interview-push-brief-ask-ask.that-s-the-headline-on-what-s-the-story-under-it",
       "move": "interview-push-brief-ask-ask",
       "kind": "spoken",
-      "text": "That's the headline on {about}. What's the story under it?",
+      "text": "That's the short answer on {about}. What's the longer one?",
       "uses": [
         {
           "move": "interview-push-brief-ask-ask",
