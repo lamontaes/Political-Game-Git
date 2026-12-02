@@ -99924,6 +99924,2592 @@
         "friendship-began-on-the-job",
         "asking-a-friend-for-a-lead-after-a-layoff"
       ]
+    },
+    {
+      "key": "scene-talk.continue-condition.proposal-ask-one-thing-before-we-tell-anyone-let-s-tell-child-first-together-at-our-own-table",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "One thing before we tell anyone: let's tell {child} first, together, at our own table.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.proposal-ask-i-want-a-small-day-no-crowd-just-the-people-who-d-come-to-place-for-us-anyway",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "I want a small day. No crowd, just the people who'd come to {place} for us anyway.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.proposal-ask-together-at-the-table-child-should-hear-it-from-us-both",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Together, at the table. {child} should hear it from us both.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.proposal-ask-one-thing-before-we-tell-anyone-let-s-tell-child-first-together-at-our-own-table",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.proposal-ask-small-is-perfect-the-people-who-d-come-to-place-for-us-are-the-ones-i-want",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Small is perfect. The people who'd come to {place} for us are the ones I want.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.proposal-ask-i-want-a-small-day-no-crowd-just-the-people-who-d-come-to-place-for-us-anyway",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.proposal-ask-we-tell-child-first-but-let-me-pick-the-night-so-it-s-not-a-school-night",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "We tell {child} first, but let me pick the night so it's not a school night.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.proposal-ask-one-thing-before-we-tell-anyone-let-s-tell-child-first-together-at-our-own-table",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.proposal-ask-what-would-a-small-day-look-like-to-you-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would a small day look like to you in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.proposal-ask-i-want-a-small-day-no-crowd-just-the-people-who-d-come-to-place-for-us-anyway",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.proposal-ask-i-d-like-my-family-at-it-small-is-hard-for-me-in-place-especially",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd like my family at it. Small is hard for me, in {place} especially.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.proposal-ask-i-want-a-small-day-no-crowd-just-the-people-who-d-come-to-place-for-us-anyway",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.proposal-ask-good-thank-you-that-s-exactly-what-i-was-hoping-for-with-child-beside-us",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. That's exactly what I was hoping for, with {child} beside us.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.proposal-ask-good-thank-you-i-d-hoped-you-d-want-the-same-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. I'd hoped you'd want the same in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.proposal-ask-you-pick-the-night-i-ll-make-sure-child-is-up-and-ready-for-it",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "You pick the night. I'll make sure {child} is up and ready for it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-bargain.proposal-ask-we-tell-child-first-but-let-me-pick-the-night-so-it-s-not-a-school-night",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.proposal-ask-the-yard-or-the-front-room-a-few-chairs-and-a-cake-from-the-bakery-in-place",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The yard or the front room, a few chairs, and a cake from the bakery in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.proposal-ask-what-would-a-small-day-look-like-to-you-in-place",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.proposal-ask-alright-your-family-then-we-can-make-room-for-them-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. Your family, then. We can make room for them in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.proposal-ask-how-many-is-your-family-in-place-though-i-don-t-want-to-lose-the-small-part-of-i",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "How many is your family in {place}, though? I don't want to lose the small part of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.proposal-ask-i-m-scared-i-ll-be-a-bad-husband-or-wife-the-first-time-something-goes-wrong-in",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'm scared I'll be a bad husband or wife the first time something goes wrong in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.proposal-ask-i-keep-wondering-how-child-will-take-having-both-of-us-around-all-the-time",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I keep wondering how {child} will take having both of us around all the time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.proposal-ask-you-ll-fail-at-things-and-so-will-i-we-ll-be-good-at-fixing-them-in-place",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "You'll fail at things, and so will I. We'll be good at fixing them in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.proposal-ask-i-m-scared-i-ll-be-a-bad-husband-or-wife-the-first-time-something-goes-wrong-in",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.proposal-ask-child-has-watched-us-for-a-long-time-this-isn-t-a-surprise-to-child",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "{child} has watched us for a long time. This isn't a surprise to {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.proposal-ask-i-keep-wondering-how-child-will-take-having-both-of-us-around-all-the-time",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.proposal-ask-when-something-goes-wrong-in-place-we-ll-sit-down-and-say-it-plainly-i-promise",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "When something goes wrong in {place}, we'll sit down and say it plainly. I promise.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.proposal-ask-i-m-scared-i-ll-be-a-bad-husband-or-wife-the-first-time-something-goes-wrong-in",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.proposal-ask-i-ll-make-room-for-child-to-say-what-child-feels-any-day",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll make room for {child} to say what {child} feels, any day.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.proposal-ask-i-keep-wondering-how-child-will-take-having-both-of-us-around-all-the-time",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.proposal-ask-i-m-scared-of-that-too-i-said-yes-anyway-here-in-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm scared of that too. I said yes anyway, here in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.proposal-ask-i-m-scared-i-ll-be-a-bad-husband-or-wife-the-first-time-something-goes-wrong-in",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.proposal-ask-i-m-nervous-about-child-too-we-ll-go-at-child-s-pace-in-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm nervous about {child} too. We'll go at {child}'s pace in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.proposal-ask-i-keep-wondering-how-child-will-take-having-both-of-us-around-all-the-time",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.proposal-ask-you-re-already-better-at-this-than-you-think-look-how-you-are-with-child",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You're already better at this than you think. Look how you are with {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.proposal-ask-i-m-scared-i-ll-be-a-bad-husband-or-wife-the-first-time-something-goes-wrong-in",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.proposal-ask-i-needed-that-thank-you-for-saying-it-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I needed that. Thank you for saying it in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "comfort",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.proposal-ask-thank-you-that-s-what-i-ll-hold-on-to-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's what I'll hold on to in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.proposal-ask-you-promise-because-i-m-going-to-remember-you-said-it-in-place",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "You promise? Because I'm going to remember you said it in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.proposal-ask-then-we-re-both-scared-and-both-saying-yes-in-place-that-s-a-good-start",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we're both scared and both saying yes in {place}. That's a good start.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.proposal-ask-what-scares-you-most-i-d-like-to-know-what-i-m-promising-in-place",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What scares you most? I'd like to know what I'm promising in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.proposal-ask-that-s-kind-but-with-child-it-s-different-i-want-to-get-it-right",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "That's kind, but with {child} it's different. I want to get it right.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "disagree",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.proposal-ask-maybe-we-don-t-fix-a-date-yet-let-it-be-true-for-a-while-in-place-before-it-s-a",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe we don't fix a date yet. Let it be true for a while in {place} before it's a calendar.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.proposal-ask-no-date-for-now-let-s-enjoy-it-quietly-in-place-first",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "No date for now. Let's enjoy it quietly in {place} first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.proposal-ask-maybe-we-don-t-fix-a-date-yet-let-it-be-true-for-a-while-in-place-before-it-s-a",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.proposal-ask-how-long-would-you-want-to-wait-before-picking-a-date-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How long would you want to wait before picking a date in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.proposal-ask-maybe-we-don-t-fix-a-date-yet-let-it-be-true-for-a-while-in-place-before-it-s-a",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.proposal-ask-i-d-rather-have-a-date-it-makes-it-real-for-child-too",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather have a date. It makes it real for {child} too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.proposal-ask-maybe-we-don-t-fix-a-date-yet-let-it-be-true-for-a-while-in-place-before-it-s-a",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.proposal-ask-good-thank-you-a-quiet-start-in-place-is-what-i-wanted",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. A quiet start in {place} is what I wanted.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.proposal-ask-until-we-ve-had-a-few-ordinary-weeks-in-place-then-we-ll-know-what-kind-of-day-w",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Until we've had a few ordinary weeks in {place}. Then we'll know what kind of day we want.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.proposal-ask-how-long-would-you-want-to-wait-before-picking-a-date-in-place",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.proposal-ask-alright-a-date-then-we-ll-pick-one-that-works-for-child-too",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. A date, then. We'll pick one that works for {child} too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.proposal-ask-are-you-sure-i-don-t-want-a-calendar-in-place-to-hurry-us",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Are you sure? I don't want a calendar in {place} to hurry us.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.proposal-ask-i-practiced-asking-in-the-car-for-a-week-child-would-have-laughed-at-how-many-ve",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "I practiced asking in the car for a week. {child} would have laughed at how many versions I tried.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.proposal-ask-which-version-was-the-worst-i-want-to-hear-it-here-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Which version was the worst? I want to hear it, here in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.proposal-ask-i-practiced-asking-in-the-car-for-a-week-child-would-have-laughed-at-how-many-ve",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.proposal-ask-i-practiced-too-saying-yes-i-m-glad-it-came-out-right-in-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I practiced too, saying yes. I'm glad it came out right in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.proposal-ask-i-practiced-asking-in-the-car-for-a-week-child-would-have-laughed-at-how-many-ve",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.proposal-ask-thank-you-for-telling-me-it-makes-the-ask-feel-even-bigger-in-place",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me. It makes the ask feel even bigger in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.proposal-ask-i-practiced-asking-in-the-car-for-a-week-child-would-have-laughed-at-how-many-ve",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.proposal-ask-the-one-where-i-got-down-on-one-knee-in-the-driveway-a-neighbor-in-place-waved",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The one where I got down on one knee in the driveway. A neighbor in {place} waved.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.proposal-ask-which-version-was-the-worst-i-want-to-hear-it-here-in-place",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.proposal-ask-did-you-what-did-your-yes-sound-like-practicing-it-in-place",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Did you? What did your yes sound like, practicing it in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.proposal-ask-then-we-were-both-rehearsing-that-s-a-good-sign-for-place",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we were both rehearsing. That's a good sign for {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.proposal-ask-i-ll-tell-you-every-version-one-day-in-place-i-promise",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll tell you every version one day, in {place}. I promise.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "thank",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "spouse-lists-reasons-then-jokes-you-might-lose"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.rescue-ask-tell-child-yourself-but-don-t-tell-all-of-it-just-that-you-re-safe-in-place",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Tell {child} yourself, but don't tell all of it. Just that you're safe, in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.rescue-ask-safe-and-home-that-s-all-i-ll-say-to-child-the-rest-can-wait",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Safe and home, that's all I'll say to {child}. The rest can wait.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-condition.rescue-ask-tell-child-yourself-but-don-t-tell-all-of-it-just-that-you-re-safe-in-place",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.rescue-ask-i-ll-tell-child-you-re-safe-and-you-tell-the-rest-when-you-re-ready",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll tell {child} you're safe, and you tell the rest when you're ready.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-condition.rescue-ask-tell-child-yourself-but-don-t-tell-all-of-it-just-that-you-re-safe-in-place",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.rescue-ask-what-should-i-leave-out-so-child-sleeps-better-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What should I leave out so {child} sleeps better in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-condition.rescue-ask-tell-child-yourself-but-don-t-tell-all-of-it-just-that-you-re-safe-in-place",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.rescue-ask-i-won-t-hide-it-from-child-hiding-it-would-be-worse-in-place",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I won't hide it from {child}. Hiding it would be worse in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-condition.rescue-ask-tell-child-yourself-but-don-t-tell-all-of-it-just-that-you-re-safe-in-place",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.rescue-ask-thank-you-child-will-believe-it-from-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. {child} will believe it from you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.rescue-ask-that-s-fair-i-ll-tell-child-the-rest-when-i-can-stand-to",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair. I'll tell {child} the rest when I can stand to.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.reply-bargain.rescue-ask-i-ll-tell-child-you-re-safe-and-you-tell-the-rest-when-you-re-ready",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.rescue-ask-the-part-where-i-was-scared-child-doesn-t-need-to-hear-that-one-yet",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The part where I was scared. {child} doesn't need to hear that one yet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.reply-ask.rescue-ask-what-should-i-leave-out-so-child-sleeps-better-in-place",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.rescue-ask-alright-child-is-yours-too-tell-child-what-you-think-is-right",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. {child} is yours too. Tell {child} what you think is right.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "decline",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.rescue-ask-please-at-least-wait-until-i-m-in-the-room-in-place",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Please at least wait until I'm in the room in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.rescue-ask-i-m-afraid-child-won-t-want-to-let-go-of-you-now-i-don-t-know-how-to-be-child-s",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'm afraid {child} won't want to let go of you now. I don't know how to be {child}'s second choice.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "agree",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.rescue-ask-i-m-afraid-i-ll-keep-reliving-it-every-time-the-phone-rings-in-place",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'm afraid I'll keep reliving it every time the phone rings in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "agree",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.rescue-ask-child-isn-t-choosing-between-us-there-s-room-for-both-of-us-in-place",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "{child} isn't choosing between us. There's room for both of us in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-worry.rescue-ask-i-m-afraid-child-won-t-want-to-let-go-of-you-now-i-don-t-know-how-to-be-child-s",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.rescue-ask-the-phone-will-ring-and-it-ll-just-be-the-phone-in-time-in-place",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "The phone will ring and it'll just be the phone, in time, in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-worry.rescue-ask-i-m-afraid-i-ll-keep-reliving-it-every-time-the-phone-rings-in-place",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.rescue-ask-i-ll-make-sure-child-knows-you-were-the-one-who-stayed",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll make sure {child} knows you were the one who stayed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-worry.rescue-ask-i-m-afraid-child-won-t-want-to-let-go-of-you-now-i-don-t-know-how-to-be-child-s",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.rescue-ask-when-it-rings-in-place-i-ll-pick-up-so-you-don-t-have-to-for-a-while",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "When it rings in {place}, I'll pick up so you don't have to, for a while.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-worry.rescue-ask-i-m-afraid-i-ll-keep-reliving-it-every-time-the-phone-rings-in-place",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.rescue-ask-i-was-shaking-for-an-hour-after-too-it-passes-a-little-each-day-in-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I was shaking for an hour after, too. It passes a little each day in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-worry.rescue-ask-i-m-afraid-i-ll-keep-reliving-it-every-time-the-phone-rings-in-place",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.rescue-ask-i-felt-it-with-child-too-afterward-it-s-not-a-contest",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I felt it with {child} too, afterward. It's not a contest.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-worry.rescue-ask-i-m-afraid-child-won-t-want-to-let-go-of-you-now-i-don-t-know-how-to-be-child-s",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.rescue-ask-you-re-not-second-to-anyone-child-knows-who-showed-up",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You're not second to anyone. {child} knows who showed up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-worry.rescue-ask-i-m-afraid-child-won-t-want-to-let-go-of-you-now-i-don-t-know-how-to-be-child-s",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.rescue-ask-thank-you-that-s-what-i-needed-to-hear-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's what I needed to hear in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "comfort",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.rescue-ask-thank-you-that-means-more-than-you-know-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That means more than you know, in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.rescue-ask-you-ll-really-be-there-every-time-in-place-at-any-hour",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "You'll really be there every time? In {place}, at any hour?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.rescue-ask-then-i-m-not-the-only-one-in-place-that-helps-more-than-i-can-say",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then I'm not the only one in {place}. That helps more than I can say.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.rescue-ask-how-long-did-yours-last-i-d-like-to-know-what-to-expect-in-place",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "How long did yours last? I'd like to know what to expect in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.rescue-ask-it-isn-t-that-simple-child-looks-at-you-first-not-at-me",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "It isn't that simple. {child} looks at you first, not at me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "disagree",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.rescue-ask-maybe-the-three-of-us-sit-down-together-this-weekend-with-nothing-else-on-in-pla",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe the three of us sit down together this weekend, with nothing else on in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "agree",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.rescue-ask-this-weekend-works-i-ll-clear-everything-else-in-place-for-it",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "This weekend works. I'll clear everything else in {place} for it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-suggest.rescue-ask-maybe-the-three-of-us-sit-down-together-this-weekend-with-nothing-else-on-in-pla",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.rescue-ask-what-would-you-want-child-to-say-to-us-first",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would you want {child} to say to us first?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-suggest.rescue-ask-maybe-the-three-of-us-sit-down-together-this-weekend-with-nothing-else-on-in-pla",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.rescue-ask-i-d-rather-it-wasn-t-a-sit-down-child-will-say-more-on-a-walk-in-place",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather it wasn't a sit-down. {child} will say more on a walk in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-suggest.rescue-ask-maybe-the-three-of-us-sit-down-together-this-weekend-with-nothing-else-on-in-pla",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.rescue-ask-good-thank-you-we-ll-have-child-in-the-middle-of-it-not-outside-it",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. We'll have {child} in the middle of it, not outside it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "agree",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.rescue-ask-whatever-child-wants-to-say-first-even-if-it-s-nothing-we-ll-wait-in-place",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Whatever {child} wants to say first. Even if it's nothing. We'll wait in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.reply-ask.rescue-ask-what-would-you-want-child-to-say-to-us-first",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.rescue-ask-a-walk-then-child-has-always-talked-more-outdoors",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "A walk, then. {child} has always talked more outdoors.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.rescue-ask-a-walk-where-i-don-t-want-it-somewhere-people-in-place-will-stop-us",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "A walk where? I don't want it somewhere people in {place} will stop us.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.rescue-ask-when-i-couldn-t-reach-you-i-stood-in-the-driveway-and-counted-cars-in-place-i-lo",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "When I couldn't reach you, I stood in the driveway and counted cars in {place}. I lost count.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "agree",
+          "beat": "story"
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.rescue-ask-how-long-were-you-standing-out-there-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How long were you standing out there, in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-story.rescue-ask-when-i-couldn-t-reach-you-i-stood-in-the-driveway-and-counted-cars-in-place-i-lo",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.rescue-ask-i-counted-lights-on-the-road-in-place-the-whole-way-i-lost-count-too",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I counted lights on the road in {place} the whole way. I lost count too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-story.rescue-ask-when-i-couldn-t-reach-you-i-stood-in-the-driveway-and-counted-cars-in-place-i-lo",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.rescue-ask-thank-you-for-telling-me-i-didn-t-know-you-waited-like-that-in-place",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me. I didn't know you waited like that in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-story.rescue-ask-when-i-couldn-t-reach-you-i-stood-in-the-driveway-and-counted-cars-in-place-i-lo",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.rescue-ask-until-child-came-out-in-a-coat-and-took-my-hand-then-i-stopped-counting",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Until {child} came out in a coat and took my hand. Then I stopped counting.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.reply-ask.rescue-ask-how-long-were-you-standing-out-there-in-place",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.rescue-ask-did-you-how-far-did-you-get-before-you-lost-count-in-place",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Did you? How far did you get before you lost count in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.rescue-ask-then-we-both-stood-in-the-dark-for-each-other-in-place-that-s-something",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we both stood in the dark for each other in {place}. That's something.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.rescue-ask-i-ll-never-wait-like-that-alone-again-in-place-i-promise",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll never wait like that alone again, in {place}. I promise.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "thank",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "threat"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
     }
   ]
 }
