@@ -534,10 +534,110 @@
       "date": "2026-11-19"
     },
     {
-      "key": "speech-stages.stage-opener.i-didn-t-come-to-place-tonight-to-tell-you-everything-is-fine",
+      "key": "speech-stages.stage-opener.i-ll-be-brief-place",
       "move": "stage-opener",
       "kind": "spoken",
-      "text": "I didn't come to {place} tonight to tell you everything is fine.",
+      "text": "I'll be brief, {place}.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "speech-stages.stage-opener.let-s-get-to-it-place",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "Let's get to it, {place}.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "speech-stages.stage-opener.hello-place-let-s-talk",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "Hello, {place}. Let's talk.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "speech-stages.stage-opener.plain-talk-place-that-s-all",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "Plain talk, {place}, that's all.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "speech-stages.stage-opener.stay-a-minute-place",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "Stay a minute, {place}.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "speech-stages.stage-opener.i-didn-t-come-here-place-to-tell-you-everything-is-fine",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "I didn't come here, {place}, to tell you everything is fine.",
       "uses": [
         {
           "move": "stage-opener",
@@ -574,10 +674,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "speech-stages.stage-opener.i-ve-lived-in-place-long-enough-to-know-what-you-re-tired-of-hearing-so-i-ll-kee",
+      "key": "speech-stages.stage-opener.i-know-what-you-re-tired-of-hearing-in-place-so-i-ll-keep-this-plain",
       "move": "stage-opener",
       "kind": "spoken",
-      "text": "I've lived in {place} long enough to know what you're tired of hearing, so I'll keep this plain.",
+      "text": "I know what you're tired of hearing in {place}, so I'll keep this plain.",
       "uses": [
         {
           "move": "stage-opener",
@@ -728,6 +828,86 @@
       ],
       "tag": {
         "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "speech-stages.stage-closer.that-s-my-case-place",
+      "move": "stage-closer",
+      "kind": "spoken",
+      "text": "That's my case, {place}.",
+      "uses": [
+        {
+          "move": "stage-closer",
+          "subject": "stage",
+          "role": "closer",
+          "choice": "closer"
+        }
+      ],
+      "tag": {
+        "move": "close"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "speech-stages.stage-closer.vote-how-you-see-it-place",
+      "move": "stage-closer",
+      "kind": "spoken",
+      "text": "Vote how you see it, {place}.",
+      "uses": [
+        {
+          "move": "stage-closer",
+          "subject": "stage",
+          "role": "closer",
+          "choice": "closer"
+        }
+      ],
+      "tag": {
+        "move": "close"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "speech-stages.stage-closer.i-ll-be-around-place",
+      "move": "stage-closer",
+      "kind": "spoken",
+      "text": "I'll be around, {place}.",
+      "uses": [
+        {
+          "move": "stage-closer",
+          "subject": "stage",
+          "role": "closer",
+          "choice": "closer"
+        }
+      ],
+      "tag": {
+        "move": "close"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "speech-stages.stage-closer.ask-me-anything-place",
+      "move": "stage-closer",
+      "kind": "spoken",
+      "text": "Ask me anything, {place}.",
+      "uses": [
+        {
+          "move": "stage-closer",
+          "subject": "stage",
+          "role": "closer",
+          "choice": "closer"
+        }
+      ],
+      "tag": {
+        "move": "close"
       },
       "origin": "authored",
       "author": "Story Speeches",
@@ -1094,10 +1274,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "speech-stages.stage-children.number-children-are-watching-what-i-do-in-place-and-so-are-you",
+      "key": "speech-stages.stage-children.i-have-number-children-watching-what-i-do-in-place-and-so-are-you",
       "move": "stage-children",
       "kind": "spoken",
-      "text": "{number} children are watching what I do in {place}, and so are you.",
+      "text": "I have {number} children watching what I do in {place}, and so are you.",
       "uses": [
         {
           "move": "stage-children",
@@ -1203,7 +1383,7 @@
           "move": "stage-stance-enact",
           "subject": "stage",
           "role": "stance-enact",
-          "choice": "stance"
+          "choice": "stance-enact"
         }
       ],
       "tag": {
@@ -1223,7 +1403,7 @@
           "move": "stage-stance-enact",
           "subject": "stage",
           "role": "stance-enact",
-          "choice": "stance"
+          "choice": "stance-enact"
         }
       ],
       "tag": {
@@ -1243,7 +1423,7 @@
           "move": "stage-stance-enact",
           "subject": "stage",
           "role": "stance-enact",
-          "choice": "stance"
+          "choice": "stance-enact"
         }
       ],
       "tag": {
@@ -1254,16 +1434,16 @@
       "date": "2026-12-02"
     },
     {
-      "key": "speech-stages.stage-stance-enact.issue-comes-up-everywhere-i-go-goal-yes-and-i-d-say-so-to-anyone",
+      "key": "speech-stages.stage-stance-enact.wherever-i-go-people-bring-up-issue-goal-yes-and-i-d-say-so-to-anyone",
       "move": "stage-stance-enact",
       "kind": "spoken",
-      "text": "{issue} comes up everywhere I go. {goal}? Yes, and I'd say so to anyone.",
+      "text": "Wherever I go, people bring up {issue}. {goal}? Yes, and I'd say so to anyone.",
       "uses": [
         {
           "move": "stage-stance-enact",
           "subject": "stage",
           "role": "stance-enact",
-          "choice": "stance"
+          "choice": "stance-enact"
         }
       ],
       "tag": {
@@ -1283,7 +1463,7 @@
           "move": "stage-stance-enact",
           "subject": "stage",
           "role": "stance-enact",
-          "choice": "stance"
+          "choice": "stance-enact"
         }
       ],
       "tag": {
@@ -1303,7 +1483,7 @@
           "move": "stage-stance-repeal",
           "subject": "stage",
           "role": "stance-repeal",
-          "choice": "stance"
+          "choice": "stance-repeal"
         }
       ],
       "tag": {
@@ -1323,7 +1503,7 @@
           "move": "stage-stance-repeal",
           "subject": "stage",
           "role": "stance-repeal",
-          "choice": "stance"
+          "choice": "stance-repeal"
         }
       ],
       "tag": {
@@ -1343,7 +1523,7 @@
           "move": "stage-stance-repeal",
           "subject": "stage",
           "role": "stance-repeal",
-          "choice": "stance"
+          "choice": "stance-repeal"
         }
       ],
       "tag": {
@@ -1354,16 +1534,16 @@
       "date": "2026-12-02"
     },
     {
-      "key": "speech-stages.stage-stance-repeal.issue-comes-up-everywhere-i-go-goal-no-and-i-d-say-so-to-anyone",
+      "key": "speech-stages.stage-stance-repeal.wherever-i-go-people-bring-up-issue-goal-no-and-i-d-say-so-to-anyone",
       "move": "stage-stance-repeal",
       "kind": "spoken",
-      "text": "{issue} comes up everywhere I go. {goal}? No, and I'd say so to anyone.",
+      "text": "Wherever I go, people bring up {issue}. {goal}? No, and I'd say so to anyone.",
       "uses": [
         {
           "move": "stage-stance-repeal",
           "subject": "stage",
           "role": "stance-repeal",
-          "choice": "stance"
+          "choice": "stance-repeal"
         }
       ],
       "tag": {
@@ -1383,7 +1563,7 @@
           "move": "stage-stance-repeal",
           "subject": "stage",
           "role": "stance-repeal",
-          "choice": "stance"
+          "choice": "stance-repeal"
         }
       ],
       "tag": {
@@ -1454,10 +1634,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "speech-stages.stage-area-better.issue-in-place-is-better-and-the-people-doing-the-work-should-hear-it-said",
+      "key": "speech-stages.stage-area-better.on-issue-place-is-better-and-the-people-doing-the-work-should-hear-it-said",
       "move": "stage-area-better",
       "kind": "spoken",
-      "text": "{issue} in {place} is better, and the people doing the work should hear it said.",
+      "text": "On {issue}, {place} is better, and the people doing the work should hear it said.",
       "uses": [
         {
           "move": "stage-area-better",
