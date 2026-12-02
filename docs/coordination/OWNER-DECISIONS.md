@@ -2,6 +2,76 @@
 
 The CTO's only writer. When two rulings conflict, the most recent wins unless the older one makes more sense; either way the conflict is flagged here. Per-area digests of the owner's earlier Drive rulings live in `docs/coordination/prior-rulings/`; every session reads its area's digest before asking. Open questions block the release build (stopgap kind `owner-decision`). Rulings stay here so no session asks twice.
 
+## Dec 1, 2026: after playing v0.115.2 (owner, verbatim; recorded by the CTO)
+
+His sitting notes, line by line, are in `docs/coordination/wave-dec1/notes/`. The work these rulings start is `docs/coordination/wave-dec1/assignments.md`.
+
+**How we work (voice note, 3:32 p.m.):**
+
+- "For everything, I want you to ask me a question instead of making shit up."
+- "even if I didn't say something, I want you to look at every frame and make sure you get everything."
+- **Topic assignments:** "say that there's just one thing for... speeches. That session is going to do every reach-in related, every engine related, created, etc. So it's going to be responsive. So that way we don't have one session that's just working forever on reach-ins and stuff. We're just going to do it as needed, and once things function, we can remove the fat."
+- Money is deferred: "We'll get to this money shit later. I don't even want to deal with that right now. We're on to the politics stuff."
+
+**The creator:**
+
+- "Random, it should say randomize. And I should be able to like lock things that do or do not get randomized like you can in Enjoy." Desk Q1, A: a lock on every creator row. Randomize skips locked rows.
+- **A repeat:** "the native Apple UI menu, I don't know how many times I have to say, I don't want any of that, or the scroll wheels." Desk Q2, B: the birthday is one date picker in the game's look, and the town is typed. No native pop-ups or scrolling lists on any screen.
+
+**Loading** (a repeat):
+
+- "I don't want these basic loading things. I want them all to be the quips and stuff. And in Whitehall, just don't, I keep saying, don't say the location."
+- "Taking the census again, it should just say that."
+- Of the warm-up line: "I want this completely removed."
+- Desk Q3, B: the loading card keeps its place title. Every line under it is a quip, and none names the place.
+
+**Words:**
+
+- **Addresses** (Desk Q4, A): an address is 10 to 15 boxes. It makes 2 or 3 points, each a paragraph, modeled on real inaugurals. The governor's and the mayor's addresses work the same way.
+- **News:** "I want you to like look at real newspapers and take the stuff they do and just put it into a smaller form in the game." Desk Q5, A: other states' laws appear only in a short brief. National outlets lead with Congress, the President and the courts, and local outlets with the town.
+- **Letters:** "no one's sending goddamn letters."
+- **The Journal** (Desk Q6, A): chapters by life stage, each a page told as a story.
+- **Interviews** (Desk Q12, A): 8 to 15 exchanges, with follow-ups that push on his answers. Other talks scale with how much they matter.
+
+**Screens:**
+
+- **Travel:** "Don't say why it's listed. Again, I hate these subtexts." And: "it shouldn't say who's there. It should say like people of interest. And it should be small."
+- **The left rail** (Desk Q7, A, then inline about 4:20 p.m.): "Out of date". The round buttons are redone in the current menu look.
+- **The talk corner** (the Nov 24 layout question, A): "I couldn't see the people on the top right cause they're just pasted on there. They need to have some kind of box." Inline, about 4:20 p.m.: "Dark glass plate". One dark, see-through plate sits behind the group, the same as the menu panels.
+- **Disabled buttons** (5:23 p.m.): "put the reason on the disabled button itself. but in the way where you hover over it and then it tells you."
+
+**The campaign:**
+
+- **His platform** (Desk Q8, A): he says his views in a scene when he decides to run, and a Platform page in Campaign lets him change them later. Announce no longer fills in stands for him.
+- **A mentor** (Desk Q9, A), with his note: "yes, but not always I mean you could also get that information from the clerk".
+- **Time** (Desk Q10, B): an action's time shows once, on its box.
+- **A log** (Desk Q11, A): the campaign board keeps a log of each action, its date and what it did.
+
+**Grading:** "give them to me in an artifact like I've told you so many times and I've sent you screenshots of them".
+
+**The filing clerk's lines** (5:44 p.m.): the CTO asked whether the 183 clerk lines deleted Nov 17 could come back as a stand-in. He said: "no." New lines come through the batch gates.
+
+**Who runs what** (5:44 p.m.):
+
+- "i have a max and an ultra account. i am willing to use the max for story. so 3-5 sonnet sessions and an opus. and the ultra can get sonnet sessions."
+- "build in a reoccurring skill check. there is no session limit so no need for timer trigger. build in the cross-account comms and make sure they can all complete their assignments without a ton of stuff from you."
+- "i will allow them all 2 haiku subagents. one for monitoring comms and one for lookups. they are also allowed one sonnet agent for parallel work."
+- "they will all have fable advisor so tell them toa buse the button"
+
+**The story** (voice note, 6:08 p.m.):
+
+- "we're running into these same problems that I keep outlining, like the 3-word answers and the nothing and the no, like the scenes aren't alive. Like, again, we keep regressing and I don't know why."
+- "it needs to focus on everything that happens election night and before. Well, like, accepting it, like, winning the election and before."
+- "this stuff should affect the entire engine, but the specific lines and the responses, like, this will inform future stuff"
+- "it needs to be like a real game, like a web or like a tree with a ton of decisions. I've outlined this so many times before."
+
+**The road to election night** (voice note, 6:40 p.m.):
+
+- "this mentor thing, I specified that it shouldn't happen every time and only certain instances, but maybe, there should be multiple things, like maybe a party official... let's just say that they go to the clerk's office a lot to use RAN, and then a party or two reaches out to you and says, do you want to run for me... Because I never even thought about registering... So maybe, the clerk can be like, maybe you should check out the county Democrats or whatever."
+- "it's not just that, it's like the speeches too, the speech and the dialogue between people and things like that. So like there's multiple problems."
+- "when I said everything up to election night, I mean like once you click start game, like everything leading up to that. So conversations you have while you're filing, a bunch of different things that can happen while you're filing."
+- "A lot of these don't need new systems. It's just writing and outcomes. Or personalities or memories, etc."
+
 ## Nov 17, 2026, afternoon: menus, the Desk, announcing (owner, verbatim; recorded by the CTO)
 
 - **Menu test round 1 rejected** (about 2:25 p.m.): "Okay, I don't really like any of these, to be honest. They still have a ton of empty space in the menus. Or, yeah, in the screens. Like, it's just a transparent screen with stuff pasted on it. It's been the problem the entire time. I mean, I guess it's better with not looking like Excel, but still." The CTO's brief had required one see-through panel over the room. That rule produced this look, and it is dropped for menu mock-ups.
