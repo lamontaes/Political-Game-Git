@@ -21,7 +21,7 @@ import {
   partyTie,
 } from "../core2/modules/elections";
 import { contestPositions } from "../core2/modules/campaigns";
-import { seatHolder } from "../core2/modules/voting";
+import { petitionAskedOf, seatHolder } from "../core2/modules/voting";
 import { officeById, officesInJurisdiction } from "../core2/modules/offices";
 import {
   sayAtCounter,
@@ -194,11 +194,21 @@ export function openBenchFilingVisit(
       recordIds: others.map((row) => row.id),
     };
   };
+  // The party the player would file under: the counter says the signatures
+  // that side's law asks (`petitionAskedOf`), the same count the petition
+  // opens with.
+  const filingParties = core.modules.has(PARTIES_MODULE_ID)
+    ? partiesHere(api)
+    : [];
+  const filingTie = filingParties.length ? partyTie(api, playerId) : null;
+  const filingParty =
+    filingParties.find((row) => row.id === filingTie?.partyId)?.name ?? null;
   const contests = open.map((row) => {
     const office = officeById(api, row.officeId) as unknown as
       OfficeRecord | undefined;
     return {
       filed: filedFor(row.id),
+      signatures: petitionAskedOf(api, row.id, filingParty) ?? undefined,
       id: row.id,
       title: raceTitle(row.title, row.district),
       filingDeadline: row.filingDeadline,
