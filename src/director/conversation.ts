@@ -65,6 +65,7 @@ import {
   acceptSubjects,
   belongsToPair,
   storyTie,
+  type ActMemo,
   type SubjectTie,
 } from "./subject-tie";
 import {
@@ -2488,6 +2489,8 @@ function printedHeard(
 ): Subject | null {
   if (!director?.storyWords || !core.modules.has(NEWS_MODULE_ID)) return null;
   const since = addDays(makeIsoDate(core.date), -recentDays());
+  // The two people's recorded acts are read once for the stories walked here.
+  const acts: ActMemo = new Map();
   for (const story of storiesHeard(coreAPI(core), speakerId, since)) {
     const subject = printedSubject(
       core,
@@ -2496,6 +2499,7 @@ function printedHeard(
       speakerId,
       listenerId,
       refused,
+      acts,
     );
     if (!subject) continue;
     // A story with no tie to the pair is passed over for the next one.
@@ -2588,6 +2592,8 @@ function printedSubject(
   // Told each subject the tie rule refused; the story's words are written for
   // it too, so the trace's row cites what they cite.
   refused?: (subject: Subject) => void,
+  // The tie rule's reads of the two people, kept across the stories one talk walks.
+  acts?: ActMemo,
 ): Subject | null {
   if (story.kind !== PRINTED_STORY) return null;
   // A child tells no policy story with a side (stands, conversation-rules.json).
@@ -2635,7 +2641,7 @@ function printedSubject(
     const stake = newsStake(core, tellerId, { news });
     if (stake.reason !== "stance") return null;
     // Raised only where the story is tied to the speaker or the hearer.
-    const tie = storyTie(core, story, tellerId, listenerId);
+    const tie = storyTie(core, story, tellerId, listenerId, acts);
     const sponsor = storySponsor(core, story);
     // Told by its question, never by its headline: the story's words are
     // only cited when the paper has them. Writing them is the costly step, so
