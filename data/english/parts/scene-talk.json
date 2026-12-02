@@ -128208,6 +128208,2017 @@
         "key": "threat"
       },
       "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
+    },
+    {
+      "key": "scene-talk.continue-reason.funeral-cause-i-asked-because-the-family-keeps-saying-deceased-would-want-someone-like-you-wit",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I asked because the family keeps saying {deceased} would want someone like you with them up front. That's all.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["deceased"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-reason.funeral-cause-i-didn-t-mean-to-put-you-on-the-spot-the-service-for-deceased-is-soon-and-we-re",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I didn't mean to put you on the spot. The service for {deceased} is soon, and we're short of voices.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["deceased"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.funeral-cause-who-in-the-family-wanted-me-there",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who in the family wanted me there?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-reason.funeral-cause-i-asked-because-the-family-keeps-saying-deceased-would-want-someone-like-you-wit",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.funeral-cause-i-understand-why-you-asked-i-still-can-t-stand-up-there",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I understand why you asked. I still can't stand up there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-reason.funeral-cause-i-asked-because-the-family-keeps-saying-deceased-would-want-someone-like-you-wit",
+          "beat": "reason"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-reason.funeral-cause-i-didn-t-mean-to-put-you-on-the-spot-the-service-for-deceased-is-soon-and-we-re",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-accept.funeral-cause-then-i-m-honored-they-thought-of-me-i-ll-sit-with-the-family-and-say-what-i-can",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "Then I'm honored they thought of me. I'll sit with the family and say what I can.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-reason.funeral-cause-i-asked-because-the-family-keeps-saying-deceased-would-want-someone-like-you-wit",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-accept.funeral-cause-i-d-rather-help-another-way-tell-me-what-the-family-needs-and-i-ll-do-it",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "I'd rather help another way. Tell me what the family needs and I'll do it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-reason.funeral-cause-i-didn-t-mean-to-put-you-on-the-spot-the-service-for-deceased-is-soon-and-we-re",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.funeral-cause-several-of-them-quietly-they-said-you-d-be-steady-and-that-matters-on-a-day-like",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Several of them, quietly. They said you'd be steady, and that matters on a day like this.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.funeral-cause-who-in-the-family-wanted-me-there",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.funeral-cause-alright-i-won-t-ask-again-just-come-and-be-with-us",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. I won't ask again. Just come and be with us.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "disagree",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.funeral-cause-thank-you-that-s-more-than-enough",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's more than enough.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "accept",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-counter.funeral-cause-then-would-you-sit-with-the-family-and-say-a-few-words-to-deceased-at-the-recept",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "Then would you sit with the family and say a few words to {deceased} at the reception instead?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["deceased"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-counter.funeral-cause-what-if-you-only-read-something-so-you-don-t-have-to-find-your-own-words-for-dec",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "What if you only read something, so you don't have to find your own words for {deceased}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["deceased"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.funeral-cause-a-few-words-at-the-reception-i-can-manage-that-feels-smaller",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "A few words at the reception I can manage. That feels smaller.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-counter.funeral-cause-then-would-you-sit-with-the-family-and-say-a-few-words-to-deceased-at-the-recept",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.funeral-cause-reading-something-i-can-do-tell-me-what-the-family-wants-read",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Reading something I can do. Tell me what the family wants read.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-counter.funeral-cause-what-if-you-only-read-something-so-you-don-t-have-to-find-your-own-words-for-dec",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.funeral-cause-i-ll-sit-with-the-family-and-if-i-can-find-the-words-i-ll-say-them-quietly",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll sit with the family, and if I can find the words, I'll say them quietly.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-counter.funeral-cause-then-would-you-sit-with-the-family-and-say-a-few-words-to-deceased-at-the-recept",
+          "beat": "counter"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-counter.funeral-cause-what-if-you-only-read-something-so-you-don-t-have-to-find-your-own-words-for-dec",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.funeral-cause-i-d-rather-not-promise-either-i-don-t-want-to-fail-them-in-the-middle-of-it",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not promise either. I don't want to fail them in the middle of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-counter.funeral-cause-then-would-you-sit-with-the-family-and-say-a-few-words-to-deceased-at-the-recept",
+          "beat": "counter"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-counter.funeral-cause-what-if-you-only-read-something-so-you-don-t-have-to-find-your-own-words-for-dec",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.funeral-cause-thank-you-whatever-you-can-give-is-enough",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. Whatever you can give is enough.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "agree",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.funeral-cause-that-will-do-quietly-is-fine",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That will do. Quietly is fine.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "bargain",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.funeral-cause-alright-just-being-there-is-what-matters-most",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. Just being there is what matters most.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.funeral-cause-if-you-change-your-mind-before-the-day-tell-me-there-s-room",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "If you change your mind before the day, tell me. There's room.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.funeral-cause-maybe-you-write-a-few-lines-about-deceased-and-someone-else-reads-them-for-you",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe you write a few lines about {deceased}, and someone else reads them for you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["deceased"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.funeral-cause-that-i-could-do-someone-else-reading-would-make-it-bearable",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That I could do. Someone else reading would make it bearable.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.funeral-cause-maybe-you-write-a-few-lines-about-deceased-and-someone-else-reads-them-for-you",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.funeral-cause-who-would-read-them-it-should-be-someone-the-family-trusts",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who would read them? It should be someone the family trusts.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.funeral-cause-maybe-you-write-a-few-lines-about-deceased-and-someone-else-reads-them-for-you",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.funeral-cause-i-d-rather-not-write-anything-it-would-only-make-me-think-about-it-all-week",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not write anything. It would only make me think about it all week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.funeral-cause-maybe-you-write-a-few-lines-about-deceased-and-someone-else-reads-them-for-you",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.funeral-cause-thank-you-i-ll-find-someone-gentle-to-read-them",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'll find someone gentle to read them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "agree",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.funeral-cause-one-of-the-cousins-probably-they-speak-well-and-they-won-t-rush",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "One of the cousins, probably. They speak well and they won't rush.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.funeral-cause-who-would-read-them-it-should-be-someone-the-family-trusts",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.funeral-cause-alright-i-understand-come-as-you-are",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. I understand. Come as you are.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.funeral-cause-when-it-s-too-much-to-stand-up-it-helps-to-have-someone-sitting-beside-you-i-d-l",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "When it's too much to stand up, it helps to have someone sitting beside you. I'd like to sit beside you at {deceased}'s service.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "decline",
+          "beat": "story",
+          "requiresFacts": ["deceased"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.funeral-cause-does-having-someone-beside-you-really-help",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Does having someone beside you really help?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-story.funeral-cause-when-it-s-too-much-to-stand-up-it-helps-to-have-someone-sitting-beside-you-i-d-l",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.funeral-cause-i-think-i-d-manage-if-someone-sat-beside-me-i-hadn-t-thought-of-that",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I think I'd manage if someone sat beside me. I hadn't thought of that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-story.funeral-cause-when-it-s-too-much-to-stand-up-it-helps-to-have-someone-sitting-beside-you-i-d-l",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.funeral-cause-thank-you-for-telling-me-that-makes-it-feel-possible",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me. That makes it feel possible.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.continue-story.funeral-cause-when-it-s-too-much-to-stand-up-it-helps-to-have-someone-sitting-beside-you-i-d-l",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.funeral-cause-more-than-most-things-you-don-t-need-to-say-much-only-to-know-someone-is-there",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "More than most things. You don't need to say much, only to know someone is there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.funeral-cause-does-having-someone-beside-you-really-help",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.funeral-cause-then-we-ll-sit-together-you-don-t-have-to-decide-the-rest-today",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we'll sit together. You don't have to decide the rest today.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.funeral-cause-i-ll-save-you-a-seat-and-i-won-t-ask-for-more-than-you-can-give",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll save you a seat, and I won't ask for more than you can give.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "funeral-cause",
+          "key": "loss",
+          "after": "thank",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-reason.letter-ask-i-didn-t-ask-to-make-you-feel-guilty-i-asked-because-hometown-is-quiet-and-i-mis",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I didn't ask to make you feel guilty. I asked because {hometown} is quiet, and I miss having you in it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-reason.letter-ask-i-know-it-s-a-trip-to-hometown-i-only-wanted-you-to-know-the-door-is-open",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I know it's a trip to {hometown}. I only wanted you to know the door is open.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["hometown"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.letter-ask-is-something-wrong-that-you-re-not-telling-me",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Is something wrong that you're not telling me?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-reason.letter-ask-i-didn-t-ask-to-make-you-feel-guilty-i-asked-because-hometown-is-quiet-and-i-mis",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.letter-ask-i-know-it-still-isn-t-something-i-can-do-right-now",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I know. It still isn't something I can do right now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-reason.letter-ask-i-didn-t-ask-to-make-you-feel-guilty-i-asked-because-hometown-is-quiet-and-i-mis",
+          "beat": "reason"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-reason.letter-ask-i-know-it-s-a-trip-to-hometown-i-only-wanted-you-to-know-the-door-is-open",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-accept.letter-ask-thank-you-for-saying-it-that-way-i-ll-remember-the-door-is-open",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "Thank you for saying it that way. I'll remember the door is open.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-reason.letter-ask-i-know-it-s-a-trip-to-hometown-i-only-wanted-you-to-know-the-door-is-open",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.letter-ask-nothing-s-wrong-it-s-just-been-a-long-stretch-of-quiet-and-i-wanted-to-say-so",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Nothing's wrong. It's just been a long stretch of quiet, and I wanted to say so.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.reply-ask.letter-ask-is-something-wrong-that-you-re-not-telling-me",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.letter-ask-alright-i-ll-stop-asking-but-i-won-t-stop-thinking-of-you",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. I'll stop asking, but I won't stop thinking of you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "disagree",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.letter-ask-thank-you-that-s-all-i-wanted-really",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's all I wanted, really.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "accept",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-counter.letter-ask-then-would-you-write-more-often-even-a-few-lines-so-hometown-doesn-t-feel-so-far",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "Then would you write more often, even a few lines, so {hometown} doesn't feel so far?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-counter.letter-ask-what-about-a-call-on-a-holiday-if-a-trip-to-hometown-is-too-much",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "What about a call on a holiday, if a trip to {hometown} is too much?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.letter-ask-a-few-lines-i-can-do-i-ll-write-more-often-and-mean-it",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "A few lines I can do. I'll write more often, and mean it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-counter.letter-ask-then-would-you-write-more-often-even-a-few-lines-so-hometown-doesn-t-feel-so-far",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.letter-ask-a-holiday-call-i-can-manage-i-ll-put-it-on-the-calendar",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "A holiday call I can manage. I'll put it on the calendar.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-counter.letter-ask-what-about-a-call-on-a-holiday-if-a-trip-to-hometown-is-too-much",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.letter-ask-i-ll-write-when-i-can-but-don-t-wait-on-the-days-i-don-t",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll write when I can, but don't wait on the days I don't.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-counter.letter-ask-then-would-you-write-more-often-even-a-few-lines-so-hometown-doesn-t-feel-so-far",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.letter-ask-i-d-rather-not-promise-even-that-i-don-t-want-to-disappoint-you-again",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not promise even that. I don't want to disappoint you again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-counter.letter-ask-then-would-you-write-more-often-even-a-few-lines-so-hometown-doesn-t-feel-so-far",
+          "beat": "counter"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-counter.letter-ask-what-about-a-call-on-a-holiday-if-a-trip-to-hometown-is-too-much",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.letter-ask-thank-you-that-s-all-i-needed",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's all I needed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "agree",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.letter-ask-fair-enough-a-line-when-you-can-is-more-than-i-had",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair enough. A line when you can is more than I had.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "bargain",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.letter-ask-alright-i-won-t-hold-you-to-anything",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. I won't hold you to anything.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.letter-ask-even-a-postcard-though-something-to-say-you-re-thinking-of-home",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Even a postcard, though. Something to say you're thinking of home.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.letter-ask-maybe-i-could-come-to-you-if-the-trip-to-hometown-is-the-hard-part",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe I could come to you, if the trip to {hometown} is the hard part.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.letter-ask-you-could-come-to-me-i-d-like-that-and-i-d-find-the-time",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You could come to me. I'd like that, and I'd find the time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-suggest.letter-ask-maybe-i-could-come-to-you-if-the-trip-to-hometown-is-the-hard-part",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.letter-ask-how-would-that-work-i-d-want-to-be-a-good-host-and-not-rush-you",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How would that work? I'd want to be a good host and not rush you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-suggest.letter-ask-maybe-i-could-come-to-you-if-the-trip-to-hometown-is-the-hard-part",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.letter-ask-i-d-rather-leave-it-for-now-i-m-not-ready-for-anyone-to-see-how-i-m-living",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather leave it for now. I'm not ready for anyone to see how I'm living.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-suggest.letter-ask-maybe-i-could-come-to-you-if-the-trip-to-hometown-is-the-hard-part",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.letter-ask-thank-you-i-ll-look-at-the-days-and-tell-you-what-i-can-do",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'll look at the days and tell you what I can do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "agree",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.letter-ask-a-weekend-no-fuss-i-d-stay-out-of-your-way-and-we-d-just-talk",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A weekend, no fuss. I'd stay out of your way and we'd just talk.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.reply-ask.letter-ask-how-would-that-work-i-d-want-to-be-a-good-host-and-not-rush-you",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.letter-ask-alright-whenever-you-re-ready-i-ll-wait",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. Whenever you're ready. I'll wait.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.letter-ask-a-letter-like-this-can-sit-on-a-table-for-weeks-i-d-rather-you-answered-slowly-t",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "A letter like this can sit on a table for weeks. I'd rather you answered slowly than let {hometown} go quiet again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.letter-ask-what-would-you-want-me-to-say-first",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would you want me to say first?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-story.letter-ask-a-letter-like-this-can-sit-on-a-table-for-weeks-i-d-rather-you-answered-slowly-t",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.letter-ask-i-ve-been-thinking-about-whether-to-answer-at-all-your-telling-me-this-helps",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I've been thinking about whether to answer at all. Your telling me this helps.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-story.letter-ask-a-letter-like-this-can-sit-on-a-table-for-weeks-i-d-rather-you-answered-slowly-t",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.letter-ask-thank-you-for-being-honest-about-it-it-means-more-than-the-letter-did",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for being honest about it. It means more than the letter did.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-story.letter-ask-a-letter-like-this-can-sit-on-a-table-for-weeks-i-d-rather-you-answered-slowly-t",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.letter-ask-just-that-you-got-it-that-would-be-enough",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Just that you got it. That would be enough.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.reply-ask.letter-ask-what-would-you-want-me-to-say-first",
+          "beat": "story"
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.letter-ask-then-i-m-glad-i-told-you-you-can-answer-in-your-own-time",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then I'm glad I told you. You can answer in your own time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.letter-ask-i-ll-be-here-whenever-you-re-ready-to-write-and-i-won-t-push",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll be here whenever you're ready to write, and I won't push.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "thank",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
     }
   ]
 }
