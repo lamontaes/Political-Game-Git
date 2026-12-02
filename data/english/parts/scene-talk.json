@@ -97695,7 +97695,7 @@
       "key": "scene-talk.continue-condition.there-s-a-condition-we-need-you-at-the-party-party-s-table-this-week-with-the-pe",
       "move": "continue-condition",
       "kind": "spoken",
-      "text": "There's a condition. We need you at the {party} Party's table this week, with the people who'll be working your race for {office}. Is that all right?",
+      "text": "There's a condition. We need you at the {party} Party's table this week, with the people who'll be working your race for {office}. Is that alright?",
       "uses": [
         {
           "subject": "scene",
@@ -98423,7 +98423,7 @@
       "key": "scene-talk.follow-accept.then-i-understand-i-ll-tell-the-party-party-you-re-still-in-for-office-and-we-ll",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Then I understand. I'll tell the {party} Party you're still in for {office}, and we'll sort out the terms later.",
+      "text": "Then I understand. I'll tell the {party} Party you're still in for {office}, and we'll settle the terms later.",
       "uses": [
         {
           "subject": "scene",
@@ -99871,10 +99871,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.all-right-the-offer-stands-if-you-change-your-mind-about-office",
+      "key": "scene-talk.follow-accept.alright-the-offer-stands-if-you-change-your-mind-about-office",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "All right. The offer stands if you change your mind about {office}.",
+      "text": "Alright. The offer stands if you change your mind about {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -101188,10 +101188,10 @@
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
     {
-      "key": "scene-talk.reply-agree.all-right-a-committee-seat-with-the-party-party-is-something-i-can-manage",
+      "key": "scene-talk.reply-agree.alright-a-committee-seat-with-the-party-party-is-something-i-can-manage",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "All right. A committee seat with the {party} Party is something I can manage.",
+      "text": "Alright. A committee seat with the {party} Party is something I can manage.",
       "uses": [
         {
           "subject": "scene",
@@ -101465,7 +101465,7 @@
           "beat": "counter",
           "onlyWhen": ["office", "place"],
           "requiresFacts": ["party"],
-          "after": "scene-talk.reply-agree.all-right-a-committee-seat-with-the-party-party-is-something-i-can-manage"
+          "after": "scene-talk.reply-agree.alright-a-committee-seat-with-the-party-party-is-something-i-can-manage"
         }
       ],
       "origin": "authored",
@@ -101503,7 +101503,7 @@
           "beat": "counter",
           "onlyWhen": ["office", "place"],
           "requiresFacts": ["party"],
-          "after": "scene-talk.reply-agree.all-right-a-committee-seat-with-the-party-party-is-something-i-can-manage"
+          "after": "scene-talk.reply-agree.alright-a-committee-seat-with-the-party-party-is-something-i-can-manage"
         }
       ],
       "origin": "authored",
@@ -102135,10 +102135,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.all-right-i-ll-make-the-calls-for-office-myself",
+      "key": "scene-talk.follow-accept.alright-i-ll-make-the-calls-for-office-myself",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "All right. I'll make the calls for {office} myself.",
+      "text": "Alright. I'll make the calls for {office} myself.",
       "uses": [
         {
           "subject": "scene",
