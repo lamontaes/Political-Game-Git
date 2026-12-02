@@ -151,7 +151,9 @@ function withoutTails(
     for (const tail of fact?.tails ?? [])
       out = out.replace(
         new RegExp(
-          `\\s+(?:${tail.after.join("|")})\\s+(?:the\\s+)?\\{\\{${key}\\}\\}(?=\\s*(?:[.!?,;:)"\u201d]|$))`,
+          // A line that already says what the row says before the phrase
+          // ("right here in {{place}}") says it once.
+          `\\s+${tail.say ? `(?:${tail.say}\\s+)?` : ""}(?:${tail.after.join("|")})\\s+(?:the\\s+)?\\{\\{${key}\\}\\}(?=\\s*(?:[.!?,;:)"\u201d]|$))`,
           "gi",
         ),
         tail.say ? ` ${tail.say}` : "",

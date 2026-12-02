@@ -272,7 +272,7 @@
     }
   },
   "slotAgain": {
-    "about": "Once a line in a scene has said an office or a seat in full, every later line of that scene says it short (the CTO, Dec 2, on Story Home's grade of the clerk's lines: \"county commissioner in District 1\" three times in four lines; the owner, Nov 12: \"saying the full name every time. There needs to be pronouns and titles\"). By the slot the line fills; words only, the scene composer reads them (src/director/scene-talk.ts). The town said once is \"the town\" after (the CTO, Dec 2, 04:22), and the opponent their surname (\"{surname}\": the last word of the name the record gives, without what they are). A payment said once is \"it\" after (Story Home, Dec 2: the missed payment named in every line of a quarrel). The nation's name said its budget's worth of times in an address is \"the country\" after (the outline planner, for the slots outlines.json shortWhenSpent names). Said again, an office is said the way people say it, by the first of `officeWords` its words hold (\"the council seat\", \"the mayor's job\"), else \"the race\"; a place keeps its name (the CTO, Dec 2, 11:10: \"a place said again is 'here' or the town's name, never 'the town'\"). A slot said again at the end of a phrase (`tails`: the words before it, then the sentence's mark) drops the phrase, or says what the row gives (\"in Millbrook.\" is \"here.\"): the CTO, Dec 2, 11:10, \"a slot said again in a tail phrase drops the phrase\" (\"It's still a no to Tumalo Register on the seat\").",
+    "about": "Once a line in a scene has said an office or a seat in full, every later line of that scene says it short (the CTO, Dec 2, on Story Home's grade of the clerk's lines: \"county commissioner in District 1\" three times in four lines; the owner, Nov 12: \"saying the full name every time. There needs to be pronouns and titles\"). By the slot the line fills; words only, the scene composer reads them (src/director/scene-talk.ts). The town said once is \"the town\" after (the CTO, Dec 2, 04:22), and the opponent their surname (\"{surname}\": the last word of the name the record gives, without what they are). A payment said once is \"it\" after (Story Home, Dec 2: the missed payment named in every line of a quarrel). The nation's name said its budget's worth of times in an address is \"the country\" after (the outline planner, for the slots outlines.json shortWhenSpent names). Said again, an office is said the way people say it, by the seat words' `again` rows (seat-words.json, `seatAgain`: \"the council seat\", \"the mayor's job\"), else \"the race\"; a place keeps its name (the CTO, Dec 2, 11:10: \"a place said again is 'here' or the town's name, never 'the town'\"). A slot said again at the end of a phrase (`tails`: the words before it, then the sentence's mark) drops the phrase, or says what the row gives (\"in Millbrook.\" is \"here.\"): the CTO, Dec 2, 11:10, \"a slot said again in a tail phrase drops the phrase\" (\"It's still a no to Tumalo Register on the seat\").",
     "office": "the race",
     "seat": "the race",
     "nation": "the country",
@@ -301,98 +301,16 @@
     "place": "{same}",
     "opponent": "{surname}",
     "payment": "it",
-    "officeWords": [
-      {
-        "has": "lieutenant governor",
-        "said": "the lieutenant governor's job"
-      },
-      {
-        "has": "governor",
-        "said": "the governor's job"
-      },
-      {
-        "has": "council",
-        "said": "the council seat"
-      },
-      {
-        "has": "alder",
-        "said": "the council seat"
-      },
-      {
-        "has": "commission",
-        "said": "the commission seat"
-      },
-      {
-        "has": "supervisor",
-        "said": "the board seat"
-      },
-      {
-        "has": "trustee",
-        "said": "the board seat"
-      },
-      {
-        "has": "select",
-        "said": "the board seat"
-      },
-      {
-        "has": "board",
-        "said": "the board seat"
-      },
-      {
-        "has": "mayor",
-        "said": "the mayor's job"
-      },
-      {
-        "has": "clerk",
-        "said": "the clerk's job"
-      },
-      {
-        "has": "treasurer",
-        "said": "the treasurer's job"
-      },
-      {
-        "has": "sheriff",
-        "said": "the sheriff's job"
-      },
-      {
-        "has": "assessor",
-        "said": "the assessor's job"
-      },
-      {
-        "has": "senat",
-        "said": "the Senate seat"
-      },
-      {
-        "has": "assembly",
-        "said": "the Assembly seat"
-      },
-      {
-        "has": "house",
-        "said": "the House seat"
-      },
-      {
-        "has": "representative",
-        "said": "the House seat"
-      },
-      {
-        "has": "delegate",
-        "said": "the delegate's seat"
-      },
-      {
-        "has": "legislat",
-        "said": "the seat in the legislature"
-      }
-    ],
     "tails": {
       "office": [
         {
-          "after": ["on", "for", "about", "over"],
+          "after": ["on", "for", "over"],
           "say": ""
         }
       ],
       "seat": [
         {
-          "after": ["on", "for", "about", "over"],
+          "after": ["on", "for", "over"],
           "say": ""
         }
       ],

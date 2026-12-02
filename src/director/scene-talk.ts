@@ -28,6 +28,7 @@ import { traitLean } from "../core2/choice";
 import { decisionKinds } from "../core2/trait-decision-table";
 import { P } from "../core2/parameters";
 import { stableHash } from "../core2/kernel/ids";
+import { seatAgain } from "../english/journal-words";
 import type { CoreState, PersonId } from "../core2/types";
 import arcsFile from "./data/purpose-arcs.json" with { type: "json" };
 import { variantArc, variantFamilies } from "./arc-variant";
@@ -3651,11 +3652,6 @@ const SLOT_AGAIN = Object.fromEntries(
 );
 /** A slot's short form that keeps the slot's own words ("{same}": a place keeps its name). */
 const SAME = "{same}";
-/** An office said again, by the first of these its words hold ("the council seat"). */
-const OFFICE_WORDS = (SLOT_AGAIN_ROW.officeWords ?? []) as readonly {
-  readonly has: string;
-  readonly said: string;
-}[];
 /** The phrases a slot said again drops, or says otherwise, where they end a sentence. */
 const TAILS = (SLOT_AGAIN_ROW.tails ?? {}) as Readonly<
   Record<
@@ -3721,12 +3717,11 @@ export function shortAfterSaid(
     // A person's short form is their surname: the last word of their name,
     // without the appositive that says what they are.
     const name = fact.bare ?? fact.text.split(",").at(zero)!.trim();
-    const lower = fact.text.toLowerCase();
     const short =
       again === SAME
         ? fact.text
         : OFFICE_SLOTS.has(slot)
-          ? (OFFICE_WORDS.find((row) => lower.includes(row.has))?.said ?? again)
+          ? (seatAgain(fact.text) ?? again)
           : again.replace("{surname}", name.split(/\s+/).at(-one)!);
     const tails = TAILS[slot];
     if (fact.text === short && !tails) continue;
