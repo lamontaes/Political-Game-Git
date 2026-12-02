@@ -207,6 +207,18 @@ function partiesOf(members: readonly { party: string | null }[]) {
 }
 
 /**
+ * A federal chamber is the nation's one body: its floor writes each roll and
+ * holds each bill under the nation's own id for it (`federal:us-house`), not
+ * under the state seat's office row a page draws it from. The data link is the
+ * body row's chamber id; a local or state body has none.
+ */
+function nationChamberOf(api: Api, officeId: string): string | undefined {
+  return bodyRow(
+    (officeById(api, officeId) as { kind?: string } | undefined)?.kind ?? "",
+  )?.chamberId;
+}
+
+/**
  * A body's latest recorded roll calls, newest first. This term's come from
  * the floor, with the count the legislature's own roll call made (the
  * members' record rows hold each member's side of each section, not the
@@ -216,13 +228,7 @@ function partiesOf(members: readonly { party: string | null }[]) {
 export function recentVotesOf(api: Api, officeId: string) {
   if (!api.state.modules.has(RECORD_MODULE_ID)) return [];
   const core = api.state as CoreState;
-  // A federal chamber is the nation's one body: its floor writes each roll
-  // under the nation's own id for it (`federal:us-house`), not under the
-  // state seat's office row this page draws it from, so a vote taken in play
-  // is asked for by both ids (the Bills tab already reads the nation's).
-  const nationId = bodyRow(
-    (officeById(api, officeId) as { kind?: string } | undefined)?.kind ?? "",
-  )?.chamberId;
+  const nationId = nationChamberOf(api, officeId);
   const bodies = new Set(nationId ? [officeId, nationId] : [officeId]);
   // The body's votes, as the one history reader tells them: those before day
   // one, then those in play, each in the order the record keeps them (a read
@@ -340,9 +346,12 @@ function comingUpFor(
   }[] = [];
   const meeting = office.seats > 1 ? upcomingMeeting(api, office.id) : null;
   if (meeting) items.push({ date: meeting.date, kind: "meeting", title: null });
+  // A federal bill waits for the floor under the nation's chamber id.
+  const nationId = nationChamberOf(api, office.id);
+  const bodyIds = new Set(nationId ? [office.id, nationId] : [office.id]);
   if (api.state.modules.has(LEGISLATURE_MODULE_ID))
     for (const bill of allBills(api) as unknown as BillRow[]) {
-      if (bill.bodyOfficeId !== office.id || bill.status !== "drafted")
+      if (!bodyIds.has(bill.bodyOfficeId) || bill.status !== "drafted")
         continue;
       const date = floorDateOf(api, bill.id) ?? meeting?.date ?? null;
       if (!date) continue;
