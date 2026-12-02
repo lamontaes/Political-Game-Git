@@ -56,3 +56,49 @@ it("reads only a person's own act kinds when it looks for their act on a story",
       "vote-recorded",
     ]);
 });
+
+it("reads each person's acts once for the stories one talk walks, and finds the same act", async () => {
+  const { storyTie } = await import("../../../src/director/subject-tie");
+  const core = createLifeCore(piecesInput());
+  const actor = "actor" as PersonId;
+  // One recorded vote of the actor's on a bill the third story covers.
+  const voteId = "log:vote-1";
+  core.durableLog.set(
+    voteId as never,
+    {
+      id: voteId,
+      kind: "office.voted",
+      date: core.date,
+      personIds: [actor],
+      facts: { billId: "bill:3" },
+    } as never,
+  );
+  core.logByPerson.set(actor, new Set([voteId]));
+  core.logByKind.set("office.voted" as never, new Set([voteId]));
+  const stories = [1, 2, 3, 4].map(
+    (n) =>
+      ({
+        id: `story:${n}`,
+        topic: `question.${n}`,
+        facts: { billId: `bill:${n}` },
+      }) as unknown as Story,
+  );
+  const played = () =>
+    asked.filter((read) => (read.ask.from as string | undefined) === "played")
+      .length;
+  const alone = stories.map((story) => storyTie(core, story, actor, actor));
+  const readsAlone = played();
+  asked.length = 0;
+  const memo = new Map();
+  const kept = stories.map((story) =>
+    storyTie(core, story, actor, actor, memo),
+  );
+  expect(kept).toEqual(alone);
+  // The story that covers the actor's vote is the one tied by it.
+  expect(kept[2]).toEqual({ kind: "stand", recordIds: ["story:3", voteId] });
+  expect(kept.filter((tie) => tie === null).length).toBe(3);
+  // Four stories read the actor's acts for the speaker and the hearer each
+  // without a memo, and once with one.
+  expect(readsAlone).toBeGreaterThan(played());
+  expect(played()).toBe(1);
+});
