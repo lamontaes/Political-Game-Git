@@ -7,6 +7,7 @@
  *
  *   node --import tsx scripts/story/export-playable.ts --from <dir of saved road lives>
  *        [--out docs/story/playable/scenes.json] [--branches a,b] [--prs <file>]
+ *        [--forced-from <dir of lives played with --force>]
  *
  * The lives come from the read loop (`npm run words:composed -- --road --save
  * <dir>`), so the scenes are the ones the engine played, in the worlds it
@@ -196,6 +197,23 @@ function main() {
         JSON.parse(readFileSync(path.join(from, name), "utf8")) as PlayedLife,
     )
     .filter((life) => life.road);
+  // Lives played with the force pass (`--force`): only the scenes it forced,
+  // since their road repeats a plain life's world and its scenes.
+  const forcedFrom = options["forced-from"];
+  if (forcedFrom && existsSync(forcedFrom))
+    for (const name of readdirSync(forcedFrom).filter((file) =>
+      file.endsWith(".json"),
+    )) {
+      const life = JSON.parse(
+        readFileSync(path.join(forcedFrom, name), "utf8"),
+      ) as PlayedLife;
+      if (!life.road) continue;
+      lives.push({
+        ...life,
+        scenes: (life.scenes ?? []).filter((scene) => scene.forced),
+        texts: [],
+      } as PlayedLife);
+    }
   const scenes: Json[] = [];
   const speeches: Json[] = [];
   const wrong: string[] = [];
