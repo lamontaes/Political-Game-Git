@@ -91928,10 +91928,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.i-was-afraid-you-d-say-it-was-every-time-i-look-at-the-account-i-do-the-math-on",
+      "key": "scene-talk.reply-tell.every-time-i-look-at-the-account-for-the-given-i-do-the-math-on-margin-again",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I was afraid you'd say it was. Every time I look at the account, I do the math on {margin} again.",
+      "text": "Every time I look at the account for the {given}, I do the math on {margin} again.",
       "uses": [
         {
           "subject": "scene",
@@ -91941,7 +91941,7 @@
           "purpose": "family-loss",
           "key": "loss",
           "after": "scene-talk.follow-comfort.it-was-money-we-could-spare-for-something-we-believed-in-losing-by-margin-doesn",
-          "requiresFacts": ["margin"]
+          "requiresFacts": ["given", "margin"]
         }
       ],
       "bearing": "hurt",
