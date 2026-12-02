@@ -439,6 +439,12 @@ describe("the political asks: a bribe in the press and a party that asks you to 
             // the record names, and the adviser is checked against that ask.
             const ask = core.durableLog.get(moment.causeId)!;
             expect(ask?.kind, here).toBe("party-asked");
+            // The scene says which cause called it, so a line can be the
+            // party's mentor's and not a work mentor's.
+            expect(
+              scene.facts.some((row) => row.key === "cause-party-asked"),
+              here,
+            ).toBe(true);
             expect(ask.personIds[P.zero], here).toBe(asked!.meId);
             // The adviser is the officeholder the party's mentors record names.
             expect(partyMentor(core, ask), here).toEqual([scene.askerId]);

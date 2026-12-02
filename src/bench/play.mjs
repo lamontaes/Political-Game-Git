@@ -2,6 +2,7 @@
 // The game screen on the new core: one scene, the player card, the menus.
 // Words on screen are record data, engine text and control names only.
 import { makeButton, buttonRow } from "./ui/button.mjs";
+import { giveReason } from "./ui/hover-reason.mjs";
 import { face as drawFace } from "./ui/face.mjs";
 import {
   talkLine,
@@ -462,7 +463,15 @@ function drawTalkStrip() {
       !talkApart && cell.dataset.person === (talkPersonId ?? "-"),
     );
   const onBox = [...speaker, ...speaking];
-  if (!onBox.length) return $("talk-strip").replaceChildren();
+  if (!onBox.length) {
+    delete $("talk-strip").dataset.who;
+    return $("talk-strip").replaceChildren();
+  }
+  // The same speaker stays where they stand: the strip is drawn again only when who is on the
+  // box changes, so the bust does not fade in again at every line (Dec 1 sitting, P53).
+  const who = `${talkPersonId ?? ""}|${onBox.map((p) => p.personId).join(",")}|${JSON.stringify(speaker[0]?.face ?? "")}`;
+  if ($("talk-strip").dataset.who === who && $("talk-strip").firstChild) return;
+  $("talk-strip").dataset.who = who;
   const node = bustStrip({
     people: onBox,
     speakingId: talkPersonId,
@@ -853,6 +862,9 @@ function renderPacket(value) {
   packet = value ?? packet;
   const open = packet?.kind === "stop";
   $("hour").disabled = $("day").disabled = $("week").disabled = busy || open;
+  // A stop in the way says so on hover; a press still running is over in a moment and says nothing.
+  for (const id of ["hour", "day", "week"])
+    giveReason($(id), open ? (controls.time?.stopped ?? "") : "");
   // A press while a press is still running does nothing (`act` takes one at a time), so
   // the button says so instead of looking pressable and ignoring the click.
   $("continue").disabled = busy;
@@ -1837,6 +1849,7 @@ function replies(choices, onPick) {
 mountTalkKeys(() => $("game").classList.contains("sheet-open"));
 function setScales({ available, on }) {
   $("talk-lie").disabled = !available;
+  giveReason($("talk-lie"), available ? "" : (controls.talkBox?.noLie ?? ""));
   $("talk-lie").classList.toggle("on", Boolean(available && on));
 }
 function renderTalk(value) {
@@ -4756,32 +4769,54 @@ const sheets = {
         })),
         labels.nothingComing,
       );
-    const voteList = (votes) =>
+    // A body's recent votes beside what is coming up: the newest rows that fit the room left, whole.
+    // The rest are not drawn: no scrolling box and no arrows (owner, Nov 8 and Dec 1).
+    const fitVotes = (allowance, list) => {
+      if (!allowance) return list;
+      const trim = (tries = 0) => {
+        // A list built before its screen is on the page waits for its place.
+        if (!list.isConnected) {
+          if (tries < 60) window.requestAnimationFrame(() => trim(tries + 1));
+          return;
+        }
+        while (
+          list.children.length > 1 &&
+          list.getBoundingClientRect().height > allowance
+        )
+          list.lastElementChild.remove();
+      };
+      window.requestAnimationFrame(() => trim());
+      return list;
+    };
+    const voteList = (votes, allowance = 0) =>
       votes.length
         ? [
-            voteRows(
-              votes.map((v) => ({
-                title: v.title,
-                result: `${v.repealed ? labels.repealed : v.passed ? labels.passed : labels.failed} · ${fill(labels.yesCount, { n: v.yes })}, ${fill(labels.noCount, { n: v.no })}`,
-                when: short(v.date),
-                // Another state's change: its roll call (play-states-screen-opens-any-state).
-                ...(v.rollCall
-                  ? {
-                      onOpen: () => showRollCall(v.lawId),
-                    }
-                  : {}),
-                ...(v.openable
-                  ? {
-                      onOpen: () =>
-                        openBillPaper(
-                          v.billId,
-                          (...nodes) =>
-                            $("sheet-body").replaceChildren(...nodes),
-                          () => openSheet("government"),
-                        ),
-                    }
-                  : {}),
-              })),
+            fitVotes(
+              allowance,
+              voteRows(
+                votes.map((v) => ({
+                  title: v.title,
+                  result: `${v.repealed ? labels.repealed : v.passed ? labels.passed : labels.failed} · ${fill(labels.yesCount, { n: v.yes })}, ${fill(labels.noCount, { n: v.no })}`,
+                  when: short(v.date),
+                  // Another state's change: its roll call (play-states-screen-opens-any-state).
+                  ...(v.rollCall
+                    ? {
+                        onOpen: () => showRollCall(v.lawId),
+                      }
+                    : {}),
+                  ...(v.openable
+                    ? {
+                        onOpen: () =>
+                          openBillPaper(
+                            v.billId,
+                            (...nodes) =>
+                              $("sheet-body").replaceChildren(...nodes),
+                            () => openSheet("government"),
+                          ),
+                      }
+                    : {}),
+                })),
+              ),
             ),
           ]
         : [dateList([], labels.noVotes)];
@@ -4878,7 +4913,18 @@ const sheets = {
               stripSection(
                 3,
                 labels.recentVotes,
-                ...voteList(body.recentVotes),
+                ...voteList(
+                  body.recentVotes,
+                  // The panel's height less what stands above, the heading, what is coming up (an empty
+                  // list still says so) and the chief executive's card where the level has one.
+                  Math.max(
+                    100,
+                    viewHeight() -
+                      454 -
+                      26 * Math.max(1, body.comingUp.length) -
+                      (chief?.members[0] ? 230 : 0),
+                  ),
+                ),
               ),
               stripSection(4, labels.comingUp, comingList(body.comingUp)),
               ...(chief?.members[0]
@@ -5365,7 +5411,12 @@ const sheets = {
           setBy(d.level),
           [
             d.repeal ? w.repealed : lawText(law, d.value, d.unit),
-            fill(w.from, { date: dateWords(d.effectiveDate) }),
+            // The law in force already says its start date under "In force": said once.
+            ...(!d.replacedOn &&
+            law.levels.find((l) => l.level === d.level)?.row?.effectiveDate ===
+              d.effectiveDate
+              ? []
+              : [fill(w.from, { date: dateWords(d.effectiveDate) })]),
             ...(d.replacedOn
               ? [fill(w.until, { date: dateWords(d.replacedOn) })]
               : []),
@@ -5420,14 +5471,21 @@ const sheets = {
     // One law's page: what is in force at each level and since when, the statute, the
     // measure that enacted it, what is coming, what changed, what it did and how members voted.
     const lawPage = async (law) => {
-      const inForce = law.levels
-        .filter((l) => l.row)
-        .flatMap((l) => [
+      // Levels that began the same day say it once, after the last of them; otherwise each says its own.
+      const held = law.levels.filter((l) => l.row);
+      const oneDay =
+        held.length > 1 &&
+        new Set(held.map((l) => l.row.effectiveDate)).size === 1 &&
+        held[0].row.effectiveDate;
+      const inForce = [
+        ...held.flatMap((l) => [
           row(setBy(l.level), lawText(law, l.row.value, l.row.unit)),
-          ...(l.row.effectiveDate
+          ...(l.row.effectiveDate && !oneDay
             ? [row(labels.since, dateWords(l.row.effectiveDate))]
             : []),
-        ]);
+        ]),
+        ...(oneDay ? [row(labels.since, dateWords(oneDay))] : []),
+      ];
       const statutes = law.levels
         .filter((l) => l.row?.terms?.cite)
         .map((l) => row(labels.statute, l.row.terms.cite));
@@ -5460,21 +5518,44 @@ const sheets = {
           `${lawText(law, pending.value, pending.unit)} · ${dateWords(pending.effectiveDate)}`,
         ),
       );
-      // A change names the measure that made it by its paper's title, never its id.
-      const changed = await Promise.all(
+      // A change names the measure that made it by its paper's title, never its id, and what it set
+      // at which level; changes on one day are one row, so a date is said once.
+      const changeParts = await Promise.all(
         [...changes.took, ...changes.ahead]
-          .filter((c) => c.series === law.series)
+          // A law that took effect at the value it already had changed nothing, and the law in
+          // force already says when it began under "In force".
+          .filter(
+            (c) =>
+              c.series === law.series &&
+              !(c.was != null && c.was === c.value) &&
+              !law.levels.some(
+                (l) => l.level === c.level && l.row?.effectiveDate === c.date,
+              ),
+          )
           .map(async (change) => {
             const paper = change.measure
               ? await api(
                   `/api/bill?billId=${encodeURIComponent(change.measure)}`,
                 ).catch(() => null)
               : null;
-            return row(
-              dateWords(change.date),
-              [paper?.title, change.what].filter(Boolean).join(" · "),
-            );
+            return {
+              date: change.date,
+              text: [
+                paper?.title,
+                `${setBy(change.level)} ${lawText(law, Number(change.value), change.unit)}`,
+              ]
+                .filter(Boolean)
+                .join(" · "),
+            };
           }),
+      );
+      const byDate = new Map();
+      for (const part of changeParts)
+        byDate.set(part.date, [
+          ...new Set([...(byDate.get(part.date) ?? []), part.text]),
+        ]);
+      const changed = [...byDate].map(([date, texts]) =>
+        row(dateWords(date), texts.join(" · ")),
       );
       const did = await didSection(law);
       const votes = (law.votes ?? []).map((vote) =>
@@ -6284,6 +6365,7 @@ async function openCreator() {
   if (!birthday) drawBirthday();
   if (!birthday.get().year) await defaultBirthday();
   attachLocks();
+  markLookButtons();
   frontPanel("cr-screen");
 }
 $("new-life").addEventListener("click", () => frontPanel("front-new"));
@@ -6449,9 +6531,21 @@ function showLook(view) {
     ...view.rows.filter((r) => r.tab === tab).map(row),
   );
   fitPortrait(view, tab);
+  markLookButtons();
+}
+/** Reset and Undo are pressable only once there is a change to undo; disabled, each says why on hover. */
+function markLookButtons() {
   $("cr-reset").disabled =
     JSON.stringify(setup.recipe) === JSON.stringify(setup.initial);
+  giveReason(
+    $("cr-reset"),
+    $("cr-reset").disabled ? (controls.creator?.nothingToReset ?? "") : "",
+  );
   $("cr-undo").disabled = setup.previous.length === 0;
+  giveReason(
+    $("cr-undo"),
+    $("cr-undo").disabled ? (controls.creator?.nothingToUndo ?? "") : "",
+  );
 }
 const lookQuery = (extra) =>
   new URLSearchParams({

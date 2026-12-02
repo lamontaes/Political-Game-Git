@@ -354,6 +354,10 @@ function play(
     written.length,
     `the event wrote the engine's cause rows (${written[0]}), interview ${interviewId}: ${where}`,
   ).toBe(held.reached);
+  // Nobody comes when no one reachable in town has a reason to give the candidate an evening (no
+  // dice: `whoComes` reads warmth, agreement, party and standing). That is a world's answer, so the
+  // place is passed over by name and another is drawn, not a failure of the event.
+  if (held.reached === 0) return { result: "held, nobody came", answered };
   expect(
     written.length,
     `cause rows written by the event: ${where}`,
