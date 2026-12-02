@@ -30,6 +30,7 @@ import type { GroundedEnglishFact } from "../english/grounded-english";
 import {
   DISASTER_WORDS,
   tell,
+  withoutPointFacts,
   type TellingInput,
   type ToldSentence,
 } from "../english/outline-planner";
@@ -196,11 +197,16 @@ function otherSide(facts: Facts): Facts {
   return { "other-side": fact(other, about.sourceRecordIds) };
 }
 
-/** The stand facts of the plan's second point, where it has one: said in the address's second section. */
-function secondPoint(
+/**
+ * The stand facts of one of the plan's further points (`at` from 1, the
+ * second), where it has one: said in the address's `second` and `third`
+ * sections (data/english/outlines.json `point`).
+ */
+function pointAt(
   plan: SpeechPlan,
+  at: number,
 ): { facts: Facts; question: string } | null {
-  const point = plan.points[P.one];
+  const point = plan.points[at];
   const block = point
     ? plan.blocks.find((row) => row.key === `point-${point.question}`)
     : undefined;
@@ -223,6 +229,7 @@ function asOpening(
   const onStand =
     (row.section === "theme" ||
       row.section === "second" ||
+      row.section === "third" ||
       row.facts.includes("about")) &&
     about &&
     to &&
@@ -241,10 +248,13 @@ function asOpening(
         ? [...new Set([...row.sourceRecordIds, `question:${question}`])]
         : row.sourceRecordIds,
     facts: row.facts,
-    pieces: [row.piece],
+    pieces: row.pieces,
     values: {
       ...Object.fromEntries(
-        row.facts.map((key) => [key, facts[key]?.text ?? ""]),
+        row.facts.map((key) => [
+          key,
+          row.said?.[key] ?? facts[key]?.text ?? "",
+        ]),
       ),
       ...(onStand ? { about: about.text, to: to.text } : {}),
     },
@@ -269,6 +279,7 @@ export interface AddressTelling {
   readonly plan: SpeechPlan;
   readonly facts: Facts;
   readonly second: { facts: Facts; question: string } | null;
+  readonly third: { facts: Facts; question: string } | null;
 }
 
 /**
@@ -286,7 +297,8 @@ export function tellingOfPlan(
 ): AddressTelling {
   const { person, official } = speaker;
   const facts = addressFacts(core, kind, speaker, plan, occasionId);
-  const second = secondPoint(plan);
+  const second = pointAt(plan, P.one);
+  const third = second ? pointAt(plan, P.two) : null;
   return {
     input: {
       kind,
@@ -299,11 +311,14 @@ export function tellingOfPlan(
       ],
       knower: person.id as EntityId,
       traits: person.traits,
-      ...(second ? { points: [second.facts] } : {}),
+      ...(second
+        ? { points: [second.facts, ...(third ? [third.facts] : [])] }
+        : {}),
     },
     plan,
     facts,
     second,
+    third,
   };
 }
 
@@ -330,14 +345,26 @@ export function addressTelling(
 export function toldSentences(
   telling: AddressTelling,
 ): OpeningSentence[] | null {
-  const { input, plan, facts, second } = telling;
+  const { input, plan, facts, second, third } = telling;
   const told = tell(input);
   if (!told) return null;
-  return told.sentences.map((row) =>
-    row.section === "second" && second
-      ? asOpening(row, { ...facts, ...second.facts }, second.question)
-      : asOpening(row, facts, plan.points[P.zero]?.question ?? null),
-  );
+  return told.sentences.map((row) => {
+    const point =
+      row.section === "second"
+        ? second
+        : row.section === "third"
+          ? third
+          : null;
+    // A further point's stand is its own: the first point's facts are left
+    // out before its own are laid over them, as the planner tells it.
+    return point
+      ? asOpening(
+          row,
+          { ...(withoutPointFacts(facts) as Facts), ...point.facts },
+          point.question,
+        )
+      : asOpening(row, facts, plan.points[P.zero]?.question ?? null);
+  });
 }
 
 /**
