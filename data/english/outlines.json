@@ -5,7 +5,7 @@
   "kinds": {
     "inaugural": {
       "surface": "dialogue",
-      "bridges": ["theme", "second"],
+      "bridges": ["theme", "second", "third"],
       "budgets": {
         "*": 3,
         "theme-name": 1,
@@ -45,6 +45,11 @@
           ]
         },
         {
+          "name": "history",
+          "camera": "country",
+          "shapes": ["history-told"]
+        },
+        {
           "name": "theme",
           "when": ["about"],
           "camera": "country",
@@ -56,7 +61,20 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
         },
         {
           "name": "second",
@@ -71,7 +89,68 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
+        },
+        {
+          "name": "third",
+          "point": 2,
+          "when": ["about"],
+          "camera": "country",
+          "shapes": [
+            "anchor-then-stand",
+            "contrast-stand-reason",
+            "creed-then-pledge",
+            "today-then-stand",
+            "contrast-then-stand",
+            "question-then-answer",
+            "stand-with-reason"
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
+        },
+        {
+          "name": "creed",
+          "camera": "country",
+          "shapes": ["creed-told"]
+        },
+        {
+          "name": "people",
+          "camera": "families",
+          "shapes": ["people-told"]
+        },
+        {
+          "name": "hope",
+          "camera": "country",
+          "shapes": ["hope-told"]
+        },
+        {
+          "name": "families",
+          "camera": "families",
+          "shapes": ["families-told"]
         },
         {
           "name": "call",
@@ -107,7 +186,7 @@
       ],
       "orders": [
         {
-          "sections": ["story", "theme", "second", "call"],
+          "sections": ["story", "theme", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-sincere",
             "personality-v1:facet-duty-bound",
@@ -116,7 +195,7 @@
           ]
         },
         {
-          "sections": ["call", "story", "theme", "second"],
+          "sections": ["call", "story", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-mediating",
             "personality-v1:facet-forgiving",
@@ -125,7 +204,7 @@
           ]
         },
         {
-          "sections": ["theme", "second", "story", "call"],
+          "sections": ["theme", "second", "third", "story", "call"],
           "pull": [
             "personality-v1:facet-assertive",
             "personality-v1:facet-ambitious",
@@ -134,7 +213,7 @@
           ]
         },
         {
-          "sections": ["story", "call", "theme", "second"],
+          "sections": ["story", "call", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-blunt",
             "personality-v1:facet-practical",
@@ -143,7 +222,7 @@
           ]
         },
         {
-          "sections": ["theme", "story", "second", "call"],
+          "sections": ["theme", "story", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-nostalgic",
             "personality-v1:facet-sensitive",
@@ -152,7 +231,7 @@
           ]
         },
         {
-          "sections": ["story", "theme", "call", "second"],
+          "sections": ["story", "theme", "call", "second", "third"],
           "pull": [
             "personality-v1:facet-zealous",
             "personality-v1:facet-dramatic",
@@ -168,7 +247,7 @@
     },
     "state-of-the-union": {
       "surface": "dialogue",
-      "bridges": ["theme", "second"],
+      "bridges": ["theme", "second", "third"],
       "budgets": {
         "*": 3,
         "theme-name": 1,
@@ -208,6 +287,11 @@
           ]
         },
         {
+          "name": "history",
+          "camera": "country",
+          "shapes": ["history-told"]
+        },
+        {
           "name": "theme",
           "when": ["about"],
           "camera": "country",
@@ -219,7 +303,20 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
         },
         {
           "name": "second",
@@ -234,7 +331,68 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
+        },
+        {
+          "name": "third",
+          "point": 2,
+          "when": ["about"],
+          "camera": "country",
+          "shapes": [
+            "anchor-then-stand",
+            "contrast-stand-reason",
+            "creed-then-pledge",
+            "today-then-stand",
+            "contrast-then-stand",
+            "question-then-answer",
+            "stand-with-reason"
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
+        },
+        {
+          "name": "creed",
+          "camera": "country",
+          "shapes": ["creed-told"]
+        },
+        {
+          "name": "people",
+          "camera": "families",
+          "shapes": ["people-told"]
+        },
+        {
+          "name": "hope",
+          "camera": "country",
+          "shapes": ["hope-told"]
+        },
+        {
+          "name": "families",
+          "camera": "families",
+          "shapes": ["families-told"]
         },
         {
           "name": "call",
@@ -270,7 +428,7 @@
       ],
       "orders": [
         {
-          "sections": ["story", "theme", "second", "call"],
+          "sections": ["story", "theme", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-sincere",
             "personality-v1:facet-duty-bound",
@@ -279,7 +437,7 @@
           ]
         },
         {
-          "sections": ["call", "story", "theme", "second"],
+          "sections": ["call", "story", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-mediating",
             "personality-v1:facet-forgiving",
@@ -288,7 +446,7 @@
           ]
         },
         {
-          "sections": ["theme", "second", "story", "call"],
+          "sections": ["theme", "second", "third", "story", "call"],
           "pull": [
             "personality-v1:facet-assertive",
             "personality-v1:facet-ambitious",
@@ -297,7 +455,7 @@
           ]
         },
         {
-          "sections": ["story", "call", "theme", "second"],
+          "sections": ["story", "call", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-blunt",
             "personality-v1:facet-practical",
@@ -306,7 +464,7 @@
           ]
         },
         {
-          "sections": ["theme", "story", "second", "call"],
+          "sections": ["theme", "story", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-nostalgic",
             "personality-v1:facet-sensitive",
@@ -315,7 +473,7 @@
           ]
         },
         {
-          "sections": ["story", "theme", "call", "second"],
+          "sections": ["story", "theme", "call", "second", "third"],
           "pull": [
             "personality-v1:facet-zealous",
             "personality-v1:facet-dramatic",
@@ -337,7 +495,7 @@
     },
     "state-of-the-state": {
       "surface": "dialogue",
-      "bridges": ["theme", "second"],
+      "bridges": ["theme", "second", "third"],
       "budgets": {
         "*": 3,
         "theme-name": 1,
@@ -378,6 +536,11 @@
           ]
         },
         {
+          "name": "history",
+          "camera": "country",
+          "shapes": ["history-told"]
+        },
+        {
           "name": "theme",
           "when": ["about"],
           "camera": "country",
@@ -389,7 +552,20 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
         },
         {
           "name": "second",
@@ -404,7 +580,68 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
+        },
+        {
+          "name": "third",
+          "point": 2,
+          "when": ["about"],
+          "camera": "country",
+          "shapes": [
+            "anchor-then-stand",
+            "contrast-stand-reason",
+            "creed-then-pledge",
+            "today-then-stand",
+            "contrast-then-stand",
+            "question-then-answer",
+            "stand-with-reason"
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
+        },
+        {
+          "name": "creed",
+          "camera": "country",
+          "shapes": ["creed-told"]
+        },
+        {
+          "name": "people",
+          "camera": "families",
+          "shapes": ["people-told"]
+        },
+        {
+          "name": "hope",
+          "camera": "country",
+          "shapes": ["hope-told"]
+        },
+        {
+          "name": "families",
+          "camera": "families",
+          "shapes": ["families-told"]
         },
         {
           "name": "call",
@@ -440,7 +677,7 @@
       ],
       "orders": [
         {
-          "sections": ["story", "theme", "second", "call"],
+          "sections": ["story", "theme", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-sincere",
             "personality-v1:facet-duty-bound",
@@ -449,7 +686,7 @@
           ]
         },
         {
-          "sections": ["call", "story", "theme", "second"],
+          "sections": ["call", "story", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-mediating",
             "personality-v1:facet-forgiving",
@@ -458,7 +695,7 @@
           ]
         },
         {
-          "sections": ["theme", "second", "story", "call"],
+          "sections": ["theme", "second", "third", "story", "call"],
           "pull": [
             "personality-v1:facet-assertive",
             "personality-v1:facet-ambitious",
@@ -467,7 +704,7 @@
           ]
         },
         {
-          "sections": ["story", "call", "theme", "second"],
+          "sections": ["story", "call", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-blunt",
             "personality-v1:facet-practical",
@@ -476,7 +713,7 @@
           ]
         },
         {
-          "sections": ["theme", "story", "second", "call"],
+          "sections": ["theme", "story", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-nostalgic",
             "personality-v1:facet-sensitive",
@@ -485,7 +722,7 @@
           ]
         },
         {
-          "sections": ["story", "theme", "call", "second"],
+          "sections": ["story", "theme", "call", "second", "third"],
           "pull": [
             "personality-v1:facet-zealous",
             "personality-v1:facet-dramatic",
@@ -672,7 +909,7 @@
     },
     "town-address": {
       "surface": "dialogue",
-      "bridges": ["theme", "second"],
+      "bridges": ["theme", "second", "third"],
       "budgets": {
         "*": 3,
         "theme-name": 1,
@@ -712,6 +949,11 @@
           ]
         },
         {
+          "name": "history",
+          "camera": "country",
+          "shapes": ["history-told"]
+        },
+        {
           "name": "theme",
           "when": ["about"],
           "camera": "country",
@@ -722,7 +964,20 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
         },
         {
           "name": "second",
@@ -736,7 +991,67 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
+        },
+        {
+          "name": "third",
+          "point": 2,
+          "when": ["about"],
+          "camera": "country",
+          "shapes": [
+            "anchor-then-stand",
+            "creed-then-pledge",
+            "today-then-stand",
+            "contrast-then-stand",
+            "question-then-answer",
+            "stand-with-reason"
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
+        },
+        {
+          "name": "creed",
+          "camera": "country",
+          "shapes": ["creed-told"]
+        },
+        {
+          "name": "people",
+          "camera": "families",
+          "shapes": ["people-told"]
+        },
+        {
+          "name": "hope",
+          "camera": "country",
+          "shapes": ["hope-told"]
+        },
+        {
+          "name": "families",
+          "camera": "families",
+          "shapes": ["families-told"]
         },
         {
           "name": "call",
@@ -772,7 +1087,7 @@
       ],
       "orders": [
         {
-          "sections": ["story", "theme", "second", "call"],
+          "sections": ["story", "theme", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-sincere",
             "personality-v1:facet-duty-bound",
@@ -781,7 +1096,7 @@
           ]
         },
         {
-          "sections": ["call", "story", "theme", "second"],
+          "sections": ["call", "story", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-mediating",
             "personality-v1:facet-forgiving",
@@ -790,7 +1105,7 @@
           ]
         },
         {
-          "sections": ["theme", "second", "story", "call"],
+          "sections": ["theme", "second", "third", "story", "call"],
           "pull": [
             "personality-v1:facet-assertive",
             "personality-v1:facet-ambitious",
@@ -799,7 +1114,7 @@
           ]
         },
         {
-          "sections": ["story", "call", "theme", "second"],
+          "sections": ["story", "call", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-blunt",
             "personality-v1:facet-practical",
@@ -808,7 +1123,7 @@
           ]
         },
         {
-          "sections": ["theme", "story", "second", "call"],
+          "sections": ["theme", "story", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-nostalgic",
             "personality-v1:facet-sensitive",
@@ -817,7 +1132,7 @@
           ]
         },
         {
-          "sections": ["story", "theme", "call", "second"],
+          "sections": ["story", "theme", "call", "second", "third"],
           "pull": [
             "personality-v1:facet-zealous",
             "personality-v1:facet-dramatic",
@@ -833,7 +1148,7 @@
     },
     "campaign-speech": {
       "surface": "dialogue",
-      "bridges": ["theme", "second"],
+      "bridges": ["theme", "second", "third"],
       "budgets": {
         "*": 3,
         "theme-name": 1,
@@ -869,6 +1184,11 @@
           ]
         },
         {
+          "name": "history",
+          "camera": "country",
+          "shapes": ["history-told"]
+        },
+        {
           "name": "theme",
           "when": ["about"],
           "camera": "country",
@@ -879,7 +1199,20 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
         },
         {
           "name": "second",
@@ -893,7 +1226,67 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
+        },
+        {
+          "name": "third",
+          "point": 2,
+          "when": ["about"],
+          "camera": "country",
+          "shapes": [
+            "anchor-then-stand",
+            "creed-then-pledge",
+            "today-then-stand",
+            "contrast-then-stand",
+            "question-then-answer",
+            "stand-with-reason"
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
+        },
+        {
+          "name": "creed",
+          "camera": "country",
+          "shapes": ["creed-told"]
+        },
+        {
+          "name": "people",
+          "camera": "families",
+          "shapes": ["people-told"]
+        },
+        {
+          "name": "hope",
+          "camera": "country",
+          "shapes": ["hope-told"]
+        },
+        {
+          "name": "families",
+          "camera": "families",
+          "shapes": ["families-told"]
         },
         {
           "name": "call",
@@ -929,7 +1322,7 @@
       ],
       "orders": [
         {
-          "sections": ["story", "theme", "second", "call"],
+          "sections": ["story", "theme", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-sincere",
             "personality-v1:facet-duty-bound",
@@ -938,7 +1331,7 @@
           ]
         },
         {
-          "sections": ["call", "story", "theme", "second"],
+          "sections": ["call", "story", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-mediating",
             "personality-v1:facet-forgiving",
@@ -947,7 +1340,7 @@
           ]
         },
         {
-          "sections": ["theme", "second", "story", "call"],
+          "sections": ["theme", "second", "third", "story", "call"],
           "pull": [
             "personality-v1:facet-assertive",
             "personality-v1:facet-ambitious",
@@ -956,7 +1349,7 @@
           ]
         },
         {
-          "sections": ["story", "call", "theme", "second"],
+          "sections": ["story", "call", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-blunt",
             "personality-v1:facet-practical",
@@ -965,7 +1358,7 @@
           ]
         },
         {
-          "sections": ["theme", "story", "second", "call"],
+          "sections": ["theme", "story", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-nostalgic",
             "personality-v1:facet-sensitive",
@@ -974,7 +1367,7 @@
           ]
         },
         {
-          "sections": ["story", "theme", "call", "second"],
+          "sections": ["story", "theme", "call", "second", "third"],
           "pull": [
             "personality-v1:facet-zealous",
             "personality-v1:facet-dramatic",
@@ -1304,6 +1697,21 @@
     },
     "margin-then-who-then-effect": {
       "moves": ["margin", "who?", "why?", "effect?"]
+    },
+    "history-told": {
+      "moves": ["history", "history-meaning?"]
+    },
+    "people-told": {
+      "moves": ["people", "people-meaning?"]
+    },
+    "hope-told": {
+      "moves": ["hope", "hope-turn?"]
+    },
+    "creed-told": {
+      "moves": ["creed", "value?"]
+    },
+    "families-told": {
+      "moves": ["families", "families-turn?"]
     }
   },
   "weights": {
@@ -1363,5 +1771,28 @@
       "spread": "14 to 45",
       "note": "How many days back a relative's letter (family.contact) is still this evening's news for the entry."
     }
+  },
+  "pointFacts": {
+    "note": "The facts that belong to one point of a text (its stand): a section said on a further point (`point`) leaves the text's own out before its point's facts are laid over them, so a line gated on the first point's stance, law or question never plays on the second (Story Speeches, Dec 2: 2,035 of 34,339 second-point sentences played a line gated on the stance the second point does not hold).",
+    "names": [
+      "about",
+      "about-one",
+      "belief",
+      "belief-after",
+      "belief-sentence",
+      "kind-policy",
+      "law-in-force",
+      "law-not-in-force",
+      "law-name",
+      "measure",
+      "other-side",
+      "side",
+      "stance-for",
+      "stance-against",
+      "to",
+      "turn-from",
+      "turn-to"
+    ],
+    "prefixes": ["today", "policy:"]
   }
 }

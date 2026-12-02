@@ -100712,6 +100712,937 @@
         "concession-night-situation"
       ]
     },
+    {
+      "key": "scene-talk.narrate-ballot.the-race-for-office-has-two-names-on-it-yours-and-opponent-s",
+      "move": "narrate-ballot",
+      "kind": "spoken",
+      "text": "The race for {office} has two names on it, yours and {opponent}'s.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "ballot",
+          "role": "narrator",
+          "requiresFacts": ["candidate", "office", "opponent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-ballot.you-and-opponent-are-on-one-ballot-for-office-and-every-voter-in-line-picks-betw",
+      "move": "narrate-ballot",
+      "kind": "spoken",
+      "text": "You and {opponent} are on one ballot for {office}, and every voter in line picks between you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "ballot",
+          "role": "narrator",
+          "requiresFacts": ["candidate", "office", "opponent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-ballot.there-are-number-races-on-your-ballot-and-each-one-has-its-own-count-after-the-p",
+      "move": "narrate-ballot",
+      "kind": "spoken",
+      "text": "There are {number} races on your ballot, and each one has its own count after the polls close.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "ballot",
+          "role": "narrator",
+          "requiresFacts": ["several", "number"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-ballot.one-race-is-on-your-ballot-office-and-one-choice-to-make-about-it",
+      "move": "narrate-ballot",
+      "kind": "spoken",
+      "text": "One race is on your ballot, {office}, and one choice to make about it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "ballot",
+          "role": "narrator",
+          "requiresFacts": ["one", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-polls.your-polling-place-is-building-a-poll-worker-checks-you-in-and-hands-you-a-ballo",
+      "move": "narrate-polls",
+      "kind": "spoken",
+      "text": "Your polling place is {building}. A poll worker checks you in and hands you a ballot.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "polls",
+          "role": "narrator",
+          "requiresFacts": ["building"],
+          "excludesFacts": ["precinct"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-polls.you-vote-in-precinct-precinct-where-a-poll-worker-checks-you-in-and-points-you-t",
+      "move": "narrate-polls",
+      "kind": "spoken",
+      "text": "You vote in precinct {precinct}, where a poll worker checks you in and points you to a booth.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "polls",
+          "role": "narrator",
+          "requiresFacts": ["precinct"],
+          "excludesFacts": ["building"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-polls.at-building-in-precinct-precinct-the-check-in-table-is-the-first-thing-you-see",
+      "move": "narrate-polls",
+      "kind": "spoken",
+      "text": "At {building}, in precinct {precinct}, the check-in table is the first thing you see.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "polls",
+          "role": "narrator",
+          "requiresFacts": ["building", "precinct"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-poll-worker.worker-finds-your-name-on-the-list-and-points-you-to-a-booth",
+      "move": "narrate-poll-worker",
+      "kind": "spoken",
+      "text": "{worker} finds your name on the list and points you to a booth.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "poll-worker",
+          "role": "narrator",
+          "requiresFacts": ["worker"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-poll-worker.worker-is-working-the-check-in-table-and-you-wait-your-turn-behind-the-other-vot",
+      "move": "narrate-poll-worker",
+      "kind": "spoken",
+      "text": "{worker} is working the check-in table, and you wait your turn behind the other voters.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "poll-worker",
+          "role": "narrator",
+          "requiresFacts": ["worker"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-canvass.name-says-there-is-time-to-knock-on-a-few-more-doors-before-you-vote",
+      "move": "narrate-canvass",
+      "kind": "spoken",
+      "text": "{name} says there is time to knock on a few more doors before you vote.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "canvass",
+          "role": "narrator",
+          "requiresFacts": ["helper", "name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-canvassed.you-knock-on-number-doors-and-reached-of-them-open-that-s-the-last-you-ll-say-to",
+      "move": "narrate-canvassed",
+      "kind": "spoken",
+      "text": "You knock on {number} doors, and {reached} of them open. That's the last you'll say to anyone before they vote.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "canvassed",
+          "role": "narrator",
+          "requiresFacts": ["number", "several", "talked", "reached"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-canvassed.number-doors-and-reached-people-stop-what-they-re-doing-to-talk-with-you-before",
+      "move": "narrate-canvassed",
+      "kind": "spoken",
+      "text": "{number} doors, and {reached} people stop what they're doing to talk with you before the polls close.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "canvassed",
+          "role": "narrator",
+          "requiresFacts": ["number", "several", "talked", "reached"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-canvassed.you-knock-on-number-doors-and-nobody-opens-one-the-street-is-quiet-until-the-pol",
+      "move": "narrate-canvassed",
+      "kind": "spoken",
+      "text": "You knock on {number} doors, and nobody opens one. The street is quiet until the polls close.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "canvassed",
+          "role": "narrator",
+          "requiresFacts": ["number", "several", "nobody"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-open.the-polls-are-closed-and-the-clerks-have-started-counting-the-race-for-office-th",
+      "move": "narrate-returns-open",
+      "kind": "spoken",
+      "text": "The polls are closed, and the clerks have started counting the race for {office}. The first places report soon.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-open",
+          "role": "narrator",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["daytime"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-open.the-race-for-office-is-on-the-screen-now-and-each-place-reports-as-its-ballots-a",
+      "move": "narrate-returns-open",
+      "kind": "spoken",
+      "text": "The race for {office} is on the screen now, and each place reports as its ballots are counted.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-open",
+          "role": "narrator",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-step.where-is-in-leader-has-lead-votes-and-the-next-candidate-has-trail",
+      "move": "narrate-returns-step",
+      "kind": "spoken",
+      "text": "{where} is in. {leader} has {lead} votes, and the next candidate has {trail}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-step",
+          "role": "narrator",
+          "requiresFacts": ["where", "contested", "leader", "lead", "trail"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-step.leader-comes-out-ahead-in-where-lead-votes-to-trail",
+      "move": "narrate-returns-step",
+      "kind": "spoken",
+      "text": "{leader} comes out ahead in {where}, {lead} votes to {trail}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-step",
+          "role": "narrator",
+          "requiresFacts": ["where", "contested", "leader", "lead", "trail"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-step.where-counts-out-even-lead-votes-on-each-side",
+      "move": "narrate-returns-step",
+      "kind": "spoken",
+      "text": "{where} counts out even, {lead} votes on each side.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-step",
+          "role": "narrator",
+          "requiresFacts": ["where", "tied", "lead"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-step.in-where-everyone-who-voted-marked-the-one-name-on-the-ballot-cast-times",
+      "move": "narrate-returns-step",
+      "kind": "spoken",
+      "text": "In {where}, everyone who voted marked the one name on the ballot, {cast} times.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-step",
+          "role": "narrator",
+          "requiresFacts": ["where", "uncontested", "cast"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-lead.leader-leads-by-margin-with-in-of-all-places-counted",
+      "move": "narrate-returns-lead",
+      "kind": "spoken",
+      "text": "{leader} leads by {margin} with {in} of {all} places counted.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-lead",
+          "role": "narrator",
+          "requiresFacts": ["in", "all", "ahead", "leader", "margin"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-lead.that-makes-in-of-all-places-in-and-leader-is-up-by-margin",
+      "move": "narrate-returns-lead",
+      "kind": "spoken",
+      "text": "That makes {in} of {all} places in, and {leader} is up by {margin}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-lead",
+          "role": "narrator",
+          "requiresFacts": ["in", "all", "ahead", "leader", "margin"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-lead.in-places-have-reported-out-of-all-leader-is-margin-ahead-and-there-is-more-stil",
+      "move": "narrate-returns-lead",
+      "kind": "spoken",
+      "text": "{in} places have reported out of {all}. {leader} is {margin} ahead, and there is more still to count.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-lead",
+          "role": "narrator",
+          "requiresFacts": ["in", "all", "ahead", "leader", "margin"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-lead.in-of-all-places-are-counted-and-neither-side-has-pulled-ahead",
+      "move": "narrate-returns-lead",
+      "kind": "spoken",
+      "text": "{in} of {all} places are counted, and neither side has pulled ahead.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-lead",
+          "role": "narrator",
+          "requiresFacts": ["in", "all", "even"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.that-s-the-last-place-winner-wins-the-race-for-office",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "That's the last place. {winner} wins the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["winner", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.the-race-for-office-is-decided-winner-wins-it-with-cast-ballots-in-the-count",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "The race for {office} is decided: {winner} wins it, with {cast} ballots in the count.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["winner", "office", "cast"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.with-every-place-counted-winner-wins-the-race-for-office",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "With every place counted, {winner} wins the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["winner", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.winner-wins-the-race-for-office-nothing-left-to-report-can-change-that",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "{winner} wins the race for {office}. Nothing left to report can change that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["winner", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-unopposed.nobody-ran-against-winner-for-office-and-the-count-shows-cast-ballots-all-with-o",
+      "move": "narrate-returns-unopposed",
+      "kind": "spoken",
+      "text": "Nobody ran against {winner} for {office}, and the count shows {cast} ballots, all with one name on them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-unopposed",
+          "role": "narrator",
+          "requiresFacts": ["winner", "office", "cast"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-unopposed.winner-wins-the-race-for-office-with-no-one-else-on-the-ballot",
+      "move": "narrate-returns-unopposed",
+      "kind": "spoken",
+      "text": "{winner} wins the race for {office} with no one else on the ballot.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-unopposed",
+          "role": "narrator",
+          "requiresFacts": ["winner", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-mine.the-last-place-reports-and-the-race-goes-to-winner-it-isn-t-you",
+      "move": "narrate-returns-mine",
+      "kind": "spoken",
+      "text": "The last place reports, and the race goes to {winner}. It isn't you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-mine",
+          "role": "narrator",
+          "requiresFacts": ["lost", "winner"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "a-winner-waits-by-the-phone-for-a-concession",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-mine.when-the-final-numbers-post-winner-is-the-name-at-the-top-yours-is-below-it",
+      "move": "narrate-returns-mine",
+      "kind": "spoken",
+      "text": "When the final numbers post, {winner} is the name at the top. Yours is below it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-mine",
+          "role": "narrator",
+          "requiresFacts": ["lost", "winner"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "a-winner-waits-by-the-phone-for-a-concession",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-mine.every-place-is-in-winner-takes-it-and-the-count-doesn-t-change-from-here",
+      "move": "narrate-returns-mine",
+      "kind": "spoken",
+      "text": "Every place is in. {winner} takes it, and the count doesn't change from here.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-mine",
+          "role": "narrator",
+          "requiresFacts": ["lost", "winner"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "a-winner-waits-by-the-phone-for-a-concession",
+        "concession-night-situation"
+      ]
+    },
 {
   "key": "scene-talk.continue-condition.before-you-sign-one-condition-tell-me-where-you-stand-on-i-d-rather-have-a-name",
   "move": "continue-condition",
