@@ -101843,7 +101843,7 @@
       "key": "scene-talk.continue-worry.i-ll-say-it-i-worry-people-will-come-once-about-and-never-again",
       "move": "continue-worry",
       "kind": "spoken",
-      "text": "I'll say it: I worry people will come once about {cause} and never again.",
+      "text": "I worry people will come once about {cause} and never again.",
       "uses": [
         {
           "subject": "scene",
@@ -102151,7 +102151,7 @@
       "key": "scene-talk.follow-accept.understood-you-re-enough-for",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Understood. You're enough for {cause}.",
+      "text": "Okay. Thank you for listening about {cause}.",
       "uses": [
         {
           "subject": "scene",
@@ -103075,7 +103075,7 @@
       "key": "scene-talk.continue-worry.i-ll-say-it-i-worry-you-ll-run-out-of-days-to-get-names-for",
       "move": "continue-worry",
       "kind": "spoken",
-      "text": "I'll say it: I worry you'll run out of days to get names for {office}.",
+      "text": "I worry you'll run out of days to get names for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -103495,7 +103495,7 @@
       "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-try-to-be-the-next-one-for",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. I'll try to be the next one for {office}.",
+      "text": "Thanks for telling me. I'll try to be the next one for {office}.",
       "uses": [
         {
           "subject": "scene",
