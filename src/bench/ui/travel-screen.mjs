@@ -31,14 +31,19 @@ function smallPeople(title, who) {
  * detail side (`who` a node or null, `does` an array of texts) and `go` = { label, onClick }.
  * `labels`: { peopleOfInterest, whatICanDo }.
  */
-export function travelScreen({ entries, labels }) {
+export function travelScreen({ entries, labels, selectedTitle }) {
   const tiles = el("div", { className: "travel-tiles" });
   const detail = el("div", { className: "travel-detail strip-screen strips" });
   const groups = grouped(entries);
   // The way home is listed first while you are out, and the first place is
   // still the one chosen: Travel opens on somewhere to go.
+  // A caller that stepped inside a place gets the same place back (`selectedTitle`).
   let selected =
-    entries.find((e) => !e.onOpen && !e.home) ?? entries.find((e) => !e.onOpen);
+    entries.find(
+      (e) => selectedTitle && e.title === selectedTitle && !e.onOpen,
+    ) ??
+    entries.find((e) => !e.onOpen && !e.home) ??
+    entries.find((e) => !e.onOpen);
   let request = 0;
   const choose = (entry) => {
     if (entry.onOpen) return entry.onOpen();

@@ -85,8 +85,8 @@ export interface FilingNotice {
   contestId: string;
   /** The office that takes the filing (the counter File for it opens). */
   filedWith: string;
-  /** Open since the window opened; closing in the window's last week. */
-  stage: "open" | "closing";
+  /** Open since the window opened; closing in the window's last week; missed once it closed on a race announced and never filed for (until its election day). */
+  stage: "open" | "closing" | "missed";
   /** The Calendar's own line for that filing date, from the English engine's bank. */
   line: string;
 }
@@ -112,8 +112,12 @@ export function filingNotices(
       filingOf(api, `filing:${contest.id}:${personId}`)?.status !== "announced"
     )
       continue;
+    // The window closed on an announcement never filed (`raceAhead` drops it): the race goes by
+    // without the player, until its election day (S44: "the sim passed Aug 6 without a word").
+    const missed =
+      contest.filingDeadline < core.date && contest.electionDate >= core.date;
     // The engine's one bar: open window, the player may file, nobody has filed for them yet.
-    if (playerFilingBar(api, contest.id) !== null) continue;
+    if (!missed && playerFilingBar(api, contest.id) !== null) continue;
     const filedWith = filingOfficeFor(api, contest.id)?.filedWith;
     if (!filedWith) continue;
     const group = atLargeGroup(api, contest);
@@ -124,7 +128,7 @@ export function filingNotices(
       contest.filingDeadline <= addDays(makeIsoDate(core.date), week);
     const line = screenLineByMove(
       "calendar",
-      closing ? "filing-deadline" : "filing-opens",
+      missed ? "filing-missed" : closing ? "filing-deadline" : "filing-opens",
       group.length > 1 ? "seats" : "plain",
       { office: contest.title, count: group.length },
     );
@@ -132,7 +136,7 @@ export function filingNotices(
     out.push({
       contestId: first,
       filedWith,
-      stage: closing ? "closing" : "open",
+      stage: missed ? "missed" : closing ? "closing" : "open",
       line,
     });
   }
