@@ -20,6 +20,7 @@
 import { coreAPI } from "../core2/state";
 import {
   ELECTIONS_MODULE_ID,
+  atLargeGroup,
   ballot,
   contestsOnDate,
   runningMateOf,
@@ -55,7 +56,13 @@ export interface PollingCandidate {
 }
 
 export interface PollingContest {
+  /** The race's first contest; an at-large race's other seats are `seatIds`. */
   readonly id: string;
+  /**
+   * The contests of the race's seats, in seat order (`atLargeGroup`): one for a race that fills one
+   * seat. A voter marks up to this many candidates in one race ("vote for three").
+   */
+  readonly seatIds: readonly string[];
   readonly title: string;
   readonly level: string;
   /** The office elected on the governor's ticket, where this race carries one ("Lieutenant Governor"). */
@@ -125,9 +132,18 @@ export function stagePollingVisits(core: Readonly<CoreState>, ledger: Ledger) {
 function pollingContest(
   core: Readonly<CoreState>,
   api: CoreAPI,
-  contest: ContestRow,
+  seats: readonly ContestRow[],
 ): PollingContest {
-  const filings = ballot(api, contest.id);
+  const [contest] = seats as [ContestRow, ...ContestRow[]];
+  // At large the seats up together are one race with one field (`atLargeGroup`); a candidate
+  // filed in several seats is listed once.
+  const filings = [
+    ...new Map(
+      seats
+        .flatMap((seat) => ballot(api, seat.id))
+        .map((filing) => [filing.personId, filing] as const),
+    ).values(),
+  ];
   const ticket = ticketOfficeContest(api, contest);
   const nameOf = (personId: string) => {
     const person = core.people.get(personId);
@@ -139,6 +155,7 @@ function pollingContest(
   });
   return {
     id: contest.id,
+    seatIds: seats.map((seat) => seat.id),
     title: contest.title,
     level: contest.level,
     ...(ticket ? { ticketTitle: ticket.title } : {}),
@@ -166,11 +183,26 @@ function pollingContest(
         : [];
     }),
     sourceRecordIds: [
-      contest.id,
+      ...seats.map((seat) => seat.id),
       ...filings.map((filing) => filing.id),
       ...(ticket ? [ticket.id, ...mates.map((m) => m.id)] : []),
     ],
   };
+}
+
+/** The races on a date's ballot: each at-large body's seats up together are one race (`atLargeGroup`). */
+function racesOf(
+  api: CoreAPI,
+  rows: readonly ContestRow[],
+): readonly (readonly ContestRow[])[] {
+  const ids = new Set(rows.map((row) => row.id));
+  const seen = new Set<string>();
+  return rows.flatMap((row) => {
+    if (seen.has(row.id)) return [];
+    const seats = atLargeGroup(api, row).filter((seat) => ids.has(seat.id));
+    for (const seat of seats) seen.add(seat.id);
+    return [seats.length ? seats : [row]];
+  });
 }
 
 /**
@@ -188,9 +220,10 @@ export function stagedPollingVisit(
   const kept = ledger.pollingVisits.get(visitId(personId, date));
   if (!kept || kept.status !== "open") return null;
   const api = coreAPI(core as CoreState);
-  const contests = contestsOn(api, date)
-    .filter((row) => kept.contestIds.includes(row.id))
-    .map((row) => pollingContest(core, api, row));
+  const contests = racesOf(
+    api,
+    contestsOn(api, date).filter((row) => kept.contestIds.includes(row.id)),
+  ).map((seats) => pollingContest(core, api, seats));
   if (!contests.length) return null;
   const household = core.households.get(core.people.get(personId)!.householdId);
   const polls = pollingPlaceFields(api, personId, date);
@@ -236,15 +269,35 @@ export function markBallot(
   contestId: string,
   candidateId: string | null,
 ): PollingVisitRecord {
-  const contest = visit.contests.find((row) => row.id === contestId);
+  // A mark names the race by its first seat or by any seat of it (a save made before at-large
+  // seats were one race marked each seat by its own id).
+  const contest = visit.contests.find(
+    (row) => row.id === contestId || row.seatIds.includes(contestId),
+  );
   if (!contest) throw new Error("That race isn't on this ballot.");
   if (
     candidateId !== null &&
     !contest.candidates.some((row) => row.personId === candidateId)
   )
     throw new Error("That candidate isn't on the ballot for this race.");
-  castBallot(coreAPI(core), visit.record.personId, contestId, candidateId);
-  const marked = { ...visit.record.marked, [contestId]: candidateId };
+  const api = coreAPI(core);
+  const marked: Record<string, string | null> = { ...visit.record.marked };
+  const open = contest.seatIds.filter((id) => !(id in marked));
+  const [nextSeat] = open;
+  if (nextSeat === undefined) throw new Error("That race is already marked.");
+  if (candidateId === null) {
+    // Leave blank: every seat of the race still open stays blank, and the race is done.
+    for (const id of open) {
+      castBallot(api, visit.record.personId, id, null);
+      marked[id] = null;
+    }
+  } else {
+    // A mark takes the race's next open seat; one candidate takes one of the places.
+    if (contest.seatIds.some((id) => marked[id] === candidateId))
+      throw new Error("That candidate is already marked in this race.");
+    castBallot(api, visit.record.personId, nextSeat, candidateId);
+    marked[nextSeat] = candidateId;
+  }
   const record: PollingVisitRecord = {
     ...visit.record,
     marked,

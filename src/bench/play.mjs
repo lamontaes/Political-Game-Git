@@ -1683,7 +1683,10 @@ function atThePolls(scene) {
       $("ballot").replaceChildren(
         ballotPaper({
           contests: scene.contests,
-          labels: { ...labels, blank: controls.polling?.leaveBlank },
+          labels: {
+            ...labels,
+            blank: controls.polling?.leaveBlank,
+          },
           onMark: async (contestId, candidateId) => {
             // The visit may already be over (voted, or the polls closed): the ballot closes
             // with it and goes on, never a live button on a ballot nobody is standing at.
