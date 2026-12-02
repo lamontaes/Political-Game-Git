@@ -913,6 +913,31 @@ function districtPartOfCounty(api: CoreAPI, contest: ContestRow): number {
 }
 
 /**
+ * What a candidate's petition for a contest will be asked, before anyone files:
+ * the count this world's clerk checks (`petitionNeededHere`) by the law of the
+ * side they would file on (`filingSideFor`), the same read `openFilingPetition`
+ * makes when the filing opens. Zero where the law asks no signatures. The
+ * clerk's counter and the board read it, so neither keeps its own count.
+ */
+export function petitionAskedOf(
+  api: CoreAPI,
+  contestId: string,
+  party: string | null,
+): number | null {
+  const contest = api
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("contests")
+    .get(contestId) as unknown as ContestRow | undefined;
+  if (!contest) return null;
+  const rule = filingRulesFor(
+    api,
+    contest,
+    filingSideFor(api, contest, party),
+  ).petition;
+  return petitionNeededHere(api, contest, rule, party);
+}
+
+/**
  * The signatures a petition needs in this world: the number the race's own
  * law sets for the race's own electorate (owner, Nov 14). A town race reads
  * the town's voters, and its petition asks no more names than the town has.
