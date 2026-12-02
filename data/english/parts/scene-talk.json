@@ -101643,939 +101643,786 @@
         "concession-night-situation"
       ]
     },
-{
-  "key": "scene-talk.state-request.asked-you-before-and-you-said-no-we-d-like-to-try-again-about",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "{outlet} asked you before, and you said no. We'd like to try again about {office}.",
-  "uses": [
     {
-      "subject": "scene",
-      "purpose": "invite-interview",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "asked-before",
-        "refused-before",
-        "outlet",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.state-request.you-turned-down-last-time-the-offer-to-interview-you-on-still-stands",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "You turned {outlet} down last time. The offer to interview you on {office} still stands.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "invite-interview",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "asked-before",
-        "refused-before",
-        "outlet",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.state-request.you-sat-down-with-before-we-d-like-to-do-it-again-about",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "You sat down with {outlet} before. We'd like to do it again about {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "invite-interview",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "asked-before",
-        "helped-before",
-        "outlet",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.state-request.thank-you-for-last-time-would-like-another-interview-with-you-about",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "Thank you for last time. {outlet} would like another interview with you about {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "invite-interview",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "asked-before",
-        "helped-before",
-        "outlet",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.state-request.last-time-you-wouldn-t-take-the-shorter-version-is-asking-again-about",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "Last time you wouldn't take the shorter version. {outlet} is asking again about {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "invite-interview",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "turned-down-counter-offer",
-        "outlet",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.state-request.last-time-our-terms-didn-t-suit-you-is-asking-again-about",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "Last time our terms didn't suit you. {outlet} is asking again about {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "invite-interview",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "turned-down-condition",
-        "outlet",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.state-request.you-took-our-terms-last-time-would-like-to-do-the-same-again-for",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "You took our terms last time. {outlet} would like to do the same again for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "invite-interview",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "left-condition",
-        "outlet",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-agree.i-said-no-to-before-this-time-the-answer-is-yes",
-  "move": "reply-agree",
-  "kind": "spoken",
-  "text": "I said no to {outlet} before. This time the answer is yes.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "invite-interview",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "agree",
-      "role": "asked",
-      "requiresFacts": [
-        "refused-before",
-        "outlet"
+      "key": "scene-talk.state-request.asked-you-before-and-you-said-no-we-d-like-to-try-again-about",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "{outlet} asked you before, and you said no. We'd like to try again about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": [
+            "asked-before",
+            "refused-before",
+            "outlet",
+            "office"
+          ]
+        }
       ],
-      "after": "scene-talk.state-request.asked-you-before-and-you-said-no-we-d-like-to-try-again-about"
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "agree",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "steady"
-},
-{
-  "key": "scene-talk.reply-decline.my-answer-to-hasn-t-changed-it-s-no",
-  "move": "reply-decline",
-  "kind": "spoken",
-  "text": "My answer to {outlet} hasn't changed. It's no.",
-  "uses": [
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
     {
-      "subject": "scene",
-      "purpose": "invite-interview",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "decline",
-      "role": "asked",
-      "requiresFacts": [
-        "refused-before",
-        "outlet"
+      "key": "scene-talk.state-request.you-turned-down-last-time-the-offer-to-interview-you-on-still-stands",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "You turned {outlet} down last time. The offer to interview you on {office} still stands.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": [
+            "asked-before",
+            "refused-before",
+            "outlet",
+            "office"
+          ]
+        }
       ],
-      "after": "scene-talk.state-request.asked-you-before-and-you-said-no-we-d-like-to-try-again-about"
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "decline",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "firm"
-},
-{
-  "key": "scene-talk.reply-agree.i-sat-down-with-before-i-ll-do-it-again",
-  "move": "reply-agree",
-  "kind": "spoken",
-  "text": "I sat down with {outlet} before. I'll do it again.",
-  "uses": [
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
     {
-      "subject": "scene",
-      "purpose": "invite-interview",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "agree",
-      "role": "asked",
-      "requiresFacts": [
-        "helped-before",
-        "outlet"
+      "key": "scene-talk.state-request.you-sat-down-with-before-we-d-like-to-do-it-again-about",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "You sat down with {outlet} before. We'd like to do it again about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["asked-before", "helped-before", "outlet", "office"]
+        }
       ],
-      "after": "scene-talk.state-request.you-sat-down-with-before-we-d-like-to-do-it-again-about"
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "agree",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-decline.once-with-was-enough-for-me-i-ll-pass-this-time",
-  "move": "reply-decline",
-  "kind": "spoken",
-  "text": "Once with {outlet} was enough for me. I'll pass this time.",
-  "uses": [
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
     {
-      "subject": "scene",
-      "purpose": "invite-interview",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "decline",
-      "role": "asked",
-      "requiresFacts": [
-        "helped-before",
-        "outlet"
+      "key": "scene-talk.state-request.thank-you-for-last-time-would-like-another-interview-with-you-about",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Thank you for last time. {outlet} would like another interview with you about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["asked-before", "helped-before", "outlet", "office"]
+        }
       ],
-      "after": "scene-talk.state-request.you-sat-down-with-before-we-d-like-to-do-it-again-about"
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "decline",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "guarded"
-},
-{
-  "key": "scene-talk.state-request.asked-you-to-debate-before-and-you-said-no-we-re-asking-again-for",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "{outlet} asked you to debate before, and you said no. We're asking again for {office}.",
-  "uses": [
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
     {
-      "subject": "scene",
-      "purpose": "invite-debate",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "asked-before",
-        "refused-before",
-        "outlet",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.state-request.you-turned-down-the-debate-before-the-podium-for-is-still-yours-if-you-want-it",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "You turned down the debate before. The podium for {office} is still yours if you want it.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "invite-debate",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "asked-before",
-        "refused-before",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.state-request.you-debated-with-before-we-d-like-you-on-the-stage-again-for",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "You debated with {outlet} before. We'd like you on the stage again for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "invite-debate",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "asked-before",
-        "helped-before",
-        "outlet",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.state-request.thank-you-for-coming-last-time-is-hosting-the-debate-for-again",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "Thank you for coming last time. {outlet} is hosting the debate for {office} again.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "invite-debate",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "asked-before",
-        "helped-before",
-        "outlet",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.state-request.last-time-the-format-didn-t-suit-you-is-asking-again-about-the-debate-for",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "Last time the format didn't suit you. {outlet} is asking again about the debate for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "invite-debate",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "turned-down-counter-offer",
-        "outlet",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.reply-agree.i-said-no-to-the-last-debate-for-this-time-i-ll-be-there",
-  "move": "reply-agree",
-  "kind": "spoken",
-  "text": "I said no to the last debate for {office}. This time I'll be there.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "invite-debate",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "agree",
-      "role": "asked",
-      "requiresFacts": [
-        "refused-before",
-        "office"
+      "key": "scene-talk.state-request.last-time-you-wouldn-t-take-the-shorter-version-is-asking-again-about",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Last time you wouldn't take the shorter version. {outlet} is asking again about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["turned-down-counter-offer", "outlet", "office"]
+        }
       ],
-      "after": "scene-talk.state-request.asked-you-to-debate-before-and-you-said-no-we-re-asking-again-for"
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "agree",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "steady"
-},
-{
-  "key": "scene-talk.reply-decline.i-said-no-before-and-my-answer-to-is-the-same",
-  "move": "reply-decline",
-  "kind": "spoken",
-  "text": "I said no before, and my answer to {outlet} is the same.",
-  "uses": [
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
     {
-      "subject": "scene",
-      "purpose": "invite-debate",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "decline",
-      "role": "asked",
-      "requiresFacts": [
-        "refused-before",
-        "outlet"
+      "key": "scene-talk.state-request.last-time-our-terms-didn-t-suit-you-is-asking-again-about",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Last time our terms didn't suit you. {outlet} is asking again about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["turned-down-condition", "outlet", "office"]
+        }
       ],
-      "after": "scene-talk.state-request.asked-you-to-debate-before-and-you-said-no-we-re-asking-again-for"
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "decline",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "firm"
-},
-{
-  "key": "scene-talk.reply-agree.i-debated-with-before-i-ll-be-there-again",
-  "move": "reply-agree",
-  "kind": "spoken",
-  "text": "I debated with {outlet} before. I'll be there again.",
-  "uses": [
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
     {
-      "subject": "scene",
-      "purpose": "invite-debate",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "agree",
-      "role": "asked",
-      "requiresFacts": [
-        "helped-before",
-        "outlet"
+      "key": "scene-talk.state-request.you-took-our-terms-last-time-would-like-to-do-the-same-again-for",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "You took our terms last time. {outlet} would like to do the same again for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["left-condition", "outlet", "office"]
+        }
       ],
-      "after": "scene-talk.state-request.you-debated-with-before-we-d-like-you-on-the-stage-again-for"
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "agree",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-decline.once-on-s-stage-was-enough-i-ll-sit-this-one-out",
-  "move": "reply-decline",
-  "kind": "spoken",
-  "text": "Once on {outlet}'s stage was enough. I'll sit this one out.",
-  "uses": [
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
     {
-      "subject": "scene",
-      "purpose": "invite-debate",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "decline",
-      "role": "asked",
-      "requiresFacts": [
-        "helped-before",
-        "outlet"
+      "key": "scene-talk.reply-agree.i-said-no-to-before-this-time-the-answer-is-yes",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I said no to {outlet} before. This time the answer is yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["refused-before", "outlet"],
+          "after": "scene-talk.state-request.asked-you-before-and-you-said-no-we-d-like-to-try-again-about"
+        }
       ],
-      "after": "scene-talk.state-request.you-debated-with-before-we-d-like-you-on-the-stage-again-for"
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "decline",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "guarded"
-},
-{
-  "key": "scene-talk.state-request.you-turned-me-down-before-i-m-offering-again-to-help-with",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "You turned me down before. I'm offering again to help with {office}.",
-  "uses": [
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "steady"
+    },
     {
-      "subject": "scene",
-      "purpose": "offer-help",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "asked-before",
-        "refused-before",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.state-request.i-offered-before-and-you-said-no-the-offer-for-still-stands",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "I offered before, and you said no. The offer for {office} still stands.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "offer-help",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "asked-before",
-        "refused-before",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.state-request.i-helped-you-before-i-d-like-to-help-again-with",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "I helped you before. I'd like to help again with {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "offer-help",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "asked-before",
-        "helped-before",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.state-request.thank-you-for-letting-me-help-last-time-i-m-back-for",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "Thank you for letting me help last time. I'm back for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "offer-help",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "asked-before",
-        "helped-before",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.state-request.last-time-you-wouldn-t-take-the-one-saturday-i-m-offering-again-for",
-  "move": "state-request",
-  "kind": "spoken",
-  "text": "Last time you wouldn't take the one Saturday. I'm offering again for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "offer-help",
-      "key": "favor-asked",
-      "step": "state",
-      "move": "request",
-      "role": "asker",
-      "requiresFacts": [
-        "turned-down-counter-offer",
-        "office"
-      ]
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "request",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-},
-{
-  "key": "scene-talk.reply-agree.i-turned-you-down-before-and-i-shouldn-t-have-welcome-aboard-for",
-  "move": "reply-agree",
-  "kind": "spoken",
-  "text": "I turned you down before, and I shouldn't have. Welcome aboard for {office}.",
-  "uses": [
-    {
-      "subject": "scene",
-      "purpose": "offer-help",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "agree",
-      "role": "asked",
-      "requiresFacts": [
-        "refused-before",
-        "office"
+      "key": "scene-talk.reply-decline.my-answer-to-hasn-t-changed-it-s-no",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "My answer to {outlet} hasn't changed. It's no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["refused-before", "outlet"],
+          "after": "scene-talk.state-request.asked-you-before-and-you-said-no-we-d-like-to-try-again-about"
+        }
       ],
-      "after": "scene-talk.state-request.you-turned-me-down-before-i-m-offering-again-to-help-with"
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "agree",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-decline.i-said-no-before-and-i-still-can-t-take-on-help-for",
-  "move": "reply-decline",
-  "kind": "spoken",
-  "text": "I said no before, and I still can't take on help for {office}.",
-  "uses": [
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "firm"
+    },
     {
-      "subject": "scene",
-      "purpose": "offer-help",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "decline",
-      "role": "asked",
-      "requiresFacts": [
-        "refused-before",
-        "office"
+      "key": "scene-talk.reply-agree.i-sat-down-with-before-i-ll-do-it-again",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I sat down with {outlet} before. I'll do it again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["helped-before", "outlet"],
+          "after": "scene-talk.state-request.you-sat-down-with-before-we-d-like-to-do-it-again-about"
+        }
       ],
-      "after": "scene-talk.state-request.you-turned-me-down-before-i-m-offering-again-to-help-with"
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "decline",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "guarded"
-},
-{
-  "key": "scene-talk.reply-agree.you-helped-before-and-it-worked-welcome-back-to-the-race-for",
-  "move": "reply-agree",
-  "kind": "spoken",
-  "text": "You helped before, and it worked. Welcome back to the race for {office}.",
-  "uses": [
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
     {
-      "subject": "scene",
-      "purpose": "offer-help",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "agree",
-      "role": "asked",
-      "requiresFacts": [
-        "helped-before",
-        "office"
+      "key": "scene-talk.reply-decline.once-with-was-enough-for-me-i-ll-pass-this-time",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Once with {outlet} was enough for me. I'll pass this time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["helped-before", "outlet"],
+          "after": "scene-talk.state-request.you-sat-down-with-before-we-d-like-to-do-it-again-about"
+        }
       ],
-      "after": "scene-talk.state-request.i-helped-you-before-i-d-like-to-help-again-with"
-    }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "agree",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "warm"
-},
-{
-  "key": "scene-talk.reply-decline.you-helped-before-and-i-m-grateful-but-i-m-full-for",
-  "move": "reply-decline",
-  "kind": "spoken",
-  "text": "You helped before, and I'm grateful, but I'm full for {office}.",
-  "uses": [
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "guarded"
+    },
     {
-      "subject": "scene",
-      "purpose": "offer-help",
-      "key": "favor-asked",
-      "step": "reply",
-      "move": "decline",
-      "role": "asked",
-      "requiresFacts": [
-        "helped-before",
-        "office"
+      "key": "scene-talk.state-request.asked-you-to-debate-before-and-you-said-no-we-re-asking-again-for",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "{outlet} asked you to debate before, and you said no. We're asking again for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-debate",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": [
+            "asked-before",
+            "refused-before",
+            "outlet",
+            "office"
+          ]
+        }
       ],
-      "after": "scene-talk.state-request.i-helped-you-before-i-d-like-to-help-again-with"
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.state-request.you-turned-down-the-debate-before-the-podium-for-is-still-yours-if-you-want-it",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "You turned down the debate before. The podium for {office} is still yours if you want it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-debate",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["asked-before", "refused-before", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.state-request.you-debated-with-before-we-d-like-you-on-the-stage-again-for",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "You debated with {outlet} before. We'd like you on the stage again for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-debate",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["asked-before", "helped-before", "outlet", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.state-request.thank-you-for-coming-last-time-is-hosting-the-debate-for-again",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Thank you for coming last time. {outlet} is hosting the debate for {office} again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-debate",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["asked-before", "helped-before", "outlet", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.state-request.last-time-the-format-didn-t-suit-you-is-asking-again-about-the-debate-for",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Last time the format didn't suit you. {outlet} is asking again about the debate for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-debate",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["turned-down-counter-offer", "outlet", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-said-no-to-the-last-debate-for-this-time-i-ll-be-there",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I said no to the last debate for {office}. This time I'll be there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-debate",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["refused-before", "office"],
+          "after": "scene-talk.state-request.asked-you-to-debate-before-and-you-said-no-we-re-asking-again-for"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-said-no-before-and-my-answer-to-is-the-same",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I said no before, and my answer to {outlet} is the same.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-debate",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["refused-before", "outlet"],
+          "after": "scene-talk.state-request.asked-you-to-debate-before-and-you-said-no-we-re-asking-again-for"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-debated-with-before-i-ll-be-there-again",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I debated with {outlet} before. I'll be there again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-debate",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["helped-before", "outlet"],
+          "after": "scene-talk.state-request.you-debated-with-before-we-d-like-you-on-the-stage-again-for"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-decline.once-on-s-stage-was-enough-i-ll-sit-this-one-out",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Once on {outlet}'s stage was enough. I'll sit this one out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-debate",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["helped-before", "outlet"],
+          "after": "scene-talk.state-request.you-debated-with-before-we-d-like-you-on-the-stage-again-for"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.state-request.you-turned-me-down-before-i-m-offering-again-to-help-with",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "You turned me down before. I'm offering again to help with {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["asked-before", "refused-before", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.state-request.i-offered-before-and-you-said-no-the-offer-for-still-stands",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I offered before, and you said no. The offer for {office} still stands.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["asked-before", "refused-before", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.state-request.i-helped-you-before-i-d-like-to-help-again-with",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I helped you before. I'd like to help again with {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["asked-before", "helped-before", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.state-request.thank-you-for-letting-me-help-last-time-i-m-back-for",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Thank you for letting me help last time. I'm back for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["asked-before", "helped-before", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.state-request.last-time-you-wouldn-t-take-the-one-saturday-i-m-offering-again-for",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Last time you wouldn't take the one Saturday. I'm offering again for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["turned-down-counter-offer", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-turned-you-down-before-and-i-shouldn-t-have-welcome-aboard-for",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I turned you down before, and I shouldn't have. Welcome aboard for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["refused-before", "office"],
+          "after": "scene-talk.state-request.you-turned-me-down-before-i-m-offering-again-to-help-with"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-said-no-before-and-i-still-can-t-take-on-help-for",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I said no before, and I still can't take on help for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["refused-before", "office"],
+          "after": "scene-talk.state-request.you-turned-me-down-before-i-m-offering-again-to-help-with"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.you-helped-before-and-it-worked-welcome-back-to-the-race-for",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You helped before, and it worked. Welcome back to the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["helped-before", "office"],
+          "after": "scene-talk.state-request.i-helped-you-before-i-d-like-to-help-again-with"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-decline.you-helped-before-and-i-m-grateful-but-i-m-full-for",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "You helped before, and I'm grateful, but I'm full for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["helped-before", "office"],
+          "after": "scene-talk.state-request.i-helped-you-before-i-d-like-to-help-again-with"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, repeat asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
     }
-  ],
-  "origin": "authored",
-  "author": "Story Campaign (W3, repeat asks)",
-  "date": "2026-12-02",
-  "tag": {
-    "move": "decline",
-    "key": "favor-asked"
-  },
-  "elements": [
-    "every-candidate-is-asked-the-same-questions"
-  ],
-  "bearing": "calm"
-}
   ]
 }
