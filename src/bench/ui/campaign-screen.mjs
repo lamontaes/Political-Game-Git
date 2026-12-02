@@ -213,13 +213,16 @@ export async function campaignParts(ctx) {
     // controls beside the list.
     const T = ctx.controls.campaignBoard;
     const go = (onClick) => ({ label: T.go, onClick });
+    // Why an outing is out of reach today, in the words the trail already has.
+    const whyWords = (choice) =>
+      choice.why
+        ? (ctx.controls.campaignUnavailable[choice.why.key] ?? "")
+            .replace("{price}", moneyWords(choice.why.priceMinor ?? 0))
+            .replace("{cash}", moneyWords(choice.why.cashMinor ?? 0))
+        : "";
     const entries = [
       ...(outings ?? []).map((choice) => {
-        const why = choice.why
-          ? (ctx.controls.campaignUnavailable[choice.why.key] ?? "")
-              .replace("{price}", moneyWords(choice.why.priceMinor ?? 0))
-              .replace("{cash}", moneyWords(choice.why.cashMinor ?? 0))
-          : "";
+        const why = whyWords(choice);
         return {
           group: T.groupOut,
           title: ctx.controls.campaignOutings[choice.outing],
@@ -437,8 +440,43 @@ export async function campaignParts(ctx) {
     // Its card in Travel shows the street the trail starts on, as each act's tile shows its place.
     const part = { filing, contest, trail, picture: pictures?.doors };
     const labelsC = ctx.controls.campaignBoard ?? {};
-    const out = makeButton({ textContent: labelsC.trail });
-    out.addEventListener("click", () => ctx.trailView(part));
+    // One click per act (owner, Dec 1, P47 and P51: "I shouldn't have to click that every time"):
+    // each outing and each ask is a button on the board itself, doing what its tile's Go does. An
+    // outing that is out of reach today stays on the board, disabled, and says why on hover. What
+    // needs a form (money in, mail, circulators) and the speech and debates stay under the one
+    // "More" button, which opens the trail's tiles.
+    const more = makeButton({ textContent: labelsC.trail });
+    more.addEventListener("click", () => ctx.trailView(part));
+    const outButtons = (outings ?? []).map((choice) => {
+      const b = makeButton({
+        textContent: ctx.controls.campaignOutings[choice.outing],
+        disabled: !choice.available,
+        reason: choice.available ? "" : whyWords(choice) || labelsC.notToday,
+      });
+      b.dataset.testid = `board-${choice.outing}`;
+      if (choice.available)
+        b.addEventListener("click", () =>
+          goOut(choice.outing, choice.outletId),
+        );
+      return b;
+    });
+    const askButtons = ["volunteer", "endorsement", "ad", "poll"].map(
+      (kind) => {
+        const b = makeButton({ textContent: ctx.controls.campaignActs[kind] });
+        b.dataset.testid = `board-${kind}`;
+        b.addEventListener("click", () =>
+          act(
+            kind,
+            kind === "ad"
+              ? { amountMinor: "5000" }
+              : kind === "poll"
+                ? { sampleSize: String(pollSample) }
+                : {},
+          ),
+        );
+        return b;
+      },
+    );
     part.tab = stripBoard({
       className: "campaign-board",
       columns: [
@@ -458,6 +496,10 @@ export async function campaignParts(ctx) {
           ...(runningMate ? [ctx.ticketSection(filing, runningMate)] : []),
         ],
         [
+          ...(outButtons.length
+            ? [stripSection(1, labelsC.groupOut, buttonRow(...outButtons))]
+            : []),
+          stripSection(2, labelsC.groupAsk, buttonRow(...askButtons)),
           stripSection(
             2,
             labelsC.money,
@@ -577,7 +619,7 @@ export async function campaignParts(ctx) {
                 ),
               ]
             : []),
-          buttonRow(out),
+          buttonRow(more),
         ],
       ],
     });
