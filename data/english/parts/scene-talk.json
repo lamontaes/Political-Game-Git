@@ -98263,10 +98263,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.i-ll-thank-them-one-at-a-time-over-the-next-week-in-person-nobody-from-the-offic",
+      "key": "scene-talk.reply-promise.i-ll-thank-them-one-at-a-time-over-the-next-week-in-person-nobody-on-the-campaig",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "I'll thank them one at a time over the next week, in person. Nobody from the {office} campaign will hear it second-hand.",
+      "text": "I'll thank them one at a time over the next week, in person. Nobody on the campaign for {office} will hear it second-hand.",
       "uses": [
         {
           "subject": "scene",
@@ -98306,7 +98306,7 @@
           "role": "asker",
           "purpose": "concession-call",
           "key": "loss",
-          "after": "scene-talk.reply-promise.i-ll-thank-them-one-at-a-time-over-the-next-week-in-person-nobody-from-the-offic",
+          "after": "scene-talk.reply-promise.i-ll-thank-them-one-at-a-time-over-the-next-week-in-person-nobody-on-the-campaig",
           "beat": "worry",
           "requiresFacts": ["place"]
         }
