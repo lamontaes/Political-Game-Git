@@ -136,6 +136,7 @@ import {
   composeSceneTalk,
   lastAnswerAlong,
   playedNode,
+  replyRecordEnding,
   type AskStanding,
   type PurposeType,
   type SceneTalk,
@@ -1848,6 +1849,21 @@ function composeBinding(
       text: asker.givenName,
       sourceRecordIds: passed.refusedBefore,
     };
+  // What an earlier scene's last beat left between them (purpose-arcs.json
+  // `beats.leaves`): `left-condition` where the asked took up the condition
+  // then, `turned-down-condition` where they did not, and so on.
+  for (const [leaves, row] of Object.entries(passed.left)) {
+    if (row.taken.length)
+      facts[`left-${leaves}`] = {
+        text: asker.givenName,
+        sourceRecordIds: row.taken,
+      };
+    if (row.turnedDown.length)
+      facts[`turned-down-${leaves}`] = {
+        text: asker.givenName,
+        sourceRecordIds: row.turnedDown,
+      };
+  }
   // A committee trade coming due on the floor (legislature.ts
   // recordPromises): the member promised their vote, and the lines about a
   // promised vote need it.
@@ -3683,7 +3699,11 @@ export function replyInScene(
       : undefined;
   const answer = reached?.lines.find((row) => row.role === "asker");
   const filingId = scene.cause.facts.filingId;
+  // A reply said inside a beat answers the beat (a worry, a condition), not
+  // the ask: what the ask's own reply does to the world is left to it.
+  const toAsk = !line.beat;
   const enlists =
+    toAsk &&
     !!stakeKind &&
     !!filingId &&
     line.move === "request" &&
@@ -3697,7 +3717,7 @@ export function replyInScene(
     (row) => row.key === "stake-worked" || row.key === "stake-gave",
   );
   const backing =
-    lossPart && line.move === "promise" && answer
+    toAsk && lossPart && line.move === "promise" && answer
       ? rulesFile.familyStakes.behindMoves.includes(answer.move)
         ? "behind"
         : rulesFile.familyStakes.doubtMoves.includes(answer.move)
@@ -3713,7 +3733,11 @@ export function replyInScene(
   // is written on its record for the engines that read it, and a tie it
   // strains is written to closeness (the plan, section 3: "Each 'keeps'
   // becomes a write to the engine that owns it").
-  const ending = reached?.end?.ending;
+  // Where the answer opens a beat, the purpose has settled on this reply, and
+  // its ending is written here; an end past a beat writes only what the beat
+  // left (purpose-arcs.json `beats`), so every reader of the ending sees it
+  // once, on the reply that settled it.
+  const { ending, beat: beatLeft } = replyRecordEnding(reached);
   const aboutQuestion = scene.facts.find((row) => row.key === "about");
   // The concession call: conceding, or refusing to that night, is marked on
   // the reply for the press to put on the public record.
@@ -3739,13 +3763,30 @@ export function replyInScene(
       typeKey: scene.typeKey,
       causeId: scene.cause.id,
       ...(scene.variant ? { variant: scene.variant.variant } : {}),
-      move: theirs ?? line.move,
+      // A reply inside a beat keeps its move apart (`beatMove`), so no
+      // engine that answers the ask by the reply's move (a candidacy, an
+      // offer, an endorsement) reads a turned-down condition as a no.
+      ...(toAsk ? { move: theirs ?? line.move } : { beatMove: line.move }),
       ...(theirs ? { asked: line.move } : {}),
       line: line.text,
       ...(stakeKind ? { stake: stakeKind } : {}),
       ...(enlists && filingId ? { enlisted: filingId } : {}),
       ...(backing ? { backing } : {}),
       ...(ending ? { ending: ending.id, keeps: ending.keeps } : {}),
+      // What the last beat of the scene left (purpose-arcs.json `beats`):
+      // a condition, a worry, a suggestion, a reason, a counter-offer or a
+      // story, and whether the player took it up; the relation reader gives
+      // it to the next scene between the two (relation-facts.ts).
+      ...(beatLeft
+        ? {
+            beat: beatLeft.move,
+            leaves: beatLeft.leaves,
+            beatTaken: beatLeft.taken ? "yes" : "no",
+          }
+        : {}),
+      // A reply inside a beat answers the beat, not the purpose: the relation
+      // reader does not count it as help or a refusal of the ask.
+      ...(line.beat ? { inBeat: line.beat } : {}),
       // A promise a record can settle: its kind and its tie, from the
       // ending's row in src/director/data/promise-endings.json (promises.ts). stopgapId:
       // SG-WORDS-favor-promise-keeps-unread (endings with no row yet)
@@ -3880,7 +3921,7 @@ export function replyInScene(
       undefined,
       { cause: `scene-ending:${ending!.keeps}`, sourceId: id },
     );
-  if (stakeKind && line.move === "deflect")
+  if (toAsk && stakeKind && line.move === "deflect")
     coreAPI(core).relationship(
       scene.askedId,
       scene.askerId,
