@@ -102406,7 +102406,7 @@
       "key": "scene-talk.follow-press.then-you-know-what-i-d-do-on-a-signature-only-gets-me-the-chance-to-do-it",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Then you know what I'd do on {about}. A signature only gets me the chance to do it.",
+      "text": "So you know what I'd do on {about}. A signature only gets me the chance to do it.",
       "uses": [
         {
           "subject": "scene",
