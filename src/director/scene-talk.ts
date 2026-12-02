@@ -3066,7 +3066,7 @@ export function composeSceneTalk(
       );
       if (!ok)
         beatGaps.add(
-          `${gapLabel}/beat/${chainOf(row.candidate)} reply after ${row.candidate}`,
+          `${gapLabel}/beat-reply/${chainOf(row.candidate)} after ${row.candidate}`,
         );
       return ok;
     };

@@ -271,7 +271,7 @@ describe("the web inside a scene", () => {
     const talk = compose([...bankParts, ...opening]);
     expect(paths(talk.tree).every((row) => row.beats.length === 0)).toBe(true);
     expect(talk.beatGaps).toContain(
-      `${PURPOSE}/beat/condition reply after condition`,
+      `${PURPOSE}/beat-reply/condition after condition`,
     );
   });
 
