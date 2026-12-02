@@ -6117,17 +6117,7 @@
           "requiresFacts": ["nation"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": [
         "personality-v1:facet-humble",
         "personality-v1:facet-fair-minded"
@@ -6156,17 +6146,7 @@
           "requiresFacts": ["nation"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": ["personality-v1:facet-humble", "personality-v1:facet-calm"],
       "origin": "authored",
       "author": "Story Speeches",
@@ -6192,17 +6172,7 @@
           "requiresFacts": ["nation"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": [
         "personality-v1:facet-fair-minded",
         "personality-v1:facet-mediating"
@@ -6237,17 +6207,7 @@
           "requiresFacts": ["other-side"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": ["personality-v1:facet-polite", "personality-v1:facet-forgiving"],
       "origin": "authored",
       "author": "Story Speeches",
@@ -6279,17 +6239,7 @@
           "requiresFacts": ["other-side"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": ["personality-v1:facet-analytical", "personality-v1:facet-calm"],
       "origin": "authored",
       "author": "Story Speeches",
@@ -6315,17 +6265,7 @@
           "requiresFacts": ["other-side", "nation"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": [
         "personality-v1:facet-sincere",
         "personality-v1:facet-fair-minded"
@@ -6354,17 +6294,7 @@
           "requiresFacts": ["nation"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": ["personality-v1:facet-calm", "personality-v1:facet-persistent"],
       "origin": "authored",
       "author": "Story Speeches",
@@ -6390,17 +6320,7 @@
           "requiresFacts": ["nation"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": ["personality-v1:facet-blunt", "personality-v1:facet-sincere"],
       "origin": "authored",
       "author": "Story Speeches",
@@ -6426,17 +6346,7 @@
           "requiresFacts": ["nation"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": [
         "personality-v1:facet-humble",
         "personality-v1:facet-duty-bound"
@@ -6465,17 +6375,7 @@
           "requiresFacts": ["nation"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": [
         "personality-v1:facet-tender-hearted",
         "personality-v1:facet-sincere"
@@ -6504,17 +6404,7 @@
           "requiresFacts": ["nation"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": ["personality-v1:facet-analytical", "personality-v1:facet-calm"],
       "origin": "authored",
       "author": "Story Speeches",
@@ -6851,17 +6741,7 @@
           "requiresFacts": ["realm-name"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": [
         "personality-v1:facet-humble",
         "personality-v1:facet-fair-minded"
@@ -6884,17 +6764,7 @@
           "requiresFacts": ["realm-name"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": [
         "personality-v1:facet-fair-minded",
         "personality-v1:facet-mediating"
@@ -6917,17 +6787,7 @@
           "requiresFacts": ["realm-name"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": ["personality-v1:facet-humble", "personality-v1:facet-calm"],
       "origin": "authored",
       "author": "Story Speeches",
@@ -6947,17 +6807,7 @@
           "requiresFacts": ["realm-name"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": ["personality-v1:facet-calm", "personality-v1:facet-persistent"],
       "origin": "authored",
       "author": "Story Speeches",
@@ -6977,17 +6827,7 @@
           "requiresFacts": ["realm-name"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": [
         "personality-v1:facet-tender-hearted",
         "personality-v1:facet-sincere"
@@ -7010,17 +6850,7 @@
           "requiresFacts": ["realm-name"]
         }
       ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
+      "after": ["stand", "stand-reason", "pledge"],
       "lean": ["personality-v1:facet-humble", "personality-v1:facet-blunt"],
       "origin": "authored",
       "author": "Story Speeches",
