@@ -5887,8 +5887,9 @@ function growIntoRoom(box) {
   if (hidden <= 1 || room <= 1) return;
   let next = box.clientHeight + Math.min(hidden, Math.floor(room));
   // Rows of a fixed height are taken whole: the foot of the box never cuts one.
+  // A list the room holds entire is left whole (rows of unequal height would otherwise lose one).
   const step = Number(box.dataset.rowStep);
-  if (step > 0) {
+  if (step > 0 && next < box.scrollHeight - 1) {
     const gap = parseFloat(getComputedStyle(box.firstElementChild).rowGap) || 0;
     next = Math.max(
       box.clientHeight,
@@ -5991,6 +5992,10 @@ function closeSheet() {
   $("game").classList.remove("sheet-open");
 }
 $("sheet-close").addEventListener("click", closeSheet);
+// A roster screen's next page is fitted like a sheet just opened (its lists, the panel's height).
+$("sheet-body").addEventListener("roster-page", (event) =>
+  fitPagers(event.target),
+);
 document.addEventListener("fullscreenchange", () => {
   const checkbox = document.querySelector('[data-testid="options-fullscreen"]');
   if (checkbox) checkbox.checked = Boolean(document.fullscreenElement);
