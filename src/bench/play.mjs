@@ -4776,7 +4776,7 @@ const sheets = {
       const trim = (tries = 0) => {
         // A list built before its screen is on the page waits for its place.
         if (!list.isConnected) {
-          if (tries < 60) requestAnimationFrame(() => trim(tries + 1));
+          if (tries < 60) window.requestAnimationFrame(() => trim(tries + 1));
           return;
         }
         while (
@@ -4785,7 +4785,7 @@ const sheets = {
         )
           list.lastElementChild.remove();
       };
-      requestAnimationFrame(() => trim());
+      window.requestAnimationFrame(() => trim());
       return list;
     };
     const voteList = (votes, allowance = 0) =>
