@@ -48,7 +48,11 @@ import {
   CAMPAIGNS_MODULE_ID,
   type CampaignRow,
 } from "../core2/modules/campaigns";
-import { ELECTIONS_MODULE_ID, filingOf } from "../core2/modules/elections";
+import {
+  ELECTIONS_MODULE_ID,
+  SEAT_OFFERED_EVENT,
+  filingOf,
+} from "../core2/modules/elections";
 import { filingClerkFor } from "../core2/modules/campaigns";
 import { localClerkFor } from "../core2/modules/candidacy";
 import { STAFF_MODULE_ID, servingStaffOf } from "../core2/modules/staff";
@@ -545,9 +549,27 @@ export function civicFill(
     }
     case "appointer": {
       // A town post's record names who appointed to it.
-      const named = core.durableLog.get(moment.causeId)?.facts?.appointedBy;
+      const cause = core.durableLog.get(moment.causeId);
+      const named = cause?.facts?.appointedBy;
       if (typeof named === "string" && core.people.has(named))
         return free(living(core, [named]));
+      // A vacant seat the body offers the player (elections' seat offer):
+      // the body's presiding officer calls, else the clerk who keeps its papers.
+      if (cause?.kind === SEAT_OFFERED_EVENT) {
+        const officeId = cause.facts?.officeId;
+        const presiding =
+          typeof officeId === "string" &&
+          api.state.modules.has(LEADERSHIP_MODULE_ID)
+            ? presidingOfficer(api, officeId)
+            : null;
+        const clerk = localClerkFor(api, "municipalOffice")?.personId ?? null;
+        return free(
+          living(
+            core,
+            [presiding, clerk].filter((id) => id !== moment.personId),
+          ),
+        ).slice(0, 1);
+      }
       // A central bank governor is named by the president and confirmed by
       // the Senate (`board-appointer.ts`), so the president serving that day
       // announces it. A reserve bank president is reappointed by the bank

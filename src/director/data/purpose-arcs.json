@@ -4105,6 +4105,43 @@
           "when": {}
         }
       ]
+    },
+    "seat-offer": {
+      "state": "request",
+      "replies": ["ask", "agree", "decline"],
+      "follow": {
+        "ask": ["answer"],
+        "agree": ["thank"],
+        "decline": ["press", "accept"]
+      },
+      "again": {
+        "answer": ["agree", "decline"],
+        "press": ["agree", "decline"]
+      },
+      "endings": [
+        {
+          "id": "taking-the-seat",
+          "label": "You take the seat",
+          "keeps": "promise",
+          "when": {
+            "reply": ["agree"]
+          }
+        },
+        {
+          "id": "turned-down",
+          "label": "You turned it down",
+          "keeps": "none",
+          "when": {
+            "reply": ["decline"]
+          }
+        },
+        {
+          "id": "left-there",
+          "label": "Left it there",
+          "keeps": "none",
+          "when": {}
+        }
+      ]
     }
   },
   "beats": {

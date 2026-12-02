@@ -2273,6 +2273,75 @@
       "stakes": ["office"]
     },
     {
+      "key": "seat-appointment-offer",
+      "receive": {
+        "age": "any",
+        "counterpart": "apart",
+        "seat": "any"
+      },
+      "note": "A town seat the law fills by appointment is offered to the player first (the elections engine's seat-appointment-offered record names the player, the seat and office, and the record of theirs that brought them to the body's notice; owner, Nov 16). The body's presiding officer calls, else its clerk. A yes takes the seat (answerVacancyOffer); a no lets the body seat someone else. The Blockers lane built the record and its reply on Nov 17 (#9823) with no scene to stage it.",
+      "roles": [
+        {
+          "key": "appointer",
+          "fill": "appointer",
+          "count": "one",
+          "moves": [
+            "greet",
+            "request",
+            "answer",
+            "thank",
+            "press",
+            "accept",
+            "promise",
+            "warn"
+          ],
+          "wants": ["commit"],
+          "bearing": "calm"
+        },
+        {
+          "key": "you",
+          "fill": "subject",
+          "count": "one",
+          "moves": ["ask", "agree", "decline"],
+          "wants": ["play-safe"],
+          "bearing": "braced"
+        }
+      ],
+      "setting": ["phone"],
+      "timing": "at-cause",
+      "causes": [
+        {
+          "match": {
+            "label": "cause:event:seat-appointment-offered",
+            "counterpart": "none",
+            "causeFacts": [
+              {
+                "key": "askedId",
+                "is": "subject"
+              }
+            ]
+          },
+          "causeEngine": "elections",
+          "causeRecord": "seat-appointment-offered",
+          "bind": {
+            "appointer": "appointer",
+            "you": "subject"
+          },
+          "opener": "appointer",
+          "opening": "request"
+        }
+      ],
+      "tag": {
+        "key": "favor-asked",
+        "endpoint": "political",
+        "registers": ["scene-talk", "scene-words", "journal"]
+      },
+      "purpose": "seat-offer",
+      "asker": "appointer",
+      "asked": "you",
+      "stakes": ["office"]
+    },
+    {
       "key": "recall",
       "receive": {
         "age": "any",
