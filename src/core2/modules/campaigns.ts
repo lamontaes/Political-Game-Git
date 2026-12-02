@@ -2192,6 +2192,22 @@ function minutesAtWork(
 }
 
 /**
+ * The contests that make one race with `contestId`: the at-large seats up the same day are one race
+ * (`atLargeGroup`), any other contest is its own. The one read the campaign day's standing, the
+ * rival check and the ask lists share.
+ */
+export function raceContestIds(
+  api: CoreAPI,
+  contestId: string,
+): readonly string[] {
+  const contest = elections(api, "contests").get(contestId) as
+    ContestRow | undefined;
+  return contest
+    ? atLargeGroup(api, contest).map((row) => row.id)
+    : [contestId];
+}
+
+/**
  * A rival's own filing in a campaign's race: the person's filing standing in
  * the same contest, or another seat of the same at-large race (on its
  * ballot, or with its petition out) when they are
@@ -2209,12 +2225,7 @@ export function rivalFiling(
   if (personId === campaign.candidateId) return null;
   // The at-large seats up that day are one race (`atLargeGroup`): a filing
   // for any of its seats runs against every candidate in it.
-  const contest = elections(api, "contests").get(campaign.contestId) as
-    ContestRow | undefined;
-  const contestIds = contest
-    ? atLargeGroup(api, contest).map((row) => row.id)
-    : [campaign.contestId];
-  for (const contestId of contestIds) {
+  for (const contestId of raceContestIds(api, campaign.contestId)) {
     const own = ballot(api, contestId).find((f) => f.personId === personId);
     if (own) return own;
   }
