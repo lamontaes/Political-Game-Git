@@ -90,7 +90,12 @@ import { travelScreen } from "./ui/travel-screen.mjs";
 import { meetingItem } from "./ui/meeting-item.mjs";
 
 import { prose, heading, labeled, smallText } from "./ui/text.mjs";
-import { engraveMasthead, readerBody, readerMore } from "./ui/newspaper.mjs";
+import {
+  editionDate,
+  engraveMasthead,
+  readerBody,
+  readerMore,
+} from "./ui/newspaper.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
 import {
   stripScreen,
@@ -582,7 +587,12 @@ function openNewsReader(news) {
   };
   $("news-reader-masthead").textContent = outlet.name ?? controls.news.desk;
   engraveMasthead($("news-reader-masthead"), outlet);
-  $("news-reader-date").textContent = dateWords(today(), { weekday: true });
+  $("news-reader-date").textContent = dateWords(
+    editionDate(news.stories, today()),
+    {
+      weekday: true,
+    },
+  );
   $("news-reader").className = `panel paper paper-${
     ["broadsheet", "modern", "tabloid", "weekly"].includes(outlet.layout)
       ? outlet.layout
@@ -882,6 +892,9 @@ function renderPacket(value) {
   packet = value ?? packet;
   const open = packet?.kind === "stop";
   $("hour").disabled = $("day").disabled = $("week").disabled = busy || open;
+  // A press while a press is still running does nothing (`act` takes one at a time), so
+  // the button says so instead of looking pressable and ignoring the click.
+  $("continue").disabled = busy;
   show("continue", packet?.kind === "stop");
   if (packet) {
     clockAt = packet.at;
@@ -924,11 +937,59 @@ async function renderJournalNote() {
   }
   shownJournalLine = line;
 }
+/**
+ * A race the player announced for whose filing is open, or closes within the week, is a toast
+ * until they file: the Calendar's own line for it, and File for it opens the counter. Derived from
+ * the records on every refresh, so a game loaded onto an open window shows it too; a close is
+ * remembered for that stage of that race, and the closing week brings it back.
+ */
+const closedFilingNotes = new Set();
+// The race whose page the Elections tab opens on, once (Sim to a filing day sets it).
+let electionsFocus = null;
+// The filing morning a Sim to is running toward: its race's page opens when the clock reaches it.
+let filingJump = null;
+async function landOnFilingMorning() {
+  if (!filingJump || today() < filingJump.date || packet?.kind === "stop")
+    return false;
+  const { contestId, date } = filingJump;
+  // Past the morning (the player went on another way): nothing to land on.
+  filingJump = null;
+  if (today() > date) return false;
+  electionsFocus = contestId;
+  await openSheet("campaigns");
+  return true;
+}
+async function renderFilingNote() {
+  const notices = await api("/api/government/filing-notices").catch(() => null);
+  // A read that failed leaves the toast as it is.
+  if (!notices) return;
+  const note = notices.find(
+    (n) => !closedFilingNotes.has(`${n.contestId}:${n.stage}`),
+  );
+  if (!note) {
+    hideToast($("filing-note"));
+    return;
+  }
+  const key = `${note.contestId}:${note.stage}`;
+  $("filing-note-label").textContent = controls.localRaces.fileForIt;
+  $("filing-note-line").textContent = note.line;
+  $("filing-note-open").onclick = () => {
+    closedFilingNotes.add(key);
+    hideToast($("filing-note"));
+    openFiling(note.filedWith, note.contestId);
+  };
+  $("filing-note-close").onclick = () => {
+    closedFilingNotes.add(key);
+    hideToast($("filing-note"));
+  };
+  showToast($("filing-note"));
+}
 async function refresh(scene = {}) {
   await Promise.all([
     renderScene(scene),
     renderCard(),
     renderJournalNote(),
+    renderFilingNote(),
     markNews(false),
   ]);
   // When your character dies, carry on as someone connected to them.
@@ -951,6 +1012,7 @@ async function refresh(scene = {}) {
   // No card notice that "a law took effect" (owner, Oct 27: "Why am I getting a
   // notification that a law took effect?"): a law that reaches the player is
   // told by its own scene and story, which say how.
+  if (await landOnFilingMorning()) return;
   if (openTab) await openSheet(openTab);
 }
 
@@ -982,6 +1044,13 @@ async function act(path) {
       // (or, with no ballot here, go on with the day).
       await electionMorning(result.pollingPlace);
       busy = false;
+      // A Continue already spent the stop that brought the day here, so sending it again
+      // is refused as stale (every election morning reached by Continue, the second
+      // request of the recorded replays): take back what the server holds instead.
+      if (path.startsWith("/api/resume")) {
+        if (!(await resyncOpenStop())) await refresh();
+        return;
+      }
       return act(path);
     }
     await refresh();
@@ -1663,7 +1732,10 @@ function atThePolls(scene) {
       $("ballot").replaceChildren(
         ballotPaper({
           contests: scene.contests,
-          labels: { ...labels, blank: controls.polling?.leaveBlank },
+          labels: {
+            ...labels,
+            blank: controls.polling?.leaveBlank,
+          },
           onMark: async (contestId, candidateId) => {
             // The visit may already be over (voted, or the polls closed): the ballot closes
             // with it and goes on, never a live button on a ballot nobody is standing at.
@@ -3540,8 +3612,9 @@ const sheets = {
       calendarScreen({
         date,
         items,
-        labels,
+        labels: { ...labels, fileForIt: controls.localRaces.fileForIt },
         held: packet?.kind === "stop",
+        onFile: ({ contestId, filedWith }) => openFiling(filedWith, contestId),
         onAdvance: (day) => {
           closeSheet();
           act(`/api/advance?mode=calendar&date=${day}`);
@@ -3935,7 +4008,7 @@ const sheets = {
       trail: part,
       presentation: { imageUrl: part.picture },
       presentCount: 0,
-      presentNames: [],
+      present: [],
       reasons: [],
       organizationId: part.filing.id,
     }));
@@ -3968,42 +4041,27 @@ const sheets = {
             .replace("{day}", dateWords(hours.opens.date, { weekday: true }))
             .replace("{time}", timeWords(hours.opens.minuteOfDay))
         : "";
+      // Everyone named opens their card.
       const known = new Set((p.known ?? []).map((k) => k.name));
-      const who = peopleSentence([
-        ...(p.known ?? []).map((k) => ({
-          name: k.name,
+      const who = peopleSentence(
+        [
+          ...(p.known ?? []),
+          ...(p.present ?? []).filter((person) => !known.has(person.name)),
+        ].map((person) => ({
+          name: person.name,
           onOpen: () => {
             closeSheet();
-            showPerson({ personId: k.personId });
+            showPerson({ personId: person.personId });
           },
         })),
-        ...(p.presentNames ?? [])
-          .filter((name) => !known.has(name))
-          .map((name) => ({ name })),
-      ]);
+      );
       const open = p.filing
         ? opensLine || labels.filing
         : p.presentCount
           ? labels.open
           : labels.closed;
-      // Why it is listed (play-travel-in-a-village-lists-no-town-office): each
-      // of the records' reasons once.
-      const why = p.filing
-        ? [labels.reasons?.filing].filter(Boolean)
-        : [
-            ...new Set(
-              (p.reasons ?? [])
-                .map((r) => labels.reasons?.[r.kind])
-                .filter(Boolean),
-            ),
-          ];
       return {
-        facts: [
-          { label: labels.openLabel, value: open },
-          ...(why.length
-            ? [{ label: labels.why, value: why.join(" · ") }]
-            : []),
-        ],
+        facts: [{ label: labels.openLabel, value: open }],
         who,
         does: doHere(p),
       };
@@ -4023,7 +4081,15 @@ const sheets = {
                 // Who is there now, as every place says.
                 load: async () => ({
                   who: home.who.length
-                    ? peopleSentence(home.who.map((name) => ({ name })))
+                    ? peopleSentence(
+                        home.who.map((person) => ({
+                          name: person.name,
+                          onOpen: () => {
+                            closeSheet();
+                            showPerson({ personId: person.personId });
+                          },
+                        })),
+                      )
                     : null,
                 }),
                 go: { label: labels.goHome, onClick: goHome },
@@ -4271,32 +4337,37 @@ const sheets = {
         ),
       });
       simButton.dataset.testid = "sim-to-filing";
-      simButton.addEventListener("click", () => {
+      simButton.addEventListener("click", async () => {
         closeSheet();
-        act(`/api/advance?mode=calendar&date=${race.filingOpens}`);
+        await act(`/api/advance?mode=calendar&date=${race.filingOpens}`);
+        // Landed on the filing morning with the clock free: the race's page is open with File for it.
+        // A stop on the way (a scene, the polls) keeps the clock; the run on to that morning, once
+        // the stop is released, lands there the same way (refresh), and the toast and the Calendar
+        // offer the filing too.
+        filingJump = { contestId: race.contestId, date: race.filingOpens };
+        await landOnFilingMorning();
       });
-      // A race the player cannot run for says so on a disabled button, never on a caption under
-      // the buttons (the CTO's send-back, Nov 24; the Nov 8 no-subtext rule), and then offers no
-      // Sim to a filing date that is not theirs. A race not yet open says it through its dates
-      // and its Sim button alone.
+      // A race the player cannot file for today keeps its File for it, disabled, and says why when
+      // the pointer rests on it: the engine's reason in words (owner, Dec 1: "put the reason on the
+      // disabled button itself ... where you hover over it and then it tells you"), never a caption
+      // under the buttons (the Nov 8 no-subtext rule) and never a native title. A race whose filing
+      // hasn't opened keeps its Sim to the opening day.
+      const whyNot =
+        cannotFileWords ?? (race.bar ? closedOfficeWords(race, labels) : null);
       const refusedButton =
-        !mayFile &&
-        !race.mayAnnounce &&
-        !race.announced &&
-        !cannotFileWords &&
-        race.bar &&
-        race.bar !== "window-not-open" &&
-        labels.refusal[race.bar]
+        !filed.has(race.contestId) && !(mayFile && !cannotFile) && whyNot
           ? makeButton({
-              textContent: closedOfficeWords(race, labels),
+              textContent: labels.fileForIt,
               disabled: true,
+              reason: whyNot,
             })
           : null;
+      if (refusedButton) refusedButton.dataset.testid = "file-for-it-disabled";
       const raceButtons = [
         ...(mayFile && !cannotFile ? [fileButton] : []),
         ...(race.mayAnnounce ? [announceButton] : []),
         ...(refusedButton ? [refusedButton] : []),
-        ...(opensLater && !refusedButton ? [simButton] : []),
+        ...(opensLater && race.bar === "window-not-open" ? [simButton] : []),
       ];
       return [
         rosterTitle(
@@ -4401,9 +4472,6 @@ const sheets = {
               ]),
             ),
             ...(raceButtons.length ? [buttonRow(...raceButtons)] : []),
-            ...(cannotFileWords
-              ? [prose(cannotFileWords, "record-empty")]
-              : []),
           ),
         ),
       ];
@@ -4485,7 +4553,9 @@ const sheets = {
       aside:
         (filed.has(race.contestId)
           ? status(race)
-          : race.announced
+          : // An announced race says so only until its window opens: then the row says File for it.
+            race.announced &&
+              !(race.filingOpen && race.playerMayFile && race.filedWith)
             ? labels.youAnnounced
             : // Old enough only after this race's filing closes: filing never
               // opens for them in this race, so its line names no filing day.
@@ -4553,10 +4623,13 @@ const sheets = {
         : []),
     ];
     if (!groups.length) return [prose(labels.noBallot, "record-empty")];
+    const focus = electionsFocus;
+    electionsFocus = null;
     return rosterScreen({
       title: labels.title,
       groups,
       className: "elections-screen",
+      chosenKey: focus,
       // The tab already says Elections; every row takes its aside on its own
       // line, and the list shows whole rows only.
       headed: false,
@@ -5739,6 +5812,12 @@ function fitPagersNow(root, waits = 30) {
         break;
       }
       growIntoRoom(box);
+      // The pager cuts itself back to whole rows when its grid settles, after this fit: it asks
+      // for the room again then.
+      if (!box.dataset.grows) {
+        box.dataset.grows = "";
+        box.addEventListener("pagerfit", () => growIntoRoom(box));
+      }
     }
     // The News list is a capped list, not a pager: it takes the room the same way.
     for (const list of root.querySelectorAll(".news-list")) growIntoRoom(list);
