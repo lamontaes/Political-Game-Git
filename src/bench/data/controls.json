@@ -1107,12 +1107,8 @@
     "countyOffice": "County office",
     "refusal": {
       "not-your-office": "You can't run for this office.",
-      "not-your-town": "This seat belongs to another town.",
       "window-not-open": "Filing for this race hasn't opened yet.",
-      "window-closed": "Filing for this race has closed.",
-      "other-district": "This seat is in another district. You run for your own.",
-      "filed-elsewhere": "You have already filed for another seat on this body.",
-      "at-large-elsewhere": "These seats are one race, and you file for it under its first seat."
+      "window-closed": "Filing for this race has closed."
     },
     "noBallot": "No local election is on the calendar",
     "dates": "Dates",

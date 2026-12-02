@@ -22,6 +22,8 @@ try {
     for (const race of ballot.races ?? []) {
       race.bar = scenario.bar;
       race.barWhy = null;
+      // The scenario's bar is the one reason on show (a real age rule would say its own).
+      race.cannotFile = null;
       race.mayAnnounce = false;
       race.announced = false;
       if (scenario.bar === "window-closed") {
