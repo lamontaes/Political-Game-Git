@@ -101673,10 +101673,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-call.with-every-place-counted-winners-win-the-seats-seats-for-office-with-the-most-vo",
+      "key": "scene-talk.narrate-returns-call.with-every-place-counted-winners-win-the-seats-seats-for-office",
       "move": "narrate-returns-call",
       "kind": "spoken",
-      "text": "With every place counted, {winners} win the {seats} seats for {office}, with the most votes for {winner}.",
+      "text": "With every place counted, {winners} win the {seats} seats for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -101685,7 +101685,7 @@
           "step": "narrate",
           "move": "returns-call",
           "role": "narrator",
-          "requiresFacts": ["several", "winners", "seats", "office", "winner"]
+          "requiresFacts": ["several", "winners", "seats", "office"]
         }
       ],
       "bearing": "calm",
@@ -101789,10 +101789,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-call.the-most-votes-went-to-winner-and-winners-take-the-seats-seats-in-the-race-for-o",
+      "key": "scene-talk.narrate-returns-call.every-place-is-in-and-winners-take-the-seats-seats-in-the-race-for-office",
       "move": "narrate-returns-call",
       "kind": "spoken",
-      "text": "The most votes went to {winner}, and {winners} take the {seats} seats in the race for {office}.",
+      "text": "Every place is in, and {winners} take the {seats} seats in the race for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -101801,7 +101801,7 @@
           "step": "narrate",
           "move": "returns-call",
           "role": "narrator",
-          "requiresFacts": ["several", "winners", "seats", "office", "winner"]
+          "requiresFacts": ["several", "winners", "seats", "office"]
         }
       ],
       "bearing": "calm",
