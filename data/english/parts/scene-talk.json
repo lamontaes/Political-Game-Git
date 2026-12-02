@@ -98154,6 +98154,1756 @@
         "a-text-asking-if-you-want-to-talk",
         "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"
       ]
+    },
+    {
+      "key": "scene-talk.continue-condition.friend-ask-come-for-an-hour-even-if-it-s-only-the-hour-i-have-to-be-back-in-place-early",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Come for an hour, even if it's only the hour. I have to be back in {place} early.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "agree",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.friend-ask-one-thing-don-t-make-it-a-thing-about-work-i-get-enough-of-that-in-place",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "One thing: don't make it a thing about work. I get enough of that in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "agree",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.friend-ask-an-hour-is-plenty-i-ll-hold-the-rest-of-the-day-in-place-for-work",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "An hour is plenty. I'll hold the rest of the day in {place} for work.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-condition.friend-ask-come-for-an-hour-even-if-it-s-only-the-hour-i-have-to-be-back-in-place-early",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.friend-ask-deal-no-work-talk-and-i-won-t-ask-about-it-once-we-leave-place-s-offices",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Deal. No work talk, and I won't ask about it once we leave {place}'s offices.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-condition.friend-ask-one-thing-don-t-make-it-a-thing-about-work-i-get-enough-of-that-in-place",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.friend-ask-an-hour-and-i-ll-pick-the-place-so-we-aren-t-stuck-across-place",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "An hour, and I'll pick the place so we aren't stuck across {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-condition.friend-ask-come-for-an-hour-even-if-it-s-only-the-hour-i-have-to-be-back-in-place-early",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.friend-ask-what-do-you-want-to-talk-about-in-place-if-it-isn-t-work",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What do you want to talk about in {place}, if it isn't work?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-condition.friend-ask-one-thing-don-t-make-it-a-thing-about-work-i-get-enough-of-that-in-place",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.friend-ask-i-d-like-to-stay-longer-than-an-hour-i-ll-stay-till-you-have-to-go-in-place",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd like to stay longer than an hour. I'll stay till you have to go in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-condition.friend-ask-come-for-an-hour-even-if-it-s-only-the-hour-i-have-to-be-back-in-place-early",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.friend-ask-good-thank-you-an-hour-will-do-me-good-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. An hour will do me good in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "agree",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.friend-ask-you-pick-then-i-ll-follow-you-across-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "You pick, then. I'll follow you across {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.reply-bargain.friend-ask-an-hour-and-i-ll-pick-the-place-so-we-aren-t-stuck-across-place",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.friend-ask-anything-else-the-weather-the-neighbors-where-you-d-go-if-you-left-place-for-a-w",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Anything else. The weather, the neighbors, where you'd go if you left {place} for a week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.friend-ask-what-do-you-want-to-talk-about-in-place-if-it-isn-t-work",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.friend-ask-alright-stay-as-long-as-it-s-good-and-i-ll-tell-you-when-place-calls-me-back",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. Stay as long as it's good, and I'll tell you when {place} calls me back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.friend-ask-are-you-sure-i-don-t-want-to-keep-you-from-your-afternoon-in-place",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Are you sure? I don't want to keep you from your afternoon in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.friend-ask-i-m-not-good-at-the-version-of-this-outside-work-i-run-out-of-things-to-say-in-p",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'm not good at the version of this outside work. I run out of things to say in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "agree",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.friend-ask-you-won-t-run-out-we-have-a-whole-town-in-place-to-complain-about",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "You won't run out. We have a whole town in {place} to complain about.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-worry.friend-ask-i-m-not-good-at-the-version-of-this-outside-work-i-run-out-of-things-to-say-in-p",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.friend-ask-if-it-goes-quiet-i-ll-fill-it-i-m-good-at-that-in-place",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "If it goes quiet, I'll fill it. I'm good at that in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-worry.friend-ask-i-m-not-good-at-the-version-of-this-outside-work-i-run-out-of-things-to-say-in-p",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.friend-ask-i-get-like-that-too-i-rehearse-what-i-ll-say-on-the-way-over-to-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I get like that too. I rehearse what I'll say on the way over to {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-worry.friend-ask-i-m-not-good-at-the-version-of-this-outside-work-i-run-out-of-things-to-say-in-p",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.friend-ask-you-talk-fine-to-me-every-day-in-place-this-is-the-same-thing-with-food",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You talk fine to me every day in {place}. This is the same thing, with food.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-worry.friend-ask-i-m-not-good-at-the-version-of-this-outside-work-i-run-out-of-things-to-say-in-p",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.friend-ask-that-helps-thank-you-i-feel-better-about-place-already",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That helps. Thank you. I feel better about {place} already.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "comfort",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.friend-ask-thank-you-then-i-ll-just-show-up-and-let-you-carry-it-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. Then I'll just show up and let you carry it in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.friend-ask-you-ll-really-fill-the-quiet-because-i-ll-hold-you-to-it-in-place",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "You'll really fill the quiet? Because I'll hold you to it in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.friend-ask-then-we-re-both-rehearsing-that-s-a-start-in-place",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we're both rehearsing. That's a start in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.friend-ask-what-do-you-rehearse-i-want-to-know-what-i-m-up-against-in-place",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What do you rehearse? I want to know what I'm up against in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.friend-ask-that-s-different-at-work-i-know-what-i-m-there-for-in-place",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "That's different. At work I know what I'm there for in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "disagree",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.friend-ask-bring-someone-along-if-you-like-it-might-be-easier-with-three-in-place",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Bring someone along if you like. It might be easier with three in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "agree",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.friend-ask-i-ll-bring-someone-someone-from-place-who-won-t-take-over",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll bring someone. Someone from {place} who won't take over.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-suggest.friend-ask-bring-someone-along-if-you-like-it-might-be-easier-with-three-in-place",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.friend-ask-who-did-you-have-in-mind-i-don-t-want-to-turn-it-into-a-crowd-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who did you have in mind? I don't want to turn it into a crowd in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-suggest.friend-ask-bring-someone-along-if-you-like-it-might-be-easier-with-three-in-place",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.friend-ask-i-d-rather-it-was-just-us-three-makes-it-a-meeting-in-place",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather it was just us. Three makes it a meeting in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-suggest.friend-ask-bring-someone-along-if-you-like-it-might-be-easier-with-three-in-place",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.friend-ask-good-thank-you-that-takes-the-pressure-off-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. That takes the pressure off in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "agree",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.friend-ask-nobody-in-particular-whoever-you-trust-in-place-to-keep-it-easy",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Nobody in particular. Whoever you trust in {place} to keep it easy.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "ask",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.friend-ask-alright-just-us-that-s-easier-anyway-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright, just us. That's easier anyway in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.friend-ask-are-you-sure-i-d-hate-for-the-two-of-us-to-run-out-of-things-to-say-in-place",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Are you sure? I'd hate for the two of us to run out of things to say in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.friend-ask-the-last-time-i-did-something-like-this-was-before-i-came-to-place-i-wasn-t-sure",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "The last time I did something like this was before I came to {place}. I wasn't sure I remembered how.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "agree",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.friend-ask-before-you-came-to-place-what-was-that-like",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Before you came to {place}? What was that like?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-story.friend-ask-the-last-time-i-did-something-like-this-was-before-i-came-to-place-i-wasn-t-sure",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.friend-ask-i-haven-t-done-it-in-a-while-either-i-m-glad-you-asked-in-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I haven't done it in a while either. I'm glad you asked in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-story.friend-ask-the-last-time-i-did-something-like-this-was-before-i-came-to-place-i-wasn-t-sure",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.friend-ask-thank-you-for-telling-me-that-it-makes-the-invitation-in-place-mean-more",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me that. It makes the invitation in {place} mean more.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-story.friend-ask-the-last-time-i-did-something-like-this-was-before-i-came-to-place-i-wasn-t-sure",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.friend-ask-louder-mostly-and-longer-nobody-left-early-here-in-place-i-keep-checking-the-tim",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Louder, mostly, and longer. Nobody left early. Here in {place} I keep checking the time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.friend-ask-before-you-came-to-place-what-was-that-like",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.friend-ask-is-that-so-who-was-the-last-person-you-did-this-with-in-place",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Is that so? Who was the last person you did this with in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.friend-ask-then-it-s-good-we-re-doing-it-i-m-glad-it-s-you-in-place",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then it's good we're doing it. I'm glad it's you in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.friend-ask-i-ll-tell-you-the-rest-of-it-over-the-meal-in-place",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll tell you the rest of it over the meal in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "thank",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-reason.friend-ask-it-isn-t-about-you-this-month-in-place-has-used-up-most-of-what-i-ve-got",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "It isn't about you. This month in {place} has used up most of what I've got.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "decline",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-reason.friend-ask-i-asked-because-i-d-like-to-know-you-outside-place-s-usual-places-that-s-all",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I asked because I'd like to know you outside {place}'s usual places. That's all.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "decline",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.friend-ask-what-s-been-using-it-all-up-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What's been using it all up in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-reason.friend-ask-it-isn-t-about-you-this-month-in-place-has-used-up-most-of-what-i-ve-got",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.friend-ask-you-say-that-but-the-invitation-was-kind-i-don-t-want-it-to-go-to-waste-in-place",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You say that, but the invitation was kind. I don't want it to go to waste in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-reason.friend-ask-it-isn-t-about-you-this-month-in-place-has-used-up-most-of-what-i-ve-got",
+          "beat": "reason"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-reason.friend-ask-i-asked-because-i-d-like-to-know-you-outside-place-s-usual-places-that-s-all",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-accept.friend-ask-i-understand-it-ll-keep-until-place-is-a-little-easier",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "I understand. It'll keep until {place} is a little easier.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-reason.friend-ask-it-isn-t-about-you-this-month-in-place-has-used-up-most-of-what-i-ve-got",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-accept.friend-ask-thank-you-for-saying-so-we-can-try-it-when-it-suits-both-of-us-in-place",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "Thank you for saying so. We can try it when it suits both of us in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-reason.friend-ask-i-asked-because-i-d-like-to-know-you-outside-place-s-usual-places-that-s-all",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.friend-ask-work-and-family-and-the-town-all-at-once-i-can-t-give-any-of-it-a-full-evening-i",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Work and family and the town, all at once. I can't give any of it a full evening in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.friend-ask-what-s-been-using-it-all-up-in-place",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.friend-ask-it-was-kind-and-i-know-it-that-doesn-t-change-what-i-have-left-in-place",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "It was kind, and I know it. That doesn't change what I have left in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "disagree",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.friend-ask-i-ll-ask-you-again-when-it-s-easier-in-place-thank-you-for-being-easy-about-it",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll ask you again when it's easier in {place}. Thank you for being easy about it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "accept",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-counter.friend-ask-what-about-coffee-instead-twenty-minutes-any-morning-you-like-in-place",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "What about coffee instead, twenty minutes, any morning you like in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-counter.friend-ask-how-about-next-month-once-place-has-quieted-down",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "How about next month, once {place} has quieted down?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.friend-ask-coffee-works-twenty-minutes-in-place-i-can-do",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Coffee works. Twenty minutes in {place} I can do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-counter.friend-ask-what-about-coffee-instead-twenty-minutes-any-morning-you-like-in-place",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.friend-ask-next-month-then-i-ll-hold-the-first-free-evening-in-place-for-it",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Next month, then. I'll hold the first free evening in {place} for it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-counter.friend-ask-how-about-next-month-once-place-has-quieted-down",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.friend-ask-coffee-but-i-buy-and-we-leave-when-your-twenty-is-up-in-place",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "Coffee, but I buy and we leave when your twenty is up in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-counter.friend-ask-what-about-coffee-instead-twenty-minutes-any-morning-you-like-in-place",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.friend-ask-i-d-rather-leave-it-for-now-i-don-t-want-to-promise-a-morning-in-place-i-can-t-g",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather leave it for now. I don't want to promise a morning in {place} I can't give.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "counter",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.friend-ask-good-thank-you-that-s-more-than-i-expected-from-place-this-week",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. That's more than I expected from {place} this week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "agree",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.friend-ask-done-you-buy-and-i-watch-the-clock-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Done. You buy and I watch the clock in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "bargain",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.friend-ask-alright-no-promise-then-i-ll-just-say-hello-when-i-see-you-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. No promise, then. I'll just say hello when I see you in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.friend-ask-i-ll-ask-again-anyway-i-don-t-think-a-no-this-month-in-place-has-to-be-forever",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I'll ask again anyway. I don't think a no this month in {place} has to be forever.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
     }
   ]
 }
