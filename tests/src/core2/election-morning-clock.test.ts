@@ -60,10 +60,22 @@ for (const way of ["marks every race", "leaves"] as const) {
           [at.date, at.minuteOfDay],
           `${where}: the morning showed ${morning.date} ${morning.minuteOfDay}, the clock says ${at.date} ${at.minuteOfDay}`,
         ).toEqual([morning.date, morning.minuteOfDay]);
-        // An hour at the polls' door is eight o'clock, never one in the morning.
+        // A scene held at that morning is the player's to answer first; once the
+        // clock is free, an hour is eight o'clock, never one in the morning.
+        for (
+          let guard = 0;
+          player.packet!.kind === "stop" && guard < 20;
+          guard += 1
+        )
+          player.resume({ kind: "stop", pauseId: player.packet!.pauseId });
+        const free = player.packet!.at;
+        expect(
+          [free.date, free.minuteOfDay >= morning.minuteOfDay],
+          `${where}: after the morning's scenes`,
+        ).toEqual([morning.date, true]);
         player.spend(1);
         expect(player.packet!.at.minuteOfDay, `${where}: an hour later`).toBe(
-          morning.minuteOfDay + 60,
+          free.minuteOfDay + 60,
         );
         return;
       }
