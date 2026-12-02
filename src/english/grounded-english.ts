@@ -22,6 +22,15 @@ export interface GroundedEnglishFact {
    * with its own comma ("{name}, the police chief, asks"), so nothing is said twice (rule 136).
    */
   readonly bare?: string;
+  /**
+   * The phrases a slot said again drops where they end a sentence, or says
+   * otherwise (said-as.json `slotAgain.tails`: "on the seat." is ".", "in
+   * Millbrook." is "here."): the words before the slot, then the mark.
+   */
+  readonly tails?: readonly {
+    readonly after: readonly string[];
+    readonly say: string;
+  }[];
 }
 
 interface GroundedEnglishPerson {
@@ -127,6 +136,32 @@ export type GroundedEnglishResult =
     };
 
 const SLOT = /\{\{([a-z][a-z0-9-]*)\}\}/g;
+/** Marks a slot's words that a line's "a" stands before and that open on a vowel sound. */
+const AN_MARK = "\u0001";
+
+/**
+ * A template with each phrase that ends a sentence on a slot said again
+ * dropped, or said as its fact's tail row gives (`GroundedEnglishFact.tails`;
+ * the CTO, Dec 2: "a slot said again in a tail phrase drops the phrase").
+ */
+function withoutTails(
+  template: string,
+  facts: Readonly<Record<string, GroundedEnglishFact | undefined>>,
+): string {
+  let out = template;
+  for (const [key, fact] of Object.entries(facts))
+    for (const tail of fact?.tails ?? [])
+      out = out.replace(
+        new RegExp(
+          // A line that already says what the row says before the phrase
+          // ("right here in {{place}}") says it once.
+          `\\s+${tail.say ? `(?:${tail.say}\\s+)?` : ""}(?:${tail.after.join("|")})\\s+(?:the\\s+)?\\{\\{${key}\\}\\}(?=\\s*(?:[.!?,;:)"\u201d]|$))`,
+          "gi",
+        ),
+        tail.say ? ` ${tail.say}` : "",
+      );
+  return out;
+}
 
 /**
  * Variant selection changes wording only. Semantic effects belong to the
@@ -183,7 +218,7 @@ export function renderGroundedEnglish(
   const text = (
     variant.kind === "verbatim"
       ? packet.facts[variant.factKey]!.text
-      : variant.text.replace(
+      : withoutTails(variant.text, packet.facts).replace(
           SLOT,
           (slot, key: string, at: number, whole: string) => {
             const fact = packet.facts[key]!;
@@ -195,12 +230,24 @@ export function renderGroundedEnglish(
             // The line's own "the" before a slot whose words already open on
             // one is said once ("about the {{seat}} race" with "the Bradford
             // Township Board of Supervisors"; Story Campaign, Dec 2).
-            return /\bthe\s$/i.test(whole.slice(Math.max(0, at - 4), at))
-              ? said.replace(/^the\s+/i, "")
+            if (/\bthe\s$/i.test(whole.slice(Math.max(0, at - 4), at)))
+              return said.replace(/^the\s+/i, "");
+            // The line's own "a" before words that open on a vowel sound
+            // says "an" (the CTO, Dec 2: "I came into a America"); marked
+            // here, said below.
+            return /(?:^|\s)[Aa]\s$/.test(
+              whole.slice(Math.max(0, at - 3), at),
+            ) &&
+              /^[aeiou]/i.test(said) &&
+              !/^(?:u[nst]|use|uni|one|once|eu)/i.test(said)
+              ? `${AN_MARK}${said}`
               : said;
           },
         )
-  ).replace(/,+(?=[.!?;:,)"\u201d])/g, "");
+  )
+    .replace(/,+(?=[.!?;:,)"\u201d])/g, "")
+    .replace(new RegExp(`\\b([Aa]) ${AN_MARK}`, "g"), "$1n ")
+    .replaceAll(AN_MARK, "");
 
   const sourceRecordIds = new Set<EntityId>(packet.sourceRecordIds);
   for (const key of factKeys)

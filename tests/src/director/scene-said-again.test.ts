@@ -3,8 +3,10 @@
  * `slotAgain`; the CTO, Dec 2, on Story Home's grade of the clerk's lines:
  * "county commissioner in District 1" three times in four lines; the owner,
  * Nov 12: "saying the full name every time. There needs to be pronouns and
- * titles"). A line that says the office as part of a longer name ("the
- * {office} debate") keeps it whole. The lines are the test's own.
+ * titles"), said the way people say it ("the commission seat"), and a
+ * phrase that ends on it drops (the CTO, Dec 2, 11:10). A line that says the
+ * office as part of a longer name ("the {office} debate") keeps it whole. The
+ * lines are the test's own.
  */
 import { describe, expect, it } from "vitest";
 import {
@@ -91,7 +93,7 @@ const PARTS: BankPart[] = [
     "follow",
     "accept",
     "asker",
-    "Then {office} waits for someone else.",
+    "Then someone else serves as {office}.",
     "decline",
   ),
 ];
@@ -121,9 +123,14 @@ describe("an office said once in a scene", () => {
     const talk = result.talk;
     expect(talk.state.text).toContain(office);
     const after = lines(talk.tree);
-    expect(after).toContain("Then I'll file for the seat.");
-    expect(after).toContain("Not the seat, and not this year.");
+    // Said again at a phrase's end, the phrase drops (the CTO, Dec 2, 11:10:
+    // "a slot said again in a tail phrase drops the phrase"); elsewhere the
+    // office is said the way people say it.
+    expect(after).toContain("Then I'll file.");
+    expect(after).toContain("Not the commission seat, and not this year.");
     expect(after).toContain(`Good. I'll tell the ${office} committee tonight.`);
+    // Said as a title ("as {office}"), it keeps its full words.
+    expect(after).toContain(`Then someone else serves as ${office}.`);
     expect(after.filter((text) => text.includes("the the "))).toEqual([]);
   });
 
@@ -186,10 +193,10 @@ describe("an office said once in a scene", () => {
     // Nothing on the yes path named it: the decline offered beside it was not said.
     expect(answer("agree")).toBe(`Then ${office} has a candidate.`);
     // The no named it first: the answer to it says it short.
-    expect(answer("decline")).toBe("Then the seat waits.");
+    expect(answer("decline")).toBe("Then the commission seat waits.");
   });
 
-  it("says the town once and then 'the town', and the opponent once and then their surname", () => {
+  it("keeps the town's name, says it 'here' at a phrase's end, and says the opponent once and then their surname", () => {
     const parts: BankPart[] = [
       part(
         "narrate-3",
@@ -234,7 +241,7 @@ describe("an office said once in a scene", () => {
         "follow",
         "accept",
         "asker",
-        "Then {opponent} walks in.",
+        "Then {opponent} walks in, and nobody runs in {place}.",
         "decline",
       ),
     ];
@@ -262,9 +269,11 @@ describe("an office said once in a scene", () => {
       "Dana Lee, a member of the council",
     );
     const all = lines(result.talk.tree);
-    expect(all).toContain("For the town, yes. I can beat Lee.");
-    expect(all).toContain("Then the town has a race, and Lee has a fight.");
-    expect(all).toContain("Then Lee walks in.");
+    // A place said again keeps its name, and is "here" where a phrase ends
+    // on it (the CTO, Dec 2, 11:10: "never 'the town'").
+    expect(all).toContain("For Millbrook, yes. I can beat Lee.");
+    expect(all).toContain("Then Millbrook has a race, and Lee has a fight.");
+    expect(all).toContain("Then Lee walks in, and nobody runs here.");
   });
 
   it("says a payment once and then 'it'", () => {
