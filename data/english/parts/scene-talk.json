@@ -91148,6 +91148,813 @@
       },
       "elements": ["students-and-staff-plead-for-programs-at-the-microphone"],
       "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-ll-answer-you-but-you-ve-got-me-wrong-on-i-think-the-people-here-deserve-both",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I'll answer you, {opponent}, but you've got me wrong on {office}. I think the people here deserve both of us before they decide.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-don-t-agree-with-what-you-re-saying-about-me-let-me-say-what-i-d-actually-do-a",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I don't agree with what you're saying about me, {opponent}. Let me say what I'd actually do, and then the crowd can compare.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-disagree.with-respect-i-don-t-see-the-way-you-do-these-people-came-out-for-the-whole-reco",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "With respect, {opponent}, I don't see {office} the way you do. These people came out for the whole record, not half of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-m-not-dodging-i-m-telling-these-people-you-ve-got-the-record-wrong-and-i-ll-sa",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I'm not dodging, {opponent}. I'm telling these people you've got the record wrong, and I'll say how, one thing at a time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "after": "scene-talk.follow-confront.you-don-t-get-to-dodge-me-opponent-the-crowd-is-listening",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-disagree.nobody-s-dodging-these-people-came-to-hear-about-and-i-d-rather-tell-them-than-t",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Nobody's dodging. These people came to hear about {office}, and I'd rather tell them than trade jabs with you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "after": "scene-talk.follow-confront.you-don-t-get-to-dodge-me-opponent-the-crowd-is-listening",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-disagree.fair-question-i-d-start-by-listening-to-the-people-in-this-crowd-before-i-promis",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Fair question, {opponent}. I'd start by listening to the people in this crowd before I promised anything on {office}. You came with an answer. I'd rather come with questions.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "after": "scene-talk.follow-confront.that-isn-t-an-answer-opponent-say-what-you-d-do-for-office",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-disagree.my-answer-on-is-on-the-record-if-you-ve-read-it-you-know-where-we-differ-if-you",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "My answer on {office} is on the record, {opponent}. If you've read it, you know where we differ. If you haven't, that tells people something.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "after": "scene-talk.follow-confront.that-isn-t-an-answer-opponent-say-what-you-d-do-for-office",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-disagree.they-ll-remember-who-stayed-to-answer-you-come-back-whenever-you-like",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "They'll remember who stayed to answer you. Come back whenever you like, {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "after": "scene-talk.follow-boast.we-ll-see-who-these-people-remember-opponent-i-ll-be-back",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-disagree.come-back-i-d-rather-these-people-hear-us-both-than-hear-me-alone",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Come back, {opponent}. I'd rather these people hear us both than hear me alone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "after": "scene-talk.follow-boast.we-ll-see-who-these-people-remember-opponent-i-ll-be-back",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-hope-they-do-i-answered-you-in-front-of-all-of-them-and-i-d-do-it-again",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I hope they do, {opponent}. I answered you in front of all of them, and I'd do it again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "after": "scene-talk.follow-boast.plenty-of-people-here-will-remember-who-answered-opponent",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-disagree.they-ll-remember-we-both-stood-here-that-s-the-part-that-counts-when-it-s-time-t",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "They'll remember we both stood here, {opponent}. That's the part that counts when it's time to choose on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "after": "scene-talk.follow-boast.plenty-of-people-here-will-remember-who-answered-opponent",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-confront.words-are-easy-name-one-thing-you-ve-done-for-people-here-that-they-can-check",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Words are easy, {opponent}. Name one thing you've done for people here that they can check.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "after": "disagree",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-d-rather-they-ask-the-people-it-was-done-for-than-hear-it-from-me-they-ll-tell",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I'd rather they ask the people it was done for than hear it from me, {opponent}. They'll tell it better.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "after": "scene-talk.follow-confront.words-are-easy-name-one-thing-you-ve-done-for-people-here-that-they-can-check",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-boast.ask-anyone-here-they-know-the-work-and-they-know-whose-name-was-on-it",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "Ask anyone here, {opponent}. They know the work, and they know whose name was on it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "after": "scene-talk.follow-confront.words-are-easy-name-one-thing-you-ve-done-for-people-here-that-they-can-check",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "boast",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-confront.i-ll-name-one-i-showed-up-and-answered-you-here-now-name-yours",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "I'll name one: I showed up and answered you here, {opponent}. Now name yours.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "after": "scene-talk.follow-confront.words-are-easy-name-one-thing-you-ve-done-for-people-here-that-they-can-check",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.follow-confront.if-i-ve-got-the-record-wrong-show-the-crowd-where",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "If I've got the record wrong, {opponent}, show the crowd where.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "after": "disagree",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-disagree.gladly-start-with-what-you-said-about-my-record-on-and-i-ll-go-through-it-with-t",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Gladly, {opponent}. Start with what you said about my record on {office}, and I'll go through it with the crowd line by line.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "after": "scene-talk.follow-confront.if-i-ve-got-the-record-wrong-show-the-crowd-where",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-boast.i-ll-do-it-standing-right-here-with-every-one-of-them-listening",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "I'll do it standing right here, {opponent}, with every one of them listening.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "after": "scene-talk.follow-confront.if-i-ve-got-the-record-wrong-show-the-crowd-where",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "boast",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-confront.you-started-this-so-i-will-you-got-my-record-wrong-on-and-i-ll-show-the-crowd-wh",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "You started this, {opponent}, so I will. You got my record wrong on {office}, and I'll show the crowd where.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "after": "scene-talk.follow-confront.if-i-ve-got-the-record-wrong-show-the-crowd-where",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.follow-confront.you-say-that-like-it-ends-it-the-crowd-is-still-waiting-on",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "You say that like it ends it. The crowd is still waiting on {office}, {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "after": "disagree",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-disagree.then-let-s-give-them-something-i-ll-go-first-on-and-you-answer-me",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Then let's give them something, {opponent}. I'll go first on {office}, and you answer me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "after": "scene-talk.follow-confront.you-say-that-like-it-ends-it-the-crowd-is-still-waiting-on",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-boast.they-re-not-leaving-and-neither-am-i-ask-your-question-again",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "They're not leaving, {opponent}, and neither am I. Ask your question again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "after": "scene-talk.follow-confront.you-say-that-like-it-ends-it-the-crowd-is-still-waiting-on",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "boast",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-confront.if-they-re-waiting-on-they-re-waiting-on-you-too",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "If they're waiting on {office}, {opponent}, they're waiting on you too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "after": "scene-talk.follow-confront.you-say-that-like-it-ends-it-the-crowd-is-still-waiting-on",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.follow-boast.that-s-a-lot-of-confidence-for-someone-who-hasn-t-answered-me",
+      "move": "follow-boast",
+      "kind": "spoken",
+      "text": "That's a lot of confidence for someone who hasn't answered me, {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "follow",
+          "move": "boast",
+          "role": "asker",
+          "after": "boast",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "boast",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-disagree.it-isn-t-confidence-i-m-telling-you-what-people-have-told-me-and-i-ll-tell-you-m",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "It isn't confidence, {opponent}. I'm telling you what people have told me, and I'll tell you more if you ask.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "after": "scene-talk.follow-boast.that-s-a-lot-of-confidence-for-someone-who-hasn-t-answered-me",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-boast.ask-them-they-came-out-for-me-and-they-ll-tell-you-why",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "Ask them, {opponent}. They came out for me, and they'll tell you why.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "after": "scene-talk.follow-boast.that-s-a-lot-of-confidence-for-someone-who-hasn-t-answered-me",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "boast",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-confront.then-answer-for-yourself-what-did-you-come-here-to-say-about",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "Then answer for yourself, {opponent}. What did you come here to say about {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-opponent",
+          "key": "threat",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "after": "scene-talk.follow-boast.that-s-a-lot-of-confidence-for-someone-who-hasn-t-answered-me",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "firm"
     }
   ]
 }
