@@ -102394,10 +102394,10 @@
       ]
     },
     {
-      "key": "scene-talk.close-thank.get-some-rest-losing-office-to-opponent-by-margin-will-still-be-true-in-the-morn",
+      "key": "scene-talk.close-thank.get-some-rest-losing-office-to-opponent-by-margin-is-hard-and-i-m-here-for-whate",
       "move": "close-thank",
       "kind": "spoken",
-      "text": "Get some rest. Losing {office} to {opponent} by {margin} will still be true in the morning, and so will I.",
+      "text": "Get some rest. Losing {office} to {opponent} by {margin} is hard, and I'm here for whatever you need next.",
       "uses": [
         {
           "subject": "scene",
@@ -102424,10 +102424,10 @@
       ]
     },
     {
-      "key": "scene-talk.close-thank.you-gave-the-race-for-office-everything-you-had-and-margin-against-opponent-does",
+      "key": "scene-talk.close-thank.losing-the-race-for-office-to-opponent-by-margin-doesn-t-take-anything-away-from",
       "move": "close-thank",
       "kind": "spoken",
-      "text": "You gave the race for {office} everything you had, and {margin} against {opponent} doesn't change that.",
+      "text": "Losing the race for {office} to {opponent} by {margin} doesn't take anything away from the people who voted for you.",
       "uses": [
         {
           "subject": "scene",
@@ -102436,7 +102436,7 @@
           "role": "asker",
           "purpose": "concession-call",
           "key": "loss",
-          "requiresFacts": ["office", "margin", "opponent"],
+          "requiresFacts": ["office", "opponent", "margin"],
           "onlyWhen": ["lost"]
         }
       ],
@@ -102454,10 +102454,10 @@
       ]
     },
     {
-      "key": "scene-talk.close-thank.call-me-when-you-re-ready-to-talk-about-what-comes-next-opponent-won-office-by-m",
+      "key": "scene-talk.close-thank.call-me-when-you-re-ready-to-talk-about-what-comes-next-losing-office-to-opponen",
       "move": "close-thank",
       "kind": "spoken",
-      "text": "Call me when you're ready to talk about what comes next. {opponent} won {office} by {margin}, and I'm still on your side.",
+      "text": "Call me when you're ready to talk about what comes next. Losing {office} to {opponent} by {margin} doesn't change that I'm on your side.",
       "uses": [
         {
           "subject": "scene",
@@ -102466,38 +102466,8 @@
           "role": "asker",
           "purpose": "concession-call",
           "key": "loss",
-          "requiresFacts": ["opponent", "office", "margin"],
+          "requiresFacts": ["office", "opponent", "margin"],
           "onlyWhen": ["lost"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "loss"
-      },
-      "elements": [
-        "concession-thanks-the-ones-who-worked",
-        "concession-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.close-thank.tell-the-ones-who-worked-on-office-what-it-meant-to-you-margin-against-opponent",
-      "move": "close-thank",
-      "kind": "spoken",
-      "text": "Tell the ones who worked on {office} what it meant to you; {margin} against {opponent} won't change how they feel.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "concession-call",
-          "key": "loss",
-          "requiresFacts": ["office", "margin", "opponent"],
-          "onlyWhen": ["lost", "stake-worked"]
         }
       ],
       "bearing": "warm",
