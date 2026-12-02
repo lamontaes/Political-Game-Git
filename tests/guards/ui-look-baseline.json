@@ -22,17 +22,8 @@
       "nav.pick-list.roster scrolls": 1,
       "div.pager.roster-pages scrolls": 1
     },
-    "politics > Parties [sheet]": {
-      "div.pager scrolls": 1
-    },
     "politics > Budgets [sheet]": {
       "div.bsdepts.pager scrolls": 1
-    },
-    "politics [sheet]": {
-      "div.members-pager.pager scrolls": 1
-    },
-    "politics > Government [sheet]": {
-      "div.members-pager.pager scrolls": 1
     }
   },
   "clipped": {
