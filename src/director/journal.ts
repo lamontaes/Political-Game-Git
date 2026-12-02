@@ -1169,6 +1169,23 @@ export function composeJournal(
     const text = placeLabel(placeId);
     return text ? { text, sourceRecordIds: [placeId!] } : null;
   };
+  // Where a record happened, from the record itself: the log's row of play,
+  // or the simulated past's. Read once, the first time a chapter is titled.
+  let placesOfPast: Map<string, string> | undefined;
+  const placeOfRecord = (recordId: string): string | undefined => {
+    const played = core.durableLog.get(recordId)?.placeId;
+    if (played) return played;
+    placesOfPast ??= new Map(
+      historyOf(
+        core as CoreState,
+        { person: personId },
+        { from: "past" },
+      ).flatMap((event) =>
+        event.placeId ? [[event.id, event.placeId] as const] : [],
+      ),
+    );
+    return placesOfPast.get(recordId);
+  };
 
   // The run's work records before the start: each names its own employer.
   const pastWorkIds = new Set(
@@ -1810,7 +1827,11 @@ export function composeJournal(
       (ownTitle && ownTitle.text !== chapter.title)
     ) {
       chapterKind = turn ? row.kindPrefix : undefined;
-      const place = placeName(person.placeId);
+      // The chapter is titled by where its own first record happened (a
+      // birth in Haskins opens "Haskins"), and by where they live now only
+      // when that record names no place.
+      const place =
+        placeName(placeOfRecord(moment.causeId)) ?? placeName(person.placeId);
       const title =
         ownTitle ??
         render(
