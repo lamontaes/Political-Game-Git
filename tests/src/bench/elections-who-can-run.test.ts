@@ -134,6 +134,15 @@ describe("one who-can-run rule", () => {
     process.stdout.write(
       `elections-who-can-run: ${first.checked} reachable races inside the Calendar window on day one, ${later.checked} on ${core.date}\n`,
     );
+    // The player's Calendar says "you can start filing" only for a race the engine lets them run in.
+    for (const item of calendarItems(core, core.playerId!).filter(
+      (i) => i.kind === "filing-opens" || i.kind === "filing-deadline",
+    ))
+      for (const id of item.recordIds)
+        expect(
+          playerRaceReachable(api, id),
+          `${where}: ${item.line} (${id})`,
+        ).toBe(true);
     const open = calendarItems(core, core.playerId!).filter((i) => i.file);
     expect(
       open.length,

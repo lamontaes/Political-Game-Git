@@ -1234,6 +1234,20 @@ export function outletsHere(api: CoreAPI): readonly OutletRow[] {
 }
 
 /**
+ * The people who write the town's news: each outlet's head and reporters. A
+ * campaign does not ask them for money or evenings, as the press that covers
+ * a race does not work for it.
+ */
+export function newsroomHere(api: CoreAPI): ReadonlySet<string> {
+  const people = new Set<string>();
+  for (const outlet of outletsHere(api)) {
+    if (outlet.headId) people.add(outlet.headId);
+    for (const id of outlet.reporterIds ?? []) people.add(id);
+  }
+  return people;
+}
+
+/**
  * How a person says an outlet: what it is (a paper is read in, a television or
  * online outlet is seen on, a radio station is heard on) and whether its name
  * takes "the" ("the Wendell Gazette"; a station's call letters and a name that
