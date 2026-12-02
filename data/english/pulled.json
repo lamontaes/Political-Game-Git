@@ -31,9 +31,6 @@
     ],
     "scene-talk.reply-refuse.i-hear-you-but-the-cut-of-cut-stands": [
       "no-stock-phrases"
-    ],
-    "scene-talk.reply-tell.i-ve-quit-things-like-before-i-know-what-makes-me-stay": [
-      "reply-second-move-follows-the-first"
     ]
   },
   "noReplyFollows": {},

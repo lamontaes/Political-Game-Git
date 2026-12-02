@@ -101983,7 +101983,7 @@
       "key": "scene-talk.reply-tell.i-ve-quit-things-like-before-i-know-what-makes-me-stay",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Causes like {cause} lose people after one meeting. I know what makes people stay.",
+      "text": "That happens. People come back when someone asks them, so I'll ask for {cause}.",
       "uses": [
         {
           "subject": "scene",
