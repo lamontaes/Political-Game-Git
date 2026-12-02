@@ -14,9 +14,6 @@
     }
   },
   "scroll": {
-    "Creator [front]": {
-      "#cr-states scrolls": 1
-    },
     "politics > Issues [sheet]": {
       "nav.pick-list.roster scrolls": 1,
       "div.pager.roster-pages scrolls": 1
@@ -30,9 +27,6 @@
     },
     "politics > Budgets [sheet]": {
       "div.bsdepts.pager scrolls": 1
-    },
-    "travel [sheet]": {
-      "div.travel-left scrolls": 1
     },
     "politics [sheet]": {
       "div.members-pager.pager scrolls": 1

@@ -11,6 +11,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { playOpening } from "../../support/start-life.mjs";
 import { devModeOn } from "../../support/dev-setup.mjs";
+import { choose } from "../../support/choice.mjs";
 
 const [shots] = process.argv.slice(2);
 /** Days run before looking, and per dev-mode run (run lengths). */
@@ -82,18 +83,19 @@ try {
       .click();
     await page.locator('[data-level="state"]').first().click();
     // The level redraws the screen; a state chosen before that is lost.
-    await page.locator("select.government-state").waitFor();
+    await page.locator(".choice-menu.government-state").waitFor();
     await page.waitForTimeout(1500);
   };
   await openGovernment();
-  const options = await page
-    .locator("select.government-state option")
-    .evaluateAll((os) => os.map((o) => [o.value, o.textContent]));
+  const stateMenu = page.locator(".choice-menu.government-state");
+  const options = await stateMenu
+    .locator(".choice-option")
+    .evaluateAll((os) => os.map((o) => [o.dataset.value, o.textContent]));
   const others = options.filter(([value]) => value);
   let opened = 0;
   for (const [value, name] of others) {
     if (opened >= 2) break;
-    await page.locator("select.government-state").selectOption(value);
+    await choose(stateMenu, value);
     await page.waitForTimeout(1500);
     const rows = page.locator(".vote-rows .open-row");
     if (!(await rows.count())) continue;
