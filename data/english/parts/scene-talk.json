@@ -102005,10 +102005,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.good-that-s-all-i-need-to-start-on-office",
+      "key": "scene-talk.follow-thank.good-that-s-all-i-need-to-start-with-the-race-for-office",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. That's all I need to start on {office}.",
+      "text": "Good. That's all I need to start with the race for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -102101,7 +102101,7 @@
       "key": "scene-talk.reply-ask.i-ll-tell-you-straight-how-do-you-want-to-hear-it-in-private-or-in-front-of-the",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "I'll tell you straight. How do you want to hear it, in private or in front of the others on {office}?",
+      "text": "I'll tell you straight. How do you want to hear it, in private or in front of the others who work the race for {office}?",
       "uses": [
         {
           "subject": "scene",
@@ -102325,10 +102325,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.i-ll-put-you-with-someone-who-s-done-it-before-on-office-and-i-ll-check-in-mysel",
+      "key": "scene-talk.reply-promise.i-ll-put-you-with-someone-who-s-done-it-before-in-the-race-for-office-and-i-ll-c",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "I'll put you with someone who's done it before on {office}, and I'll check in myself after your first shift.",
+      "text": "I'll put you with someone who's done it before in the race for {office}, and I'll check in myself after your first shift.",
       "uses": [
         {
           "subject": "scene",
@@ -102368,7 +102368,7 @@
           "role": "asker",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.reply-promise.i-ll-put-you-with-someone-who-s-done-it-before-on-office-and-i-ll-check-in-mysel",
+          "after": "scene-talk.reply-promise.i-ll-put-you-with-someone-who-s-done-it-before-in-the-race-for-office-and-i-ll-c",
           "beat": "worry",
           "requiresFacts": ["office"]
         }
@@ -103428,10 +103428,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.then-we-re-starting-from-the-same-place-on-office-that-s-why-i-wanted-to-help",
+      "key": "scene-talk.follow-comfort.then-we-re-starting-from-the-same-place-in-the-race-for-office-that-s-why-i-want",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then we're starting from the same place on {office}. That's why I wanted to help.",
+      "text": "Then we're starting from the same place in the race for {office}. That's why I wanted to help.",
       "uses": [
         {
           "subject": "scene",
@@ -103459,10 +103459,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-for-telling-me-it-s-good-to-have-someone-on-office-who-s-thought-about",
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-it-s-good-to-have-someone-on-the-race-for-office-who-s",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. It's good to have someone on {office} who's thought about how it ends.",
+      "text": "Thank you for telling me. It's good to have someone on the race for {office} who's thought about how it ends.",
       "uses": [
         {
           "subject": "scene",
@@ -103502,7 +103502,7 @@
           "role": "asker",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.reply-thank.thank-you-for-telling-me-it-s-good-to-have-someone-on-office-who-s-thought-about",
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-it-s-good-to-have-someone-on-the-race-for-office-who-s",
           "beat": "story",
           "requiresFacts": ["place"]
         }
@@ -103562,10 +103562,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.what-did-she-do-that-made-the-difference-i-d-like-to-hear-how-it-grew-for-her-on",
+      "key": "scene-talk.reply-ask.what-did-she-do-that-made-the-difference-i-d-like-to-hear-how-it-grew-for-her-in",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What did she do that made the difference? I'd like to hear how it grew for her on {office}.",
+      "text": "What did she do that made the difference? I'd like to hear how it grew for her in the race for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -103605,7 +103605,7 @@
           "role": "asker",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.reply-ask.what-did-she-do-that-made-the-difference-i-d-like-to-hear-how-it-grew-for-her-on",
+          "after": "scene-talk.reply-ask.what-did-she-do-that-made-the-difference-i-d-like-to-hear-how-it-grew-for-her-in",
           "beat": "story",
           "requiresFacts": ["place"]
         }
@@ -103686,10 +103686,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-it-makes-it-easy-to-say-yes-to-you-on-office",
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-d-be-glad-to-have-a-kitchen-table-like-that-in-t",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me that. It makes it easy to say yes to you on {office}.",
+      "text": "Thank you for telling me that. I'd be glad to have a kitchen table like that in the race for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -103729,7 +103729,7 @@
           "role": "asker",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.reply-thank.thank-you-for-telling-me-that-it-makes-it-easy-to-say-yes-to-you-on-office",
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-d-be-glad-to-have-a-kitchen-table-like-that-in-t",
           "beat": "story",
           "requiresFacts": ["place"]
         }
