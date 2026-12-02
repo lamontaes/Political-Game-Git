@@ -1420,6 +1420,8 @@
   "campaignLog": {
     "title": "Log",
     "reached": "{n} reached",
+    "asked": "{n} asked",
+    "yes": "{n} said yes",
     "warmer": "+{n}",
     "cooler": "\u2212{n}",
     "acts": {
@@ -1429,15 +1431,14 @@
       "interview": "Interview",
       "town-hall": "Forum",
       "debate": "Debate",
-      "retold": "Retold",
       "ad": "Ad",
       "attack-ad": "Attack",
-      "endorsement": "Endorsement",
-      "group-endorsement": "Backing",
       "donation-ask": "Calls",
       "constituent-case": "Casework",
       "mail": "Mail",
-      "event": "Event"
+      "event": "Event",
+      "endorsement-ask": "Endorsements",
+      "poll": "Poll"
     }
   },
   "campaignBoard": {

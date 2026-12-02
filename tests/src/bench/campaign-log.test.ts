@@ -12,7 +12,12 @@ import {
   CAMPAIGNS_MODULE_ID,
   type CauseRow,
 } from "../../../src/core2/modules/campaigns";
-import { campaignDay, campaignView } from "../../../src/bench/campaign";
+import {
+  campaignAct,
+  campaignDay,
+  campaignView,
+} from "../../../src/bench/campaign";
+import { endorsementsOf } from "../../../src/core2/modules/campaigns";
 import { announceForOffice, localRaces } from "../../../src/bench/government";
 import {
   buildBenchWorld,
@@ -94,6 +99,7 @@ describe("the campaign board's log", () => {
           log: {
             date: string;
             act: string;
+            yes?: number;
             reached: number;
             warmer: number;
             cooler: number;
@@ -123,6 +129,20 @@ describe("the campaign board's log", () => {
       new Set(rows.filter((r) => r.act === "door").map((r) => r.voterId)).size,
     );
 
+    // An endorsement ask is a line too: who was asked and how many said yes, from the endorsement rows.
+    campaignAct(core, playerId, { filingId, kind: "endorsement" });
+    const asks = endorsementsOf(api, filingId).filter(
+      (r) => r.askerId === playerId && r.date === first,
+    );
+    const afterAsk = log();
+    const ask = afterAsk.find((e) => e.act === "endorsement-ask");
+    if (asks.length)
+      expect(ask, `${where}: ${JSON.stringify(log())}`).toMatchObject({
+        date: first,
+        reached: asks.length,
+        yes: asks.filter((r) => r.answer === "yes").length,
+      });
+
     // A later day's act is its own line, newest first.
     advanceCore(core, addDaysText(first, 1) as never);
     campaignDay(core, playerId, { filingId, kind: "canvass" });
@@ -134,6 +154,6 @@ describe("the campaign board's log", () => {
     expect(
       afterTwo.filter((e) => e.date === first),
       where,
-    ).toEqual(afterOne.filter((e) => e.date === first));
+    ).toEqual(afterAsk.filter((e) => e.date === first));
   }, 900_000);
 });

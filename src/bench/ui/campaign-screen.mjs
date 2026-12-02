@@ -503,10 +503,16 @@ export async function campaignParts(ctx) {
                       label: dateWords(entry.date),
                       value: [
                         ctx.controls.campaignLog.acts[entry.act] ?? "",
-                        ctx.controls.campaignLog.reached.replace(
-                          "{n}",
-                          entry.reached,
-                        ),
+                        (entry.yes === undefined
+                          ? ctx.controls.campaignLog.reached
+                          : ctx.controls.campaignLog.asked
+                        ).replace("{n}", entry.reached),
+                        entry.yes === undefined
+                          ? ""
+                          : ctx.controls.campaignLog.yes.replace(
+                              "{n}",
+                              entry.yes,
+                            ),
                         entry.warmer
                           ? ctx.controls.campaignLog.warmer.replace(
                               "{n}",

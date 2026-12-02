@@ -25,6 +25,7 @@ import {
   askToSign,
   campaignFor,
   doorsKnockedOf,
+  endorsementsOf,
   eveningMoneyMinor,
   townDoorCount,
   giftOf,
@@ -37,6 +38,7 @@ import {
   rentVenue,
   type CampaignRow,
   type CauseRow,
+  type PollRow,
 } from "./modules/campaigns";
 import type { ContestRow, FilingRow } from "./modules/elections";
 import {
@@ -644,23 +646,38 @@ export function contestStanding(
   });
 }
 
-/** One day's one kind of act on the board's log, read from the cause rows. */
+/** One day's one kind of act on the board's log, read from the records it left. */
 export interface CampaignLogEntry {
   readonly date: string;
   readonly act: string;
-  /** People the act reached that day, each once. */
+  /** People the act reached or asked that day, each once. */
   readonly reached: number;
+  /** An ask's yes answers (endorsements); absent for an act that reached people. */
+  readonly yes?: number;
   readonly warmer: number;
   readonly cooler: number;
 }
 
 /**
+ * Acts that are a voter's or a group's, not the candidate's own: a retelling
+ * passed along and a group's backing. The log lists what the campaign did.
+ */
+const NOT_THE_CAMPAIGNS_OWN = new Set([
+  "retold",
+  "group-endorsement",
+  "endorsement",
+]);
+
+/**
  * The campaign board's log (owner, Dec 1: the board keeps a log of each action,
  * its date and what it did): the acts this candidate's campaign took in this
- * race, a line for each day and kind of act, newest first, with who they
- * reached and how many came away warmer or cooler. Read from the cause rows the
- * campaign engine keeps, in the race's own window (as `contestStanding` reads
- * them); a closed race's rows are folded, so its log is gone with the race.
+ * race, a line for each day and kind of act, newest first. Read from the
+ * records the campaign engine keeps: the cause rows (doors, speeches, ads,
+ * calls, an event: who they reached and how many came away warmer or cooler),
+ * the endorsement asks (who was asked and how many said yes) and the polls
+ * commissioned. An ask answered no that leaves no record (a volunteer ask) has
+ * no line. The race's own window, as `contestStanding` reads it; a closed
+ * race's rows are folded, so its log goes with the race.
  */
 export function campaignLog(
   api: CoreAPI,
@@ -678,6 +695,8 @@ export function campaignLog(
       .get(filing.contestId) as unknown as { electionDate: string } | undefined
   )?.electionDate;
   const from = filing.announcedOn ?? filing.filedOn;
+  const inWindow = (date: string) =>
+    date >= from && (!electionDate || date <= electionDate);
   const days = new Map<
     string,
     { date: string; act: string; voters: Map<string, number> }
@@ -686,7 +705,7 @@ export function campaignLog(
     .moduleState(CAMPAIGNS_MODULE_ID)
     .table("causes")
     .query("byCandidate", [filing.personId]) as unknown as CauseRow[]) {
-    if (row.date < from || (electionDate && row.date > electionDate)) continue;
+    if (!inWindow(row.date) || NOT_THE_CAMPAIGNS_OWN.has(row.act)) continue;
     const key = `${row.date}:${row.act}`;
     const day = days.get(key) ?? {
       date: row.date,
@@ -699,15 +718,50 @@ export function campaignLog(
     );
     days.set(key, day);
   }
-  return [...days.values()]
-    .sort((a, b) => b.date.localeCompare(a.date) || a.act.localeCompare(b.act))
-    .map(({ date, act, voters }) => ({
+  const entries: CampaignLogEntry[] = [...days.values()].map(
+    ({ date, act, voters }) => ({
       date,
       act,
       reached: voters.size,
       warmer: [...voters.values()].filter((d) => d > 0).length,
       cooler: [...voters.values()].filter((d) => d < 0).length,
-    }));
+    }),
+  );
+  // The endorsement asks the candidate made: each person asked, and who said yes.
+  const asks = new Map<string, { asked: number; yes: number }>();
+  for (const row of endorsementsOf(api, filingId)) {
+    if (row.askerId !== filing.personId || !inWindow(row.date)) continue;
+    const day = asks.get(row.date) ?? { asked: 0, yes: 0 };
+    day.asked += 1;
+    if (row.answer === "yes" || row.answer === "withdrawn") day.yes += 1;
+    asks.set(row.date, day);
+  }
+  for (const [date, day] of asks)
+    entries.push({
+      date,
+      act: "endorsement-ask",
+      reached: day.asked,
+      yes: day.yes,
+      warmer: 0,
+      cooler: 0,
+    });
+  // The polls the campaign paid for: the people the poll reached.
+  const campaignId = campaignFor(api, filingId).id;
+  for (const poll of api
+    .moduleState(CAMPAIGNS_MODULE_ID)
+    .table("polls")
+    .query("byContest", [filing.contestId]) as unknown as PollRow[])
+    if (poll.campaignId === campaignId && inWindow(poll.date))
+      entries.push({
+        date: poll.date,
+        act: "poll",
+        reached: poll.contacted,
+        warmer: 0,
+        cooler: 0,
+      });
+  return entries.sort(
+    (a, b) => b.date.localeCompare(a.date) || a.act.localeCompare(b.act),
+  );
 }
 
 export function campaignDayChoices(
