@@ -34,7 +34,7 @@ import {
   groupStance,
   INTEREST_GROUPS_MODULE_ID,
   type GroupRow,
-} from "./interest-groups";
+} from "./interest-group-rows";
 import { viewOn } from "./views";
 import { bookkeeping } from "../bookkeeping";
 import {
