@@ -102593,10 +102593,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-that-works-for-me-we-ll-go-that-way-here-in-place",
+      "key": "scene-talk.reply-agree.homecoming-that-works-for-me-we-ll-go-that-way-a-day-at-a-time-here-in-place",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "That works for me. We'll go that way here in {place}.",
+      "text": "That works for me. We'll go that way, a day at a time, here in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -102640,10 +102640,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-i-m-glad-i-asked-here-in-place",
+      "key": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-about-the-road-back-to-place-i-m-glad-i-asked",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me. I'm glad I asked, here in {place}.",
+      "text": "Thank you for telling me about the road back to {place}. I'm glad I asked.",
       "uses": [
         {
           "subject": "scene",
@@ -102778,10 +102778,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-agree.move-in-ask-that-works-for-me-we-ll-go-that-way-here-in-place",
+      "key": "scene-talk.reply-agree.move-in-ask-that-works-for-me-we-ll-go-that-way-and-see-how-place-feels",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "That works for me. We'll go that way here in {place}.",
+      "text": "That works for me. We'll go that way and see how {place} feels.",
       "uses": [
         {
           "subject": "scene",
@@ -102815,10 +102815,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-agree.move-in-ask-thank-you-for-telling-me-i-m-glad-i-asked-here-in-place",
+      "key": "scene-talk.reply-agree.move-in-ask-thank-you-for-telling-me-how-you-got-to-my-door-in-place-i-m-glad-i-asked",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me. I'm glad I asked, here in {place}.",
+      "text": "Thank you for telling me how you got to my door in {place}. I'm glad I asked.",
       "uses": [
         {
           "subject": "scene",
@@ -102933,10 +102933,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-agree.care-visit-that-works-for-me-we-ll-go-that-way-here-in-place",
+      "key": "scene-talk.reply-agree.care-visit-that-works-for-me-we-ll-tell-it-that-way-and-keep-place-out-of-it",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "That works for me. We'll go that way here in {place}.",
+      "text": "That works for me. We'll tell it that way, and keep {place} out of it.",
       "uses": [
         {
           "subject": "scene",
@@ -102970,10 +102970,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-i-m-glad-i-asked-here-in-place",
+      "key": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-what-it-was-like-in-place-i-m-glad-i-asked",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me. I'm glad I asked, here in {place}.",
+      "text": "Thank you for telling me what it was like in {place}. I'm glad I asked.",
       "uses": [
         {
           "subject": "scene",
@@ -103115,10 +103115,10 @@
       "elements": ["friendship-began-on-the-job"]
     },
     {
-      "key": "scene-talk.reply-agree.friend-ask-that-works-for-me-we-ll-go-that-way-here-in-place",
+      "key": "scene-talk.reply-agree.friend-ask-that-works-for-me-we-ll-keep-it-easy-and-unhurried-in-place",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "That works for me. We'll go that way here in {place}.",
+      "text": "That works for me. We'll keep it easy and unhurried in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -103142,10 +103142,10 @@
       "elements": ["friendship-began-on-the-job"]
     },
     {
-      "key": "scene-talk.reply-agree.friend-ask-thank-you-for-telling-me-i-m-glad-i-asked-here-in-place",
+      "key": "scene-talk.reply-agree.friend-ask-thank-you-for-telling-me-that-it-helps-me-know-who-you-are-in-place",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me. I'm glad I asked, here in {place}.",
+      "text": "Thank you for telling me that. It helps me know who you are in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -103251,10 +103251,10 @@
       "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
     },
     {
-      "key": "scene-talk.reply-agree.proposal-ask-that-works-for-me-we-ll-go-that-way-here-in-place",
+      "key": "scene-talk.reply-agree.proposal-ask-that-works-for-me-we-ll-go-that-way-with-no-rush-from-place",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "That works for me. We'll go that way here in {place}.",
+      "text": "That works for me. We'll go that way, with no rush from {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -103278,10 +103278,10 @@
       "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
     },
     {
-      "key": "scene-talk.reply-agree.proposal-ask-thank-you-for-telling-me-i-m-glad-i-asked-here-in-place",
+      "key": "scene-talk.reply-agree.proposal-ask-thank-you-for-telling-me-how-you-got-here-i-m-glad-i-asked-in-place",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me. I'm glad I asked, here in {place}.",
+      "text": "Thank you for telling me how you got here. I'm glad I asked, in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -103386,10 +103386,10 @@
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
     },
     {
-      "key": "scene-talk.reply-agree.rescue-ask-that-works-for-me-we-ll-go-that-way-here-in-place",
+      "key": "scene-talk.reply-agree.rescue-ask-that-works-for-me-we-ll-go-that-way-and-give-place-nothing-to-say",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "That works for me. We'll go that way here in {place}.",
+      "text": "That works for me. We'll go that way and give {place} nothing to say.",
       "uses": [
         {
           "subject": "scene",
@@ -103413,10 +103413,10 @@
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
     },
     {
-      "key": "scene-talk.reply-agree.rescue-ask-thank-you-for-telling-me-i-m-glad-i-asked-here-in-place",
+      "key": "scene-talk.reply-agree.rescue-ask-thank-you-for-telling-me-what-that-night-was-like-in-place-i-m-glad-i-asked",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me. I'm glad I asked, here in {place}.",
+      "text": "Thank you for telling me what that night was like in {place}. I'm glad I asked.",
       "uses": [
         {
           "subject": "scene",
