@@ -97779,10 +97779,10 @@
       "bearing": "guarded"
     },
     {
-      "key": "scene-talk.state-request.has-your-filed-platform-in-front-of-us-we-d-like-to-hear-you-say-it-will-you-sit",
+      "key": "scene-talk.state-request.we-have-your-filed-platform-in-front-of-us-at-and-we-d-like-to-hear-you-say-it-w",
       "move": "state-request",
       "kind": "spoken",
-      "text": "{outlet} has your filed platform in front of us. We'd like to hear you say it. Will you sit for an interview?",
+      "text": "We have your filed platform in front of us at {outlet}, and we'd like to hear you say it. Will you sit for an interview?",
       "uses": [
         {
           "subject": "scene",
