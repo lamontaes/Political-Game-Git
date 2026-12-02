@@ -30,6 +30,7 @@ import type { GroundedEnglishFact } from "../english/grounded-english";
 import {
   DISASTER_WORDS,
   tell,
+  withoutPointFacts,
   type TellingInput,
   type ToldSentence,
 } from "../english/outline-planner";
@@ -351,8 +352,14 @@ export function toldSentences(
         : row.section === "third"
           ? third
           : null;
+    // A further point's stand is its own: the first point's facts are left
+    // out before its own are laid over them, as the planner tells it.
     return point
-      ? asOpening(row, { ...facts, ...point.facts }, point.question)
+      ? asOpening(
+          row,
+          { ...withoutPointFacts(facts), ...point.facts },
+          point.question,
+        )
       : asOpening(row, facts, plan.points[P.zero]?.question ?? null);
   });
 }

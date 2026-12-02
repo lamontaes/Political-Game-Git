@@ -645,7 +645,7 @@ const POINT_FACTS = (
 ).pointFacts;
 
 /** The text's facts without those of its own point (outlines.json `pointFacts`), for a section said on another point. */
-function withoutPointFacts(
+export function withoutPointFacts(
   facts: Readonly<Record<string, GroundedEnglishFact | undefined>>,
 ): Record<string, GroundedEnglishFact | undefined> {
   return Object.fromEntries(

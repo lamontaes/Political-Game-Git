@@ -156,12 +156,6 @@ export interface OutlineRow {
   readonly points: number;
   /** The fewest points the speech makes; one that cannot make them is not given. */
   readonly leastPoints: number;
-  /**
-   * The points a theme should be able to make (owner, Dec 1, Desk Q4: "2 or 3
-   * points, each a paragraph"): a theme that can make this many is taken
-   * before one that can make only `leastPoints`.
-   */
-  readonly wantPoints?: { readonly value: number };
   readonly asks: number;
   readonly numberedAsks: boolean;
   readonly ownRecord: boolean;
@@ -2050,17 +2044,14 @@ export function planSpeech(
   // Every question the speaker's level may answer and holds a view on: an
   // open one is an ask, one the law in force answers is a law to defend or
   // repeal. The theme is the one with enough of them to make its points.
-  const theme =
-    (row.wantPoints &&
-      themeOf(
-        official,
-        stands,
-        country,
-        federal,
-        row.wantPoints.value,
-        person,
-      )) ||
-    themeOf(official, stands, country, federal, row.leastPoints, person);
+  const theme = themeOf(
+    official,
+    stands,
+    country,
+    federal,
+    row.leastPoints,
+    person,
+  );
   const themePoints = theme
     ? themeStands(official, stands, theme, person).slice(P.zero, row.points)
     : [];
