@@ -251,7 +251,10 @@ function asOpening(
     pieces: row.pieces,
     values: {
       ...Object.fromEntries(
-        row.facts.map((key) => [key, facts[key]?.text ?? ""]),
+        row.facts.map((key) => [
+          key,
+          row.said?.[key] ?? facts[key]?.text ?? "",
+        ]),
       ),
       ...(onStand ? { about: about.text, to: to.text } : {}),
     },
