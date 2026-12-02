@@ -293,7 +293,8 @@ export function creatorPlaceSearch(query: string, seed: string) {
         row.name.toLowerCase().startsWith(rest) ||
         row.jurisdictionKey.toLowerCase() === `us-${rest}`,
     );
-  const split = comma >= 0 && namesState;
+  // "Springfield," (the comma typed, the state not yet) still searches the town.
+  const split = comma >= 0 && (namesState || rest === "");
   const typed = (split ? query.slice(0, comma) : query)
     .replace(/\s+/g, " ")
     .trim();

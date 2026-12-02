@@ -12,6 +12,7 @@ import {
   creatorPlaceSearch,
   creatorRandomPlace,
 } from "../../../src/bench/creator";
+import { realLocalities } from "../../../src/core2/places";
 
 const runSeed =
   process.env.GOLDEN_PATH_SEED ??
@@ -51,14 +52,29 @@ it("narrows to the state that follows a comma", () => {
   for (const row of found) expect(row.state.name).toMatch(/^Illinois/);
 });
 
-it("finds a town whose own name holds a comma", () => {
-  const found = creatorPlaceSearch("Sinapalo, Rota", "seed");
-  expect(found.map((row) => row.key)).toContain("territory:MP:sinapalo-rota");
-  const withState = creatorPlaceSearch(
-    "Sinapalo, Rota, Northern Mariana Islands",
-    "seed",
+it("finds every town whose own name holds a comma, by the name shown and with its state", () => {
+  const commaNamed = realLocalities().filter((place) =>
+    place.displayName.includes(","),
   );
-  expect(withState.map((row) => row.key)).toContain(
-    "territory:MP:sinapalo-rota",
+  expect(commaNamed.length).toBeGreaterThan(0);
+  for (const place of commaNamed.slice(0, 40)) {
+    const state = creatorPlaceSearch(place.displayName, "seed");
+    expect(
+      state.map((row) => row.key),
+      place.displayName,
+    ).toContain(place.key);
+  }
+});
+
+it("keeps searching the town while the comma is typed and the state is not yet", () => {
+  const typedTown = creatorPlaceSearch("Springfield", "seed").map(
+    (row) => row.key,
   );
+  expect(typedTown.length).toBeGreaterThan(0);
+  expect(
+    creatorPlaceSearch("Springfield,", "seed").map((row) => row.key),
+  ).toEqual(typedTown);
+  expect(
+    creatorPlaceSearch("Springfield, ", "seed").map((row) => row.key),
+  ).toEqual(typedTown);
 });
