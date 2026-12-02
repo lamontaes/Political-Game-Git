@@ -1,6 +1,7 @@
 import type { SnapshotPart } from "./snapshot";
 import type { HistorySource } from "./past-history";
 import type { GroupQuartersType } from "./group-quarters-types";
+import type { HouseholdShape } from "./household-shape";
 import type { PurchaseTaxInput } from "./modules/purchase-tax";
 import type { MarketEntry } from "./modules/residents";
 import type { ResidentsInput } from "./residents";
@@ -232,13 +233,8 @@ export {
   type GroupQuartersType,
 } from "./group-quarters-types";
 
-/** The shapes a town's households are drawn in (src/core2/household-mix.ts reads and orders them). */
-export type HouseholdShape =
-  | "alone"
-  | "couple"
-  | "couple-with-children"
-  | "parent-with-children"
-  | "housemates";
+/** The shapes a town's households are drawn in (the leaf file household-shape.ts names them). */
+export type { HouseholdShape } from "./household-shape";
 
 export interface HouseholdInput {
   id: string;

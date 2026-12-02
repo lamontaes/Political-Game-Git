@@ -13,7 +13,19 @@ const browser = await chromium.launch({
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 page.setDefaultTimeout(120000);
+/** The dated rows of the open law page that say nothing beside the date (a change with no words). */
+const emptyDated = () =>
+  [...document.querySelectorAll("#sheet-body .issues-laws .roster-page .row")]
+    .filter(
+      (r) =>
+        /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* \d{1,2}, \d{4}$/i.test(
+          r.firstElementChild?.textContent.trim() ?? "",
+        ) && !r.lastElementChild?.textContent.trim(),
+    )
+    .map((r) => r.firstElementChild.textContent.trim());
 const errors = [];
+// Each law's page, opened in turn: the dated rows that say nothing, by law.
+const empties = [];
 page.on("pageerror", (e) => errors.push(e.message));
 try {
   const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
@@ -25,7 +37,7 @@ try {
   await page.locator("#front-continue:not([disabled])").click();
   await page.locator("#front").waitFor({ state: "hidden" });
   await page.waitForTimeout(1200);
-  for (const sel of ["#news-reader-close", "#talk-next"]) {
+  for (const sel of ["#talk-next"]) {
     const b = page.locator(sel);
     if (await b.isVisible().catch(() => false)) await b.click().catch(() => {});
   }
@@ -111,6 +123,20 @@ try {
       `the subject says ${seen.pressedCount} laws and lists ${seen.laws.length}`,
     );
     assert.ok(seen.laws.length, "a subject with no laws");
+    for (const { series } of seen.laws) {
+      await page
+        .locator(
+          `#sheet-body .issues-laws .roster-row[data-series="${series}"]`,
+        )
+        .click();
+      await page
+        .locator(
+          `#sheet-body .issues-laws .roster-page[data-key="${series}"] .roster-title`,
+        )
+        .waitFor();
+      for (const day of await page.evaluate(emptyDated))
+        empties.push(`${series}: ${day}`);
+    }
     laws.push(...seen.laws);
     text += seen.text;
   });
@@ -168,6 +194,7 @@ try {
       "level, place and date in one label",
     );
   }
+  assert.deepEqual(empties, [], "a dated row with nothing beside the date");
   assert.doesNotMatch(law.text, /\d{4}-\d{2}-\d{2}|undefined|null/);
   assert.deepEqual(errors, [], "page errors");
   console.log("ok: Issues are subjects and laws, each opening the law itself");
