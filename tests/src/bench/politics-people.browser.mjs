@@ -22,7 +22,7 @@ try {
   await page.locator("#front-continue:not([disabled])").click();
   await page.locator("#front").waitFor({ state: "hidden" });
   await page.waitForTimeout(1200);
-  for (const sel of ["#news-reader-close", "#talk-next"]) {
+  for (const sel of ["#talk-next"]) {
     const b = page.locator(sel);
     if (await b.isVisible().catch(() => false)) await b.click().catch(() => {});
   }
