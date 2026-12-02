@@ -924,11 +924,46 @@ async function renderJournalNote() {
   }
   shownJournalLine = line;
 }
+/**
+ * A race the player announced for whose filing is open, or closes within the week, is a toast
+ * until they file: the Calendar's own line for it, and File for it opens the counter. Derived from
+ * the records on every refresh, so a game loaded onto an open window shows it too; a close is
+ * remembered for that stage of that race, and the closing week brings it back.
+ */
+const closedFilingNotes = new Set();
+// The race whose page the Elections tab opens on, once (Sim to a filing day sets it).
+let electionsFocus = null;
+async function renderFilingNote() {
+  const notices = await api("/api/government/filing-notices").catch(() => null);
+  // A read that failed leaves the toast as it is.
+  if (!notices) return;
+  const note = notices.find(
+    (n) => !closedFilingNotes.has(`${n.contestId}:${n.stage}`),
+  );
+  if (!note) {
+    hideToast($("filing-note"));
+    return;
+  }
+  const key = `${note.contestId}:${note.stage}`;
+  $("filing-note-label").textContent = controls.localRaces.fileForIt;
+  $("filing-note-line").textContent = note.line;
+  $("filing-note-open").onclick = () => {
+    closedFilingNotes.add(key);
+    hideToast($("filing-note"));
+    openFiling(note.filedWith, note.contestId);
+  };
+  $("filing-note-close").onclick = () => {
+    closedFilingNotes.add(key);
+    hideToast($("filing-note"));
+  };
+  showToast($("filing-note"));
+}
 async function refresh(scene = {}) {
   await Promise.all([
     renderScene(scene),
     renderCard(),
     renderJournalNote(),
+    renderFilingNote(),
     markNews(false),
   ]);
   // When your character dies, carry on as someone connected to them.
@@ -4272,9 +4307,16 @@ const sheets = {
         ),
       });
       simButton.dataset.testid = "sim-to-filing";
-      simButton.addEventListener("click", () => {
+      simButton.addEventListener("click", async () => {
         closeSheet();
-        act(`/api/advance?mode=calendar&date=${race.filingOpens}`);
+        await act(`/api/advance?mode=calendar&date=${race.filingOpens}`);
+        // Landed on the filing morning with the clock free: the race's page is open with File for it.
+        // A stop on the way (a scene, the polls) keeps the clock, and the toast and the Calendar
+        // still offer the filing once it is released.
+        if (today() >= race.filingOpens && packet?.kind !== "stop") {
+          electionsFocus = race.contestId;
+          await openSheet("campaigns");
+        }
       });
       // A race the player cannot run for says so on a disabled button, never on a caption under
       // the buttons (the CTO's send-back, Nov 24; the Nov 8 no-subtext rule), and then offers no
@@ -4486,7 +4528,9 @@ const sheets = {
       aside:
         (filed.has(race.contestId)
           ? status(race)
-          : race.announced
+          : // An announced race says so only until its window opens: then the row says File for it.
+            race.announced &&
+              !(race.filingOpen && race.playerMayFile && race.filedWith)
             ? labels.youAnnounced
             : // Old enough only after this race's filing closes: filing never
               // opens for them in this race, so its line names no filing day.
@@ -4554,10 +4598,13 @@ const sheets = {
         : []),
     ];
     if (!groups.length) return [prose(labels.noBallot, "record-empty")];
+    const focus = electionsFocus;
+    electionsFocus = null;
     return rosterScreen({
       title: labels.title,
       groups,
       className: "elections-screen",
+      chosenKey: focus,
       // The tab already says Elections; every row takes its aside on its own
       // line, and the list shows whole rows only.
       headed: false,

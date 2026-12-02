@@ -1,4 +1,3 @@
-/* global localStorage */
 // The calendar: a compact month of day tiles with a small
 // icon for each thing on the day, the chosen day on a plate of its own between, and Coming up
 // beside it paged inside its box (owner, Oct 29: a menu never scrolls as a page). The screen
@@ -38,21 +37,10 @@ const GROUPS = [
 ];
 const groupOf = (kind) =>
   GROUPS.find((group) => group.kinds.includes(kind))?.key ?? "meeting";
-const HIDDEN_KEY = "ocd-calendar-hidden";
-const savedHidden = () => {
-  try {
-    return new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY) ?? "[]"));
-  } catch {
-    return new Set();
-  }
-};
-const saveHidden = (hidden) => {
-  try {
-    localStorage.setItem(HIDDEN_KEY, JSON.stringify([...hidden]));
-  } catch {
-    // The choice still holds for this screen.
-  }
-};
+// The kinds the player hides hold for this play session only: every launch opens with every kind
+// on (owner, Dec 1: the filing dates and elections filters start on). A kept choice in the browser
+// opened a calendar with a kind a past click had hidden, and nothing on screen said so.
+const hiddenKinds = new Set();
 
 /**
  * Whether a chosen day offers the jump to it: a later day, and no stop open. A stop waiting
@@ -73,7 +61,7 @@ export function calendarScreen({
 }) {
   // The kinds the player has hidden stay hidden, and the key lists the kinds
   // the calendar has (never a key for a kind with nothing to show).
-  const hidden = savedHidden();
+  const hidden = hiddenKinds;
   let items = every;
   let byDate = new Map();
   let ahead = [];
@@ -327,7 +315,6 @@ export function calendarScreen({
           () => {
             if (hidden.has(group.key)) hidden.delete(group.key);
             else hidden.add(group.key);
-            saveHidden(hidden);
             rebuild();
             drawKey();
             drawMonth();
