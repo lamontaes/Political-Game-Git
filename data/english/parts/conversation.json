@@ -37138,7 +37138,7 @@
   "key": "conversation.interview-question-answer-plain.push-i-back-and-i-ll-say-it-again",
   "move": "interview-question-answer-plain",
   "kind": "spoken",
-  "text": "I back {about}, and I'll say it again.",
+  "text": "I'm for {about}, because the people it helps can't wait.",
   "uses": [
     {
       "move": "interview-question-answer-plain",
@@ -37168,7 +37168,7 @@
   "key": "conversation.interview-question-answer-plain.push-yes-i-stand-with-and-that-won-t-move",
   "move": "interview-question-answer-plain",
   "kind": "spoken",
-  "text": "Yes. I stand with {about}, and that won't move.",
+  "text": "I back {about}. The need is real, so I'd act.",
   "uses": [
     {
       "move": "interview-question-answer-plain",
@@ -37198,7 +37198,7 @@
   "key": "conversation.interview-question-answer-plain.push-i-stand-with-because-people-here-need-it",
   "move": "interview-question-answer-plain",
   "kind": "spoken",
-  "text": "I stand with {about} because people here need it.",
+  "text": "I stand with {about}, because waiting costs people here.",
   "uses": [
     {
       "move": "interview-question-answer-plain",
@@ -37228,7 +37228,7 @@
   "key": "conversation.interview-question-answer-plain.push-my-answer-on-is-the-same-yes",
   "move": "interview-question-answer-plain",
   "kind": "spoken",
-  "text": "My answer on {about} is the same: yes.",
+  "text": "Yes on {about}. The people it reaches need it.",
   "uses": [
     {
       "move": "interview-question-answer-plain",
@@ -37258,7 +37258,7 @@
   "key": "conversation.interview-question-answer-plain.push-i-ve-thought-hard-about-and-i-m-for-it",
   "move": "interview-question-answer-plain",
   "kind": "spoken",
-  "text": "I've thought hard about {about}, and I'm for it.",
+  "text": "I've weighed {about}, and the people it helps decide it.",
   "uses": [
     {
       "move": "interview-question-answer-plain",
@@ -37288,7 +37288,7 @@
   "key": "conversation.interview-question-answer-plain.push-press-me-all-you-like-i-m-for",
   "move": "interview-question-answer-plain",
   "kind": "spoken",
-  "text": "Press me all you like. I'm for {about}.",
+  "text": "Yes on {about}. I'd rather answer for doing it.",
   "uses": [
     {
       "move": "interview-question-answer-plain",
@@ -37318,7 +37318,7 @@
   "key": "conversation.interview-question-answer-plain.push-i-m-against-and-i-won-t-pretend-otherwise",
   "move": "interview-question-answer-plain",
   "kind": "spoken",
-  "text": "I'm against {about}, and I won't pretend otherwise.",
+  "text": "I'm against {about}. Those least able to pay carry it.",
   "uses": [
     {
       "move": "interview-question-answer-plain",
@@ -37348,7 +37348,7 @@
   "key": "conversation.interview-question-answer-plain.push-no-i-m-against-and-i-ll-say-why",
   "move": "interview-question-answer-plain",
   "kind": "spoken",
-  "text": "No. I'm against {about}, and I'll say why.",
+  "text": "I'm against {about}. The promise outruns what it delivers.",
   "uses": [
     {
       "move": "interview-question-answer-plain",
@@ -37378,7 +37378,7 @@
   "key": "conversation.interview-question-answer-plain.push-i-ve-weighed-and-come-down-against-it",
   "move": "interview-question-answer-plain",
   "kind": "spoken",
-  "text": "I've weighed {about} and come down against it.",
+  "text": "No on {about}. The risk outweighs the gain.",
   "uses": [
     {
       "move": "interview-question-answer-plain",
@@ -37408,7 +37408,7 @@
   "key": "conversation.interview-question-answer-plain.push-my-answer-on-hasn-t-changed-it-s-no",
   "move": "interview-question-answer-plain",
   "kind": "spoken",
-  "text": "My answer on {about} hasn't changed. It's no.",
+  "text": "My answer on {about} is no. It costs too much.",
   "uses": [
     {
       "move": "interview-question-answer-plain",
@@ -37438,7 +37438,7 @@
   "key": "conversation.interview-question-answer-plain.push-i-oppose-because-the-cost-is-too-high",
   "move": "interview-question-answer-plain",
   "kind": "spoken",
-  "text": "I oppose {about} because the cost is too high.",
+  "text": "No on {about}. I'd rather say so than disappoint people.",
   "uses": [
     {
       "move": "interview-question-answer-plain",
@@ -37468,7 +37468,7 @@
   "key": "conversation.interview-question-answer-plain.push-ask-me-ten-times-i-m-against",
   "move": "interview-question-answer-plain",
   "kind": "spoken",
-  "text": "Ask me ten times. I'm against {about}.",
+  "text": "I oppose {about}. It asks too much of too few.",
   "uses": [
     {
       "move": "interview-question-answer-plain",
@@ -37684,7 +37684,7 @@
   "key": "conversation.interview-question-answer-further.push-i-said-no-on-when-it-counted-that-s-my-record",
   "move": "interview-question-answer-further",
   "kind": "spoken",
-  "text": "I said no on {about} when it counted. That's my record.",
+  "text": "I said no on {about} when it counted. It's my record.",
   "uses": [
     {
       "move": "interview-question-answer-further",
@@ -37963,7 +37963,7 @@
   "key": "conversation.interview-question-answer-brief.push-same-as-before-yes-on",
   "move": "interview-question-answer-brief",
   "kind": "spoken",
-  "text": "Same as before. Yes on {about}.",
+  "text": "My answer is yes on {about}. That's all.",
   "uses": [
     {
       "move": "interview-question-answer-brief",
@@ -37993,7 +37993,7 @@
   "key": "conversation.interview-question-answer-brief.push-still-yes-nothing-s-changed-on",
   "move": "interview-question-answer-brief",
   "kind": "spoken",
-  "text": "Still yes. Nothing's changed on {about}.",
+  "text": "Yes on {about}. I'll leave it at that.",
   "uses": [
     {
       "move": "interview-question-answer-brief",
@@ -38023,7 +38023,7 @@
   "key": "conversation.interview-question-answer-brief.push-same-as-before-no-on",
   "move": "interview-question-answer-brief",
   "kind": "spoken",
-  "text": "Same as before. No on {about}.",
+  "text": "My answer is no on {about}. That's all.",
   "uses": [
     {
       "move": "interview-question-answer-brief",
@@ -38053,7 +38053,7 @@
   "key": "conversation.interview-question-answer-brief.push-still-no-nothing-s-changed-on",
   "move": "interview-question-answer-brief",
   "kind": "spoken",
-  "text": "Still no. Nothing's changed on {about}.",
+  "text": "No on {about}. I'll leave it at that.",
   "uses": [
     {
       "move": "interview-question-answer-brief",
