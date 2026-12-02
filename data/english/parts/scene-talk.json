@@ -97678,6 +97678,16 @@
           "after": "agree",
           "beat": "worry",
           "requiresFacts": ["opponent", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "worry",
+          "requiresFacts": ["opponent", "office"]
         }
       ],
       "bearing": "tender",
@@ -97893,6 +97903,16 @@
           "purpose": "concession-call",
           "key": "loss",
           "after": "agree",
+          "beat": "worry",
+          "requiresFacts": ["opponent", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
           "beat": "worry",
           "requiresFacts": ["opponent", "office"]
         }
@@ -98112,6 +98132,36 @@
           "after": "agree",
           "beat": "suggest",
           "requiresFacts": ["opponent", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "worry>suggest",
+          "requiresFacts": ["opponent", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "condition>suggest",
+          "requiresFacts": ["opponent", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "story>suggest",
+          "requiresFacts": ["opponent", "office"]
         }
       ],
       "bearing": "calm",
@@ -98328,6 +98378,39 @@
           "key": "loss",
           "after": "agree",
           "beat": "suggest",
+          "requiresFacts": ["place"],
+          "onlyWhen": ["lost"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "worry>suggest",
+          "requiresFacts": ["place"],
+          "onlyWhen": ["lost"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "condition>suggest",
+          "requiresFacts": ["place"],
+          "onlyWhen": ["lost"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "story>suggest",
           "requiresFacts": ["place"],
           "onlyWhen": ["lost"]
         }
@@ -98547,6 +98630,16 @@
           "after": "agree",
           "beat": "story",
           "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "story",
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
@@ -98711,6 +98804,16 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "tell",
+          "beat": "worry",
+          "requiresFacts": ["opponent", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
           "beat": "worry",
           "requiresFacts": ["opponent", "office"]
         }
@@ -98941,6 +99044,16 @@
           "after": "tell",
           "beat": "worry",
           "requiresFacts": ["office", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "worry",
+          "requiresFacts": ["office", "place"]
         }
       ],
       "bearing": "tender",
@@ -99168,6 +99281,36 @@
           "key": "honor",
           "after": "tell",
           "beat": "suggest",
+          "requiresFacts": ["opponent"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "worry>suggest",
+          "requiresFacts": ["opponent"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "condition>suggest",
+          "requiresFacts": ["opponent"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "story>suggest",
           "requiresFacts": ["opponent"]
         }
       ],
@@ -99397,6 +99540,36 @@
           "after": "tell",
           "beat": "suggest",
           "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "worry>suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "condition>suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "story>suggest",
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "warm",
@@ -99623,6 +99796,16 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "tell",
+          "beat": "condition",
+          "requiresFacts": ["opponent", "outlet"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
           "beat": "condition",
           "requiresFacts": ["opponent", "outlet"]
         }
@@ -99915,6 +100098,16 @@
           "after": "tell",
           "beat": "story",
           "requiresFacts": ["opponent", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "story",
+          "requiresFacts": ["opponent", "place"]
         }
       ],
       "bearing": "warm",
@@ -100081,6 +100274,16 @@
           "after": "tell",
           "beat": "story",
           "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "story",
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "warm",
@@ -100234,6 +100437,16 @@
           "purpose": "concession-call",
           "key": "loss",
           "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["opponent", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
           "beat": "condition",
           "requiresFacts": ["opponent", "office"]
         }
