@@ -239,6 +239,10 @@ export async function campaignParts(ctx, keep = null) {
                 label: T.howLong,
                 value: `${choice.hours} ${ctx.controls.campaignOutings.hours}`,
               },
+              // What the hall costs, before the event or forum is booked.
+              ...(choice.hallMinor !== undefined
+                ? [{ label: T.hall, value: moneyWords(choice.hallMinor) }]
+                : []),
               // What the doors ask for now: signatures while the petition is
               // short of its target, votes after it and in a race with none.
               ...(choice.outing === "doors"

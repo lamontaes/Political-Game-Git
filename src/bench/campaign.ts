@@ -251,6 +251,11 @@ export function campaignView(core: CoreState, personId: string) {
               hours: choice.hours,
               available: choice.available,
               ...(outletId ? { outletId } : {}),
+              // The hall an event or a forum rents, priced before it is booked
+              // (P49, P73a): the price the day's choice already holds.
+              ...(choice.kind === "event" || choice.kind === "forum"
+                ? { hallMinor: choice.facts.venuePriceMinor }
+                : {}),
               ...(why ? { why } : {}),
             },
           ];
