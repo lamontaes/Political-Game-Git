@@ -24,10 +24,10 @@ import {
 } from "../../../src/director/ledger";
 import {
   paceOf,
-  scheduleMoment,
   SITUATION_LIBRARY,
   type SituationLibrary,
 } from "../../../src/director/scheduling";
+import { scheduleMoment } from "../../../src/director/board";
 import { composeScene } from "../../../src/director/scene";
 import { STOPGAPS, openStopgapCount } from "../../../src/core2/stopgaps";
 import type { DirectorData } from "../../../src/director/types";
