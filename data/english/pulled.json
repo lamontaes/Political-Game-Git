@@ -31,6 +31,9 @@
     ],
     "scene-talk.reply-refuse.i-hear-you-but-the-cut-of-cut-stands": [
       "no-stock-phrases"
+    ],
+    "scene-talk.reply-tell.i-m-going-to-thank-the-volunteers-first-then-i-ll-say-the-votes-i-didn-t-get-in": [
+      "reply-second-move-follows-the-first"
     ]
   },
   "noReplyFollows": {},
