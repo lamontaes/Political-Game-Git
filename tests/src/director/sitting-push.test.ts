@@ -13,6 +13,7 @@ import {
   type ConversationData,
 } from "../../../src/director/conversation";
 import {
+  declineInSitting,
   openSitting,
   saySitting,
   type SittingRow,
@@ -124,5 +125,24 @@ describe("an interview's follow-up", () => {
     expect(conversation.choices.every((row) => row.key.startsWith("1:"))).toBe(
       true,
     );
+  });
+
+  it("silence after a push keeps the answer already given", () => {
+    const { conversation, published } = sitting(pushed);
+    const first = conversation.choices[0]!;
+    saySitting(core, conversation, pushed, first.key);
+    declineInSitting(core, conversation, pushed);
+    expect(conversation.choices.every((row) => row.key.startsWith("1:"))).toBe(
+      true,
+    );
+    saySitting(core, conversation, pushed, conversation.choices[0]!.key);
+    declineInSitting(core, conversation, pushed);
+    expect(published.length).toBe(1);
+    expect(
+      published[0]!.every(
+        (answer) => answer.position !== null || answer.move !== "plain",
+      ),
+    ).toBe(true);
+    expect(conversation.sitting!.passed).toBe(false);
   });
 });

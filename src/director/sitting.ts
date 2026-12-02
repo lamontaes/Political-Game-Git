@@ -793,13 +793,17 @@ export function declineInSitting(
 ): Conversation {
   const sitting = conversation.sitting!;
   if (!sitting.now) return conversation;
-  const plain: InterviewMove = "plain";
-  sitting.said.set(sitting.now.question, {
-    question: sitting.now.question,
-    position: null,
-    move: plain,
-  });
-  sitting.passed = true;
+  // Silence after a push keeps the answer already given: only a question the
+  // player never answered is passed.
+  if (!sitting.pushed) {
+    const plain: InterviewMove = "plain";
+    sitting.said.set(sitting.now.question, {
+      question: sitting.now.question,
+      position: null,
+      move: plain,
+    });
+    sitting.passed = true;
+  }
   take(core, conversation, data, RULES.declined);
   return next(core, conversation, data);
 }
