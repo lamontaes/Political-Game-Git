@@ -2092,6 +2092,21 @@ export function localPlaceOf(
     : undefined;
 }
 
+/**
+ * The session a bill was numbered in: the period its body's numbering opened that run in, read
+ * from the same `bodyNumbering` that numbered it on the day it was introduced. A body restarts
+ * its numbers each session, so a number names a bill only within one.
+ */
+export function billSession(
+  api: CoreAPI,
+  bill: Pick<BillRow, "bodyOfficeId" | "introduced">,
+): number {
+  const body = bodyOf(api, bill.bodyOfficeId);
+  return body
+    ? bodyNumbering(body, bill.introduced, localPlaceOf(api, body)).periodOpened
+    : Number(bill.introduced.slice(0, 4));
+}
+
 /** The body's numbering for a bill drafted today, and the bill's form in it. */
 function numberAndForm(
   api: CoreAPI,
