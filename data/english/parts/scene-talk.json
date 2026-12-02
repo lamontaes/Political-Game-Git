@@ -91629,6 +91629,66 @@
       ]
     },
     {
+      "key": "scene-talk.follow-thank.good-that-s-all-i-wanted-from-you-after-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. That's all I wanted from you after {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-stop-going-over-the-count-for-office-street-by-street-and-i-ll-sit-down-to",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-tell-me-first-and-i-ll-tell-you-what-i-think-of-running-for-office-again",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Tell me first, and I'll tell you what I think of running for {office} again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-tell-you-before-i-tell-anyone-else-what-i-decide-about-running-for-office-a",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
       "key": "scene-talk.state-comfort.we-put-given-of-our-own-into-the-race-for-office-and-it-came-up-margin-short-wha",
       "move": "state-comfort",
       "kind": "spoken",
@@ -91688,10 +91748,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-blame.that-given-was-ours-and-it-s-gone-i-keep-thinking-about-what-it-could-have-done",
+      "key": "scene-talk.reply-blame.given-of-our-own-money-went-into-this-and-it-s-gone-i-keep-thinking-about-what-i",
       "move": "reply-blame",
       "kind": "spoken",
-      "text": "That {given} was ours, and it's gone. I keep thinking about what it could have done at home instead of for {office}.",
+      "text": "{given} of our own money went into this, and it's gone. I keep thinking about what it could have done at home instead of for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -91718,10 +91778,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.i-ll-make-the-given-right-not-at-once-but-i-won-t-leave-it-as-a-loss-we-never-ta",
+      "key": "scene-talk.reply-promise.i-ll-make-given-right-not-at-once-but-i-won-t-leave-it-as-a-loss-we-never-talk-a",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "I'll make the {given} right. Not at once, but I won't leave it as a loss we never talk about.",
+      "text": "I'll make {given} right. Not at once, but I won't leave it as a loss we never talk about.",
       "uses": [
         {
           "subject": "scene",
@@ -91748,10 +91808,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.we-chose-it-together-and-i-d-choose-it-again-let-s-not-keep-a-ledger-of-the-give",
+      "key": "scene-talk.follow-thank.we-chose-it-together-and-i-d-choose-it-again-let-s-not-keep-a-ledger-of-given",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "We chose it together, and I'd choose it again. Let's not keep a ledger of the {given}.",
+      "text": "We chose it together, and I'd choose it again. Let's not keep a ledger of {given}.",
       "uses": [
         {
           "subject": "scene",
@@ -91790,7 +91850,7 @@
           "role": "asker",
           "purpose": "family-loss",
           "key": "loss",
-          "after": "scene-talk.reply-blame.that-given-was-ours-and-it-s-gone-i-keep-thinking-about-what-it-could-have-done",
+          "after": "scene-talk.reply-blame.given-of-our-own-money-went-into-this-and-it-s-gone-i-keep-thinking-about-what-i",
           "requiresFacts": ["margin"]
         }
       ],
@@ -91811,7 +91871,7 @@
       "key": "scene-talk.follow-disagree.i-don-t-want-to-hear-it-called-gone-we-have-the-house-the-table-and-each-other-a",
       "move": "follow-disagree",
       "kind": "spoken",
-      "text": "I don't want to hear it called gone. We have the house, the table and each other, and that's not in the {given}.",
+      "text": "I don't want to hear it called gone. We have the house, the table and each other, and that's not in {given}.",
       "uses": [
         {
           "subject": "scene",
@@ -91820,7 +91880,7 @@
           "role": "asker",
           "purpose": "family-loss",
           "key": "loss",
-          "after": "scene-talk.reply-blame.that-given-was-ours-and-it-s-gone-i-keep-thinking-about-what-it-could-have-done",
+          "after": "scene-talk.reply-blame.given-of-our-own-money-went-into-this-and-it-s-gone-i-keep-thinking-about-what-i",
           "requiresFacts": ["given"]
         }
       ],
@@ -91838,10 +91898,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-ask.how-though-i-d-like-to-know-what-we-re-doing-about-the-given-before-the-next-bil",
+      "key": "scene-talk.follow-ask.how-though-i-d-like-to-know-what-we-re-doing-about-given-before-the-next-bill-co",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "How, though? I'd like to know what we're doing about the {given} before the next bill comes.",
+      "text": "How, though? I'd like to know what we're doing about {given} before the next bill comes.",
       "uses": [
         {
           "subject": "scene",
@@ -91850,7 +91910,7 @@
           "role": "asker",
           "purpose": "family-loss",
           "key": "loss",
-          "after": "scene-talk.reply-promise.i-ll-make-the-given-right-not-at-once-but-i-won-t-leave-it-as-a-loss-we-never-ta",
+          "after": "scene-talk.reply-promise.i-ll-make-given-right-not-at-once-but-i-won-t-leave-it-as-a-loss-we-never-talk-a",
           "requiresFacts": ["given"]
         }
       ],
@@ -91868,10 +91928,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.that-s-enough-for-now-come-to-the-table-and-we-ll-look-at-the-given-together",
+      "key": "scene-talk.follow-thank.that-s-enough-for-now-come-to-the-table-and-we-ll-look-at-given-together",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "That's enough for now. Come to the table and we'll look at the {given} together.",
+      "text": "That's enough for now. Come to the table and we'll look at {given} together.",
       "uses": [
         {
           "subject": "scene",
@@ -91880,7 +91940,7 @@
           "role": "asker",
           "purpose": "family-loss",
           "key": "loss",
-          "after": "scene-talk.reply-promise.i-ll-make-the-given-right-not-at-once-but-i-won-t-leave-it-as-a-loss-we-never-ta",
+          "after": "scene-talk.reply-promise.i-ll-make-given-right-not-at-once-but-i-won-t-leave-it-as-a-loss-we-never-talk-a",
           "requiresFacts": ["given"]
         }
       ],
@@ -91898,10 +91958,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-for-putting-it-that-way-i-needed-to-hear-that-the-given-wasn-t-a-mista",
+      "key": "scene-talk.reply-thank.thank-you-for-putting-it-that-way-i-needed-to-hear-that-given-wasn-t-a-mistake",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for putting it that way. I needed to hear that the {given} wasn't a mistake.",
+      "text": "Thank you for putting it that way. I needed to hear that {given} wasn't a mistake.",
       "uses": [
         {
           "subject": "scene",
@@ -91928,10 +91988,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.every-time-i-look-at-the-account-for-the-given-i-do-the-math-on-margin-again",
+      "key": "scene-talk.reply-tell.every-time-i-look-at-the-account-for-given-i-do-the-math-on-margin-again",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Every time I look at the account for the {given}, I do the math on {margin} again.",
+      "text": "Every time I look at the account for {given}, I do the math on {margin} again.",
       "uses": [
         {
           "subject": "scene",
@@ -91958,10 +92018,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.i-ll-stop-checking-the-account-every-night-for-the-given-and-we-ll-go-over-it-on",
+      "key": "scene-talk.reply-promise.i-ll-stop-checking-the-account-every-night-for-given-and-we-ll-go-over-it-on-sun",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "I'll stop checking the account every night for the {given}, and we'll go over it on Sunday instead.",
+      "text": "I'll stop checking the account every night for {given}, and we'll go over it on Sunday instead.",
       "uses": [
         {
           "subject": "scene",
@@ -91988,10 +92048,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.alright-thank-you-for-not-letting-me-spiral-over-the-given",
+      "key": "scene-talk.reply-thank.alright-thank-you-for-not-letting-me-spiral-over-given",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Alright. Thank you for not letting me spiral over the {given}.",
+      "text": "Alright. Thank you for not letting me spiral over {given}.",
       "uses": [
         {
           "subject": "scene",
@@ -92060,7 +92120,7 @@
           "role": "asked",
           "purpose": "family-loss",
           "key": "loss",
-          "after": "scene-talk.follow-ask.how-though-i-d-like-to-know-what-we-re-doing-about-the-given-before-the-next-bil",
+          "after": "scene-talk.follow-ask.how-though-i-d-like-to-know-what-we-re-doing-about-given-before-the-next-bill-co",
           "requiresFacts": ["office"]
         }
       ],
@@ -92078,10 +92138,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.i-ll-sit-down-with-the-bills-tomorrow-and-show-you-every-line-of-the-given-so-yo",
+      "key": "scene-talk.reply-promise.i-ll-sit-down-with-the-bills-tomorrow-and-show-you-every-line-of-given-so-you-re",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "I'll sit down with the bills tomorrow and show you every line of the {given}, so you're not guessing.",
+      "text": "I'll sit down with the bills tomorrow and show you every line of {given}, so you're not guessing.",
       "uses": [
         {
           "subject": "scene",
@@ -92090,7 +92150,7 @@
           "role": "asked",
           "purpose": "family-loss",
           "key": "loss",
-          "after": "scene-talk.follow-ask.how-though-i-d-like-to-know-what-we-re-doing-about-the-given-before-the-next-bil",
+          "after": "scene-talk.follow-ask.how-though-i-d-like-to-know-what-we-re-doing-about-given-before-the-next-bill-co",
           "requiresFacts": ["given"]
         }
       ],
@@ -92100,6 +92160,66 @@
       "date": "2026-12-02",
       "tag": {
         "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.sunday-works-we-ll-go-through-given-line-by-line-and-then-we-re-done-with-it",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Sunday works. We'll go through {given} line by line, and then we're done with it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-stop-checking-the-account-every-night-for-given-and-we-ll-go-over-it-on-sun",
+          "requiresFacts": ["given"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-seeing-every-line-of-given-is-all-i-needed",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. Seeing every line of {given} is all I needed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-sit-down-with-the-bills-tomorrow-and-show-you-every-line-of-given-so-you-re",
+          "requiresFacts": ["given"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
         "key": "loss"
       },
       "elements": [
@@ -92579,6 +92699,66 @@
       "date": "2026-12-02",
       "tag": {
         "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-the-list-of-who-you-missed-for-office-will-still-be-there-on-monday",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. The list of who you missed for {office} will still be there on Monday.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-stop-going-over-the-list-of-who-i-missed-for-office-at-least-until-tomorrow",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-by-the-weekend-then-and-i-ll-have-my-own-answer-about-office-too",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. By the weekend, then, and I'll have my own answer about {office} too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-tell-you-what-i-want-office-to-turn-into-by-the-weekend-and-i-ll-ask-what-y",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
         "key": "loss"
       },
       "elements": [
