@@ -193,6 +193,19 @@ const FIXTURES: Record<
       ]),
       text("scene", [[["sis", "Do you want the seat? Then file for it."]]]),
       text("scene", [
+        [
+          [
+            "sis",
+            "No. A law-abiding adult shouldn't need a permission slip to protect their family.",
+          ],
+        ],
+      ]),
+      text("scene", [
+        [
+          "A stamp comes down hard on the first page. Arthur slides the folder back across the counter.",
+        ],
+      ]),
+      text("scene", [
         [["sis", "The filing fee is due Friday. The fee covers the ballot."]],
       ]),
     ),

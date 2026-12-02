@@ -1403,18 +1403,29 @@ const contentStems = (sentence: string): Set<string> =>
 /**
  * A sentence in a line that does not connect to the sentence before it in
  * the same line: it shares no content word with it, and none of its first
- * words reaches back (a pronoun, "then", "so", "but": `connectBack`). A heuristic:
- * a sample rule that reports and ratchets, never one that pulls a line.
+ * words reaches back (a pronoun, "then", "so", "but": `connectBack`). Only a
+ * speaker's line is read, and a sentence of `ackMostWords` words or fewer on
+ * either side is passed over. A heuristic: a sample rule that reports and
+ * ratchets, never one that pulls a line.
  */
 export const sentenceConnects: ComposedCheck = (text) => {
   const found: ComposedBreak[] = [];
   text.screens.forEach((screen, at) => {
-    for (const line of screen.lines) {
+    // Narration sets a scene a sentence at a time; only a speaker's line is read.
+    for (const line of screen.lines.filter((row) => row.speakerId)) {
       const sentences = line.sentences;
       for (let i = one; i < sentences.length; i += 1) {
         const before = sentences[i - one]!;
         const after = sentences[i]!;
         if (before.trim().endsWith("?")) continue;
+        // A greeting, an answer or a thanks ("No.", "Good. Thank you.") is
+        // not a thought the next sentence must reach back to, nor is one so
+        // short it carries none ("For what it's worth.").
+        if (
+          words(before).length <= value("ackMostWords") ||
+          words(after).length <= value("ackMostWords")
+        )
+          continue;
         const reaches = words(after)
           .slice(zero, CONNECT_OPENING_WORDS)
           .some((word) => CONNECT_BACK.has(word.toLowerCase()));
