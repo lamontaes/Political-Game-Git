@@ -19,6 +19,7 @@ import type {
 import { registerWorldMapPart } from "./snapshot";
 import {
   checkedRow,
+  dropKindRows,
   histories,
   historyOrder,
   indexes,
@@ -122,6 +123,7 @@ export function runPreStart(core: CoreState, window: PreStartWindow): string[] {
             // Unsorted again: a later write sorts it the old way first.
             indexes.delete(rows);
             readIndexes.delete(rows);
+            dropKindRows(rows);
           },
           read: (filter) => preStartHistory(core, filter),
         };
@@ -131,5 +133,6 @@ export function runPreStart(core: CoreState, window: PreStartWindow): string[] {
   rows.sort(historyOrder);
   indexes.delete(rows);
   readIndexes.delete(rows);
+  dropKindRows(rows);
   return order;
 }
