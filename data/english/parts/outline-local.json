@@ -5332,6 +5332,478 @@
       "author": "Story Speeches",
       "date": "2026-12-02",
       "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "outline-local.charge.sp-most-of-what-follows-is-about-about-because-that-is-where-body-name-ha",
+      "move": "charge",
+      "kind": "spoken",
+      "text": "Most of what follows is about {about}, because that is where {body-name} has the most to decide.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "charge",
+          "tie": "frame",
+          "requiresFacts": ["about", "body-name"]
+        }
+      ],
+      "after": ["report"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["mayor-tours-the-departments"]
+    },
+    {
+      "key": "outline-local.charge.sp-ask-me-what-the-year-was-about-and-i-d-say-about",
+      "move": "charge",
+      "kind": "spoken",
+      "text": "Ask me what the year was about, and I'd say {about}.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "charge",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "after": ["report"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["state-of-the-city-situation"]
+    },
+    {
+      "key": "outline-local.charge.sp-i-won-t-pretend-the-year-had-one-subject-but-about-is-the-one-i-keep-r",
+      "move": "charge",
+      "kind": "spoken",
+      "text": "I won't pretend the year had one subject, but {about} is the one I keep returning to.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "charge",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "after": ["report"],
+      "lean": [
+        "personality-v1:facet-humble",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["state-of-the-city-situation"]
+    },
+    {
+      "key": "outline-local.charge.sp-for-realm-name-the-decision-this-year-is-about-and-i-d-like-to-say-whe",
+      "move": "charge",
+      "kind": "spoken",
+      "text": "For {realm-name}, the decision this year is {about}, and I'd like to say where I stand.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "charge",
+          "tie": "frame",
+          "requiresFacts": ["about", "realm-name"]
+        }
+      ],
+      "after": ["report"],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["mayor-tours-the-departments"]
+    },
+    {
+      "key": "outline-local.charge.sp-here-is-the-choice-in-front-of-body-name-whether-to-to",
+      "move": "charge",
+      "kind": "spoken",
+      "text": "Here is the choice in front of {body-name}: whether to {to}.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "charge",
+          "tie": "frame",
+          "requiresFacts": ["to", "body-name"]
+        }
+      ],
+      "after": ["report"],
+      "lean": ["personality-v1:facet-analytical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["mayor-tours-the-departments"]
+    },
+    {
+      "key": "outline-local.charge.sp-so-much-of-a-town-s-year-comes-down-to-one-question-for-us-it-s-whethe",
+      "move": "charge",
+      "kind": "spoken",
+      "text": "So much of a town's year comes down to one question. For us it's whether to {to}.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "charge",
+          "tie": "frame",
+          "requiresFacts": ["to"]
+        }
+      ],
+      "after": ["report"],
+      "lean": ["personality-v1:facet-dramatic", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["state-of-the-city-situation"]
+    },
+    {
+      "key": "outline-local.address-to.sp-to-the-families-in-realm-name-counting-every-dollar-this-year-i-see-yo",
+      "move": "address-to",
+      "kind": "spoken",
+      "text": "To the families in {realm-name} counting every dollar this year: I see you, and so does the budget.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "address-to",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sensitive",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["state-of-the-city-situation"]
+    },
+    {
+      "key": "outline-local.address-to.sp-to-anyone-in-realm-name-who-has-been-waiting-on-an-answer-from-this-of",
+      "move": "address-to",
+      "kind": "spoken",
+      "text": "To anyone in {realm-name} who has been waiting on an answer from this office: you'll get one.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "address-to",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": ["personality-v1:facet-duty-bound", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["mayor-tours-the-departments"]
+    },
+    {
+      "key": "outline-local.address-to.sp-to-the-people-who-work-for-body-name-every-day-your-work-is-why-this-a",
+      "move": "address-to",
+      "kind": "spoken",
+      "text": "To the people who work for {body-name} every day: your work is why this address has anything good to report.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "address-to",
+          "tie": "frame",
+          "requiresFacts": ["body-name"]
+        }
+      ],
+      "lean": ["personality-v1:facet-polite", "personality-v1:facet-humble"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["mayor-tours-the-departments"]
+    },
+    {
+      "key": "outline-local.address-to.sp-to-the-ones-who-came-to-argue-stay-and-argue-it-makes-realm-name-bette",
+      "move": "address-to",
+      "kind": "spoken",
+      "text": "To the ones who came to argue: stay, and argue. It makes {realm-name} better.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "address-to",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["state-of-the-city-situation"]
+    },
+    {
+      "key": "outline-local.address-to.sp-to-the-young-people-in-realm-name-who-will-inherit-whatever-we-decide-",
+      "move": "address-to",
+      "kind": "spoken",
+      "text": "To the young people in {realm-name}, who will inherit whatever we decide: pay attention, and tell us when we're wrong.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "address-to",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-nurturing"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["state-of-the-city-situation"]
+    },
+    {
+      "key": "outline-local.address-to.sp-to-anyone-who-sat-through-a-long-meeting-of-body-name-this-year-thank-",
+      "move": "address-to",
+      "kind": "spoken",
+      "text": "To anyone who sat through a long meeting of {body-name} this year: thank you for the patience.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "address-to",
+          "tie": "frame",
+          "requiresFacts": ["body-name"]
+        }
+      ],
+      "lean": ["personality-v1:facet-humble", "personality-v1:facet-polite"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["mayor-tours-the-departments"]
+    },
+    {
+      "key": "outline-local.address-to.sp-to-voters-in-realm-name-who-haven-t-decided-ask-me-what-you-want-to-kn",
+      "move": "address-to",
+      "kind": "spoken",
+      "text": "To voters in {realm-name} who haven't decided: ask me what you want to know, and ask it hard.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "address-to",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-friendly"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "outline-local.address-to.sp-to-everyone-who-showed-up-tonight-to-hear-a-candidate-you-re-why-realm",
+      "move": "address-to",
+      "kind": "spoken",
+      "text": "To everyone who showed up tonight to hear a candidate: you're why {realm-name} gets a choice.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "address-to",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": ["personality-v1:facet-charming", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "outline-local.call.sp-bring-a-neighbor-to-a-meeting-of-body-name-one-more-voice-in-the-room-",
+      "move": "call",
+      "kind": "spoken",
+      "text": "Bring a neighbor to a meeting of {body-name}. One more voice in the room changes what gets decided.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "call",
+          "tie": "frame",
+          "requiresFacts": ["body-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-work-centered"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["mayor-tours-the-departments"]
+    },
+    {
+      "key": "outline-local.call.sp-write-down-the-one-thing-you-d-change-in-realm-name-and-send-it-to-my-",
+      "move": "call",
+      "kind": "spoken",
+      "text": "Write down the one thing you'd change in {realm-name}, and send it to my office.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "call",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-meticulous"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["state-of-the-city-situation"]
+    },
+    {
+      "key": "outline-local.call.sp-read-the-budget-before-body-name-votes-on-it-it-s-shorter-than-you-d-t",
+      "move": "call",
+      "kind": "spoken",
+      "text": "Read the budget before {body-name} votes on it. It's shorter than you'd think, and it says what we care about.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "call",
+          "tie": "frame",
+          "requiresFacts": ["body-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-studious",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["mayor-tours-the-departments"]
+    },
+    {
+      "key": "outline-local.call.sp-ask-your-neighbors-what-they-think-about-theme-short-you-may-be-surpri",
+      "move": "call",
+      "kind": "spoken",
+      "text": "Ask your neighbors what they think about {theme-short}. You may be surprised how much you agree on.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "call",
+          "tie": "frame",
+          "requiresFacts": ["theme-short"]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "call",
+          "tie": "frame",
+          "requiresFacts": ["theme-short"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-mediating",
+        "personality-v1:facet-friendly"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "outline-local.call.sp-don-t-wait-for-a-speech-to-tell-realm-name-what-s-wrong-say-it-at-the-",
+      "move": "call",
+      "kind": "spoken",
+      "text": "Don't wait for a speech to tell {realm-name} what's wrong. Say it at the next meeting.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "call",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "call",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["state-of-the-city-situation"]
+    },
+    {
+      "key": "outline-local.call.sp-learn-who-represents-your-street-on-body-name-and-call-them-once-just-",
+      "move": "call",
+      "kind": "spoken",
+      "text": "Learn who represents your street on {body-name}, and call them once, just to say hello.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "call",
+          "tie": "frame",
+          "requiresFacts": ["body-name"]
+        }
+      ],
+      "lean": ["personality-v1:facet-polite", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["mayor-tours-the-departments"]
+    },
+    {
+      "key": "outline-local.call.sp-if-you-re-undecided-come-to-one-more-event-before-you-decide-realm-nam",
+      "move": "call",
+      "kind": "spoken",
+      "text": "If you're undecided, come to one more event before you decide, {realm-name}. I'll be at it.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "call",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-persistent",
+        "personality-v1:facet-friendly"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "outline-local.call.sp-take-a-flyer-for-a-neighbor-in-realm-name-who-couldn-t-come-and-tell-t",
+      "move": "call",
+      "kind": "spoken",
+      "text": "Take a flyer for a neighbor in {realm-name} who couldn't come, and tell them what you heard here.",
+      "uses": [
+        {
+          "subject": "campaign-speech",
+          "role": "call",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-work-centered"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     }
   ]
 }
