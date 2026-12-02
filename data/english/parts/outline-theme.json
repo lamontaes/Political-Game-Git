@@ -49,7 +49,8 @@
     "law": "the bill or law by its name, never its number",
     "purpose": "what the bill does, as a noun phrase from the bill catalog",
     "count": "the vote count in words and figures (\"3 to 2\")",
-    "body-word": "the body the governor reports to, said as people say it after 'the' (\"legislature\"), from the speech's facts"
+    "body-word": "the body the governor reports to, said as people say it after 'the' (\"legislature\"), from the speech's facts",
+    "nation": "the country as a national speaker names it (speech-outlines.json nationWords: \"America\"), for the national kinds only"
   },
   "maxWords": 30,
   "parts": [
@@ -7105,6 +7106,264 @@
       "author": "Story Speeches",
       "date": "2026-12-02",
       "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.history.w5-inaugural-weight-1",
+      "move": "history",
+      "kind": "spoken",
+      "text": "Every generation of {nation} has had its winter, and every one found the road again. We argued about {about} before, and we came through.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["about", "nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.w5-inaugural-weight-2",
+      "move": "history",
+      "kind": "spoken",
+      "text": "Those who built this country did not wait until they were sure. They laid the first stone on {about} with the weather against them.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.w5-inaugural-weight-3",
+      "move": "history",
+      "kind": "spoken",
+      "text": "The hardest chapters of {nation} were written by people who kept working in the dark. {about} is one more of them.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["about", "nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.hope.w5-inaugural-weight-1",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "When the storm passes, people come out and rebuild. I have seen it on {about}, and it is why I am hopeful.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.w5-inaugural-weight-2",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "I have watched ordinary people do hard things for {about}, quietly and without applause. That is the country I took an oath to serve.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.w5-inaugural-weight-3",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "A house is built one board at a time. On {about}, the boards are going up, and I mean to hand you the hammer.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.value.w5-inaugural-weight-1",
+      "move": "value",
+      "kind": "spoken",
+      "text": "I believe a country is measured by how it treats the ones with the least. That belief shapes what I will do on {about}.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "value",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "after": ["pledge", "stand", "answer", "stand-reason"],
+      "lean": [
+        "personality-v1:facet-humble",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-leans-on-belief-image-pledge"]
+    },
+    {
+      "key": "outline-theme.value.w5-inaugural-weight-2",
+      "move": "value",
+      "kind": "spoken",
+      "text": "Where I come from, you keep your word and you look people in the eye. I will hold {about} to that standard.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "value",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "after": ["pledge", "stand", "answer", "stand-reason"],
+      "lean": [
+        "personality-v1:facet-humble",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-leans-on-belief-image-pledge"]
+    },
+    {
+      "key": "outline-theme.value.w5-inaugural-weight-3",
+      "move": "value",
+      "kind": "spoken",
+      "text": "I have spent my life in public service, and the lesson was plain: families come first. {about} is no exception.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "value",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "after": ["pledge", "stand", "answer", "stand-reason"],
+      "lean": [
+        "personality-v1:facet-humble",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-leans-on-belief-image-pledge"]
+    },
+    {
+      "key": "outline-theme.creed.w5-inaugural-weight-1",
+      "move": "creed",
+      "kind": "spoken",
+      "text": "I believe in a government that earns its place at your kitchen table, not one that talks past it. That is how I will approach {about}.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "creed",
+          "tie": "stand",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-leans-on-belief-image-pledge"]
+    },
+    {
+      "key": "outline-theme.creed.w5-inaugural-weight-2",
+      "move": "creed",
+      "kind": "spoken",
+      "text": "I was taught that a promise is a debt. I made my promises on {about} to you, and I intend to pay them.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "creed",
+          "tie": "stand",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-leans-on-belief-image-pledge"]
+    },
+    {
+      "key": "outline-theme.creed.w5-inaugural-weight-3",
+      "move": "creed",
+      "kind": "spoken",
+      "text": "No one in {nation} should have to fight alone for a fair chance. That is what {about} is about.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "creed",
+          "tie": "stand",
+          "requiresFacts": ["about", "nation"]
+        }
+      ],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-leans-on-belief-image-pledge"]
     }
   ]
 }
