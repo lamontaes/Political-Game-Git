@@ -92,6 +92,10 @@ The owner, Dec 1: "they will all have fable advisor so tell them to abuse the bu
 - Call it before every change, every design choice and every post that claims something.
 - Call it whenever a result surprises you, and before you say "done".
 - On Nov 26 it caught claims resting on code comments, wrong counts and fixes that weren't proven, before they went out.
+- **The Story sessions, most of all** (owner, Dec 2: "very important for the story sessions to use the advisor button a ton, especially for skills and interpretations of my grades and all that. It's very important.").
+  - Call it on every reading of his grades before it becomes a rule, a note or a rewrite.
+  - Call it on every skill line, every ring grade and every batch you mark ready.
+  - Grade entries and skills PR bodies carry "Advisor: <what it changed or confirmed>" (`story-writer`, `words-engine`).
 
 ## Rules (they hold for every session)
 
