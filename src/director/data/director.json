@@ -1148,6 +1148,11 @@
       "impactParameter": "directorFilingImpact"
     },
     {
+      "eventKind": "party-meeting-invited",
+      "channel": "cause",
+      "impactParameter": "directorFilingImpact"
+    },
+    {
       "eventKind": "party-joined",
       "channel": "cause",
       "impactParameter": "directorFilingImpact"
