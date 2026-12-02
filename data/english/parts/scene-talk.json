@@ -101967,7 +101967,7 @@
   "key": "scene-talk.reply-tell.i-ve-lost-friends-over-less-in-i-can-take-it",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I've lost friends over less in {place}. I can take it.",
+  "text": "People in {place} might talk. I can take it.",
   "uses": [
     {
       "subject": "scene",
@@ -102064,7 +102064,7 @@
   "key": "scene-talk.reply-agree.i-ll-say-it-at-the-next-meeting-in-give-me-the-date-for",
   "move": "reply-agree",
   "kind": "spoken",
-  "text": "I'll say it at the next meeting in {place}. Give me the date for {office}.",
+  "text": "I'll say it where people in {place} will hear it. Tell me when for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -102097,7 +102097,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-send-the-date-for-today",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll send the date for {office} today.",
+  "text": "Thank you. I'll send you the details for {office} today.",
   "uses": [
     {
       "subject": "scene",
@@ -102129,7 +102129,7 @@
   "key": "scene-talk.continue-story.the-first-time-anyone-backed-me-for-i-nearly-cried-i-d-been-alone-in-for-so-long",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "The first time anyone backed me for {office}, I nearly cried. I'd been alone in {place} for so long.",
+  "text": "A first endorsement for {office} means more than people think, especially in {place}.",
   "uses": [
     {
       "subject": "scene",
@@ -102162,7 +102162,7 @@
   "key": "scene-talk.reply-tell.i-m-sorry-you-were-alone-that-long-in-i-ll-stand-with-you-now-on",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I'm sorry you were alone that long in {place}. I'll stand with you now on {office}.",
+  "text": "I'm glad to be first in {place}. I'll stand with you on {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -102582,7 +102582,7 @@
   "key": "scene-talk.reply-agree.talk-to-the-people-at-the-hardware-store-in-they-like-candidates-who-show-up-for",
   "move": "reply-agree",
   "kind": "spoken",
-  "text": "Talk to the people at the hardware store in {place}. They like candidates who show up for {office}.",
+  "text": "Talk to people in {place} who work with the public. They like candidates who show up for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -102615,7 +102615,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-go-there-this-week-for",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll go there this week for {office}.",
+  "text": "Thank you. I'll look for them this week for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -102647,7 +102647,7 @@
   "key": "scene-talk.continue-story.a-neighbor-in-once-told-me-no-too-they-came-to-every-rally-for-anyway",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "A neighbor in {place} once told me no too. They came to every rally for {office} anyway.",
+  "text": "People who say no still come to hear you out. Some in {place} will for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -102680,7 +102680,7 @@
   "key": "scene-talk.reply-tell.i-ve-said-no-to-a-candidate-before-and-still-gone-to-hear-them-in",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I've said no to a candidate before and still gone to hear them in {place}.",
+  "text": "I might say no and still come to hear you in {place}.",
   "uses": [
     {
       "subject": "scene",
