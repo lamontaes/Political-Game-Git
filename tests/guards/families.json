@@ -337,6 +337,7 @@
         "tests/src/core2/committee-seated-by-leadership.test.ts",
         "tests/src/core2/congress-budget-line-bill.test.ts",
         "tests/src/core2/congress-budget-roll-record.test.ts",
+        "tests/src/core2/congress-federal-readers.test.ts",
         "tests/src/core2/congress-committees.test.ts",
         "tests/src/core2/congress-federal-routes.test.ts",
         "tests/src/core2/congress-senate-floor-trade.test.ts",
