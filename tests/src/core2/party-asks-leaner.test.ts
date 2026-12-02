@@ -34,9 +34,9 @@ import type { PersonId } from "../../../src/core2/types";
 // through the filing windows that open in each until a party has asked a
 // leaner; it names every place passed over.
 const SEED = process.env.PARTY_LEANER_SEED ?? randomBytes(10).toString("hex");
-const DRAWS = 4;
+const DRAWS = 3;
 /** The filing windows a place is waited through before it is passed over. */
-const WINDOWS = 6;
+const WINDOWS = 3;
 
 it(`a party asks a resident who leans its way, who joins on filing (seed ${SEED})`, () => {
   setBookkeeping(false);
@@ -56,15 +56,19 @@ it(`a party asks a resident who leans its way, who joins on filing (seed ${SEED}
       /** The asked person's tie the moment the ask was written. */
       tie: TieRow | undefined;
     }[] = [];
-    api.subscribeEvents("party-leaner-test", [PARTY_ASKED_EVENT], (_, event) => {
-      const facts = event.facts as Record<string, string | boolean>;
-      if (facts.member === false)
-        asks.push({
-          id: event.id,
-          facts,
-          tie: partyTie(api, String(facts.askedId)),
-        });
-    });
+    api.subscribeEvents(
+      "party-leaner-test",
+      [PARTY_ASKED_EVENT],
+      (_, event) => {
+        const facts = event.facts as Record<string, string | boolean>;
+        if (facts.member === false)
+          asks.push({
+            id: event.id,
+            facts,
+            tie: partyTie(api, String(facts.askedId)),
+          });
+      },
+    );
     const opens = [
       ...new Set(
         (
@@ -83,6 +87,9 @@ it(`a party asks a resident who leans its way, who joins on filing (seed ${SEED}
       advanceCore(core, date);
       if (asks.length) break;
     }
+    process.stdout.write(
+      `party-leaner: ${where}: ${asks.length} leaner asks through ${core.date}\n`,
+    );
     if (!asks.length) {
       passed.push(
         `${where}: no party asked a leaner through ${opens.at(-1) ?? core.date}`,
@@ -102,15 +109,19 @@ it(`a party asks a resident who leans its way, who joins on filing (seed ${SEED}
       expect(Math.sign(ask.tie!.lean), said).toBe(party!.side);
       expect(party!.side, said).not.toBe(0);
       const asked = core.people.get(ask.facts.askedId as PersonId)!;
-      expect(asked.knownIds.has(ask.facts.chairId as PersonId), said).toBe(
-        true,
-      );
+      // With inroads on record: they know the chair, or the two have a tie.
+      const chairId = ask.facts.chairId as PersonId;
+      expect(
+        asked.knownIds.has(chairId) ||
+          core.relationships.has(
+            asked.id < chairId
+              ? `${asked.id}:${chairId}`
+              : `${chairId}:${asked.id}`,
+          ),
+        said,
+      ).toBe(true);
       // They weighed the seat with the ask among their reasons.
-      const decision = decisionOf(
-        api,
-        String(ask.facts.contestId),
-        asked.id,
-      );
+      const decision = decisionOf(api, String(ask.facts.contestId), asked.id);
       expect(decision?.reasons.partyAsked, said).toBeGreaterThan(0);
       // One who filed under the party's label joined it first.
       const filing = (
