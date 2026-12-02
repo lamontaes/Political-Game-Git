@@ -42,6 +42,8 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - **Done when:** in Renee's save, advanced past the count, News shows the result in the paper's first issue after it. If her paper is a daily, that's Nov. 5.
 - **R3. Governors' and mayors' addresses get news stories.** Story Speeches (#10703, 17:16 UTC): the press desk has no story kind for either, so their stories don't exist. Add them the way #11314 tells the President's address, through the outline planner, with the bank's own composition as the fallback.
   - **Done when:** a played life's News carries a story the day after the governor's and the mayor's address, naming what was said; a test fails on main.
+- **R4. The dev force route plays the kinds a road never meets** (the Story lead, #10703, 22:20 UTC: SL5's forced kinds can't build). The force route causes the record and stages the scene. Then `DevMode.advance` releases the player (`BenchPlayer.release()`), the staged scene leaves a stop on the player's clock (`player-stops-v1`), and `BenchPlayer.advance` starts from the next morning. So `wait` kinds never cause their record, and `event` kinds bind but never play. Make a forced kind play the way a met one does, through the same advance.
+  - **Done when:** the road's `--force` pass plays the concession call, family filing, the mentor's advice and the party welcome in a drawn life, each printed as a scene; a test fails on main. The Story lead then cuts an export with them.
 
 ## Congress
 
