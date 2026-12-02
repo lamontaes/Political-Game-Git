@@ -6,6 +6,8 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 
 - At every wake, fetch main and read your section.
 - Take your first unfinished item and build it to its Done when.
+- Work each item on its own branch, named `<role>/<item>` (for example `elections/e1`).
+- **Use the advisor liberally** (owner, Nov 26 and Dec 2): before every change, every design choice, every post that claims something, and before you say an item is up.
 - **An item is finished for you the moment you post one of these on #10703.** You don't wait for the CTO's mark:
   - "<session>: <item> up as #N", with its PR marked ready and the proof in its body;
   - "<session>: <item> posted", for an item whose Done when is a post;
