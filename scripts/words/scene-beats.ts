@@ -99,4 +99,8 @@ for (const type of talkTypes()) {
   console.log(
     `beat gaps: ${talk.beatGaps.length ? `\n  ${talk.beatGaps.join("\n  ")}` : "none"}`,
   );
+  // A beat's missing replies and answers inside it are the scene's own gaps.
+  console.log(
+    `other gaps: ${talk.gaps.length ? `\n  ${talk.gaps.join("\n  ")}` : "none"}`,
+  );
 }

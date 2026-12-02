@@ -17,9 +17,11 @@ import { advanceCore } from "../../../src/core2/life";
 import { applyCoreEvent } from "../../../src/core2/state";
 import { relationFacts } from "../../../src/director/relation-facts";
 import bank from "../../../data/english/parts/scene-talk.json" with { type: "json" };
+import arcs from "../../../src/director/data/purpose-arcs.json" with { type: "json" };
 import {
   beatsAllowed,
   composeSceneTalk,
+  replyRecordEnding,
   type SceneTalk,
   type TreeNode,
 } from "../../../src/director/scene-talk";
@@ -260,6 +262,224 @@ describe("the web inside a scene", () => {
       expect(row.beats.length).toBeLessThanOrEqual(beatsAllowed(PURPOSE));
       expect(new Set(row.beats).size).toBe(row.beats.length);
     }
+  });
+
+  it("a beat the player cannot answer never opens: its missing replies are listed", () => {
+    const opening = BEAT_PARTS.filter((row) =>
+      row.uses.some((u) => u.step === "continue"),
+    );
+    const talk = compose([...bankParts, ...opening]);
+    expect(paths(talk.tree).every((row) => row.beats.length === 0)).toBe(true);
+    expect(talk.beatGaps).toContain(
+      `${PURPOSE}/beat-reply/condition after condition`,
+    );
+  });
+
+  it("the reply that settles the ask carries its ending, and the last reply in a beat carries only what the beat left", () => {
+    const talk = compose([...bankParts, ...BEAT_PARTS]);
+    const agree = talk.tree.replies.find((row) => row.line.move === "agree")!;
+    // The yes: its answer opens the condition, so the yes keeps "You'll run".
+    expect(replyRecordEnding(agree.next)).toEqual({
+      ending: expect.objectContaining({ id: "running", keeps: "promise" }),
+    });
+    const beat = firstBeat(agree.next!)!;
+    const declined = beat.replies.find((row) => row.line.move === "decline")!;
+    expect(declined.line.beat).toBe("condition");
+    // Turning the condition down ends the talk: that record keeps only the beat.
+    const end = replyRecordEnding(declined.next);
+    expect(end).toEqual({
+      beat: { move: "condition", leaves: "condition", taken: false },
+    });
+  });
+
+  it("every beat and chain written for a scene of the road to office stays under the node bound, with no button that leads nowhere", () => {
+    const shape = arcs.beats as unknown as {
+      after: Record<string, string[]>;
+      replies: Record<string, string[]>;
+    };
+    // Every reply and answer move an exchange inside a beat can reach.
+    const replyMoves = [
+      ...new Set([
+        ...Object.values(shape.replies).flat(),
+        "relent",
+        "refuse",
+        "confront",
+        "apologize",
+        "request",
+      ]),
+    ];
+    const answerMoves = [
+      "thank",
+      "accept",
+      "answer",
+      "press",
+      "plea",
+      "refuse",
+      "promise",
+      "confront",
+      "deflect",
+      "disagree",
+      "comfort",
+      "bargain",
+      "threaten",
+      "ask",
+    ];
+    const chains: string[][] = [];
+    for (const moves of Object.values(shape.after)) {
+      const grow = (chain: string[]) => {
+        if (chain.length) chains.push(chain);
+        if (chain.length >= beatsAllowed(PURPOSE)) return;
+        for (const move of moves)
+          if (!chain.includes(move)) grow([...chain, move]);
+      };
+      grow([]);
+    }
+    const loose = (
+      step: string,
+      move: string,
+      role: "asker" | "asked",
+      beat: string,
+    ) => ({
+      subject: "scene",
+      step,
+      move,
+      role,
+      purpose: PURPOSE,
+      key,
+      beat,
+    });
+    const every: BankPart[] = [
+      ...new Set(chains.map((c) => c.join(">"))),
+    ].flatMap((beat) => {
+      const move = beat.split(">").at(-1)!;
+      return [
+        part(`full.${beat}.open`, `About {place}, the ${beat} part.`, [
+          loose("continue", move, "asker", beat) as ReturnType<typeof use>,
+        ]),
+        ...replyMoves.map((reply) =>
+          part(
+            `full.${beat}.reply.${reply}`,
+            `In {place}, my ${reply} to the ${beat}.`,
+            [loose("reply", reply, "asked", beat) as ReturnType<typeof use>],
+          ),
+        ),
+        ...answerMoves.map((answer) =>
+          part(
+            `full.${beat}.follow.${answer}`,
+            `In {place}, my ${answer} inside the ${beat}.`,
+            [loose("follow", answer, "asker", beat) as ReturnType<typeof use>],
+          ),
+        ),
+      ];
+    });
+    const talk = compose([...bankParts, ...every]);
+    const dead = (node: TreeNode): number =>
+      node.replies.reduce(
+        (sum, reply) => sum + (reply.next ? dead(reply.next) : 1),
+        0,
+      );
+    expect(paths(talk.tree).some((row) => row.beats.length > 1)).toBe(true);
+    expect({ nodes: talk.nodes, dead: dead(talk.tree) }).toEqual({
+      nodes: talk.nodes,
+      dead: 0,
+    });
+  });
+
+  it("a line written for one beat serves every chain that ends in it, and one written for the chain wins", () => {
+    // An opening written for any point in the talk names no `after`.
+    const worry = (name: string, beat: string, text: string) => {
+      const { after: _after, ...open } = use(
+        "continue",
+        "worry",
+        "asker",
+        "agree",
+        beat,
+      );
+      void _after;
+      return part(name, text, [open as ReturnType<typeof use>]);
+    };
+    const replies = (beat: string) =>
+      ["comfort", "promise"].map((move) =>
+        part(
+          `worry-${move}-${beat}`,
+          `In {place}, the ${move} to the ${beat}.`,
+          [use("reply", move, "asked", "worry", beat)],
+        ),
+      );
+    const single = [
+      worry(
+        "worry",
+        "worry",
+        "What worries me is the hours this takes from {place}.",
+      ),
+      ...replies("worry"),
+    ];
+    // The asker's answer to taking the condition up, inside the condition.
+    const thanks = part(
+      "condition-thank",
+      "Good. I'll put you down for every meeting in {place}.",
+      [use("follow", "thank", "asker", "agree", "condition")],
+    );
+    const chained = (parts: BankPart[]) => {
+      const talk = compose([...bankParts, ...BEAT_PARTS, thanks, ...parts]);
+      const condition = firstBeat(after(talk, "agree"))!;
+      const took = condition.replies.find((row) => row.line.move === "agree")!;
+      return firstBeat(took.next!);
+    };
+    // The worry written once opens inside the condition beat too.
+    const once = chained(single);
+    expect(once?.beat?.move).toBe("worry");
+    expect(once!.lines.at(-1)!.parts[0]).toBe("beat-test.worry");
+    // A worry written for the chain itself is the one said there.
+    const both = chained([
+      ...single,
+      worry(
+        "worry-after-condition",
+        "condition>worry",
+        "Even with every meeting in {place}, I worry it costs you your job.",
+      ),
+    ]);
+    expect(both!.lines.at(-1)!.parts[0]).toBe(
+      "beat-test.worry-after-condition",
+    );
+  });
+
+  it("an opening written after the ask's own no never opens after a turned-down condition", () => {
+    // A suggestion written for a no to running, and a yes path whose
+    // condition the player turns down.
+    const suggest = part(
+      "suggest-after-no",
+      "If not you, then talk to the county party in {place} about who else.",
+      [use("continue", "suggest", "asker", "decline", "suggest")],
+    );
+    const suggestReplies = ["agree", "ask", "decline"].map((move) =>
+      part(`suggest-${move}`, `In {place}, ${move} to the suggestion.`, [
+        use("reply", move, "asked", "suggest", "suggest"),
+      ]),
+    );
+    const talk = compose([
+      ...bankParts,
+      ...BEAT_PARTS,
+      suggest,
+      ...suggestReplies,
+    ]);
+    const condition = firstBeat(after(talk, "agree"))!;
+    const declined = condition.replies.find(
+      (row) => row.line.move === "decline",
+    )!;
+    const spoken = (node: TreeNode): string[] => [
+      ...node.lines.map((line) => line.parts[0]!),
+      ...node.replies.flatMap((reply) =>
+        reply.next ? spoken(reply.next) : [],
+      ),
+    ];
+    expect(spoken(declined.next!)).not.toContain("beat-test.suggest-after-no");
+    // At the top of the scene, after a no to the ask, it opens.
+    const no = firstBeat(after(talk, "decline"));
+    expect(spoken(after(talk, "decline"))).toContain(
+      "beat-test.suggest-after-no",
+    );
+    expect(no).toBeDefined();
   });
 
   // Last: it moves the shared world a day on.
