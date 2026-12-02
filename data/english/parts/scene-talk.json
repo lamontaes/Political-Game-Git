@@ -127072,7 +127072,8 @@
           "key": "news-received",
           "after": "agree",
           "beat": "condition",
-          "requiresFacts": ["hometown"]
+          "requiresFacts": ["hometown"],
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -127103,7 +127104,8 @@
           "key": "news-received",
           "after": "agree",
           "beat": "condition",
-          "requiresFacts": ["hometown"]
+          "requiresFacts": ["hometown"],
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "guarded",
@@ -127133,7 +127135,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-condition.letter-ask-if-you-come-to-hometown-come-for-the-whole-stretch-i-don-t-want-a-visit-that-end",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -127163,7 +127166,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-condition.letter-ask-one-thing-before-you-buy-a-ticket-tell-me-what-you-re-hoping-for-so-neither-of-u",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -127193,7 +127197,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-condition.letter-ask-if-you-come-to-hometown-come-for-the-whole-stretch-i-don-t-want-a-visit-that-end",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -127223,7 +127228,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-condition.letter-ask-if-you-come-to-hometown-come-for-the-whole-stretch-i-don-t-want-a-visit-that-end",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "curious",
@@ -127253,7 +127259,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-condition.letter-ask-if-you-come-to-hometown-come-for-the-whole-stretch-i-don-t-want-a-visit-that-end",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "guarded",
@@ -127283,7 +127290,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "agree",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -127313,7 +127321,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.reply-bargain.letter-ask-i-ll-come-for-three-days-and-we-ll-see-whether-it-should-be-longer",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -127343,7 +127352,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.reply-ask.letter-ask-how-long-is-a-whole-stretch-for-you-i-d-like-to-plan-it-right",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -127373,7 +127383,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "decline",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -127404,7 +127415,8 @@
           "key": "news-received",
           "after": "decline",
           "beat": "condition",
-          "requiresFacts": ["hometown"]
+          "requiresFacts": ["hometown"],
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "guarded",
@@ -127435,7 +127447,8 @@
           "key": "news-received",
           "after": "agree",
           "beat": "worry",
-          "requiresFacts": ["hometown"]
+          "requiresFacts": ["hometown"],
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "nervous",
@@ -127465,7 +127478,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-worry.letter-ask-i-m-afraid-hometown-will-feel-small-to-you-now-and-i-ll-feel-smaller-next-to-it",
-          "beat": "worry"
+          "beat": "worry",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -127495,7 +127509,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-worry.letter-ask-i-m-afraid-hometown-will-feel-small-to-you-now-and-i-ll-feel-smaller-next-to-it",
-          "beat": "worry"
+          "beat": "worry",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -127525,7 +127540,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-worry.letter-ask-i-m-afraid-hometown-will-feel-small-to-you-now-and-i-ll-feel-smaller-next-to-it",
-          "beat": "worry"
+          "beat": "worry",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -127555,7 +127571,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-worry.letter-ask-i-m-afraid-hometown-will-feel-small-to-you-now-and-i-ll-feel-smaller-next-to-it",
-          "beat": "worry"
+          "beat": "worry",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -127585,7 +127602,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "comfort",
-          "beat": "worry"
+          "beat": "worry",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -127615,7 +127633,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "promise",
-          "beat": "worry"
+          "beat": "worry",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -127645,7 +127664,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "tell",
-          "beat": "worry"
+          "beat": "worry",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -127675,7 +127695,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "disagree",
-          "beat": "worry"
+          "beat": "worry",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "braced",
@@ -127706,7 +127727,8 @@
           "key": "news-received",
           "after": "agree",
           "beat": "suggest",
-          "requiresFacts": ["hometown"]
+          "requiresFacts": ["hometown"],
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -127736,7 +127758,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-suggest.letter-ask-maybe-we-talk-by-phone-every-sunday-until-you-come-so-the-visit-to-hometown-isn",
-          "beat": "suggest"
+          "beat": "suggest",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -127766,7 +127789,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-suggest.letter-ask-maybe-we-talk-by-phone-every-sunday-until-you-come-so-the-visit-to-hometown-isn",
-          "beat": "suggest"
+          "beat": "suggest",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "curious",
@@ -127796,7 +127820,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-suggest.letter-ask-maybe-we-talk-by-phone-every-sunday-until-you-come-so-the-visit-to-hometown-isn",
-          "beat": "suggest"
+          "beat": "suggest",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "guarded",
@@ -127826,7 +127851,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "agree",
-          "beat": "suggest"
+          "beat": "suggest",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -127856,7 +127882,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.reply-ask.letter-ask-what-time-on-sunday-i-don-t-want-to-catch-you-at-a-bad-moment",
-          "beat": "suggest"
+          "beat": "suggest",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -127886,7 +127913,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "decline",
-          "beat": "suggest"
+          "beat": "suggest",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -127916,7 +127944,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "decline",
-          "beat": "suggest"
+          "beat": "suggest",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "guarded",
@@ -127947,7 +127976,8 @@
           "key": "news-received",
           "after": "agree",
           "beat": "story",
-          "requiresFacts": ["hometown"]
+          "requiresFacts": ["hometown"],
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -127977,7 +128007,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-story.letter-ask-i-almost-didn-t-send-that-letter-hometown-felt-quiet-enough-that-i-finally-did",
-          "beat": "story"
+          "beat": "story",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "curious",
@@ -128007,7 +128038,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-story.letter-ask-i-almost-didn-t-send-that-letter-hometown-felt-quiet-enough-that-i-finally-did",
-          "beat": "story"
+          "beat": "story",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -128037,7 +128069,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-story.letter-ask-i-almost-didn-t-send-that-letter-hometown-felt-quiet-enough-that-i-finally-did",
-          "beat": "story"
+          "beat": "story",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -128067,7 +128100,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.reply-ask.letter-ask-what-made-you-send-it-in-the-end",
-          "beat": "story"
+          "beat": "story",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "hurt",
@@ -128097,7 +128131,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "tell",
-          "beat": "story"
+          "beat": "story",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -128127,7 +128162,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "thank",
-          "beat": "story"
+          "beat": "story",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -130161,7 +130197,8 @@
           "key": "news-received",
           "after": "decline",
           "beat": "reason",
-          "requiresFacts": ["hometown"]
+          "requiresFacts": ["hometown"],
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -130192,7 +130229,8 @@
           "key": "news-received",
           "after": "decline",
           "beat": "reason",
-          "requiresFacts": ["hometown"]
+          "requiresFacts": ["hometown"],
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "guarded",
@@ -130222,7 +130260,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-reason.letter-ask-i-didn-t-ask-to-make-you-feel-guilty-i-asked-because-hometown-is-quiet-and-i-mis",
-          "beat": "reason"
+          "beat": "reason",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "curious",
@@ -130252,7 +130291,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-reason.letter-ask-i-didn-t-ask-to-make-you-feel-guilty-i-asked-because-hometown-is-quiet-and-i-mis",
-          "beat": "reason"
+          "beat": "reason",
+          "excludesFacts": ["nearby"]
         },
         {
           "subject": "scene",
@@ -130262,7 +130302,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-reason.letter-ask-i-know-it-s-a-trip-to-hometown-i-only-wanted-you-to-know-the-door-is-open",
-          "beat": "reason"
+          "beat": "reason",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "guarded",
@@ -130292,7 +130333,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-reason.letter-ask-i-know-it-s-a-trip-to-hometown-i-only-wanted-you-to-know-the-door-is-open",
-          "beat": "reason"
+          "beat": "reason",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -130322,7 +130364,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.reply-ask.letter-ask-is-something-wrong-that-you-re-not-telling-me",
-          "beat": "reason"
+          "beat": "reason",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "hurt",
@@ -130352,7 +130395,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "disagree",
-          "beat": "reason"
+          "beat": "reason",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -130382,7 +130426,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "accept",
-          "beat": "reason"
+          "beat": "reason",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -130413,7 +130458,8 @@
           "key": "news-received",
           "after": "decline",
           "beat": "counter",
-          "requiresFacts": ["hometown"]
+          "requiresFacts": ["hometown"],
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -130444,7 +130490,8 @@
           "key": "news-received",
           "after": "decline",
           "beat": "counter",
-          "requiresFacts": ["hometown"]
+          "requiresFacts": ["hometown"],
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -130474,7 +130521,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-counter.letter-ask-then-would-you-write-more-often-even-a-few-lines-so-hometown-doesn-t-feel-so-far",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -130504,7 +130552,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-counter.letter-ask-what-about-a-call-on-a-holiday-if-a-trip-to-hometown-is-too-much",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -130534,7 +130583,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-counter.letter-ask-then-would-you-write-more-often-even-a-few-lines-so-hometown-doesn-t-feel-so-far",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -130564,7 +130614,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-counter.letter-ask-then-would-you-write-more-often-even-a-few-lines-so-hometown-doesn-t-feel-so-far",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         },
         {
           "subject": "scene",
@@ -130574,7 +130625,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-counter.letter-ask-what-about-a-call-on-a-holiday-if-a-trip-to-hometown-is-too-much",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "guarded",
@@ -130604,7 +130656,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "agree",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -130634,7 +130687,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "bargain",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -130664,7 +130718,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "decline",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -130694,7 +130749,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "decline",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "guarded",
@@ -130725,7 +130781,8 @@
           "key": "news-received",
           "after": "decline",
           "beat": "suggest",
-          "requiresFacts": ["hometown"]
+          "requiresFacts": ["hometown"],
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -130755,7 +130812,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-suggest.letter-ask-maybe-i-could-come-to-you-if-the-trip-to-hometown-is-the-hard-part",
-          "beat": "suggest"
+          "beat": "suggest",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -130785,7 +130843,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-suggest.letter-ask-maybe-i-could-come-to-you-if-the-trip-to-hometown-is-the-hard-part",
-          "beat": "suggest"
+          "beat": "suggest",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "curious",
@@ -130815,7 +130874,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-suggest.letter-ask-maybe-i-could-come-to-you-if-the-trip-to-hometown-is-the-hard-part",
-          "beat": "suggest"
+          "beat": "suggest",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "guarded",
@@ -130845,7 +130905,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "agree",
-          "beat": "suggest"
+          "beat": "suggest",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -130875,7 +130936,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.reply-ask.letter-ask-how-would-that-work-i-d-want-to-be-a-good-host-and-not-rush-you",
-          "beat": "suggest"
+          "beat": "suggest",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -130905,7 +130967,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "decline",
-          "beat": "suggest"
+          "beat": "suggest",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -130935,7 +130998,9 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "decline",
-          "beat": "story"
+          "beat": "story",
+          "requiresFacts": ["hometown"],
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -130965,7 +131030,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-story.letter-ask-a-letter-like-this-can-sit-on-a-table-for-weeks-i-d-rather-you-answered-slowly-t",
-          "beat": "story"
+          "beat": "story",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "curious",
@@ -130995,7 +131061,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-story.letter-ask-a-letter-like-this-can-sit-on-a-table-for-weeks-i-d-rather-you-answered-slowly-t",
-          "beat": "story"
+          "beat": "story",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -131025,7 +131092,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.continue-story.letter-ask-a-letter-like-this-can-sit-on-a-table-for-weeks-i-d-rather-you-answered-slowly-t",
-          "beat": "story"
+          "beat": "story",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -131055,7 +131123,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.reply-ask.letter-ask-where-do-you-want-me-to-begin",
-          "beat": "story"
+          "beat": "story",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "hurt",
@@ -131085,7 +131154,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "tell",
-          "beat": "story"
+          "beat": "story",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -131115,7 +131185,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "thank",
-          "beat": "story"
+          "beat": "story",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -132532,7 +132603,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "disagree",
-          "beat": "reason"
+          "beat": "reason",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -132562,7 +132634,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "disagree",
-          "beat": "reason"
+          "beat": "reason",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -133371,7 +133444,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "decline",
-          "beat": "suggest"
+          "beat": "suggest",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "guarded",
@@ -133401,7 +133475,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "decline",
-          "beat": "suggest"
+          "beat": "suggest",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "guarded",
@@ -134161,7 +134236,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "decline",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "guarded",
@@ -134191,7 +134267,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "decline",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "guarded",
@@ -134222,7 +134299,8 @@
           "key": "news-received",
           "after": "decline",
           "beat": "condition",
-          "requiresFacts": ["hometown"]
+          "requiresFacts": ["hometown"],
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "guarded",
@@ -134253,7 +134331,8 @@
           "key": "news-received",
           "after": "decline",
           "beat": "condition",
-          "requiresFacts": ["hometown"]
+          "requiresFacts": ["hometown"],
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "guarded",
@@ -135101,7 +135180,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "tell",
-          "beat": "worry"
+          "beat": "worry",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -135131,7 +135211,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "tell",
-          "beat": "worry"
+          "beat": "worry",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "warm",
@@ -135763,7 +135844,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "comfort",
-          "beat": "worry"
+          "beat": "worry",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -135793,7 +135875,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "comfort",
-          "beat": "worry"
+          "beat": "worry",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -137482,7 +137565,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "decline",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -137512,7 +137596,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "decline",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -142418,7 +142503,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "accept",
-          "beat": "reason"
+          "beat": "reason",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -142448,7 +142534,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "accept",
-          "beat": "reason"
+          "beat": "reason",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -143284,7 +143371,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "agree",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -143314,7 +143402,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "agree",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -143454,7 +143543,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "promise",
-          "beat": "worry"
+          "beat": "worry",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -143484,7 +143574,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "promise",
-          "beat": "worry"
+          "beat": "worry",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -143592,7 +143683,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.reply-ask.letter-ask-how-long-is-a-whole-stretch-for-you-i-d-like-to-plan-it-right",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -143622,7 +143714,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.reply-ask.letter-ask-how-long-is-a-whole-stretch-for-you-i-d-like-to-plan-it-right",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -143884,7 +143977,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "agree",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -143914,7 +144008,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "agree",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "tender",
@@ -144372,7 +144467,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "decline",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -144402,7 +144498,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "decline",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -144616,7 +144713,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "bargain",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -144646,7 +144744,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "bargain",
-          "beat": "counter"
+          "beat": "counter",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -144800,7 +144899,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.reply-bargain.letter-ask-i-ll-come-for-three-days-and-we-ll-see-whether-it-should-be-longer",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -144830,7 +144930,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.reply-bargain.letter-ask-i-ll-come-for-three-days-and-we-ll-see-whether-it-should-be-longer",
-          "beat": "condition"
+          "beat": "condition",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "calm",
@@ -148628,7 +148729,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.reply-ask.letter-ask-is-something-wrong-that-you-re-not-telling-me",
-          "beat": "reason"
+          "beat": "reason",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "hurt",
@@ -148658,7 +148760,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "scene-talk.reply-ask.letter-ask-is-something-wrong-that-you-re-not-telling-me",
-          "beat": "reason"
+          "beat": "reason",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "hurt",
@@ -149272,7 +149375,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "disagree",
-          "beat": "worry"
+          "beat": "worry",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "braced",
@@ -149302,7 +149406,8 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "disagree",
-          "beat": "worry"
+          "beat": "worry",
+          "excludesFacts": ["nearby"]
         }
       ],
       "bearing": "braced",
@@ -153576,6 +153681,2315 @@
       "elements": [
         "a-hiring-manager-puts-a-verbal-offer-in-writing",
         "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.letter-ask-since-it-s-only-nearby-tell-me-the-day-a-few-days-ahead-so-i-can-clear-it-and-no",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Since it's only {nearby}, tell me the day a few days ahead, so I can clear it and not rush you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["nearby"],
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.letter-ask-one-thing-about-coming-to-nearby-stay-long-enough-for-a-real-meal-not-just-the-d",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "One thing about coming to {nearby}: stay long enough for a real meal, not just the doorstep.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["nearby"],
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.letter-ask-a-few-days-notice-is-easy-i-ll-send-the-day-as-soon-as-i-have-it",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "A few days' notice is easy. I'll send the day as soon as I have it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-condition.letter-ask-since-it-s-only-nearby-tell-me-the-day-a-few-days-ahead-so-i-can-clear-it-and-no",
+          "beat": "condition",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.letter-ask-a-real-meal-then-i-ll-plan-to-stay-the-afternoon",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "A real meal, then. I'll plan to stay the afternoon.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-condition.letter-ask-one-thing-about-coming-to-nearby-stay-long-enough-for-a-real-meal-not-just-the-d",
+          "beat": "condition",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.letter-ask-i-ll-give-notice-but-let-me-keep-the-day-flexible-if-work-moves",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll give notice, but let me keep the day flexible if work moves.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-condition.letter-ask-since-it-s-only-nearby-tell-me-the-day-a-few-days-ahead-so-i-can-clear-it-and-no",
+          "beat": "condition",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.letter-ask-how-long-is-long-enough-for-a-real-meal-i-don-t-want-to-leave-early-or-overstay",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How long is long enough for a real meal? I don't want to leave early or overstay.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-condition.letter-ask-one-thing-about-coming-to-nearby-stay-long-enough-for-a-real-meal-not-just-the-d",
+          "beat": "condition",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.letter-ask-i-can-t-promise-a-whole-afternoon-i-ll-stay-as-long-as-i-can",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise a whole afternoon. I'll stay as long as I can.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-condition.letter-ask-one-thing-about-coming-to-nearby-stay-long-enough-for-a-real-meal-not-just-the-d",
+          "beat": "condition",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.letter-ask-good-knowing-the-day-makes-it-feel-like-something-real",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Knowing the day makes it feel like something real.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "agree",
+          "beat": "condition",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.letter-ask-that-settles-my-nerves-i-ll-have-something-ready",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That settles my nerves. I'll have something ready.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "agree",
+          "beat": "condition",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.letter-ask-flexible-is-fine-as-long-as-you-tell-me-when-it-moves",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Flexible is fine, as long as you tell me when it moves.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.reply-bargain.letter-ask-i-ll-give-notice-but-let-me-keep-the-day-flexible-if-work-moves",
+          "beat": "condition",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.letter-ask-work-comes-first-sometimes-just-send-a-word-and-we-ll-find-another-day",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Work comes first sometimes. Just send a word and we'll find another day.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.reply-bargain.letter-ask-i-ll-give-notice-but-let-me-keep-the-day-flexible-if-work-moves",
+          "beat": "condition",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.letter-ask-two-hours-maybe-three-long-enough-that-we-run-out-of-the-polite-things-to-say",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Two hours, maybe three. Long enough that we run out of the polite things to say.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.reply-ask.letter-ask-how-long-is-long-enough-for-a-real-meal-i-don-t-want-to-leave-early-or-overstay",
+          "beat": "condition",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.letter-ask-long-enough-to-sit-after-we-eat-and-let-the-talk-wander",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Long enough to sit after we eat and let the talk wander.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.reply-ask.letter-ask-how-long-is-long-enough-for-a-real-meal-i-don-t-want-to-leave-early-or-overstay",
+          "beat": "condition",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.letter-ask-as-long-as-you-can-is-plenty-i-d-rather-have-it-short-than-not-at-all",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "As long as you can is plenty. I'd rather have it short than not at all.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "condition",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.letter-ask-even-an-hour-at-the-table-helps-just-don-t-let-it-turn-into-a-quick-visit-at-the",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Even an hour at the table helps. Just don't let it turn into a quick visit at the door.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "condition",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.letter-ask-i-worry-we-ll-sit-down-and-have-nothing-to-say-after-all-this-time-and-nearby-is",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I worry we'll sit down and have nothing to say after all this time, and {nearby} is so close.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "agree",
+          "beat": "worry",
+          "requiresFacts": ["nearby"],
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.letter-ask-we-ll-find-something-the-first-ten-minutes-are-the-hard-ones-and-then-it-eases",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "We'll find something. The first ten minutes are the hard ones, and then it eases.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-worry.letter-ask-i-worry-we-ll-sit-down-and-have-nothing-to-say-after-all-this-time-and-nearby-is",
+          "beat": "worry",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.letter-ask-if-we-run-out-of-things-i-ll-ask-about-the-things-you-used-to-tell-me",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "If we run out of things, I'll ask about the things you used to tell me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-worry.letter-ask-i-worry-we-ll-sit-down-and-have-nothing-to-say-after-all-this-time-and-nearby-is",
+          "beat": "worry",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.letter-ask-i-ve-been-worrying-about-that-too-i-rehearsed-a-few-questions",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I've been worrying about that too. I rehearsed a few questions.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-worry.letter-ask-i-worry-we-ll-sit-down-and-have-nothing-to-say-after-all-this-time-and-nearby-is",
+          "beat": "worry",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.letter-ask-we-won-t-run-out-we-never-did-before-and-i-doubt-that-s-changed",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "We won't run out. We never did before, and I doubt that's changed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-worry.letter-ask-i-worry-we-ll-sit-down-and-have-nothing-to-say-after-all-this-time-and-nearby-is",
+          "beat": "worry",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.letter-ask-that-s-kind-i-needed-someone-to-say-the-first-ten-minutes-pass",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's kind. I needed someone to say the first ten minutes pass.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "comfort",
+          "beat": "worry",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.letter-ask-then-i-ll-stop-counting-the-silences-before-they-happen",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then I'll stop counting the silences before they happen.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "comfort",
+          "beat": "worry",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.letter-ask-i-d-like-that-it-s-easier-to-talk-when-someone-asks",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I'd like that. It's easier to talk when someone asks.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "promise",
+          "beat": "worry",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.letter-ask-ask-me-anything-it-helps-to-have-a-place-to-start",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Ask me anything. It helps to have a place to start.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "promise",
+          "beat": "worry",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.letter-ask-then-we-both-came-prepared-that-makes-two-of-us-who-care-how-it-goes",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we both came prepared. That makes two of us who care how it goes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "tell",
+          "beat": "worry",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.letter-ask-a-list-of-questions-on-each-side-we-ll-laugh-about-it-later",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "A list of questions on each side. We'll laugh about it later.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "tell",
+          "beat": "worry",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.letter-ask-maybe-not-but-we-haven-t-had-to-try-for-a-long-time",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Maybe not. But we haven't had to try for a long time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "disagree",
+          "beat": "worry",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.letter-ask-i-d-like-to-believe-that-we-ll-see-once-we-re-at-the-table",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "I'd like to believe that. We'll see once we're at the table.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "disagree",
+          "beat": "worry",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.letter-ask-maybe-we-pick-the-day-now-so-it-doesn-t-drift-the-way-it-has-and-nearby-stays-on",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe we pick the day now, so it doesn't drift the way it has, and {nearby} stays only a drive away.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "agree",
+          "beat": "suggest",
+          "requiresFacts": ["nearby"],
+          "excludesFacts": ["hometown"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["nearby"],
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.letter-ask-picking-it-now-is-smart-let-me-look-at-what-i-have",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Picking it now is smart. Let me look at what I have.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-suggest.letter-ask-maybe-we-pick-the-day-now-so-it-doesn-t-drift-the-way-it-has-and-nearby-stays-on",
+          "beat": "suggest",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.letter-ask-which-day-were-you-thinking-i-d-rather-a-quiet-one",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Which day were you thinking? I'd rather a quiet one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-suggest.letter-ask-maybe-we-pick-the-day-now-so-it-doesn-t-drift-the-way-it-has-and-nearby-stays-on",
+          "beat": "suggest",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.letter-ask-i-d-rather-not-fix-a-day-yet-i-ll-write-when-i-know",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not fix a day yet. I'll write when I know.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-suggest.letter-ask-maybe-we-pick-the-day-now-so-it-doesn-t-drift-the-way-it-has-and-nearby-stays-on",
+          "beat": "suggest",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.letter-ask-good-i-ll-mark-it-down-so-neither-of-us-lets-it-slide",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. I'll mark it down so neither of us lets it slide.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "agree",
+          "beat": "suggest",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.letter-ask-that-s-a-relief-a-day-on-the-calendar-is-half-the-visit",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's a relief. A day on the calendar is half the visit.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "agree",
+          "beat": "suggest",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.letter-ask-a-sunday-if-you-can-those-are-the-days-nobody-s-in-a-hurry",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A Sunday, if you can. Those are the days nobody's in a hurry.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.reply-ask.letter-ask-which-day-were-you-thinking-i-d-rather-a-quiet-one",
+          "beat": "suggest",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.letter-ask-whichever-is-quietest-for-you-i-ll-fit-around-it",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Whichever is quietest for you. I'll fit around it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.reply-ask.letter-ask-which-day-were-you-thinking-i-d-rather-a-quiet-one",
+          "beat": "suggest",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.letter-ask-alright-write-when-you-know-i-ll-keep-the-house-ready",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. Write when you know. I'll keep the house ready.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "suggest",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.letter-ask-that-s-fair-no-pressure-from-me-only-a-standing-welcome",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair. No pressure from me, only a standing welcome.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "suggest",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.letter-ask-don-t-let-it-become-a-someday-though-a-rough-day-is-better-than-none",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Don't let it become a someday, though. A rough day is better than none.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "suggest",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.letter-ask-i-almost-didn-t-write-i-kept-telling-myself-it-was-only-nearby-and-we-d-bump-int",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "I almost didn't write. I kept telling myself it was only {nearby}, and we'd bump into each other by chance.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "agree",
+          "beat": "story",
+          "requiresFacts": ["nearby"],
+          "excludesFacts": ["hometown"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "story",
+          "requiresFacts": ["nearby"],
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.letter-ask-what-finally-made-you-write",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What finally made you write?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-story.letter-ask-i-almost-didn-t-write-i-kept-telling-myself-it-was-only-nearby-and-we-d-bump-int",
+          "beat": "story",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.letter-ask-i-almost-didn-t-answer-either-it-s-strange-how-easy-it-is-to-wait",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I almost didn't answer, either. It's strange how easy it is to wait.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-story.letter-ask-i-almost-didn-t-write-i-kept-telling-myself-it-was-only-nearby-and-we-d-bump-int",
+          "beat": "story",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.letter-ask-i-m-glad-you-wrote-it-makes-the-answer-easier-to-give",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I'm glad you wrote. It makes the answer easier to give.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-story.letter-ask-i-almost-didn-t-write-i-kept-telling-myself-it-was-only-nearby-and-we-d-bump-int",
+          "beat": "story",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.letter-ask-i-realized-by-chance-wasn-t-going-to-happen-somebody-had-to-start",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I realized by chance wasn't going to happen. Somebody had to start.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.reply-ask.letter-ask-what-finally-made-you-write",
+          "beat": "story",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.letter-ask-the-quiet-got-long-enough-that-i-couldn-t-pretend-it-was-nothing",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The quiet got long enough that I couldn't pretend it was nothing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.reply-ask.letter-ask-what-finally-made-you-write",
+          "beat": "story",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.letter-ask-then-we-nearly-missed-each-other-twice-i-m-glad-it-didn-t-happen",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we nearly missed each other twice. I'm glad it didn't happen.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "tell",
+          "beat": "story",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.letter-ask-waiting-is-easy-starting-is-the-hard-part-and-you-did-it",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Waiting is easy. Starting is the hard part, and you did it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "tell",
+          "beat": "story",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.letter-ask-i-ll-make-it-worth-the-effort-and-i-ll-make-the-first-move-next-time",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll make it worth the effort, and I'll make the first move next time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "thank",
+          "beat": "story",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.letter-ask-you-won-t-regret-it-i-ll-make-it-easy-to-say-yes-again",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "You won't regret it. I'll make it easy to say yes again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "thank",
+          "beat": "story",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-reason.letter-ask-i-m-not-asking-to-make-you-feel-bad-it-s-only-nearby-and-the-quiet-between-us-ha",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I'm not asking to make you feel bad. It's only {nearby}, and the quiet between us has gone on a long time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["nearby"],
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-reason.letter-ask-i-ll-be-honest-it-stung-a-little-with-nearby-so-close-i-d-like-to-understand-it",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I'll be honest: it stung a little, with {nearby} so close. I'd like to understand it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["nearby"],
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.letter-ask-what-would-you-want-me-to-understand",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would you want me to understand?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-reason.letter-ask-i-m-not-asking-to-make-you-feel-bad-it-s-only-nearby-and-the-quiet-between-us-ha",
+          "beat": "reason",
+          "excludesFacts": ["hometown"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-reason.letter-ask-i-ll-be-honest-it-stung-a-little-with-nearby-so-close-i-d-like-to-understand-it",
+          "beat": "reason",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.letter-ask-it-isn-t-about-you-i-just-can-t-do-it-right-now",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "It isn't about you. I just can't do it right now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-reason.letter-ask-i-m-not-asking-to-make-you-feel-bad-it-s-only-nearby-and-the-quiet-between-us-ha",
+          "beat": "reason",
+          "excludesFacts": ["hometown"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-reason.letter-ask-i-ll-be-honest-it-stung-a-little-with-nearby-so-close-i-d-like-to-understand-it",
+          "beat": "reason",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-accept.letter-ask-i-m-sorry-it-came-across-that-way-let-me-tell-you-what-s-going-on",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "I'm sorry it came across that way. Let me tell you what's going on.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-reason.letter-ask-i-m-not-asking-to-make-you-feel-bad-it-s-only-nearby-and-the-quiet-between-us-ha",
+          "beat": "reason",
+          "excludesFacts": ["hometown"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-reason.letter-ask-i-ll-be-honest-it-stung-a-little-with-nearby-so-close-i-d-like-to-understand-it",
+          "beat": "reason",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.letter-ask-only-that-it-isn-t-a-rejection-of-me-that-s-the-part-i-can-t-tell",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Only that it isn't a rejection of me. That's the part I can't tell.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.reply-ask.letter-ask-what-would-you-want-me-to-understand",
+          "beat": "reason",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.letter-ask-whether-there-s-a-reason-i-can-help-with-or-whether-it-s-just-time",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Whether there's a reason I can help with, or whether it's just time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.reply-ask.letter-ask-what-would-you-want-me-to-understand",
+          "beat": "reason",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.letter-ask-alright-i-ll-take-that-and-i-won-t-push-for-more",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. I'll take that, and I won't push for more.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "disagree",
+          "beat": "reason",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.letter-ask-that-s-enough-i-just-wanted-it-said-out-loud",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's enough. I just wanted it said out loud.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "disagree",
+          "beat": "reason",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.letter-ask-i-d-like-to-hear-it-take-whatever-time-you-need",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I'd like to hear it. Take whatever time you need.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "accept",
+          "beat": "reason",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.letter-ask-that-means-more-than-the-visit-would-have-go-on-i-m-listening",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That means more than the visit would have. Go on, I'm listening.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "accept",
+          "beat": "reason",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-counter.letter-ask-then-would-you-come-for-an-hour-just-coffee-so-nearby-doesn-t-feel-so-far",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "Then would you come for an hour, just coffee, so {nearby} doesn't feel so far?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["nearby"],
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-counter.letter-ask-what-if-i-came-to-you-instead-for-a-short-visit-since-nearby-is-no-distance",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "What if I came to you instead, for a short visit, since {nearby} is no distance?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["nearby"],
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.letter-ask-an-hour-of-coffee-i-can-manage-let-me-look-at-my-week",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "An hour of coffee I can manage. Let me look at my week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-counter.letter-ask-then-would-you-come-for-an-hour-just-coffee-so-nearby-doesn-t-feel-so-far",
+          "beat": "counter",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.letter-ask-you-coming-to-me-would-be-easier-i-d-like-that",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You coming to me would be easier. I'd like that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-counter.letter-ask-what-if-i-came-to-you-instead-for-a-short-visit-since-nearby-is-no-distance",
+          "beat": "counter",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.letter-ask-an-hour-but-let-me-pick-the-day-and-the-place",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "An hour, but let me pick the day and the place.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-counter.letter-ask-then-would-you-come-for-an-hour-just-coffee-so-nearby-doesn-t-feel-so-far",
+          "beat": "counter",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.letter-ask-even-that-is-more-than-i-can-promise-ask-me-again-another-time",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Even that is more than I can promise. Ask me again another time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-counter.letter-ask-then-would-you-come-for-an-hour-just-coffee-so-nearby-doesn-t-feel-so-far",
+          "beat": "counter",
+          "excludesFacts": ["hometown"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.continue-counter.letter-ask-what-if-i-came-to-you-instead-for-a-short-visit-since-nearby-is-no-distance",
+          "beat": "counter",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.letter-ask-good-it-doesn-t-have-to-be-anything-more-than-that",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. It doesn't have to be anything more than that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "agree",
+          "beat": "counter",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.letter-ask-that-s-all-i-wanted-really-a-small-start-counts",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's all I wanted, really. A small start counts.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "agree",
+          "beat": "counter",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.letter-ask-you-pick-then-i-ll-fit-around-you",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "You pick, then. I'll fit around you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.reply-bargain.letter-ask-an-hour-but-let-me-pick-the-day-and-the-place",
+          "beat": "counter",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.letter-ask-fair-your-day-your-place-and-i-ll-be-there",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair. Your day, your place, and I'll be there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "scene-talk.reply-bargain.letter-ask-an-hour-but-let-me-pick-the-day-and-the-place",
+          "beat": "counter",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.letter-ask-i-understand-i-won-t-ask-again-soon",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I understand. I won't ask again soon.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "counter",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.letter-ask-i-ll-ask-once-more-before-long-so-you-know-the-offer-stands",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I'll ask once more before long, so you know the offer stands.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "letter-ask",
+          "key": "news-received",
+          "after": "decline",
+          "beat": "counter",
+          "excludesFacts": ["hometown"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "news-received"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
       ]
     }
   ]
