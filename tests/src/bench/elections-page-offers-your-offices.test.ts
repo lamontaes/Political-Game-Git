@@ -4,7 +4,10 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { coreAPI } from "../../../src/core2/state";
-import { seatIsAnotherDistrict } from "../../../src/core2/modules/elections";
+import {
+  checkEligibility,
+  seatIsAnotherDistrict,
+} from "../../../src/core2/modules/elections";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import { fileForOffice, localRaces } from "../../../src/bench/government";
 import { buildBenchWorld, OPENING_WARMUP_DAYS } from "../../../src/bench/world";
@@ -89,6 +92,14 @@ describe.each(PLACES)("the Elections page at $name", ({ at, name }) => {
     for (const race of races.filter((r) => r.bar !== "not-your-office"))
       expect(race.cannotFile, where).toBeNull();
     const own = races.find((r) => r.bar === "window-not-open")!;
+    // The clerk's check says which side of the window today is on, so each is told its own way.
+    const deadline = checkEligibility(
+      coreAPI(core),
+      core.playerId!,
+      own.contestId,
+    ).find((check) => check.rule === "filing-deadline")!;
+    expect(deadline.met, where).toBe(false);
+    expect(deadline.window, where).toBe("before-open");
     expect(
       () => fileForOffice(core, core.playerId!, own.contestId),
       where,
