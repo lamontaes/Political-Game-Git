@@ -21,6 +21,8 @@ export interface Fact {
   bare?: string;
   /** The phrases a slot said again drops where they end a sentence (grounded-english.ts `tails`). */
   tails?: GroundedEnglishFact["tails"];
+  /** What a second use of the slot in one line says (grounded-english.ts `repeat`). */
+  repeat?: string;
 }
 export interface Variant {
   key: string;
