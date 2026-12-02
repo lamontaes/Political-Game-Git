@@ -25,7 +25,9 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - Add the facts where the result is recorded (the one history), not in the press desk.
   - **Worse, found since** (Story Night, #10703, 18:56 and 18:58 UTC): a winner's story can say the winner "came up short". Wallace SD (unopposed, "You won.") printed "Devon Yoder came up short in the race for Council member." Night's lead, not yet run: the road's story may come from `src/core2/past-news.ts`, which writes `election-result` with only `contestId`, `winnerId` and `winnerVotes`, or its `read.happened` is empty, so `day` is null. `printed-words.ts` `electionResult` sets the facts, so find which path the road's story takes. Ask Story Night for the `lives4` seeds.
   - **Done when:** a played win at a drawn seed (`npm run words:composed -- --road`) prints a story with the count and the other side, and never says a winner came up short; a race with several seats names its winners; a test fails on main and passes on your branch.
-- CTO's to fold: #11307 (primary pairs), when Actions is back.
+- `done` CTO's to fold: #11307 (primary pairs), merged.
+- **E2. Why road lives miss the ballot.** Story Night's road reads (#10703, 17:50 and 18:56 UTC): 4 of 14 lives were off the ballot by November, and only 7 of 61 lives won. Story Speeches' three roads ended at the filing counter or before election day. For each off-ballot life (ask Story Night and the Story lead for the seeds), post the step that dropped the player: signatures short, a missed deadline, a refused filing, or the road's own choice. Fix it if the engine is wrong, for example a rule a real clerk wouldn't apply.
+  - **Done when:** the cause is posted for each life, and any engine fault is up with a test that fails on main.
 
 ## Reader
 
@@ -47,7 +49,9 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - **Done when:** the table is posted on #10703 ("Congress: C1 posted").
 - `done #11326` **C2. Other members' bills carry co-sponsors** (stopgap `SG-LEGISLATURE-cosponsors-player-bills`). Members sign on to the bills they agree with, by the one rule every member uses, so the chair's names-on-the-bill term reads something. Remove the stopgap row.
   - **Done when:** at three drawn seeds, members' bills carry co-sponsors; the committee rows show the term nonzero where co-sponsors exist; a test fails on main; post before and after on hearings and acts.
-- CTO's to fold: #11315 (count script), when Actions is back.
+- `done` CTO's to fold: #11315 (count script), merged.
+- **C3. Why the law leans to each world's House majority** (your C1 flag). In all five worlds, the law in force on 8 to 11 of the 12 open questions already sits on the House majority's side. Read the 1925 history's enactments by party to confirm that the history, not a fixed answer, put it there. Build nothing unless you find a fault.
+  - **Done when:** the table is posted ("Congress: C3 posted").
 
 ## Screens
 
