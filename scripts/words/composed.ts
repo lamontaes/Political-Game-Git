@@ -633,6 +633,10 @@ export async function playLife(
     /** Runs the calendar to a date, playing every stop and scene on the way. */
     const runTo = async (target: string, nights = false) => {
       for (let jump = 0; jump < MOST_JUMPS && date() < target; jump += 1) {
+        // A stop left open (by the counter, a night or a scene's reply) is
+        // played first: the clock moves only from a choice or a finished day.
+        const open = world.player?.packet as Json | undefined;
+        if (open?.kind === "stop") await drive({ packet: open });
         const body = await ask(
           "POST",
           `/api/advance?${new URLSearchParams({ mode: "calendar", date: target })}`,
