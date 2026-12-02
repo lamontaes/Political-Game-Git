@@ -31,6 +31,9 @@
     ],
     "scene-talk.reply-refuse.i-hear-you-but-the-cut-of-cut-stands": [
       "no-stock-phrases"
+    ],
+    "scene-talk.reply-tell.i-was-afraid-you-d-say-it-was-every-time-i-look-at-the-account-i-do-the-math-on": [
+      "reply-second-move-follows-the-first"
     ]
   },
   "noReplyFollows": {},

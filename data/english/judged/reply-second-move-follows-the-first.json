@@ -2,8 +2,15 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7151,
+  "judged": 7175,
   "no": {
+    "0q3o7yt3dzk": {
+      "keys": [
+        "scene-talk.follow-comfort.it-was-money-we-could-spare-for-something-we-believed-in-losing-by-margin-doesn",
+        "scene-talk.reply-tell.i-was-afraid-you-d-say-it-was-every-time-i-look-at-the-account-i-do-the-math-on"
+      ],
+      "why": "\"I was afraid you'd say it was\" does not answer a line saying the money was spare and worth it, so the reply cannot follow it."
+    },
     "1524b77vnvj": {
       "keys": [
         "scene-talk.follow-answer.worse-than-our-poll-had-it-it-wasnt-close",
@@ -12,5 +19,5 @@
       "why": "The aide only states that the loss was not close and asks for nothing, so \"Not yet. I'm not calling...\" answers a request that was never made."
     }
   },
-  "yesHash": "2dpnfepeyqa"
+  "yesHash": "0povrsgrkr4"
 }
