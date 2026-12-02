@@ -965,8 +965,14 @@ export async function playLife(
       () => null,
     );
     const met = new Set(scenes.map((scene) => scene.typeKey));
-    for (const type of (listed?.types ?? []) as Json[]) {
-      if (!type.forceable || !type.purpose || met.has(type.key)) continue;
+    const toForce = ((listed?.types ?? []) as Json[]).filter(
+      (type) => type.forceable && type.purpose && !met.has(type.key),
+    );
+    for (const [at, type] of toForce.entries()) {
+      // One line a kind, so a long force pass shows how far it has come.
+      process.stderr.write(
+        `force ${at + 1}/${toForce.length} ${type.key} ${new Date().toISOString().slice(11, 19)}\n`,
+      );
       const before = scenes.length;
       const caused = await ask("POST", "/api/dev/scene-trace/force", {
         typeKey: type.key,
