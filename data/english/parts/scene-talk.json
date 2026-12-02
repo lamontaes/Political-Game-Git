@@ -91504,10 +91504,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-i-can-do-that-you-ll-know-where-i-am-in-place",
+      "key": "scene-talk.reply-agree.homecoming-i-can-do-that-you-ll-know-where-i-am",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I can do that. You'll know where I am in {place}.",
+      "text": "I can do that. You'll know where I am.",
       "uses": [
         {
           "subject": "scene",
@@ -91544,10 +91544,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-take-the-time-nobody-s-counting-the-days-you-need-to-find-something-in-place",
+      "key": "scene-talk.reply-agree.homecoming-take-the-time-nobody-s-counting-the-days-you-need-to-find-something",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Take the time. Nobody's counting the days you need to find something in {place}.",
+      "text": "Take the time. Nobody's counting the days you need to find something.",
       "uses": [
         {
           "subject": "scene",
@@ -91782,10 +91782,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.homecoming-what-does-earning-it-look-like-to-you-here-in-place-i-want-to-get-it-right",
+      "key": "scene-talk.reply-ask.homecoming-what-does-earning-it-look-like-to-you-i-want-to-get-it-right",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What does earning it look like to you, here in {place}? I want to get it right.",
+      "text": "What does earning it look like to you? I want to get it right.",
       "uses": [
         {
           "subject": "scene",
@@ -91812,10 +91812,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.homecoming-how-long-do-you-think-finding-something-will-take-in-place",
+      "key": "scene-talk.reply-ask.homecoming-how-long-do-you-think-finding-something-will-take",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "How long do you think finding something will take in {place}?",
+      "text": "How long do you think finding something will take?",
       "uses": [
         {
           "subject": "scene",
@@ -91842,10 +91842,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.homecoming-what-do-you-want-me-to-do-when-you-go-out-in-place",
+      "key": "scene-talk.reply-ask.homecoming-what-do-you-want-me-to-do-when-you-go-out",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What do you want me to do when you go out in {place}?",
+      "text": "What do you want me to do when you go out?",
       "uses": [
         {
           "subject": "scene",
@@ -92046,10 +92046,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-thank-you-that-s-all-i-wanted-from-this-first-day-in-place",
+      "key": "scene-talk.follow-thank.homecoming-thank-you-that-s-all-i-wanted-from-this-first-day",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. That's all I wanted from this first day in {place}.",
+      "text": "Thank you. That's all I wanted from this first day.",
       "uses": [
         {
           "subject": "scene",
@@ -92138,10 +92138,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.homecoming-a-week-is-fair-i-ll-hold-you-to-the-rules-and-so-can-you-here-in-place",
+      "key": "scene-talk.follow-accept.homecoming-a-week-is-fair-i-ll-hold-you-to-the-rules-and-so-can-you",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "A week is fair. I'll hold you to the rules, and so can you, here in {place}.",
+      "text": "A week is fair. I'll hold you to the rules, and so can you.",
       "uses": [
         {
           "subject": "scene",
@@ -92199,10 +92199,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.homecoming-not-a-long-speech-just-let-me-see-you-try-for-a-few-weeks-in-place",
+      "key": "scene-talk.follow-answer.homecoming-not-a-long-speech-just-let-me-see-you-try-for-a-few-weeks",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Not a long speech. Just let me see you try for a few weeks in {place}.",
+      "text": "Not a long speech. Just let me see you try for a few weeks.",
       "uses": [
         {
           "subject": "scene",
@@ -92211,7 +92211,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-ask.homecoming-what-does-earning-it-look-like-to-you-here-in-place-i-want-to-get-it-right",
+          "after": "scene-talk.reply-ask.homecoming-what-does-earning-it-look-like-to-you-i-want-to-get-it-right",
           "beat": "condition"
         }
       ],
@@ -92229,10 +92229,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.homecoming-i-don-t-know-a-month-maybe-two-i-d-rather-say-that-than-promise-you-a-date-in-pl",
+      "key": "scene-talk.follow-answer.homecoming-i-don-t-know-a-month-maybe-two-i-d-rather-say-that-than-promise-you-a-date",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I don't know. A month, maybe two. I'd rather say that than promise you a date in {place}.",
+      "text": "I don't know. A month, maybe two. I'd rather say that than promise you a date.",
       "uses": [
         {
           "subject": "scene",
@@ -92241,7 +92241,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-ask.homecoming-how-long-do-you-think-finding-something-will-take-in-place",
+          "after": "scene-talk.reply-ask.homecoming-how-long-do-you-think-finding-something-will-take",
           "beat": "condition"
         }
       ],
@@ -92259,10 +92259,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.homecoming-text-me-when-you-leave-and-when-you-re-back-that-s-all-i-m-asking-in-place",
+      "key": "scene-talk.follow-answer.homecoming-text-me-when-you-leave-and-when-you-re-back-that-s-all-i-m-asking",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Text me when you leave and when you're back. That's all I'm asking in {place}.",
+      "text": "Text me when you leave and when you're back. That's all I'm asking.",
       "uses": [
         {
           "subject": "scene",
@@ -92271,7 +92271,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-ask.homecoming-what-do-you-want-me-to-do-when-you-go-out-in-place",
+          "after": "scene-talk.reply-ask.homecoming-what-do-you-want-me-to-do-when-you-go-out",
           "beat": "condition"
         }
       ],
@@ -92702,10 +92702,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-comfort.homecoming-i-won-t-wish-that-i-said-yes-knowing-what-i-was-saying-yes-to-in-place",
+      "key": "scene-talk.reply-comfort.homecoming-i-won-t-wish-that-i-said-yes-knowing-what-i-was-saying-yes-to",
       "move": "reply-comfort",
       "kind": "spoken",
-      "text": "I won't wish that. I said yes knowing what I was saying yes to in {place}.",
+      "text": "I won't wish that. I said yes knowing what I was saying yes to.",
       "uses": [
         {
           "subject": "scene",
@@ -92836,10 +92836,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.homecoming-i-ll-be-here-every-morning-whatever-you-see-on-a-bad-day-in-place",
+      "key": "scene-talk.reply-promise.homecoming-i-ll-be-here-every-morning-whatever-you-see-on-a-bad-day",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "I'll be here every morning, whatever you see on a bad day in {place}.",
+      "text": "I'll be here every morning, whatever you see on a bad day.",
       "uses": [
         {
           "subject": "scene",
@@ -92956,10 +92956,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.homecoming-i-m-afraid-sometimes-too-i-said-yes-anyway-here-in-place",
+      "key": "scene-talk.reply-tell.homecoming-i-m-afraid-sometimes-too-i-said-yes-anyway",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I'm afraid sometimes too. I said yes anyway, here in {place}.",
+      "text": "I'm afraid sometimes too. I said yes anyway.",
       "uses": [
         {
           "subject": "scene",
@@ -93100,10 +93100,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-i-needed-to-hear-that-today-in-place-thank-you",
+      "key": "scene-talk.follow-thank.homecoming-i-needed-to-hear-that-today-thank-you",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "I needed to hear that today in {place}. Thank you.",
+      "text": "I needed to hear that today. Thank you.",
       "uses": [
         {
           "subject": "scene",
@@ -93190,10 +93190,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.homecoming-then-we-re-both-scared-and-both-here-in-place-that-s-a-start",
+      "key": "scene-talk.follow-comfort.homecoming-then-we-re-both-scared-and-both-that-s-a-start",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then we're both scared and both here in {place}. That's a start.",
+      "text": "Then we're both scared and both. That's a start.",
       "uses": [
         {
           "subject": "scene",
@@ -93652,10 +93652,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.homecoming-where-would-you-start-looking-for-work-in-place",
+      "key": "scene-talk.reply-ask.homecoming-where-would-you-start-looking-for-work",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Where would you start looking for work in {place}?",
+      "text": "Where would you start looking for work?",
       "uses": [
         {
           "subject": "scene",
@@ -93949,7 +93949,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-ask.homecoming-where-would-you-start-looking-for-work-in-place",
+          "after": "scene-talk.reply-ask.homecoming-where-would-you-start-looking-for-work",
           "beat": "suggest"
         }
       ],
@@ -94122,10 +94122,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.homecoming-alright-i-ll-unpack-and-we-can-leave-the-rest-for-tomorrow-in-place",
+      "key": "scene-talk.follow-accept.homecoming-alright-i-ll-unpack-and-we-can-leave-the-rest-for-tomorrow",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. I'll unpack, and we can leave the rest for tomorrow in {place}.",
+      "text": "Alright. I'll unpack, and we can leave the rest for tomorrow.",
       "uses": [
         {
           "subject": "scene",
@@ -94520,10 +94520,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.homecoming-i-counted-too-i-wasn-t-sure-you-d-still-be-in-place",
+      "key": "scene-talk.reply-tell.homecoming-i-counted-too-i-wasn-t-sure-you-d-still-be",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I counted too. I wasn't sure you'd still be in {place}.",
+      "text": "I counted too. I wasn't sure you'd still be.",
       "uses": [
         {
           "subject": "scene",
@@ -94550,10 +94550,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.homecoming-i-thought-about-this-room-too-more-than-i-said-out-in-place",
+      "key": "scene-talk.reply-tell.homecoming-i-thought-about-this-room-too-more-than-i-said-out",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I thought about this room too, more than I said, out in {place}.",
+      "text": "I thought about this room too, more than I said, out.",
       "uses": [
         {
           "subject": "scene",
@@ -94580,10 +94580,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.homecoming-i-never-got-that-board-fixed-i-think-i-was-waiting-for-you-to-find-it-again-in-p",
+      "key": "scene-talk.reply-tell.homecoming-i-never-got-that-board-fixed-i-think-i-was-waiting-for-you-to-find-it-again",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I never got that board fixed. I think I was waiting for you to find it again in {place}.",
+      "text": "I never got that board fixed. I think I was waiting for you to find it again.",
       "uses": [
         {
           "subject": "scene",
@@ -94640,10 +94640,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.homecoming-i-wrote-one-too-and-i-kept-it-i-don-t-know-why-either-here-in-place",
+      "key": "scene-talk.reply-tell.homecoming-i-wrote-one-too-and-i-kept-it-i-don-t-know-why-either",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I wrote one too, and I kept it. I don't know why either, here in {place}.",
+      "text": "I wrote one too, and I kept it. I don't know why either.",
       "uses": [
         {
           "subject": "scene",
@@ -94712,10 +94712,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.homecoming-thank-you-for-telling-me-i-didn-t-know-that-even-here-in-place",
+      "key": "scene-talk.reply-thank.homecoming-thank-you-for-telling-me-i-didn-t-know-that-even",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. I didn't know that, even here in {place}.",
+      "text": "Thank you for telling me. I didn't know that, even.",
       "uses": [
         {
           "subject": "scene",
@@ -94857,7 +94857,7 @@
       "key": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-in-my-head-that-i-never-said-i-ll-tell-you-some-if-you-want-once-w",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I wrote a lot in my head that I never said. I'll tell you some if you want, once we're settled in {place}.",
+      "text": "I wrote a lot in my head that I never said. I'll tell you some if you want, once we're settled.",
       "uses": [
         {
           "subject": "scene",
@@ -94914,10 +94914,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.homecoming-then-neither-of-us-was-alone-in-it-that-helps-here-in-place",
+      "key": "scene-talk.follow-comfort.homecoming-then-neither-of-us-was-alone-in-it-that-helps",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then neither of us was alone in it. That helps, here in {place}.",
+      "text": "Then neither of us was alone in it. That helps.",
       "uses": [
         {
           "subject": "scene",
@@ -94944,10 +94944,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-promise.homecoming-i-ll-tell-you-more-about-it-when-you-want-it-a-little-at-a-time-here-in-place",
+      "key": "scene-talk.follow-promise.homecoming-i-ll-tell-you-more-about-it-when-you-want-it-a-little-at-a-time",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "I'll tell you more about it when you want it, a little at a time, here in {place}.",
+      "text": "I'll tell you more about it when you want it, a little at a time.",
       "uses": [
         {
           "subject": "scene",
@@ -95056,10 +95056,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-agree.move-in-ask-that-s-fair-half-of-it-is-easier-than-guessing-in-place",
+      "key": "scene-talk.reply-agree.move-in-ask-that-s-fair-half-of-it-is-easier-than-guessing",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "That's fair. Half of it is easier than guessing in {place}.",
+      "text": "That's fair. Half of it is easier than guessing.",
       "uses": [
         {
           "subject": "scene",
@@ -95138,10 +95138,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-bargain.move-in-ask-half-and-we-write-it-on-the-fridge-so-nobody-has-to-bring-it-up-in-place",
+      "key": "scene-talk.reply-bargain.move-in-ask-half-and-we-write-it-on-the-fridge-so-nobody-has-to-bring-it-up",
       "move": "reply-bargain",
       "kind": "spoken",
-      "text": "Half, and we write it on the fridge so nobody has to bring it up in {place}.",
+      "text": "Half, and we write it on the fridge so nobody has to bring it up.",
       "uses": [
         {
           "subject": "scene",
@@ -95230,10 +95230,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-decline.move-in-ask-i-d-rather-not-write-a-deadline-for-us-it-makes-it-sound-like-a-lease-in-place",
+      "key": "scene-talk.reply-decline.move-in-ask-i-d-rather-not-write-a-deadline-for-us-it-makes-it-sound-like-a-lease",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather not write a deadline for us. It makes it sound like a lease in {place}.",
+      "text": "I'd rather not write a deadline for us. It makes it sound like a lease.",
       "uses": [
         {
           "subject": "scene",
@@ -95285,10 +95285,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-thank.move-in-ask-good-thank-you-then-we-both-know-where-we-stand-in-place",
+      "key": "scene-talk.follow-thank.move-in-ask-good-thank-you-then-we-both-know-where-we-stand",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. Then we both know where we stand in {place}.",
+      "text": "Good. Thank you. Then we both know where we stand.",
       "uses": [
         {
           "subject": "scene",
@@ -95312,10 +95312,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-accept.move-in-ask-the-fridge-is-fine-we-ll-keep-it-simple-in-place",
+      "key": "scene-talk.follow-accept.move-in-ask-the-fridge-is-fine-we-ll-keep-it-simple",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "The fridge is fine. We'll keep it simple in {place}.",
+      "text": "The fridge is fine. We'll keep it simple.",
       "uses": [
         {
           "subject": "scene",
@@ -95324,7 +95324,7 @@
           "role": "asker",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-bargain.move-in-ask-half-and-we-write-it-on-the-fridge-so-nobody-has-to-bring-it-up-in-place",
+          "after": "scene-talk.reply-bargain.move-in-ask-half-and-we-write-it-on-the-fridge-so-nobody-has-to-bring-it-up",
           "beat": "condition"
         }
       ],
@@ -95339,10 +95339,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-accept.move-in-ask-with-you-there-then-in-place-i-d-rather-it-be-both-of-us",
+      "key": "scene-talk.follow-accept.move-in-ask-with-you-there-then-i-d-rather-it-be-both-of-us",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "With you there, then, in {place}. I'd rather it be both of us.",
+      "text": "With you there, then. I'd rather it be both of us.",
       "uses": [
         {
           "subject": "scene",
@@ -95366,10 +95366,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-answer.move-in-ask-mostly-money-and-a-little-that-i-don-t-know-yet-how-it-works-to-share-a-door-in",
+      "key": "scene-talk.follow-answer.move-in-ask-mostly-money-and-a-little-that-i-don-t-know-yet-how-it-works-to-share-a-door",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Mostly money, and a little that I don't know yet how it works to share a door in {place}.",
+      "text": "Mostly money, and a little that I don't know yet how it works to share a door.",
       "uses": [
         {
           "subject": "scene",
@@ -95393,10 +95393,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-accept.move-in-ask-alright-no-deadline-but-i-d-like-us-to-talk-before-things-go-quiet-in-place",
+      "key": "scene-talk.follow-accept.move-in-ask-alright-no-deadline-but-i-d-like-us-to-talk-before-things-go-quiet",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright, no deadline. But I'd like us to talk before things go quiet in {place}.",
+      "text": "Alright, no deadline. But I'd like us to talk before things go quiet.",
       "uses": [
         {
           "subject": "scene",
@@ -95420,10 +95420,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-press.move-in-ask-then-when-i-don-t-want-asked-has-family-hearing-it-from-a-neighbor-in-place",
+      "key": "scene-talk.follow-press.move-in-ask-then-when-i-don-t-want-asked-has-family-hearing-it-from-a-neighbor",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Then when? I don't want {asked-has-family} hearing it from a neighbor in {place}.",
+      "text": "Then when? I don't want {asked-has-family} hearing it from a neighbor.",
       "uses": [
         {
           "subject": "scene",
@@ -95530,10 +95530,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-comfort.move-in-ask-it-might-change-us-a-little-i-think-we-ll-be-good-at-it-in-place",
+      "key": "scene-talk.reply-comfort.move-in-ask-it-might-change-us-a-little-i-think-we-ll-be-good-at-it",
       "move": "reply-comfort",
       "kind": "spoken",
-      "text": "It might change us a little. I think we'll be good at it in {place}.",
+      "text": "It might change us a little. I think we'll be good at it.",
       "uses": [
         {
           "subject": "scene",
@@ -95557,10 +95557,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-comfort.move-in-ask-you-don-t-have-to-bring-all-of-it-at-once-bring-a-bag-and-we-ll-go-from-there-in",
+      "key": "scene-talk.reply-comfort.move-in-ask-you-don-t-have-to-bring-all-of-it-at-once-bring-a-bag-and-we-ll-go-from-there",
       "move": "reply-comfort",
       "kind": "spoken",
-      "text": "You don't have to bring all of it at once. Bring a bag and we'll go from there in {place}.",
+      "text": "You don't have to bring all of it at once. Bring a bag and we'll go from there.",
       "uses": [
         {
           "subject": "scene",
@@ -95612,10 +95612,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-promise.move-in-ask-we-ll-take-it-slow-in-place-and-i-ll-say-so-if-i-m-not-okay",
+      "key": "scene-talk.reply-promise.move-in-ask-we-ll-take-it-slow-and-i-ll-say-so-if-i-m-not-okay",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "We'll take it slow in {place}, and I'll say so if I'm not okay.",
+      "text": "We'll take it slow, and I'll say so if I'm not okay.",
       "uses": [
         {
           "subject": "scene",
@@ -95686,10 +95686,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-tell.move-in-ask-i-m-nervous-about-asked-has-family-too-we-ll-find-the-words-together-in-place",
+      "key": "scene-talk.reply-tell.move-in-ask-i-m-nervous-about-asked-has-family-too-we-ll-find-the-words-together",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I'm nervous about {asked-has-family} too. We'll find the words together in {place}.",
+      "text": "I'm nervous about {asked-has-family} too. We'll find the words together.",
       "uses": [
         {
           "subject": "scene",
@@ -95714,10 +95714,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-disagree.move-in-ask-we-already-know-how-we-are-around-each-other-in-place-that-s-why-you-asked",
+      "key": "scene-talk.reply-disagree.move-in-ask-we-already-know-how-we-are-around-each-other-that-s-why-you-asked",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "We already know how we are around each other in {place}. That's why you asked.",
+      "text": "We already know how we are around each other. That's why you asked.",
       "uses": [
         {
           "subject": "scene",
@@ -95741,10 +95741,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-thank.move-in-ask-i-d-like-that-thank-you-a-bag-and-then-the-rest-here-in-place",
+      "key": "scene-talk.follow-thank.move-in-ask-i-d-like-that-thank-you-a-bag-and-then-the-rest",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "I'd like that. Thank you. A bag and then the rest, here in {place}.",
+      "text": "I'd like that. Thank you. A bag and then the rest.",
       "uses": [
         {
           "subject": "scene",
@@ -95768,10 +95768,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-thank.move-in-ask-that-helps-more-than-i-can-say-thank-you-for-that-here-in-place",
+      "key": "scene-talk.follow-thank.move-in-ask-that-helps-more-than-i-can-say-thank-you-for-that",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "That helps more than I can say. Thank you for that, here in {place}.",
+      "text": "That helps more than I can say. Thank you for that.",
       "uses": [
         {
           "subject": "scene",
@@ -95795,10 +95795,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-press.move-in-ask-you-ll-really-be-there-i-ll-hold-you-to-it-in-place",
+      "key": "scene-talk.follow-press.move-in-ask-you-ll-really-be-there-i-ll-hold-you-to-it",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "You'll really be there? I'll hold you to it in {place}.",
+      "text": "You'll really be there? I'll hold you to it.",
       "uses": [
         {
           "subject": "scene",
@@ -95822,10 +95822,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-comfort.move-in-ask-then-we-re-both-nervous-and-both-here-in-place-that-s-a-good-start",
+      "key": "scene-talk.follow-comfort.move-in-ask-then-we-re-both-nervous-and-both-that-s-a-good-start",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then we're both nervous and both here in {place}. That's a good start.",
+      "text": "Then we're both nervous and both. That's a good start.",
       "uses": [
         {
           "subject": "scene",
@@ -95876,10 +95876,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-confront.move-in-ask-we-know-each-other-on-good-days-this-is-every-day-in-place",
+      "key": "scene-talk.follow-confront.move-in-ask-we-know-each-other-on-good-days-this-is-every-day",
       "move": "follow-confront",
       "kind": "spoken",
-      "text": "We know each other on good days. This is every day in {place}.",
+      "text": "We know each other on good days. This is every day.",
       "uses": [
         {
           "subject": "scene",
@@ -95985,10 +95985,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-agree.move-in-ask-a-month-at-a-time-sounds-right-in-place-we-can-always-say-so-if-it-s-too-much",
+      "key": "scene-talk.reply-agree.move-in-ask-a-month-at-a-time-sounds-right-we-can-always-say-so-if-it-s-too-much",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "A month at a time sounds right in {place}. We can always say so if it's too much.",
+      "text": "A month at a time sounds right. We can always say so if it's too much.",
       "uses": [
         {
           "subject": "scene",
@@ -96202,10 +96202,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-answer.move-in-ask-that-we-both-still-like-it-and-still-like-each-other-when-the-month-is-up-in-pla",
+      "key": "scene-talk.follow-answer.move-in-ask-that-we-both-still-like-it-and-still-like-each-other-when-the-month-is-up",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "That we both still like it, and still like each other, when the month is up in {place}.",
+      "text": "That we both still like it, and still like each other, when the month is up.",
       "uses": [
         {
           "subject": "scene",
@@ -96364,10 +96364,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-ask.move-in-ask-twice-what-stopped-you-from-knocking-in-place",
+      "key": "scene-talk.reply-ask.move-in-ask-twice-what-stopped-you-from-knocking",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Twice? What stopped you from knocking in {place}?",
+      "text": "Twice? What stopped you from knocking?",
       "uses": [
         {
           "subject": "scene",
@@ -96391,10 +96391,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-ask.move-in-ask-a-week-with-the-key-what-were-you-waiting-for-in-place",
+      "key": "scene-talk.reply-ask.move-in-ask-a-week-with-the-key-what-were-you-waiting-for",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "A week with the key? What were you waiting for in {place}?",
+      "text": "A week with the key? What were you waiting for?",
       "uses": [
         {
           "subject": "scene",
@@ -96418,10 +96418,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-tell.move-in-ask-i-almost-didn-t-ask-either-i-m-glad-one-of-us-said-it-out-loud-in-place",
+      "key": "scene-talk.reply-tell.move-in-ask-i-almost-didn-t-ask-either-i-m-glad-one-of-us-said-it-out-loud",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I almost didn't ask, either. I'm glad one of us said it out loud in {place}.",
+      "text": "I almost didn't ask, either. I'm glad one of us said it out loud.",
       "uses": [
         {
           "subject": "scene",
@@ -96445,10 +96445,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-thank.move-in-ask-thank-you-for-telling-me-that-helps-me-know-what-it-cost-you-in-place",
+      "key": "scene-talk.reply-thank.move-in-ask-thank-you-for-telling-me-that-helps-me-know-what-it-cost-you",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. That helps me know what it cost you in {place}.",
+      "text": "Thank you for telling me. That helps me know what it cost you.",
       "uses": [
         {
           "subject": "scene",
@@ -96472,10 +96472,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-answer.move-in-ask-i-wasn-t-sure-it-d-be-welcome-i-m-still-not-sure-i-m-just-here-in-place",
+      "key": "scene-talk.follow-answer.move-in-ask-i-wasn-t-sure-it-d-be-welcome-i-m-still-not-sure-i-m-just",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I wasn't sure it'd be welcome. I'm still not sure. I'm just here in {place}.",
+      "text": "I wasn't sure it'd be welcome. I'm still not sure. I'm just.",
       "uses": [
         {
           "subject": "scene",
@@ -96484,7 +96484,7 @@
           "role": "asker",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-ask.move-in-ask-twice-what-stopped-you-from-knocking-in-place",
+          "after": "scene-talk.reply-ask.move-in-ask-twice-what-stopped-you-from-knocking",
           "beat": "story"
         }
       ],
@@ -96499,10 +96499,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-answer.move-in-ask-i-was-waiting-for-a-day-i-d-stop-second-guessing-it-it-never-came-so-here-i-am-i",
+      "key": "scene-talk.follow-answer.move-in-ask-i-was-waiting-for-a-day-i-d-stop-second-guessing-it-it-never-came-so-here-i-am",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I was waiting for a day I'd stop second-guessing it. It never came. So here I am in {place}.",
+      "text": "I was waiting for a day I'd stop second-guessing it. It never came. So here I am.",
       "uses": [
         {
           "subject": "scene",
@@ -96511,7 +96511,7 @@
           "role": "asker",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-ask.move-in-ask-a-week-with-the-key-what-were-you-waiting-for-in-place",
+          "after": "scene-talk.reply-ask.move-in-ask-a-week-with-the-key-what-were-you-waiting-for",
           "beat": "story"
         }
       ],
@@ -96526,10 +96526,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-ask.move-in-ask-did-you-when-was-that-then-in-place",
+      "key": "scene-talk.follow-ask.move-in-ask-did-you-when-was-that-then",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "Did you? When was that, then, in {place}?",
+      "text": "Did you? When was that, then?",
       "uses": [
         {
           "subject": "scene",
@@ -96553,10 +96553,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-comfort.move-in-ask-then-we-both-nearly-didn-t-i-m-glad-we-did-here-in-place",
+      "key": "scene-talk.follow-comfort.move-in-ask-then-we-both-nearly-didn-t-i-m-glad-we-did",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then we both nearly didn't. I'm glad we did, here in {place}.",
+      "text": "Then we both nearly didn't. I'm glad we did.",
       "uses": [
         {
           "subject": "scene",
@@ -96580,10 +96580,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-promise.move-in-ask-i-ll-tell-you-more-when-i-m-unpacked-in-place-i-promise",
+      "key": "scene-talk.follow-promise.move-in-ask-i-ll-tell-you-more-when-i-m-unpacked-i-promise",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "I'll tell you more when I'm unpacked in {place}, I promise.",
+      "text": "I'll tell you more when I'm unpacked, I promise.",
       "uses": [
         {
           "subject": "scene",
@@ -97276,10 +97276,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-disagree.care-visit-you-re-not-a-patient-to-me-or-to-relative-that-s-not-how-this-works-in-place",
+      "key": "scene-talk.reply-disagree.care-visit-you-re-not-a-patient-to-me-or-to-relative-that-s-not-how-this-works",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "You're not a patient to me, or to {relative}. That's not how this works in {place}.",
+      "text": "You're not a patient to me, or to {relative}. That's not how this works.",
       "uses": [
         {
           "subject": "scene",
@@ -97338,10 +97338,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.care-visit-that-helps-thank-you-i-needed-someone-to-say-it-in-place",
+      "key": "scene-talk.follow-thank.care-visit-that-helps-thank-you-i-needed-someone-to-say-it",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "That helps. Thank you. I needed someone to say it in {place}.",
+      "text": "That helps. Thank you. I needed someone to say it.",
       "uses": [
         {
           "subject": "scene",
@@ -97368,10 +97368,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.care-visit-thank-you-i-ll-hold-on-to-that-here-in-place",
+      "key": "scene-talk.follow-thank.care-visit-thank-you-i-ll-hold-on-to-that",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. I'll hold on to that, here in {place}.",
+      "text": "Thank you. I'll hold on to that.",
       "uses": [
         {
           "subject": "scene",
@@ -97398,10 +97398,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.care-visit-you-mean-that-even-when-it-gets-hard-to-be-near-me-in-place",
+      "key": "scene-talk.follow-press.care-visit-you-mean-that-even-when-it-gets-hard-to-be-near-me",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "You mean that? Even when it gets hard to be near me in {place}?",
+      "text": "You mean that? Even when it gets hard to be near me?",
       "uses": [
         {
           "subject": "scene",
@@ -97428,10 +97428,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.care-visit-then-you-understand-that-s-enough-for-today-in-place",
+      "key": "scene-talk.follow-comfort.care-visit-then-you-understand-that-s-enough-for-today",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then you understand. That's enough for today in {place}.",
+      "text": "Then you understand. That's enough for today.",
       "uses": [
         {
           "subject": "scene",
@@ -97458,10 +97458,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-ask.care-visit-how-long-would-you-have-kept-it-quiet-in-place-do-you-think",
+      "key": "scene-talk.follow-ask.care-visit-how-long-would-you-have-kept-it-quiet-do-you-think",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "How long would you have kept it quiet in {place}, do you think?",
+      "text": "How long would you have kept it quiet, do you think?",
       "uses": [
         {
           "subject": "scene",
@@ -97788,10 +97788,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.care-visit-that-i-m-being-taken-care-of-and-that-nobody-has-to-do-anything-today-in-place",
+      "key": "scene-talk.follow-answer.care-visit-that-i-m-being-taken-care-of-and-that-nobody-has-to-do-anything-today",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "That I'm being taken care of, and that nobody has to do anything today in {place}.",
+      "text": "That I'm being taken care of, and that nobody has to do anything today.",
       "uses": [
         {
           "subject": "scene",
@@ -97972,10 +97972,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.care-visit-where-did-you-drive-all-that-hour-in-place",
+      "key": "scene-talk.reply-ask.care-visit-where-did-you-drive-all-that-hour",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Where did you drive, all that hour in {place}?",
+      "text": "Where did you drive, all that hour?",
       "uses": [
         {
           "subject": "scene",
@@ -98002,10 +98002,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.care-visit-i-would-have-kept-it-quiet-too-it-s-hard-to-say-out-loud-in-place",
+      "key": "scene-talk.reply-tell.care-visit-i-would-have-kept-it-quiet-too-it-s-hard-to-say-out-loud",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I would have kept it quiet too. It's hard to say out loud in {place}.",
+      "text": "I would have kept it quiet too. It's hard to say out loud.",
       "uses": [
         {
           "subject": "scene",
@@ -98062,10 +98062,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.care-visit-thank-you-for-telling-me-i-know-that-wasn-t-easy-to-say-in-place",
+      "key": "scene-talk.reply-thank.care-visit-thank-you-for-telling-me-i-know-that-wasn-t-easy-to-say",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. I know that wasn't easy to say in {place}.",
+      "text": "Thank you for telling me. I know that wasn't easy to say.",
       "uses": [
         {
           "subject": "scene",
@@ -98145,7 +98145,7 @@
           "role": "asker",
           "purpose": "care-visit",
           "key": "routine",
-          "after": "scene-talk.reply-ask.care-visit-where-did-you-drive-all-that-hour-in-place",
+          "after": "scene-talk.reply-ask.care-visit-where-did-you-drive-all-that-hour",
           "beat": "story"
         }
       ],
@@ -98163,10 +98163,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-ask.care-visit-would-you-you-always-seem-so-sure-of-yourself-in-place",
+      "key": "scene-talk.follow-ask.care-visit-would-you-you-always-seem-so-sure-of-yourself",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "Would you? You always seem so sure of yourself in {place}.",
+      "text": "Would you? You always seem so sure of yourself.",
       "uses": [
         {
           "subject": "scene",
@@ -98193,10 +98193,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.care-visit-then-i-m-not-the-only-one-who-d-hide-it-that-helps-here-in-place",
+      "key": "scene-talk.follow-comfort.care-visit-then-i-m-not-the-only-one-who-d-hide-it-that-helps",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then I'm not the only one who'd hide it. That helps, here in {place}.",
+      "text": "Then I'm not the only one who'd hide it. That helps.",
       "uses": [
         {
           "subject": "scene",
@@ -98223,10 +98223,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-promise.care-visit-i-ll-tell-you-the-rest-when-i-can-i-promise-here-in-place",
+      "key": "scene-talk.follow-promise.care-visit-i-ll-tell-you-the-rest-when-i-can-i-promise",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "I'll tell you the rest when I can, I promise, here in {place}.",
+      "text": "I'll tell you the rest when I can, I promise.",
       "uses": [
         {
           "subject": "scene",
@@ -98403,10 +98403,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.friend-ask-what-do-you-want-to-talk-about-in-place-if-it-isn-t-work",
+      "key": "scene-talk.reply-ask.friend-ask-what-do-you-want-to-talk-about-if-it-isn-t-work",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What do you want to talk about in {place}, if it isn't work?",
+      "text": "What do you want to talk about, if it isn't work?",
       "uses": [
         {
           "subject": "scene",
@@ -98433,10 +98433,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.friend-ask-i-d-like-to-stay-longer-than-an-hour-i-ll-stay-till-you-have-to-go-in-place",
+      "key": "scene-talk.reply-decline.friend-ask-i-d-like-to-stay-longer-than-an-hour-i-ll-stay-till-you-have-to-go",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd like to stay longer than an hour. I'll stay till you have to go in {place}.",
+      "text": "I'd like to stay longer than an hour. I'll stay till you have to go.",
       "uses": [
         {
           "subject": "scene",
@@ -98463,10 +98463,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.friend-ask-good-thank-you-an-hour-will-do-me-good-in-place",
+      "key": "scene-talk.follow-thank.friend-ask-good-thank-you-an-hour-will-do-me-good",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. An hour will do me good in {place}.",
+      "text": "Good. Thank you. An hour will do me good.",
       "uses": [
         {
           "subject": "scene",
@@ -98535,7 +98535,7 @@
           "role": "asker",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.reply-ask.friend-ask-what-do-you-want-to-talk-about-in-place-if-it-isn-t-work",
+          "after": "scene-talk.reply-ask.friend-ask-what-do-you-want-to-talk-about-if-it-isn-t-work",
           "beat": "condition"
         }
       ],
@@ -98583,10 +98583,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.friend-ask-are-you-sure-i-don-t-want-to-keep-you-from-your-afternoon-in-place",
+      "key": "scene-talk.follow-press.friend-ask-are-you-sure-i-don-t-want-to-keep-you-from-your-afternoon",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Are you sure? I don't want to keep you from your afternoon in {place}.",
+      "text": "Are you sure? I don't want to keep you from your afternoon.",
       "uses": [
         {
           "subject": "scene",
@@ -98673,10 +98673,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.friend-ask-if-it-goes-quiet-i-ll-fill-it-i-m-good-at-that-in-place",
+      "key": "scene-talk.reply-promise.friend-ask-if-it-goes-quiet-i-ll-fill-it-i-m-good-at-that",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "If it goes quiet, I'll fill it. I'm good at that in {place}.",
+      "text": "If it goes quiet, I'll fill it. I'm good at that.",
       "uses": [
         {
           "subject": "scene",
@@ -98733,10 +98733,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-disagree.friend-ask-you-talk-fine-to-me-every-day-in-place-this-is-the-same-thing-with-food",
+      "key": "scene-talk.reply-disagree.friend-ask-you-talk-fine-to-me-every-day-this-is-the-same-thing-with-food",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "You talk fine to me every day in {place}. This is the same thing, with food.",
+      "text": "You talk fine to me every day. This is the same thing, with food.",
       "uses": [
         {
           "subject": "scene",
@@ -98793,10 +98793,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.friend-ask-thank-you-then-i-ll-just-show-up-and-let-you-carry-it-in-place",
+      "key": "scene-talk.follow-thank.friend-ask-thank-you-then-i-ll-just-show-up-and-let-you-carry-it",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. Then I'll just show up and let you carry it in {place}.",
+      "text": "Thank you. Then I'll just show up and let you carry it.",
       "uses": [
         {
           "subject": "scene",
@@ -98823,10 +98823,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.friend-ask-you-ll-really-fill-the-quiet-because-i-ll-hold-you-to-it-in-place",
+      "key": "scene-talk.follow-press.friend-ask-you-ll-really-fill-the-quiet-because-i-ll-hold-you-to-it",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "You'll really fill the quiet? Because I'll hold you to it in {place}.",
+      "text": "You'll really fill the quiet? Because I'll hold you to it.",
       "uses": [
         {
           "subject": "scene",
@@ -98853,10 +98853,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.friend-ask-then-we-re-both-rehearsing-that-s-a-start-in-place",
+      "key": "scene-talk.follow-comfort.friend-ask-then-we-re-both-rehearsing-that-s-a-start",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then we're both rehearsing. That's a start in {place}.",
+      "text": "Then we're both rehearsing. That's a start.",
       "uses": [
         {
           "subject": "scene",
@@ -98883,10 +98883,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-ask.friend-ask-what-do-you-rehearse-i-want-to-know-what-i-m-up-against-in-place",
+      "key": "scene-talk.follow-ask.friend-ask-what-do-you-rehearse-i-want-to-know-what-i-m-up-against",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "What do you rehearse? I want to know what I'm up against in {place}.",
+      "text": "What do you rehearse? I want to know what I'm up against.",
       "uses": [
         {
           "subject": "scene",
@@ -98913,10 +98913,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-confront.friend-ask-that-s-different-at-work-i-know-what-i-m-there-for-in-place",
+      "key": "scene-talk.follow-confront.friend-ask-that-s-different-at-work-i-know-what-i-m-there-for",
       "move": "follow-confront",
       "kind": "spoken",
-      "text": "That's different. At work I know what I'm there for in {place}.",
+      "text": "That's different. At work I know what I'm there for.",
       "uses": [
         {
           "subject": "scene",
@@ -99003,10 +99003,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.friend-ask-who-did-you-have-in-mind-i-don-t-want-to-turn-it-into-a-crowd-in-place",
+      "key": "scene-talk.reply-ask.friend-ask-who-did-you-have-in-mind-i-don-t-want-to-turn-it-into-a-crowd",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Who did you have in mind? I don't want to turn it into a crowd in {place}.",
+      "text": "Who did you have in mind? I don't want to turn it into a crowd.",
       "uses": [
         {
           "subject": "scene",
@@ -99033,10 +99033,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.friend-ask-i-d-rather-it-was-just-us-three-makes-it-a-meeting-in-place",
+      "key": "scene-talk.reply-decline.friend-ask-i-d-rather-it-was-just-us-three-makes-it-a-meeting",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather it was just us. Three makes it a meeting in {place}.",
+      "text": "I'd rather it was just us. Three makes it a meeting.",
       "uses": [
         {
           "subject": "scene",
@@ -99063,10 +99063,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.friend-ask-good-thank-you-that-takes-the-pressure-off-in-place",
+      "key": "scene-talk.follow-thank.friend-ask-good-thank-you-that-takes-the-pressure-off",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. That takes the pressure off in {place}.",
+      "text": "Good. Thank you. That takes the pressure off.",
       "uses": [
         {
           "subject": "scene",
@@ -99123,10 +99123,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.friend-ask-alright-just-us-that-s-easier-anyway-in-place",
+      "key": "scene-talk.follow-accept.friend-ask-alright-just-us-that-s-easier-anyway",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright, just us. That's easier anyway in {place}.",
+      "text": "Alright, just us. That's easier anyway.",
       "uses": [
         {
           "subject": "scene",
@@ -99153,10 +99153,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.friend-ask-are-you-sure-i-d-hate-for-the-two-of-us-to-run-out-of-things-to-say-in-place",
+      "key": "scene-talk.follow-press.friend-ask-are-you-sure-i-d-hate-for-the-two-of-us-to-run-out-of-things-to-say",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Are you sure? I'd hate for the two of us to run out of things to say in {place}.",
+      "text": "Are you sure? I'd hate for the two of us to run out of things to say.",
       "uses": [
         {
           "subject": "scene",
@@ -99213,10 +99213,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.friend-ask-a-long-time-what-was-it-like-before-here-in-place",
+      "key": "scene-talk.reply-ask.friend-ask-a-long-time-what-was-it-like-before",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "A long time? What was it like before, here in {place}?",
+      "text": "A long time? What was it like before?",
       "uses": [
         {
           "subject": "scene",
@@ -99243,10 +99243,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.friend-ask-i-haven-t-done-it-in-a-while-either-i-m-glad-you-asked-in-place",
+      "key": "scene-talk.reply-tell.friend-ask-i-haven-t-done-it-in-a-while-either-i-m-glad-you-asked",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I haven't done it in a while either. I'm glad you asked in {place}.",
+      "text": "I haven't done it in a while either. I'm glad you asked.",
       "uses": [
         {
           "subject": "scene",
@@ -99303,10 +99303,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.friend-ask-louder-mostly-and-longer-nobody-left-early-now-i-keep-checking-the-time-in-place",
+      "key": "scene-talk.follow-answer.friend-ask-louder-mostly-and-longer-nobody-left-early-now-i-keep-checking-the-time",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Louder, mostly, and longer. Nobody left early. Now I keep checking the time in {place}.",
+      "text": "Louder, mostly, and longer. Nobody left early. Now I keep checking the time.",
       "uses": [
         {
           "subject": "scene",
@@ -99315,7 +99315,7 @@
           "role": "asker",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.reply-ask.friend-ask-a-long-time-what-was-it-like-before-here-in-place",
+          "after": "scene-talk.reply-ask.friend-ask-a-long-time-what-was-it-like-before",
           "beat": "story"
         }
       ],
@@ -99333,10 +99333,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-ask.friend-ask-is-that-so-who-was-the-last-person-you-did-this-with-in-place",
+      "key": "scene-talk.follow-ask.friend-ask-is-that-so-who-was-the-last-person-you-did-this-with",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "Is that so? Who was the last person you did this with in {place}?",
+      "text": "Is that so? Who was the last person you did this with?",
       "uses": [
         {
           "subject": "scene",
@@ -99363,10 +99363,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.friend-ask-then-it-s-good-we-re-doing-it-i-m-glad-it-s-you-in-place",
+      "key": "scene-talk.follow-comfort.friend-ask-then-it-s-good-we-re-doing-it-i-m-glad-it-s-you",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then it's good we're doing it. I'm glad it's you in {place}.",
+      "text": "Then it's good we're doing it. I'm glad it's you.",
       "uses": [
         {
           "subject": "scene",
@@ -99393,10 +99393,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-promise.friend-ask-i-ll-tell-you-the-rest-of-it-over-the-meal-in-place",
+      "key": "scene-talk.follow-promise.friend-ask-i-ll-tell-you-the-rest-of-it-over-the-meal",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "I'll tell you the rest of it over the meal in {place}.",
+      "text": "I'll tell you the rest of it over the meal.",
       "uses": [
         {
           "subject": "scene",
@@ -99483,10 +99483,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.friend-ask-what-s-been-using-it-all-up-in-place",
+      "key": "scene-talk.reply-ask.friend-ask-what-s-been-using-it-all-up",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What's been using it all up in {place}?",
+      "text": "What's been using it all up?",
       "uses": [
         {
           "subject": "scene",
@@ -99513,10 +99513,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-disagree.friend-ask-you-say-that-but-the-invitation-was-kind-i-don-t-want-it-to-go-to-waste-in-place",
+      "key": "scene-talk.reply-disagree.friend-ask-you-say-that-but-the-invitation-was-kind-i-don-t-want-it-to-go-to-waste",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "You say that, but the invitation was kind. I don't want it to go to waste in {place}.",
+      "text": "You say that, but the invitation was kind. I don't want it to go to waste.",
       "uses": [
         {
           "subject": "scene",
@@ -99573,10 +99573,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-accept.friend-ask-thank-you-for-saying-so-we-can-try-it-when-it-suits-both-of-us-in-place",
+      "key": "scene-talk.reply-accept.friend-ask-thank-you-for-saying-so-we-can-try-it-when-it-suits-both-of-us",
       "move": "reply-accept",
       "kind": "spoken",
-      "text": "Thank you for saying so. We can try it when it suits both of us in {place}.",
+      "text": "Thank you for saying so. We can try it when it suits both of us.",
       "uses": [
         {
           "subject": "scene",
@@ -99603,10 +99603,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.friend-ask-work-and-family-and-the-town-all-at-once-i-can-t-give-any-of-it-a-full-evening-i",
+      "key": "scene-talk.follow-answer.friend-ask-work-and-family-and-the-town-all-at-once-i-can-t-give-any-of-it-a-full-evening",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Work and family and the town, all at once. I can't give any of it a full evening in {place}.",
+      "text": "Work and family and the town, all at once. I can't give any of it a full evening.",
       "uses": [
         {
           "subject": "scene",
@@ -99615,7 +99615,7 @@
           "role": "asker",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.reply-ask.friend-ask-what-s-been-using-it-all-up-in-place",
+          "after": "scene-talk.reply-ask.friend-ask-what-s-been-using-it-all-up",
           "beat": "reason"
         }
       ],
@@ -99633,10 +99633,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-confront.friend-ask-it-was-kind-and-i-know-it-that-doesn-t-change-what-i-have-left-in-place",
+      "key": "scene-talk.follow-confront.friend-ask-it-was-kind-and-i-know-it-that-doesn-t-change-what-i-have-left",
       "move": "follow-confront",
       "kind": "spoken",
-      "text": "It was kind, and I know it. That doesn't change what I have left in {place}.",
+      "text": "It was kind, and I know it. That doesn't change what I have left.",
       "uses": [
         {
           "subject": "scene",
@@ -99663,10 +99663,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-promise.friend-ask-i-ll-ask-you-again-when-it-s-easier-in-place-thank-you-for-being-easy-about-it",
+      "key": "scene-talk.follow-promise.friend-ask-i-ll-ask-you-again-when-it-s-easier-thank-you-for-being-easy-about-it",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "I'll ask you again when it's easier in {place}. Thank you for being easy about it.",
+      "text": "I'll ask you again when it's easier. Thank you for being easy about it.",
       "uses": [
         {
           "subject": "scene",
@@ -99753,10 +99753,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.friend-ask-coffee-works-twenty-minutes-in-place-i-can-do",
+      "key": "scene-talk.reply-agree.friend-ask-coffee-works-twenty-minutes-i-can-do",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Coffee works. Twenty minutes in {place} I can do.",
+      "text": "Coffee works. Twenty minutes I can do.",
       "uses": [
         {
           "subject": "scene",
@@ -99813,10 +99813,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-bargain.friend-ask-coffee-but-i-buy-and-we-leave-when-your-twenty-is-up-in-place",
+      "key": "scene-talk.reply-bargain.friend-ask-coffee-but-i-buy-and-we-leave-when-your-twenty-is-up",
       "move": "reply-bargain",
       "kind": "spoken",
-      "text": "Coffee, but I buy and we leave when your twenty is up in {place}.",
+      "text": "Coffee, but I buy and we leave when your twenty is up.",
       "uses": [
         {
           "subject": "scene",
@@ -99843,10 +99843,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.friend-ask-i-d-rather-leave-it-for-now-i-don-t-want-to-promise-a-morning-in-place-i-can-t-g",
+      "key": "scene-talk.reply-decline.friend-ask-i-d-rather-leave-it-for-now-i-don-t-want-to-promise-a-morning-i-can-t-give",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather leave it for now. I don't want to promise a morning in {place} I can't give.",
+      "text": "I'd rather leave it for now. I don't want to promise a morning I can't give.",
       "uses": [
         {
           "subject": "scene",
@@ -99873,10 +99873,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.friend-ask-i-d-rather-not-name-a-month-i-don-t-want-to-promise-a-date-in-place-i-can-t-keep",
+      "key": "scene-talk.reply-decline.friend-ask-i-d-rather-not-name-a-month-i-don-t-want-to-promise-a-date-i-can-t-keep",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather not name a month. I don't want to promise a date in {place} I can't keep.",
+      "text": "I'd rather not name a month. I don't want to promise a date I can't keep.",
       "uses": [
         {
           "subject": "scene",
@@ -99933,10 +99933,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.friend-ask-done-you-buy-and-i-watch-the-clock-in-place",
+      "key": "scene-talk.follow-accept.friend-ask-done-you-buy-and-i-watch-the-clock",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Done. You buy and I watch the clock in {place}.",
+      "text": "Done. You buy and I watch the clock.",
       "uses": [
         {
           "subject": "scene",
@@ -99963,10 +99963,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.friend-ask-alright-no-promise-then-i-ll-just-say-hello-when-i-see-you-in-place",
+      "key": "scene-talk.follow-accept.friend-ask-alright-no-promise-then-i-ll-just-say-hello-when-i-see-you",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. No promise, then. I'll just say hello when I see you in {place}.",
+      "text": "Alright. No promise, then. I'll just say hello when I see you.",
       "uses": [
         {
           "subject": "scene",
@@ -100176,10 +100176,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.proposal-ask-what-would-a-small-day-look-like-to-you-in-place",
+      "key": "scene-talk.reply-ask.proposal-ask-what-would-a-small-day-look-like-to-you",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What would a small day look like to you in {place}?",
+      "text": "What would a small day look like to you?",
       "uses": [
         {
           "subject": "scene",
@@ -100267,10 +100267,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.proposal-ask-good-thank-you-i-d-hoped-you-d-want-the-same-in-place",
+      "key": "scene-talk.follow-thank.proposal-ask-good-thank-you-i-d-hoped-you-d-want-the-same",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. I'd hoped you'd want the same in {place}.",
+      "text": "Good. Thank you. I'd hoped you'd want the same.",
       "uses": [
         {
           "subject": "scene",
@@ -100340,7 +100340,7 @@
           "role": "asker",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-ask.proposal-ask-what-would-a-small-day-look-like-to-you-in-place",
+          "after": "scene-talk.reply-ask.proposal-ask-what-would-a-small-day-look-like-to-you",
           "beat": "condition"
         }
       ],
@@ -100358,10 +100358,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.proposal-ask-alright-your-family-then-we-can-make-room-for-them-in-place",
+      "key": "scene-talk.follow-accept.proposal-ask-alright-your-family-then-we-can-make-room-for-them",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. Your family, then. We can make room for them in {place}.",
+      "text": "Alright. Your family, then. We can make room for them.",
       "uses": [
         {
           "subject": "scene",
@@ -100388,10 +100388,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.proposal-ask-how-many-is-your-family-in-place-though-i-don-t-want-to-lose-the-small-part-of-i",
+      "key": "scene-talk.follow-press.proposal-ask-how-many-is-your-family-though-i-don-t-want-to-lose-the-small-part-of-it",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "How many is your family in {place}, though? I don't want to lose the small part of it.",
+      "text": "How many is your family, though? I don't want to lose the small part of it.",
       "uses": [
         {
           "subject": "scene",
@@ -100479,10 +100479,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-comfort.proposal-ask-you-ll-fail-at-things-and-so-will-i-we-ll-be-good-at-fixing-them-in-place",
+      "key": "scene-talk.reply-comfort.proposal-ask-you-ll-fail-at-things-and-so-will-i-we-ll-be-good-at-fixing-them",
       "move": "reply-comfort",
       "kind": "spoken",
-      "text": "You'll fail at things, and so will I. We'll be good at fixing them in {place}.",
+      "text": "You'll fail at things, and so will I. We'll be good at fixing them.",
       "uses": [
         {
           "subject": "scene",
@@ -100540,10 +100540,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.proposal-ask-when-something-goes-wrong-in-place-we-ll-sit-down-and-say-it-plainly-i-promise",
+      "key": "scene-talk.reply-promise.proposal-ask-when-something-goes-wrong-we-ll-sit-down-and-say-it-plainly-i-promise",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "When something goes wrong in {place}, we'll sit down and say it plainly. I promise.",
+      "text": "When something goes wrong, we'll sit down and say it plainly. I promise.",
       "uses": [
         {
           "subject": "scene",
@@ -100601,10 +100601,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.proposal-ask-i-m-scared-of-that-too-i-said-yes-anyway-here-in-place",
+      "key": "scene-talk.reply-tell.proposal-ask-i-m-scared-of-that-too-i-said-yes-anyway",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I'm scared of that too. I said yes anyway, here in {place}.",
+      "text": "I'm scared of that too. I said yes anyway.",
       "uses": [
         {
           "subject": "scene",
@@ -100631,10 +100631,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.proposal-ask-i-m-nervous-about-child-too-we-ll-go-at-child-s-pace-in-place",
+      "key": "scene-talk.reply-tell.proposal-ask-i-m-nervous-about-child-too-we-ll-go-at-child-s-pace",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I'm nervous about {child} too. We'll go at {child}'s pace in {place}.",
+      "text": "I'm nervous about {child} too. We'll go at {child}'s pace.",
       "uses": [
         {
           "subject": "scene",
@@ -100693,10 +100693,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.proposal-ask-i-needed-that-thank-you-for-saying-it-in-place",
+      "key": "scene-talk.follow-thank.proposal-ask-i-needed-that-thank-you-for-saying-it",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "I needed that. Thank you for saying it in {place}.",
+      "text": "I needed that. Thank you for saying it.",
       "uses": [
         {
           "subject": "scene",
@@ -100723,10 +100723,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.proposal-ask-thank-you-that-s-what-i-ll-hold-on-to-in-place",
+      "key": "scene-talk.follow-thank.proposal-ask-thank-you-that-s-what-i-ll-hold-on-to",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. That's what I'll hold on to in {place}.",
+      "text": "Thank you. That's what I'll hold on to.",
       "uses": [
         {
           "subject": "scene",
@@ -100753,10 +100753,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.proposal-ask-you-promise-because-i-m-going-to-remember-you-said-it-in-place",
+      "key": "scene-talk.follow-press.proposal-ask-you-promise-because-i-m-going-to-remember-you-said-it",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "You promise? Because I'm going to remember you said it in {place}.",
+      "text": "You promise? Because I'm going to remember you said it.",
       "uses": [
         {
           "subject": "scene",
@@ -100783,10 +100783,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.proposal-ask-then-we-re-both-scared-and-both-saying-yes-in-place-that-s-a-good-start",
+      "key": "scene-talk.follow-comfort.proposal-ask-then-we-re-both-scared-and-both-saying-yes-that-s-a-good-start",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then we're both scared and both saying yes in {place}. That's a good start.",
+      "text": "Then we're both scared and both saying yes. That's a good start.",
       "uses": [
         {
           "subject": "scene",
@@ -100813,10 +100813,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-ask.proposal-ask-what-scares-you-most-i-d-like-to-know-what-i-m-promising-in-place",
+      "key": "scene-talk.follow-ask.proposal-ask-what-scares-you-most-i-d-like-to-know-what-i-m-promising",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "What scares you most? I'd like to know what I'm promising in {place}.",
+      "text": "What scares you most? I'd like to know what I'm promising.",
       "uses": [
         {
           "subject": "scene",
@@ -100934,10 +100934,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.proposal-ask-how-long-would-you-want-to-wait-before-picking-a-date-in-place",
+      "key": "scene-talk.reply-ask.proposal-ask-how-long-would-you-want-to-wait-before-picking-a-date",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "How long would you want to wait before picking a date in {place}?",
+      "text": "How long would you want to wait before picking a date?",
       "uses": [
         {
           "subject": "scene",
@@ -101025,10 +101025,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.proposal-ask-until-we-ve-had-a-few-ordinary-weeks-in-place-then-we-ll-know-what-kind-of-day-w",
+      "key": "scene-talk.follow-answer.proposal-ask-until-we-ve-had-a-few-ordinary-weeks-then-we-ll-know-what-kind-of-day-we-want",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Until we've had a few ordinary weeks in {place}. Then we'll know what kind of day we want.",
+      "text": "Until we've had a few ordinary weeks. Then we'll know what kind of day we want.",
       "uses": [
         {
           "subject": "scene",
@@ -101037,7 +101037,7 @@
           "role": "asker",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-ask.proposal-ask-how-long-would-you-want-to-wait-before-picking-a-date-in-place",
+          "after": "scene-talk.reply-ask.proposal-ask-how-long-would-you-want-to-wait-before-picking-a-date",
           "beat": "suggest"
         }
       ],
@@ -101147,10 +101147,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.proposal-ask-which-version-was-the-worst-i-want-to-hear-it-here-in-place",
+      "key": "scene-talk.reply-ask.proposal-ask-which-version-was-the-worst-i-want-to-hear-it",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Which version was the worst? I want to hear it, here in {place}.",
+      "text": "Which version was the worst? I want to hear it.",
       "uses": [
         {
           "subject": "scene",
@@ -101177,10 +101177,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.proposal-ask-i-practiced-too-saying-yes-i-m-glad-it-came-out-right-in-place",
+      "key": "scene-talk.reply-tell.proposal-ask-i-practiced-too-saying-yes-i-m-glad-it-came-out-right",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I practiced too, saying yes. I'm glad it came out right in {place}.",
+      "text": "I practiced too, saying yes. I'm glad it came out right.",
       "uses": [
         {
           "subject": "scene",
@@ -101207,10 +101207,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.proposal-ask-thank-you-for-telling-me-it-makes-the-ask-feel-even-bigger-in-place",
+      "key": "scene-talk.reply-thank.proposal-ask-thank-you-for-telling-me-it-makes-the-ask-feel-even-bigger",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. It makes the ask feel even bigger in {place}.",
+      "text": "Thank you for telling me. It makes the ask feel even bigger.",
       "uses": [
         {
           "subject": "scene",
@@ -101249,7 +101249,7 @@
           "role": "asker",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-ask.proposal-ask-which-version-was-the-worst-i-want-to-hear-it-here-in-place",
+          "after": "scene-talk.reply-ask.proposal-ask-which-version-was-the-worst-i-want-to-hear-it",
           "beat": "story"
         }
       ],
@@ -101267,10 +101267,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-ask.proposal-ask-did-you-what-did-your-yes-sound-like-practicing-it-in-place",
+      "key": "scene-talk.follow-ask.proposal-ask-did-you-what-did-your-yes-sound-like-practicing-it",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "Did you? What did your yes sound like, practicing it in {place}?",
+      "text": "Did you? What did your yes sound like, practicing it?",
       "uses": [
         {
           "subject": "scene",
@@ -101327,10 +101327,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-promise.proposal-ask-i-ll-tell-you-every-version-one-day-in-place-i-promise",
+      "key": "scene-talk.follow-promise.proposal-ask-i-ll-tell-you-every-version-one-day-i-promise",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "I'll tell you every version one day, in {place}. I promise.",
+      "text": "I'll tell you every version one day. I promise.",
       "uses": [
         {
           "subject": "scene",
@@ -101450,10 +101450,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.rescue-ask-what-should-i-leave-out-so-child-sleeps-better-in-place",
+      "key": "scene-talk.reply-ask.rescue-ask-what-should-i-leave-out-so-child-sleeps-better",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What should I leave out so {child} sleeps better in {place}?",
+      "text": "What should I leave out so {child} sleeps better?",
       "uses": [
         {
           "subject": "scene",
@@ -101481,10 +101481,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.rescue-ask-i-won-t-hide-it-from-child-hiding-it-would-be-worse-in-place",
+      "key": "scene-talk.reply-decline.rescue-ask-i-won-t-hide-it-from-child-hiding-it-would-be-worse",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I won't hide it from {child}. Hiding it would be worse in {place}.",
+      "text": "I won't hide it from {child}. Hiding it would be worse.",
       "uses": [
         {
           "subject": "scene",
@@ -101586,7 +101586,7 @@
           "role": "asker",
           "purpose": "rescue-ask",
           "key": "threat",
-          "after": "scene-talk.reply-ask.rescue-ask-what-should-i-leave-out-so-child-sleeps-better-in-place",
+          "after": "scene-talk.reply-ask.rescue-ask-what-should-i-leave-out-so-child-sleeps-better",
           "beat": "condition",
           "requiresFacts": ["child"]
         }
@@ -101636,10 +101636,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.rescue-ask-please-at-least-wait-until-i-m-in-the-room-in-place",
+      "key": "scene-talk.follow-press.rescue-ask-please-at-least-wait-until-i-m-in-the-room",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Please at least wait until I'm in the room in {place}.",
+      "text": "Please at least wait until I'm in the room.",
       "uses": [
         {
           "subject": "scene",
@@ -101727,10 +101727,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-comfort.rescue-ask-child-isn-t-choosing-between-us-there-s-room-for-both-of-us-in-place",
+      "key": "scene-talk.reply-comfort.rescue-ask-child-isn-t-choosing-between-us-there-s-room-for-both-of-us",
       "move": "reply-comfort",
       "kind": "spoken",
-      "text": "{child} isn't choosing between us. There's room for both of us in {place}.",
+      "text": "{child} isn't choosing between us. There's room for both of us.",
       "uses": [
         {
           "subject": "scene",
@@ -101758,10 +101758,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-comfort.rescue-ask-the-phone-will-ring-and-it-ll-just-be-the-phone-in-time-in-place",
+      "key": "scene-talk.reply-comfort.rescue-ask-the-phone-will-ring-and-it-ll-just-be-the-phone-in-time",
       "move": "reply-comfort",
       "kind": "spoken",
-      "text": "The phone will ring and it'll just be the phone, in time, in {place}.",
+      "text": "The phone will ring and it'll just be the phone, in time.",
       "uses": [
         {
           "subject": "scene",
@@ -101819,10 +101819,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.rescue-ask-when-it-rings-in-place-i-ll-pick-up-so-you-don-t-have-to-for-a-while",
+      "key": "scene-talk.reply-promise.rescue-ask-when-it-rings-i-ll-pick-up-so-you-don-t-have-to-for-a-while",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "When it rings in {place}, I'll pick up so you don't have to, for a while.",
+      "text": "When it rings, I'll pick up so you don't have to, for a while.",
       "uses": [
         {
           "subject": "scene",
@@ -101849,10 +101849,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.rescue-ask-i-was-shaking-for-an-hour-after-too-it-passes-a-little-each-day-in-place",
+      "key": "scene-talk.reply-tell.rescue-ask-i-was-shaking-for-an-hour-after-too-it-passes-a-little-each-day",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I was shaking for an hour after, too. It passes a little each day in {place}.",
+      "text": "I was shaking for an hour after, too. It passes a little each day.",
       "uses": [
         {
           "subject": "scene",
@@ -101941,10 +101941,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.rescue-ask-thank-you-that-s-what-i-needed-to-hear-in-place",
+      "key": "scene-talk.follow-thank.rescue-ask-thank-you-that-s-what-i-needed-to-hear",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. That's what I needed to hear in {place}.",
+      "text": "Thank you. That's what I needed to hear.",
       "uses": [
         {
           "subject": "scene",
@@ -101971,10 +101971,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.rescue-ask-thank-you-that-means-more-than-you-know-in-place",
+      "key": "scene-talk.follow-thank.rescue-ask-thank-you-that-means-more-than-you-know",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. That means more than you know, in {place}.",
+      "text": "Thank you. That means more than you know.",
       "uses": [
         {
           "subject": "scene",
@@ -102031,10 +102031,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.rescue-ask-then-i-m-not-the-only-one-in-place-that-helps-more-than-i-can-say",
+      "key": "scene-talk.follow-comfort.rescue-ask-then-i-m-not-the-only-one-that-helps-more-than-i-can-say",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then I'm not the only one in {place}. That helps more than I can say.",
+      "text": "Then I'm not the only one. That helps more than I can say.",
       "uses": [
         {
           "subject": "scene",
@@ -102061,10 +102061,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-ask.rescue-ask-how-long-did-yours-last-i-d-like-to-know-what-to-expect-in-place",
+      "key": "scene-talk.follow-ask.rescue-ask-how-long-did-yours-last-i-d-like-to-know-what-to-expect",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "How long did yours last? I'd like to know what to expect in {place}.",
+      "text": "How long did yours last? I'd like to know what to expect.",
       "uses": [
         {
           "subject": "scene",
@@ -102214,10 +102214,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.rescue-ask-i-d-rather-it-wasn-t-a-sit-down-child-will-say-more-on-a-walk-in-place",
+      "key": "scene-talk.reply-decline.rescue-ask-i-d-rather-it-wasn-t-a-sit-down-child-will-say-more-on-a-walk",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather it wasn't a sit-down. {child} will say more on a walk in {place}.",
+      "text": "I'd rather it wasn't a sit-down. {child} will say more on a walk.",
       "uses": [
         {
           "subject": "scene",
@@ -102276,10 +102276,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.rescue-ask-whatever-child-wants-to-say-first-even-if-it-s-nothing-we-ll-wait-in-place",
+      "key": "scene-talk.follow-answer.rescue-ask-whatever-child-wants-to-say-first-even-if-it-s-nothing-we-ll-wait",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Whatever {child} wants to say first. Even if it's nothing. We'll wait in {place}.",
+      "text": "Whatever {child} wants to say first. Even if it's nothing. We'll wait.",
       "uses": [
         {
           "subject": "scene",
@@ -102398,10 +102398,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.rescue-ask-how-long-were-you-standing-out-there-in-place",
+      "key": "scene-talk.reply-ask.rescue-ask-how-long-were-you-standing-out-there",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "How long were you standing out there, in {place}?",
+      "text": "How long were you standing out there?",
       "uses": [
         {
           "subject": "scene",
@@ -102458,10 +102458,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.rescue-ask-thank-you-for-telling-me-i-didn-t-know-you-waited-like-that-in-place",
+      "key": "scene-talk.reply-thank.rescue-ask-thank-you-for-telling-me-i-didn-t-know-you-waited-like-that",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. I didn't know you waited like that in {place}.",
+      "text": "Thank you for telling me. I didn't know you waited like that.",
       "uses": [
         {
           "subject": "scene",
@@ -102500,7 +102500,7 @@
           "role": "asker",
           "purpose": "rescue-ask",
           "key": "threat",
-          "after": "scene-talk.reply-ask.rescue-ask-how-long-were-you-standing-out-there-in-place",
+          "after": "scene-talk.reply-ask.rescue-ask-how-long-were-you-standing-out-there",
           "beat": "story",
           "requiresFacts": ["child"]
         }
@@ -102519,10 +102519,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-ask.rescue-ask-did-you-how-far-did-you-get-before-you-lost-count-in-place",
+      "key": "scene-talk.follow-ask.rescue-ask-did-you-how-far-did-you-get-before-you-lost-count",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "Did you? How far did you get before you lost count in {place}?",
+      "text": "Did you? How far did you get before you lost count?",
       "uses": [
         {
           "subject": "scene",
@@ -102549,10 +102549,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.rescue-ask-then-we-both-stood-in-the-dark-for-each-other-in-place-that-s-something",
+      "key": "scene-talk.follow-comfort.rescue-ask-then-we-both-stood-in-the-dark-for-each-other-that-s-something",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then we both stood in the dark for each other in {place}. That's something.",
+      "text": "Then we both stood in the dark for each other. That's something.",
       "uses": [
         {
           "subject": "scene",
@@ -102579,10 +102579,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-promise.rescue-ask-i-ll-never-wait-like-that-alone-again-in-place-i-promise",
+      "key": "scene-talk.follow-promise.rescue-ask-i-ll-never-wait-like-that-alone-again-i-promise",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "I'll never wait like that alone again, in {place}. I promise.",
+      "text": "I'll never wait like that alone again. I promise.",
       "uses": [
         {
           "subject": "scene",
@@ -102609,10 +102609,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-answer.homecoming-that-you-d-have-stopped-waiting-i-m-still-a-little-afraid-of-it-here-in-place",
+      "key": "scene-talk.reply-answer.homecoming-that-you-d-have-stopped-waiting-i-m-still-a-little-afraid-of-it",
       "move": "reply-answer",
       "kind": "spoken",
-      "text": "That you'd have stopped waiting. I'm still a little afraid of it, here in {place}.",
+      "text": "That you'd have stopped waiting. I'm still a little afraid of it.",
       "uses": [
         {
           "subject": "scene",
@@ -102636,10 +102636,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-answer.homecoming-i-didn-t-know-how-to-say-it-i-m-saying-it-now-in-place",
+      "key": "scene-talk.reply-answer.homecoming-i-didn-t-know-how-to-say-it-i-m-saying-it-now",
       "move": "reply-answer",
       "kind": "spoken",
-      "text": "I didn't know how to say it. I'm saying it now, in {place}.",
+      "text": "I didn't know how to say it. I'm saying it now.",
       "uses": [
         {
           "subject": "scene",
@@ -102663,10 +102663,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-accept.homecoming-i-ll-hold-you-to-that-take-the-time-you-need-in-place",
+      "key": "scene-talk.reply-accept.homecoming-i-ll-hold-you-to-that-take-the-time-you-need",
       "move": "reply-accept",
       "kind": "spoken",
-      "text": "I'll hold you to that. Take the time you need in {place}.",
+      "text": "I'll hold you to that. Take the time you need.",
       "uses": [
         {
           "subject": "scene",
@@ -102675,7 +102675,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.follow-promise.homecoming-i-ll-tell-you-more-about-it-when-you-want-it-a-little-at-a-time-here-in-place",
+          "after": "scene-talk.follow-promise.homecoming-i-ll-tell-you-more-about-it-when-you-want-it-a-little-at-a-time",
           "beat": "story"
         }
       ],
@@ -102690,10 +102690,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-that-works-for-me-we-ll-go-that-way-a-day-at-a-time-here-in-place",
+      "key": "scene-talk.reply-agree.homecoming-that-works-for-me-we-ll-go-that-way-a-day-at-a-time",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "That works for me. We'll go that way, a day at a time, here in {place}.",
+      "text": "That works for me. We'll go that way, a day at a time.",
       "uses": [
         {
           "subject": "scene",
@@ -102754,10 +102754,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back-in-place",
+      "key": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me that. I'm glad I asked, and glad you're back in {place}.",
+      "text": "Thank you for telling me that. I'm glad I asked, and glad you're back.",
       "uses": [
         {
           "subject": "scene",
@@ -102811,10 +102811,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-answer.move-in-ask-half-empty-i-cleared-it-myself-so-you-d-see-i-meant-it-here-in-place",
+      "key": "scene-talk.reply-answer.move-in-ask-half-empty-i-cleared-it-myself-so-you-d-see-i-meant-it",
       "move": "reply-answer",
       "kind": "spoken",
-      "text": "Half empty. I cleared it myself, so you'd see I meant it, here in {place}.",
+      "text": "Half empty. I cleared it myself, so you'd see I meant it.",
       "uses": [
         {
           "subject": "scene",
@@ -102838,10 +102838,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-answer.move-in-ask-a-few-weeks-ago-on-the-drive-past-your-block-in-place-i-nearly-turned-around",
+      "key": "scene-talk.reply-answer.move-in-ask-a-few-weeks-ago-on-the-drive-past-your-block-i-nearly-turned-around",
       "move": "reply-answer",
       "kind": "spoken",
-      "text": "A few weeks ago, on the drive past your block in {place}. I nearly turned around.",
+      "text": "A few weeks ago, on the drive past your block. I nearly turned around.",
       "uses": [
         {
           "subject": "scene",
@@ -102850,7 +102850,7 @@
           "role": "asked",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.follow-ask.move-in-ask-did-you-when-was-that-then-in-place",
+          "after": "scene-talk.follow-ask.move-in-ask-did-you-when-was-that-then",
           "beat": "story"
         }
       ],
@@ -102865,10 +102865,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-accept.move-in-ask-alright-unpacked-first-i-ll-hold-you-to-the-rest-here-in-place",
+      "key": "scene-talk.reply-accept.move-in-ask-alright-unpacked-first-i-ll-hold-you-to-the-rest",
       "move": "reply-accept",
       "kind": "spoken",
-      "text": "Alright, unpacked first. I'll hold you to the rest, here in {place}.",
+      "text": "Alright, unpacked first. I'll hold you to the rest.",
       "uses": [
         {
           "subject": "scene",
@@ -102877,7 +102877,7 @@
           "role": "asked",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.follow-promise.move-in-ask-i-ll-tell-you-more-when-i-m-unpacked-in-place-i-promise",
+          "after": "scene-talk.follow-promise.move-in-ask-i-ll-tell-you-more-when-i-m-unpacked-i-promise",
           "beat": "story"
         }
       ],
@@ -102904,7 +102904,7 @@
           "role": "asked",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.follow-answer.move-in-ask-that-we-both-still-like-it-and-still-like-each-other-when-the-month-is-up-in-pla",
+          "after": "scene-talk.follow-answer.move-in-ask-that-we-both-still-like-it-and-still-like-each-other-when-the-month-is-up",
           "beat": "suggest"
         },
         {
@@ -102929,10 +102929,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-agree.move-in-ask-thank-you-for-telling-me-how-you-got-to-my-door-in-place-i-m-glad-i-asked",
+      "key": "scene-talk.reply-agree.move-in-ask-thank-you-for-telling-me-how-you-got-to-my-door-i-m-glad-i-asked",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me how you got to my door in {place}. I'm glad I asked.",
+      "text": "Thank you for telling me how you got to my door. I'm glad I asked.",
       "uses": [
         {
           "subject": "scene",
@@ -102941,7 +102941,7 @@
           "role": "asked",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.follow-answer.move-in-ask-i-wasn-t-sure-it-d-be-welcome-i-m-still-not-sure-i-m-just-here-in-place",
+          "after": "scene-talk.follow-answer.move-in-ask-i-wasn-t-sure-it-d-be-welcome-i-m-still-not-sure-i-m-just",
           "beat": "story"
         },
         {
@@ -102951,7 +102951,7 @@
           "role": "asked",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.follow-answer.move-in-ask-i-was-waiting-for-a-day-i-d-stop-second-guessing-it-it-never-came-so-here-i-am-i",
+          "after": "scene-talk.follow-answer.move-in-ask-i-was-waiting-for-a-day-i-d-stop-second-guessing-it-it-never-came-so-here-i-am",
           "beat": "story"
         }
       ],
@@ -102966,10 +102966,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-answer.care-visit-as-long-as-i-could-stand-it-longer-than-i-should-have-in-place",
+      "key": "scene-talk.reply-answer.care-visit-as-long-as-i-could-stand-it-longer-than-i-should-have",
       "move": "reply-answer",
       "kind": "spoken",
-      "text": "As long as I could stand it. Longer than I should have, in {place}.",
+      "text": "As long as I could stand it. Longer than I should have.",
       "uses": [
         {
           "subject": "scene",
@@ -102978,7 +102978,7 @@
           "role": "asked",
           "purpose": "care-visit",
           "key": "routine",
-          "after": "scene-talk.follow-ask.care-visit-how-long-would-you-have-kept-it-quiet-in-place-do-you-think",
+          "after": "scene-talk.follow-ask.care-visit-how-long-would-you-have-kept-it-quiet-do-you-think",
           "beat": "worry"
         }
       ],
@@ -102993,10 +102993,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-answer.care-visit-only-because-i-ve-had-practice-hiding-it-in-place-it-isn-t-as-easy-as-it-looks",
+      "key": "scene-talk.reply-answer.care-visit-only-because-i-ve-had-practice-hiding-it-it-isn-t-as-easy-as-it-looks",
       "move": "reply-answer",
       "kind": "spoken",
-      "text": "Only because I've had practice hiding it in {place}. It isn't as easy as it looks.",
+      "text": "Only because I've had practice hiding it. It isn't as easy as it looks.",
       "uses": [
         {
           "subject": "scene",
@@ -103005,7 +103005,7 @@
           "role": "asked",
           "purpose": "care-visit",
           "key": "routine",
-          "after": "scene-talk.follow-ask.care-visit-would-you-you-always-seem-so-sure-of-yourself-in-place",
+          "after": "scene-talk.follow-ask.care-visit-would-you-you-always-seem-so-sure-of-yourself",
           "beat": "story"
         }
       ],
@@ -103032,7 +103032,7 @@
           "role": "asked",
           "purpose": "care-visit",
           "key": "routine",
-          "after": "scene-talk.follow-promise.care-visit-i-ll-tell-you-the-rest-when-i-can-i-promise-here-in-place",
+          "after": "scene-talk.follow-promise.care-visit-i-ll-tell-you-the-rest-when-i-can-i-promise",
           "beat": "story"
         }
       ],
@@ -103069,7 +103069,7 @@
           "role": "asked",
           "purpose": "care-visit",
           "key": "routine",
-          "after": "scene-talk.follow-answer.care-visit-that-i-m-being-taken-care-of-and-that-nobody-has-to-do-anything-today-in-place",
+          "after": "scene-talk.follow-answer.care-visit-that-i-m-being-taken-care-of-and-that-nobody-has-to-do-anything-today",
           "beat": "suggest"
         }
       ],
@@ -103084,10 +103084,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-that-i-m-glad-i-asked-and-i-m-here-in-place",
+      "key": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-that-i-m-glad-i-asked-and-i-m",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me that. I'm glad I asked, and I'm here in {place}.",
+      "text": "Thank you for telling me that. I'm glad I asked, and I'm.",
       "uses": [
         {
           "subject": "scene",
@@ -103133,7 +103133,7 @@
           "role": "asked",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.follow-ask.friend-ask-what-do-you-rehearse-i-want-to-know-what-i-m-up-against-in-place",
+          "after": "scene-talk.follow-ask.friend-ask-what-do-you-rehearse-i-want-to-know-what-i-m-up-against",
           "beat": "worry"
         }
       ],
@@ -103160,7 +103160,7 @@
           "role": "asked",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.follow-ask.friend-ask-is-that-so-who-was-the-last-person-you-did-this-with-in-place",
+          "after": "scene-talk.follow-ask.friend-ask-is-that-so-who-was-the-last-person-you-did-this-with",
           "beat": "story"
         }
       ],
@@ -103175,10 +103175,10 @@
       "elements": ["friendship-began-on-the-job"]
     },
     {
-      "key": "scene-talk.reply-accept.friend-ask-i-ll-hold-you-to-that-the-meal-is-on-me-in-place",
+      "key": "scene-talk.reply-accept.friend-ask-i-ll-hold-you-to-that-the-meal-is-on-me",
       "move": "reply-accept",
       "kind": "spoken",
-      "text": "I'll hold you to that. The meal is on me in {place}.",
+      "text": "I'll hold you to that. The meal is on me.",
       "uses": [
         {
           "subject": "scene",
@@ -103187,7 +103187,7 @@
           "role": "asked",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.follow-promise.friend-ask-i-ll-tell-you-the-rest-of-it-over-the-meal-in-place",
+          "after": "scene-talk.follow-promise.friend-ask-i-ll-tell-you-the-rest-of-it-over-the-meal",
           "beat": "story"
         }
       ],
@@ -103214,7 +103214,7 @@
           "role": "asked",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.follow-promise.friend-ask-i-ll-ask-you-again-when-it-s-easier-in-place-thank-you-for-being-easy-about-it",
+          "after": "scene-talk.follow-promise.friend-ask-i-ll-ask-you-again-when-it-s-easier-thank-you-for-being-easy-about-it",
           "beat": "reason"
         }
       ],
@@ -103229,10 +103229,10 @@
       "elements": ["friendship-began-on-the-job"]
     },
     {
-      "key": "scene-talk.reply-agree.friend-ask-that-works-for-me-we-ll-keep-it-easy-and-unhurried-in-place",
+      "key": "scene-talk.reply-agree.friend-ask-that-works-for-me-we-ll-keep-it-easy-and-unhurried",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "That works for me. We'll keep it easy and unhurried in {place}.",
+      "text": "That works for me. We'll keep it easy and unhurried.",
       "uses": [
         {
           "subject": "scene",
@@ -103256,10 +103256,10 @@
       "elements": ["friendship-began-on-the-job"]
     },
     {
-      "key": "scene-talk.reply-agree.friend-ask-thank-you-for-telling-me-that-it-helps-me-know-who-you-are-in-place",
+      "key": "scene-talk.reply-agree.friend-ask-thank-you-for-telling-me-that-it-helps-me-know-who-you-are",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me that. It helps me know who you are in {place}.",
+      "text": "Thank you for telling me that. It helps me know who you are.",
       "uses": [
         {
           "subject": "scene",
@@ -103268,7 +103268,7 @@
           "role": "asked",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.follow-answer.friend-ask-louder-mostly-and-longer-nobody-left-early-now-i-keep-checking-the-time-in-place",
+          "after": "scene-talk.follow-answer.friend-ask-louder-mostly-and-longer-nobody-left-early-now-i-keep-checking-the-time",
           "beat": "story"
         }
       ],
@@ -103283,10 +103283,10 @@
       "elements": ["friendship-began-on-the-job"]
     },
     {
-      "key": "scene-talk.reply-answer.proposal-ask-getting-it-wrong-in-front-of-child-in-place-where-everyone-watches",
+      "key": "scene-talk.reply-answer.proposal-ask-getting-it-wrong-in-front-of-child-where-everyone-watches",
       "move": "reply-answer",
       "kind": "spoken",
-      "text": "Getting it wrong in front of {child}, in {place}, where everyone watches.",
+      "text": "Getting it wrong in front of {child}, where everyone watches.",
       "uses": [
         {
           "subject": "scene",
@@ -103295,7 +103295,7 @@
           "role": "asked",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.follow-ask.proposal-ask-what-scares-you-most-i-d-like-to-know-what-i-m-promising-in-place",
+          "after": "scene-talk.follow-ask.proposal-ask-what-scares-you-most-i-d-like-to-know-what-i-m-promising",
           "beat": "worry",
           "requiresFacts": ["child"]
         }
@@ -103323,7 +103323,7 @@
           "role": "asked",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.follow-ask.proposal-ask-did-you-what-did-your-yes-sound-like-practicing-it-in-place",
+          "after": "scene-talk.follow-ask.proposal-ask-did-you-what-did-your-yes-sound-like-practicing-it",
           "beat": "story"
         }
       ],
@@ -103338,10 +103338,10 @@
       "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
     },
     {
-      "key": "scene-talk.reply-accept.proposal-ask-every-version-then-i-m-keeping-count-in-place",
+      "key": "scene-talk.reply-accept.proposal-ask-every-version-then-i-m-keeping-count",
       "move": "reply-accept",
       "kind": "spoken",
-      "text": "Every version, then. I'm keeping count in {place}.",
+      "text": "Every version, then. I'm keeping count.",
       "uses": [
         {
           "subject": "scene",
@@ -103350,7 +103350,7 @@
           "role": "asked",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.follow-promise.proposal-ask-i-ll-tell-you-every-version-one-day-in-place-i-promise",
+          "after": "scene-talk.follow-promise.proposal-ask-i-ll-tell-you-every-version-one-day-i-promise",
           "beat": "story"
         }
       ],
@@ -103377,7 +103377,7 @@
           "role": "asked",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.follow-answer.proposal-ask-until-we-ve-had-a-few-ordinary-weeks-in-place-then-we-ll-know-what-kind-of-day-w",
+          "after": "scene-talk.follow-answer.proposal-ask-until-we-ve-had-a-few-ordinary-weeks-then-we-ll-know-what-kind-of-day-we-want",
           "beat": "suggest"
         }
       ],
@@ -103392,10 +103392,10 @@
       "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
     },
     {
-      "key": "scene-talk.reply-agree.proposal-ask-thank-you-for-telling-me-how-you-got-here-i-m-glad-i-asked-in-place",
+      "key": "scene-talk.reply-agree.proposal-ask-thank-you-for-telling-me-how-you-got-here-i-m-glad-i-asked",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me how you got here. I'm glad I asked, in {place}.",
+      "text": "Thank you for telling me how you got here. I'm glad I asked.",
       "uses": [
         {
           "subject": "scene",
@@ -103419,10 +103419,10 @@
       "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
     },
     {
-      "key": "scene-talk.reply-answer.rescue-ask-about-a-week-of-waking-at-every-sound-in-place-then-a-little-less-each-night",
+      "key": "scene-talk.reply-answer.rescue-ask-about-a-week-of-waking-at-every-sound-then-a-little-less-each-night",
       "move": "reply-answer",
       "kind": "spoken",
-      "text": "About a week of waking at every sound in {place}. Then a little less each night.",
+      "text": "About a week of waking at every sound. Then a little less each night.",
       "uses": [
         {
           "subject": "scene",
@@ -103431,7 +103431,7 @@
           "role": "asked",
           "purpose": "rescue-ask",
           "key": "threat",
-          "after": "scene-talk.follow-ask.rescue-ask-how-long-did-yours-last-i-d-like-to-know-what-to-expect-in-place",
+          "after": "scene-talk.follow-ask.rescue-ask-how-long-did-yours-last-i-d-like-to-know-what-to-expect",
           "beat": "worry"
         }
       ],
@@ -103458,7 +103458,7 @@
           "role": "asked",
           "purpose": "rescue-ask",
           "key": "threat",
-          "after": "scene-talk.follow-ask.rescue-ask-did-you-how-far-did-you-get-before-you-lost-count-in-place",
+          "after": "scene-talk.follow-ask.rescue-ask-did-you-how-far-did-you-get-before-you-lost-count",
           "beat": "story"
         }
       ],
@@ -103485,7 +103485,7 @@
           "role": "asked",
           "purpose": "rescue-ask",
           "key": "threat",
-          "after": "scene-talk.follow-promise.rescue-ask-i-ll-never-wait-like-that-alone-again-in-place-i-promise",
+          "after": "scene-talk.follow-promise.rescue-ask-i-ll-never-wait-like-that-alone-again-i-promise",
           "beat": "story"
         }
       ],
@@ -103512,7 +103512,7 @@
           "role": "asked",
           "purpose": "rescue-ask",
           "key": "threat",
-          "after": "scene-talk.follow-answer.rescue-ask-whatever-child-wants-to-say-first-even-if-it-s-nothing-we-ll-wait-in-place",
+          "after": "scene-talk.follow-answer.rescue-ask-whatever-child-wants-to-say-first-even-if-it-s-nothing-we-ll-wait",
           "beat": "suggest"
         }
       ],
@@ -103527,10 +103527,10 @@
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
     },
     {
-      "key": "scene-talk.reply-agree.rescue-ask-thank-you-for-telling-me-what-that-night-was-like-in-place-i-m-glad-i-asked",
+      "key": "scene-talk.reply-agree.rescue-ask-thank-you-for-telling-me-what-that-night-was-like-i-m-glad-i-asked",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me what that night was like in {place}. I'm glad I asked.",
+      "text": "Thank you for telling me what that night was like. I'm glad I asked.",
       "uses": [
         {
           "subject": "scene",
@@ -103635,10 +103635,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-disagree.move-in-ask-you-say-that-but-i-asked-because-it-matters-i-don-t-want-it-to-slide-in-place",
+      "key": "scene-talk.reply-disagree.move-in-ask-you-say-that-but-i-asked-because-it-matters-i-don-t-want-it-to-slide",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "You say that, but I asked because it matters. I don't want it to slide in {place}.",
+      "text": "You say that, but I asked because it matters. I don't want it to slide.",
       "uses": [
         {
           "subject": "scene",
@@ -103662,10 +103662,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-accept.move-in-ask-i-understand-it-ll-keep-until-you-re-ready-in-place",
+      "key": "scene-talk.reply-accept.move-in-ask-i-understand-it-ll-keep-until-you-re-ready",
       "move": "reply-accept",
       "kind": "spoken",
-      "text": "I understand. It'll keep until you're ready in {place}.",
+      "text": "I understand. It'll keep until you're ready.",
       "uses": [
         {
           "subject": "scene",
@@ -103692,7 +103692,7 @@
       "key": "scene-talk.follow-answer.move-in-ask-money-mostly-and-a-little-fear-i-don-t-want-to-move-in-before-i-can-afford-to-do",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Money, mostly, and a little fear. I don't want to move in before I can afford to do it right in {place}.",
+      "text": "Money, mostly, and a little fear. I don't want to move in before I can afford to do it right.",
       "uses": [
         {
           "subject": "scene",
@@ -103716,10 +103716,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-confront.move-in-ask-i-know-it-matters-that-s-why-i-can-t-answer-it-tonight-in-place",
+      "key": "scene-talk.follow-confront.move-in-ask-i-know-it-matters-that-s-why-i-can-t-answer-it-tonight",
       "move": "follow-confront",
       "kind": "spoken",
-      "text": "I know it matters. That's why I can't answer it tonight in {place}.",
+      "text": "I know it matters. That's why I can't answer it tonight.",
       "uses": [
         {
           "subject": "scene",
@@ -103743,10 +103743,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-promise.move-in-ask-thank-you-for-being-easy-about-it-i-ll-tell-you-the-moment-it-changes-in-place",
+      "key": "scene-talk.follow-promise.move-in-ask-thank-you-for-being-easy-about-it-i-ll-tell-you-the-moment-it-changes",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "Thank you for being easy about it. I'll tell you the moment it changes in {place}.",
+      "text": "Thank you for being easy about it. I'll tell you the moment it changes.",
       "uses": [
         {
           "subject": "scene",
@@ -103770,10 +103770,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-agree.move-in-ask-weekends-for-a-month-works-i-ll-clear-a-drawer-in-place",
+      "key": "scene-talk.reply-agree.move-in-ask-weekends-for-a-month-works-i-ll-clear-a-drawer",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Weekends for a month works. I'll clear a drawer in {place}.",
+      "text": "Weekends for a month works. I'll clear a drawer.",
       "uses": [
         {
           "subject": "scene",
@@ -103797,10 +103797,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-bargain.move-in-ask-weekends-and-a-key-so-you-can-come-early-in-place",
+      "key": "scene-talk.reply-bargain.move-in-ask-weekends-and-a-key-so-you-can-come-early",
       "move": "reply-bargain",
       "kind": "spoken",
-      "text": "Weekends, and a key so you can come early in {place}.",
+      "text": "Weekends, and a key so you can come early.",
       "uses": [
         {
           "subject": "scene",
@@ -103824,10 +103824,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.reply-decline.move-in-ask-i-d-rather-not-start-a-trial-it-feels-like-a-lease-in-place",
+      "key": "scene-talk.reply-decline.move-in-ask-i-d-rather-not-start-a-trial-it-feels-like-a-lease",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather not start a trial. It feels like a lease in {place}.",
+      "text": "I'd rather not start a trial. It feels like a lease.",
       "uses": [
         {
           "subject": "scene",
@@ -103851,10 +103851,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-thank.move-in-ask-good-thank-you-that-feels-like-something-i-can-say-yes-to-in-place",
+      "key": "scene-talk.follow-thank.move-in-ask-good-thank-you-that-feels-like-something-i-can-say-yes-to",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. That feels like something I can say yes to in {place}.",
+      "text": "Good. Thank you. That feels like something I can say yes to.",
       "uses": [
         {
           "subject": "scene",
@@ -103878,10 +103878,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-accept.move-in-ask-a-key-s-fair-i-ll-hold-it-and-use-it-carefully-in-place",
+      "key": "scene-talk.follow-accept.move-in-ask-a-key-s-fair-i-ll-hold-it-and-use-it-carefully",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "A key's fair. I'll hold it and use it carefully in {place}.",
+      "text": "A key's fair. I'll hold it and use it carefully.",
       "uses": [
         {
           "subject": "scene",
@@ -103890,7 +103890,7 @@
           "role": "asker",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-bargain.move-in-ask-weekends-and-a-key-so-you-can-come-early-in-place",
+          "after": "scene-talk.reply-bargain.move-in-ask-weekends-and-a-key-so-you-can-come-early",
           "beat": "counter"
         }
       ],
@@ -103905,10 +103905,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-accept.move-in-ask-alright-no-trial-then-i-ll-leave-it-and-let-you-ask-me-in-place",
+      "key": "scene-talk.follow-accept.move-in-ask-alright-no-trial-then-i-ll-leave-it-and-let-you-ask-me",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. No trial, then. I'll leave it and let you ask me in {place}.",
+      "text": "Alright. No trial, then. I'll leave it and let you ask me.",
       "uses": [
         {
           "subject": "scene",
@@ -104014,10 +104014,10 @@
       "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
     },
     {
-      "key": "scene-talk.reply-ask.proposal-ask-what-would-you-need-to-see-before-you-re-sure-in-place",
+      "key": "scene-talk.reply-ask.proposal-ask-what-would-you-need-to-see-before-you-re-sure",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What would you need to see before you're sure, in {place}?",
+      "text": "What would you need to see before you're sure?",
       "uses": [
         {
           "subject": "scene",
@@ -104069,10 +104069,10 @@
       "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
     },
     {
-      "key": "scene-talk.reply-accept.proposal-ask-i-understand-it-ll-keep-and-so-will-i-in-place",
+      "key": "scene-talk.reply-accept.proposal-ask-i-understand-it-ll-keep-and-so-will-i",
       "move": "reply-accept",
       "kind": "spoken",
-      "text": "I understand. It'll keep, and so will I, in {place}.",
+      "text": "I understand. It'll keep, and so will I.",
       "uses": [
         {
           "subject": "scene",
@@ -104108,7 +104108,7 @@
           "role": "asker",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-ask.proposal-ask-what-would-you-need-to-see-before-you-re-sure-in-place",
+          "after": "scene-talk.reply-ask.proposal-ask-what-would-you-need-to-see-before-you-re-sure",
           "beat": "reason",
           "requiresFacts": ["child"]
         }
@@ -104179,10 +104179,10 @@
       "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
     },
     {
-      "key": "scene-talk.reply-agree.proposal-ask-the-end-of-the-school-year-works-i-ll-hold-it-for-you-in-place",
+      "key": "scene-talk.reply-agree.proposal-ask-the-end-of-the-school-year-works-i-ll-hold-it-for-you",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "The end of the school year works. I'll hold it for you in {place}.",
+      "text": "The end of the school year works. I'll hold it for you.",
       "uses": [
         {
           "subject": "scene",
@@ -104206,10 +104206,10 @@
       "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
     },
     {
-      "key": "scene-talk.reply-bargain.proposal-ask-the-end-of-the-year-and-no-hints-before-then-in-place",
+      "key": "scene-talk.reply-bargain.proposal-ask-the-end-of-the-year-and-no-hints-before-then",
       "move": "reply-bargain",
       "kind": "spoken",
-      "text": "The end of the year, and no hints before then in {place}.",
+      "text": "The end of the year, and no hints before then.",
       "uses": [
         {
           "subject": "scene",
@@ -104233,10 +104233,10 @@
       "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
     },
     {
-      "key": "scene-talk.reply-decline.proposal-ask-i-d-rather-you-didn-t-ask-again-in-place-let-me-come-to-you-when-i-m-ready",
+      "key": "scene-talk.reply-decline.proposal-ask-i-d-rather-you-didn-t-ask-again-let-me-come-to-you-when-i-m-ready",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather you didn't ask again in {place}. Let me come to you when I'm ready.",
+      "text": "I'd rather you didn't ask again. Let me come to you when I'm ready.",
       "uses": [
         {
           "subject": "scene",
@@ -104288,10 +104288,10 @@
       "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
     },
     {
-      "key": "scene-talk.follow-accept.proposal-ask-no-hints-i-ll-keep-my-mouth-shut-until-the-school-year-ends-in-place",
+      "key": "scene-talk.follow-accept.proposal-ask-no-hints-i-ll-keep-my-mouth-shut-until-the-school-year-ends",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "No hints. I'll keep my mouth shut until the school year ends in {place}.",
+      "text": "No hints. I'll keep my mouth shut until the school year ends.",
       "uses": [
         {
           "subject": "scene",
@@ -104300,7 +104300,7 @@
           "role": "asker",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-bargain.proposal-ask-the-end-of-the-year-and-no-hints-before-then-in-place",
+          "after": "scene-talk.reply-bargain.proposal-ask-the-end-of-the-year-and-no-hints-before-then",
           "beat": "counter"
         }
       ],
@@ -104315,10 +104315,10 @@
       "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
     },
     {
-      "key": "scene-talk.follow-accept.proposal-ask-alright-i-ll-wait-for-you-to-bring-it-up-i-won-t-ask-first-in-place",
+      "key": "scene-talk.follow-accept.proposal-ask-alright-i-ll-wait-for-you-to-bring-it-up-i-won-t-ask-first",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. I'll wait for you to bring it up. I won't ask first in {place}.",
+      "text": "Alright. I'll wait for you to bring it up. I won't ask first.",
       "uses": [
         {
           "subject": "scene",
@@ -104425,10 +104425,10 @@
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
     },
     {
-      "key": "scene-talk.reply-ask.rescue-ask-why-does-it-have-to-be-me-and-not-you-in-place",
+      "key": "scene-talk.reply-ask.rescue-ask-why-does-it-have-to-be-me-and-not-you",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Why does it have to be me, and not you, in {place}?",
+      "text": "Why does it have to be me, and not you?",
       "uses": [
         {
           "subject": "scene",
@@ -104452,10 +104452,10 @@
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
     },
     {
-      "key": "scene-talk.reply-disagree.rescue-ask-i-can-t-if-i-tell-child-it-becomes-real-in-place-and-i-m-not-ready",
+      "key": "scene-talk.reply-disagree.rescue-ask-i-can-t-if-i-tell-child-it-becomes-real-and-i-m-not-ready",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "I can't. If I tell {child}, it becomes real in {place}, and I'm not ready.",
+      "text": "I can't. If I tell {child}, it becomes real, and I'm not ready.",
       "uses": [
         {
           "subject": "scene",
@@ -104480,10 +104480,10 @@
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
     },
     {
-      "key": "scene-talk.reply-accept.rescue-ask-i-understand-child-can-wait-a-day-and-you-can-take-it-in-place",
+      "key": "scene-talk.reply-accept.rescue-ask-i-understand-child-can-wait-a-day-and-you-can-take-it",
       "move": "reply-accept",
       "kind": "spoken",
-      "text": "I understand. {child} can wait a day, and you can take it in {place}.",
+      "text": "I understand. {child} can wait a day, and you can take it.",
       "uses": [
         {
           "subject": "scene",
@@ -104520,7 +104520,7 @@
           "role": "asker",
           "purpose": "rescue-ask",
           "key": "threat",
-          "after": "scene-talk.reply-ask.rescue-ask-why-does-it-have-to-be-me-and-not-you-in-place",
+          "after": "scene-talk.reply-ask.rescue-ask-why-does-it-have-to-be-me-and-not-you",
           "beat": "reason",
           "requiresFacts": ["child"]
         }
@@ -104592,10 +104592,10 @@
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
     },
     {
-      "key": "scene-talk.reply-agree.rescue-ask-alright-sit-with-child-and-i-ll-start-it-in-place",
+      "key": "scene-talk.reply-agree.rescue-ask-alright-sit-with-child-and-i-ll-start-it",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Alright. Sit with {child} and I'll start it, in {place}.",
+      "text": "Alright. Sit with {child} and I'll start it.",
       "uses": [
         {
           "subject": "scene",
@@ -104620,10 +104620,10 @@
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
     },
     {
-      "key": "scene-talk.reply-bargain.rescue-ask-sit-with-child-but-let-me-choose-the-words-in-place",
+      "key": "scene-talk.reply-bargain.rescue-ask-sit-with-child-but-let-me-choose-the-words",
       "move": "reply-bargain",
       "kind": "spoken",
-      "text": "Sit with {child}, but let me choose the words, in {place}.",
+      "text": "Sit with {child}, but let me choose the words.",
       "uses": [
         {
           "subject": "scene",
@@ -104648,10 +104648,10 @@
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
     },
     {
-      "key": "scene-talk.reply-decline.rescue-ask-i-d-rather-child-not-hear-it-from-me-at-all-in-place",
+      "key": "scene-talk.reply-decline.rescue-ask-i-d-rather-child-not-hear-it-from-me-at-all",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather {child} not hear it from me at all, in {place}.",
+      "text": "I'd rather {child} not hear it from me at all.",
       "uses": [
         {
           "subject": "scene",
@@ -104676,10 +104676,10 @@
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
     },
     {
-      "key": "scene-talk.follow-thank.rescue-ask-thank-you-that-s-all-i-needed-with-child-beside-me-in-place",
+      "key": "scene-talk.follow-thank.rescue-ask-thank-you-that-s-all-i-needed-with-child-beside-me",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. That's all I needed, with {child} beside me in {place}.",
+      "text": "Thank you. That's all I needed, with {child} beside me.",
       "uses": [
         {
           "subject": "scene",
@@ -104716,7 +104716,7 @@
           "role": "asker",
           "purpose": "rescue-ask",
           "key": "threat",
-          "after": "scene-talk.reply-bargain.rescue-ask-sit-with-child-but-let-me-choose-the-words-in-place",
+          "after": "scene-talk.reply-bargain.rescue-ask-sit-with-child-but-let-me-choose-the-words",
           "beat": "counter",
           "requiresFacts": ["child"]
         }
@@ -104760,10 +104760,10 @@
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
     },
     {
-      "key": "scene-talk.follow-press.rescue-ask-are-you-sure-child-might-need-to-see-your-face-in-place",
+      "key": "scene-talk.follow-press.rescue-ask-are-you-sure-child-might-need-to-see-your-face",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Are you sure? {child} might need to see your face in {place}.",
+      "text": "Are you sure? {child} might need to see your face.",
       "uses": [
         {
           "subject": "scene",
@@ -104871,10 +104871,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-disagree.care-visit-you-can-t-ask-me-to-carry-that-to-relative-it-isn-t-mine-to-say-in-place",
+      "key": "scene-talk.reply-disagree.care-visit-you-can-t-ask-me-to-carry-that-to-relative-it-isn-t-mine-to-say",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "You can't ask me to carry that to {relative}. It isn't mine to say in {place}.",
+      "text": "You can't ask me to carry that to {relative}. It isn't mine to say.",
       "uses": [
         {
           "subject": "scene",
@@ -104899,10 +104899,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-accept.care-visit-i-understand-it-isn-t-yours-to-carry-we-ll-find-another-way-in-place",
+      "key": "scene-talk.reply-accept.care-visit-i-understand-it-isn-t-yours-to-carry-we-ll-find-another-way",
       "move": "reply-accept",
       "kind": "spoken",
-      "text": "I understand. It isn't yours to carry. We'll find another way in {place}.",
+      "text": "I understand. It isn't yours to carry. We'll find another way.",
       "uses": [
         {
           "subject": "scene",
@@ -104954,10 +104954,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.follow-confront.care-visit-it-s-the-only-way-relative-will-ever-know-i-can-t-say-it-myself-in-place",
+      "key": "scene-talk.follow-confront.care-visit-it-s-the-only-way-relative-will-ever-know-i-can-t-say-it-myself",
       "move": "follow-confront",
       "kind": "spoken",
-      "text": "It's the only way {relative} will ever know. I can't say it myself in {place}.",
+      "text": "It's the only way {relative} will ever know. I can't say it myself.",
       "uses": [
         {
           "subject": "scene",
@@ -104982,10 +104982,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.follow-promise.care-visit-thank-you-i-ll-find-the-words-myself-in-place-i-just-needed-to-hear-you-weren-t",
+      "key": "scene-talk.follow-promise.care-visit-thank-you-i-ll-find-the-words-myself-i-just-needed-to-hear-you-weren-t-angry",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "Thank you. I'll find the words myself in {place}. I just needed to hear you weren't angry.",
+      "text": "Thank you. I'll find the words myself. I just needed to hear you weren't angry.",
       "uses": [
         {
           "subject": "scene",
@@ -105009,10 +105009,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-agree.care-visit-alright-write-it-and-i-ll-read-it-to-relative-in-place",
+      "key": "scene-talk.reply-agree.care-visit-alright-write-it-and-i-ll-read-it-to-relative",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Alright. Write it, and I'll read it to {relative} in {place}.",
+      "text": "Alright. Write it, and I'll read it to {relative}.",
       "uses": [
         {
           "subject": "scene",
@@ -105037,10 +105037,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-bargain.care-visit-i-ll-read-it-but-you-have-to-be-in-the-room-when-i-do-in-place",
+      "key": "scene-talk.reply-bargain.care-visit-i-ll-read-it-but-you-have-to-be-in-the-room-when-i-do",
       "move": "reply-bargain",
       "kind": "spoken",
-      "text": "I'll read it, but you have to be in the room when I do, in {place}.",
+      "text": "I'll read it, but you have to be in the room when I do.",
       "uses": [
         {
           "subject": "scene",
@@ -105064,10 +105064,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-decline.care-visit-i-d-rather-not-read-anything-out-for-relative-in-place",
+      "key": "scene-talk.reply-decline.care-visit-i-d-rather-not-read-anything-out-for-relative",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather not read anything out for {relative}, in {place}.",
+      "text": "I'd rather not read anything out for {relative}.",
       "uses": [
         {
           "subject": "scene",
@@ -105092,10 +105092,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.follow-thank.care-visit-thank-you-that-s-a-weight-off-i-ll-have-it-ready-by-the-weekend-in-place",
+      "key": "scene-talk.follow-thank.care-visit-thank-you-that-s-a-weight-off-i-ll-have-it-ready-by-the-weekend",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. That's a weight off. I'll have it ready by the weekend in {place}.",
+      "text": "Thank you. That's a weight off. I'll have it ready by the weekend.",
       "uses": [
         {
           "subject": "scene",
@@ -105119,10 +105119,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.follow-accept.care-visit-in-the-room-then-i-won-t-leave-while-relative-reads-it-with-you-in-place",
+      "key": "scene-talk.follow-accept.care-visit-in-the-room-then-i-won-t-leave-while-relative-reads-it-with-you",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "In the room, then. I won't leave while {relative} reads it with you in {place}.",
+      "text": "In the room, then. I won't leave while {relative} reads it with you.",
       "uses": [
         {
           "subject": "scene",
@@ -105131,7 +105131,7 @@
           "role": "asker",
           "purpose": "care-visit",
           "key": "routine",
-          "after": "scene-talk.reply-bargain.care-visit-i-ll-read-it-but-you-have-to-be-in-the-room-when-i-do-in-place",
+          "after": "scene-talk.reply-bargain.care-visit-i-ll-read-it-but-you-have-to-be-in-the-room-when-i-do",
           "beat": "counter",
           "requiresFacts": ["relative"]
         }
@@ -105147,10 +105147,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.follow-accept.care-visit-alright-i-ll-find-another-voice-for-it-thank-you-for-hearing-me-out-in-place",
+      "key": "scene-talk.follow-accept.care-visit-alright-i-ll-find-another-voice-for-it-thank-you-for-hearing-me-out",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. I'll find another voice for it. Thank you for hearing me out in {place}.",
+      "text": "Alright. I'll find another voice for it. Thank you for hearing me out.",
       "uses": [
         {
           "subject": "scene",
@@ -105174,10 +105174,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.follow-press.care-visit-please-think-about-it-relative-deserves-to-hear-this-gently-in-place",
+      "key": "scene-talk.follow-press.care-visit-please-think-about-it-relative-deserves-to-hear-this-gently",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Please think about it. {relative} deserves to hear this gently, in {place}.",
+      "text": "Please think about it. {relative} deserves to hear this gently.",
       "uses": [
         {
           "subject": "scene",
@@ -105214,7 +105214,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-agree.homecoming-that-works-for-me-we-ll-go-that-way-a-day-at-a-time-here-in-place",
+          "after": "scene-talk.reply-agree.homecoming-that-works-for-me-we-ll-go-that-way-a-day-at-a-time",
           "beat": "suggest",
           "requiresFacts": ["child"]
         },
@@ -105225,7 +105225,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-agree.homecoming-that-works-for-me-we-ll-go-that-way-a-day-at-a-time-here-in-place",
+          "after": "scene-talk.reply-agree.homecoming-that-works-for-me-we-ll-go-that-way-a-day-at-a-time",
           "beat": "suggest",
           "requiresFacts": ["child"]
         },
@@ -105247,7 +105247,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back-in-place",
+          "after": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back",
           "beat": "story",
           "requiresFacts": ["child"]
         },
@@ -105258,7 +105258,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back-in-place",
+          "after": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back",
           "beat": "story",
           "requiresFacts": ["child"]
         },
@@ -105269,7 +105269,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back-in-place",
+          "after": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back",
           "beat": "story",
           "requiresFacts": ["child"]
         },
@@ -105280,7 +105280,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back-in-place",
+          "after": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back",
           "beat": "story",
           "requiresFacts": ["child"]
         }
@@ -105308,7 +105308,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-answer.homecoming-that-you-d-have-stopped-waiting-i-m-still-a-little-afraid-of-it-here-in-place",
+          "after": "scene-talk.reply-answer.homecoming-that-you-d-have-stopped-waiting-i-m-still-a-little-afraid-of-it",
           "beat": "worry",
           "requiresFacts": ["away"]
         },
@@ -105319,7 +105319,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-answer.homecoming-i-didn-t-know-how-to-say-it-i-m-saying-it-now-in-place",
+          "after": "scene-talk.reply-answer.homecoming-i-didn-t-know-how-to-say-it-i-m-saying-it-now",
           "beat": "story",
           "requiresFacts": ["away"]
         }
@@ -105369,7 +105369,7 @@
           "role": "asker",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-agree.move-in-ask-thank-you-for-telling-me-how-you-got-to-my-door-in-place-i-m-glad-i-asked",
+          "after": "scene-talk.reply-agree.move-in-ask-thank-you-for-telling-me-how-you-got-to-my-door-i-m-glad-i-asked",
           "beat": "story",
           "requiresFacts": ["asked-has-family"]
         },
@@ -105380,7 +105380,7 @@
           "role": "asker",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-agree.move-in-ask-thank-you-for-telling-me-how-you-got-to-my-door-in-place-i-m-glad-i-asked",
+          "after": "scene-talk.reply-agree.move-in-ask-thank-you-for-telling-me-how-you-got-to-my-door-i-m-glad-i-asked",
           "beat": "story",
           "requiresFacts": ["asked-has-family"]
         }
@@ -105396,10 +105396,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-thank.move-in-ask-thank-you-for-hearing-it-i-feel-lighter-for-having-said-it-to-you-here-in-place",
+      "key": "scene-talk.follow-thank.move-in-ask-thank-you-for-hearing-it-i-feel-lighter-for-having-said-it-to-you",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you for hearing it. I feel lighter for having said it to you, here in {place}.",
+      "text": "Thank you for hearing it. I feel lighter for having said it to you.",
       "uses": [
         {
           "subject": "scene",
@@ -105408,7 +105408,7 @@
           "role": "asker",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-answer.move-in-ask-half-empty-i-cleared-it-myself-so-you-d-see-i-meant-it-here-in-place",
+          "after": "scene-talk.reply-answer.move-in-ask-half-empty-i-cleared-it-myself-so-you-d-see-i-meant-it",
           "beat": "worry"
         },
         {
@@ -105418,7 +105418,7 @@
           "role": "asker",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-answer.move-in-ask-a-few-weeks-ago-on-the-drive-past-your-block-in-place-i-nearly-turned-around",
+          "after": "scene-talk.reply-answer.move-in-ask-a-few-weeks-ago-on-the-drive-past-your-block-i-nearly-turned-around",
           "beat": "story"
         }
       ],
@@ -105467,7 +105467,7 @@
           "role": "asker",
           "purpose": "care-visit",
           "key": "routine",
-          "after": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-that-i-m-glad-i-asked-and-i-m-here-in-place",
+          "after": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-that-i-m-glad-i-asked-and-i-m",
           "beat": "story",
           "requiresFacts": ["relative"]
         },
@@ -105478,7 +105478,7 @@
           "role": "asker",
           "purpose": "care-visit",
           "key": "routine",
-          "after": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-that-i-m-glad-i-asked-and-i-m-here-in-place",
+          "after": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-that-i-m-glad-i-asked-and-i-m",
           "beat": "story",
           "requiresFacts": ["relative"]
         }
@@ -105506,7 +105506,7 @@
           "role": "asker",
           "purpose": "care-visit",
           "key": "routine",
-          "after": "scene-talk.reply-answer.care-visit-as-long-as-i-could-stand-it-longer-than-i-should-have-in-place",
+          "after": "scene-talk.reply-answer.care-visit-as-long-as-i-could-stand-it-longer-than-i-should-have",
           "beat": "worry",
           "requiresFacts": ["relative"]
         },
@@ -105517,7 +105517,7 @@
           "role": "asker",
           "purpose": "care-visit",
           "key": "routine",
-          "after": "scene-talk.reply-answer.care-visit-only-because-i-ve-had-practice-hiding-it-in-place-it-isn-t-as-easy-as-it-looks",
+          "after": "scene-talk.reply-answer.care-visit-only-because-i-ve-had-practice-hiding-it-it-isn-t-as-easy-as-it-looks",
           "beat": "story",
           "requiresFacts": ["relative"]
         }
@@ -105533,10 +105533,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.follow-thank.friend-ask-then-we-have-a-plan-i-ll-see-you-in-place-and-i-ll-try-not-to-talk-about-work",
+      "key": "scene-talk.follow-thank.friend-ask-then-we-have-a-plan-i-ll-see-you-and-i-ll-try-not-to-talk-about-work",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Then we have a plan. I'll see you in {place}, and I'll try not to talk about work.",
+      "text": "Then we have a plan. I'll see you, and I'll try not to talk about work.",
       "uses": [
         {
           "subject": "scene",
@@ -105545,7 +105545,7 @@
           "role": "asker",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.reply-agree.friend-ask-that-works-for-me-we-ll-keep-it-easy-and-unhurried-in-place",
+          "after": "scene-talk.reply-agree.friend-ask-that-works-for-me-we-ll-keep-it-easy-and-unhurried",
           "beat": "suggest"
         },
         {
@@ -105555,7 +105555,7 @@
           "role": "asker",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.reply-agree.friend-ask-thank-you-for-telling-me-that-it-helps-me-know-who-you-are-in-place",
+          "after": "scene-talk.reply-agree.friend-ask-thank-you-for-telling-me-that-it-helps-me-know-who-you-are",
           "beat": "story"
         }
       ],
@@ -105570,10 +105570,10 @@
       "elements": ["friendship-began-on-the-job"]
     },
     {
-      "key": "scene-talk.follow-thank.friend-ask-thanks-for-asking-i-d-forgotten-how-good-it-is-to-be-asked-something-in-place",
+      "key": "scene-talk.follow-thank.friend-ask-thanks-for-asking-i-d-forgotten-how-good-it-is-to-be-asked-something",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thanks for asking. I'd forgotten how good it is to be asked something in {place}.",
+      "text": "Thanks for asking. I'd forgotten how good it is to be asked something.",
       "uses": [
         {
           "subject": "scene",
@@ -105630,7 +105630,7 @@
           "role": "asker",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-agree.proposal-ask-thank-you-for-telling-me-how-you-got-here-i-m-glad-i-asked-in-place",
+          "after": "scene-talk.reply-agree.proposal-ask-thank-you-for-telling-me-how-you-got-here-i-m-glad-i-asked",
           "beat": "story",
           "requiresFacts": ["child"]
         }
@@ -105658,7 +105658,7 @@
           "role": "asker",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-answer.proposal-ask-getting-it-wrong-in-front-of-child-in-place-where-everyone-watches",
+          "after": "scene-talk.reply-answer.proposal-ask-getting-it-wrong-in-front-of-child-where-everyone-watches",
           "beat": "worry",
           "requiresFacts": ["child"]
         },
@@ -105708,7 +105708,7 @@
           "role": "asker",
           "purpose": "rescue-ask",
           "key": "threat",
-          "after": "scene-talk.reply-agree.rescue-ask-thank-you-for-telling-me-what-that-night-was-like-in-place-i-m-glad-i-asked",
+          "after": "scene-talk.reply-agree.rescue-ask-thank-you-for-telling-me-what-that-night-was-like-i-m-glad-i-asked",
           "beat": "story",
           "requiresFacts": ["child"]
         }
@@ -105736,7 +105736,7 @@
           "role": "asker",
           "purpose": "rescue-ask",
           "key": "threat",
-          "after": "scene-talk.reply-answer.rescue-ask-about-a-week-of-waking-at-every-sound-in-place-then-a-little-less-each-night",
+          "after": "scene-talk.reply-answer.rescue-ask-about-a-week-of-waking-at-every-sound-then-a-little-less-each-night",
           "beat": "worry",
           "requiresFacts": ["child"]
         },
