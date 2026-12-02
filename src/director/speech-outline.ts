@@ -67,6 +67,7 @@ import openingData from "./data/opening-story.json" with { type: "json" };
 import {
   NAMED_QUESTIONS,
   questionAbout,
+  questionSaid,
   questionFamily,
   questionFigures,
   questionNumber,
@@ -838,6 +839,13 @@ export function standFacts(
   const sideWords = questionSide(stand.question, side);
   return {
     about: fact(questionAbout(stand.question)!, ...asked),
+    // The subject as people say it, taking no side ("foreign aid", where
+    // `about` is "more foreign aid"): for a line that names the question
+    // without arguing it (the owner, Dec 2, on an inaugural against foreign
+    // aid whose hope said "On more foreign aid, there is more going right").
+    ...(questionSaid(stand.question)
+      ? { said: fact(questionSaid(stand.question)!, ...asked) }
+      : {}),
     to: fact(questionTo(stand.question)!, ...asked),
     ...(questionLaw(stand.question)
       ? { "law-name": fact(questionLaw(stand.question)!, ...asked) }
