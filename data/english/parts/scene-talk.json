@@ -106661,6 +106661,15 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
+          "after": [
+            "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due-is-t",
+            "scene-talk.state-tell.for-office-it-comes-down-to-names-signatures-of-them-in-by-due-have-you-done-thi",
+            "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
+            "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
+            "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
+            "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
+            "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done"
+          ],
           "requiresFacts": ["first-filing", "office", "place"]
         }
       ],
@@ -106684,6 +106693,15 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
+          "after": [
+            "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due-is-t",
+            "scene-talk.state-tell.for-office-it-comes-down-to-names-signatures-of-them-in-by-due-have-you-done-thi",
+            "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
+            "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
+            "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
+            "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
+            "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done"
+          ],
           "requiresFacts": ["first-filing", "office", "place"]
         }
       ],
@@ -106707,6 +106725,15 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
+          "after": [
+            "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due-is-t",
+            "scene-talk.state-tell.for-office-it-comes-down-to-names-signatures-of-them-in-by-due-have-you-done-thi",
+            "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
+            "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
+            "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
+            "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
+            "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done"
+          ],
           "requiresFacts": ["first-filing", "office", "place"]
         }
       ],
@@ -106730,6 +106757,15 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
+          "after": [
+            "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due-is-t",
+            "scene-talk.state-tell.for-office-it-comes-down-to-names-signatures-of-them-in-by-due-have-you-done-thi",
+            "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
+            "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
+            "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
+            "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
+            "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done"
+          ],
           "requiresFacts": ["first-filing", "office", "place"]
         }
       ],
@@ -106753,6 +106789,15 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
+          "after": [
+            "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due-is-t",
+            "scene-talk.state-tell.for-office-it-comes-down-to-names-signatures-of-them-in-by-due-have-you-done-thi",
+            "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
+            "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
+            "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
+            "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
+            "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done"
+          ],
           "requiresFacts": ["first-filing", "office", "place"]
         }
       ],
@@ -106776,6 +106821,15 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
+          "after": [
+            "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due-is-t",
+            "scene-talk.state-tell.for-office-it-comes-down-to-names-signatures-of-them-in-by-due-have-you-done-thi",
+            "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
+            "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
+            "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
+            "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
+            "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done"
+          ],
           "requiresFacts": ["first-filing", "office", "place"]
         }
       ],
@@ -106799,6 +106853,15 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
+          "after": [
+            "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due-is-t",
+            "scene-talk.state-tell.for-office-it-comes-down-to-names-signatures-of-them-in-by-due-have-you-done-thi",
+            "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
+            "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
+            "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
+            "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
+            "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done"
+          ],
           "requiresFacts": ["first-filing", "office", "place"]
         }
       ],
