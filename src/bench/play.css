@@ -378,14 +378,14 @@ ol {
   max-width: 100%;
   margin: 0 auto;
 }
-/* A strip stands straight on the room, each bust in a soft pool of light that fades
-   out (the talk box's speaker and a set's screen). The corner's people stand on one
-   dark glass plate instead (#here, below). */
+/* A strip stands straight on the room. The corner's people and the talk box's speaker
+   stand on one dark glass plate (below); a set's screen holds its bust in a soft pool of
+   light that fades out. */
 .bust-strip .busts-person {
   position: relative;
   isolation: isolate;
 }
-:is(#talk-strip, #tv-screen) .bust-strip .busts-person::before {
+#tv-screen .bust-strip .busts-person::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -564,9 +564,10 @@ ol {
   right: var(--gutter);
 }
 /* One dark, see-through glass plate behind the group, the same as the menu panels
-   (owner, Dec 1 sitting: "Dark glass plate"; Nov 24: "They need to have some kind of box"). */
-#here .bust-strip {
-  --bust: 96px;
+   (owner, Dec 1 sitting: "Dark glass plate"; Nov 24: "They need to have some kind of box").
+   The talk box's speaker stands on the same plate (Dec 1 sitting, S10, S30: a bust "pasted"
+   on the picture). */
+:is(#here, #talk-strip) .bust-strip {
   isolation: isolate;
   padding: var(--here-pad-top) var(--here-pad-x) var(--here-pad-bottom);
   border: 2.5px solid transparent;
@@ -575,7 +576,10 @@ ol {
   -webkit-backdrop-filter: blur(7px);
   box-shadow: var(--panel-shadow);
 }
-#here .bust-strip::before {
+#here .bust-strip {
+  --bust: 96px;
+}
+:is(#here, #talk-strip) .bust-strip::before {
   content: "";
   position: absolute;
   inset: var(--panel-tint-inset);
@@ -583,7 +587,7 @@ ol {
   pointer-events: none;
   background: var(--panel-tint);
 }
-#here .busts-row {
+:is(#here, #talk-strip) .busts-row {
   padding: 0;
 }
 /* A cell a bust and its gap wide: a long name wraps under its bust and never runs into
@@ -658,8 +662,9 @@ ol {
 #game:has(#person:not([hidden])) #here {
   visibility: hidden;
 }
-/* In a talk the speaker's bust sits on the talk box's top edge and comes down to
-   it from the corner (owner, Nov 16; Nov 24). */
+/* In a talk the speaker's bust sits on the plate on the talk box's top edge, and fades in
+   where it stands (owner, Nov 16; Dec 1 sitting, P53 and S16: it dropped in from the corner,
+   "jarring", and floated faded over the picture before it landed). */
 #talk-strip {
   position: absolute;
   left: 0;
@@ -668,12 +673,12 @@ ol {
 }
 #talk-strip .talk-speaker {
   --bust: 190px;
-  animation: talk-down 0.45s ease-out;
+  animation: talk-in 0.3s ease-out;
 }
-@keyframes talk-down {
+@keyframes talk-in {
   from {
-    transform: translateY(calc(-1 * (var(--gutter) + 40vh)));
-    opacity: 0.4;
+    transform: translateY(10px);
+    opacity: 0;
   }
   to {
     transform: none;
@@ -4255,7 +4260,13 @@ details.entry[open] {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 25%, rgba(0, 0, 0, 0.82));
+  /* The shade is dark where a name that wraps to two lines begins, so the name reads on a bright
+     picture too (the look check's title rule, a lit office in a drawn world). */
+  background: linear-gradient(
+    transparent 5%,
+    rgba(0, 0, 0, 0.55) 35%,
+    rgba(0, 0, 0, 0.85)
+  );
 }
 .travel-hero h2,
 #sheet-body .travel-hero h2 {
@@ -4622,7 +4633,7 @@ details.entry[open] {
 .strip-screen .strip-name {
   margin: 0;
   font:
-    600 var(--t-name)/1.1 "Playfair Display",
+    600 var(--t-name)/1.32 "Playfair Display",
     Georgia,
     serif;
   letter-spacing: 0.3px;
@@ -4658,7 +4669,7 @@ details.entry[open] {
 .strip-screen .sechead {
   margin: 0;
   padding: 2px 14px 0;
-  font: 700 var(--t-ui) var(--f-title);
+  font: 700 var(--t-ui)/1.32 var(--f-title);
   letter-spacing: 0.6px;
   color: var(--gold);
 }
@@ -4797,6 +4808,7 @@ details.entry[open] {
   width: min(1180px, calc(var(--vw) - 2 * var(--gutter)));
 }
 #person.dossier .heading {
+  line-height: 1.32;
   position: absolute;
   width: 1px;
   height: 1px;
@@ -5578,10 +5590,14 @@ details.entry[open] {
   min-width: 0;
   overflow-wrap: break-word;
 }
+/* An aside sits beside its name while both fit and drops under it when they do not; one longer than
+   the row wraps inside it and is never cut at the list's edge or scrolls the list sideways (Reader,
+   Dec 2: "The list column clips long body names"; a federal bill's "H.R. 2 · United States House of
+   Representatives" under its title). */
 .pick span {
   font: var(--pick-aside-font);
   color: var(--muted);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 /* A list whose rows all break alike (Elections): the aside always sits on its own
    line under the name, so one row never carries it beside the name and the next
@@ -5593,12 +5609,6 @@ details.entry[open] {
   align-items: flex-start;
   justify-content: flex-start;
   gap: 2px;
-}
-/* An aside under its name wraps inside the row: a long body name is never cut at the list's edge
-   (Reader, Dec 2: "The list column clips long body names"). */
-.pick-list[data-stacked] .pick span {
-  white-space: normal;
-  overflow-wrap: anywhere;
 }
 #sheet-body .pick-list .pick:hover,
 #sheet-body .pick-list .pick:focus-visible {
