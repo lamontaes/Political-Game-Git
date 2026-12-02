@@ -73,6 +73,8 @@ import {
 } from "../../src/english/composed-text";
 import { pronounFor } from "../../src/english/move-fit";
 import { beatsAllowed } from "../../src/director/scene-talk";
+import { faceOf } from "../../src/bench/scene";
+import { roleWord } from "../../src/bench/card";
 import { drawPlace } from "../core2-year/place";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
 import { frameOf } from "../sameness/skeleton";
@@ -157,6 +159,11 @@ export interface PlayedScene {
   /** What the reply route answered (the reply's record, its ending and beat). */
   readonly record: Json | null;
   readonly tree: Json | null;
+  /** On the road: who asks, the lines before the first reply, the narration and the staging (place, backdrop, people with their busts). */
+  readonly askerId?: string;
+  readonly opening?: readonly Json[];
+  readonly narration?: readonly Json[];
+  readonly stage?: Json;
 }
 
 /** How far the road went, and how the player came to run. */
@@ -176,6 +183,8 @@ export interface RoadRecord {
 /** A life played: its composed texts, and on the road its scenes and steps. */
 export type PlayedLife = ComposedSample & {
   readonly draw: Draw;
+  /** The player as the life began: their name and birth date. */
+  readonly player?: { readonly name: string; readonly birthDate: string };
   readonly scenes: readonly PlayedScene[];
   readonly road?: RoadRecord;
 };
@@ -439,6 +448,39 @@ export async function playLife(
         })),
         record,
         tree: options.road ? (talk.tree as Json) : null,
+        ...(options.road
+          ? {
+              askerId: String(talk.askerId),
+              opening: (talk.opening as Json[]).map((line) => ({
+                text: line.text,
+                role: line.role,
+                move: line.move,
+                speakerId: line.speakerId ?? talk.askerId,
+                parts: line.parts,
+              })),
+              narration: (story.narration ?? []) as Json[],
+              stage: {
+                place: story.place,
+                backdrop: story.backdrop,
+                people: story.people,
+              },
+              // Everyone who speaks, staged in the room or heard (a call, a
+              // letter): who they are to the player and their bust, by the
+              // talk box's own reads.
+              cast: [
+                ...new Set(
+                  said
+                    .map((line) => line.speakerId ?? talk.askerId)
+                    .filter((id) => id && id !== me)
+                    .map(String),
+                ),
+              ].map((id) => ({
+                id,
+                role: roleWord(core, me, id) ?? null,
+                bust: faceOf(core, id, String(story.place ?? ""))?.bust ?? null,
+              })),
+            }
+          : {}),
       });
       texts.push({
         id: `scene:${date()}:${texts.length}`,
@@ -864,6 +906,10 @@ export async function playLife(
     }));
   return {
     draw,
+    player: {
+      name: `${player.givenName} ${player.familyName}`,
+      birthDate: String(player.birthDate),
+    },
     scenes,
     ...(road ? { road } : {}),
     place: String(life.placeName),
