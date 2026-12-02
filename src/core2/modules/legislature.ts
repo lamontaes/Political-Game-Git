@@ -2724,10 +2724,13 @@ function signOnCandidates(
     .filter((key) => key !== bill.sponsorId && api.state.people.get(key)?.alive)
     .map((key) => ({
       key,
-      total: memberPosition(api, bill.id, key).total,
       close: closenessBetween(api.state as CoreState, key, bill.sponsorId),
     }))
     .filter((row) => row.close > 0)
+    .map((row) => ({
+      ...row,
+      total: memberPosition(api, bill.id, row.key).total,
+    }))
     .sort(
       (a, b) =>
         b.close - a.close || b.total - a.total || a.key.localeCompare(b.key),
@@ -2735,10 +2738,18 @@ function signOnCandidates(
     .slice(0, campaignParameter("cosponsorsMax"));
 }
 
-/** The colleagues who put their names on a bill its sponsor (not the player) filed: the ones who know them and back it. */
-function signedOn(api: CoreAPI, bill: BillRow): readonly string[] {
+/**
+ * The colleagues who put their names on a bill its sponsor (not the player) filed: the ones who
+ * know them and back it. The played person is never signed on without being asked: their name goes
+ * on a bill only through the ask the sponsor makes of them.
+ */
+function signedOn(
+  api: CoreAPI,
+  bill: BillRow,
+  playerId: string | undefined,
+): readonly string[] {
   return signOnCandidates(api, bill)
-    .filter((row) => row.total > 0)
+    .filter((row) => row.total > 0 && row.key !== playerId)
     .map((row) => row.key);
 }
 
@@ -2857,7 +2868,10 @@ export function draftBill(
     snapshotExplicitControlV1(api.state).personId ??
     (api.state as CoreState).playerId;
   const own = titled.sponsorId === playerId;
-  titled = { ...titled, cosponsors: own ? [] : signedOn(api, titled) };
+  titled = {
+    ...titled,
+    cosponsors: own ? [] : signedOn(api, titled, playerId),
+  };
   table(api, "bills").put(titled as unknown as ModuleRow);
   if (own) askToSignOn(api, titled);
   // A local body drafting under the state's grant of home rule is in that

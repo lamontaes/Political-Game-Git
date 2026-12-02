@@ -12,9 +12,11 @@ import {
   billJurisdiction,
   chairHears,
   chambersOf,
+  draftBill,
   memberPosition,
   type BillRow,
 } from "../../../src/core2/modules/legislature";
+import { officialOf } from "../../../src/core2/modules/officials";
 import { coreAPI } from "../../../src/core2/state";
 import type { CoreState } from "../../../src/core2/types";
 
@@ -63,6 +65,11 @@ it(`members' bills carry co-sponsors who know the sponsor and back the bill, see
         campaignParameter("cosponsorsMax"),
       );
       for (const id of bill.cosponsors!) {
+        // Closeness is kept inside a state's delegation: a name comes from the sponsor's own state.
+        expect(
+          officialOf(api, id)?.stateKey,
+          `${bill.number}: ${id} sits for the sponsor's state`,
+        ).toBe(officialOf(api, bill.sponsorId)?.stateKey);
         expect(
           closenessBetween(api.state as CoreState, id, bill.sponsorId),
           `${bill.number}: ${id} knows the sponsor`,
@@ -92,6 +99,20 @@ it(`members' bills carry co-sponsors who know the sponsor and back the bill, see
         `${bill.number}: the chair reads the names`,
       ).toBeCloseTo(expected, 6);
     }
+    // The played person is never signed on to a bill they were not asked about: make a cosponsor
+    // the played person, and the same sponsor's next bill leaves them off.
+    const first = named[0]!;
+    const played = first.cosponsors![0]!;
+    (api.state as CoreState).playerId = played;
+    const again = draftBill(api, {
+      bodyOfficeId: first.bodyOfficeId,
+      sponsorId: first.sponsorId,
+      provisions: first.provisions,
+    });
+    expect(
+      again.cosponsors ?? [],
+      "the played person is not signed on",
+    ).not.toContain(played);
     process.stdout.write(
       `congress-cosponsors: ${named.length} member bill(s) carry names: ${named.map((b) => `${b.number} ${b.cosponsors!.length}`).join(", ")}\n`,
     );
