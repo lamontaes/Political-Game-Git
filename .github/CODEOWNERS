@@ -212,6 +212,7 @@
 /tests/src/core2/door-pledge.test.ts @lamontaes
 /tests/src/core2/election-chief.test.ts @lamontaes
 /tests/src/core2/election-fields.test.ts @lamontaes
+/tests/src/core2/election-morning-clock.test.ts @lamontaes
 /tests/src/core2/election-notice.test.ts @lamontaes
 /tests/src/core2/election-ties-race-size.test.ts @lamontaes
 /tests/src/core2/election-ties.test.ts @lamontaes
@@ -332,6 +333,7 @@
 /tests/src/core2/committee-routing-played.test.ts @lamontaes
 /tests/src/core2/committee-seated-by-leadership.test.ts @lamontaes
 /tests/src/core2/congress-budget-line-bill.test.ts @lamontaes
+/tests/src/core2/congress-budget-roll-record.test.ts @lamontaes
 /tests/src/core2/congress-committees.test.ts @lamontaes
 /tests/src/core2/congress-federal-routes.test.ts @lamontaes
 /tests/src/core2/congress-senate-floor-trade.test.ts @lamontaes
@@ -1315,6 +1317,7 @@
 /tests/src/core2/life-record-elsewhere.test.ts @lamontaes
 /tests/src/core2/moved-in-children-order.test.ts @lamontaes
 /tests/src/core2/past.test.ts @lamontaes
+/tests/src/core2/pre-start-kind-index.test.ts @lamontaes
 /tests/src/core2/pre-start-people.test.ts @lamontaes
 /tests/src/core2/pre-start.test.ts @lamontaes
 /tests/src/core2/shared-history-past.test.ts @lamontaes
