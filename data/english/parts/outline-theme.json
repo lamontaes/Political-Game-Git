@@ -6196,37 +6196,6 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.send-off.cl-whatever-else-we-argue-about-let-us-argue-about-about-honestly",
-      "move": "send-off",
-      "kind": "spoken",
-      "text": "Whatever else we argue about, let us argue about {about} honestly.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "send-off",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "send-off",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "send-off",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        }
-      ],
-      "lean": ["personality-v1:facet-fair-minded", "personality-v1:facet-calm"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["inaugural-vows-as-we-will-promises"]
-    },
-    {
       "key": "outline-theme.send-off.cl-on-about-i-ve-said-what-i-think-now-i-want-to-hear-what-you-think",
       "move": "send-off",
       "kind": "spoken",
