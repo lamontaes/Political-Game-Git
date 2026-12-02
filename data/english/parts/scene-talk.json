@@ -101642,6 +101642,180 @@
         "a-winner-waits-by-the-phone-for-a-concession",
         "concession-night-situation"
       ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.the-count-is-done-winners-take-the-seats-seats-open-in-the-race-for-office",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "The count is done: {winners} take the {seats} seats open in the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "winners", "seats", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.with-every-place-counted-winners-win-the-seats-seats-for-office",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "With every place counted, {winners} win the {seats} seats for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "winners", "seats", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.seats-seats-were-open-in-the-race-for-office-and-they-go-to-winners",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "{seats} seats were open in the race for {office}, and they go to {winners}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "winners", "seats", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.winners-take-the-seats-seats-in-the-race-for-office-from-cast-ballots-counted",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "{winners} take the {seats} seats in the race for {office}, from {cast} ballots counted.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "winners", "seats", "office", "cast"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.that-s-the-last-place-the-seats-seats-in-the-race-for-office-go-to-winners",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "That's the last place. The {seats} seats in the race for {office} go to {winners}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "winners", "seats", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.every-place-is-in-and-winners-take-the-seats-seats-in-the-race-for-office",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "Every place is in, and {winners} take the {seats} seats in the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "winners", "seats", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
     }
   ]
 }
