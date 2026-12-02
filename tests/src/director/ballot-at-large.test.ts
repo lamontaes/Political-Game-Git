@@ -163,13 +163,15 @@ describe("the ballot's at-large race", () => {
     );
     const marked = race.seatIds.filter((id) => id in record.marked);
     expect(marked.length, where).toBe(2);
-    record = markBallot(
-      core,
-      director.ledger,
-      { ...visit, record },
-      race.id,
-      null,
-    );
+    // A body of two seats has none left to leave blank.
+    if (race.seatIds.length > 2)
+      record = markBallot(
+        core,
+        director.ledger,
+        { ...visit, record },
+        race.id,
+        null,
+      );
     expect(
       race.seatIds.every((id) => id in record.marked),
       where,

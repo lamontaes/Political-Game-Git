@@ -98,7 +98,7 @@ describe("election day at the polls", () => {
             )
             .map((row) => atLargeGroup(api, row)[0]!.id),
         ),
-      ].sort((a, b) => a.localeCompare(b)),
+      ].sort(),
     );
     for (const row of visit.contests) {
       const ticket = ticketOfficeContest(
