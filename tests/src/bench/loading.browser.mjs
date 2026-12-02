@@ -9,6 +9,7 @@
 // picture per size.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { chooseTown } from "../../support/creator.mjs";
 
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 // The place, as the creator names it: state, then town.
@@ -32,10 +33,7 @@ try {
   await page.locator("#cr-given").fill("Test");
   await page.locator("#cr-family").fill("Person");
   await page.waitForFunction(() => document.getElementById("cr-given").value);
-  await page.locator('[data-testid="state-search"]').fill(state);
-  await page.locator("#cr-states button", { hasText: state }).first().click();
-  await page.locator('[data-testid="place-search"]').fill(town);
-  await page.locator("#cr-towns button", { hasText: town }).first().click();
+  await chooseTown(page, { town, state });
   await page.locator("#cr-screen:not([hidden])").waitFor();
   const made = page.waitForResponse(
     (r) => new URL(r.url()).pathname === "/api/newlife",

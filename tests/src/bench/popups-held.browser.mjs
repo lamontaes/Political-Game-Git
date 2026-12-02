@@ -30,7 +30,8 @@ try {
       requestAnimationFrame(() => setTimeout(done, 50)),
     );
     const after = toast.hidden;
-    // A pop-up already up when a scene opens comes down, and shows again when the scene ends.
+    // A pop-up already up when a scene opens was seen: it comes down and is dropped, not shown again
+    // when the scene ends (CTO, Dec 2, rule (b)).
     showToast(toast, 30);
     const upBefore = !toast.hidden;
     talk.hidden = false;
@@ -68,12 +69,12 @@ try {
   );
   assert.equal(
     state.upAfter,
-    true,
-    "the pop-up did not return after the scene",
+    false,
+    "a pop-up the player had seen came back after the scene",
   );
   assert.deepEqual(errors, [], errors.join("; "));
   console.log(
-    "PASS pop-ups wait until the scene ends, come down when one opens, and close at once",
+    "PASS pop-ups wait until the scene ends, come down for good when one opens, and close at once",
   );
 } finally {
   await browser.close();

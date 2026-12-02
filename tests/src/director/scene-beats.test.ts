@@ -114,9 +114,22 @@ const BEAT_PARTS: BankPart[] = [
   ),
 ];
 
-const bankParts = (bank as unknown as { parts: BankPart[] }).parts;
+/**
+ * The bank without any beat lines: the purpose's own exchange, which these
+ * tests open beats on with their own lines, so the writers' beat lines landing
+ * in the bank never move them (Story Filing, Dec 2: ask-to-run's beats turned
+ * eight of these red).
+ */
+const bankParts = (bank as unknown as { parts: BankPart[] }).parts.filter(
+  (row) =>
+    !row.uses.some(
+      (use) =>
+        (use as { beat?: string }).beat !== undefined ||
+        use.step === "continue",
+    ),
+);
 
-function compose(parts?: readonly BankPart[]): SceneTalk {
+function compose(parts: readonly BankPart[] = bankParts): SceneTalk {
   const result = composeSceneTalk(
     core,
     director,
@@ -124,7 +137,7 @@ function compose(parts?: readonly BankPart[]): SceneTalk {
     type,
     facts,
     {},
-    parts ? { ...HELD, parts } : HELD,
+    { ...HELD, parts },
   );
   if (result.kind !== "composed") throw new Error(result.reason);
   return result.talk;

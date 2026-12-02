@@ -703,7 +703,7 @@ function seatedOfficial(api: CoreAPI, seatId: string): OfficialRow | null {
 export function whoHolds(api: CoreAPI, seatId: string): SeatHolder | null {
   const term = api.state.modules.has(OFFICES_MODULE_ID)
     ? ((table(api, "terms").query("bySeatStatus", [seatId, "serving"])[0] ??
-        null) as TermRow | null)
+        null) as unknown as TermRow | null)
     : null;
   const official = seatedOfficial(api, seatId);
   if (!term && !official) return null;
@@ -2031,7 +2031,7 @@ export function vacateSeat(
   const term = table(api, "terms").query("bySeatStatus", [
     seatId,
     "serving",
-  ])[0] as TermRow | undefined;
+  ])[0] as unknown as TermRow | undefined;
   if (!term) return null;
   const date = api.state.date;
   table(api, "terms").put({
@@ -2967,7 +2967,7 @@ function officesCalendarWork(
   const interim = table(api, "terms").query("bySeatStatus", [
     seat.id,
     "serving",
-  ])[0] as TermRow | undefined;
+  ])[0] as unknown as TermRow | undefined;
   if (interim)
     table(api, "terms").put({
       ...interim,

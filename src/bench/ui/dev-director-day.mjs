@@ -7,6 +7,8 @@ import { el } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
 import { statusLine } from "./fields.mjs";
 import { traceBox } from "./dev-trace-box.mjs";
+import { datePicker } from "./date-picker.mjs";
+import { MONTH_NAMES } from "../../english/plain-words.mjs";
 
 function momentNode(row, labels, open) {
   const link = makeButton({
@@ -108,9 +110,19 @@ function countsNode(table, title, labelOf) {
 }
 
 export const slots = {
-  calendar: ({ labels, send }) => {
+  calendar: ({ labels, send, dateWords }) => {
     const trace = traceBox(labels.trace);
-    const date = el("input", { type: "date" });
+    const date = datePicker({
+      labels: dateWords,
+      monthNames: MONTH_NAMES,
+      empty: dateWords.pick,
+      // Any day of a run, from the first year the game simulates.
+      yearsFor: async () =>
+        Array.from({ length: 201 }, (_, i) => ({
+          year: 1925 + i,
+          label: String(1925 + i),
+        })),
+    });
     const show = makeButton({ textContent: labels.show });
     const result = statusLine();
     const list = el("div", { className: "dev-director-day-list" });

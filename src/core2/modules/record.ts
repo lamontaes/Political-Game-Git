@@ -215,6 +215,17 @@ export function votesOf(
     .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
 }
 
+/** How many votes the record holds for a person: the cheap check a reader keeps its own copy of their votes by. */
+export function voteCountOf(api: CoreAPI, personId: string): number {
+  if (!api.state.modules.has(RECORD_MODULE_ID)) return 0;
+  return (
+    api
+      .moduleState(RECORD_MODULE_ID)
+      .table("votes")
+      .query("byPerson", [personId]) as unknown as VoteRecordRow[]
+  ).length;
+}
+
 /** A person's latest vote on one question (by date, then id), in one pass over their record. */
 export function lastVoteOn(
   api: CoreAPI,
