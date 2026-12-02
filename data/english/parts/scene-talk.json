@@ -102207,7 +102207,7 @@
       "key": "scene-talk.reply-tell.four-is-how-most-good-things-on-start",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Small is how most good things on {cause} start.",
+      "text": "Most work on {cause} starts with a few people.",
       "uses": [
         {
           "subject": "scene",
@@ -102375,7 +102375,7 @@
       "key": "scene-talk.follow-promise.then-the-door-s-open-come-whenever-fits",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "Then the door's open. Come whenever {cause} fits.",
+      "text": "Then come whenever {cause} fits. You're welcome any time.",
       "uses": [
         {
           "subject": "scene",
