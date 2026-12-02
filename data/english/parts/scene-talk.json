@@ -117855,7 +117855,27 @@
           "key": "routine",
           "after": "scene-talk.continue-story.owed-apology-the-night-i-saw-the-notice-about-payment-i-sat-in-the-car-for-an-hour-before-i-c",
           "beat": "story"
-        },
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.owed-apology-i-felt-both-at-once-when-it-came-out-i-couldn-t-tell-which-was-first",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I felt both at once when it came out. I couldn't tell which was first.",
+      "uses": [
         {
           "subject": "scene",
           "step": "reply",
