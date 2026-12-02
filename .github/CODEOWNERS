@@ -138,6 +138,8 @@
 /tests/src/core2/modules/parties.ts @lamontaes
 /src/core2/modules/interest-groups.ts @lamontaes
 /tests/src/core2/modules/interest-groups.ts @lamontaes
+/src/core2/modules/interest-group-rows.ts @lamontaes
+/tests/src/core2/modules/interest-group-rows.ts @lamontaes
 /src/core2/ballot-order.ts @lamontaes
 /tests/src/core2/ballot-order.ts @lamontaes
 /src/core2/party-sides.ts @lamontaes
@@ -233,6 +235,7 @@
 /tests/src/core2/folded-causes-window.test.ts @lamontaes
 /tests/src/core2/free-block.test.ts @lamontaes
 /tests/src/core2/governor-running-mates.test.ts @lamontaes
+/tests/src/core2/group-ask.test.ts @lamontaes
 /tests/src/core2/group-endorsement-stance.test.ts @lamontaes
 /tests/src/core2/group-quarters-electorate.test.ts @lamontaes
 /tests/src/core2/head-pay-market.test.ts @lamontaes
