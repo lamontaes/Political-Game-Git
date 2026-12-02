@@ -698,5 +698,29 @@
     "one",
     "such",
     "here"
+  ],
+  "tieWords": [
+    "mom",
+    "mother",
+    "dad",
+    "father",
+    "sister",
+    "brother",
+    "aunt",
+    "uncle",
+    "grandma",
+    "grandmother",
+    "grandpa",
+    "grandfather",
+    "cousin",
+    "son",
+    "daughter",
+    "wife",
+    "husband",
+    "partner",
+    "neighbor",
+    "boss",
+    "coworker",
+    "friend"
   ]
 }

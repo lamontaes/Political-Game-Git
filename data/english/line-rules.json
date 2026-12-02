@@ -6390,6 +6390,25 @@
         "check": ["address-parts-in-range"],
         "applies": ["speech:president", "speech:governor", "speech:mayor"]
       }
+    },
+    {
+      "id": "a-speaker-is-said-before-they-speak",
+      "says": "The first time someone speaks in a scene, the player already knows who they are: the narration names them, or what they are to the player, or they say their own name.",
+      "judges": "path",
+      "from": [
+        {
+          "date": "2026-12-02",
+          "words": "First of all, who's saying that?",
+          "via": "#10703, the CTO's 15:16 UTC record of his grades of the open Story PRs"
+        }
+      ],
+      "note": "Composed check over lives played from Start Game to their first race's night (npm run words:composed -- --road; the CTO, Dec 2: 'Who's speaking must be clear'). Sample: it reports and ratchets in the baseline's road section; it pulls no bank line. A heuristic: any tie word in the narration counts.",
+      "status": "sample",
+      "test": {
+        "kind": "composed",
+        "check": ["speaker-said-first"],
+        "applies": ["scene"]
+      }
     }
   ]
 }

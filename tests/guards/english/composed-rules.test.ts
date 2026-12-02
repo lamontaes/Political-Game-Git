@@ -210,6 +210,35 @@ const FIXTURES: Record<
       ]),
     ),
   },
+  "speaker-said-first": {
+    catches: sampleOf(
+      text(
+        "scene",
+        [
+          [
+            [
+              "sis",
+              "Maybe you tell one small story about Sam, and let the room supply the rest.",
+            ],
+          ],
+        ],
+        { speakerId: "sis" },
+      ),
+    ),
+    spares: sampleOf(
+      text("narration", [["Nora catches you on the porch after supper."]]),
+      text(
+        "scene",
+        [[["sis", "Maybe you tell one small story about Sam at the service."]]],
+        { speakerId: "sis" },
+      ),
+      text(
+        "scene",
+        [[["dad", "I'm Owen Rivers, from the county party. Got a minute?"]]],
+        { speakerId: "dad" },
+      ),
+    ),
+  },
   "address-parts-in-range": {
     catches: sampleOf(text("speech:president", boxes(5))),
     spares: sampleOf(text("speech:president", boxes(12))),

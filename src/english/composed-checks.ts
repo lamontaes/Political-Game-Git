@@ -1462,6 +1462,62 @@ export const addressPartsInRange: ComposedCheck = (text) => {
   ];
 };
 
+const TIE_WORDS = new Set(data.tieWords);
+
+/**
+ * A scene's asker who speaks before anything says who they are: no narration
+ * before their first line (the scene's own narration text, just before it)
+ * names them by name, office or tie, and their own first line does not say
+ * their name (owner, Dec 2: "First of all, who's saying that?"). A heuristic:
+ * any tie word counts, whoever it is said of.
+ */
+export const speakerSaidFirst: ComposedCheck = (text, sample) => {
+  if (text.kind !== "scene" || !text.speakerId) return [];
+  const person = sample.people.find((row) => row.id === text.speakerId);
+  if (!person) return [];
+  const names = [
+    person.given,
+    person.full,
+    ...(person.role ? [person.role] : []),
+  ]
+    .filter(Boolean)
+    .map((word) => word.toLowerCase());
+  const says = (line: string) => {
+    const lower = line.toLowerCase();
+    return (
+      names.some((name) => lower.includes(name)) ||
+      words(line).some((word) => TIE_WORDS.has(word.toLowerCase()))
+    );
+  };
+  const at = sample.texts.indexOf(text);
+  const before = at > zero ? sample.texts[at - one] : undefined;
+  if (
+    before?.kind === "narration" &&
+    before.date === text.date &&
+    before.screens.some((screen) =>
+      screen.lines.some((line) => says(line.text)),
+    )
+  )
+    return [];
+  for (const [index, screen] of text.screens.entries())
+    for (const line of screen.lines) {
+      if (!line.speakerId && says(line.text)) return [];
+      if (line.speakerId === text.speakerId)
+        return names.some((name) => line.text.toLowerCase().includes(name))
+          ? []
+          : [
+              breakOf(
+                "speaker-said-first",
+                text,
+                index,
+                `${person.given} speaks before anything says who they are`,
+                line.text,
+              ),
+            ];
+    }
+  return [];
+};
+
 /** Every composed check by its name: the names a rule row's `check` may hold. */
 export const COMPOSED_CHECKS: Readonly<Record<string, ComposedCheck>> = {
   "full-name-once-per-screen": fullNameOncePerScreen,
@@ -1497,6 +1553,7 @@ export const COMPOSED_CHECKS: Readonly<Record<string, ComposedCheck>> = {
   "no-bare-yes-or-no": noBareYesOrNo,
   "sentence-connects": sentenceConnects,
   "address-parts-in-range": addressPartsInRange,
+  "speaker-said-first": speakerSaidFirst,
 };
 
 /** A composed rule's checks, as a list. */
