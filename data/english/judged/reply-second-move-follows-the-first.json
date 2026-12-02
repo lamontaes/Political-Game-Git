@@ -2,56 +2,49 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7439,
+  "judged": 7375,
   "no": {
     "0d240j5aggs": {
       "keys": [
         "scene-talk.state-ask.best-place-gave-you-your-biggest-share-today-are-you-going-there-first",
         "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
       ],
-      "why": "The line asks if they will go to best-place first; the reply does not answer it."
+      "why": "The reply gloats about the odds and does not answer whether to go to the best place first."
+    },
+    "0eeuuqzpaud": {
+      "keys": [
+        "scene-talk.state-ask.you-won-by-lead-votes-what-do-you-say-to-the-people-who-voted-the-other-way",
+        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
+      ],
+      "why": "The reply gloats about the odds and does not address what to say to those who voted the other way."
     },
     "0hj1vb18b54": {
       "keys": [
         "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
         "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
       ],
-      "why": "The line explains the poll gap; the reply about thanking workers before calling does not follow it."
+      "why": "The line before is about the poll timing and never raises calling or thanking workers."
+    },
+    "0m3v4xsj57q": {
+      "keys": [
+        "scene-talk.follow-warn.a-win-by-lead-votes-is-a-win-not-a-mandate-the-people-who-lost-today-are-still-y",
+        "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
+      ],
+      "why": "The line before never raised anything about the opponent, so cutting a line about the opponent has no antecedent."
     },
     "0rrw8a9elcq": {
       "keys": [
         "scene-talk.state-request.the-count-is-in-opponent-ran-strongest-in-best-place-and-nobody-expects-the-numb",
         "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
       ],
-      "why": "The line only reports the count; the reply about thanking workers before calling answers nothing it said."
-    },
-    "0rv7hjep65w": {
-      "keys": [
-        "scene-talk.follow-press.then-tell-them-now-in-the-room-the-call-to-opponent-is-next-and-it-gets-harder-t",
-        "scene-talk.reply-refuse.i-won-t-give-up-the-race-for-office-until-i-ve-read-the-numbers-myself"
-      ],
-      "why": "The line tells the candidate to tell staff now; the reply about reading the numbers does not respond to that."
+      "why": "The line before reports the count and never raises calling or the workers."
     },
     "0xypwr6lc9q": {
       "keys": [
         "scene-talk.follow-answer.a-call-is-a-courtesy-and-a-recount-is-your-right-but-once-you-say-you-lost-the-r",
         "scene-talk.reply-agree.then-theres-nothing-to-wait-for-dial-it"
       ],
-      "why": "Says nothing is left to wait for, but the line just said calling would undercut a recount."
-    },
-    "10x6rmj6ht0": {
-      "keys": [
-        "scene-talk.follow-press.then-mean-it-soon-opponent-will-say-something-first-and-it-won-t-be-about-how-yo",
-        "scene-talk.reply-refuse.i-won-t-give-up-the-race-for-office-until-i-ve-read-the-numbers-myself"
-      ],
-      "why": "The line answers a promise to concede sincerely; the reply about reading numbers first does not fit it."
-    },
-    "13hj2i2wfdz": {
-      "keys": [
-        "scene-talk.state-ask.you-won-the-race-for-office-by-one-vote-do-you-say-that-to-the-room",
-        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
-      ],
-      "why": "The line asks whether to say it was one vote; the reply does not answer."
+      "why": "The reply says there is nothing to wait for and to dial, but the line before warned that calling forfeits the recount, so it answers nothing raised."
     },
     "1524b77vnvj": {
       "keys": [
@@ -65,43 +58,57 @@
         "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
         "scene-talk.reply-refuse.not-yet-i-m-not-calling-opponent-until-the-count-is-certain"
       ],
-      "why": "The line explains the poll gap; 'Not yet' answers a call that was not raised."
+      "why": "The line before explains the poll and does not push a call, so Not yet answers nothing asked."
     },
     "1deste8kses": {
       "keys": [
         "scene-talk.state-ask.before-you-go-out-the-family-wants-to-know-if-you-ll-say-their-names-when-you-th",
         "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
       ],
-      "why": "The line asks about saying the family's names; the reply boasts about doubters and answers nothing."
+      "why": "The reply gloats about the odds and does not answer the family asking about saying their names."
+    },
+    "1iw2p8ew08x": {
+      "keys": [
+        "scene-talk.follow-answer.thank-them-for-the-race-say-the-voters-made-a-choice-and-that-you-ll-still-be-in",
+        "scene-talk.reply-agree.then-theres-nothing-to-wait-for-dial-it"
+      ],
+      "why": "The line before advises what to say to the opponent, and the reply jumps to dialing as if a wait had been discussed."
+    },
+    "1jp401xk031": {
+      "keys": [
+        "scene-talk.follow-warn.careful-lead-votes-is-a-win-and-some-of-the-room-didn-t-vote-for-you-say-it-like",
+        "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
+      ],
+      "why": "The line before is about calling it a win, not a line about the opponent, so cutting it has no antecedent."
     },
     "1ngwjtl1knu": {
       "keys": [
         "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
         "scene-talk.reply-refuse.not-yet-i-m-not-calling-opponent-until-the-count-is-certain"
       ],
-      "why": "The line only reports where the opponent did best; 'Not yet' answers a call that was not asked."
+      "why": "The line before gives a vote detail and does not push a call, so Not yet answers nothing asked."
     },
     "1yl45mnadg8": {
       "keys": [
         "scene-talk.state-ask.that-s-lead-votes-ahead-who-do-you-thank-first",
         "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
       ],
-      "why": "The line asks who to thank first; the reply names no one to thank."
-    },
-    "2314cyd1t37": {
-      "keys": [
-        "scene-talk.follow-answer.that-s-the-question-a-call-to-opponent-today-says-you-accept-the-result-before-t",
-        "scene-talk.reply-agree.then-theres-nothing-to-wait-for-dial-it"
-      ],
-      "why": "Says nothing is left to wait for, but the line just said a call now forecloses the recount."
+      "why": "The reply does not answer who to thank first."
     },
     "28vfr5i79qf": {
       "keys": [
         "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
         "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
       ],
-      "why": "The line only reports where the opponent did best; a refusal to call before thanking staff does not answer it."
+      "why": "The line before only gives a vote detail and never raises calling, so refusing to call until thanking workers answers nothing."
+    },
+    "2at1r5iqink": {
+      "keys": [
+        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-in-place-they-we",
+        "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
+      ],
+      "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
     }
   },
-  "yesHash": "188ft8kch9m"
+  "yesHash": "08tqcsh2usj"
 }
