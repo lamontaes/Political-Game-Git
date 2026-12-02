@@ -24,7 +24,7 @@ The CTO's only writer. When two rulings conflict, the most recent wins unless th
   - Q10, clicked B. A: "In Spring City, Kaitlyn Lloyd earns the least of anyone in town, and still gets up and goes to work. I want to raise the federal minimum wage, because a full day's work ought to pay enough to live on." B: "You'll hear plenty of folks in Washington say we ought to raise the federal minimum wage. I disagree, and here's why: the states can set a wage that fits what living there costs." His words: "number 2 sounds more real. You'll hear plenty of folks in Washington say we ought to raise the federal minimum wage. I like that part. Saying, I disagree and here's why. I hate that. That keeps popping up... The states can set a living wage. That's just another statement. But the second one definitely sounds more real."
   - What they rule:
     - "I say no, and here's why" and "I disagree, and here's why" are a stock turn he hates ("That keeps popping up"). A speaker gives the view and the reason without announcing them.
-    - A person or event is never named without saying who or what it is. "The disaster" and "a man who ran four times" failed with nothing before them.
+    - Not a rule yet: "the disaster" and "a man who ran four times" confused him because the card showed them without the lines before them. The address's first box named the storms, and the man line answers "Who told you that?". Both return on the page with their context.
     - An address doesn't jump topics. A disaster and then the minimum wage in one box confused him.
     - A mayor's address can open by naming what the year went to (his Q7 version). That is a concept, not a line to paste.
     - The same states-wage sentence played in two different addresses, which is sameness.

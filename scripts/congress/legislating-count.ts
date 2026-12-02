@@ -170,6 +170,17 @@ function count(jurisdiction: string) {
   return {
     sessions: sessions.length,
     filings: sessions.reduce((a, s) => a + s.filings.length, 0),
+    // What the members filed on, by question and direction (the question's own id after its prefix).
+    filedOn: Object.fromEntries(
+      [
+        ...sessions
+          .flatMap((s) => s.filings)
+          .reduce((m, f) => {
+            const key = `${f.question.split(":")[1] ?? f.question} ${f.direction > 0 ? "+" : "-"}`;
+            return m.set(key, (m.get(key) ?? 0) + 1);
+          }, new Map<string, number>()),
+      ].sort(),
+    ),
     filingsIntroduced: sessions.reduce(
       (a, s) => a + s.filings.filter((f) => f.billId).length,
       0,
