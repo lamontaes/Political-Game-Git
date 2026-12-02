@@ -18214,6 +18214,144 @@
       "date": "2026-11-19"
     },
     {
+      "key": "conversation.own-view-back-core.because-reason-for-that-s-all-it-comes-to",
+      "move": "own-view-back-core",
+      "kind": "spoken",
+      "text": "Because {reason-for}. That's all it comes to.",
+      "uses": [
+        {
+          "move": "own-view-back-core",
+          "subject": "own-view-back",
+          "role": "core",
+          "requiresFacts": ["has-reason", "side-for", "reason-for"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "core"
+      },
+      "bearing": "calm",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-back-core.it-s-simple-reason-for",
+      "move": "own-view-back-core",
+      "kind": "spoken",
+      "text": "It's simple: {reason-for}.",
+      "uses": [
+        {
+          "move": "own-view-back-core",
+          "subject": "own-view-back",
+          "role": "core",
+          "requiresFacts": ["has-reason", "side-for", "reason-for"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "core"
+      },
+      "bearing": "steady",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-back-core.i-keep-coming-back-to-this-reason-for",
+      "move": "own-view-back-core",
+      "kind": "spoken",
+      "text": "I keep coming back to this: {reason-for}.",
+      "uses": [
+        {
+          "move": "own-view-back-core",
+          "subject": "own-view-back",
+          "role": "core",
+          "requiresFacts": ["has-reason", "side-for", "reason-for"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "core"
+      },
+      "bearing": "guarded",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-back-core.because-reason-against-that-s-all-it-comes-to",
+      "move": "own-view-back-core",
+      "kind": "spoken",
+      "text": "Because {reason-against}. That's all it comes to.",
+      "uses": [
+        {
+          "move": "own-view-back-core",
+          "subject": "own-view-back",
+          "role": "core",
+          "requiresFacts": ["has-reason", "side-against", "reason-against"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "core"
+      },
+      "bearing": "calm",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-back-core.it-s-simple-reason-against",
+      "move": "own-view-back-core",
+      "kind": "spoken",
+      "text": "It's simple: {reason-against}.",
+      "uses": [
+        {
+          "move": "own-view-back-core",
+          "subject": "own-view-back",
+          "role": "core",
+          "requiresFacts": ["has-reason", "side-against", "reason-against"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "core"
+      },
+      "bearing": "steady",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-back-core.i-keep-coming-back-to-this-reason-against",
+      "move": "own-view-back-core",
+      "kind": "spoken",
+      "text": "I keep coming back to this: {reason-against}.",
+      "uses": [
+        {
+          "move": "own-view-back-core",
+          "subject": "own-view-back",
+          "role": "core",
+          "requiresFacts": ["has-reason", "side-against", "reason-against"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "core"
+      },
+      "bearing": "guarded",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
       "key": "conversation.own-view-say-core.you-bring-up-about-and-i-m-dead-set-against",
       "move": "own-view-say-core",
       "kind": "spoken",
@@ -37476,6 +37614,128 @@
       "date": "2026-11-24"
     },
     {
+      "key": "conversation.own-view-answer-agree.i-d-want-about-even-if-nobody-asked",
+      "move": "own-view-answer-agree",
+      "kind": "spoken",
+      "text": "I'd want {about} even if nobody asked.",
+      "uses": [
+        {
+          "move": "own-view-answer-agree",
+          "subject": "own-view",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["my-same", "side-for", "about"]
+        }
+      ],
+      "bearing": "warm",
+      "elements": ["someone-finds-another-person-who-shares-their-view"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-answer-agree.about-matters-more-than-people-admit",
+      "move": "own-view-answer-agree",
+      "kind": "spoken",
+      "text": "{about} matters more than people admit.",
+      "uses": [
+        {
+          "move": "own-view-answer-agree",
+          "subject": "own-view",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["my-same", "side-for", "about"]
+        }
+      ],
+      "bearing": "calm",
+      "elements": ["someone-finds-another-person-who-shares-their-view"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-answer-agree.i-keep-hoping-decider-takes-it-up",
+      "move": "own-view-answer-agree",
+      "kind": "spoken",
+      "text": "I keep hoping {decider} takes it up.",
+      "uses": [
+        {
+          "move": "own-view-answer-agree",
+          "subject": "own-view",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["my-same", "side-for", "decider"],
+          "excludesFacts": ["story-decided"]
+        }
+      ],
+      "bearing": "hopeful",
+      "elements": ["someone-finds-another-person-who-shares-their-view"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-answer-agree.i-d-fight-about-too",
+      "move": "own-view-answer-agree",
+      "kind": "spoken",
+      "text": "I'd fight {about} too.",
+      "uses": [
+        {
+          "move": "own-view-answer-agree",
+          "subject": "own-view",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["my-same", "side-against", "about"]
+        }
+      ],
+      "bearing": "braced",
+      "elements": ["someone-finds-another-person-who-shares-their-view"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-answer-agree.count-me-against-about-as-well",
+      "move": "own-view-answer-agree",
+      "kind": "spoken",
+      "text": "Count me against {about} as well.",
+      "uses": [
+        {
+          "move": "own-view-answer-agree",
+          "subject": "own-view",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["my-same", "side-against", "about"]
+        }
+      ],
+      "bearing": "calm",
+      "elements": ["someone-finds-another-person-who-shares-their-view"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-answer-agree.i-keep-hoping-decider-drops-it",
+      "move": "own-view-answer-agree",
+      "kind": "spoken",
+      "text": "I keep hoping {decider} drops it.",
+      "uses": [
+        {
+          "move": "own-view-answer-agree",
+          "subject": "own-view",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["my-same", "side-against", "decider"],
+          "excludesFacts": ["story-decided"]
+        }
+      ],
+      "bearing": "guarded",
+      "elements": ["someone-finds-another-person-who-shares-their-view"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
       "key": "conversation.own-view-answer-disagree.i-see-it-differently-because",
       "move": "own-view-answer-disagree",
       "kind": "spoken",
@@ -37566,6 +37826,86 @@
       "date": "2026-11-24"
     },
     {
+      "key": "conversation.own-view-answer-disagree.i-can-see-why-you-d-want-about-i-don-t",
+      "move": "own-view-answer-disagree",
+      "kind": "spoken",
+      "text": "I can see why you'd want {about}. I don't.",
+      "uses": [
+        {
+          "move": "own-view-answer-disagree",
+          "subject": "own-view",
+          "role": "answer",
+          "choice": "disagree",
+          "requiresFacts": ["my-other", "side-for", "about"]
+        }
+      ],
+      "bearing": "calm",
+      "elements": ["agreed-to-disagree-until-the-visit-blew-up"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-answer-disagree.i-can-see-why-you-d-fear-about-i-don-t",
+      "move": "own-view-answer-disagree",
+      "kind": "spoken",
+      "text": "I can see why you'd fear {about}. I don't.",
+      "uses": [
+        {
+          "move": "own-view-answer-disagree",
+          "subject": "own-view",
+          "role": "answer",
+          "choice": "disagree",
+          "requiresFacts": ["my-other", "side-against", "about"]
+        }
+      ],
+      "bearing": "calm",
+      "elements": ["agreed-to-disagree-until-the-visit-blew-up"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-answer-disagree.i-d-want-to-see-about-work-first",
+      "move": "own-view-answer-disagree",
+      "kind": "spoken",
+      "text": "I'd want to see {about} work first.",
+      "uses": [
+        {
+          "move": "own-view-answer-disagree",
+          "subject": "own-view",
+          "role": "answer",
+          "choice": "disagree",
+          "requiresFacts": ["my-other", "side-for", "about"]
+        }
+      ],
+      "bearing": "guarded",
+      "elements": ["agreed-to-disagree-until-the-visit-blew-up"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-answer-disagree.about-is-worth-a-try",
+      "move": "own-view-answer-disagree",
+      "kind": "spoken",
+      "text": "{about} is worth a try.",
+      "uses": [
+        {
+          "move": "own-view-answer-disagree",
+          "subject": "own-view",
+          "role": "answer",
+          "choice": "disagree",
+          "requiresFacts": ["my-other", "side-against", "about"]
+        }
+      ],
+      "bearing": "calm",
+      "elements": ["agreed-to-disagree-until-the-visit-blew-up"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
       "key": "conversation.own-view-answer-why.is-that-about-or-something-closer-to-home",
       "move": "own-view-answer-why",
       "kind": "spoken",
@@ -37602,6 +37942,106 @@
       "author": "the before-and-around writer",
       "date": "2026-11-24",
       "elements": ["a-listener-asks-what-is-behind-a-view"]
+    },
+    {
+      "key": "conversation.own-view-answer-why.what-made-you-land-on-about",
+      "move": "own-view-answer-why",
+      "kind": "spoken",
+      "text": "What made you land on {about}?",
+      "uses": [
+        {
+          "move": "own-view-answer-why",
+          "subject": "own-view",
+          "role": "answer",
+          "choice": "why",
+          "requiresFacts": ["has-reason", "about"]
+        }
+      ],
+      "bearing": "curious",
+      "elements": ["a-listener-asks-what-is-behind-a-view"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-answer-why.when-did-about-start-to-matter-to-you",
+      "move": "own-view-answer-why",
+      "kind": "spoken",
+      "text": "When did {about} start to matter to you?",
+      "uses": [
+        {
+          "move": "own-view-answer-why",
+          "subject": "own-view",
+          "role": "answer",
+          "choice": "why",
+          "requiresFacts": ["has-reason", "about"]
+        }
+      ],
+      "bearing": "curious",
+      "elements": ["a-listener-asks-what-is-behind-a-view"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-answer-why.what-would-change-your-mind-on-about",
+      "move": "own-view-answer-why",
+      "kind": "spoken",
+      "text": "What would change your mind on {about}?",
+      "uses": [
+        {
+          "move": "own-view-answer-why",
+          "subject": "own-view",
+          "role": "answer",
+          "choice": "why",
+          "requiresFacts": ["has-reason", "about"]
+        }
+      ],
+      "bearing": "calm",
+      "elements": ["a-listener-asks-what-is-behind-a-view"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-answer-why.is-it-something-at-employer",
+      "move": "own-view-answer-why",
+      "kind": "spoken",
+      "text": "Is it something at {employer}?",
+      "uses": [
+        {
+          "move": "own-view-answer-why",
+          "subject": "own-view",
+          "role": "answer",
+          "choice": "why",
+          "requiresFacts": ["has-reason", "employer"]
+        }
+      ],
+      "bearing": "curious",
+      "elements": ["a-listener-asks-what-is-behind-a-view"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-answer-why.did-money-in-place-do-that",
+      "move": "own-view-answer-why",
+      "kind": "spoken",
+      "text": "Did money in {place} do that?",
+      "uses": [
+        {
+          "move": "own-view-answer-why",
+          "subject": "own-view",
+          "role": "answer",
+          "choice": "why",
+          "requiresFacts": ["has-reason", "why-money", "place"]
+        }
+      ],
+      "bearing": "curious",
+      "elements": ["a-listener-asks-what-is-behind-a-view"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
     },
     {
       "key": "conversation.own-view-take-core.agree-good-i-keep-thinking-reason-for",
@@ -38103,21 +38543,258 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-instead.where-would-you-start-in-place-name",
+      "key": "conversation.address-point-answer-instead.what-would-fix-it-name",
       "move": "address-point-answer-instead",
       "kind": "spoken",
-      "text": "Where would you start in {place}, {name}?",
+      "text": "What would fix it, {name}?",
       "uses": [
         {
           "move": "address-point-answer-instead",
           "subject": "address-point",
           "role": "answer",
           "choice": "instead",
-          "requiresFacts": ["stand-decided", "place"]
+          "requiresFacts": ["stand-decided"]
         }
       ],
       "bearing": "curious",
       "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-back-closer.that-s-what-place-looks-like-to-me",
+      "move": "own-view-back-closer",
+      "kind": "spoken",
+      "text": "That's what {place} looks like to me.",
+      "uses": [
+        {
+          "move": "own-view-back-closer",
+          "subject": "own-view-back",
+          "role": "closer",
+          "requiresFacts": ["why-money", "place"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "closer"
+      },
+      "bearing": "calm",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-back-closer.you-d-see-it-too-at-employer",
+      "move": "own-view-back-closer",
+      "kind": "spoken",
+      "text": "You'd see it too at {employer}.",
+      "uses": [
+        {
+          "move": "own-view-back-closer",
+          "subject": "own-view-back",
+          "role": "closer",
+          "requiresFacts": ["employer"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "closer"
+      },
+      "bearing": "calm",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-back-closer.nobody-asked-me-about-about-before-tonight",
+      "move": "own-view-back-closer",
+      "kind": "spoken",
+      "text": "Nobody asked me about {about} before tonight.",
+      "uses": [
+        {
+          "move": "own-view-back-closer",
+          "subject": "own-view-back",
+          "role": "closer",
+          "requiresFacts": ["has-reason", "about"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "closer"
+      },
+      "bearing": "tender",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-take-closer.glad-about-came-up-tonight",
+      "move": "own-view-take-closer",
+      "kind": "spoken",
+      "text": "Glad {about} came up tonight.",
+      "uses": [
+        {
+          "move": "own-view-take-closer",
+          "subject": "own-view-take",
+          "role": "closer",
+          "requiresFacts": ["stand", "about"],
+          "stages": ["agree"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-take",
+        "part": "closer"
+      },
+      "bearing": "warm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-take-closer.we-should-say-about-together-sometime",
+      "move": "own-view-take-closer",
+      "kind": "spoken",
+      "text": "We should say {about} together sometime.",
+      "uses": [
+        {
+          "move": "own-view-take-closer",
+          "subject": "own-view-take",
+          "role": "closer",
+          "requiresFacts": ["stand", "about"],
+          "stages": ["agree"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-take",
+        "part": "closer"
+      },
+      "bearing": "warm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-take-closer.maybe-decider-hears-us-if-enough-of-us-say-it",
+      "move": "own-view-take-closer",
+      "kind": "spoken",
+      "text": "Maybe {decider} hears us if enough of us say it.",
+      "uses": [
+        {
+          "move": "own-view-take-closer",
+          "subject": "own-view-take",
+          "role": "closer",
+          "requiresFacts": ["stand", "decider"],
+          "stages": ["agree"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-take",
+        "part": "closer"
+      },
+      "bearing": "warm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-take-closer.about-won-t-change-how-i-see-you",
+      "move": "own-view-take-closer",
+      "kind": "spoken",
+      "text": "{about} won't change how I see you.",
+      "uses": [
+        {
+          "move": "own-view-take-closer",
+          "subject": "own-view-take",
+          "role": "closer",
+          "requiresFacts": ["stand", "about"],
+          "stages": ["disagree"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-take",
+        "part": "closer"
+      },
+      "bearing": "warm",
+      "elements": ["father-and-daughter-who-would-rather-not-talk-politics"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-take-closer.i-d-rather-argue-about-about-than-go-quiet",
+      "move": "own-view-take-closer",
+      "kind": "spoken",
+      "text": "I'd rather argue about {about} than go quiet.",
+      "uses": [
+        {
+          "move": "own-view-take-closer",
+          "subject": "own-view-take",
+          "role": "closer",
+          "requiresFacts": ["stand", "about"],
+          "stages": ["disagree"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-take",
+        "part": "closer"
+      },
+      "bearing": "warm",
+      "elements": ["father-and-daughter-who-would-rather-not-talk-politics"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-take-closer.don-t-take-about-personally-i-don-t",
+      "move": "own-view-take-closer",
+      "kind": "spoken",
+      "text": "Don't take {about} personally. I don't.",
+      "uses": [
+        {
+          "move": "own-view-take-closer",
+          "subject": "own-view-take",
+          "role": "closer",
+          "requiresFacts": ["stand", "about"],
+          "stages": ["disagree"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-take",
+        "part": "closer"
+      },
+      "bearing": "calm",
+      "elements": ["father-and-daughter-who-would-rather-not-talk-politics"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-take-closer.we-can-both-be-right-about-something-besides-about",
+      "move": "own-view-take-closer",
+      "kind": "spoken",
+      "text": "We can both be right about something besides {about}.",
+      "uses": [
+        {
+          "move": "own-view-take-closer",
+          "subject": "own-view-take",
+          "role": "closer",
+          "requiresFacts": ["stand", "about"],
+          "stages": ["disagree"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-take",
+        "part": "closer"
+      },
+      "bearing": "calm",
+      "elements": ["father-and-daughter-who-would-rather-not-talk-politics"],
       "origin": "authored",
       "author": "Story Home",
       "date": "2026-12-02"
