@@ -108,16 +108,32 @@ describe("one who-can-run rule", () => {
     const target = reachable
       .filter((c) => c.filingOpens)
       .sort((a, b) => a.filingOpens!.localeCompare(b.filingOpens!))[0]!;
-    const dates = calendarItems(core, core.playerId!);
-    const reach = addDays(makeIsoDate(core.date), CALENDAR_WINDOW_DAYS);
-    for (const c of reachable.filter(
-      (race) => race.electionDate <= reach && race.electionDate >= core.date,
-    ))
-      expect(
-        dates.some((i) => i.recordIds.includes(c.id)),
-        `${where}: ${c.title} on the Calendar (today ${core.date}, election ${c.electionDate})`,
-      ).toBe(true);
+    // Today's Calendar lists every reachable race whose election falls inside its window.
+    const listedBy = (day: string) => {
+      const dates = calendarItems(core, core.playerId!);
+      const reach = addDays(makeIsoDate(day), CALENDAR_WINDOW_DAYS);
+      const inside = reachable.filter(
+        (race) => race.electionDate <= reach && race.electionDate >= day,
+      );
+      for (const c of inside)
+        expect(
+          dates.some((i) => i.recordIds.includes(c.id)),
+          `${where}: ${c.title} on the Calendar (today ${day}, election ${c.electionDate})`,
+        ).toBe(true);
+      return { dates, checked: inside.length };
+    };
+    const first = listedBy(core.date);
+    // The soonest race comes inside the window as the days pass: advance to its filing and check
+    // it is listed, with File for it offered.
     advanceToRaceFiling(core, target);
+    const later = listedBy(core.date);
+    expect(
+      later.dates.some((i) => i.recordIds.includes(target.id)),
+      `${where}: ${target.title} on the Calendar on ${core.date}`,
+    ).toBe(true);
+    process.stdout.write(
+      `elections-who-can-run: ${first.checked} reachable races inside the Calendar window on day one, ${later.checked} on ${core.date}\n`,
+    );
     const open = calendarItems(core, core.playerId!).filter((i) => i.file);
     expect(
       open.length,
