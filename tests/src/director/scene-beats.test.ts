@@ -385,6 +385,55 @@ describe("the web inside a scene", () => {
     });
   });
 
+  it("a line written for one beat serves every chain that ends in it, and one written for the chain wins", () => {
+    const worry = (name: string, beat: string, text: string) =>
+      part(name, text, [use("continue", "worry", "asker", "agree", beat)]);
+    const replies = (beat: string) =>
+      ["comfort", "promise"].map((move) =>
+        part(
+          `worry-${move}-${beat}`,
+          `In {place}, the ${move} to the ${beat}.`,
+          [use("reply", move, "asked", "worry", beat)],
+        ),
+      );
+    const single = [
+      worry(
+        "worry",
+        "worry",
+        "What worries me is the hours this takes from {place}.",
+      ),
+      ...replies("worry"),
+    ];
+    // The asker's answer to taking the condition up, inside the condition.
+    const thanks = part(
+      "condition-thank",
+      "Good. I'll put you down for every meeting in {place}.",
+      [use("follow", "thank", "asker", "agree", "condition")],
+    );
+    const chained = (parts: BankPart[]) => {
+      const talk = compose([...bankParts, ...BEAT_PARTS, thanks, ...parts]);
+      const condition = firstBeat(after(talk, "agree"))!;
+      const took = condition.replies.find((row) => row.line.move === "agree")!;
+      return firstBeat(took.next!);
+    };
+    // The worry written once opens inside the condition beat too.
+    const once = chained(single);
+    expect(once?.beat?.move).toBe("worry");
+    expect(once!.lines.at(-1)!.parts[0]).toBe("beat-test.worry");
+    // A worry written for the chain itself is the one said there.
+    const both = chained([
+      ...single,
+      worry(
+        "worry-after-condition",
+        "condition>worry",
+        "Even with every meeting in {place}, I worry it costs you your job.",
+      ),
+    ]);
+    expect(both!.lines.at(-1)!.parts[0]).toBe(
+      "beat-test.worry-after-condition",
+    );
+  });
+
   // Last: it moves the shared world a day on.
   it("the next scene between the two reads what the last beat left, by its reply record", () => {
     const record = (id: string, facts: Record<string, string>) =>
