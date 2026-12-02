@@ -6254,10 +6254,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-raise-federal-minimum-wage-for-in-i-believe-the-higher-minimum-wage-is-working-for-people-in-a",
+      "key": "outline-theme.stand.fed-raise-federal-minimum-wage-for-in-working-people-across-are-better-off-for-the-higher-minimum-",
       "move": "stand",
       "kind": "spoken",
-      "text": "I believe the higher minimum wage is working for people in {nation}, and it stays.",
+      "text": "Working people across {nation} are better off for the higher minimum wage, and I'd keep it.",
       "uses": [
         {
           "subject": "inaugural",
@@ -6521,10 +6521,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-raise-top-income-tax-rate-against-in-i-believe-the-investment-needed-went-elsewhere-when-the-top-",
+      "key": "outline-theme.stand.fed-raise-top-income-tax-rate-against-in-when-the-top-rate-went-up-the-money-that-builds-new-business",
       "move": "stand",
       "kind": "spoken",
-      "text": "I believe the investment {nation} needed went elsewhere when the top rate went up, and I'd bring it back down.",
+      "text": "When the top rate went up, the money that builds new businesses went elsewhere, and {nation} felt it.",
       "uses": [
         {
           "subject": "inaugural",
@@ -6635,10 +6635,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-increase-foreign-aid-for-in-i-believe-the-aid-we-send-abroad-keeps-safer-than-another-ar",
+      "key": "outline-theme.stand.fed-increase-foreign-aid-for-in-would-another-army-make-safer-than-the-aid-we-send-abroad-i-",
       "move": "stand",
       "kind": "spoken",
-      "text": "I believe the aid we send abroad keeps {nation} safer than another army would.",
+      "text": "Would another army make {nation} safer than the aid we send abroad? I don't think so.",
       "uses": [
         {
           "subject": "inaugural",
@@ -6788,10 +6788,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-medicare-drug-price-negotiation-for-in-i-believe-medicare-s-power-to-negotiate-drug-prices-saves-mo",
+      "key": "outline-theme.stand.fed-medicare-drug-price-negotiation-for-in-medicare-s-power-to-negotiate-drug-prices-saves-money-and-i-",
       "move": "stand",
       "kind": "spoken",
-      "text": "I believe Medicare's power to negotiate drug prices saves {nation} money, and I'll protect it.",
+      "text": "Medicare's power to negotiate drug prices saves money, and I'll protect it for everyone in {nation}.",
       "uses": [
         {
           "subject": "inaugural",
@@ -6941,10 +6941,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-raise-tariffs-for-in-i-believe-the-tariffs-we-have-protect-jobs-in-and-they-stay",
+      "key": "outline-theme.stand.fed-raise-tariffs-for-in-the-tariffs-we-have-give-the-makers-in-a-fair-start-and-that",
       "move": "stand",
       "kind": "spoken",
-      "text": "I believe the tariffs we have protect jobs in {nation}, and they stay.",
+      "text": "The tariffs we have give the makers in {nation} a fair start, and that's reason enough to keep them.",
       "uses": [
         {
           "subject": "inaugural",
@@ -7094,10 +7094,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-limit-power-plant-carbon-for-in-i-believe-the-limits-on-power-plant-carbon-have-cleaned-the-",
+      "key": "outline-theme.stand.fed-limit-power-plant-carbon-for-in-breathe-the-air-has-now-and-then-ask-whether-the-limits-on-p",
       "move": "stand",
       "kind": "spoken",
-      "text": "I believe the limits on power plant carbon have cleaned the air in {nation}, and I'd keep them.",
+      "text": "Breathe the air {nation} has now, and then ask whether the limits on power plant carbon should go. I'd keep them.",
       "uses": [
         {
           "subject": "inaugural",
@@ -7130,10 +7130,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-limit-power-plant-carbon-against-in-i-think-the-people-of-pay-for-the-limits-on-power-plant-carb",
+      "key": "outline-theme.stand.fed-limit-power-plant-carbon-against-in-every-household-in-pays-for-the-carbon-limits-on-power-plant",
       "move": "stand",
       "kind": "spoken",
-      "text": "I think the people of {nation} pay for the limits on power plant carbon in their bills, and I'd undo them.",
+      "text": "Every household in {nation} pays for the carbon limits on power plants, and I'd rather it didn't.",
       "uses": [
         {
           "subject": "inaugural",
@@ -7244,10 +7244,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-admit-more-immigrants-for-in-i-think-the-law-admitting-more-immigrants-has-been-good-for-",
+      "key": "outline-theme.stand.fed-admit-more-immigrants-for-in-the-law-admitting-more-immigrants-has-been-good-for-and-anyo",
       "move": "stand",
       "kind": "spoken",
-      "text": "I think the law admitting more immigrants has been good for {nation}, and anyone who wants it gone will argue with me.",
+      "text": "The law admitting more immigrants has been good for {nation}, and anyone who wants it gone will argue with me.",
       "uses": [
         {
           "subject": "inaugural",
@@ -7283,10 +7283,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-admit-more-immigrants-against-in-roll-back-the-law-admitting-more-immigrants-i-think-can-t-ab",
+      "key": "outline-theme.stand.fed-admit-more-immigrants-against-in-roll-back-the-law-admitting-more-immigrants-because-can-t-ab",
       "move": "stand",
       "kind": "spoken",
-      "text": "Roll back the law admitting more immigrants. I think {nation} can't absorb that many so fast.",
+      "text": "Roll back the law admitting more immigrants, because {nation} can't absorb that many so fast.",
       "uses": [
         {
           "subject": "inaugural",
@@ -7544,10 +7544,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-ban-congressional-stock-trading-for-in-i-believe-that-with-the-ban-on-congressional-stock-trading-i",
+      "key": "outline-theme.stand.fed-ban-congressional-stock-trading-for-in-with-the-stock-trading-ban-in-place-a-vote-in-congress-means",
       "move": "stand",
       "kind": "spoken",
-      "text": "I believe that with the ban on congressional stock trading in place, {nation} can trust a vote. I won't let it lapse.",
+      "text": "With the stock trading ban in place, a vote in Congress means what it says to {nation}. I won't let the ban lapse.",
       "uses": [
         {
           "subject": "inaugural",
@@ -7697,10 +7697,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-cap-consumer-loan-interest-for-in-i-believe-the-cap-on-loan-interest-keeps-families-in-out-of-",
+      "key": "outline-theme.stand.fed-cap-consumer-loan-interest-for-in-families-in-stay-out-of-debt-traps-because-interest-on-a-loa",
       "move": "stand",
       "kind": "spoken",
-      "text": "I believe the cap on loan interest keeps families in {nation} out of debt traps, and it isn't going anywhere.",
+      "text": "Families in {nation} stay out of debt traps because interest on a loan has a ceiling, and it isn't going anywhere.",
       "uses": [
         {
           "subject": "inaugural",
@@ -7736,10 +7736,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-cap-consumer-loan-interest-against-in-i-think-the-cap-on-loan-interest-shuts-families-in-out-of-cr",
+      "key": "outline-theme.stand.fed-cap-consumer-loan-interest-against-in-a-ceiling-on-loan-interest-shuts-families-in-out-of-credit-a",
       "move": "stand",
       "kind": "spoken",
-      "text": "I think the cap on loan interest shuts families in {nation} out of credit, so I'd lift it.",
+      "text": "A ceiling on loan interest shuts families in {nation} out of credit altogether, so I'd lift it.",
       "uses": [
         {
           "subject": "inaugural",
@@ -7847,10 +7847,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-forgive-student-loans-for-in-i-believe-forgiving-student-loans-gave-families-in-a-fresh-s",
+      "key": "outline-theme.stand.fed-forgive-student-loans-for-in-wiping-out-student-debt-gave-families-in-a-fresh-start-and-i",
       "move": "stand",
       "kind": "spoken",
-      "text": "I believe forgiving student loans gave families in {nation} a fresh start, and I'll keep it.",
+      "text": "Wiping out student debt gave families in {nation} a fresh start, and I'll keep it that way.",
       "uses": [
         {
           "subject": "inaugural",
@@ -8156,10 +8156,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-raise-retirement-age-for-in-i-believe-the-higher-retirement-age-keeps-social-security-so",
+      "key": "outline-theme.stand.fed-raise-retirement-age-for-in-social-security-stays-solvent-for-because-people-work-a-litt",
       "move": "stand",
       "kind": "spoken",
-      "text": "I believe the higher retirement age keeps Social Security solvent for {nation}, and I'll hold to it.",
+      "text": "Social Security stays solvent for {nation} because people work a little longer, and I'll hold to that.",
       "uses": [
         {
           "subject": "inaugural",
@@ -8609,10 +8609,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-grow-defense-spending-for-in-i-believe-the-growth-in-defense-spending-is-keeping-safe-and",
+      "key": "outline-theme.stand.fed-grow-defense-spending-for-in-defense-spending-has-grown-because-s-safety-demands-it-and-i",
       "move": "stand",
       "kind": "spoken",
-      "text": "I believe the growth in defense spending is keeping {nation} safe, and I'd hold it.",
+      "text": "Defense spending has grown because {nation}'s safety demands it, and I'd hold it there.",
       "uses": [
         {
           "subject": "inaugural",
@@ -8648,10 +8648,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-grow-defense-spending-against-in-i-think-the-growth-in-defense-spending-came-at-the-cost-of-e",
+      "key": "outline-theme.stand.fed-grow-defense-spending-against-in-growth-in-defense-spending-came-at-the-cost-of-everything-el",
       "move": "stand",
       "kind": "spoken",
-      "text": "I think the growth in defense spending came at the cost of everything else in {nation}. Roll it back.",
+      "text": "Growth in defense spending came at the cost of everything else {nation} needs. Roll it back.",
       "uses": [
         {
           "subject": "inaugural",
@@ -9212,10 +9212,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-raise-federal-minimum-wage-for-in-i-believe-the-higher-minimum-wage-put-real-money-in-the-hand",
+      "key": "outline-theme.stand.fed-raise-federal-minimum-wage-for-in-the-higher-minimum-wage-put-real-money-in-the-hands-of-worki",
       "move": "stand",
       "kind": "spoken",
-      "text": "I believe the higher minimum wage put real money in the hands of working people in {nation}, and I'll protect it.",
+      "text": "The higher minimum wage put real money in the hands of working people, and {nation} is better for it.",
       "uses": [
         {
           "subject": "inaugural",
@@ -9476,10 +9476,10 @@
       "elements": ["inaugural-vows-as-we-will-promises"]
     },
     {
-      "key": "outline-theme.stand.fed-raise-federal-minimum-wage-against-in-i-think-the-higher-minimum-wage-helped-some-workers-in-and-s",
+      "key": "outline-theme.stand.fed-raise-federal-minimum-wage-against-in-the-higher-minimum-wage-helped-some-workers-and-shut-others-",
       "move": "stand",
       "kind": "spoken",
-      "text": "I think the higher minimum wage helped some workers in {nation} and shut others out of work. I'd undo it and let the states choose.",
+      "text": "The higher minimum wage helped some workers and shut others out of work across {nation}. I'd undo it and let the states choose.",
       "uses": [
         {
           "subject": "inaugural",
