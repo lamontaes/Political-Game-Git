@@ -9,7 +9,7 @@
  * time request moved no days (the server half of "I had to press it again").
  *
  *   node --max-semi-space-size=64 --import tsx scripts/speed-requests/time-replay.ts \
- *     --save <path to a save .json> --out <result .json> [--developer]
+ *     --save <path to a save .json> --out <result .json> [--developer] [--extra <weeks>]
  *
  * Measurement only: it adds no route, reads nothing a player cannot read and
  * writes saves to a scratch folder (OCD_SAVE_DIR).
@@ -29,6 +29,8 @@ const outPath = flag("out");
 if (!savePath || !outPath)
   throw new Error("Usage: --save <save.json> --out <result.json>");
 const developer = args.includes("--developer");
+// --extra N: press Week N more times after the save's own requests (what a player does next).
+const extra = Number(flag("extra") ?? 0);
 process.env.OCD_SAVE_DIR ??= join(tmpdir(), `speed-requests-${process.pid}`);
 process.env.OCD_STORAGE_OVERRIDE ??= "cloud session, owner approved Oct 14";
 mkdirSync(process.env.OCD_SAVE_DIR, { recursive: true });
@@ -46,8 +48,15 @@ const rows: Record<string, unknown>[] = [];
 const refused: { index: number; reason: string }[] = [];
 const started = performance.now();
 let index = 0;
-for (const command of save.commands) {
-  const { method, url } = command.payload as { method: string; url: string };
+const commands = [
+  ...save.commands.map((command) => command.payload),
+  ...Array.from({ length: extra }, () => ({
+    method: "POST",
+    url: "/api/advance?mode=week",
+  })),
+];
+for (const payload of commands) {
+  const { method, url } = payload as { method: string; url: string };
   const target = new URL(url, "http://bench");
   const before = benchWorld().core?.date ?? null;
   const t0 = performance.now();
