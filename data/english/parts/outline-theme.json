@@ -7364,6 +7364,38 @@
       "author": "Story Speeches",
       "date": "2026-12-02",
       "elements": ["inaugural-leans-on-belief-image-pledge"]
+    },
+    {
+      "key": "outline-theme.value.w5-same-in-every-room",
+      "move": "value",
+      "kind": "spoken",
+      "text": "On {theme-short}, you'll hear the same from me in every room, the ones where it costs me included.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "value",
+          "tie": "frame",
+          "requiresFacts": ["theme-short"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "value",
+          "tie": "frame",
+          "requiresFacts": ["theme-short"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "value",
+          "tie": "frame",
+          "requiresFacts": ["theme-short"]
+        }
+      ],
+      "after": ["pledge", "stand", "answer", "stand-reason"],
+      "lean": ["personality-v1:facet-devoted", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-leans-on-belief-image-pledge"]
     }
   ]
 }

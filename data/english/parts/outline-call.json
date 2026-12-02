@@ -12704,6 +12704,79 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02"
+    },
+    {
+      "key": "outline-call.report.w5-state-hard-stretch-kitchen-table",
+      "move": "report",
+      "kind": "spoken",
+      "text": "{realm-name} is in a hard stretch. Families here felt it at the kitchen table long before it reached this chamber.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "report",
+          "tie": "record",
+          "requiresFacts": ["realm-name", "kind-crisis"],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["greeting"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-call.report.w5-prior-office-slow-turn",
+      "move": "report",
+      "kind": "spoken",
+      "text": "Having held office before, I know how slowly a country like {nation} turns, and I'd rather you heard that from me than found it out.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "report",
+          "tie": "record",
+          "requiresFacts": ["nation", "prior-office"],
+          "excludesFacts": []
+        }
+      ],
+      "elements": ["opens-on-the-occasion"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "after": ["greeting"]
+    },
+    {
+      "key": "outline-call.bridge.w5-asked-where-i-stand",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "Which brings me to {theme-short}, where people have asked me where I stand.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["theme-short"],
+          "excludesFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["theme-short"],
+          "excludesFacts": []
+        }
+      ],
+      "after": [
+        "run",
+        "run-meaning",
+        "disaster",
+        "disaster-meaning",
+        "disaster-help"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["signpost-is-rare"]
     }
   ]
 }
