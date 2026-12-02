@@ -130775,10 +130775,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-confront.no-diploma-home-you-mean-well-still-some-of-what-i-said-can-t-be-taken-back-easily",
+      "key": "scene-talk.follow-confront.no-diploma-home-i-want-to-believe-that-but-i-still-wish-i-d-said-it-more-gently",
       "move": "follow-confront",
       "kind": "spoken",
-      "text": "You mean well. Still, some of what I said can't be taken back easily.",
+      "text": "I want to believe that. But I still wish I'd said it more gently.",
       "uses": [
         {
           "subject": "scene",
@@ -130805,10 +130805,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-confront.no-diploma-home-i-appreciate-that-but-i-can-t-pretend-those-words-didn-t-sting",
+      "key": "scene-talk.follow-confront.no-diploma-home-thank-you-for-saying-that-i-still-think-i-could-have-been-kinder-about-it",
       "move": "follow-confront",
       "kind": "spoken",
-      "text": "I appreciate that, but I can't pretend those words didn't sting.",
+      "text": "Thank you for saying that. I still think I could have been kinder about it.",
       "uses": [
         {
           "subject": "scene",
@@ -146640,17 +146640,6 @@
           "after": "offer",
           "beat": "suggest",
           "requiresFacts": ["employer"]
-        },
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "suggest",
-          "role": "asker",
-          "purpose": "job-offer",
-          "key": "favor-asked",
-          "after": "decline",
-          "beat": "suggest",
-          "requiresFacts": ["employer"]
         }
       ],
       "bearing": "calm",
@@ -146991,17 +146980,6 @@
           "purpose": "job-offer",
           "key": "favor-asked",
           "after": "offer",
-          "beat": "story",
-          "requiresFacts": ["employer"]
-        },
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "story",
-          "role": "asker",
-          "purpose": "job-offer",
-          "key": "favor-asked",
-          "after": "decline",
           "beat": "story",
           "requiresFacts": ["employer"]
         }
@@ -148977,18 +148955,6 @@
           "purpose": "letter-ask",
           "key": "news-received",
           "after": "agree",
-          "beat": "suggest",
-          "requiresFacts": ["nearby"],
-          "excludesFacts": ["hometown"]
-        },
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "suggest",
-          "role": "asker",
-          "purpose": "letter-ask",
-          "key": "news-received",
-          "after": "decline",
           "beat": "suggest",
           "requiresFacts": ["nearby"],
           "excludesFacts": ["hometown"]
