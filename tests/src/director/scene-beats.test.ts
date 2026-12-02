@@ -42,7 +42,8 @@ const use = (
   step: string,
   move: string,
   role: "asker" | "asked",
-  after?: string,
+  after: string,
+  beat: string,
 ) => ({
   subject: "scene",
   step,
@@ -50,7 +51,8 @@ const use = (
   role,
   purpose: PURPOSE,
   key,
-  ...(after ? { after } : {}),
+  after,
+  beat,
 });
 const part = (
   name: string,
@@ -63,45 +65,50 @@ const BEAT_PARTS: BankPart[] = [
   part(
     "condition",
     "One thing before you sign anything: we'd want you at every meeting in {place} until filing closes.",
-    [use("continue", "condition", "asker", "agree")],
+    [use("continue", "condition", "asker", "agree", "condition")],
   ),
   part(
     "reason",
     "I asked you because people in {place} still talk about how you stood up at the hearing.",
-    [use("continue", "reason", "asker", "decline")],
+    [use("continue", "reason", "asker", "decline", "reason")],
   ),
   part(
     "condition-agree",
     "Every meeting in {place}, then. I can give you that much.",
-    [use("reply", "agree", "asked", "condition")],
+    [use("reply", "agree", "asked", "condition", "condition")],
   ),
   part(
     "condition-bargain",
     "Every other meeting in {place}, and the ones that matter. That's what I can do.",
-    [use("reply", "bargain", "asked", "condition")],
+    [use("reply", "bargain", "asked", "condition", "condition")],
   ),
   part(
     "condition-decline",
     "Then I can't promise you that, not with work as it is in {place}.",
-    [use("reply", "decline", "asked", "condition")],
+    [use("reply", "decline", "asked", "condition", "condition")],
   ),
   part("reason-ask", "Who in {place} still talks about that hearing?", [
-    use("reply", "ask", "asked", "reason"),
+    use("reply", "ask", "asked", "reason", "reason"),
   ]),
   part(
     "reason-accept",
     "That was a long time ago in {place}, but it's kind of you to say.",
-    [use("reply", "accept", "asked", "reason")],
+    [use("reply", "accept", "asked", "reason", "reason")],
+  ),
+  part(
+    "decline-accept",
+    "Then come when you can. The seat in {place} is still yours to run for.",
+    [use("follow", "accept", "asker", "decline", "condition")],
   ),
   part(
     "bargain-accept",
     "The ones that matter in {place} will do. I'll tell the others.",
-    [use("follow", "accept", "asker", "bargain")],
+    [use("follow", "accept", "asker", "bargain", "condition")],
   ),
   part(
     "reason-answer",
     "The people who were in that room in {place}, and more than you'd think.",
-    [use("follow", "answer", "asker", "ask")],
+    [use("follow", "answer", "asker", "ask", "reason")],
   ),
 ];
 
@@ -178,36 +185,73 @@ describe("the web inside a scene", () => {
     const ends = paths(beat!, []);
     expect(ends.length).toBeGreaterThan(0);
     for (const row of ends) {
-      // Saying yes to run is still the ending, whatever the beats after it got.
+      // Saying yes to run is still the ending and the outcome, whatever the
+      // player said to the condition.
       expect(row.end.ending?.id).toBe("running");
-      expect(row.beats[0]).toBe("condition");
-      // The ending keeps what the last beat on the path left.
-      expect(row.end.ending?.beat?.move).toBe(row.beats.at(-1));
+      expect(row.end.outcome).toBe("resolved");
+      expect(row.beats).toEqual(["condition"]);
     }
-    // Taking the condition up ends on it, kept as taken.
-    const onCondition = ends.filter((row) => row.beats.length === 1);
-    expect(onCondition.length).toBeGreaterThan(0);
-    for (const row of onCondition)
-      expect(row.end.ending?.beat).toEqual({
+    // Taking the condition up and turning it down are told apart on the ending.
+    const taken = (move: string) => {
+      const reply = beat!.replies.find((row) => row.line.move === move);
+      return paths(reply!.next!, ["condition"]).map(
+        (row) => row.end.ending?.beat,
+      );
+    };
+    for (const kept of [...taken("agree"), ...taken("bargain")])
+      expect(kept).toEqual({
         move: "condition",
         leaves: "condition",
         taken: true,
       });
-    // Turning it down never just ends: the asker answers with another beat.
-    const declined = beat!.replies.find((row) => row.line.move === "decline");
-    expect(declined?.next).toBeTruthy();
-    expect(firstBeat(declined!.next!)?.beat?.move).toBeDefined();
+    for (const kept of taken("decline"))
+      expect(kept).toEqual({
+        move: "condition",
+        leaves: "condition",
+        taken: false,
+      });
+  });
+
+  it("a beat says only its own lines: the purpose's replies and the reason for a no never leak in", () => {
+    const talk = compose([...bankParts, ...BEAT_PARTS]);
+    const beat = firstBeat(after(talk, "agree"))!;
+    const spoken = (node: TreeNode): string[] => [
+      ...node.lines.map((line) => line.parts[0]!),
+      ...node.replies.flatMap((reply) => [
+        reply.line.parts[0]!,
+        ...(reply.next ? spoken(reply.next) : []),
+      ]),
+    ];
+    const inside = beat.replies.flatMap((reply) => [
+      reply.line.parts[0]!,
+      ...(reply.next ? spoken(reply.next) : []),
+    ]);
+    expect(inside.length).toBeGreaterThan(0);
+    for (const piece of inside) expect(piece).toMatch(/^beat-test\./);
+    expect(inside).not.toContain("beat-test.reason");
   });
 
   it("a no never just ends: the asker gives a reason the player can answer", () => {
     const talk = compose([...bankParts, ...BEAT_PARTS]);
     const beat = firstBeat(after(talk, "decline"));
     expect(beat?.beat?.move).toBe("reason");
+    expect(beat!.lines.at(-1)!.parts[0]).toBe("beat-test.reason");
     expect(beat!.replies.length).toBeGreaterThan(0);
     for (const row of paths(beat!, [])) {
-      expect(row.beats[0]).toBe("reason");
-      expect(row.end.ending?.beat?.move).toBe(row.beats.at(-1));
+      expect(row.end.ending?.id).toBe("not-this-time");
+      expect(row.end.outcome).toBe("refused");
+      expect(row.end.ending?.beat?.leaves).toBe("reason");
     }
+  });
+
+  it("every reply offered leads somewhere: no button is pruned past the node bound", () => {
+    const talk = compose([...bankParts, ...BEAT_PARTS]);
+    const dead = (node: TreeNode): number =>
+      node.replies.reduce(
+        (sum, reply) => sum + (reply.next ? dead(reply.next) : 1),
+        0,
+      );
+    expect(dead(talk.tree)).toBe(0);
   });
 
   it("no path opens more beats than its stakes allow, or one beat twice", () => {
@@ -220,33 +264,37 @@ describe("the web inside a scene", () => {
 
   // Last: it moves the shared world a day on.
   it("the next scene between the two reads what the last beat left, by its reply record", () => {
-    const record = (id: string, beatTaken: string) =>
+    const record = (id: string, facts: Record<string, string>) =>
       applyCoreEvent(core, {
         id,
         date: core.date,
         kind: "scene.reply",
         personIds: [askedId, askerId],
         placeId: core.people.get(askedId)!.placeId,
-        facts: {
-          typeKey: type.key,
-          causeId: "beat-test",
-          move: "agree",
-          ending: "running",
-          keeps: "promise",
-          beat: "condition",
-          leaves: "condition",
-          beatTaken,
-        },
+        facts: { typeKey: type.key, causeId: "beat-test", ...facts },
         source: { tag: "SOURCED", citation: "Test reply.", asOf: core.date },
       });
-    record("scene-reply:beat-test:taken", "yes");
-    record("scene-reply:beat-test:turned-down", "no");
-    advanceCore(core, addDays(core.date, 1));
-    expect(relationFacts(core, askerId, askedId).passed.left).toEqual({
-      condition: {
-        taken: ["scene-reply:beat-test:taken"],
-        turnedDown: ["scene-reply:beat-test:turned-down"],
-      },
+    // The yes that settled the ask carries its ending; the reply inside the
+    // condition beat that turned it down carries what the beat left.
+    record("scene-reply:beat-test:0", {
+      move: "agree",
+      ending: "running",
+      keeps: "promise",
     });
+    record("scene-reply:beat-test:0.1", {
+      move: "decline",
+      beat: "condition",
+      leaves: "condition",
+      beatTaken: "no",
+      inBeat: "condition",
+    });
+    advanceCore(core, addDays(core.date, 1));
+    const passed = relationFacts(core, askerId, askedId).passed;
+    expect(passed.left).toEqual({
+      condition: { taken: [], turnedDown: ["scene-reply:beat-test:0.1"] },
+    });
+    // Turning down the condition is not a no to the ask.
+    expect(passed.refusedBefore).not.toContain("scene-reply:beat-test:0.1");
+    expect(passed.askedBefore).toContain("scene-reply:beat-test:0");
   });
 });

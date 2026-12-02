@@ -136,6 +136,7 @@ import {
   composeSceneTalk,
   lastAnswerAlong,
   playedNode,
+  settledEnding,
   type AskStanding,
   type PurposeType,
   type SceneTalk,
@@ -3728,7 +3729,17 @@ export function replyInScene(
   // is written on its record for the engines that read it, and a tie it
   // strains is written to closeness (the plan, section 3: "Each 'keeps'
   // becomes a write to the engine that owns it").
-  const ending = reached?.end?.ending;
+  // Where the answer opens a beat, the purpose has settled on this reply, and
+  // its ending is written here; an end past a beat writes only what the beat
+  // left (purpose-arcs.json `beats`), so every reader of the ending sees it
+  // once, on the reply that settled it.
+  const reachedEnding = reached?.end?.ending;
+  const ending = reached?.beat
+    ? settledEnding(reached)
+    : reachedEnding?.beat
+      ? undefined
+      : reachedEnding;
+  const beatLeft = reachedEnding?.beat;
   const aboutQuestion = scene.facts.find((row) => row.key === "about");
   // The concession call: conceding, or refusing to that night, is marked on
   // the reply for the press to put on the public record.
@@ -3765,13 +3776,16 @@ export function replyInScene(
       // a condition, a worry, a suggestion, a reason, a counter-offer or a
       // story, and whether the player took it up; the relation reader gives
       // it to the next scene between the two (relation-facts.ts).
-      ...(ending?.beat
+      ...(beatLeft
         ? {
-            beat: ending.beat.move,
-            leaves: ending.beat.leaves,
-            beatTaken: ending.beat.taken ? "yes" : "no",
+            beat: beatLeft.move,
+            leaves: beatLeft.leaves,
+            beatTaken: beatLeft.taken ? "yes" : "no",
           }
         : {}),
+      // A reply inside a beat answers the beat, not the purpose: the relation
+      // reader does not count it as help or a refusal of the ask.
+      ...(line.beat ? { inBeat: line.beat } : {}),
       // A promise a record can settle: its kind and its tie, from the
       // ending's row in src/director/data/promise-endings.json (promises.ts). stopgapId:
       // SG-WORDS-favor-promise-keeps-unread (endings with no row yet)

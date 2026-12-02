@@ -94,6 +94,14 @@ function passedBetween(
       (first === askedId && second === askerId)
     ))
       continue;
+    // What the last beat of a scene left is read from its record; a reply
+    // said inside a beat answers the beat, not the ask.
+    const leaves = event.facts?.leaves;
+    if (typeof leaves === "string") {
+      const row = (passed.left[leaves] ??= { taken: [], turnedDown: [] });
+      (event.facts?.beatTaken === "yes" ? row.taken : row.turnedDown).push(id);
+    }
+    if (event.facts?.inBeat !== undefined) continue;
     const playerAsked = event.facts?.asked !== undefined;
     const recordAsker = playerAsked ? first : second;
     if (recordAsker !== askerId) continue;
@@ -107,11 +115,6 @@ function passedBetween(
     if (move && PASSED.helped.includes(move) && kept)
       passed.helpedBefore.push(id);
     if (move && PASSED.refused.includes(move)) passed.refusedBefore.push(id);
-    const leaves = event.facts?.leaves;
-    if (typeof leaves === "string") {
-      const row = (passed.left[leaves] ??= { taken: [], turnedDown: [] });
-      (event.facts?.beatTaken === "yes" ? row.taken : row.turnedDown).push(id);
-    }
   }
   return passed;
 }

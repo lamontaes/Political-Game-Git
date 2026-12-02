@@ -87,6 +87,14 @@ export interface PartUse {
    * the replies that take it up can follow).
    */
   setsFacts?: string[];
+  /**
+   * The beat this line is said inside (src/director/data/purpose-arcs.json
+   * `beats`): the beats opened on the path, joined by ">" ("condition", or
+   * "condition>reason" for a reason opened after the condition). A line with
+   * no beat is said only outside beats, so a beat's exchange never borrows
+   * the purpose's own lines, and a beat line never plays outside its beat.
+   */
+  beat?: string;
 }
 
 export interface BankPart {
@@ -162,6 +170,8 @@ export interface SceneMove {
   /** The piece key of the line being answered; a piece may name it in `after`. */
   afterPiece?: string;
   outcome?: "resolved" | "refused" | "open";
+  /** The beat the move is said inside (`PartUse.beat`); none outside beats. */
+  beat?: string;
 }
 
 /** How a review page or a play session limits the wording. */
@@ -318,6 +328,8 @@ export function useFit(
   if (u.after && u.after !== use.after && u.after !== use.afterPiece)
     return -one;
   if (u.outcome && u.outcome !== use.outcome) return -one;
+  // A beat's lines play inside that beat only, and the rest only outside beats.
+  if ((u.beat ?? "") !== (use.beat ?? "")) return -one;
   if (u.requiresFacts?.some((name) => !facts[name])) return -one;
   if (u.onlyWhen?.some((name) => !facts[name])) return -one;
   if (u.excludesFacts?.some((name) => facts[name])) return -one;

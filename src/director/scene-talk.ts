@@ -238,6 +238,11 @@ function beatReplies(arc: PurposeArc, move: string): string[] {
   return arc.beats?.replies?.[move] ?? ARCS.beats.replies[move] ?? [];
 }
 
+/** The beat a line on a path is said inside: the beats opened on it, joined (`PartUse.beat`). */
+function beatTag(beats: readonly string[]): { beat?: string } {
+  return beats.length ? { beat: beats.join(">") } : {};
+}
+
 /** What a scene that ends after a beat of this move keeps on its record. */
 export function beatLeaves(move: string): string | undefined {
   const leaves = ARCS.beats.leaves[move];
@@ -331,6 +336,8 @@ export interface SceneTalkLine {
   invites: boolean;
   /** Why the English engine placed this wording here (dev mode's "why this reply"). */
   placed?: Placed;
+  /** A reply said inside a beat: the beats opened on its path (`PartUse.beat`). */
+  beat?: string;
 }
 
 export interface SceneTalkRound {
@@ -1750,6 +1757,8 @@ interface Path {
   continued: boolean;
   /** The beat moves the asker has opened on this path, in order (purpose-arcs.json `beats`). */
   beats: readonly string[];
+  /** Once a beat opened: how the reply before it settled the purpose, which every end past it keeps. */
+  settled?: Outcome;
   /** After a caught lie: the asker's answers come from the lie block. */
   caught?: boolean;
   /** Reply moves offered at earlier nodes on this path: not offered again. */
@@ -2002,8 +2011,11 @@ export function composeSceneTalk(
         answers: string[];
         caught: boolean;
         believed: boolean;
-        /** The reply and the asker's answer that settled the purpose, once a beat opened past them. */
-        settled?: { reply: string; asker: string };
+        /**
+         * The reply and the asker's answer that settled the purpose, once a
+         * beat opened past them, and how many replies the path held then.
+         */
+        settled?: { reply: string; asker: string; upTo: number };
         /** The last beat opened on the path and the player's reply to it. */
         beat?: { move: string; reply?: string };
       },
@@ -2020,7 +2032,11 @@ export function composeSceneTalk(
       const settled =
         context.settled ??
         (node.beat
-          ? { reply: node.beat.settledReply, asker: node.beat.settledAsker }
+          ? {
+              reply: node.beat.settledReply,
+              asker: node.beat.settledAsker,
+              upTo: context.choices.length,
+            }
           : undefined);
       for (const reply of node.replies)
         if (reply.next)
@@ -2049,7 +2065,11 @@ export function composeSceneTalk(
           gap("end", "dangling", `"${lastAsk.text.trim()}"`);
       }
       if (!node.end || !arc.endings) return;
-      const replies = asking ? answers : context.choices;
+      // Past a beat, the purpose's ending reads the replies up to its settling.
+      const replies = (asking ? answers : context.choices).slice(
+        zero,
+        context.settled?.upTo,
+      );
       const askerMove =
         context.settled?.asker ??
         (asking ? context.choices : answers).at(-one) ??
@@ -2796,6 +2816,7 @@ export function composeSceneTalk(
         move: hit.move,
         role: "asked",
         ...base,
+        ...beatTag(path.beats),
         after: last.move,
         ...(last.parts[zero] ? { afterPiece: last.parts[zero] } : {}),
       },
@@ -2820,6 +2841,7 @@ export function composeSceneTalk(
             move: candidate,
             role: "asker",
             ...base,
+            ...beatTag(path.beats),
             after: hit.move,
             ...(auto.parts[zero] ? { afterPiece: auto.parts[zero] } : {}),
           },
@@ -2893,30 +2915,37 @@ export function composeSceneTalk(
     if (lastAsker && RULES.terminalFollow.includes(lastAsker.move))
       return undefined;
     const known = given === facts ? heard(path.said) : given;
-    const moves = ARCS.close[outcome]
-      .filter((move) => move !== lastAsker?.move)
-      .filter((move) =>
-        sceneMoveFits(
-          { step: "close", move, role: "asker", ...base, outcome },
-          known,
-          options,
+    // Inside a beat, a close written for the beat comes first; the purpose's
+    // own closes serve where none is.
+    const tags = path.beats.length ? [beatTag(path.beats), {}] : [{}];
+    let line: SceneTalkLine | null = null;
+    for (const tag of tags) {
+      const moves = ARCS.close[outcome]
+        .filter((move) => move !== lastAsker?.move)
+        .filter((move) =>
+          sceneMoveFits(
+            { step: "close", move, role: "asker", ...base, outcome, ...tag },
+            known,
+            options,
+          ),
+        );
+      const [move] = [...moves].sort((a, b) =>
+        stableHash(`${scene}:${path.id}:close:${a}`).localeCompare(
+          stableHash(`${scene}:${path.id}:close:${b}`),
         ),
       );
-    const [move] = [...moves].sort((a, b) =>
-      stableHash(`${scene}:${path.id}:close:${a}`).localeCompare(
-        stableHash(`${scene}:${path.id}:close:${b}`),
-      ),
-    );
-    if (!move) return undefined;
-    const line = render(
-      { step: "close", move, role: "asker", ...base, outcome },
-      cast.askerId,
-      askerTraits,
-      `${path.id}:close`,
-      path.said,
-      false,
-      known,
-    );
+      if (!move) continue;
+      line = render(
+        { step: "close", move, role: "asker", ...base, outcome, ...tag },
+        cast.askerId,
+        askerTraits,
+        `${path.id}:close`,
+        path.said,
+        false,
+        known,
+      );
+      if (line) break;
+    }
     // The close never says again what was just said.
     return line && line.parts[zero] !== lastAsker?.parts[zero]
       ? line
@@ -2996,6 +3025,7 @@ export function composeSceneTalk(
           ...base,
           after: reply.move,
           ...(reply.parts[zero] ? { afterPiece: reply.parts[zero] } : {}),
+          ...beatTag([...path.beats, move]),
         },
         cast.askerId,
         askerTraits,
@@ -3031,6 +3061,7 @@ export function composeSceneTalk(
         askerMove: best.line.move,
         askerPiece: best.line.parts[zero] ?? "",
         beats: [...path.beats, best.candidate],
+        settled: path.settled ?? outcome,
       },
       moves: beatReplies(arc, best.candidate),
       outcome,
@@ -3196,8 +3227,9 @@ export function composeSceneTalk(
     const seen = new Set([...path.said, ...path.offeredPieces]);
     // One reply line for a move, from the bank (or, tagged, the extra option
     // drawn from the player's own life), worded against what the path said.
-    const wordReply = (move: string, tagged: boolean) =>
-      render(
+    const inBeat = beatTag(path.beats);
+    const wordReply = (move: string, tagged: boolean) => {
+      const line = render(
         {
           step: "reply",
           move,
@@ -3205,6 +3237,7 @@ export function composeSceneTalk(
           ...base,
           after: path.askerMove,
           ...(path.askerPiece ? { afterPiece: path.askerPiece } : {}),
+          ...inBeat,
         },
         cast.askedId,
         askedTraits,
@@ -3213,6 +3246,8 @@ export function composeSceneTalk(
         tagged,
         heard(path.said),
       );
+      return line && inBeat.beat ? { ...line, beat: inBeat.beat } : line;
+    };
     const offered = replyStep({
       candidates: fresh,
       limit: maxReplies,
@@ -3275,7 +3310,9 @@ export function composeSceneTalk(
       if (reply === ledLine) ledChoices.set(node, treeReply);
       // Past the node bound only the trait-led branch is kept.
       if (nodes >= maxNodes && reply !== ledLine) continue;
-      const replyOutcome = outcomeOf(reply.move);
+      // Inside a beat the purpose is already settled: every end past it
+      // keeps how it settled, whatever the beat's reply was.
+      const replyOutcome = path.settled ?? outcomeOf(reply.move);
       const next: TreeNode = { lines: [], replies: [] };
       nodes += one;
       treeReply.next = next;
@@ -3343,6 +3380,7 @@ export function composeSceneTalk(
             ...base,
             after: reply.move,
             ...(reply.parts[zero] ? { afterPiece: reply.parts[zero] } : {}),
+            ...inBeat,
           },
           cast.askerId,
           askerTraits,
@@ -3443,6 +3481,7 @@ export function composeSceneTalk(
             move: cont.asker,
             role: "asker",
             ...base,
+            ...inBeat,
             after: reply.move,
             ...(reply.parts[zero] ? { afterPiece: reply.parts[zero] } : {}),
           },
@@ -3517,6 +3556,27 @@ export function composeSceneTalk(
     ledChoices,
     ledBranch,
   });
+}
+
+/**
+ * The purpose's own ending for a reply whose answer opened a beat: every end
+ * past the beat keeps the same one (it is read from the reply that settled
+ * the purpose), so the first named end below is it, without its beat.
+ */
+export function settledEnding(
+  node: TreeNode,
+): Omit<NonNullable<NonNullable<TreeNode["end"]>["ending"]>, "beat"> | undefined {
+  const ending = node.end?.ending;
+  if (ending) {
+    const { beat, ...own } = ending;
+    void beat;
+    return own;
+  }
+  for (const reply of node.replies) {
+    const found = reply.next ? settledEnding(playedNode(reply.next)) : undefined;
+    if (found) return found;
+  }
+  return undefined;
 }
 
 /** A close, if there is one, as the field of an ending. */
