@@ -112317,6 +112317,43 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
+      "key": "scene-talk.reply-agree.homecoming-i-d-like-that-tell-me-some-when-you-re-ready-and-i-ll-listen",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'd like that. Tell me some when you're ready, and I'll listen.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-in-my-head-through-those-away-that-i-never-said-i-ll-tell-you-some",
+          "beat": "story"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-in-my-head-that-i-never-said-i-ll-tell-you-some-if-you-want-once-w",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "arrival"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
       "key": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back",
       "move": "reply-agree",
       "kind": "spoken",
@@ -112339,27 +112376,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-in-my-head-through-those-away-that-i-never-said-i-ll-tell-you-some",
-          "beat": "story"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
           "after": "scene-talk.follow-answer.homecoming-the-first-one-and-then-the-long-middle-the-middle-was-the-worst-with-place-so-fa",
-          "beat": "story"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-in-my-head-that-i-never-said-i-ll-tell-you-some-if-you-want-once-w",
           "beat": "story"
         }
       ],
@@ -112595,7 +112612,7 @@
           "role": "asked",
           "purpose": "care-visit",
           "key": "routine",
-          "after": "scene-talk.follow-promise.care-visit-i-ll-tell-you-the-rest-when-i-can-i-promise",
+          "after": "scene-talk.follow-promise.care-visit-you-ll-get-the-rest-when-i-can-i-promise",
           "beat": "story"
         }
       ],
@@ -112913,7 +112930,7 @@
           "role": "asked",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.follow-promise.proposal-ask-i-ll-tell-you-every-version-one-day-i-promise",
+          "after": "scene-talk.follow-promise.proposal-ask-ask-me-again-and-i-ll-tell-you-every-version-one-day-i-promise",
           "beat": "story"
         }
       ],
@@ -114810,7 +114827,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back",
+          "after": "scene-talk.reply-agree.homecoming-i-d-like-that-tell-me-some-when-you-re-ready-and-i-ll-listen",
           "beat": "story",
           "requiresFacts": ["child"]
         },
@@ -114821,7 +114838,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back",
+          "after": "scene-talk.reply-agree.homecoming-i-d-like-that-tell-me-some-when-you-re-ready-and-i-ll-listen",
           "beat": "story",
           "requiresFacts": ["child"]
         },
