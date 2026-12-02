@@ -119980,10 +119980,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.owed-apology-seeing-it-paid-twice-in-a-row-after-that-i-ll-stop-watching-the-date",
+      "key": "scene-talk.follow-answer.owed-apology-seeing-it-paid-twice-back-to-back-after-that-i-ll-stop-watching-the-date",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Seeing it paid twice in a row. After that I'll stop watching the date.",
+      "text": "Seeing it paid twice, back to back. After that I'll stop watching the date.",
       "uses": [
         {
           "subject": "scene",
@@ -121926,10 +121926,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.new-baby-i-ll-start-a-notebook-tonight-i-won-t-remember-tomorrow-otherwise",
+      "key": "scene-talk.reply-agree.new-baby-i-ll-start-a-notebook-today-i-won-t-remember-tomorrow-otherwise",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'll start a notebook tonight. I won't remember tomorrow otherwise.",
+      "text": "I'll start a notebook today. I won't remember tomorrow otherwise.",
       "uses": [
         {
           "subject": "scene",
@@ -122627,10 +122627,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.breakup-tell-thanks-that-s-more-than-i-expected-from-tonight",
+      "key": "scene-talk.follow-thank.breakup-tell-thanks-that-s-more-than-i-expected-from-today",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thanks. That's more than I expected from tonight.",
+      "text": "Thanks. That's more than I expected from today.",
       "uses": [
         {
           "subject": "scene",
@@ -123025,10 +123025,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.breakup-tell-thank-you-i-ll-hold-you-to-that-for-child",
+      "key": "scene-talk.follow-thank.breakup-tell-thank-you-i-ll-hold-you-to-that-for-child-s-sake",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. I'll hold you to that, for {child}.",
+      "text": "Thank you. I'll hold you to that, for {child}'s sake.",
       "uses": [
         {
           "subject": "scene",
