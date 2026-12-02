@@ -211,6 +211,7 @@ if (process.env.DETAIL) {
         JSON.stringify({
           j: jurisdiction,
           n: b.number,
+          cosponsors: b.cosponsors?.length ?? 0,
           q: [
             ...new Set(
               b.provisions.map((p) => p.question ?? p.series ?? p.kind),
