@@ -102031,7 +102031,7 @@
   "key": "scene-talk.reply-tell.i-ve-quit-things-like-before-i-know-what-makes-me-stay",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I've quit things like {cause} before. I know what makes me stay.",
+  "text": "Causes like {cause} lose people after one meeting. I know what makes people stay.",
   "uses": [
     {
       "subject": "scene",
@@ -102255,7 +102255,7 @@
   "key": "scene-talk.continue-story.i-started-on-after-one-meeting-where-only-four-of-us-showed-we-were-enough-to-be",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "I started on {cause} after one meeting where only four of us showed. We were enough to begin.",
+  "text": "Most causes like {cause} start small. A few people showing up is enough to begin.",
   "uses": [
     {
       "subject": "scene",
@@ -102287,7 +102287,7 @@
   "key": "scene-talk.reply-tell.four-is-how-most-good-things-on-start",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "Four is how most good things on {cause} start.",
+  "text": "Small is how most good things on {cause} start.",
   "uses": [
     {
       "subject": "scene",
@@ -102319,7 +102319,7 @@
   "key": "scene-talk.follow-comfort.that-s-true-it-s-how-it-started-for-us-on",
   "move": "follow-comfort",
   "kind": "spoken",
-  "text": "That's true. It's how it started for us on {cause}.",
+  "text": "That's true. Small starts are how {cause} grows.",
   "uses": [
     {
       "subject": "scene",
@@ -102351,7 +102351,7 @@
   "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-m-glad-to-be-the-fifth-on",
   "move": "reply-thank",
   "kind": "spoken",
-  "text": "Thank you for telling me. I'm glad to be the fifth on {cause}.",
+  "text": "Thank you for saying so. I'm glad to be one of the few on {cause}.",
   "uses": [
     {
       "subject": "scene",
@@ -102383,7 +102383,7 @@
   "key": "scene-talk.follow-promise.you-ll-never-be-just-the-fifth-needs-you",
   "move": "follow-promise",
   "kind": "spoken",
-  "text": "You'll never be just the fifth. {cause} needs you.",
+  "text": "You'll be more than one of the few. {cause} needs you.",
   "uses": [
     {
       "subject": "scene",
@@ -102767,7 +102767,7 @@
   "key": "scene-talk.reply-agree.try-my-sister-she-s-been-asking-about",
   "move": "reply-agree",
   "kind": "spoken",
-  "text": "Try my sister. She's been asking about {cause}.",
+  "text": "Try someone I know. They've been asking about {cause}.",
   "uses": [
     {
       "subject": "scene",
@@ -102799,7 +102799,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-call-her-this-week-about",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll call her this week about {cause}.",
+  "text": "Thank you. I'll call them about {cause} this week.",
   "uses": [
     {
       "subject": "scene",
@@ -102895,7 +102895,7 @@
   "key": "scene-talk.continue-story.a-woman-told-me-no-about-once-a-year-later-she-ran-the-whole-thing",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "A woman told me no about {cause} once. A year later she ran the whole thing.",
+  "text": "People who say no to {cause} sometimes end up running it a year later.",
   "uses": [
     {
       "subject": "scene",
@@ -103439,7 +103439,7 @@
   "key": "scene-talk.reply-tell.i-ve-done-this-before-i-know-where-the-names-for-come-from",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I've done this before. I know where the names for {office} come from.",
+  "text": "I know where the names for {office} come from.",
   "uses": [
     {
       "subject": "scene",
@@ -103663,7 +103663,7 @@
   "key": "scene-talk.continue-story.a-candidate-came-in-short-for-once-and-got-every-name-in-the-last-two-days-it-ca",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "A candidate came in short for {office} once and got every name in the last two days. It can be done.",
+  "text": "A candidate who's short for {office} can still make it with a push in the last days. It can be done.",
   "uses": [
     {
       "subject": "scene",
@@ -103695,7 +103695,7 @@
   "key": "scene-talk.reply-tell.i-ve-heard-of-that-i-d-like-it-to-be-me-for",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I've heard of that. I'd like it to be me for {office}.",
+  "text": "It can happen. I'd like it to be me for {office}.",
   "uses": [
     {
       "subject": "scene",
