@@ -151151,6 +151151,2432 @@
         "a-sibling-calls-with-a-spare-hotel-night",
         "spouse-lists-reasons-then-jokes-you-might-lose"
       ]
+    },
+    {
+      "key": "scene-talk.continue-condition.job-offer-before-you-start-at-employer-i-d-like-the-first-week-to-be-a-trial-for-both-of-u",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Before you start at {employer}, I'd like the first week to be a trial for both of us, no hard feelings either way.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["employer"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "offer",
+          "beat": "condition",
+          "requiresFacts": ["employer"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.job-offer-one-thing-tell-me-early-if-position-isn-t-what-you-expected-not-after-a-month-of",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "One thing: tell me early if {position} isn't what you expected, not after a month of quiet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["position"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "offer",
+          "beat": "condition",
+          "requiresFacts": ["position"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.job-offer-a-trial-week-is-fair-it-gives-me-a-look-at-you-too",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "A trial week is fair. It gives me a look at you, too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.job-offer-before-you-start-at-employer-i-d-like-the-first-week-to-be-a-trial-for-both-of-u",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.job-offer-i-ll-tell-you-early-i-d-rather-say-it-than-stew-on-it",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll tell you early. I'd rather say it than stew on it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.job-offer-one-thing-tell-me-early-if-position-isn-t-what-you-expected-not-after-a-month-of",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.job-offer-a-trial-week-but-i-d-like-a-say-in-how-it-s-judged",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "A trial week, but I'd like a say in how it's judged.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.job-offer-before-you-start-at-employer-i-d-like-the-first-week-to-be-a-trial-for-both-of-u",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.job-offer-what-would-a-good-first-week-look-like-to-you",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would a good first week look like to you?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.job-offer-before-you-start-at-employer-i-d-like-the-first-week-to-be-a-trial-for-both-of-u",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.job-offer-i-d-rather-start-on-the-same-terms-as-everyone-else",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather start on the same terms as everyone else.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.job-offer-before-you-start-at-employer-i-d-like-the-first-week-to-be-a-trial-for-both-of-u",
+          "beat": "condition"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.job-offer-one-thing-tell-me-early-if-position-isn-t-what-you-expected-not-after-a-month-of",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.job-offer-then-we-understand-each-other-that-s-a-good-way-to-begin",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then we understand each other. That's a good way to begin.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.job-offer-good-a-plain-start-saves-us-both-some-trouble-later",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. A plain start saves us both some trouble later.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.job-offer-you-ll-have-a-say-we-ll-go-over-how-it-went-together-on-the-last-day",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "You'll have a say. We'll go over how it went together on the last day.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-bargain.job-offer-a-trial-week-but-i-d-like-a-say-in-how-it-s-judged",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.job-offer-fair-enough-we-ll-agree-on-what-counts-before-you-begin",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair enough. We'll agree on what counts before you begin.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-bargain.job-offer-a-trial-week-but-i-d-like-a-say-in-how-it-s-judged",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.job-offer-mostly-that-you-show-up-ask-questions-and-don-t-pretend-to-know-what-you-don-t",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Mostly that you show up, ask questions, and don't pretend to know what you don't.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.job-offer-what-would-a-good-first-week-look-like-to-you",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.job-offer-someone-who-s-on-time-and-curious-and-who-isn-t-afraid-to-say-they-re-lost",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Someone who's on time and curious, and who isn't afraid to say they're lost.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.job-offer-what-would-a-good-first-week-look-like-to-you",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.job-offer-alright-same-terms-then-i-won-t-make-you-the-exception",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. Same terms, then. I won't make you the exception.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.job-offer-i-d-still-like-to-hear-from-you-early-if-it-isn-t-working-that-part-isn-t-a-tria",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I'd still like to hear from you early if it isn't working. That part isn't a trial.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.job-offer-i-ll-be-honest-i-worry-position-will-be-more-than-i-can-teach-quickly-and-i-don",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'll be honest: I worry {position} will be more than I can teach quickly, and I don't want you set up to fail.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "worry",
+          "requiresFacts": ["position"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "offer",
+          "beat": "worry",
+          "requiresFacts": ["position"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.job-offer-i-learn-quickly-and-i-ll-ask-when-i-don-t-know-that-s-the-best-i-can-offer",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I learn quickly, and I'll ask when I don't know. That's the best I can offer.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.job-offer-i-ll-be-honest-i-worry-position-will-be-more-than-i-can-teach-quickly-and-i-don",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.job-offer-i-ll-tell-you-where-i-m-lost-and-i-won-t-hide-it",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll tell you where I'm lost, and I won't hide it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.job-offer-i-ll-be-honest-i-worry-position-will-be-more-than-i-can-teach-quickly-and-i-don",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.job-offer-i-worry-about-that-too-to-be-honest-it-s-good-to-hear-you-say-it-first",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I worry about that too, to be honest. It's good to hear you say it first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.job-offer-i-ll-be-honest-i-worry-position-will-be-more-than-i-can-teach-quickly-and-i-don",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.job-offer-i-think-i-ll-manage-better-than-you-fear-give-me-a-fair-chance",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I think I'll manage better than you fear. Give me a fair chance.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.job-offer-i-ll-be-honest-i-worry-position-will-be-more-than-i-can-teach-quickly-and-i-don",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.job-offer-that-helps-more-than-you-d-think-i-ll-keep-my-eyes-open-for-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That helps more than you'd think. I'll keep my eyes open for you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "comfort",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.job-offer-asking-is-exactly-what-we-want-nobody-holds-it-against-a-new-hire",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Asking is exactly what we want. Nobody holds it against a new hire.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "comfort",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.job-offer-that-s-all-i-need-say-it-early-and-we-ll-fix-it-together",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's all I need. Say it early and we'll fix it together.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.job-offer-good-a-quiet-mistake-costs-more-than-a-loud-question",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. A quiet mistake costs more than a loud question.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.job-offer-then-we-re-both-a-little-afraid-of-the-same-thing-that-s-a-decent-start",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we're both a little afraid of the same thing. That's a decent start.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.job-offer-neither-of-us-has-to-pretend-then-come-in-and-we-ll-learn-it-together",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Neither of us has to pretend, then. Come in and we'll learn it together.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.job-offer-maybe-you-will-i-ve-been-wrong-about-people-before-in-both-directions",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Maybe you will. I've been wrong about people before, in both directions.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "disagree",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.job-offer-i-hope-so-but-i-d-rather-plan-for-the-hard-version-than-be-surprised",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "I hope so. But I'd rather plan for the hard version than be surprised.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "disagree",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.job-offer-maybe-you-come-by-employer-before-the-first-day-just-to-see-the-place-and-meet-t",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe you come by {employer} before the first day, just to see the place and meet the people.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "suggest",
+          "requiresFacts": ["employer"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "offer",
+          "beat": "suggest",
+          "requiresFacts": ["employer"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["employer"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.job-offer-i-d-like-that-seeing-it-first-would-settle-my-nerves",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'd like that. Seeing it first would settle my nerves.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.job-offer-maybe-you-come-by-employer-before-the-first-day-just-to-see-the-place-and-meet-t",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.job-offer-would-it-be-an-hour-or-a-whole-morning-i-d-like-to-plan-around-it",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Would it be an hour or a whole morning? I'd like to plan around it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.job-offer-maybe-you-come-by-employer-before-the-first-day-just-to-see-the-place-and-meet-t",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.job-offer-i-d-rather-walk-in-on-the-first-day-it-gives-me-less-time-to-worry",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather walk in on the first day. It gives me less time to worry.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.job-offer-maybe-you-come-by-employer-before-the-first-day-just-to-see-the-place-and-meet-t",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.job-offer-good-come-when-it-s-quiet-and-we-can-talk-without-being-rushed",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Come when it's quiet and we can talk without being rushed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.job-offer-i-ll-tell-them-to-expect-you-it-makes-the-first-day-easier-for-everyone",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I'll tell them to expect you. It makes the first day easier for everyone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.job-offer-an-hour-is-plenty-we-ll-walk-through-and-you-can-ask-what-you-like",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "An hour is plenty. We'll walk through, and you can ask what you like.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.job-offer-would-it-be-an-hour-or-a-whole-morning-i-d-like-to-plan-around-it",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.job-offer-whatever-suits-you-most-people-stay-a-half-hour-and-leave-with-a-list-of-questio",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Whatever suits you. Most people stay a half hour and leave with a list of questions.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.job-offer-would-it-be-an-hour-or-a-whole-morning-i-d-like-to-plan-around-it",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.job-offer-that-s-fine-some-people-do-better-when-there-s-no-time-to-dread-it",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fine. Some people do better when there's no time to dread it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.job-offer-alright-the-first-day-it-is-and-we-ll-make-it-a-gentle-one",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. The first day it is, and we'll make it a gentle one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.job-offer-the-offer-for-a-visit-stays-open-if-you-change-your-mind-it-costs-you-nothing",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "The offer for a visit stays open if you change your mind. It costs you nothing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.job-offer-the-first-day-somewhere-new-is-odd-for-everyone-people-who-come-to-employer-say",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "The first day somewhere new is odd for everyone. People who come to {employer} say they spent it nodding and trying to look useful.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "story",
+          "requiresFacts": ["employer"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "offer",
+          "beat": "story",
+          "requiresFacts": ["employer"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "story",
+          "requiresFacts": ["employer"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.job-offer-what-helped-them-most-that-first-day",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What helped them most that first day?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.job-offer-the-first-day-somewhere-new-is-odd-for-everyone-people-who-come-to-employer-say",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.job-offer-i-think-i-ll-spend-mine-the-same-way-it-s-good-to-know-it-s-normal",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I think I'll spend mine the same way. It's good to know it's normal.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.job-offer-the-first-day-somewhere-new-is-odd-for-everyone-people-who-come-to-employer-say",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.job-offer-that-makes-me-feel-better-about-it-i-appreciate-you-saying-so",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That makes me feel better about it. I appreciate you saying so.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.job-offer-the-first-day-somewhere-new-is-odd-for-everyone-people-who-come-to-employer-say",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.job-offer-someone-showing-them-where-the-coffee-is-and-where-to-put-their-coat-small-thing",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Someone showing them where the coffee is and where to put their coat. Small things.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.job-offer-what-helped-them-most-that-first-day",
+          "beat": "story"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.job-offer-having-one-person-to-ask-so-they-weren-t-guessing-which-question-was-allowed",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Having one person to ask, so they weren't guessing which question was allowed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.job-offer-what-helped-them-most-that-first-day",
+          "beat": "story"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.job-offer-it-is-by-the-second-week-you-ll-wonder-why-it-felt-so-strange",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "It is. By the second week you'll wonder why it felt so strange.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.job-offer-then-you-re-in-good-company-nobody-expects-you-to-know-anything-yet",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then you're in good company. Nobody expects you to know anything yet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.job-offer-i-ll-make-sure-someone-s-looking-out-for-you-that-first-morning",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll make sure someone's looking out for you that first morning.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "thank",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.job-offer-you-won-t-be-left-to-figure-it-out-alone-i-ll-see-to-that",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "You won't be left to figure it out alone. I'll see to that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "thank",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-reason.job-offer-i-m-not-asking-to-change-your-mind-about-position-i-d-just-like-to-know-what-in",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I'm not asking to change your mind about {position}. I'd just like to know what in the offer didn't work.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["position"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-reason.job-offer-no-hard-feelings-about-position-i-only-wish-i-knew-whether-it-was-the-pay-or-the",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "No hard feelings about {position}. I only wish I knew whether it was the {pay} or the work.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["position", "pay"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.job-offer-what-would-you-want-to-know-exactly",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would you want to know, exactly?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.job-offer-i-m-not-asking-to-change-your-mind-about-position-i-d-just-like-to-know-what-in",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.job-offer-it-isn-t-one-thing-and-i-d-rather-not-go-through-it-all",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "It isn't one thing, and I'd rather not go through it all.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.job-offer-i-m-not-asking-to-change-your-mind-about-position-i-d-just-like-to-know-what-in",
+          "beat": "reason"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.job-offer-no-hard-feelings-about-position-i-only-wish-i-knew-whether-it-was-the-pay-or-the",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-accept.job-offer-thank-you-for-asking-instead-of-pushing-i-ll-tell-you-what-i-can",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "Thank you for asking instead of pushing. I'll tell you what I can.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.job-offer-i-m-not-asking-to-change-your-mind-about-position-i-d-just-like-to-know-what-in",
+          "beat": "reason"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.job-offer-no-hard-feelings-about-position-i-only-wish-i-knew-whether-it-was-the-pay-or-the",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.job-offer-whether-it-was-the-hours-the-pay-or-the-work-itself-any-one-of-those-i-can-learn",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Whether it was the hours, the pay, or the work itself. Any one of those I can learn from.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.job-offer-what-would-you-want-to-know-exactly",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.job-offer-just-the-part-that-decided-it-i-won-t-argue-with-it",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Just the part that decided it. I won't argue with it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.job-offer-what-would-you-want-to-know-exactly",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.job-offer-alright-i-won-t-press-the-door-stays-open",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. I won't press. The door stays open.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "disagree",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.job-offer-that-s-fair-you-owe-me-nothing-and-i-ll-leave-it-there",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair. You owe me nothing, and I'll leave it there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "disagree",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.job-offer-that-s-decent-of-you-whatever-you-tell-me-will-help-the-next-offer",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's decent of you. Whatever you tell me will help the next offer.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "accept",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.job-offer-anything-you-can-say-is-welcome-and-none-of-it-goes-against-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Anything you can say is welcome, and none of it goes against you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "accept",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-counter.job-offer-then-would-you-take-position-for-fewer-hours-until-you-know-whether-it-suits-you",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "Then would you take {position} for fewer hours, until you know whether it suits you?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["position"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-counter.job-offer-what-if-i-held-position-open-until-deadline-and-you-told-me-what-would-change-yo",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "What if I held {position} open until {deadline}, and you told me what would change your answer?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["position", "deadline"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.job-offer-fewer-hours-i-could-do-let-s-talk-about-what-that-looks-like",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fewer hours I could do. Let's talk about what that looks like.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.job-offer-then-would-you-take-position-for-fewer-hours-until-you-know-whether-it-suits-you",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.job-offer-holding-it-that-long-is-generous-i-ll-think-about-what-i-d-need",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Holding it that long is generous. I'll think about what I'd need.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.job-offer-what-if-i-held-position-open-until-deadline-and-you-told-me-what-would-change-yo",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.job-offer-fewer-hours-but-only-for-a-month-and-then-we-decide-together",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "Fewer hours, but only for a month, and then we decide together.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.job-offer-then-would-you-take-position-for-fewer-hours-until-you-know-whether-it-suits-you",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.job-offer-i-d-rather-not-stay-half-in-if-it-isn-t-right-i-d-rather-say-so-now",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not stay half in. If it isn't right, I'd rather say so now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.job-offer-then-would-you-take-position-for-fewer-hours-until-you-know-whether-it-suits-you",
+          "beat": "counter"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.job-offer-what-if-i-held-position-open-until-deadline-and-you-told-me-what-would-change-yo",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.job-offer-good-i-ll-find-out-what-s-possible-and-come-back-to-you-soon",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. I'll find out what's possible and come back to you soon.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.job-offer-that-s-all-i-wanted-to-hear-we-can-work-out-the-details-together",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's all I wanted to hear. We can work out the details together.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.job-offer-a-month-and-then-we-decide-that-works-for-me",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "A month and then we decide. That works for me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-bargain.job-offer-fewer-hours-but-only-for-a-month-and-then-we-decide-together",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.job-offer-done-we-ll-put-the-month-on-the-calendar-and-review-it-at-the-end",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Done. We'll put the month on the calendar and review it at the end.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-bargain.job-offer-fewer-hours-but-only-for-a-month-and-then-we-decide-together",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.job-offer-alright-i-respect-that-half-in-helps-no-one",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. I respect that. Half in helps no one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.job-offer-if-something-changes-call-me-i-won-t-hold-the-offer-to-a-promise-you-didn-t-make",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "If something changes, call me. I won't hold the offer to a promise you didn't make.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.job-offer-you-said-no-to-us-before-i-m-asking-again-because-it-s-different-now-position-at",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "You said no to us before. I'm asking again because it's different now: {position} at {employer}, {pay} an hour.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "requiresFacts": [
+            "refused-before",
+            "employer",
+            "position",
+            "pay",
+            "deadline"
+          ]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.job-offer-last-time-you-turned-us-down-and-i-understood-we-d-still-like-you-as-position-at",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Last time you turned us down, and I understood. We'd still like you as {position}, at {pay} an hour, open until {deadline}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "requiresFacts": [
+            "refused-before",
+            "employer",
+            "position",
+            "pay",
+            "deadline"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.job-offer-i-came-to-you-before-about-this-and-now-it-s-real-position-at-employer-pay-an-ho",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I came to you before about this, and now it's real: {position} at {employer}, {pay} an hour.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "requiresFacts": [
+            "asked-before",
+            "employer",
+            "position",
+            "pay",
+            "deadline"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.job-offer-you-helped-us-out-before-and-we-haven-t-forgotten-it-we-d-like-you-as-position-a",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "You helped us out before, and we haven't forgotten it. We'd like you as {position}, at {pay} an hour.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "requiresFacts": [
+            "helped-before",
+            "employer",
+            "position",
+            "pay",
+            "deadline"
+          ]
+        }
+      ],
+      "bearing": "glad",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
     }
   ]
 }
