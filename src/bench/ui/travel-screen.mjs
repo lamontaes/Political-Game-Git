@@ -18,11 +18,18 @@ function grouped(entries) {
   return groups;
 }
 
+/** The people of interest at a place: a small section, never the screen's main part. */
+function smallPeople(title, who) {
+  const section = stripSection(3, title, who);
+  section.classList.add("travel-people");
+  return section;
+}
+
 /**
  * `entries`: [{ group, title, picture, onOpen?, load?, go?, home? }]. An entry with `onOpen`
  * opens its own screen when chosen; otherwise `load()` gives { open, who, does } for the
  * detail side (`who` a node or null, `does` an array of texts) and `go` = { label, onClick }.
- * `labels`: { whoIsThere, whatICanDo }.
+ * `labels`: { peopleOfInterest, whatICanDo }.
  */
 export function travelScreen({ entries, labels }) {
   const tiles = el("div", { className: "travel-tiles" });
@@ -80,7 +87,7 @@ export function travelScreen({ entries, labels }) {
         el("h2", { textContent: entry.title }),
       ),
       ...(list.length ? [facts] : []),
-      ...(info.who ? [stripSection(3, labels.whoIsThere, info.who)] : []),
+      ...(info.who ? [smallPeople(labels.peopleOfInterest, info.who)] : []),
       ...(info.does?.length
         ? [
             stripSection(
