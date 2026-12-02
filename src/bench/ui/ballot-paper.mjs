@@ -14,8 +14,9 @@ import { stripSection, introText } from "./strips.mjs";
  * the law elects on its ticket is one block, each line the candidate and their running mate, one
  * mark for both; `onMark(contestId, candidateId)`
  * (null for leave blank); `know(personId) -> { name, face, summary }`; `onLeave()`.
- * A race that fills several seats at once is one block ("Vote for three"): `seats` is how many,
- * every candidate of the field is listed, and each mark takes one of the places; `marked` is
+ * A race that fills several seats at once is one block: `seats` is how many (the words that say
+ * "vote for three" wait on Story Night, CTO Dec 1), every candidate of the field is listed, and
+ * each mark takes one of the places; `marked` is
  * `{ candidateIds, done }`, and Leave blank closes the places not yet marked.
  */
 export function ballotPaper({ contests, labels, onMark, know, onLeave }) {
@@ -79,17 +80,6 @@ export function ballotPaper({ contests, labels, onMark, know, onLeave }) {
               .replace("{ticket}", contest.ticketTitle)
           : labels.forRace.replace("{title}", contest.title),
       }),
-      ...(contest.seats > 1
-        ? [
-            el("p", {
-              className: "ballot-count",
-              textContent: labels.voteFor.replace(
-                "{n}",
-                labels.numbers?.[contest.seats] ?? String(contest.seats),
-              ),
-            }),
-          ]
-        : []),
       ...contest.candidates.map((c) =>
         choice(
           c.runningMate
