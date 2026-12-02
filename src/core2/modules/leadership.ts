@@ -733,14 +733,14 @@ function assignCommittees(
     seatedAlready: ReadonlySet<string>,
   ): TermRow[] => {
     const authority = authorityId ? byKey.get(authorityId) : undefined;
+    // A member under the usual load is seated first. A side with fewer members than seats left (a
+    // narrow Senate's majority, one seat each across nine committees) then seats members past it, so
+    // the party ratio the chamber's rule gives a committee holds in every committee, the last too.
     const chosen = pool
-      .filter(
-        (t) =>
-          !seatedAlready.has(memberKey(t)) &&
-          (load.get(memberKey(t)) ?? 0) < cap,
-      )
+      .filter((t) => !seatedAlready.has(memberKey(t)))
       .map((t) => ({
         t,
+        over: (load.get(memberKey(t)) ?? 0) >= cap ? 1 : 0,
         r:
           (authority ? rating(api, authority, t, partisan) : 0) +
           campaignParameter("committeeInterestWeight") *
@@ -748,6 +748,10 @@ function assignCommittees(
       }))
       .sort(
         (a, b) =>
+          a.over - b.over ||
+          (a.over
+            ? (load.get(memberKey(a.t)) ?? 0) - (load.get(memberKey(b.t)) ?? 0)
+            : 0) ||
           b.r - a.r ||
           yearsServed(b.t, api.state.date) - yearsServed(a.t, api.state.date) ||
           memberKey(a.t).localeCompare(memberKey(b.t)),

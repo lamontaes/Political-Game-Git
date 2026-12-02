@@ -8,6 +8,7 @@ import { makeButton } from "./button.mjs";
 import { tabBar, chooseTab } from "./tab.mjs";
 import { pickRow } from "./list-row.mjs";
 import { dateWords } from "../../english/plain-words.mjs";
+import { editionDate } from "./newspaper.mjs";
 
 /** A story's printed text: its written paragraphs, else its lede when it is not the headline again. */
 const told = (story) =>
@@ -148,7 +149,7 @@ export function newsBoard({
           ? [el("h2", { textContent: outlet.name })]
           : []),
         el("span", {
-          textContent: dateWords(date, { weekday: true }),
+          textContent: dateWords(editionDate(stories, date), { weekday: true }),
         }),
         // Follow or stop following this paper or station (an outlet the press engine keeps).
         ...(followed?.has(chosen) ? [followControl(chosen)] : []),
