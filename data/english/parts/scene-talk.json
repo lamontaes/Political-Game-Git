@@ -102763,7 +102763,7 @@
       "key": "scene-talk.reply-decline.that-sounds-like-a-lot-of-work-i-ll-keep-my-own-name-for-on-the-shelf",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "That sounds like a lot of work. I'll stay out of it for {office}.",
+      "text": "That's a lot of work, and I'm not ready to sign for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -103042,7 +103042,7 @@
       "key": "scene-talk.reply-agree.then-my-name-goes-on-it-after-all-close-enough-is-close-enough-for",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Then my name goes on it after all. You're close enough to count for {office}.",
+      "text": "Then my name goes on it after all. Every name matters for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -104267,7 +104267,7 @@
       "key": "scene-talk.reply-decline.i-gave-you-my-vote-not-a-leash-i-m-not-keeping-score-on",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I gave you my vote. I won't be checking up on you about {cause}.",
+      "text": "I gave you my vote, but I can't promise to check up on you about {cause}.",
       "uses": [
         {
           "subject": "scene",
