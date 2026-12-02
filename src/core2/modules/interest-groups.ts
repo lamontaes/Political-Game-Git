@@ -51,20 +51,14 @@ import { reachParameter } from "../laws-in-force";
 import { CORRUPTION_MODULE_ID, considerBribe } from "./laws";
 import { settleBribes } from "../laws-in-force";
 
-export const INTEREST_GROUPS_MODULE_ID = "core2-interest-groups-v1";
+import {
+  groupsHere,
+  groupStance,
+  INTEREST_GROUPS_MODULE_ID,
+  type GroupRow,
+} from "./interest-group-rows";
+export { groupsHere, groupStance, INTEREST_GROUPS_MODULE_ID, type GroupRow };
 const DUES_KIND = "interest-group-dues";
-
-export interface GroupRow {
-  readonly id: string;
-  readonly organizationId: string;
-  readonly interest: string;
-  readonly formedOn: string;
-  readonly formedOver: string;
-  readonly memberOrganizationIds: readonly string[];
-  /** The residents who joined a residents' group. */
-  readonly memberPersonIds?: readonly string[];
-  readonly lobbyistId: string | null;
-}
 
 export interface LobbyMeeting {
   readonly id: string;
@@ -735,28 +729,6 @@ const groupIdFor = (town: string, question: string, side: number) =>
   `group:${town}:${question}:${side > 0 ? "for" : "against"}`;
 
 /**
- * What a group stands for, as positions on policy questions (read-only, for
- * the engines that weigh a group's backing, such as a campaign's
- * endorsements): a residents' group its question on its own side, an
- * employers' group against the policy that binds its members. An employers'
- * group formed over a wage bill keeps no question on its row, so it states
- * none.
- */
-export function groupStance(
-  group: Readonly<GroupRow>,
-): readonly { readonly question: string; readonly position: number }[] {
-  if (group.interest.startsWith("employers:"))
-    return [
-      { question: group.interest.slice("employers:".length), position: -1 },
-    ];
-  if (group.id.endsWith(":for"))
-    return [{ question: group.interest, position: 1 }];
-  if (group.id.endsWith(":against"))
-    return [{ question: group.interest, position: -1 }];
-  return [];
-}
-
-/**
  * Whether a resident joins a side's group: how hard the side pulls them (their
  * view toward it, doubled where it touches their own life) and how strongly
  * the group's members already draw them in (their closest tie to one), against
@@ -1073,10 +1045,6 @@ function hearingWitnesses(
           ...witnessLife(api, row.people[at]!, question),
         });
   return out;
-}
-
-export function groupsHere(api: CoreAPI): readonly GroupRow[] {
-  return table(api, "groups").rows() as unknown as GroupRow[];
 }
 
 /** One group by its id, or undefined where none is kept under it. */
