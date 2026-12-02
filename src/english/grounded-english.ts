@@ -140,6 +140,31 @@ const SLOT = /\{\{([a-z][a-z0-9-]*)\}\}/g;
 const AN_MARK = "\u0001";
 
 /**
+ * A slot's words, marked when the line's own "a" stands just before them and
+ * they open on a vowel sound (the CTO, Dec 2: "I came into a America"); every
+ * slot fill calls it with the template and the slot's place in it, and
+ * `saidArticles` then says the marked "a" as "an".
+ */
+export function articleMarked(
+  template: string,
+  at: number,
+  said: string,
+): string {
+  return /(?:^|\s)[Aa]\s$/.test(template.slice(Math.max(0, at - 3), at)) &&
+    /^[aeiou]/i.test(said) &&
+    !/^(?:u[nst]|use|uni|one|once|eu)/i.test(said)
+    ? `${AN_MARK}${said}`
+    : said;
+}
+
+/** A filled line with each "a" that `articleMarked` marked said as "an". */
+export function saidArticles(text: string): string {
+  return text
+    .replace(new RegExp(`\\b([Aa]) ${AN_MARK}`, "g"), "$1n ")
+    .replaceAll(AN_MARK, "");
+}
+
+/**
  * A template with each phrase that ends a sentence on a slot said again
  * dropped, or said as its fact's tail row gives (`GroundedEnglishFact.tails`;
  * the CTO, Dec 2: "a slot said again in a tail phrase drops the phrase").
@@ -215,8 +240,8 @@ export function renderGroundedEnglish(
   // sentence by the joiner (`framedByAge`): it keeps it.
   // A slot the line itself follows with a comma or a possessive ("{{name}}'s
   // name") takes the bare name: no appositive inside a possessive.
-  const text = (
-    variant.kind === "verbatim"
+  const text = saidArticles(
+    (variant.kind === "verbatim"
       ? packet.facts[variant.factKey]!.text
       : withoutTails(variant.text, packet.facts).replace(
           SLOT,
@@ -232,22 +257,11 @@ export function renderGroundedEnglish(
             // Township Board of Supervisors"; Story Campaign, Dec 2).
             if (/\bthe\s$/i.test(whole.slice(Math.max(0, at - 4), at)))
               return said.replace(/^the\s+/i, "");
-            // The line's own "a" before words that open on a vowel sound
-            // says "an" (the CTO, Dec 2: "I came into a America"); marked
-            // here, said below.
-            return /(?:^|\s)[Aa]\s$/.test(
-              whole.slice(Math.max(0, at - 3), at),
-            ) &&
-              /^[aeiou]/i.test(said) &&
-              !/^(?:u[nst]|use|uni|one|once|eu)/i.test(said)
-              ? `${AN_MARK}${said}`
-              : said;
+            return articleMarked(whole, at, said);
           },
         )
-  )
-    .replace(/,+(?=[.!?;:,)"\u201d])/g, "")
-    .replace(new RegExp(`\\b([Aa]) ${AN_MARK}`, "g"), "$1n ")
-    .replaceAll(AN_MARK, "");
+    ).replace(/,+(?=[.!?;:,)"\u201d])/g, ""),
+  );
 
   const sourceRecordIds = new Set<EntityId>(packet.sourceRecordIds);
   for (const key of factKeys)
