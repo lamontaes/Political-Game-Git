@@ -34,6 +34,7 @@ import outlineJournalBank from "../../data/english/parts/outline-journal.json" w
 import type { EntityId } from "../core2/kernel/brands";
 import { stableHash } from "../core2/kernel/ids";
 import { admittedParts, directorSlots } from "./bank-parts";
+import { joinPieces } from "./english-composition";
 import { SAID_AS_DATA } from "./said-as";
 import {
   renderGroundedEnglish,
@@ -70,6 +71,15 @@ interface SectionRow {
    * from a second point drawn from the world, not from stock slots).
    */
   readonly point?: number;
+  /**
+   * A point said as a paragraph (owner, Dec 1, Desk Q4: "2 or 3 points, each
+   * a paragraph": name it, why it matters, a story from this world, what I'll
+   * do): where the shape said fewer than `least` sentences, the section goes
+   * on with these moves, in order, each where a piece can say it after the
+   * sentence before.
+   */
+  readonly develop?: readonly string[];
+  readonly least?: { readonly value: number };
 }
 
 /** One order the row's movable sections may be said in, and the facets that pull a speaker toward it. */
@@ -223,7 +233,13 @@ export interface ToldSentence {
   readonly shape: string;
   readonly move: string;
   readonly text: string;
+  /** The sentence's last piece: the one a later piece's `after` follows. */
   readonly piece: string;
+  /**
+   * Every piece the sentence was said from, in order: a clause (a piece
+   * that ends on a comma) and the sentence it goes on into, or the one piece.
+   */
+  readonly pieces: readonly string[];
   /** The paragraph it is said in, from 0. */
   readonly paragraph: number;
   readonly camera: string | null;
@@ -627,6 +643,63 @@ export function withPolicyFacts(
   return out;
 }
 
+/**
+ * Joins each clause the shape said (a sentence whose piece ends on a comma)
+ * with the sentence after it into one sentence of both pieces, worded by the
+ * one joining rule an address's record re-says it by (`joinPieces`); every
+ * sentence opens on a capital. A clause with no sentence after it is left out;
+ * false where it was one the shape cannot do without.
+ */
+function joinClauses(saying: ToldSentence[], required: boolean[]): boolean {
+  const out: ToldSentence[] = [];
+  let pending: ToldSentence | null = null;
+  let pendingRequired = false;
+  for (const [at, sentence] of saying.entries()) {
+    const joined: ToldSentence = pending
+      ? {
+          ...sentence,
+          text: joinPieces([pending.text, sentence.text]),
+          pieces: [...pending.pieces, ...sentence.pieces],
+          facts: [...new Set([...pending.facts, ...sentence.facts])],
+          sourceRecordIds: [
+            ...new Set([
+              ...pending.sourceRecordIds,
+              ...sentence.sourceRecordIds,
+            ]),
+          ],
+        }
+      : { ...sentence, text: joinPieces([sentence.text]) };
+    pending = null;
+    if (/,$/.test(joined.text)) {
+      pending = joined;
+      pendingRequired = !!required[at];
+      continue;
+    }
+    out.push(joined);
+  }
+  saying.splice(0, saying.length, ...out);
+  return !(pending && pendingRequired);
+}
+
+const POINT_FACTS = (
+  outlineData as unknown as {
+    pointFacts: { names: readonly string[]; prefixes: readonly string[] };
+  }
+).pointFacts;
+
+/** The text's facts without those of its own point (outlines.json `pointFacts`), for a section said on another point. */
+export function withoutPointFacts(
+  facts: Readonly<Record<string, GroundedEnglishFact | undefined>>,
+): Record<string, GroundedEnglishFact | undefined> {
+  return Object.fromEntries(
+    Object.entries(facts).filter(
+      ([key]) =>
+        !POINT_FACTS.names.includes(key) &&
+        !POINT_FACTS.prefixes.some((prefix) => key.startsWith(prefix)),
+    ),
+  );
+}
+
 /** One telling; `full` says every optional section and move that fits. */
 function tellOnce(input: TellingInput, full: boolean): Told | null {
   const row = outlineRow(input.kind);
@@ -648,7 +721,7 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
     const point = section.point ? input.points?.[section.point - 1] : undefined;
     const own = point ? withPolicyFacts(point) : undefined;
     if (section.point && !own) continue;
-    const here = own ? { ...facts, ...own } : facts;
+    const here = own ? { ...withoutPointFacts(facts), ...own } : facts;
     const knownHere: TellingInput = own ? { ...known, facts: here } : known;
     if (!holds(here, section.when)) {
       if (section.required) return null;
@@ -690,9 +763,8 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
       const saidMoves: string[] = [];
       let before = opens ? "start" : (last?.move ?? "start");
       let failed = false;
-      for (const raw of shape.moves) {
-        const optional = raw.endsWith("?");
-        const move = optional ? raw.slice(0, -1) : raw;
+      /** Word one move into the shape's sentences; false where it could not be said. */
+      const sayMove = (move: string, optional: boolean, draws: boolean) => {
         const worded = wordMove(
           movesHere,
           row.surface,
@@ -704,14 +776,13 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
         );
         if (!worded) {
           input.onMiss?.(section.name, name, move);
-          if (optional) continue;
-          failed = true;
-          break;
+          return false;
         }
         // A move the shape may leave out is said where the speaker leans
         // toward its words more than toward saying less.
         if (
           optional &&
+          draws &&
           !full &&
           !says(
             leanOf(input.traits, worded.part.lean),
@@ -720,7 +791,7 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
             `${draw}/${section.name}/${name}/${move}/says`,
           )
         )
-          continue;
+          return false;
         taken.add(worded.part.key);
         for (const said of worded.said)
           spending.set(said, (spending.get(said) ?? 0) + 1);
@@ -730,18 +801,54 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
           move,
           text: worded.text,
           piece: worded.part.key,
+          pieces: [worded.part.key],
           paragraph: opens ? paragraph + 1 : paragraph,
           camera: section.camera ?? null,
           facts: worded.facts,
           sourceRecordIds: worded.ids,
         });
+        required.push(!optional);
         saidFacts[`said-${move}`] = {
           text: "yes",
           sourceRecordIds: input.sourceRecordIds,
         };
         saidMoves.push(move);
         before = move;
+        return true;
+      };
+      /** Whether each sentence said is one the shape cannot do without. */
+      const required: boolean[] = [];
+      for (const raw of shape.moves) {
+        const optional = raw.endsWith("?");
+        const move = optional ? raw.slice(0, -1) : raw;
+        if (!sayMove(move, optional, true) && !optional) {
+          failed = true;
+          break;
+        }
       }
+      // A point said as a paragraph: the section goes on with its develop
+      // moves until it holds `least` sentences, each where it can be said.
+      // A clause is not a sentence of its own: it counts with the one after it.
+      const least = section.least?.value ?? 0;
+      const whole = () => saying.filter((row) => !/,$/.test(row.text)).length;
+      // Where the list starts is the text's own draw, so points across
+      // texts do not all go on with the same move (the sameness gate).
+      const develop = section.develop ?? [];
+      const from = develop.length
+        ? Number(
+            BigInt(`0x${stableHash(`${draw}/${section.name}/develop`)}`) %
+              BigInt(develop.length),
+          )
+        : 0;
+      for (const move of [...develop.slice(from), ...develop.slice(0, from)]) {
+        if (failed || whole() >= least) break;
+        if (saidMoves.includes(move)) continue;
+        sayMove(move, true, false);
+      }
+      // A clause (a piece that ends on a comma) goes on into the sentence
+      // after it, as one sentence of both pieces; one with nothing after it
+      // is not said, and the shape fails where it could not do without it.
+      if (!failed && !joinClauses(saying, required)) failed = true;
       if (!failed && saying.length) {
         told = saying;
         for (const [slot, count] of spending) spent.set(slot, count);
@@ -783,8 +890,9 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
             section: section.name,
             shape: "bridge",
             move: "bridge",
-            text: bridge.text,
+            text: joinPieces([bridge.text]),
             piece: bridge.part.key,
+            pieces: [bridge.part.key],
             paragraph: paragraph + 1,
             camera: section.camera ?? null,
             facts: bridge.facts,
@@ -795,7 +903,8 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
       }
     }
     if (opens) paragraph += 1;
-    for (const sentence of told) saidHere.add(sentence.piece);
+    for (const sentence of told)
+      for (const piece of sentence.pieces) saidHere.add(piece);
     sentences.push(...told);
     facts[`told-${section.name}`] = {
       text: "yes",
