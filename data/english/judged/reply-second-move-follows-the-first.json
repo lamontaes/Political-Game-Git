@@ -88,6 +88,20 @@
       ],
       "why": "The line before gives a vote detail and does not push a call, so Not yet answers nothing asked."
     },
+    "1p5uc4tsyw9": {
+      "keys": [
+        "scene-talk.state-tell.opponent-s-people-stood-on-my-porch-and-told-me-opponent-is-against-about-i-ve-b",
+        "scene-talk.reply-thank.i-m-glad-you-told-me-i-d-want-to-hear-about-issue-before-it-reaches-the-newspape"
+      ],
+      "why": "Neighbor is puzzled that opponent opposes {about}; reply ignores that and talks generically of issue/newspaper."
+    },
+    "1wfysfxubn4": {
+      "keys": [
+        "scene-talk.state-tell.opponent-s-campaign-is-talking-about-issue-everywhere-it-reached-me",
+        "scene-talk.reply-thank.i-m-glad-you-told-me-i-d-want-to-hear-about-issue-before-it-reaches-the-newspape"
+      ],
+      "why": "Neighbor says it is already everywhere; 'before it reaches the newspaper' doesn't fit."
+    },
     "1yl45mnadg8": {
       "keys": [
         "scene-talk.state-ask.that-s-lead-votes-ahead-who-do-you-thank-first",
@@ -110,5 +124,5 @@
       "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
     }
   },
-  "yesHash": "0c7f1vt3ibf"
+  "yesHash": "2gnyikbgygl"
 }

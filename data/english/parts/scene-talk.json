@@ -101644,10 +101644,10 @@
       ]
     },
     {
-      "key": "scene-talk.state-tell.opponent-s-people-knocked-on-my-door-about-issue-and-what-they-said-about-about",
+      "key": "scene-talk.state-tell.opponent-s-people-knocked-on-my-door-about-issue-and-what-they-said-on-about-stu",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "{opponent}'s people knocked on my door about {issue}, and what they said about {about} stuck with me all week. I thought you should hear it from me.",
+      "text": "{opponent}'s people knocked on my door about {issue}, and what they said on {about} stuck with me all week. I thought you should hear it from me.",
       "uses": [
         {
           "subject": "scene",
@@ -101687,7 +101687,7 @@
           "role": "asked",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.state-tell.opponent-s-people-knocked-on-my-door-about-issue-and-what-they-said-about-about",
+          "after": "scene-talk.state-tell.opponent-s-people-knocked-on-my-door-about-issue-and-what-they-said-on-about-stu",
           "requiresFacts": ["about"]
         }
       ],
@@ -101705,10 +101705,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.then-i-ll-answer-it-at-the-same-houses-issue-deserves-a-better-answer-than-the-o",
+      "key": "scene-talk.reply-promise.then-i-ll-answer-it-at-the-same-houses-they-gave-you-a-poor-answer-on-issue-and",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "Then I'll answer it at the same houses. {issue} deserves a better answer than the one they gave you.",
+      "text": "Then I'll answer it at the same houses. They gave you a poor answer on {issue}, and people deserve a better one.",
       "uses": [
         {
           "subject": "scene",
@@ -101717,7 +101717,7 @@
           "role": "asked",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.state-tell.opponent-s-people-knocked-on-my-door-about-issue-and-what-they-said-about-about",
+          "after": "scene-talk.state-tell.opponent-s-people-knocked-on-my-door-about-issue-and-what-they-said-on-about-stu",
           "requiresFacts": ["issue"]
         }
       ],
@@ -101747,7 +101747,7 @@
           "role": "asked",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.state-tell.opponent-s-people-knocked-on-my-door-about-issue-and-what-they-said-about-about",
+          "after": "scene-talk.state-tell.opponent-s-people-knocked-on-my-door-about-issue-and-what-they-said-on-about-stu",
           "requiresFacts": ["place"]
         }
       ],
@@ -101807,7 +101807,7 @@
           "role": "asker",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.reply-promise.then-i-ll-answer-it-at-the-same-houses-issue-deserves-a-better-answer-than-the-o",
+          "after": "scene-talk.reply-promise.then-i-ll-answer-it-at-the-same-houses-they-gave-you-a-poor-answer-on-issue-and",
           "requiresFacts": ["issue", "place"]
         }
       ],
@@ -102066,10 +102066,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.then-do-that-i-d-like-to-hear-how-issue-goes-over-with-the-people-on-my-street",
+      "key": "scene-talk.follow-thank.then-do-that-i-d-like-to-hear-how-it-goes-over-with-the-people-on-my-street",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Then do that. I'd like to hear how {issue} goes over with the people on my street.",
+      "text": "Then do that. I'd like to hear how it goes over with the people on my street.",
       "uses": [
         {
           "subject": "scene",
@@ -102078,8 +102078,7 @@
           "role": "asker",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.reply-promise.then-they-ve-picked-a-side-on-issue-before-talking-to-anyone-who-d-live-with-it",
-          "requiresFacts": ["issue"]
+          "after": "scene-talk.reply-promise.then-they-ve-picked-a-side-on-issue-before-talking-to-anyone-who-d-live-with-it"
         }
       ],
       "bearing": "warm",
@@ -102247,10 +102246,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.then-i-ll-keep-saying-what-i-ve-been-saying-issue-won-t-be-settled-by-who-knocks",
+      "key": "scene-talk.reply-promise.then-i-ll-keep-saying-what-i-ve-been-saying-who-knocks-first-won-t-settle-issue",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "Then I'll keep saying what I've been saying. {issue} won't be settled by who knocks first.",
+      "text": "Then I'll keep saying what I've been saying. Who knocks first won't settle {issue}.",
       "uses": [
         {
           "subject": "scene",
@@ -102349,7 +102348,7 @@
           "role": "asker",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.reply-promise.then-i-ll-keep-saying-what-i-ve-been-saying-issue-won-t-be-settled-by-who-knocks",
+          "after": "scene-talk.reply-promise.then-i-ll-keep-saying-what-i-ve-been-saying-who-knocks-first-won-t-settle-issue",
           "requiresFacts": ["issue"]
         }
       ],
@@ -102819,10 +102818,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-for-telling-me-issue-worked-on-you-that-s-more-useful-than-hearing-it",
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-their-word-on-issue-worked-on-you-that-s-more-useful-th",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me {issue} worked on you. That's more useful than hearing it didn't.",
+      "text": "Thank you for telling me their word on {issue} worked on you. That's more useful than hearing it didn't.",
       "uses": [
         {
           "subject": "scene",
@@ -102921,7 +102920,7 @@
           "role": "asker",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.reply-thank.thank-you-for-telling-me-issue-worked-on-you-that-s-more-useful-than-hearing-it",
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-their-word-on-issue-worked-on-you-that-s-more-useful-th",
           "requiresFacts": ["place"]
         }
       ],
@@ -103065,10 +103064,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.then-i-ll-answer-it-issue-is-too-important-to-leave-sitting-in-people-s-mailboxe",
+      "key": "scene-talk.reply-promise.then-i-ll-answer-it-i-won-t-leave-issue-sitting-in-people-s-mailboxes",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "Then I'll answer it. {issue} is too important to leave sitting in people's mailboxes.",
+      "text": "Then I'll answer it. I won't leave {issue} sitting in people's mailboxes.",
       "uses": [
         {
           "subject": "scene",
@@ -103167,7 +103166,7 @@
           "role": "asker",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.reply-promise.then-i-ll-answer-it-issue-is-too-important-to-leave-sitting-in-people-s-mailboxe",
+          "after": "scene-talk.reply-promise.then-i-ll-answer-it-i-won-t-leave-issue-sitting-in-people-s-mailboxes",
           "requiresFacts": ["issue"]
         }
       ],
@@ -103395,10 +103394,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.they-re-saying-issue-is-something-only-opponent-takes-seriously-i-don-t-believe",
+      "key": "scene-talk.follow-answer.they-re-saying-only-opponent-takes-issue-seriously-i-don-t-believe-it-but-plenty",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "They're saying {issue} is something only {opponent} takes seriously. I don't believe it, but plenty of others will.",
+      "text": "They're saying only {opponent} takes {issue} seriously. I don't believe it, but plenty of others will.",
       "uses": [
         {
           "subject": "scene",
@@ -103408,7 +103407,7 @@
           "purpose": "rival-word",
           "key": "news-received",
           "after": "scene-talk.reply-ask.what-are-they-saying-about-issue-i-d-rather-hear-it-from-someone-who-has-come-to",
-          "requiresFacts": ["issue", "opponent"]
+          "requiresFacts": ["opponent", "issue"]
         }
       ],
       "bearing": "guarded",
@@ -103497,7 +103496,7 @@
           "role": "asked",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.follow-answer.they-re-saying-issue-is-something-only-opponent-takes-seriously-i-don-t-believe",
+          "after": "scene-talk.follow-answer.they-re-saying-only-opponent-takes-issue-seriously-i-don-t-believe-it-but-plenty",
           "requiresFacts": ["issue"]
         }
       ],
@@ -103665,10 +103664,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.they-re-saying-issue-is-a-promise-only-opponent-will-keep-i-wanted-you-to-hear-i",
+      "key": "scene-talk.follow-answer.they-re-saying-only-opponent-will-keep-a-promise-on-issue-i-wanted-you-to-hear-i",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "They're saying {issue} is a promise only {opponent} will keep. I wanted you to hear it from someone who has nothing to sell you.",
+      "text": "They're saying only {opponent} will keep a promise on {issue}. I wanted you to hear it from someone who has nothing to sell you.",
       "uses": [
         {
           "subject": "scene",
@@ -103678,7 +103677,7 @@
           "purpose": "rival-word",
           "key": "news-received",
           "after": "scene-talk.reply-ask.what-are-they-saying-about-issue-and-thank-you-for-coming-back-after-the-way-i-a",
-          "requiresFacts": ["issue", "opponent"]
+          "requiresFacts": ["opponent", "issue"]
         }
       ],
       "bearing": "calm",
@@ -103767,7 +103766,7 @@
           "role": "asked",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.follow-answer.they-re-saying-issue-is-a-promise-only-opponent-will-keep-i-wanted-you-to-hear-i",
+          "after": "scene-talk.follow-answer.they-re-saying-only-opponent-will-keep-a-promise-on-issue-i-wanted-you-to-hear-i",
           "requiresFacts": ["issue"]
         }
       ],
@@ -103935,10 +103934,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.they-re-saying-issue-is-something-opponent-has-already-got-a-plan-for-and-that-y",
+      "key": "scene-talk.follow-answer.they-re-saying-opponent-has-already-got-a-plan-on-issue-and-that-you-haven-t-sai",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "They're saying {issue} is something {opponent} has already got a plan for, and that you haven't said a word. That last part is the one I'd answer.",
+      "text": "They're saying {opponent} has already got a plan on {issue}, and that you haven't said a word. That last part is the one I'd answer.",
       "uses": [
         {
           "subject": "scene",
@@ -103948,7 +103947,7 @@
           "purpose": "rival-word",
           "key": "news-received",
           "after": "scene-talk.reply-ask.what-are-they-saying-about-issue-you-ve-done-me-the-favor-of-telling-me-so-i-ll",
-          "requiresFacts": ["issue", "opponent"]
+          "requiresFacts": ["opponent", "issue"]
         }
       ],
       "bearing": "calm",
@@ -104037,7 +104036,7 @@
           "role": "asked",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.follow-answer.they-re-saying-issue-is-something-opponent-has-already-got-a-plan-for-and-that-y",
+          "after": "scene-talk.follow-answer.they-re-saying-opponent-has-already-got-a-plan-on-issue-and-that-you-haven-t-sai",
           "requiresFacts": ["issue"]
         }
       ],
@@ -104231,10 +104230,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.then-i-ll-answer-it-issue-is-too-close-to-people-in-place-to-let-their-word-be-t",
+      "key": "scene-talk.reply-promise.then-i-ll-answer-it-people-in-place-are-too-close-to-issue-to-let-their-word-be",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "Then I'll answer it. {issue} is too close to people in {place} to let their word be the last one.",
+      "text": "Then I'll answer it. People in {place} are too close to {issue} to let their word be the last one.",
       "uses": [
         {
           "subject": "scene",
@@ -104244,7 +104243,7 @@
           "purpose": "rival-word",
           "key": "news-received",
           "after": "tell",
-          "requiresFacts": ["issue", "place"],
+          "requiresFacts": ["place", "issue"],
           "excludesFacts": ["own-stand"]
         }
       ],
@@ -104334,7 +104333,7 @@
           "role": "asker",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.reply-promise.then-i-ll-answer-it-issue-is-too-close-to-people-in-place-to-let-their-word-be-t",
+          "after": "scene-talk.reply-promise.then-i-ll-answer-it-people-in-place-are-too-close-to-issue-to-let-their-word-be",
           "requiresFacts": ["place"]
         }
       ],
@@ -104352,10 +104351,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.you-re-welcome-where-issue-is-concerned-it-s-easier-to-answer-something-you-ve-h",
+      "key": "scene-talk.follow-accept.you-re-welcome-on-issue-it-s-easier-to-answer-something-you-ve-heard-than-someth",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "You're welcome. Where {issue} is concerned, it's easier to answer something you've heard than something you haven't.",
+      "text": "You're welcome. On {issue}, it's easier to answer something you've heard than something you haven't.",
       "uses": [
         {
           "subject": "scene",
@@ -104744,10 +104743,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.i-m-glad-you-told-me-issue-is-exactly-what-i-d-want-to-hear-about-before-it-reac",
+      "key": "scene-talk.reply-thank.i-m-glad-you-told-me-i-d-want-to-hear-about-issue-before-it-reaches-the-newspape",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "I'm glad you told me. {issue} is exactly what I'd want to hear about before it reaches the newspaper.",
+      "text": "I'm glad you told me. I'd want to hear about {issue} before it reaches the newspaper.",
       "uses": [
         {
           "subject": "scene",
@@ -104846,7 +104845,7 @@
           "role": "asker",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.reply-thank.i-m-glad-you-told-me-issue-is-exactly-what-i-d-want-to-hear-about-before-it-reac",
+          "after": "scene-talk.reply-thank.i-m-glad-you-told-me-i-d-want-to-hear-about-issue-before-it-reaches-the-newspape",
           "requiresFacts": ["issue"]
         }
       ],
@@ -105376,10 +105375,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.i-worry-about-that-too-being-second-on-issue-feels-like-arguing-with-something-p",
+      "key": "scene-talk.reply-tell.i-worry-about-that-too-being-second-on-issue-feels-like-arguing-with-what-people",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I worry about that too. Being second on {issue} feels like arguing with something people already believe.",
+      "text": "I worry about that too. Being second on {issue} feels like arguing with what people already believe.",
       "uses": [
         {
           "subject": "scene",
@@ -105419,7 +105418,7 @@
           "role": "asker",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.reply-tell.i-worry-about-that-too-being-second-on-issue-feels-like-arguing-with-something-p",
+          "after": "scene-talk.reply-tell.i-worry-about-that-too-being-second-on-issue-feels-like-arguing-with-what-people",
           "beat": "worry",
           "requiresFacts": ["issue"]
         }
@@ -105707,10 +105706,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.it-s-only-a-look-you-can-change-it-and-issue-is-a-good-place-to-start",
+      "key": "scene-talk.follow-comfort.it-s-only-a-look-you-can-change-it-and-a-good-place-to-start-is-issue",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "It's only a look. You can change it, and {issue} is a good place to start.",
+      "text": "It's only a look. You can change it, and a good place to start is {issue}.",
       "uses": [
         {
           "subject": "scene",
@@ -106130,10 +106129,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.i-ll-write-it-down-and-read-it-to-you-first-so-you-can-tell-me-if-issue-sounds-l",
+      "key": "scene-talk.reply-agree.i-ll-write-it-down-and-read-it-to-you-first-so-you-can-tell-me-if-it-sounds-like",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'll write it down and read it to you first, so you can tell me if {issue} sounds like me.",
+      "text": "I'll write it down and read it to you first, so you can tell me if it sounds like me on {issue}.",
       "uses": [
         {
           "subject": "scene",
@@ -106173,7 +106172,7 @@
           "role": "asker",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.reply-agree.i-ll-write-it-down-and-read-it-to-you-first-so-you-can-tell-me-if-issue-sounds-l",
+          "after": "scene-talk.reply-agree.i-ll-write-it-down-and-read-it-to-you-first-so-you-can-tell-me-if-it-sounds-like",
           "beat": "suggest",
           "requiresFacts": ["issue"]
         }
@@ -106254,10 +106253,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.i-d-rather-not-write-it-down-said-out-loud-issue-sounds-like-me-written-it-sound",
+      "key": "scene-talk.reply-decline.i-d-rather-not-write-it-down-said-out-loud-i-sound-like-myself-on-issue-written",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather not write it down. Said out loud, {issue} sounds like me. Written, it sounds like a campaign.",
+      "text": "I'd rather not write it down. Said out loud, I sound like myself on {issue}. Written, it sounds like a campaign.",
       "uses": [
         {
           "subject": "scene",
@@ -106297,7 +106296,7 @@
           "role": "asker",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.reply-decline.i-d-rather-not-write-it-down-said-out-loud-issue-sounds-like-me-written-it-sound",
+          "after": "scene-talk.reply-decline.i-d-rather-not-write-it-down-said-out-loud-i-sound-like-myself-on-issue-written",
           "beat": "suggest",
           "requiresFacts": ["issue"]
         }
@@ -106668,10 +106667,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.i-ll-come-back-to-your-street-issue-isn-t-something-to-touch-once-and-leave",
+      "key": "scene-talk.reply-tell.i-ll-come-back-to-your-street-i-won-t-touch-issue-once-and-leave",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I'll come back to your street. {issue} isn't something to touch once and leave.",
+      "text": "I'll come back to your street. I won't touch {issue} once and leave.",
       "uses": [
         {
           "subject": "scene",
@@ -106711,7 +106710,7 @@
           "role": "asker",
           "purpose": "rival-word",
           "key": "news-received",
-          "after": "scene-talk.reply-tell.i-ll-come-back-to-your-street-issue-isn-t-something-to-touch-once-and-leave",
+          "after": "scene-talk.reply-tell.i-ll-come-back-to-your-street-i-won-t-touch-issue-once-and-leave",
           "beat": "story",
           "requiresFacts": ["issue"]
         }
