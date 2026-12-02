@@ -101642,6 +101642,1919 @@
         "a-winner-waits-by-the-phone-for-a-concession",
         "concession-night-situation"
       ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-phone-rings-it-s-name-who-chairs-the-party-party",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "The phone rings. It's {name}, who chairs the {party} Party.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "narrate", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-from-the-party-party-is-on-the-line",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{name}, from the {party} Party, is on the line.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "narrate", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.your-phone-lights-up-with-a-call-from-name-at-the-party-party",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "Your phone lights up with a call from {name} at the {party} Party.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "narrate", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.open-greet.hello-it-s-name-have-you-got-a-minute",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Hello, it's {name}. Have you got a minute?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "greet", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.open-greet.hi-it-s-name-with-the-party-party-is-this-a-good-time",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Hi, it's {name} with the {party} Party. Is this a good time?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "greet", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.open-greet.it-s-name-i-hope-i-m-not-catching-you-at-a-bad-moment",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "It's {name}. I hope I'm not catching you at a bad moment.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "greet", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.state-request.we-re-holding-the-party-party-s-meeting-on-day-and-i-d-like-you-to-come",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "We're holding the {party} Party's meeting on {day}, and I'd like you to come.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "excludesFacts": ["guest"],
+          "requiresFacts": ["day", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "request", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.state-request.the-party-party-meets-on-day-will-you-come-i-d-like-you-there",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "The {party} Party meets on {day}. Will you come? I'd like you there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "excludesFacts": ["guest"],
+          "requiresFacts": ["day", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "request", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.state-request.i-m-calling-to-ask-you-to-the-party-party-s-next-meeting-on-day",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I'm calling to ask you to the {party} Party's next meeting, on {day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "excludesFacts": ["guest"],
+          "requiresFacts": ["day", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "request", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.state-request.the-party-party-meets-on-day-and-anyone-is-welcome-i-d-like-you-to-come-and-see",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "The {party} Party meets on {day}, and anyone is welcome. I'd like you to come and see what it's like. Going wouldn't sign you up for anything.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "guest", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "request", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.state-request.i-m-calling-to-invite-you-to-the-party-party-s-meeting-on-day-you-don-t-have-to",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I'm calling to invite you to the {party} Party's meeting on {day}. You don't have to be a member to come, and coming doesn't make you one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "guest", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "request", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.state-request.we-meet-on-day-and-you-d-be-welcome-whether-you-re-a-member-or-not-would-you-com",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "We meet on {day}, and you'd be welcome whether you're a member or not. Would you come?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "guest"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "request", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-goes-on-at-those-meetings-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What goes on at those meetings, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.we-re-holding-the-party-party-s-meeting-on-day-and-i-d-like-you-to-come"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-will-you-come-i-d-like-you-there"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.i-m-calling-to-ask-you-to-the-party-party-s-next-meeting-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-and-anyone-is-welcome-i-d-like-you-to-come-and-see"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.i-m-calling-to-invite-you-to-the-party-party-s-meeting-on-day-you-don-t-have-to"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.we-meet-on-day-and-you-d-be-welcome-whether-you-re-a-member-or-not-would-you-com"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "curious",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-ask.who-comes-to-those-meetings-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who comes to those meetings, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.we-re-holding-the-party-party-s-meeting-on-day-and-i-d-like-you-to-come"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-will-you-come-i-d-like-you-there"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.i-m-calling-to-ask-you-to-the-party-party-s-next-meeting-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-and-anyone-is-welcome-i-d-like-you-to-come-and-see"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.i-m-calling-to-invite-you-to-the-party-party-s-meeting-on-day-you-don-t-have-to"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.we-meet-on-day-and-you-d-be-welcome-whether-you-re-a-member-or-not-would-you-com"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-would-you-want-from-me-there-on-day-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would you want from me there on {day}, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.we-re-holding-the-party-party-s-meeting-on-day-and-i-d-like-you-to-come"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-will-you-come-i-d-like-you-there"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.i-m-calling-to-ask-you-to-the-party-party-s-next-meeting-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-and-anyone-is-welcome-i-d-like-you-to-come-and-see"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.i-m-calling-to-invite-you-to-the-party-party-s-meeting-on-day-you-don-t-have-to"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.we-meet-on-day-and-you-d-be-welcome-whether-you-re-a-member-or-not-would-you-com"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "nervous",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-i-ll-come-on-day",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes, I'll come on {day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.state-request.we-re-holding-the-party-party-s-meeting-on-day-and-i-d-like-you-to-come"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-will-you-come-i-d-like-you-there"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.state-request.i-m-calling-to-ask-you-to-the-party-party-s-next-meeting-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-and-anyone-is-welcome-i-d-like-you-to-come-and-see"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.state-request.i-m-calling-to-invite-you-to-the-party-party-s-meeting-on-day-you-don-t-have-to"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.state-request.we-meet-on-day-and-you-d-be-welcome-whether-you-re-a-member-or-not-would-you-com"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "favor-asked" },
+      "bearing": "firm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-be-there-on-day-thank-you-for-calling-name",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll be there on {day}. Thank you for calling, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.we-re-holding-the-party-party-s-meeting-on-day-and-i-d-like-you-to-come"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-will-you-come-i-d-like-you-there"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.i-m-calling-to-ask-you-to-the-party-party-s-next-meeting-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-and-anyone-is-welcome-i-d-like-you-to-come-and-see"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.i-m-calling-to-invite-you-to-the-party-party-s-meeting-on-day-you-don-t-have-to"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.we-meet-on-day-and-you-d-be-welcome-whether-you-re-a-member-or-not-would-you-com"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-agree.okay-count-me-in-for-day",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Okay, count me in for {day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.state-request.we-re-holding-the-party-party-s-meeting-on-day-and-i-d-like-you-to-come"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-will-you-come-i-d-like-you-there"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.state-request.i-m-calling-to-ask-you-to-the-party-party-s-next-meeting-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-and-anyone-is-welcome-i-d-like-you-to-come-and-see"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.state-request.i-m-calling-to-invite-you-to-the-party-party-s-meeting-on-day-you-don-t-have-to"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.state-request.we-meet-on-day-and-you-d-be-welcome-whether-you-re-a-member-or-not-would-you-com"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-decline.thank-you-for-asking-name-but-i-can-t-make-it-on-day",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Thank you for asking, {name}, but I can't make it on {day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.we-re-holding-the-party-party-s-meeting-on-day-and-i-d-like-you-to-come"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-will-you-come-i-d-like-you-there"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.i-m-calling-to-ask-you-to-the-party-party-s-next-meeting-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-and-anyone-is-welcome-i-d-like-you-to-come-and-see"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.i-m-calling-to-invite-you-to-the-party-party-s-meeting-on-day-you-don-t-have-to"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "name"],
+          "after": "scene-talk.state-request.we-meet-on-day-and-you-d-be-welcome-whether-you-re-a-member-or-not-would-you-com"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-m-not-ready-for-that-name-thank-you-for-thinking-of-me",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'm not ready for that, {name}. Thank you for thinking of me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.we-re-holding-the-party-party-s-meeting-on-day-and-i-d-like-you-to-come"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-will-you-come-i-d-like-you-there"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.i-m-calling-to-ask-you-to-the-party-party-s-next-meeting-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-and-anyone-is-welcome-i-d-like-you-to-come-and-see"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.i-m-calling-to-invite-you-to-the-party-party-s-meeting-on-day-you-don-t-have-to"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.we-meet-on-day-and-you-d-be-welcome-whether-you-re-a-member-or-not-would-you-com"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "favor-asked" },
+      "bearing": "steady",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-not-come-to-a-meeting-name-i-hope-you-understand",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not come to a meeting, {name}. I hope you understand.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.we-re-holding-the-party-party-s-meeting-on-day-and-i-d-like-you-to-come"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-will-you-come-i-d-like-you-there"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.i-m-calling-to-ask-you-to-the-party-party-s-next-meeting-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.the-party-party-meets-on-day-and-anyone-is-welcome-i-d-like-you-to-come-and-see"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.i-m-calling-to-invite-you-to-the-party-party-s-meeting-on-day-you-don-t-have-to"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.state-request.we-meet-on-day-and-you-d-be-welcome-whether-you-re-a-member-or-not-would-you-com"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "favor-asked" },
+      "bearing": "firm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "People from the {party} Party in {place} get together and talk about what's coming up. You'd sit and listen, and meet whoever's there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.what-goes-on-at-those-meetings-name",
+          "excludesFacts": ["guest"],
+          "requiresFacts": ["party", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u-2",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "People from the {party} Party in {place} get together and talk about what's coming up. You can just listen, and going doesn't sign you up for anything.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.what-goes-on-at-those-meetings-name",
+          "requiresFacts": ["guest", "party", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-answer.people-from-the-party-party-in-place-it-s-a-good-way-to-meet-them-and-they-d-lik",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "People from the {party} Party in {place}. It's a good way to meet them, and they'd like to meet you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.who-comes-to-those-meetings-name",
+          "requiresFacts": ["party", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-answer.just-that-you-come-and-sit-with-us-nothing-else-is-asked-of-you-on-day",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Just that you come and sit with us. Nothing else is asked of you on {day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.what-would-you-want-from-me-there-on-day-name",
+          "requiresFacts": ["day"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-press.would-you-think-about-it-the-meeting-is-on-day-and-you-can-still-change-your-min",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Would you think about it? The meeting is on {day}, and you can still change your mind.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-decline.thank-you-for-asking-name-but-i-can-t-make-it-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-decline.i-m-not-ready-for-that-name-thank-you-for-thinking-of-me"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-meeting-name-i-hope-you-understand"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "press", "key": "favor-asked" },
+      "bearing": "hopeful",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-press.you-d-only-have-to-sit-and-listen-on-day-could-you-try-one",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "You'd only have to sit and listen on {day}. Could you try one?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "excludesFacts": ["guest"],
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-decline.thank-you-for-asking-name-but-i-can-t-make-it-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "excludesFacts": ["guest"],
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-decline.i-m-not-ready-for-that-name-thank-you-for-thinking-of-me"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "excludesFacts": ["guest"],
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-meeting-name-i-hope-you-understand"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "press", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-press.you-wouldn-t-be-signing-anything-and-you-can-leave-whenever-you-like-on-day",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "You wouldn't be signing anything, and you can leave whenever you like on {day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "guest"],
+          "after": "scene-talk.reply-decline.thank-you-for-asking-name-but-i-can-t-make-it-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "guest"],
+          "after": "scene-talk.reply-decline.i-m-not-ready-for-that-name-thank-you-for-thinking-of-me"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day", "guest"],
+          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-meeting-name-i-hope-you-understand"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "press", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-sounds-fine-i-ll-come-on-day",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That sounds fine. I'll come on {day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-it-s-a-good-way-to-meet-them-and-they-d-lik"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.follow-answer.just-that-you-come-and-sit-with-us-nothing-else-is-asked-of-you-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.follow-press.would-you-think-about-it-the-meeting-is-on-day-and-you-can-still-change-your-min"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.follow-press.you-d-only-have-to-sit-and-listen-on-day-could-you-try-one"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.follow-press.you-wouldn-t-be-signing-anything-and-you-can-leave-whenever-you-like-on-day"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-agree.all-right-i-ll-come-on-day-and-i-ll-see-for-myself",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "All right, I'll come on {day}, and I'll see for myself.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-it-s-a-good-way-to-meet-them-and-they-d-lik"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.follow-answer.just-that-you-come-and-sit-with-us-nothing-else-is-asked-of-you-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.follow-press.would-you-think-about-it-the-meeting-is-on-day-and-you-can-still-change-your-min"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.follow-press.you-d-only-have-to-sit-and-listen-on-day-could-you-try-one"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.follow-press.you-wouldn-t-be-signing-anything-and-you-can-leave-whenever-you-like-on-day"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "favor-asked" },
+      "bearing": "firm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-decline.that-s-still-not-for-me-name-but-thank-you-for-explaining",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "That's still not for me, {name}, but thank you for explaining.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-it-s-a-good-way-to-meet-them-and-they-d-lik"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.follow-answer.just-that-you-come-and-sit-with-us-nothing-else-is-asked-of-you-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.follow-press.would-you-think-about-it-the-meeting-is-on-day-and-you-can-still-change-your-min"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.follow-press.you-d-only-have-to-sit-and-listen-on-day-could-you-try-one"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.follow-press.you-wouldn-t-be-signing-anything-and-you-can-leave-whenever-you-like-on-day"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-still-rather-not-name-i-hope-that-s-all-right",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd still rather not, {name}. I hope that's all right.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-it-s-a-good-way-to-meet-them-and-they-d-lik"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.follow-answer.just-that-you-come-and-sit-with-us-nothing-else-is-asked-of-you-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.follow-press.would-you-think-about-it-the-meeting-is-on-day-and-you-can-still-change-your-min"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.follow-press.you-d-only-have-to-sit-and-listen-on-day-could-you-try-one"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["name"],
+          "after": "scene-talk.follow-press.you-wouldn-t-be-signing-anything-and-you-can-leave-whenever-you-like-on-day"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "favor-asked" },
+      "bearing": "steady",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-we-ll-see-you-on-day",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. We'll see you on {day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-agree.yes-i-ll-come-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-agree.i-ll-be-there-on-day-thank-you-for-calling-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-agree.okay-count-me-in-for-day"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-agree.that-sounds-fine-i-ll-come-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-agree.all-right-i-ll-come-on-day-and-i-ll-see-for-myself"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-it-means-a-lot-that-you-d-come-on-day",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. It means a lot that you'd come on {day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-agree.yes-i-ll-come-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-agree.i-ll-be-there-on-day-thank-you-for-calling-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-agree.okay-count-me-in-for-day"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-agree.that-sounds-fine-i-ll-come-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-agree.all-right-i-ll-come-on-day-and-i-ll-see-for-myself"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-understand-the-offer-stands-if-you-change-your-mind-before-day",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I understand. The offer stands if you change your mind before {day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-decline.thank-you-for-asking-name-but-i-can-t-make-it-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-decline.i-m-not-ready-for-that-name-thank-you-for-thinking-of-me"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-meeting-name-i-hope-you-understand"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-decline.that-s-still-not-for-me-name-but-thank-you-for-explaining"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["day"],
+          "after": "scene-talk.reply-decline.i-d-still-rather-not-name-i-hope-that-s-all-right"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-all-right-the-party-party-won-t-push-you-on-it",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's all right. The {party} Party won't push you on it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-decline.thank-you-for-asking-name-but-i-can-t-make-it-on-day"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-decline.i-m-not-ready-for-that-name-thank-you-for-thinking-of-me"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-meeting-name-i-hope-you-understand"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-decline.that-s-still-not-for-me-name-but-thank-you-for-explaining"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-decline.i-d-still-rather-not-name-i-hope-that-s-all-right"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.close-thank.thank-you-i-m-glad-you-ll-come-on-day",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'm glad you'll come on {day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "outcome": "resolved",
+          "requiresFacts": ["day"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.close-promise.i-ll-look-for-you-when-you-get-there-on-day",
+      "move": "close-promise",
+      "kind": "spoken",
+      "text": "I'll look for you when you get there on {day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "outcome": "resolved",
+          "requiresFacts": ["day"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.close-accept.then-i-ll-leave-it-there-thank-you-for-hearing-me-out-about-the-party-party",
+      "move": "close-accept",
+      "kind": "spoken",
+      "text": "Then I'll leave it there. Thank you for hearing me out about the {party} Party.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "outcome": "refused",
+          "requiresFacts": ["party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.close-warn.then-i-won-t-ask-again-about-day-the-door-is-open-if-you-change-your-mind",
+      "move": "close-warn",
+      "kind": "spoken",
+      "text": "Then I won't ask again about {day}. The door is open if you change your mind.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "outcome": "refused",
+          "requiresFacts": ["day"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "warn", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.close-press.think-about-it-before-day-and-call-me-if-you-d-like-to-come",
+      "move": "close-press",
+      "kind": "spoken",
+      "text": "Think about it before {day}, and call me if you'd like to come.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "press",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "outcome": "open",
+          "requiresFacts": ["day"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "press", "key": "favor-asked" },
+      "bearing": "hopeful",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.close-warn.don-t-wait-too-long-the-meeting-is-on-day",
+      "move": "close-warn",
+      "kind": "spoken",
+      "text": "Don't wait too long. The meeting is on {day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "invite-meeting",
+          "key": "favor-asked",
+          "outcome": "open",
+          "requiresFacts": ["day"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party invites you to its meeting)",
+      "date": "2026-12-02",
+      "tag": { "move": "warn", "key": "favor-asked" },
+      "bearing": "firm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     }
   ]
 }
