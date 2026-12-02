@@ -39,8 +39,8 @@ import {
   type CampaignRow,
   type CauseRow,
   type PollRow,
+  raceContestIds,
 } from "./modules/campaigns";
-import { atLargeGroup } from "./modules/elections";
 import type { ContestRow, FilingRow } from "./modules/elections";
 import {
   ELECTIONS_MODULE_ID,
@@ -565,13 +565,7 @@ export function contestStanding(
 ): readonly CandidateStanding[] {
   // One race is its whole at-large group (`atLargeGroup`): a candidate who filed for another of the
   // group's seats is standing in this race too, so the standing names them all.
-  const contestRow = api
-    .moduleState(ELECTIONS_MODULE_ID)
-    .table("contests")
-    .get(contestId) as unknown as ContestRow | undefined;
-  const raceIds = contestRow
-    ? atLargeGroup(api, contestRow).map((row) => row.id)
-    : [contestId];
+  const raceIds = raceContestIds(api, contestId);
   const filings = raceIds
     .flatMap(
       (id) =>
