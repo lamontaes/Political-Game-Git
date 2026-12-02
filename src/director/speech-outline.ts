@@ -2099,7 +2099,9 @@ export function planSpeech(
   const situation = addressSituation(core, {
     macroSlide: country.macroSlide,
     areas: country.areas,
-    priorities: themePoints.length,
+    // The kind is read from the theme's own points: one borrowed from the
+    // next theme changes nothing outside the points (the CTO's (b), Dec 2).
+    priorities: ownPoints.length,
     prioritiesMax: Math.max(P.one, row.asks),
   });
   const firstYear =
@@ -2172,7 +2174,7 @@ export function planSpeech(
     ? pointStands.filter((stand) => !answersCondition(stand.question, crisis))
     : [];
   const themeLead = crisis
-    ? (themePoints.find((stand) => !answersCondition(stand.question, crisis)) ??
+    ? (ownPoints.find((stand) => !answersCondition(stand.question, crisis)) ??
       null)
     : null;
   const themeName = theme ? (OUTLINES.themeNames[theme] ?? null) : null;

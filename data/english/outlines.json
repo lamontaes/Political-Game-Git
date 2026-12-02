@@ -133,6 +133,11 @@
           }
         },
         {
+          "name": "creed",
+          "camera": "country",
+          "shapes": ["creed-told"]
+        },
+        {
           "name": "people",
           "camera": "families",
           "shapes": ["people-told"]
@@ -141,6 +146,11 @@
           "name": "hope",
           "camera": "country",
           "shapes": ["hope-told"]
+        },
+        {
+          "name": "families",
+          "camera": "families",
+          "shapes": ["families-told"]
         },
         {
           "name": "call",
@@ -365,6 +375,11 @@
           }
         },
         {
+          "name": "creed",
+          "camera": "country",
+          "shapes": ["creed-told"]
+        },
+        {
           "name": "people",
           "camera": "families",
           "shapes": ["people-told"]
@@ -373,6 +388,11 @@
           "name": "hope",
           "camera": "country",
           "shapes": ["hope-told"]
+        },
+        {
+          "name": "families",
+          "camera": "families",
+          "shapes": ["families-told"]
         },
         {
           "name": "call",
@@ -604,6 +624,11 @@
           }
         },
         {
+          "name": "creed",
+          "camera": "country",
+          "shapes": ["creed-told"]
+        },
+        {
           "name": "people",
           "camera": "families",
           "shapes": ["people-told"]
@@ -612,6 +637,11 @@
           "name": "hope",
           "camera": "country",
           "shapes": ["hope-told"]
+        },
+        {
+          "name": "families",
+          "camera": "families",
+          "shapes": ["families-told"]
         },
         {
           "name": "call",
@@ -1004,6 +1034,11 @@
           }
         },
         {
+          "name": "creed",
+          "camera": "country",
+          "shapes": ["creed-told"]
+        },
+        {
           "name": "people",
           "camera": "families",
           "shapes": ["people-told"]
@@ -1012,6 +1047,11 @@
           "name": "hope",
           "camera": "country",
           "shapes": ["hope-told"]
+        },
+        {
+          "name": "families",
+          "camera": "families",
+          "shapes": ["families-told"]
         },
         {
           "name": "call",
@@ -1229,6 +1269,11 @@
           }
         },
         {
+          "name": "creed",
+          "camera": "country",
+          "shapes": ["creed-told"]
+        },
+        {
           "name": "people",
           "camera": "families",
           "shapes": ["people-told"]
@@ -1237,6 +1282,11 @@
           "name": "hope",
           "camera": "country",
           "shapes": ["hope-told"]
+        },
+        {
+          "name": "families",
+          "camera": "families",
+          "shapes": ["families-told"]
         },
         {
           "name": "call",
@@ -1656,6 +1706,12 @@
     },
     "hope-told": {
       "moves": ["hope", "hope-turn?"]
+    },
+    "creed-told": {
+      "moves": ["creed", "value?"]
+    },
+    "families-told": {
+      "moves": ["families", "families-turn?"]
     }
   },
   "weights": {
