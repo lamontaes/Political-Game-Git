@@ -4751,7 +4751,7 @@
       "key": "conversation.address-point-answer-agree.it-s-good-to-hear-someone-else-on-said",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "It's good to hear someone else on {said}.",
+      "text": "It's good to hear someone else talk about {said}.",
       "uses": [
         {
           "move": "address-point-answer-agree",
@@ -37805,7 +37805,7 @@
       "key": "conversation.own-view-answer-disagree.i-see-why-you-d-want-it-on-said-i-don-t",
       "move": "own-view-answer-disagree",
       "kind": "spoken",
-      "text": "I see why you'd want it on {said}. I don't.",
+      "text": "I see why you'd want {said}. I don't.",
       "uses": [
         {
           "move": "own-view-answer-disagree",
@@ -37825,7 +37825,7 @@
       "key": "conversation.own-view-answer-disagree.i-see-why-you-d-fear-it-on-said-i-don-t",
       "move": "own-view-answer-disagree",
       "kind": "spoken",
-      "text": "I see why you'd fear it on {said}. I don't.",
+      "text": "I see why you'd fear {said}. I don't.",
       "uses": [
         {
           "move": "own-view-answer-disagree",
