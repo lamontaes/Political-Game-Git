@@ -1,0 +1,129 @@
+/**
+ * An office said in full once in a scene is said short after (said-as.json
+ * `slotAgain`; the CTO, Dec 2, on Story Home's grade of the clerk's lines:
+ * "county commissioner in District 1" three times in four lines; the owner,
+ * Nov 12: "saying the full name every time. There needs to be pronouns and
+ * titles"). A line that says the office as part of a longer name ("the
+ * {office} debate") keeps it whole. The lines are the test's own.
+ */
+import { describe, expect, it } from "vitest";
+import {
+  composeSceneTalk,
+  type TreeNode,
+} from "../../../src/director/scene-talk";
+import type { BankPart } from "../../../src/english/scene-talk-words";
+import {
+  askedId,
+  askerId,
+  core,
+  director,
+  facts,
+  HELD,
+  types,
+} from "../../support/scene-talk-fixture";
+
+const PURPOSE = "ask-to-run";
+const type = types.find((row) => row.purpose === PURPOSE)!;
+const key = type.tag?.key ?? type.key;
+const part = (
+  name: string,
+  step: string,
+  move: string,
+  role: "asker" | "asked",
+  text: string,
+  after?: string,
+): BankPart => ({
+  key: `said-again.${name}`,
+  text,
+  uses: [
+    {
+      subject: "scene",
+      step: step as never,
+      move,
+      role,
+      purpose: PURPOSE,
+      key,
+      ...(after ? { after } : {}),
+    },
+  ],
+});
+const PARTS: BankPart[] = [
+  part(
+    "narrate",
+    "narrate",
+    "narrate",
+    "narrator" as never,
+    "{name} stops by after supper.",
+  ),
+  part(
+    "state",
+    "state",
+    "request",
+    "asker",
+    "Nobody has filed for {office} yet. Will you?",
+  ),
+  part(
+    "agree",
+    "reply",
+    "agree",
+    "asked",
+    "Then I'll file for {office}.",
+    "request",
+  ),
+  part(
+    "decline",
+    "reply",
+    "decline",
+    "asked",
+    "Not {office}, and not this year.",
+    "request",
+  ),
+  part(
+    "thank",
+    "follow",
+    "thank",
+    "asker",
+    "Good. I'll tell the {office} committee tonight.",
+    "agree",
+  ),
+  part(
+    "accept",
+    "follow",
+    "accept",
+    "asker",
+    "Then {office} waits for someone else.",
+    "decline",
+  ),
+];
+
+const lines = (node: TreeNode): string[] => [
+  ...node.lines.map((line) => line.text),
+  ...node.replies.flatMap((reply) => [
+    reply.line.text,
+    ...(reply.next ? lines(reply.next) : []),
+  ]),
+  ...(node.end?.close ? [node.end.close.text] : []),
+];
+
+describe("an office said once in a scene", () => {
+  it("is said in full the first time and short after, and whole where it names something longer", () => {
+    const result = composeSceneTalk(
+      core,
+      director,
+      { askerId, askedId },
+      type,
+      facts,
+      {},
+      { ...HELD, parts: PARTS },
+    );
+    if (result.kind !== "composed") throw new Error(result.reason);
+    const office = facts.office!.text;
+    const talk = result.talk;
+    expect(talk.state.text).toContain(office);
+    const after = lines(talk.tree);
+    expect(after).toContain("Then I'll file for the seat.");
+    expect(after).toContain("Not the seat, and not this year.");
+    expect(after).toContain(`Good. I'll tell the ${office} committee tonight.`);
+    expect(after.filter((text) => text.includes("the the "))).toEqual([]);
+  });
+});
