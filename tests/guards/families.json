@@ -1237,6 +1237,7 @@
         "tests/src/core2/unplaced-workers-unit.test.ts",
         "tests/src/core2/vacancy-press-staff.test.ts",
         "tests/src/core2/veto-grudge.test.ts",
+        "tests/src/core2/counted-news-engagement.test.ts",
         "tests/src/core2/views-counted-victims.test.ts",
         "tests/src/core2/views-opening-record.test.ts",
         "tests/src/core2/views.test.ts",

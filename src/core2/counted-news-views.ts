@@ -1,6 +1,7 @@
 /** Actual policy-story delivery uses the views engine on weighted adults. */
 import { ageOnDate, dateAtAge, makeIsoDate } from "./kernel/dates";
 import { registerDerivedCache } from "./snapshot";
+import type { CountedStore } from "./counted-groups";
 import { residentsRuntime } from "./residents-reads";
 import {
   countedEngagement,
@@ -47,6 +48,36 @@ const groupsCache = new WeakMap<
   }
 >();
 registerDerivedCache(groupsCache);
+
+/**
+ * How much each counted member follows politics, kept by member. It is fixed
+ * by who they are (their id, birth date and place, none of which changes for
+ * a member) and the place and age's average, so a group that is rebuilt reads
+ * it back instead of working it out for every member again. A member that
+ * has no value yet holds NaN.
+ */
+const keptEngagement = new WeakMap<object, Float64Array>();
+registerDerivedCache(keptEngagement);
+function engagementOfMember(
+  api: CoreAPI,
+  store: CountedStore,
+  member: number,
+  voter: Parameters<typeof countedEngagement>[1],
+): number {
+  let kept = keptEngagement.get(store);
+  if (!kept || kept.length <= member) {
+    const grown = new Float64Array(
+      Math.max(store.memberCount, member + 1, (kept?.length ?? 0) * 2),
+    ).fill(Number.NaN);
+    if (kept) grown.set(kept);
+    keptEngagement.set(store, (kept = grown));
+  }
+  const held = kept[member]!;
+  if (!Number.isNaN(held)) return held;
+  const value = countedEngagement(api, voter);
+  kept[member] = value;
+  return value;
+}
 const groupPersonId = (id: string) => `counted-news:${id}`;
 
 /** Read packed members only when their group changed or a birthday is due. */
@@ -151,7 +182,7 @@ export function countedNewsGroups(api: CoreAPI): readonly CountedNewsGroup[] {
         count += weight;
         byAge.set(age, (byAge.get(age) ?? 0) + weight);
         lean += countedLean(api, voter) * weight;
-        engagement += countedEngagement(api, voter) * weight;
+        engagement += engagementOfMember(api, store, m, voter) * weight;
         store.addTraitsTo(traitSums, m, weight);
         traitsSeen = true;
       }
