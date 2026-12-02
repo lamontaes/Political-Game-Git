@@ -403,5 +403,29 @@
     "replacement": "GOV's polling-place record (`polling-place:<precinct>` with `pollWorkerIds`), read by the poll-workers fill.",
     "status": "resolved",
     "area": "director"
+  },
+  {
+    "id": "SG-PEOPLE-press-stories-per-issue",
+    "kind": "tunable-number",
+    "file": "src/core2/modules/press.ts",
+    "line": 4596,
+    "whatItFakes": "How often a local outlet prints an issue: a week over the issues its week's space fills, the stories an issue holds being one tunable number for every outlet (`storiesPerIssue`), not the outlet's own publishing schedule, format or deadline.",
+    "why": "The engine has no outlet cadence data; the owner's rule is that a result runs in the paper's first issue after the count, on the paper's own schedule (CTO, Dec 2, 3:22 p.m.: a sliding scale from the outlet's own record, no list of kinds, the parameter under a registered stopgap).",
+    "addedBy": "Reader, Dec 2",
+    "addedAt": "2026-12-02",
+    "replacement": "An outlet's issues come from its own record of how it publishes (a daily's deadline, a weekly's press day, a station's newscasts), grown from its owner, staff, revenue and audience, so a small paper and a station differ by what they are.",
+    "status": "open"
+  },
+  {
+    "id": "SG-PEOPLE-press-national-outlets-sit-weekly",
+    "kind": "missing-mechanic",
+    "file": "src/core2/modules/press.ts",
+    "line": 4717,
+    "whatItFakes": "A national outlet (cable, online, national paper, magazine) still sits once a week with all its reporters; only a town's own outlets print issues on their own schedule.",
+    "why": "The weekly sitting is the whole national beat and its wire; giving the nationals issues too is a speed cost the owner's rule does not need for the golden path.",
+    "addedBy": "Reader, Dec 2",
+    "addedAt": "2026-12-02",
+    "replacement": "A national outlet's issues come from its own record by the same rule as a local one's (`issueDays`), with its beat's room built from its reporters.",
+    "status": "open"
   }
 ]

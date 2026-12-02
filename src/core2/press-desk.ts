@@ -227,6 +227,17 @@ export interface DeskContext {
    * Absent, every level has all the outlet's space.
    */
   readonly levelRoom?: (outlet: DeskOutlet) => Map<WireLevel, number>;
+  /**
+   * What an outlet has already filed in the week its issues spend down: each
+   * reporter's stories and the briefs column, and whether this issue is the
+   * week's first (the week's meetings brief runs once a week). Absent, a
+   * sitting has the whole week's allowance and is the week's first.
+   */
+  readonly weekSpent?: (outlet: DeskOutlet) => {
+    readonly stories: Record<string, number>;
+    briefs: number;
+    readonly newWeek: boolean;
+  };
 }
 
 const clamp = (x: number, lo = -1, hi = 1) => Math.max(lo, Math.min(hi, x));
@@ -769,8 +780,12 @@ interface DeskScoring {
   readonly bills: Set<string>;
   readonly racesTold: Set<string>;
   readonly out: PrintedStory[];
-  readonly hasRoom: (item: Pick<WireItem, "level">) => boolean;
+  readonly hasRoom: (
+    item: Pick<WireItem, "level"> & { id?: string },
+  ) => boolean;
   readonly spend: (item: Pick<WireItem, "level">) => void;
+  /** The night's news: a count of the town's voters that outlet's readers vote in, which runs in the first issue after it. */
+  readonly breaking: ReadonlySet<string>;
 }
 
 /** One reporter files their stories from the week's rows, the best of what is left. */
@@ -779,7 +794,17 @@ function fileReporterStories(
   ctx: DeskContext,
   outlet: DeskOutlet,
   reporterId: string,
-  { p, base, taken, bills, racesTold, out, hasRoom, spend }: DeskScoring,
+  {
+    p,
+    base,
+    taken,
+    bills,
+    racesTold,
+    out,
+    hasRoom,
+    spend,
+    breaking,
+  }: DeskScoring,
 ): void {
   if (!api.state.people.get(reporterId)?.alive) return;
   // Briefs are the column's, never a reporter's story.
@@ -799,7 +824,12 @@ function fileReporterStories(
             p("storyDriveWeight") * drive),
       };
     })
-    .sort((a, b) => b.score - a.score || tieOrder(a.item, b.item))
+    .sort(
+      (a, b) =>
+        Number(breaking.has(b.item.id)) - Number(breaking.has(a.item.id)) ||
+        b.score - a.score ||
+        tieOrder(a.item, b.item),
+    )
     // One gift story and one endorsement story a race, the best of its
     // week's records, before any slot is spent on the rest.
     .filter((row, at, all) => {
@@ -810,22 +840,28 @@ function fileReporterStories(
           all.findIndex((other) => raceTold(other.item) === race) === at)
       );
     });
+  const spent = ctx.weekSpent?.(outlet);
+  // The week's count, less what this reporter's earlier issues of the week
+  // filed (an outlet that sits every few days spends one allowance down; a
+  // weekly sitting has all of it).
   const count = Math.min(
     p(
       outlet.tier === "national"
         ? "nationalStoriesPerReporterWeek"
         : "storiesPerReporterWeek",
-    ),
+    ) - (spent?.stories[reporterId] ?? 0),
     scored.length,
   );
   let rank = 0;
   for (const row of scored) {
-    if (rank >= count) break;
+    // The night's news is filed whatever the week's count has left.
+    if (rank >= count && !breaking.has(row.item.id)) break;
     if (taken.has(row.item.id)) continue;
     // The space a level's stories have at this outlet: the rest of the
     // week goes to the levels its audience is more of.
     if (!hasRoom(row.item)) continue;
     rank += 1;
+    if (spent) spent.stories[reporterId] = (spent.stories[reporterId] ?? 0) + 1;
     // A local body's sitting is covered whole: the reporter who files one
     // of its votes files the others it took that day, one story a bill, as
     // a paper reports a meeting's actions (a county board member's
@@ -908,12 +944,14 @@ function fileBriefsColumn(
           p("storyRenownWeight") * row.renown),
     }))
     .sort((a, b) => b.score - a.score || tieOrder(a.item, b.item));
-  const space = p("briefsPerOutletWeek");
+  const spent = ctx.weekSpent?.(outlet);
+  const space = p("briefsPerOutletWeek") - (spent?.briefs ?? 0);
   let rank = 0;
   for (const row of column) {
     if (rank >= space) break;
     if (!hasRoom(row.item)) continue;
     rank += 1;
+    if (spent) spent.briefs += 1;
     taken.add(row.item.id);
     spend(row.item);
     out.push(
@@ -941,7 +979,11 @@ function fileBriefsColumn(
   const bodies = [
     ...new Set(sat.flatMap((item) => item.facts?.officeId ?? [])),
   ];
-  if (bodies.length && hasRoom({ level: "town" })) {
+  if (
+    bodies.length &&
+    (ctx.weekSpent?.(outlet).newWeek ?? true) &&
+    hasRoom({ level: "town" })
+  ) {
     const proximity = p(PROXIMITY.town);
     spend({ level: "town" });
     out.push(
@@ -1297,8 +1339,19 @@ export function runDesk(
   );
   const out: PrintedStory[] = [];
   const room = ctx.levelRoom?.(outlet);
-  const hasRoom = (item: Pick<WireItem, "level">) =>
-    !room || (room.get(item.level) ?? 1) >= 1;
+  // The night's news is never refused for space: a count of the voters this
+  // outlet's readers are among runs in the first issue after it, ahead of what
+  // it already held, and still spends the room (a real paper does not push
+  // the result into later weeks).
+  const breaking = new Set(
+    open
+      .filter((item) => item.kind === "election-result" && involved(item) > 0)
+      .map((item) => item.id),
+  );
+  const hasRoom = (item: Pick<WireItem, "level"> & { id?: string }) =>
+    (item.id !== undefined && breaking.has(item.id)) ||
+    !room ||
+    (room.get(item.level) ?? 1) >= 1;
   const spend = (item: Pick<WireItem, "level">) => {
     if (room?.has(item.level)) room.set(item.level, room.get(item.level)! - 1);
   };
@@ -1311,6 +1364,7 @@ export function runDesk(
     out,
     hasRoom,
     spend,
+    breaking,
   };
   for (const reporterId of outlet.reporterIds)
     fileReporterStories(api, ctx, outlet, reporterId, scoring);
