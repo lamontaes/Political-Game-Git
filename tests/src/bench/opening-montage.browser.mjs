@@ -66,6 +66,7 @@ try {
         backdrop: document.getElementById("backdrop").src.split("/").at(-1),
         people: document.querySelectorAll("#talk-strip .busts-person").length,
         strip: document.getElementById("talk-strip").innerText,
+        corner: document.getElementById("here")?.innerText ?? "",
         text: document.getElementById("talk-lines").innerText,
         who: document.getElementById("talk-name").textContent,
       }));
@@ -106,20 +107,23 @@ try {
       `the address does not end at home: ${beats.at(-1).backdrop}`,
     );
     // At home only the household listens: the President is on the set,
-    // never on the strip among them (the Player's beat 4, #9995 Nov 19
-    // 09:40Z). The cutaways between (the country along a route, the state's
-    // capitol) are the owner's montage and keep their pictures.
+    // never in the corner among them (the Player's beat 4, #9995 Nov 19
+    // 09:40Z). He is on the talk box whenever he speaks (owner, Dec 1, C4),
+    // so these two read the corner, not the box (CTO, Dec 2: "This CTO line
+    // approves changing the two cutaway assertions on #11198"). The
+    // cutaways between (the country along a route, the state's capitol) are
+    // the owner's montage and keep their pictures.
     for (const [at, beat] of beats.entries())
       if (beat.backdrop.startsWith("train-depot"))
         assert.ok(
-          !beat.strip.includes(beat.who.trim()),
-          `part ${at + 1}: ${beat.who} stands on the strip in the America cutaway as well as on the set`,
+          !beat.corner.includes(beat.who.trim()),
+          `part ${at + 1}: ${beat.who} stands in the corner in the America cutaway as well as on the set`,
         );
     for (const [at, beat] of beats.entries())
       if (beat.backdrop === beats.at(-1).backdrop)
         assert.ok(
-          !beat.strip.includes(beat.who.trim()),
-          `part ${at + 1}: ${beat.who} stands among the household at home`,
+          !beat.corner.includes(beat.who.trim()),
+          `part ${at + 1}: ${beat.who} stands among the household in the corner at home`,
         );
     await page.close();
   }
