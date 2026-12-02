@@ -551,7 +551,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
       "key": "speech-stages.stage-opener.let-s-get-to-it-place",
@@ -571,7 +572,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
       "key": "speech-stages.stage-opener.hello-place-let-s-talk",
@@ -591,7 +593,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
       "key": "speech-stages.stage-opener.plain-talk-place-that-s-all",
@@ -611,7 +614,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
       "key": "speech-stages.stage-opener.stay-a-minute-place",
@@ -631,7 +635,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
       "key": "speech-stages.stage-opener.i-didn-t-come-here-place-to-tell-you-everything-is-fine",
@@ -651,7 +656,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
       "key": "speech-stages.stage-opener.let-me-start-with-a-question-when-did-anyone-in-place-last-feel-listened-to",
@@ -671,7 +677,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
       "key": "speech-stages.stage-opener.i-know-what-you-re-tired-of-hearing-in-place-so-i-ll-keep-this-plain",
@@ -691,7 +698,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
       "key": "speech-stages.stage-opener.everybody-in-place-knows-somebody-who-is-worried-right-now-that-s-who-i-m-here-a",
@@ -711,7 +719,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
       "key": "speech-stages.stage-opener.some-of-you-in-place-came-to-hear-a-promise-i-d-rather-give-you-a-plan",
@@ -731,7 +740,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
       "key": "speech-stages.stage-opener.i-ll-be-brief-place-because-you-have-better-things-to-do-than-hear-me-talk",
@@ -751,7 +761,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
       "key": "speech-stages.stage-opener.i-m-not-the-loudest-voice-in-place-but-i-ve-been-listening-for-a-long-time",
@@ -771,7 +782,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
       "key": "speech-stages.stage-opener.whatever-you-think-of-me-place-i-m-glad-you-came-out",
@@ -791,7 +803,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
       "key": "speech-stages.stage-opener.here-in-place-the-things-that-matter-are-close-to-home-so-that-s-where-i-ll-star",
@@ -811,7 +824,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
       "key": "speech-stages.stage-opener.place-has-been-through-plenty-and-i-m-not-here-to-pretend-it-hasn-t",
@@ -831,7 +845,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
       "key": "speech-stages.stage-closer.that-s-my-case-place",
@@ -851,7 +866,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
     },
     {
       "key": "speech-stages.stage-closer.vote-how-you-see-it-place",
@@ -871,7 +887,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
     },
     {
       "key": "speech-stages.stage-closer.i-ll-be-around-place",
@@ -891,7 +908,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
     },
     {
       "key": "speech-stages.stage-closer.ask-me-anything-place",
@@ -911,7 +929,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
     },
     {
       "key": "speech-stages.stage-closer.that-s-the-case-i-came-to-make-place-the-rest-is-up-to-you",
@@ -931,7 +950,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
     },
     {
       "key": "speech-stages.stage-closer.think-it-over-place-and-then-do-what-you-believe-is-right",
@@ -951,7 +971,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
     },
     {
       "key": "speech-stages.stage-closer.i-ll-keep-showing-up-in-place-whether-or-not-it-s-on-the-ballot",
@@ -971,7 +992,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
     },
     {
       "key": "speech-stages.stage-closer.i-ll-answer-every-question-you-have-after-this-place",
@@ -991,7 +1013,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
     },
     {
       "key": "speech-stages.stage-closer.however-you-vote-place-we-ll-still-be-neighbors-tomorrow",
@@ -1011,7 +1034,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
     },
     {
       "key": "speech-stages.stage-closer.i-m-asking-for-your-vote-place-and-i-ll-try-to-earn-it-every-day-after",
@@ -1031,7 +1055,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
     },
     {
       "key": "speech-stages.stage-closer.place-deserves-leaders-who-listen-i-m-trying-to-be-one",
@@ -1051,7 +1076,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
     },
     {
       "key": "speech-stages.stage-closer.that-s-all-place-go-home-and-talk-it-over-at-dinner",
@@ -1071,7 +1097,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
     },
     {
       "key": "speech-stages.stage-work.i-ve-put-in-my-time-at-employer-nobody-in-place-should-have-to-explain-why-a-pay",
@@ -1091,7 +1118,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-work.working-at-employer-you-learn-quickly-what-people-in-place-can-and-can-t-afford",
@@ -1111,7 +1139,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-work.i-show-up-at-employer-every-day-and-i-ll-show-up-for-place-the-same-way",
@@ -1131,7 +1160,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-work.my-time-at-employer-taught-me-to-finish-what-i-start-i-ll-do-the-same-for-place",
@@ -1151,7 +1181,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-home.i-live-in-place-so-what-happens-here-lands-on-my-own-street-first",
@@ -1171,7 +1202,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-home.my-neighbors-in-place-are-the-first-people-i-d-answer-to",
@@ -1191,7 +1223,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-home.i-m-not-passing-through-place-this-is-where-i-m-staying",
@@ -1211,7 +1244,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-home.when-something-goes-wrong-in-place-i-m-among-the-people-who-feel-it",
@@ -1231,7 +1265,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-children.i-want-my-kids-to-be-able-to-stay-in-place-if-they-choose-and-that-s-the-standar",
@@ -1251,7 +1286,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-children.with-number-kids-at-home-i-think-about-place-in-decades-not-months",
@@ -1271,7 +1307,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-children.i-have-number-children-watching-what-i-do-in-place-and-so-are-you",
@@ -1291,7 +1328,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-children.i-m-raising-number-kids-here-in-place-so-schools-and-safe-streets-aren-t-abstrac",
@@ -1311,7 +1349,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-school.school-gave-me-more-than-a-diploma-and-i-d-like-every-kid-in-place-to-get-the-sa",
@@ -1331,7 +1370,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-school.i-still-think-about-my-years-at-school-and-what-it-would-take-to-make-them-bette",
@@ -1351,7 +1391,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-school.i-went-to-school-and-i-want-kids-in-place-to-get-at-least-what-i-did",
@@ -1371,7 +1412,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-stance-enact.here-s-my-answer-on-issue-goal-yes-i-d-rather-argue-it-with-you-than-hide-it",
@@ -1391,7 +1433,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-stance-enact.i-m-not-going-to-dodge-issue-goal-yes",
@@ -1411,7 +1454,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-stance-enact.a-lot-of-people-in-place-are-asking-about-issue-goal-my-answer-is-yes",
@@ -1431,7 +1475,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-stance-enact.wherever-i-go-people-bring-up-issue-goal-yes-and-i-d-say-so-to-anyone",
@@ -1451,7 +1496,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-stance-enact.plenty-of-people-disagree-with-me-on-issue-and-i-ll-say-it-to-their-faces-goal-y",
@@ -1471,7 +1517,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-stance-repeal.here-s-my-answer-on-issue-goal-no-i-d-rather-argue-it-with-you-than-hide-it",
@@ -1491,7 +1538,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-stance-repeal.i-m-not-going-to-dodge-issue-goal-no",
@@ -1511,7 +1559,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-stance-repeal.a-lot-of-people-in-place-are-asking-about-issue-goal-my-answer-is-no",
@@ -1531,7 +1580,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-stance-repeal.wherever-i-go-people-bring-up-issue-goal-no-and-i-d-say-so-to-anyone",
@@ -1551,7 +1601,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-stance-repeal.plenty-of-people-disagree-with-me-on-issue-and-i-ll-say-it-to-their-faces-goal-n",
@@ -1571,7 +1622,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-area-worse.everyone-in-place-can-name-something-that-has-slipped-on-issue-and-i-m-not-going",
@@ -1591,7 +1643,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-area-worse.on-issue-place-is-behind-where-it-was-and-i-d-rather-say-so-than-spin-it",
@@ -1611,7 +1664,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-area-worse.if-issue-feels-worse-in-place-that-s-because-it-is",
@@ -1631,7 +1685,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-area-better.on-issue-place-is-better-and-the-people-doing-the-work-should-hear-it-said",
@@ -1651,7 +1706,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-area-better.not-everything-is-broken-issue-in-place-has-improved-and-we-should-keep-what-s-w",
@@ -1671,7 +1727,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "speech-stages.stage-area-better.good-news-on-issue-place-is-doing-better-and-i-d-like-to-keep-it-that-way",
@@ -1691,7 +1748,8 @@
       },
       "origin": "authored",
       "author": "Story Speeches",
-      "date": "2026-12-02"
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     }
   ]
 }
