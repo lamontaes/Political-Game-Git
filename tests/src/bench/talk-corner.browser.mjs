@@ -1,4 +1,4 @@
-/* global process, console, document */
+/* global process, console, document, getComputedStyle */
 // The talk corner (owner, Dec 1 sitting, S20 and the "Dark glass plate" ruling), on the bench
 // (npm run bench): the people in the top-right corner stand on one dark, see-through glass plate
 // (the menu panels' art), no two names run into each other however long they are, and the plate
