@@ -102375,7 +102375,7 @@
       "key": "scene-talk.follow-promise.then-will-leave-your-page-open-for",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "Then {outlet} will leave your page open for {office}.",
+      "text": "Then {outlet} will hold space for your answers on {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -102935,7 +102935,7 @@
       "key": "scene-talk.follow-thank.then-we-re-set-will-keep-the-clock-honest",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Then we're set. {outlet} will keep the clock honest.",
+      "text": "Then we're set. {outlet} will keep time fairly for everyone.",
       "uses": [
         {
           "subject": "scene",
@@ -104027,7 +104027,7 @@
       "key": "scene-talk.follow-comfort.fair-the-podium-at-will-wait-for-you",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Fair. The podium at {outlet} will wait for you.",
+      "text": "Fair. {outlet} will still have a place for you on the stage.",
       "uses": [
         {
           "subject": "scene",
@@ -104419,7 +104419,7 @@
       "key": "scene-talk.follow-thank.then-i-m-in-thank-you-for-showing-me-the-ropes-on",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Then I'm in. Thank you for showing me the ropes on {office}.",
+      "text": "Then I'm in. Thank you for teaching me how it works on {office}.",
       "uses": [
         {
           "subject": "scene",
