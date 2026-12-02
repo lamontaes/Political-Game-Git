@@ -15,12 +15,31 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 page.setDefaultTimeout(60000);
 page.on("pageerror", (e) => console.log("PAGE ERROR", e.message));
-/** The opened story's sentences that give a rate, as the player sees them in the News menu. */
+/**
+ * The sentences that give a rate, as the player sees them in the News menu the toast opens: every
+ * headline in every paper's list, and the opened story's own text.
+ */
 const readRates = async () => {
   await page.locator("#news-surface-open").click();
   await page.locator(".news-board .news-story.lead").waitFor();
-  const lines = await page.locator(".news-page .news-text p").allInnerTexts();
-  return lines.filter((text) => /unemployment/i.test(text) && /\d/.test(text));
+  const seen = [];
+  const read = async () =>
+    seen.push(
+      ...(await page
+        .locator(".news-board .news-headline, .news-page .news-text p")
+        .allInnerTexts()),
+    );
+  const tabs = page.locator(".news-board .tab-rail .tab");
+  const papers = await tabs.count();
+  if (papers < 2) await read();
+  for (let at = 0; at < papers; at += 1) {
+    await tabs.nth(at).click();
+    await read();
+  }
+  await page.locator("#sheet-close").click();
+  return [...new Set(seen)].filter(
+    (text) => /unemployment/i.test(text) && /\d/.test(text),
+  );
 };
 try {
   const ready = page.waitForResponse((r) => r.url().endsWith("/api/title"));
