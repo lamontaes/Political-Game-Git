@@ -555,10 +555,10 @@
       "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
-      "key": "speech-stages.stage-opener.let-s-get-to-it-place",
+      "key": "speech-stages.stage-opener.questions-welcome-place",
       "move": "stage-opener",
       "kind": "spoken",
-      "text": "Let's get to it, {place}.",
+      "text": "Questions welcome, {place}.",
       "uses": [
         {
           "move": "stage-opener",
@@ -597,10 +597,10 @@
       "elements": ["advance-note-supplies-a-town-specific-opening"]
     },
     {
-      "key": "speech-stages.stage-opener.plain-talk-place-that-s-all",
+      "key": "speech-stages.stage-opener.listen-first-place-judge-after",
       "move": "stage-opener",
       "kind": "spoken",
-      "text": "Plain talk, {place}, that's all.",
+      "text": "Listen first, {place}. Judge after.",
       "uses": [
         {
           "move": "stage-opener",
