@@ -12475,6 +12475,142 @@
       "author": "the call-and-charge writer",
       "date": "2026-11-24",
       "after": ["stand", "stand-reason", "acknowledge", "pledge"]
+    },
+    {
+      "key": "outline-call.bridge.w5-inaugural-another-question",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "That is one question. There is another that people in {nation} ask me just as often.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["told-theme", "nation"],
+          "excludesFacts": ["told-second"]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge",
+        "answer",
+        "value",
+        "acknowledge",
+        "long-view",
+        "today",
+        "creed"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["point-opens-calling-back"]
+    },
+    {
+      "key": "outline-call.bridge.w5-inaugural-third-thing",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "And there is a third thing I won't leave out, because {nation} would notice if I did.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["told-second", "nation"],
+          "excludesFacts": ["told-third"]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge",
+        "answer",
+        "value",
+        "acknowledge",
+        "long-view",
+        "today",
+        "creed"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["point-opens-calling-back"]
+    },
+    {
+      "key": "outline-call.bridge.w5-inaugural-after-the-run",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "With all of that in front of us, what we do about {theme-short} matters more.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["told-story", "theme-short"],
+          "excludesFacts": ["told-theme"]
+        }
+      ],
+      "after": [
+        "run",
+        "run-meaning",
+        "disaster",
+        "disaster-meaning",
+        "disaster-help"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["point-opens-calling-back"]
+    },
+    {
+      "key": "outline-call.bridge.w5-inaugural-after-the-history",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "That history is why I take {theme-short} as seriously as I do.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["told-history", "theme-short"],
+          "excludesFacts": ["told-theme"]
+        }
+      ],
+      "after": ["history", "history-meaning"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["point-opens-calling-back"]
+    },
+    {
+      "key": "outline-call.bridge.w5-inaugural-words-then-people",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "Words in a speech change nothing until people in {nation} act on them.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["told-theme", "nation"],
+          "excludesFacts": []
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge",
+        "answer",
+        "value",
+        "acknowledge",
+        "long-view",
+        "today",
+        "creed"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["point-opens-calling-back"]
     }
   ]
 }
