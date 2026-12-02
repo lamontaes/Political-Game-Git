@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-02T17:35:05.415Z",
- "mainSha": "f2ea90fd4a4aac841f9369a56e70e8d60fc97f78",
+ "generatedAt": "2026-12-02T20:25:04.169Z",
+ "mainSha": "1cbfbc30812d958a1fb2592253ab60b6f01d1c8a",
  "branches": [
   "main",
   "story-speeches/address-points",
@@ -55,10 +55,11 @@
   "story-night/offer-help",
   "story-lead/road-read-loop",
   "story-lead/said-again-plain",
-  "story-lead/owner-grades-dec2"
+  "story-lead/owner-grades-dec2",
+  "story-lead/playable-export"
  ],
  "notes": [
-  "Scenes as the engine played them in 3 drawn lives; at a lie (0 here) the page takes the branch the world's record gives."
+  "Scenes as the engine played them in 4 drawn lives; at a lie (0 here) the page takes the branch the world's record gives."
  ],
  "scenes": [
   {
@@ -2288,6 +2289,45 @@
      "next": [],
      "end": {
       "outcome": "resolved",
+      "text": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "road-1:filing-counter:filing-counter:2026-01-12",
+   "purpose": "filing-counter",
+   "stretch": "filing",
+   "title": "Someone: filing counter",
+   "world": {
+    "place": "Tumalo",
+    "state": "Oregon",
+    "seed": "road-1",
+    "placeKey": "4175050",
+    "date": "2026-01-12"
+   },
+   "player": {
+    "name": "Robert Martin",
+    "age": 18
+   },
+   "cast": [],
+   "backdrop": null,
+   "start": "road-1:filing-counter:filing-counter:2026-01-12/n0",
+   "nodes": {
+    "road-1:filing-counter:filing-counter:2026-01-12/n0": {
+     "speaker": "narrator",
+     "text": "I'm Jenna Patel. I do the filings for Deschutes County with the county clerk, and they come in all at once. Which office is yours?",
+     "next": [
+      "road-1:filing-counter:filing-counter:2026-01-12/n1"
+     ]
+    },
+    "road-1:filing-counter:filing-counter:2026-01-12/n1": {
+     "speaker": "player",
+     "text": "I'd like to run for county commissioner in District 3. Where do I start?",
+     "move": "say",
+     "next": [],
+     "end": {
+      "outcome": "not-taken",
       "text": ""
      }
     }
@@ -8432,6 +8472,56 @@
      "next": [],
      "end": {
       "outcome": "resolved",
+      "text": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "road-2:filing-counter:filing-counter:2025-01-27",
+   "purpose": "filing-counter",
+   "stretch": "filing",
+   "title": "Someone: filing counter",
+   "world": {
+    "place": "Chest Springs",
+    "state": "Pennsylvania",
+    "seed": "road-2",
+    "placeKey": "4213384",
+    "date": "2025-01-27"
+   },
+   "player": {
+    "name": "Andrew Shaw",
+    "age": 18
+   },
+   "cast": [],
+   "backdrop": null,
+   "start": "road-2:filing-counter:filing-counter:2025-01-27/n0",
+   "nodes": {
+    "road-2:filing-counter:filing-counter:2025-01-27/n0": {
+     "speaker": "narrator",
+     "text": "Quentin Maldonado here. I have the forms for Chest Springs, and they go in with the county board of elections. Tell me the office and we'll go through what it takes.",
+     "next": [
+      "road-2:filing-counter:filing-counter:2025-01-27/n1",
+      "road-2:filing-counter:filing-counter:2025-01-27/n2"
+     ]
+    },
+    "road-2:filing-counter:filing-counter:2025-01-27/n1": {
+     "speaker": "player",
+     "text": "Put me down for the Chest Springs Borough Council.",
+     "move": "say",
+     "next": [],
+     "end": {
+      "outcome": "not-taken",
+      "text": ""
+     }
+    },
+    "road-2:filing-counter:filing-counter:2025-01-27/n2": {
+     "speaker": "player",
+     "text": "Put me down for mayor.",
+     "move": "say",
+     "next": [],
+     "end": {
+      "outcome": "not-taken",
       "text": ""
      }
     }
@@ -18958,6 +19048,56 @@
    }
   },
   {
+   "id": "road-3:filing-counter:filing-counter:2025-05-19",
+   "purpose": "filing-counter",
+   "stretch": "filing",
+   "title": "Someone: filing counter",
+   "world": {
+    "place": "Cherokee Ridge",
+    "state": "Alabama",
+    "seed": "road-3",
+    "placeKey": "0114202",
+    "date": "2025-05-19"
+   },
+   "player": {
+    "name": "Isaiah Peterson",
+    "age": 18
+   },
+   "cast": [],
+   "backdrop": null,
+   "start": "road-3:filing-counter:filing-counter:2025-05-19/n0",
+   "nodes": {
+    "road-3:filing-counter:filing-counter:2025-05-19/n0": {
+     "speaker": "narrator",
+     "text": "Cherokee Ridge filings go in with the municipal clerk, and I'm who you talk to. What are you filing for?",
+     "next": [
+      "road-3:filing-counter:filing-counter:2025-05-19/n1",
+      "road-3:filing-counter:filing-counter:2025-05-19/n2"
+     ]
+    },
+    "road-3:filing-counter:filing-counter:2025-05-19/n1": {
+     "speaker": "player",
+     "text": "The Cherokee Ridge Town Council, please.",
+     "move": "say",
+     "next": [],
+     "end": {
+      "outcome": "not-taken",
+      "text": ""
+     }
+    },
+    "road-3:filing-counter:filing-counter:2025-05-19/n2": {
+     "speaker": "player",
+     "text": "I'd like to run for mayor. Where do I start?",
+     "move": "say",
+     "next": [],
+     "end": {
+      "outcome": "not-taken",
+      "text": ""
+     }
+    }
+   }
+  },
+  {
    "id": "road-3:filing:person_1af2d9db51a2bb4a:2025-05-19:candidate-filed:filing:contest:seat:gus2025:251614:council:0:2025-08-26:person_1af2d9db51a2bb4a",
    "purpose": "filing-petition",
    "stretch": "filing",
@@ -27405,6 +27545,7 @@
   {
    "id": "road-1:speech:president:2025-01-20:4",
    "kind": "president",
+   "occasion": "inaugural",
    "world": {
     "place": "Tumalo",
     "state": "Oregon",
@@ -27484,12 +27625,13 @@
   {
    "id": "road-1:speech:president:2026-01-09:20",
    "kind": "president",
+   "occasion": "state-of-the-union",
    "world": {
     "place": "Tumalo",
     "state": "Oregon",
     "seed": "road-1",
     "placeKey": "4175050",
-    "date": "2026-01-09"
+    "date": "2025-03-04"
    },
    "speaker": {
     "name": "Gregory Savage",
@@ -27674,12 +27816,13 @@
   {
    "id": "road-1:speech:president:2026-03-02:62",
    "kind": "president",
+   "occasion": "state-of-the-union",
    "world": {
     "place": "Tumalo",
     "state": "Oregon",
     "seed": "road-1",
     "placeKey": "4175050",
-    "date": "2026-03-02"
+    "date": "2026-02-24"
    },
    "speaker": {
     "name": "Gregory Savage",
@@ -27701,6 +27844,7 @@
   {
    "id": "road-2:speech:president:2025-01-20:2",
    "kind": "president",
+   "occasion": "inaugural",
    "world": {
     "place": "Chest Springs",
     "state": "Pennsylvania",
@@ -27891,12 +28035,13 @@
   {
    "id": "road-2:speech:president:2025-03-10:55",
    "kind": "president",
+   "occasion": "state-of-the-union",
    "world": {
     "place": "Chest Springs",
     "state": "Pennsylvania",
     "seed": "road-2",
     "placeKey": "4213384",
-    "date": "2025-03-10"
+    "date": "2025-03-04"
    },
    "speaker": {
     "name": "Brett Noel",
@@ -27917,6 +28062,7 @@
   {
    "id": "road-3:speech:president:2025-01-20:2",
    "kind": "president",
+   "occasion": "inaugural",
    "world": {
     "place": "Cherokee Ridge",
     "state": "Alabama",
@@ -27995,12 +28141,13 @@
   {
    "id": "road-3:speech:president:2025-05-16:12",
    "kind": "president",
+   "occasion": "state-of-the-union",
    "world": {
     "place": "Cherokee Ridge",
     "state": "Alabama",
     "seed": "road-3",
     "placeKey": "0114202",
-    "date": "2025-05-16"
+    "date": "2025-03-04"
    },
    "speaker": {
     "name": "Cindy Simmons",
