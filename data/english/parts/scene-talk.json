@@ -102112,7 +102112,7 @@
       "key": "scene-talk.follow-thank.thank-you-people-in-don-t-always-follow-through-so-that-helps",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "That helps. People in {place} don't always follow through.",
+      "text": "That's good to hear. People in {place} don't always follow through.",
       "uses": [
         {
           "subject": "scene",
@@ -102236,7 +102236,7 @@
       "key": "scene-talk.follow-comfort.good-writing-it-down-is-half-of-it-thank-you-for-caring-about",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Good. Writing the date down helps. Thank you for caring about {office}.",
+      "text": "Glad to hear it. Writing the date down helps. Thank you for caring about {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -102577,7 +102577,7 @@
       "key": "scene-talk.follow-accept.understood-thank-you-for-your-own-name-on-it-for",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Understood. Thank you for your own name on it for {office}.",
+      "text": "No problem. Thank you for signing for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -102670,7 +102670,7 @@
       "key": "scene-talk.follow-answer.she-counted-twice-told-me-i-was-short-and-sent-me-back-out-to-for-more-names",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Enough that every name counts, and each one gets checked, so I'm gathering them street by street in {place}.",
+      "text": "The clerk sets a number, and each name gets checked. I'm still gathering them street by street in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -102794,7 +102794,7 @@
       "key": "scene-talk.follow-accept.i-understand-thank-you-for-signing-it-for",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "I understand. Thank you for signing it for {office}.",
+      "text": "I understand. Thank you for hearing me out on {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -102887,7 +102887,7 @@
       "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-it-makes-me-glad-to-sign-for",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me that. It makes me glad to sign for {office}.",
+      "text": "I appreciate you saying that. It makes me glad to sign for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -103166,7 +103166,7 @@
       "key": "scene-talk.reply-accept.thanks-for-telling-me-it-s-still-a-no-on-but-i-m-glad-you-did",
       "move": "reply-accept",
       "kind": "spoken",
-      "text": "Thanks for telling me. It's still a no on {office}, but I'm glad you did.",
+      "text": "I appreciate you telling me. It's still a no on {office}, but I'm glad you did.",
       "uses": [
         {
           "subject": "scene",
@@ -103631,7 +103631,7 @@
       "key": "scene-talk.follow-thank.thank-you-i-ll-be-polite-and-i-ll-be-quick-about",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "That helps. I'll be polite and I'll be quick about {office}.",
+      "text": "That's useful. I'll be polite and I'll be quick about {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -103693,7 +103693,7 @@
       "key": "scene-talk.follow-accept.understood-thanks-for-hearing-me-out-on",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Understood. Thanks for hearing me out on {office}.",
+      "text": "Fine. Thanks for hearing me out on {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -104065,7 +104065,7 @@
       "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-m-still-a-no-on",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me that. I'm still a no on {office}.",
+      "text": "That's useful to know. I'm still a no on {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -104855,7 +104855,7 @@
       "key": "scene-talk.reply-tell.my-father-stayed-to-the-end-of-a-meeting-on-once-i-think-of-him-now",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "People who stay in public for {cause} are rarer than they should be.",
+      "text": "Not many people speak up for {cause} in public.",
       "uses": [
         {
           "subject": "scene",
@@ -105051,7 +105051,7 @@
       "key": "scene-talk.reply-accept.thanks-for-telling-me-it-s-still-a-no-on-but-i-understand-it-better",
       "move": "reply-accept",
       "kind": "spoken",
-      "text": "Thanks for telling me. It's still a no on {cause}, but I understand it better.",
+      "text": "It helps to know. It's still a no on {cause}, but I understand it better.",
       "uses": [
         {
           "subject": "scene",
@@ -105499,7 +105499,7 @@
       "key": "scene-talk.follow-comfort.years-is-honest-thank-you-for-telling-me-about",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Time is fair. Thank you for telling me about {cause}.",
+      "text": "Take the time you need. Thanks for telling me about {cause}.",
       "uses": [
         {
           "subject": "scene",
@@ -105527,7 +105527,7 @@
       "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-m-still-a-no-on-but-i-appreciate-it",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. I'm still a no on {cause}, but I appreciate it.",
+      "text": "Thanks for telling me. I'm still a no on {cause}, but I appreciate it.",
       "uses": [
         {
           "subject": "scene",
