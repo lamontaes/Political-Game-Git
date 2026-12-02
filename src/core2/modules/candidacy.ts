@@ -331,11 +331,9 @@ export function candidacyReasons(
   // they are to the chair who asked; a group's ask is weighed the same way at
   // its own strength.
   if (contest.askedBy) {
-    const byGroup = contest.askedBy.recordId.startsWith(
-      `${GROUP_ASKED_EVENT}:`,
-    );
-    reasons[byGroup ? "groupAsked" : "partyAsked"] =
-      c(api, byGroup ? "candidacyGroupAskPull" : "candidacyPartyAskPull") *
+    const kind = askKindOf(contest.askedBy.recordId);
+    reasons[ASK_REASON[kind]] =
+      c(api, ASK_PULL[kind]) *
       (one + closenessBetween(api.state, person.id, contest.askedBy.chairId));
   }
   // What the household said when the person said they would run again after
@@ -1671,6 +1669,30 @@ export const SUCCESSOR_ASKED_EVENT = "successor-asked";
  * its members to run (story pattern A09, "Someone put your name in").
  */
 export const GROUP_ASKED_EVENT = "group-asked";
+/** The asks to run a person weighs or answers, by who asked. */
+type AskKind =
+  | typeof PARTY_ASKED_EVENT
+  | typeof GROUP_ASKED_EVENT
+  | typeof SUCCESSOR_ASKED_EVENT;
+/** The reason an ask is weighed as, by its kind, so a decision says who asked. */
+const ASK_REASON: Readonly<Record<AskKind, string>> = {
+  [PARTY_ASKED_EVENT]: "partyAsked",
+  [GROUP_ASKED_EVENT]: "groupAsked",
+  [SUCCESSOR_ASKED_EVENT]: "successorAsked",
+};
+/** The pull of an ask, by its kind; a holder's ask is weighed as a party's is. */
+const ASK_PULL: Readonly<Record<AskKind, string>> = {
+  [PARTY_ASKED_EVENT]: "candidacyPartyAskPull",
+  [GROUP_ASKED_EVENT]: "candidacyGroupAskPull",
+  [SUCCESSOR_ASKED_EVENT]: "candidacyPartyAskPull",
+};
+/** An ask's kind from its record id, which opens with it. */
+const askKindOf = (recordId: string): AskKind =>
+  recordId.startsWith(`${GROUP_ASKED_EVENT}:`)
+    ? GROUP_ASKED_EVENT
+    : recordId.startsWith(`${SUCCESSOR_ASKED_EVENT}:`)
+      ? SUCCESSOR_ASKED_EVENT
+      : PARTY_ASKED_EVENT;
 /** The replies in an ask's scene that mean yes. */
 const AGREEING_MOVES: ReadonlySet<string> = new Set(["agree", "relent"]);
 /** The replies in an ask's scene that mean no, or not now. */
@@ -1821,7 +1843,36 @@ function askForSuccessor(api: CoreAPI, contest: ContestRow): void {
     .moduleState(CANDIDACY_MODULE_ID)
     .table("weighed")
     .get(contest.id) as unknown as WeighedContest | undefined;
-  const prospects = (weighedRow?.askedIds ?? [])
+  // The player never weighs a seat in the day's weighing, so the holder
+  // reaches them only by knowing them (an ask is the holder's own); their
+  // pull is the same reasons the weighing would give them, read, not decided.
+  const playerId = (api.state as CoreState).playerId as PersonId | undefined;
+  const player = playerId ? api.state.people.get(playerId) : undefined;
+  const reachesPlayer =
+    !!player &&
+    (player.knownIds.has(holderId) ||
+      api.state.relationships.has(
+        player.id < holderId
+          ? `${player.id}:${holderId}`
+          : `${holderId}:${player.id}`,
+      ));
+  const openSeat: OpenContest = {
+    contestId: contest.id,
+    officeName: contest.title,
+    filingDeadline: rules.deadline ?? contest.filingDeadline,
+    seatId: contest.seatId,
+    sourceIds: [contest.id, stood.id],
+  };
+  const pullOf = (person: PersonState) =>
+    Object.values(
+      isExplicitlyControlledPersonV1(api.state, person.id)
+        ? candidacyReasons(api, person, openSeat)
+        : (decisionOf(api, contest.id, person.id)?.reasons ?? {}),
+    ).reduce((x, y) => x + y, 0);
+  const prospects = [
+    ...(weighedRow?.askedIds ?? []),
+    ...(reachesPlayer && player ? [player.id] : []),
+  ]
     .map((id) => api.state.people.get(id))
     .filter(
       (person): person is PersonState =>
@@ -1830,15 +1881,10 @@ function askForSuccessor(api: CoreAPI, contest: ContestRow): void {
         person.placeId === town.townPlaceId &&
         !asked.has(person.id) &&
         !committed.has(person.id) &&
-        !isExplicitlyControlledPersonV1(api.state, person.id) &&
+        !decisionOf(api, contest.id, person.id)?.run &&
         ageOnDate(person.birthDate, date) >= rules.minimumAge,
     )
-    .map((person) => ({
-      person,
-      pull: Object.values(
-        decisionOf(api, contest.id, person.id)?.reasons ?? {},
-      ).reduce((x, y) => x + y, 0),
-    }))
+    .map((person) => ({ person, pull: pullOf(person) }))
     .sort((x, y) => y.pull - x.pull || x.person.id.localeCompare(y.person.id))
     .filter(
       ({ person }) =>
@@ -1870,6 +1916,9 @@ function askForSuccessor(api: CoreAPI, contest: ContestRow): void {
         filingDeadline: rules.deadline ?? contest.filingDeadline,
       },
     });
+    // The player answers in the scene the ask stages, and the holder waits on
+    // that answer (`answerAsk`).
+    if (isExplicitlyControlledPersonV1(api.state, person.id)) break;
     const decision = decideToRun(
       api,
       person.id,
@@ -2244,7 +2293,10 @@ function askForGroupCandidates(
     if (onlyGroupId && group.id !== onlyGroupId) continue;
     for (const person of members) {
       const recordId = `${GROUP_ASKED_EVENT}:${contest.id}:${group.id}:${person.id}`;
-      if (api.state.eventIds.has(recordId)) continue;
+      // One ask a day: a member of two groups the holder crossed is asked by
+      // the first, as a party asks one member a day.
+      if (api.state.eventIds.has(recordId) || askedToday(api).has(person.id))
+        continue;
       writeGroupAsk(
         api,
         contest,
@@ -2384,14 +2436,20 @@ function askNextAfterRefusal(
   if (api.state.date > (rules.deadline ?? contest.filingDeadline)) return;
   if (ask.kind === GROUP_ASKED_EVENT)
     askForGroupCandidates(api, contest, String(ask.facts?.groupId ?? ""));
+  else if (ask.kind === SUCCESSOR_ASKED_EVENT) askForSuccessor(api, contest);
   else askForCandidates(api, contest, String(ask.facts?.partyId ?? ""));
 }
 
 function answerAsk(api: CoreAPI, event: Readonly<CoreEventInput>): void {
   const facts = event.facts ?? {};
   const ask = api.state.durableLog.get(String(facts.causeId ?? ""));
-  const byGroup = ask?.kind === GROUP_ASKED_EVENT;
-  if (ask?.kind !== PARTY_ASKED_EVENT && !byGroup) return;
+  if (
+    ask?.kind !== PARTY_ASKED_EVENT &&
+    ask?.kind !== GROUP_ASKED_EVENT &&
+    ask?.kind !== SUCCESSOR_ASKED_EVENT
+  )
+    return;
+  const kind = ask.kind as AskKind;
   if (REFUSING_MOVES.has(String(facts.move))) {
     askNextAfterRefusal(api, ask);
     return;
@@ -2413,9 +2471,7 @@ function answerAsk(api: CoreAPI, event: Readonly<CoreEventInput>): void {
     contestId: contest.id,
     date: api.state.date,
     run: true,
-    reasons: byGroup
-      ? { groupAsked: c(api, "candidacyGroupAskPull") }
-      : { partyAsked: c(api, "candidacyPartyAskPull") },
+    reasons: { [ASK_REASON[kind]]: c(api, ASK_PULL[kind]) },
     scores: [],
     sourceIds: [contest.id, ask.id, event.id],
   };
@@ -2425,7 +2481,7 @@ function answerAsk(api: CoreAPI, event: Readonly<CoreEventInput>): void {
       api,
       person,
       contest,
-      byGroup ? Boolean(seatParty(api, contest)) : true,
+      kind === PARTY_ASKED_EVENT || Boolean(seatParty(api, contest)),
     ),
   } as unknown as { id: string });
 }
