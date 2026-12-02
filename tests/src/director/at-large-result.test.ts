@@ -152,6 +152,11 @@ function checkRace(
       expect(row.unopposed, `${row.contestId} told as unopposed`).toBe(
         ranked.length === 1,
       );
+      // Election night's call can name everyone the count seated, not one of three (S50).
+      expect(
+        row.winners.map((w) => w.id).sort(),
+        `${who} winners on ${row.contestId}`,
+      ).toEqual([...winners].sort());
     }
     lines.push(
       `${id} ${votes} ${seated ? "seated" : "out"} elected ${elected} lost ${lost}${callers.length ? ` caller ${callers[0]} (${totals[callers[0]!] ?? 0})` : ""}`,
