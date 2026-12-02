@@ -6301,7 +6301,7 @@
       "test": {
         "kind": "patterns",
         "patterns": [
-          "\\\\bturns? the television down, and the room goes quiet\\\\b"
+          "\\bturns? the television down, and the room goes quiet\\b"
         ]
       },
       "catches": [
