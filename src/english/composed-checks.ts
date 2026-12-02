@@ -1510,7 +1510,7 @@ export const speakerSaidFirst: ComposedCheck = (text, sample) => {
                 "speaker-said-first",
                 text,
                 index,
-                `${person.given} speaks before anything says who they are`,
+                `speaker not said first: ${person.given}`,
                 line.text,
               ),
             ];
