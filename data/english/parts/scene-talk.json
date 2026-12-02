@@ -101768,10 +101768,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-condition.homecoming-after-away-i-need-one-thing-from-you-don-t-make-me-earn-this-room-twice",
+      "key": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-a-long-list-of-tests",
       "move": "continue-condition",
       "kind": "spoken",
-      "text": "After {away}, I need one thing from you: don't make me earn this room twice.",
+      "text": "After {away}, I need you to trust me again without a long list of tests.",
       "uses": [
         {
           "subject": "scene",
@@ -101830,10 +101830,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-condition.homecoming-stay-but-tell-me-where-you-go-when-you-go-out-i-can-t-wait-up-again-in-place-lik",
+      "key": "scene-talk.continue-condition.homecoming-stay-but-tell-me-where-you-re-going-when-you-go-out-i-can-t-wait-up-all-night-ag",
       "move": "continue-condition",
       "kind": "spoken",
-      "text": "Stay, but tell me where you go when you go out. I can't wait up again in {place} like before.",
+      "text": "Stay, but tell me where you're going when you go out. I can't wait up all night again like before {away}.",
       "uses": [
         {
           "subject": "scene",
@@ -102010,7 +102010,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-stay-but-tell-me-where-you-go-when-you-go-out-i-can-t-wait-up-again-in-place-lik",
+          "after": "scene-talk.continue-condition.homecoming-stay-but-tell-me-where-you-re-going-when-you-go-out-i-can-t-wait-up-all-night-ag",
           "beat": "condition"
         },
         {
@@ -102068,10 +102068,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-this-room-is-yours-and-you-won-t-have-to-earn-it-twice",
+      "key": "scene-talk.reply-agree.homecoming-i-trust-you-this-room-is-yours-and-there-s-no-list-of-tests",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "This room is yours, and you won't have to earn it twice.",
+      "text": "I trust you. This room is yours, and there's no list of tests.",
       "uses": [
         {
           "subject": "scene",
@@ -102080,7 +102080,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-one-thing-from-you-don-t-make-me-earn-this-room-twice",
+          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-a-long-list-of-tests",
           "beat": "condition"
         }
       ],
@@ -102184,7 +102184,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-one-thing-from-you-don-t-make-me-earn-this-room-twice",
+          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-a-long-list-of-tests",
           "beat": "condition"
         },
         {
@@ -102194,7 +102194,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-stay-but-tell-me-where-you-go-when-you-go-out-i-can-t-wait-up-again-in-place-lik",
+          "after": "scene-talk.continue-condition.homecoming-stay-but-tell-me-where-you-re-going-when-you-go-out-i-can-t-wait-up-all-night-ag",
           "beat": "condition"
         }
       ],
@@ -102276,10 +102276,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.homecoming-what-does-earning-it-look-like-to-you-i-want-to-get-it-right",
+      "key": "scene-talk.reply-ask.homecoming-what-would-you-need-to-see-from-me-i-want-to-get-it-right",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What does earning it look like to you? I want to get it right.",
+      "text": "What would you need to see from me? I want to get it right.",
       "uses": [
         {
           "subject": "scene",
@@ -102288,7 +102288,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-one-thing-from-you-don-t-make-me-earn-this-room-twice",
+          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-a-long-list-of-tests",
           "beat": "condition"
         }
       ],
@@ -102348,7 +102348,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-stay-but-tell-me-where-you-go-when-you-go-out-i-can-t-wait-up-again-in-place-lik",
+          "after": "scene-talk.continue-condition.homecoming-stay-but-tell-me-where-you-re-going-when-you-go-out-i-can-t-wait-up-all-night-ag",
           "beat": "condition"
         }
       ],
@@ -102452,17 +102452,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-one-thing-from-you-don-t-make-me-earn-this-room-twice",
-          "beat": "condition"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-stay-but-tell-me-where-you-go-when-you-go-out-i-can-t-wait-up-again-in-place-lik",
+          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-a-long-list-of-tests",
           "beat": "condition"
         },
         {
@@ -102512,67 +102502,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "decline",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-thank.homecoming-thanks-for-that-it-already-feels-a-little-smaller-now-that-it-s-said",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "Thanks for that. It already feels a little smaller, now that it's said.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "agree",
-          "beat": "condition"
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-thank.homecoming-i-appreciate-that-it-will-land-right-coming-from-both-of-us",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "I appreciate that. It will land right, coming from both of us.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "agree",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
         "key": "arrival"
       },
       "elements": [
@@ -102685,7 +102614,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-ask.homecoming-what-does-earning-it-look-like-to-you-i-want-to-get-it-right",
+          "after": "scene-talk.reply-ask.homecoming-what-would-you-need-to-see-from-me-i-want-to-get-it-right",
           "beat": "condition"
         }
       ],
@@ -102979,10 +102908,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-worry.homecoming-i-m-afraid-you-ll-start-to-wish-here-in-place-that-you-hadn-t-said-yes",
+      "key": "scene-talk.continue-worry.homecoming-after-away-i-m-afraid-you-ll-start-to-wish-you-hadn-t-said-yes",
       "move": "continue-worry",
       "kind": "spoken",
-      "text": "I'm afraid you'll start to wish, here in {place}, that you hadn't said yes.",
+      "text": "After {away}, I'm afraid you'll start to wish you hadn't said yes.",
       "uses": [
         {
           "subject": "scene",
@@ -103010,10 +102939,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-worry.homecoming-i-don-t-know-how-to-be-in-this-house-in-place-anymore-it-s-not-mine-the-way-it-w",
+      "key": "scene-talk.continue-worry.homecoming-i-don-t-know-how-to-be-in-this-house-anymore-it-isn-t-mine-the-way-it-was-before",
       "move": "continue-worry",
       "kind": "spoken",
-      "text": "I don't know how to be in this house in {place} anymore. It's not mine the way it was.",
+      "text": "I don't know how to be in this house anymore. It isn't mine the way it was before {away}.",
       "uses": [
         {
           "subject": "scene",
@@ -103127,7 +103056,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-don-t-know-how-to-be-in-this-house-in-place-anymore-it-s-not-mine-the-way-it-w",
+          "after": "scene-talk.continue-worry.homecoming-i-don-t-know-how-to-be-in-this-house-anymore-it-isn-t-mine-the-way-it-was-before",
           "beat": "worry"
         }
       ],
@@ -103157,7 +103086,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-m-afraid-you-ll-start-to-wish-here-in-place-that-you-hadn-t-said-yes",
+          "after": "scene-talk.continue-worry.homecoming-after-away-i-m-afraid-you-ll-start-to-wish-you-hadn-t-said-yes",
           "beat": "worry",
           "requiresFacts": ["away"]
         }
@@ -103188,7 +103117,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-m-afraid-you-ll-start-to-wish-here-in-place-that-you-hadn-t-said-yes",
+          "after": "scene-talk.continue-worry.homecoming-after-away-i-m-afraid-you-ll-start-to-wish-you-hadn-t-said-yes",
           "beat": "worry"
         }
       ],
@@ -103292,7 +103221,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-don-t-know-how-to-be-in-this-house-in-place-anymore-it-s-not-mine-the-way-it-w",
+          "after": "scene-talk.continue-worry.homecoming-i-don-t-know-how-people-in-place-will-take-me-after-away",
           "beat": "worry"
         }
       ],
@@ -103322,7 +103251,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-m-afraid-you-ll-start-to-wish-here-in-place-that-you-hadn-t-said-yes",
+          "after": "scene-talk.continue-worry.homecoming-after-away-i-m-afraid-you-ll-start-to-wish-you-hadn-t-said-yes",
           "beat": "worry"
         },
         {
@@ -103332,7 +103261,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-don-t-know-how-to-be-in-this-house-in-place-anymore-it-s-not-mine-the-way-it-w",
+          "after": "scene-talk.continue-worry.homecoming-i-don-t-know-how-to-be-in-this-house-anymore-it-isn-t-mine-the-way-it-was-before",
           "beat": "worry"
         }
       ],
@@ -103412,7 +103341,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-don-t-know-how-to-be-in-this-house-in-place-anymore-it-s-not-mine-the-way-it-w",
+          "after": "scene-talk.continue-worry.homecoming-i-don-t-know-how-to-be-in-this-house-anymore-it-isn-t-mine-the-way-it-was-before",
           "beat": "worry"
         }
       ],
@@ -103442,7 +103371,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-m-afraid-you-ll-start-to-wish-here-in-place-that-you-hadn-t-said-yes",
+          "after": "scene-talk.continue-worry.homecoming-after-away-i-m-afraid-you-ll-start-to-wish-you-hadn-t-said-yes",
           "beat": "worry"
         }
       ],
@@ -103482,7 +103411,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-m-afraid-you-ll-start-to-wish-here-in-place-that-you-hadn-t-said-yes",
+          "after": "scene-talk.continue-worry.homecoming-after-away-i-m-afraid-you-ll-start-to-wish-you-hadn-t-said-yes",
           "beat": "worry"
         },
         {
@@ -103492,7 +103421,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-don-t-know-how-to-be-in-this-house-in-place-anymore-it-s-not-mine-the-way-it-w",
+          "after": "scene-talk.continue-worry.homecoming-i-don-t-know-how-to-be-in-this-house-anymore-it-isn-t-mine-the-way-it-was-before",
           "beat": "worry"
         }
       ],
@@ -103909,10 +103838,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-suggest.homecoming-maybe-you-should-sleep-on-it-before-we-decide-how-place-sees-us-at-breakfast",
+      "key": "scene-talk.continue-suggest.homecoming-maybe-you-should-sleep-on-it-and-we-ll-decide-over-breakfast-what-to-tell-people",
       "move": "continue-suggest",
       "kind": "spoken",
-      "text": "Maybe you should sleep on it before we decide how {place} sees us at breakfast.",
+      "text": "Maybe you should sleep on it, and we'll decide over breakfast what to tell people in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -104055,7 +103984,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-suggest.homecoming-maybe-you-should-sleep-on-it-before-we-decide-how-place-sees-us-at-breakfast",
+          "after": "scene-talk.continue-suggest.homecoming-maybe-you-should-sleep-on-it-and-we-ll-decide-over-breakfast-what-to-tell-people",
           "beat": "suggest"
         }
       ],
@@ -104198,36 +104127,6 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.homecoming-a-week-of-hiding-doesn-t-suit-me-quiet-starts-to-feel-like-a-secret",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "A week of hiding doesn't suit me. Quiet starts to feel like a secret.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-suggest.homecoming-maybe-the-first-week-should-be-quiet-just-us-and-child-before-anyone-else-hears",
-          "beat": "suggest"
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "decline",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.reply-decline.homecoming-unpack-first-it-ll-feel-less-like-a-visit",
       "move": "reply-decline",
       "kind": "spoken",
@@ -104258,36 +104157,6 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.homecoming-deciding-now-is-better-sleeping-on-it-only-makes-breakfast-harder",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "Deciding now is better. Sleeping on it only makes breakfast harder.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-suggest.homecoming-maybe-you-should-sleep-on-it-before-we-decide-how-place-sees-us-at-breakfast",
-          "beat": "suggest"
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "decline",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.follow-thank.homecoming-what-a-relief-i-think-that-s-the-right-pace",
       "move": "follow-thank",
       "kind": "spoken",
@@ -104303,36 +104172,6 @@
           "after": "agree",
           "beat": "suggest",
           "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-thank.homecoming-good-that-helps-one-thing-at-a-time-is-what-i-need",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "Good, that helps. One thing at a time is what I need.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "agree",
-          "beat": "suggest"
         }
       ],
       "bearing": "warm",
@@ -104411,67 +104250,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.homecoming-anywhere-that-will-take-a-local-name-and-a-straight-answer",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "Anywhere that will take a local name and a straight answer.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.reply-ask.homecoming-where-would-you-start-looking-for-work",
-          "beat": "suggest"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-accept.homecoming-alright-it-s-your-house-and-the-telling-is-yours-i-ll-go-with-that",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Alright. It's your house and the telling is yours. I'll go with that.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.reply-decline.homecoming-i-d-sooner-tell-all-of-it-now-a-secret-is-worse",
-          "beat": "suggest",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.follow-press.homecoming-really-they-might-not-be-ready-for-all-of-it",
       "move": "follow-press",
       "kind": "spoken",
@@ -104485,68 +104263,6 @@
           "purpose": "homecoming",
           "key": "arrival",
           "after": "scene-talk.reply-decline.homecoming-i-d-sooner-tell-all-of-it-now-a-secret-is-worse",
-          "beat": "suggest",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "press",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-accept.homecoming-alright-no-hiding-we-ll-let-everyone-see-us-together",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Alright, no hiding. We'll let everyone see us together.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.reply-decline.homecoming-a-week-of-hiding-doesn-t-suit-me-quiet-starts-to-feel-like-a-secret",
-          "beat": "suggest",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-press.homecoming-are-you-sure-a-quiet-week-might-be-kinder-than-everyone-watching",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "Are you sure? A quiet week might be kinder than everyone watching.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.reply-decline.homecoming-a-week-of-hiding-doesn-t-suit-me-quiet-starts-to-feel-like-a-secret",
           "beat": "suggest",
           "requiresFacts": ["child"]
         }
@@ -104626,40 +104342,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.homecoming-alright-let-s-decide-at-the-table-and-not-drag-it-out",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Alright, let's decide at the table and not drag it out.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.reply-decline.homecoming-deciding-now-is-better-sleeping-on-it-only-makes-breakfast-harder",
-          "beat": "suggest"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.continue-story.homecoming-every-night-of-those-away-i-counted-the-steps-from-the-door-to-this-room-i-got-t",
+      "key": "scene-talk.continue-story.homecoming-every-night-of-those-away-i-pictured-walking-back-into-this-room-it-looked-diffe",
       "move": "continue-story",
       "kind": "spoken",
-      "text": "Every night of those {away} I counted the steps from the door to this room. I got them wrong.",
+      "text": "Every night of those {away} I pictured walking back into this room. It looked different when I got here.",
       "uses": [
         {
           "subject": "scene",
@@ -104822,7 +104508,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-story.homecoming-every-night-of-those-away-i-counted-the-steps-from-the-door-to-this-room-i-got-t",
+          "after": "scene-talk.continue-story.homecoming-every-night-of-those-away-i-pictured-walking-back-into-this-room-it-looked-diffe",
           "beat": "story",
           "requiresFacts": ["away"]
         },
@@ -104864,7 +104550,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-story.homecoming-every-night-of-those-away-i-counted-the-steps-from-the-door-to-this-room-i-got-t",
+          "after": "scene-talk.continue-story.homecoming-every-night-of-those-away-i-pictured-walking-back-into-this-room-it-looked-diffe",
           "beat": "story",
           "requiresFacts": ["away"]
         },
@@ -105006,7 +104692,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-story.homecoming-every-night-of-those-away-i-counted-the-steps-from-the-door-to-this-room-i-got-t",
+          "after": "scene-talk.continue-story.homecoming-every-night-of-those-away-i-pictured-walking-back-into-this-room-it-looked-diffe",
           "beat": "story"
         }
       ],
@@ -105144,10 +104830,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.homecoming-news-to-me-those-nights-i-m-glad-you-told-me",
+      "key": "scene-talk.reply-thank.homecoming-i-hadn-t-known-that-it-took-nerve-to-say-it-and-it-matters",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "News to me, those nights. I'm glad you told me.",
+      "text": "I hadn't known that. It took nerve to say it, and it matters.",
       "uses": [
         {
           "subject": "scene",
@@ -105156,7 +104842,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-story.homecoming-every-night-of-those-away-i-counted-the-steps-from-the-door-to-this-room-i-got-t",
+          "after": "scene-talk.continue-story.homecoming-every-night-of-those-away-i-pictured-walking-back-into-this-room-it-looked-diffe",
           "beat": "story",
           "requiresFacts": ["away"]
         },
@@ -105566,33 +105252,6 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-that-s-somewhere-to-start-we-ll-ask-around-together",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "That's somewhere to start. We'll ask around together.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.follow-answer.homecoming-anywhere-that-will-take-a-local-name-and-a-straight-answer",
-          "beat": "suggest"
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "agree",
-        "key": "arrival"
-      },
-      "elements": ["a-text-asking-if-you-want-to-talk"]
-    },
-    {
       "key": "scene-talk.reply-agree.homecoming-i-d-like-that-tell-me-some-when-you-re-ready-and-i-ll-listen",
       "move": "reply-agree",
       "kind": "spoken",
@@ -105691,17 +105350,6 @@
           "purpose": "homecoming",
           "key": "arrival",
           "after": "scene-talk.reply-agree.homecoming-i-m-glad-you-re-staying-we-ll-take-it-a-day-at-a-time",
-          "beat": "suggest",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.reply-agree.homecoming-that-s-somewhere-to-start-we-ll-ask-around-together",
           "beat": "suggest",
           "requiresFacts": ["child"]
         },
@@ -106415,10 +106063,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-i-needed-someone-who-saw-them-to-say-it-thank-you",
+      "key": "scene-talk.follow-thank.homecoming-coming-from-someone-who-saw-them-that-means-a-great-deal",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "I needed someone who saw them to say it. Thank you.",
+      "text": "Coming from someone who saw them, that means a great deal.",
       "uses": [
         {
           "subject": "scene",
@@ -106570,10 +106218,132 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.homecoming-then-we-kept-each-other-s-chairs-without-knowing-that-s-something-after-those-aw",
+      "key": "scene-talk.follow-promise.homecoming-you-ll-hear-more-as-you-re-ready-for-it-i-give-you-my-word",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "You'll hear more as you're ready for it. I give you my word.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "thank",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.homecoming-i-ll-keep-the-rest-ready-for-when-you-ask-no-hurry-on-your-end",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll keep the rest ready for when you ask. No hurry on your end.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "thank",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.homecoming-it-was-hard-to-say-no-once-they-put-it-that-way",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It was hard to say no once they put it that way.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "ask",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.homecoming-it-stuck-with-me-refusing-felt-wrong-after-being-asked-so-directly",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It stuck with me. Refusing felt wrong after being asked so directly.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "ask",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.homecoming-nobody-has-to-have-it-sorted-yet-showing-up-counts-for-plenty",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then we kept each other's chairs without knowing. That's something, after those {away}.",
+      "text": "Nobody has to have it sorted yet. Showing up counts for plenty.",
       "uses": [
         {
           "subject": "scene",
@@ -106583,6 +106353,170 @@
           "purpose": "homecoming",
           "key": "arrival",
           "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.homecoming-fear-like-that-is-ordinary-we-can-go-slowly-and-see-what-comes",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Fear like that is ordinary. We can go slowly and see what comes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.homecoming-fine-but-people-will-ask-me-first-give-me-something-to-say",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Fine, but people will ask me first. Give me something to say.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "decline",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.homecoming-we-ll-try-it-your-way-if-it-goes-badly-we-adjust",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "We'll try it your way. If it goes badly, we adjust.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.homecoming-your-plan-it-is-i-ll-keep-an-eye-on-how-people-respond",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Your plan it is. I'll keep an eye on how people respond.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.homecoming-your-question-made-it-possible-to-say-and-you-listened-well",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Your question made it possible to say, and you listened well.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-answer.homecoming-that-you-d-have-stopped-waiting-i-m-still-a-little-afraid-of-it",
+          "beat": "worry",
+          "requiresFacts": ["away"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-answer.homecoming-i-didn-t-know-how-to-say-it-i-m-saying-it-now",
           "beat": "story",
           "requiresFacts": ["away"]
         }
@@ -106592,7 +106526,513 @@
       "author": "Story Home",
       "date": "2026-12-02",
       "tag": {
-        "move": "comfort",
+        "move": "thank",
+        "key": "arrival"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.follow-thank.homecoming-it-was-hard-to-start-but-you-made-the-words-come",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "It was hard to start, but you made the words come.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-answer.homecoming-that-you-d-have-stopped-waiting-i-m-still-a-little-afraid-of-it",
+          "beat": "worry",
+          "requiresFacts": ["away"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-answer.homecoming-i-didn-t-know-how-to-say-it-i-m-saying-it-now",
+          "beat": "story",
+          "requiresFacts": ["away"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "arrival"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.follow-ask.homecoming-was-there-a-moment-on-the-road-when-you-almost-turned-around",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Was there a moment on the road when you almost turned around?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.homecoming-tell-me-the-worst-of-it-what-kept-going-through-your-mind",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Tell me the worst of it. What kept going through your mind?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.homecoming-is-that-so-in-all-this-time-i-d-never-heard-you-say-it",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Is that so? In all this time, I'd never heard you say it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.homecoming-you-mean-that-it-s-the-first-time-those-words-have-come-from-you",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "You mean that? It's the first time those words have come from you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.homecoming-is-that-a-real-commitment-i-ll-be-leaning-on-it-the-entire-time",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Is that a real commitment? I'll be leaning on it the entire time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.homecoming-you-re-serious-about-that-i-m-going-to-cling-to-those-words",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "You're serious about that? I'm going to cling to those words.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.homecoming-it-s-something-that-we-reached-this-point-at-all",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "It's something that we reached this point at all.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-i-m-glad-you-re-staying-we-ll-take-it-a-day-at-a-time",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-i-m-glad-you-re-staying-we-ll-take-it-a-day-at-a-time",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-i-d-like-that-tell-me-some-when-you-re-ready-and-i-ll-listen",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-i-d-like-that-tell-me-some-when-you-re-ready-and-i-ll-listen",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-i-asked-and-you-answered-i-m-glad-you-re-back",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-i-asked-and-you-answered-i-m-glad-you-re-back",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "arrival"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.follow-thank.homecoming-getting-this-far-means-more-to-me-than-i-expected",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Getting this far means more to me than I expected.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-i-m-glad-you-re-staying-we-ll-take-it-a-day-at-a-time",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-i-m-glad-you-re-staying-we-ll-take-it-a-day-at-a-time",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-i-d-like-that-tell-me-some-when-you-re-ready-and-i-ll-listen",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-i-d-like-that-tell-me-some-when-you-re-ready-and-i-ll-listen",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-i-asked-and-you-answered-i-m-glad-you-re-back",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.reply-agree.homecoming-i-asked-and-you-answered-i-m-glad-you-re-back",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "arrival"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.reply-decline.homecoming-i-d-rather-settle-it-now-waiting-until-morning-will-only-make-it-harder",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather settle it now. Waiting until morning will only make it harder.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.continue-suggest.homecoming-maybe-you-should-sleep-on-it-and-we-ll-decide-over-breakfast-what-to-tell-people",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.homecoming-i-don-t-want-to-hide-for-a-week-staying-quiet-makes-it-feel-like-a-secret",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I don't want to hide for a week. Staying quiet makes it feel like a secret.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.continue-suggest.homecoming-maybe-the-first-week-should-be-quiet-just-us-and-child-before-anyone-else-hears",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.homecoming-tell-people-in-place-we-re-taking-a-few-weeks-to-settle-in-and-i-ll-back-you-up",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Tell people in {place} we're taking a few weeks to settle in, and I'll back you up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "press",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.homecoming-you-re-right-after-away-we-ll-keep-it-quiet-for-a-week",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You're right. After {away}, we'll keep it quiet for a week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "press",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
         "key": "arrival"
       },
       "elements": [
