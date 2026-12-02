@@ -31,8 +31,10 @@ export function namesOpening(text, candidates, open) {
   }
   const names = [...found.keys()].sort((a, b) => b.length - a.length);
   if (!names.length) return [text];
+  // Whole words only: a short first name never links the start of "Board".
   const pattern = new RegExp(
-    `(${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
+    `(?<![\\p{L}])(${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}])`,
+    "u",
   );
   return text
     .split(pattern)
