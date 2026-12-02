@@ -97661,6 +97661,5024 @@
         "key": "honor"
       },
       "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.continue-condition.one-thing-before-we-put-you-down-the-party-party-wants-you-saying-the-same-thing",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "One thing before we put you down. The {party} Party wants you saying the same thing about {office} at every door, every time. Can you live with that?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "after": "agree",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "condition", "key": "run-asked" },
+      "bearing": "firm",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.there-s-a-condition-we-need-you-at-the-party-party-s-table-this-week-with-the-pe",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "There's a condition. We need you at the {party} Party's table this week, with the people who'll be working your race for {office}. Is that alright?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "after": "agree",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "condition", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.i-ll-say-it-plainly-the-party-party-can-t-pay-for-all-of-it-so-you-d-carry-some",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "I'll say it plainly. The {party} Party can't pay for all of it, so you'd carry some of the cost of running for {office} yourself. Can you do that?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "after": "agree",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "condition", "key": "run-asked" },
+      "bearing": "plain",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-i-can-live-with-that-for-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes. I can live with that for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-condition.one-thing-before-we-put-you-down-the-party-party-wants-you-saying-the-same-thing"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-condition.there-s-a-condition-we-need-you-at-the-party-party-s-table-this-week-with-the-pe"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-condition.i-ll-say-it-plainly-the-party-party-can-t-pay-for-all-of-it-so-you-d-carry-some"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "run-asked" },
+      "bearing": "firm",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-fair-name-i-ll-do-it",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's fair, {name}. I'll do it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-condition.one-thing-before-we-put-you-down-the-party-party-wants-you-saying-the-same-thing"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-condition.there-s-a-condition-we-need-you-at-the-party-party-s-table-this-week-with-the-pe"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-condition.i-ll-say-it-plainly-the-party-party-can-t-pay-for-all-of-it-so-you-d-carry-some"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-can-do-most-of-that-can-the-party-party-meet-me-halfway-on-the-rest-of-office",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I can do most of that. Can the {party} Party meet me halfway on the rest of {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.continue-condition.one-thing-before-we-put-you-down-the-party-party-wants-you-saying-the-same-thing"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.continue-condition.there-s-a-condition-we-need-you-at-the-party-party-s-table-this-week-with-the-pe"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.continue-condition.i-ll-say-it-plainly-the-party-party-can-t-pay-for-all-of-it-so-you-d-carry-some"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "bargain", "key": "run-asked" },
+      "bearing": "steady",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-agree-if-the-party-party-meets-me-halfway-on-the-terms-for-office",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll agree if the {party} Party meets me halfway on the terms for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.continue-condition.one-thing-before-we-put-you-down-the-party-party-wants-you-saying-the-same-thing"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.continue-condition.there-s-a-condition-we-need-you-at-the-party-party-s-table-this-week-with-the-pe"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.continue-condition.i-ll-say-it-plainly-the-party-party-can-t-pay-for-all-of-it-so-you-d-carry-some"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "bargain", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-exactly-would-the-party-party-expect-of-me-for-office-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What exactly would the {party} Party expect of me for {office}, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office", "party"],
+          "after": "scene-talk.continue-condition.one-thing-before-we-put-you-down-the-party-party-wants-you-saying-the-same-thing"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office", "party"],
+          "after": "scene-talk.continue-condition.there-s-a-condition-we-need-you-at-the-party-party-s-table-this-week-with-the-pe"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office", "party"],
+          "after": "scene-talk.continue-condition.i-ll-say-it-plainly-the-party-party-can-t-pay-for-all-of-it-so-you-d-carry-some"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "run-asked" },
+      "bearing": "curious",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.how-much-of-that-are-we-talking-about-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How much of that are we talking about, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-condition.one-thing-before-we-put-you-down-the-party-party-wants-you-saying-the-same-thing"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-condition.there-s-a-condition-we-need-you-at-the-party-party-s-table-this-week-with-the-pe"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-condition.i-ll-say-it-plainly-the-party-party-can-t-pay-for-all-of-it-so-you-d-carry-some"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "run-asked" },
+      "bearing": "nervous",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.no-name-not-on-those-terms-for-office",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "No, {name}. Not on those terms for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-condition.one-thing-before-we-put-you-down-the-party-party-wants-you-saying-the-same-thing"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-condition.there-s-a-condition-we-need-you-at-the-party-party-s-table-this-week-with-the-pe"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-condition.i-ll-say-it-plainly-the-party-party-can-t-pay-for-all-of-it-so-you-d-carry-some"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "run-asked" },
+      "bearing": "firm",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-said-yes-to-running-for-office-not-to-that-i-can-t-take-that-on",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I said yes to running for {office}, not to that. I can't take that on.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-condition.one-thing-before-we-put-you-down-the-party-party-wants-you-saying-the-same-thing"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-condition.there-s-a-condition-we-need-you-at-the-party-party-s-table-this-week-with-the-pe"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-condition.i-ll-say-it-plainly-the-party-party-can-t-pay-for-all-of-it-so-you-d-carry-some"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-then-we-re-set-and-the-party-party-is-behind-you-for-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Then we're set, and the {party} Party is behind you for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.reply-agree.yes-i-can-live-with-that-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.reply-agree.that-s-fair-name-i-ll-do-it"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-all-i-needed-the-party-party-will-start-on-office-monday",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's all I needed. The {party} Party will start on {office} Monday.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.reply-agree.yes-i-can-live-with-that-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.reply-agree.that-s-fair-name-i-ll-do-it"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.the-party-party-can-meet-you-partway-on-office-the-rest-is-yours-and-i-ll-hold-y",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "The {party} Party can meet you partway on {office}. The rest is yours, and I'll hold you to it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.reply-bargain.i-can-do-most-of-that-can-the-party-party-meet-me-halfway-on-the-rest-of-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.reply-bargain.i-ll-agree-if-the-party-party-meets-me-halfway-on-the-terms-for-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.half-is-fair-tell-me-what-you-need-and-the-party-party-will-go-from-there-on-off",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Half is fair. Tell me what you need and the {party} Party will go from there on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.reply-bargain.i-can-do-most-of-that-can-the-party-party-meet-me-halfway-on-the-rest-of-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.reply-bargain.i-ll-agree-if-the-party-party-meets-me-halfway-on-the-terms-for-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "run-asked" },
+      "bearing": "plain",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.a-few-evenings-a-month-and-your-own-money-for-what-the-party-party-can-t-cover-n",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A few evenings a month, and your own money for what the {party} Party can't cover. Nothing you haven't already heard me say.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-ask.what-exactly-would-the-party-party-expect-of-me-for-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-ask.how-much-of-that-are-we-talking-about-name"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "run-asked" },
+      "bearing": "plain",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.mostly-your-time-the-party-party-will-tell-you-week-to-week-what-the-race-for-of",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Mostly your time. The {party} Party will tell you week to week what the race for {office} needs.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.reply-ask.what-exactly-would-the-party-party-expect-of-me-for-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.reply-ask.how-much-of-that-are-we-talking-about-name"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-i-understand-i-ll-tell-the-party-party-you-re-still-in-for-office-and-we-ll",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then I understand. I'll tell the {party} Party you're still in for {office}, and we'll settle the terms later.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.reply-decline.no-name-not-on-those-terms-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.reply-decline.i-said-yes-to-running-for-office-not-to-that-i-can-t-take-that-on"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-your-right-we-ll-talk-again-before-the-filing-for-office-closes",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's your right. We'll talk again before the filing for {office} closes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.no-name-not-on-those-terms-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "condition",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-said-yes-to-running-for-office-not-to-that-i-can-t-take-that-on"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": [
+        "home-equity-is-the-savings-and-the-race-uses-it-up",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.i-ll-be-honest-i-worry-about-what-running-for-office-will-do-to-your-time-at-hom",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'll be honest, I worry about what running for {office} will do to your time at home. Have you talked it through with them?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "after": "agree",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "worry", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.my-worry-is-the-first-month-office-gets-noticed-fast-and-the-party-party-can-t-s",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "My worry is the first month. {office} gets noticed fast, and the {party} Party can't shield you from the attention. Are you ready for that?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "after": "agree",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "worry", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.one-worry-someone-will-go-through-your-past-once-your-name-is-on-a-ballot-i-d-ra",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "One worry. Someone will go through your past once your name is on a ballot. I'd rather you hear that from me than from the paper. Is there anything the {party} Party should know?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "after": "agree",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "worry", "key": "run-asked" },
+      "bearing": "firm",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.you-don-t-need-to-worry-name-i-ve-thought-hard-about-office",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "You don't need to worry, {name}. I've thought hard about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-worry.i-ll-be-honest-i-worry-about-what-running-for-office-will-do-to-your-time-at-hom"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-worry.my-worry-is-the-first-month-office-gets-noticed-fast-and-the-party-party-can-t-s"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-worry.one-worry-someone-will-go-through-your-past-once-your-name-is-on-a-ballot-i-d-ra"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.i-know-office-is-a-lot-i-m-steadier-than-i-look",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I know {office} is a lot. I'm steadier than I look.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.i-ll-be-honest-i-worry-about-what-running-for-office-will-do-to-your-time-at-hom"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.my-worry-is-the-first-month-office-gets-noticed-fast-and-the-party-party-can-t-s"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.one-worry-someone-will-go-through-your-past-once-your-name-is-on-a-ballot-i-d-ra"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.if-anything-about-office-changes-you-ll-hear-it-from-me-first-i-promise",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "If anything about {office} changes, you'll hear it from me first. I promise.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.i-ll-be-honest-i-worry-about-what-running-for-office-will-do-to-your-time-at-hom"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.my-worry-is-the-first-month-office-gets-noticed-fast-and-the-party-party-can-t-s"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.one-worry-someone-will-go-through-your-past-once-your-name-is-on-a-ballot-i-d-ra"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "run-asked" },
+      "bearing": "firm",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-tell-you-before-the-party-party-has-to-find-out-you-have-my-word",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll tell you before the {party} Party has to find out. You have my word.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.continue-worry.i-ll-be-honest-i-worry-about-what-running-for-office-will-do-to-your-time-at-hom"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.continue-worry.my-worry-is-the-first-month-office-gets-noticed-fast-and-the-party-party-can-t-s"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.continue-worry.one-worry-someone-will-go-through-your-past-once-your-name-is-on-a-ballot-i-d-ra"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "run-asked" },
+      "bearing": "steady",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.honestly-it-worries-me-too-and-i-m-still-working-on-office",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Honestly, it worries me too, and I'm still working on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.i-ll-be-honest-i-worry-about-what-running-for-office-will-do-to-your-time-at-hom"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.my-worry-is-the-first-month-office-gets-noticed-fast-and-the-party-party-can-t-s"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.one-worry-someone-will-go-through-your-past-once-your-name-is-on-a-ballot-i-d-ra"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "tell", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.honestly-i-m-more-nervous-than-i-ve-let-on-about-office",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Honestly, I'm more nervous than I've let on about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.i-ll-be-honest-i-worry-about-what-running-for-office-will-do-to-your-time-at-hom"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.my-worry-is-the-first-month-office-gets-noticed-fast-and-the-party-party-can-t-s"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.one-worry-someone-will-go-through-your-past-once-your-name-is-on-a-ballot-i-d-ra"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "tell", "key": "run-asked" },
+      "bearing": "nervous",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-think-you-re-worrying-too-much-about-office-name",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I think you're worrying too much about {office}, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-worry.i-ll-be-honest-i-worry-about-what-running-for-office-will-do-to-your-time-at-hom"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-worry.my-worry-is-the-first-month-office-gets-noticed-fast-and-the-party-party-can-t-s"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-worry.one-worry-someone-will-go-through-your-past-once-your-name-is-on-a-ballot-i-d-ra"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "disagree", "key": "run-asked" },
+      "bearing": "firm",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-m-an-adult-and-i-can-handle-a-hard-month-running-for-office",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I'm an adult, and I can handle a hard month running for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.i-ll-be-honest-i-worry-about-what-running-for-office-will-do-to-your-time-at-hom"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.my-worry-is-the-first-month-office-gets-noticed-fast-and-the-party-party-can-t-s"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.one-worry-someone-will-go-through-your-past-once-your-name-is-on-a-ballot-i-d-ra"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "disagree", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-helps-to-hear-the-party-party-will-be-glad-to-have-someone-steady",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That helps to hear. The {party} Party will be glad to have someone steady.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-comfort.you-don-t-need-to-worry-name-i-ve-thought-hard-about-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-comfort.i-know-office-is-a-lot-i-m-steadier-than-i-look"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-then-i-ll-stop-worrying-out-loud-about-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Then I'll stop worrying out loud about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-comfort.you-don-t-need-to-worry-name-i-ve-thought-hard-about-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-comfort.i-know-office-is-a-lot-i-m-steadier-than-i-look"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-all-i-ask-the-party-party-runs-better-when-nobody-s-surprised",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's all I ask. The {party} Party runs better when nobody's surprised.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-promise.if-anything-about-office-changes-you-ll-hear-it-from-me-first-i-promise"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-promise.i-ll-tell-you-before-the-party-party-has-to-find-out-you-have-my-word"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-i-ll-hold-you-to-that-gently-all-the-way-through-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'll hold you to that, gently, all the way through {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-promise.if-anything-about-office-changes-you-ll-hear-it-from-me-first-i-promise"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-promise.i-ll-tell-you-before-the-party-party-has-to-find-out-you-have-my-word"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.that-s-honest-and-it-s-normal-we-ll-take-office-one-week-at-a-time",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "That's honest, and it's normal. We'll take {office} one week at a time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-tell.honestly-it-worries-me-too-and-i-m-still-working-on-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-tell.honestly-i-m-more-nervous-than-i-ve-let-on-about-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.nobody-does-this-without-doubting-it-the-party-party-has-seen-it-before",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Nobody does this without doubting it. The {party} Party has seen it before.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-tell.honestly-it-worries-me-too-and-i-m-still-working-on-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-tell.honestly-i-m-more-nervous-than-i-ve-let-on-about-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.maybe-so-but-i-ve-seen-office-go-the-other-way-don-t-wave-this-off",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Maybe so, but I've seen {office} go the other way. Don't wave this off.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-disagree.i-think-you-re-worrying-too-much-about-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-disagree.i-m-an-adult-and-i-can-handle-a-hard-month-running-for-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "confront", "key": "run-asked" },
+      "bearing": "firm",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.i-hope-you-re-right-if-you-aren-t-call-me-before-the-party-party-hears-it-somewh",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "I hope you're right. If you aren't, call me before the {party} Party hears it somewhere else.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-disagree.i-think-you-re-worrying-too-much-about-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "worry",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-disagree.i-m-an-adult-and-i-can-handle-a-hard-month-running-for-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "confront", "key": "run-asked" },
+      "bearing": "plain",
+      "elements": [
+        "former-governor-says-the-family-cannot-take-the-exposure",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.before-you-file-i-d-talk-to-someone-who-s-been-through-it-i-can-ask-around-the-p",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Before you file, I'd talk to someone who's been through it. I can ask around the {party} Party for someone who's run for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "after": "agree",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "suggest", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.continue-suggest.my-advice-is-to-sit-with-the-party-party-s-county-committee-before-you-file-for",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "My advice is to sit with the {party} Party's county committee before you file for {office}. They'll tell you what it really takes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "after": "agree",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "suggest", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.continue-suggest.talk-it-over-with-the-people-at-home-first-then-come-back-to-me-the-party-party",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Talk it over with the people at home first, then come back to me. The {party} Party can wait a few days for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "after": "agree",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "suggest", "key": "run-asked" },
+      "bearing": "plain",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-a-good-idea-i-ll-do-that-before-i-file-for-office-name",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's a good idea. I'll do that before I file for {office}, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.before-you-file-i-d-talk-to-someone-who-s-been-through-it-i-can-ask-around-the-p"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.my-advice-is-to-sit-with-the-party-party-s-county-committee-before-you-file-for"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.talk-it-over-with-the-people-at-home-first-then-come-back-to-me-the-party-party"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-do-that-before-i-file-for-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll do that before I file for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.before-you-file-i-d-talk-to-someone-who-s-been-through-it-i-can-ask-around-the-p"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.my-advice-is-to-sit-with-the-party-party-s-county-committee-before-you-file-for"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.talk-it-over-with-the-people-at-home-first-then-come-back-to-me-the-party-party"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "run-asked" },
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.who-would-you-want-me-to-talk-to-about-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who would you want me to talk to about {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.before-you-file-i-d-talk-to-someone-who-s-been-through-it-i-can-ask-around-the-p"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.my-advice-is-to-sit-with-the-party-party-s-county-committee-before-you-file-for"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.talk-it-over-with-the-people-at-home-first-then-come-back-to-me-the-party-party"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "run-asked" },
+      "bearing": "curious",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-should-i-be-asking-name-before-i-file-for-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What should I be asking, {name}, before I file for {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.before-you-file-i-d-talk-to-someone-who-s-been-through-it-i-can-ask-around-the-p"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.my-advice-is-to-sit-with-the-party-party-s-county-committee-before-you-file-for"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.talk-it-over-with-the-people-at-home-first-then-come-back-to-me-the-party-party"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "run-asked" },
+      "bearing": "nervous",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-ve-made-up-my-mind-about-office-name-i-don-t-need-the-advice",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I've made up my mind about {office}, {name}. I don't need the advice.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.before-you-file-i-d-talk-to-someone-who-s-been-through-it-i-can-ask-around-the-p"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.my-advice-is-to-sit-with-the-party-party-s-county-committee-before-you-file-for"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.talk-it-over-with-the-people-at-home-first-then-come-back-to-me-the-party-party"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-learn-office-the-way-everyone-learns-it-by-doing",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather learn {office} the way everyone learns it, by doing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.before-you-file-i-d-talk-to-someone-who-s-been-through-it-i-can-ask-around-the-p"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.my-advice-is-to-sit-with-the-party-party-s-county-committee-before-you-file-for"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.talk-it-over-with-the-people-at-home-first-then-come-back-to-me-the-party-party"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "run-asked" },
+      "bearing": "firm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-i-ll-pass-the-word-to-the-party-party-s-people-tonight-about-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. I'll pass the word to the {party} Party's people tonight about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.reply-agree.that-s-a-good-idea-i-ll-do-that-before-i-file-for-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.reply-agree.i-ll-do-that-before-i-file-for-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-it-s-a-small-thing-and-it-ll-save-you-a-mistake-on-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. It's a small thing, and it'll save you a mistake on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-agree.that-s-a-good-idea-i-ll-do-that-before-i-file-for-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-agree.i-ll-do-that-before-i-file-for-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.ask-what-the-first-month-of-office-cost-them-in-time-and-money-and-what-they-d-s",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Ask what the first month of {office} cost them in time and money, and what they'd skip next time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.who-would-you-want-me-to-talk-to-about-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.what-should-i-be-asking-name-before-i-file-for-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "run-asked" },
+      "bearing": "plain",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.ask-who-they-leaned-on-and-who-let-them-down-that-s-what-the-party-party-can-t-t",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Ask who they leaned on, and who let them down. That's what the {party} Party can't teach you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-ask.who-would-you-want-me-to-talk-to-about-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-ask.what-should-i-be-asking-name-before-i-file-for-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.alright-the-offer-stands-if-you-change-your-mind-about-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. The offer stands if you change your mind about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-ve-made-up-my-mind-about-office-name-i-don-t-need-the-advice"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-d-rather-learn-office-the-way-everyone-learns-it-by-doing"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.your-call-i-ll-keep-your-name-in-my-phone-for-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Your call. I'll keep your name in my phone for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-ve-made-up-my-mind-about-office-name-i-don-t-need-the-advice"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-d-rather-learn-office-the-way-everyone-learns-it-by-doing"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-to-the-people-the-party-party-asks-for-office",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "I'll tell you what usually happens to the people the {party} Party asks for {office}. They say yes at a table like this one, and about a month in they nearly quit.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "after": "agree",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "story", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.continue-story.the-thing-that-saves-most-people-running-for-office-is-one-supporter-who-keeps-s",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "The thing that saves most people running for {office} is one supporter who keeps showing up. I'd find yours early.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "after": "agree",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "story", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-gets-people-through-it-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What gets people through it, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-to-the-people-the-party-party-asks-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-story.the-thing-that-saves-most-people-running-for-office-is-one-supporter-who-keeps-s"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "run-asked" },
+      "bearing": "curious",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-ask.and-do-they-stay-in-the-race-for-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "And do they stay in the race for {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-to-the-people-the-party-party-asks-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.the-thing-that-saves-most-people-running-for-office-is-one-supporter-who-keeps-s"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-know-how-that-goes-i-ve-wanted-to-quit-things-before-and-office-sounds-like-on",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I know how that goes. I've wanted to quit things before, and {office} sounds like one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-to-the-people-the-party-party-asks-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.the-thing-that-saves-most-people-running-for-office-is-one-supporter-who-keeps-s"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "tell", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-ll-look-for-my-one-supporter-name",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'll look for my one supporter, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-to-the-people-the-party-party-asks-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-story.the-thing-that-saves-most-people-running-for-office-is-one-supporter-who-keeps-s"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "tell", "key": "run-asked" },
+      "bearing": "steady",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-name-i-ll-remember-it",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me, {name}. I'll remember it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-to-the-people-the-party-party-asks-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-story.the-thing-that-saves-most-people-running-for-office-is-one-supporter-who-keeps-s"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-thank.that-s-good-to-know-before-i-start-on-office",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That's good to know before I start on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-to-the-people-the-party-party-asks-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.the-thing-that-saves-most-people-running-for-office-is-one-supporter-who-keeps-s"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-answer.usually-a-brother-or-a-friend-who-takes-saturdays-off-to-knock-on-doors-for-offi",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Usually a brother or a friend who takes Saturdays off to knock on doors for {office}. Find yours early.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.what-gets-people-through-it-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.and-do-they-stay-in-the-race-for-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "run-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-answer.most-stay-in-for-office-some-lose-by-a-few-votes-and-would-do-it-again-and-that",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Most stay in for {office}. Some lose by a few votes and would do it again, and that's what I tell people.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.what-gets-people-through-it-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.and-do-they-stay-in-the-race-for-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-comfort.then-you-already-know-what-i-mean-the-party-party-will-be-there-in-march",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then you already know what I mean. The {party} Party will be there in March.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-tell.i-know-how-that-goes-i-ve-wanted-to-quit-things-before-and-office-sounds-like-on"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-tell.then-i-ll-look-for-my-one-supporter-name"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-ask.who-would-your-one-supporter-be-for-office",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Who would your one supporter be for {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-tell.i-know-how-that-goes-i-ve-wanted-to-quit-things-before-and-office-sounds-like-on"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-tell.then-i-ll-look-for-my-one-supporter-name"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-promise.i-ll-hold-you-to-remembering-it-when-office-gets-hard",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll hold you to remembering it when {office} gets hard.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-name-i-ll-remember-it"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.that-s-good-to-know-before-i-start-on-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-promise.call-me-in-march-whatever-you-re-feeling-about-office",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Call me in March, whatever you're feeling about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-name-i-ll-remember-it"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.that-s-good-to-know-before-i-start-on-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.continue-reason.can-i-ask-what-the-reason-is-the-party-party-would-like-to-understand-even-if-th",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "Can I ask what the reason is? The {party} Party would like to understand, even if the answer's no for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "after": "decline",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "reason", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.continue-reason.is-it-the-time-the-money-or-the-attention-the-party-party-can-sometimes-help-wit",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "Is it the time, the money or the attention? The {party} Party can sometimes help with one of them for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "after": "decline",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "reason", "key": "run-asked" },
+      "bearing": "plain",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-made-you-say-no-to-office-so-the-party-p",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I won't push. I'd just like to know what made you say no to {office}, so the {party} Party asks the next person better.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "after": "decline",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "reason", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-would-the-party-party-have-done-about-office-if-i-d-given-you-a-reason-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would the {party} Party have done about {office}, if I'd given you a reason, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office", "party"],
+          "after": "scene-talk.continue-reason.can-i-ask-what-the-reason-is-the-party-party-would-like-to-understand-even-if-th"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office", "party"],
+          "after": "scene-talk.continue-reason.is-it-the-time-the-money-or-the-attention-the-party-party-can-sometimes-help-wit"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office", "party"],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-made-you-say-no-to-office-so-the-party-p"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.reply-ask.does-the-reason-change-anything-about-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Does the reason change anything about {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-reason.can-i-ask-what-the-reason-is-the-party-party-would-like-to-understand-even-if-th"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-reason.is-it-the-time-the-money-or-the-attention-the-party-party-can-sometimes-help-wit"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-made-you-say-no-to-office-so-the-party-p"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "run-asked" },
+      "bearing": "curious",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-don-t-owe-the-party-party-a-reason-for-office-name",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I don't owe the {party} Party a reason for {office}, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office", "party"],
+          "after": "scene-talk.continue-reason.can-i-ask-what-the-reason-is-the-party-party-would-like-to-understand-even-if-th"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office", "party"],
+          "after": "scene-talk.continue-reason.is-it-the-time-the-money-or-the-attention-the-party-party-can-sometimes-help-wit"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office", "party"],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-made-you-say-no-to-office-so-the-party-p"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "disagree", "key": "run-asked" },
+      "bearing": "firm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-said-no-to-office-that-should-be-enough",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I said no to {office}. That should be enough.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-reason.can-i-ask-what-the-reason-is-the-party-party-would-like-to-understand-even-if-th"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-reason.is-it-the-time-the-money-or-the-attention-the-party-party-can-sometimes-help-wit"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-made-you-say-no-to-office-so-the-party-p"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "disagree", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.reply-accept.it-s-the-time-name-i-have-people-at-home-who-need-me-right-now",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "It's the time, {name}. I have people at home who need me right now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-reason.can-i-ask-what-the-reason-is-the-party-party-would-like-to-understand-even-if-th"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-reason.is-it-the-time-the-money-or-the-attention-the-party-party-can-sometimes-help-wit"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-made-you-say-no-to-office-so-the-party-p"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.reply-accept.it-s-the-money-i-can-t-carry-a-race-for-office",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "It's the money. I can't carry a race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-reason.can-i-ask-what-the-reason-is-the-party-party-would-like-to-understand-even-if-th"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-reason.is-it-the-time-the-money-or-the-attention-the-party-party-can-sometimes-help-wit"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-made-you-say-no-to-office-so-the-party-p"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "run-asked" },
+      "bearing": "steady",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.follow-answer.for-money-the-party-party-can-sometimes-carry-the-filing-and-the-signs-for-time",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "For money, the {party} Party can sometimes carry the filing and the signs. For time, there's very little we can do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-ask.what-would-the-party-party-have-done-about-office-if-i-d-given-you-a-reason-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-ask.does-the-reason-change-anything-about-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "run-asked" },
+      "bearing": "plain",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.follow-answer.it-changes-what-we-offer-the-next-person-for-office-that-s-all-i-want-from-the-a",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It changes what we offer the next person for {office}. That's all I want from the answer.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.what-would-the-party-party-have-done-about-office-if-i-d-given-you-a-reason-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.does-the-reason-change-anything-about-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.follow-confront.fair-enough-i-won-t-ask-again-i-d-have-wanted-you-for-office-that-s-all",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Fair enough. I won't ask again. I'd have wanted you for {office}, that's all.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-disagree.i-don-t-owe-the-party-party-a-reason-for-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-disagree.i-said-no-to-office-that-should-be-enough"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "confront", "key": "run-asked" },
+      "bearing": "plain",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.follow-confront.it-s-enough-i-just-don-t-like-losing-a-good-name-for-office",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "It's enough. I just don't like losing a good name for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-disagree.i-don-t-owe-the-party-party-a-reason-for-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-disagree.i-said-no-to-office-that-should-be-enough"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "confront", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-for-telling-me-straight-the-party-party-will-remember-it",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me straight. The {party} Party will remember it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-accept.it-s-the-time-name-i-have-people-at-home-who-need-me-right-now"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-accept.it-s-the-money-i-can-t-carry-a-race-for-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.follow-thank.i-understand-that-s-a-better-answer-than-most-give-the-party-party",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I understand. That's a better answer than most give the {party} Party.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-accept.it-s-the-time-name-i-have-people-at-home-who-need-me-right-now"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "reason",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-accept.it-s-the-money-i-can-t-carry-a-race-for-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.continue-counter.then-would-you-at-least-let-the-party-party-put-your-name-down-for-the-next-time",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "Then would you at least let the {party} Party put your name down for the next time {office} comes open?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "after": "decline",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "counter", "key": "run-asked" },
+      "bearing": "hopeful",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.continue-counter.what-about-helping-the-party-party-on-someone-else-s-race-for-office-then-no-fil",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "What about helping the {party} Party on someone else's race for {office}, then? No filing, no name on a ballot.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "after": "decline",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "counter", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.continue-counter.if-you-won-t-run-for-office-this-time-will-you-sit-on-the-party-party-s-committe",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "If you won't run for {office} this time, will you sit on the {party} Party's committee in {place}? Two meetings a month.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "after": "decline",
+          "requiresFacts": ["office", "party", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "counter", "key": "run-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-can-do-that-name-next-time-ask-me-earlier",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I can do that, {name}. Next time, ask me earlier.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-counter.then-would-you-at-least-let-the-party-party-put-your-name-down-for-the-next-time"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-counter.what-about-helping-the-party-party-on-someone-else-s-race-for-office-then-no-fil"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-counter.if-you-won-t-run-for-office-this-time-will-you-sit-on-the-party-party-s-committe"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-agree.alright-a-committee-seat-with-the-party-party-is-something-i-can-manage",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Alright. A committee seat with the {party} Party is something I can manage.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.continue-counter.then-would-you-at-least-let-the-party-party-put-your-name-down-for-the-next-time"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.continue-counter.what-about-helping-the-party-party-on-someone-else-s-race-for-office-then-no-fil"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.continue-counter.if-you-won-t-run-for-office-this-time-will-you-sit-on-the-party-party-s-committe"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.maybe-if-it-stays-small-name-i-d-do-that-for-office",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "Maybe, if it stays small, {name}. I'd do that for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-counter.then-would-you-at-least-let-the-party-party-put-your-name-down-for-the-next-time"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-counter.what-about-helping-the-party-party-on-someone-else-s-race-for-office-then-no-fil"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-counter.if-you-won-t-run-for-office-this-time-will-you-sit-on-the-party-party-s-committe"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "bargain", "key": "run-asked" },
+      "bearing": "steady",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-do-part-of-it-for-the-party-party-but-i-won-t-stand-in-front-of-anyone",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll do part of it for the {party} Party, but I won't stand in front of anyone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.continue-counter.then-would-you-at-least-let-the-party-party-put-your-name-down-for-the-next-time"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.continue-counter.what-about-helping-the-party-party-on-someone-else-s-race-for-office-then-no-fil"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.continue-counter.if-you-won-t-run-for-office-this-time-will-you-sit-on-the-party-party-s-committe"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "bargain", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-decline.no-name-not-that-either-not-now",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "No, {name}. Not that either, not now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-counter.then-would-you-at-least-let-the-party-party-put-your-name-down-for-the-next-time"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-counter.what-about-helping-the-party-party-on-someone-else-s-race-for-office-then-no-fil"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-counter.if-you-won-t-run-for-office-this-time-will-you-sit-on-the-party-party-s-committe"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "run-asked" },
+      "bearing": "firm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-keep-out-of-the-party-party-for-now",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather keep out of the {party} Party for now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.continue-counter.then-would-you-at-least-let-the-party-party-put-your-name-down-for-the-next-time"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.continue-counter.what-about-helping-the-party-party-on-someone-else-s-race-for-office-then-no-fil"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.continue-counter.if-you-won-t-run-for-office-this-time-will-you-sit-on-the-party-party-s-committe"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-that-s-more-than-the-party-party-hoped-for-today",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. That's more than the {party} Party hoped for today.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-agree.i-can-do-that-name-next-time-ask-me-earlier"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-agree.alright-a-committee-seat-with-the-party-party-is-something-i-can-manage"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-thank.i-ll-put-you-down-for-the-party-party-and-call-you-in-the-spring",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I'll put you down for the {party} Party and call you in the spring.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-agree.i-can-do-that-name-next-time-ask-me-earlier"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-agree.alright-a-committee-seat-with-the-party-party-is-something-i-can-manage"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-accept.small-then-the-party-party-will-take-what-it-can-get-for-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Small, then. The {party} Party will take what it can get for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.reply-bargain.maybe-if-it-stays-small-name-i-d-do-that-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"],
+          "after": "scene-talk.reply-bargain.i-ll-do-part-of-it-for-the-party-party-but-i-won-t-stand-in-front-of-anyone"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-accept.part-of-it-is-a-fine-place-to-start-with-the-party-party-i-ll-find-you-the-piece",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Part of it is a fine place to start with the {party} Party. I'll find you the piece that fits.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-bargain.maybe-if-it-stays-small-name-i-d-do-that-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-bargain.i-ll-do-part-of-it-for-the-party-party-but-i-won-t-stand-in-front-of-anyone"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "run-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-understand-the-door-s-open-at-the-party-party-whenever-you-want-it",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I understand. The door's open at the {party} Party, whenever you want it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-decline.no-name-not-that-either-not-now"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-decline.i-d-rather-keep-out-of-the-party-party-for-now"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-that-s-that-thank-you-for-hearing-me-out-on-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then that's that. Thank you for hearing me out on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.no-name-not-that-either-not-now"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "counter",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-d-rather-keep-out-of-the-party-party-for-now"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.continue-suggest.then-think-of-someone-who-could-who-in-place-should-the-party-party-call-for-off",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Then think of someone who could. Who in {place} should the {party} Party call for {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "after": "decline",
+          "requiresFacts": ["office", "party", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "suggest", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.continue-suggest.if-it-isn-t-you-who-the-party-party-would-take-a-name-from-you-more-seriously-th",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "If it isn't you, who? The {party} Party would take a name from you more seriously than from me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "after": "decline",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "suggest", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-agree.my-neighbor-would-be-good-name-i-ll-talk-to-them-first",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "My neighbor would be good, {name}. I'll talk to them first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-suggest.then-think-of-someone-who-could-who-in-place-should-the-party-party-call-for-off"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-you-who-the-party-party-would-take-a-name-from-you-more-seriously-th"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-know-someone-give-me-a-day-to-ask-for-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I know someone. Give me a day to ask for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.then-think-of-someone-who-could-who-in-place-should-the-party-party-call-for-off"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-you-who-the-party-party-would-take-a-name-from-you-more-seriously-th"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-would-you-want-in-that-person-for-office-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would you want in that person for {office}, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.then-think-of-someone-who-could-who-in-place-should-the-party-party-call-for-off"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-you-who-the-party-party-would-take-a-name-from-you-more-seriously-th"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "run-asked" },
+      "bearing": "curious",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.would-the-party-party-back-someone-who-isn-t-a-member",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Would the {party} Party back someone who isn't a member?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.continue-suggest.then-think-of-someone-who-could-who-in-place-should-the-party-party-call-for-off"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-you-who-the-party-party-would-take-a-name-from-you-more-seriously-th"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-not-name-anyone-for-office-name",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not name anyone for {office}, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.then-think-of-someone-who-could-who-in-place-should-the-party-party-call-for-off"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-you-who-the-party-party-would-take-a-name-from-you-more-seriously-th"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "run-asked" },
+      "bearing": "firm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-decline.that-s-not-mine-to-say-i-don-t-want-to-put-someone-in-place-on-the-spot",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "That's not mine to say. I don't want to put someone in {place} on the spot.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["office", "party"],
+          "requiresFacts": ["place"],
+          "after": "scene-talk.continue-suggest.then-think-of-someone-who-could-who-in-place-should-the-party-party-call-for-off"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["office", "party"],
+          "requiresFacts": ["place"],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-you-who-the-party-party-would-take-a-name-from-you-more-seriously-th"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-that-helps-the-party-party-more-than-you-d-think",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That helps the {party} Party more than you'd think.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-agree.my-neighbor-would-be-good-name-i-ll-talk-to-them-first"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-agree.i-know-someone-give-me-a-day-to-ask-for-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-tell-them-the-party-party-will-make-time-for-them",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Tell them the {party} Party will make time for them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-agree.my-neighbor-would-be-good-name-i-ll-talk-to-them-first"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-agree.i-know-someone-give-me-a-day-to-ask-for-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.someone-people-in-place-already-trust-who-has-a-few-evenings-a-month-and-a-thick",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Someone people in {place} already trust, who has a few evenings a month and a thick skin.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["office", "party"],
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-ask.what-would-you-want-in-that-person-for-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["office", "party"],
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-ask.would-the-party-party-back-someone-who-isn-t-a-member"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "run-asked" },
+      "bearing": "plain",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.membership-matters-less-than-a-name-people-know-the-party-party-has-backed-outsi",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Membership matters less than a name people know. The {party} Party has backed outsiders before.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-ask.what-would-you-want-in-that-person-for-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-ask.would-the-party-party-back-someone-who-isn-t-a-member"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-fair-i-won-t-press-you-on-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair. I won't press you on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-d-rather-not-name-anyone-for-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.that-s-not-mine-to-say-i-don-t-want-to-put-someone-in-place-on-the-spot"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.alright-i-ll-make-the-calls-for-office-myself",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. I'll make the calls for {office} myself.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-d-rather-not-name-anyone-for-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "suggest",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.that-s-not-mine-to-say-i-don-t-want-to-put-someone-in-place-on-the-spot"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "run-asked" },
+      "bearing": "plain",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.continue-story.i-ll-tell-you-something-people-who-turn-the-party-party-down-for-office-sometime",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "I'll tell you something. People who turn the {party} Party down for {office} sometimes come to the filing counter a year or two later on their own. I won't ask again, but I wanted you to hear that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "after": "decline",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office", "party"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "story", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.continue-story.people-who-say-no-to-me-for-office-sometimes-come-to-the-counter-a-year-later-on",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "People who say no to me for {office} sometimes come to the counter a year later on their own. I'd like to think that's you, someday.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "after": "decline",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "story", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-changes-for-them-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What changes for them, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-people-who-turn-the-party-party-down-for-office-sometime"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-story.people-who-say-no-to-me-for-office-sometimes-come-to-the-counter-a-year-later-on"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "run-asked" },
+      "bearing": "curious",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-ask.does-the-party-party-help-them-the-second-time",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Does the {party} Party help them the second time?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-people-who-turn-the-party-party-down-for-office-sometime"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.continue-story.people-who-say-no-to-me-for-office-sometimes-come-to-the-counter-a-year-later-on"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "run-asked" },
+      "bearing": "guarded",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-m-not-ruling-it-out-forever-name-i-just-can-t-do-office-now",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm not ruling it out forever, {name}. I just can't do {office} now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-people-who-turn-the-party-party-down-for-office-sometime"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-story.people-who-say-no-to-me-for-office-sometimes-come-to-the-counter-a-year-later-on"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "tell", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ll-keep-office-in-mind-ask-me-again-after-the-year",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'll keep {office} in mind. Ask me again after the year.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-people-who-turn-the-party-party-down-for-office-sometime"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.people-who-say-no-to-me-for-office-sometimes-come-to-the-counter-a-year-later-on"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "tell", "key": "run-asked" },
+      "bearing": "steady",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-name",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me that, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-people-who-turn-the-party-party-down-for-office-sometime"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "party", "place"],
+          "requiresFacts": ["name"],
+          "after": "scene-talk.continue-story.people-who-say-no-to-me-for-office-sometimes-come-to-the-counter-a-year-later-on"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-thank.that-s-good-to-hear-about-office-i-won-t-forget-it",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That's good to hear about {office}. I won't forget it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-people-who-turn-the-party-party-down-for-office-sometime"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.people-who-say-no-to-me-for-office-sometimes-come-to-the-counter-a-year-later-on"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-answer.their-kids-get-older-or-the-money-gets-easier-it-isn-t-the-party-party-it-s-timi",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Their kids get older, or the money gets easier. It isn't the {party} Party, it's timing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-ask.what-changes-for-them-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-ask.does-the-party-party-help-them-the-second-time"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "run-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-answer.the-party-party-gives-them-the-same-thing-we-re-giving-you-now-a-table-and-a-pho",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The {party} Party gives them the same thing we're giving you now: a table and a phone number.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-ask.what-changes-for-them-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-ask.does-the-party-party-help-them-the-second-time"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-comfort.that-s-all-i-need-to-hear-the-party-party-will-be-here",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "That's all I need to hear. The {party} Party will be here.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-tell.i-m-not-ruling-it-out-forever-name-i-just-can-t-do-office-now"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["office", "place"],
+          "requiresFacts": ["party"],
+          "after": "scene-talk.reply-tell.i-ll-keep-office-in-mind-ask-me-again-after-the-year"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-ask.what-would-have-to-change-for-you-to-say-yes-to-office",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What would have to change for you to say yes to {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-tell.i-m-not-ruling-it-out-forever-name-i-just-can-t-do-office-now"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-tell.i-ll-keep-office-in-mind-ask-me-again-after-the-year"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-promise.i-ll-hold-you-to-that-memory-when-office-comes-up-again",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll hold you to that memory when {office} comes up again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-that-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.that-s-good-to-hear-about-office-i-won-t-forget-it"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "run-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-promise.call-me-when-you-re-ready-for-office-whatever-year-it-is",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Call me when you're ready for {office}, whatever year it is.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-that-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "ask-to-run",
+          "key": "run-asked",
+          "beat": "story",
+          "onlyWhen": ["party", "place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.that-s-good-to-hear-about-office-i-won-t-forget-it"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a party asks you to run)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "run-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     }
   ]
 }
