@@ -102385,7 +102385,7 @@
       "key": "scene-talk.follow-thank.good-the-questions-will-follow-your-platform-for-and-the-answers-will-run-in-as",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. The questions will follow your platform for {office}, and the answers will run in {outlet} as given.",
+      "text": "Okay. The questions will follow your platform for {office}, and the answers will run in {outlet} as given.",
       "uses": [
         {
           "subject": "scene",
@@ -102745,7 +102745,7 @@
       "key": "scene-talk.follow-accept.understood-if-you-change-your-mind-before-will-find-the-time",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Understood. If you change your mind before {vote-day}, {outlet} will find the time.",
+      "text": "That's your call. If you change your mind before {vote-day}, {outlet} will find the time.",
       "uses": [
         {
           "subject": "scene",
