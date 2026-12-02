@@ -103438,6 +103438,1654 @@
         "key": "threat"
       },
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.continue-reason.move-in-ask-it-isn-t-about-you-i-m-just-not-ready-to-share-a-door-in-place-yet",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "It isn't about you. I'm just not ready to share a door in {place} yet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.continue-counter.move-in-ask-what-if-i-stay-weekends-for-a-month-first-and-we-see-how-place-treats-us",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "What if I stay weekends for a month first, and we see how {place} treats us?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.reply-ask.move-in-ask-what-would-make-you-ready-for-place-if-it-s-not-about-me-i-d-like-to-know",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would make you ready for {place}, if it's not about me? I'd like to know.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.move-in-ask-it-isn-t-about-you-i-m-just-not-ready-to-share-a-door-in-place-yet",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.move-in-ask-you-say-that-but-i-asked-because-it-matters-i-don-t-want-it-to-slide-in-place",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You say that, but I asked because it matters. I don't want it to slide in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.move-in-ask-it-isn-t-about-you-i-m-just-not-ready-to-share-a-door-in-place-yet",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.reply-accept.move-in-ask-i-understand-it-ll-keep-until-you-re-ready-in-place",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "I understand. It'll keep until you're ready in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.move-in-ask-it-isn-t-about-you-i-m-just-not-ready-to-share-a-door-in-place-yet",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.follow-answer.move-in-ask-money-mostly-and-a-little-fear-i-don-t-want-to-move-in-before-i-can-afford-to-do",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Money, mostly, and a little fear. I don't want to move in before I can afford to do it right in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.move-in-ask-what-would-make-you-ready-for-place-if-it-s-not-about-me-i-d-like-to-know",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.follow-confront.move-in-ask-i-know-it-matters-that-s-why-i-can-t-answer-it-tonight-in-place",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "I know it matters. That's why I can't answer it tonight in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "disagree",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.follow-promise.move-in-ask-thank-you-for-being-easy-about-it-i-ll-tell-you-the-moment-it-changes-in-place",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Thank you for being easy about it. I'll tell you the moment it changes in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "accept",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.reply-agree.move-in-ask-weekends-for-a-month-works-i-ll-clear-a-drawer-in-place",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Weekends for a month works. I'll clear a drawer in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.move-in-ask-what-if-i-stay-weekends-for-a-month-first-and-we-see-how-place-treats-us",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.move-in-ask-weekends-and-a-key-so-you-can-come-early-in-place",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "Weekends, and a key so you can come early in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.move-in-ask-what-if-i-stay-weekends-for-a-month-first-and-we-see-how-place-treats-us",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.reply-decline.move-in-ask-i-d-rather-not-start-a-trial-it-feels-like-a-lease-in-place",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not start a trial. It feels like a lease in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.move-in-ask-what-if-i-stay-weekends-for-a-month-first-and-we-see-how-place-treats-us",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.follow-thank.move-in-ask-good-thank-you-that-feels-like-something-i-can-say-yes-to-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. That feels like something I can say yes to in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.follow-accept.move-in-ask-a-key-s-fair-i-ll-hold-it-and-use-it-carefully-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "A key's fair. I'll hold it and use it carefully in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-bargain.move-in-ask-weekends-and-a-key-so-you-can-come-early-in-place",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.follow-accept.move-in-ask-alright-no-trial-then-i-ll-leave-it-and-let-you-ask-me-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. No trial, then. I'll leave it and let you ask me in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.follow-press.move-in-ask-i-ll-ask-again-anyway-a-not-yet-in-place-isn-t-a-never-is-it",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I'll ask again anyway. A not-yet in {place} isn't a never, is it?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.continue-reason.proposal-ask-i-didn-t-ask-to-rush-you-and-i-won-t-i-asked-because-i-m-sure-about-child-and-ab",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I didn't ask to rush you, and I won't. I asked because I'm sure about {child}, and about you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.continue-counter.proposal-ask-what-if-i-ask-again-at-the-end-of-the-school-year-once-place-is-quiet",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "What if I ask again at the end of the school year, once {place} is quiet?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.reply-ask.proposal-ask-what-would-you-need-to-see-before-you-re-sure-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would you need to see before you're sure, in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.proposal-ask-i-didn-t-ask-to-rush-you-and-i-won-t-i-asked-because-i-m-sure-about-child-and-ab",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.proposal-ask-i-know-you-re-sure-i-m-asking-for-time-because-child-is-watching-and-i-want-to-g",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I know you're sure. I'm asking for time because {child} is watching, and I want to get it right.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.proposal-ask-i-didn-t-ask-to-rush-you-and-i-won-t-i-asked-because-i-m-sure-about-child-and-ab",
+          "beat": "reason",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.reply-accept.proposal-ask-i-understand-it-ll-keep-and-so-will-i-in-place",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "I understand. It'll keep, and so will I, in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.proposal-ask-i-didn-t-ask-to-rush-you-and-i-won-t-i-asked-because-i-m-sure-about-child-and-ab",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.follow-answer.proposal-ask-nothing-grand-just-a-few-ordinary-months-together-with-child-and-nobody-pushing",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Nothing grand. Just a few ordinary months together with {child}, and nobody pushing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.proposal-ask-what-would-you-need-to-see-before-you-re-sure-in-place",
+          "beat": "reason",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.follow-confront.proposal-ask-i-know-why-you-want-it-i-just-can-t-be-rushed-with-child-in-the-room",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "I know why you want it. I just can't be rushed with {child} in the room.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "disagree",
+          "beat": "reason",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.follow-promise.proposal-ask-thank-you-i-ll-ask-you-again-when-place-feels-like-home-to-all-three-of-us",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Thank you. I'll ask you again when {place} feels like home to all three of us.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "accept",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.reply-agree.proposal-ask-the-end-of-the-school-year-works-i-ll-hold-it-for-you-in-place",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "The end of the school year works. I'll hold it for you in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.proposal-ask-what-if-i-ask-again-at-the-end-of-the-school-year-once-place-is-quiet",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.proposal-ask-the-end-of-the-year-and-no-hints-before-then-in-place",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "The end of the year, and no hints before then in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.proposal-ask-what-if-i-ask-again-at-the-end-of-the-school-year-once-place-is-quiet",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.reply-decline.proposal-ask-i-d-rather-you-didn-t-ask-again-in-place-let-me-come-to-you-when-i-m-ready",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather you didn't ask again in {place}. Let me come to you when I'm ready.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.proposal-ask-what-if-i-ask-again-at-the-end-of-the-school-year-once-place-is-quiet",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.follow-thank.proposal-ask-good-thank-you-that-gives-child-time-to-get-used-to-it-too",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. That gives {child} time to get used to it too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "counter",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.follow-accept.proposal-ask-no-hints-i-ll-keep-my-mouth-shut-until-the-school-year-ends-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "No hints. I'll keep my mouth shut until the school year ends in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-bargain.proposal-ask-the-end-of-the-year-and-no-hints-before-then-in-place",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.follow-accept.proposal-ask-alright-i-ll-wait-for-you-to-bring-it-up-i-won-t-ask-first-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. I'll wait for you to bring it up. I won't ask first in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.follow-press.proposal-ask-but-will-you-bring-it-up-i-don-t-want-to-wait-in-place-for-something-that-never",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "But will you bring it up? I don't want to wait in {place} for something that never comes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "proposal-ask",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
+    },
+    {
+      "key": "scene-talk.continue-reason.rescue-ask-i-m-not-asking-you-to-say-everything-child-just-needs-to-hear-that-you-re-alrigh",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I'm not asking you to say everything. {child} just needs to hear that you're alright, from you, in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.continue-counter.rescue-ask-what-if-i-sit-with-child-while-you-say-it-so-you-don-t-have-to-do-it-alone",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "What if I sit with {child} while you say it, so you don't have to do it alone?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.reply-ask.rescue-ask-why-does-it-have-to-be-me-and-not-you-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Why does it have to be me, and not you, in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-reason.rescue-ask-i-m-not-asking-you-to-say-everything-child-just-needs-to-hear-that-you-re-alrigh",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.rescue-ask-i-can-t-if-i-tell-child-it-becomes-real-in-place-and-i-m-not-ready",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I can't. If I tell {child}, it becomes real in {place}, and I'm not ready.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-reason.rescue-ask-i-m-not-asking-you-to-say-everything-child-just-needs-to-hear-that-you-re-alrigh",
+          "beat": "reason",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.reply-accept.rescue-ask-i-understand-child-can-wait-a-day-and-you-can-take-it-in-place",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "I understand. {child} can wait a day, and you can take it in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-reason.rescue-ask-i-m-not-asking-you-to-say-everything-child-just-needs-to-hear-that-you-re-alrigh",
+          "beat": "reason",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.follow-answer.rescue-ask-because-child-believes-you-first-i-d-say-it-myself-if-that-worked",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Because {child} believes you first. I'd say it myself if that worked.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.reply-ask.rescue-ask-why-does-it-have-to-be-me-and-not-you-in-place",
+          "beat": "reason",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.follow-confront.rescue-ask-i-know-it-s-hard-child-is-going-to-ask-me-whether-i-want-you-to-or-not",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "I know it's hard. {child} is going to ask me whether I want you to or not.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "disagree",
+          "beat": "reason",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.follow-promise.rescue-ask-thank-you-i-ll-tell-child-you-re-not-ready-and-that-it-s-alright",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Thank you. I'll tell {child} you're not ready, and that it's alright.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "accept",
+          "beat": "reason",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.reply-agree.rescue-ask-alright-sit-with-child-and-i-ll-start-it-in-place",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Alright. Sit with {child} and I'll start it, in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-counter.rescue-ask-what-if-i-sit-with-child-while-you-say-it-so-you-don-t-have-to-do-it-alone",
+          "beat": "counter",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.rescue-ask-sit-with-child-but-let-me-choose-the-words-in-place",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "Sit with {child}, but let me choose the words, in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-counter.rescue-ask-what-if-i-sit-with-child-while-you-say-it-so-you-don-t-have-to-do-it-alone",
+          "beat": "counter",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.reply-decline.rescue-ask-i-d-rather-child-not-hear-it-from-me-at-all-in-place",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather {child} not hear it from me at all, in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.continue-counter.rescue-ask-what-if-i-sit-with-child-while-you-say-it-so-you-don-t-have-to-do-it-alone",
+          "beat": "counter",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.follow-thank.rescue-ask-thank-you-that-s-all-i-needed-with-child-beside-me-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's all I needed, with {child} beside me in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "agree",
+          "beat": "counter",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.follow-accept.rescue-ask-you-choose-them-i-ll-stay-quiet-and-hold-child-s-hand",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "You choose them. I'll stay quiet and hold {child}'s hand.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "scene-talk.reply-bargain.rescue-ask-sit-with-child-but-let-me-choose-the-words-in-place",
+          "beat": "counter",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.follow-accept.rescue-ask-alright-child-will-hear-it-from-me-then-and-i-ll-be-gentle",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. {child} will hear it from me, then, and I'll be gentle.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.follow-press.rescue-ask-are-you-sure-child-might-need-to-see-your-face-in-place",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Are you sure? {child} might need to see your face in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "rescue-ask",
+          "key": "threat",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "threat"
+      },
+      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.continue-reason.care-visit-i-understand-why-you-can-t-but-relative-will-hear-it-from-someone-and-i-d-rather",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I understand why you can't, but {relative} will hear it from someone, and I'd rather it was family.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["relative"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.continue-counter.care-visit-what-if-i-write-it-and-you-read-it-aloud-in-place-so-you-don-t-have-to-find-the",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "What if I write it and you read it aloud in {place}, so you don't have to find the words?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.reply-ask.care-visit-what-are-you-afraid-will-happen-if-i-tell-relative",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What are you afraid will happen if I tell {relative}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "scene-talk.continue-reason.care-visit-i-understand-why-you-can-t-but-relative-will-hear-it-from-someone-and-i-d-rather",
+          "beat": "reason",
+          "requiresFacts": ["relative"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.care-visit-you-can-t-ask-me-to-carry-that-to-relative-it-isn-t-mine-to-say-in-place",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You can't ask me to carry that to {relative}. It isn't mine to say in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "scene-talk.continue-reason.care-visit-i-understand-why-you-can-t-but-relative-will-hear-it-from-someone-and-i-d-rather",
+          "beat": "reason",
+          "requiresFacts": ["relative"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.reply-accept.care-visit-i-understand-it-isn-t-yours-to-carry-we-ll-find-another-way-in-place",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "I understand. It isn't yours to carry. We'll find another way in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "scene-talk.continue-reason.care-visit-i-understand-why-you-can-t-but-relative-will-hear-it-from-someone-and-i-d-rather",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.follow-answer.care-visit-that-it-changes-everything-relative-looks-at-me-differently-once-relative-knows",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "That it changes everything. {relative} looks at me differently once {relative} knows.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.care-visit-what-are-you-afraid-will-happen-if-i-tell-relative",
+          "beat": "reason",
+          "requiresFacts": ["relative"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.follow-confront.care-visit-it-s-the-only-way-relative-will-ever-know-i-can-t-say-it-myself-in-place",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "It's the only way {relative} will ever know. I can't say it myself in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "disagree",
+          "beat": "reason",
+          "requiresFacts": ["relative"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.follow-promise.care-visit-thank-you-i-ll-find-the-words-myself-in-place-i-just-needed-to-hear-you-weren-t",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Thank you. I'll find the words myself in {place}. I just needed to hear you weren't angry.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "accept",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.reply-agree.care-visit-alright-write-it-and-i-ll-read-it-to-relative-in-place",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Alright. Write it, and I'll read it to {relative} in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "scene-talk.continue-counter.care-visit-what-if-i-write-it-and-you-read-it-aloud-in-place-so-you-don-t-have-to-find-the",
+          "beat": "counter",
+          "requiresFacts": ["relative"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.care-visit-i-ll-read-it-but-you-have-to-be-in-the-room-when-i-do-in-place",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll read it, but you have to be in the room when I do, in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "scene-talk.continue-counter.care-visit-what-if-i-write-it-and-you-read-it-aloud-in-place-so-you-don-t-have-to-find-the",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.reply-decline.care-visit-i-d-rather-not-read-anything-out-for-relative-in-place",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not read anything out for {relative}, in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "scene-talk.continue-counter.care-visit-what-if-i-write-it-and-you-read-it-aloud-in-place-so-you-don-t-have-to-find-the",
+          "beat": "counter",
+          "requiresFacts": ["relative"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.follow-thank.care-visit-thank-you-that-s-a-weight-off-i-ll-have-it-ready-by-the-weekend-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's a weight off. I'll have it ready by the weekend in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "agree",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.follow-accept.care-visit-in-the-room-then-i-won-t-leave-while-relative-reads-it-with-you-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "In the room, then. I won't leave while {relative} reads it with you in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "scene-talk.reply-bargain.care-visit-i-ll-read-it-but-you-have-to-be-in-the-room-when-i-do-in-place",
+          "beat": "counter",
+          "requiresFacts": ["relative"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.follow-accept.care-visit-alright-i-ll-find-another-voice-for-it-thank-you-for-hearing-me-out-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. I'll find another voice for it. Thank you for hearing me out in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "decline",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.follow-press.care-visit-please-think-about-it-relative-deserves-to-hear-this-gently-in-place",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Please think about it. {relative} deserves to hear this gently, in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "care-visit",
+          "key": "routine",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["relative"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "routine"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
     }
   ]
 }
