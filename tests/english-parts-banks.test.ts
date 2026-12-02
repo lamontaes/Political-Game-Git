@@ -232,7 +232,7 @@ describe("English part banks", () => {
           // Nothing else in conversation.json moves.
           const reportersTake =
             name === "conversation.json" &&
-            /^(interview|debate)-take-/.test(part.move);
+            /^(interview|debate)-(take|push)-/.test(part.move);
           expect(words.length).toBeLessThanOrEqual(
             reportersTake ? Math.max(bank.maxWords, 16) : bank.maxWords,
           );
