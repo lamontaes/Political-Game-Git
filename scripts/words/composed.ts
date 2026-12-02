@@ -26,9 +26,24 @@
  * Draws: `--seed S` (repeatable) draws a place from S; `--draws N` adds N
  * fresh seeds. `--place-key K` holds the first seed to a place (a labeled case).
  * One world at a time.
+ *
+ * The road (Story lead, Dec 2: the read loop runs from Start Game to election
+ * night): `--road` plays each life on past the opening to its first race. It
+ * never chooses how the player comes to run: it runs the calendar, plays every
+ * stop and scene on the way, says yes to the first ask to run, and otherwise
+ * goes to the office that takes filings the day filing opens. Then it runs to
+ * election night and plays the result. `--save DIR` writes each life to
+ * DIR/<seed>.json as it ends, and skips a seed already there; `--from DIR`
+ * reads saved lives and runs the rules without playing.
  */
 import { randomUUID } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { benchRequest, benchWorld } from "../../src/bench/handler";
 import { openingArrivalMinute } from "../../src/bench/opening";
@@ -55,6 +70,7 @@ import {
   type NamedPerson,
 } from "../../src/english/composed-text";
 import { pronounFor } from "../../src/english/move-fit";
+import { beatsAllowed } from "../../src/director/scene-talk";
 import { drawPlace } from "../core2-year/place";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
@@ -68,6 +84,12 @@ const MOST_TALKS = 3;
 /** The most stops resumed in one Day before the run calls it stuck. */
 const MOST_STOPS = 60;
 const DEFAULT_DAYS = 14;
+/** The most calendar jumps the road makes to reach a date (each ends at a stop). */
+const MOST_JUMPS = 400;
+/** The days played at home before the road starts (`--road`). */
+const ROAD_DAYS = 3;
+/** The days after election day the road waits for the night's returns. */
+const NIGHT_DAYS = 3;
 /** Rates are kept per this many texts. */
 const PER = 100;
 
@@ -107,11 +129,59 @@ export function drawFor(seed: string, placeKey?: string): Draw {
   };
 }
 
+/** A scene as it was played on the road: its tree, the path taken and the record the reply wrote. */
+export interface PlayedScene {
+  readonly momentId: string;
+  readonly typeKey: string;
+  readonly purpose: string;
+  readonly family?: string;
+  readonly date: string;
+  readonly path: readonly number[];
+  /** Every line said on the path, with the bank parts that said it. */
+  readonly lines: readonly Json[];
+  /** What the reply route answered (the reply's record, its ending and beat). */
+  readonly record: Json | null;
+  readonly tree: Json | null;
+}
+
+/** How far the road went, and how the player came to run. */
+export interface RoadRecord {
+  /** Each step reached, in order, with its date. */
+  readonly steps: { step: string; date: string }[];
+  readonly race?: Json;
+  /** Who asked the player to run (the scene's purpose), or "counter" where nobody did. */
+  wayIn?: string;
+  /** What the filing office's talk offered and said, when the player went to it. */
+  counter?: Json;
+  night?: Json;
+}
+
+/** A life played: its composed texts, and on the road its scenes and steps. */
+export type PlayedLife = ComposedSample & {
+  readonly draw: Draw;
+  readonly scenes: readonly PlayedScene[];
+  readonly road?: RoadRecord;
+};
+
+/** The fewest replies on any path from a node to an end (a cut path never ends). */
+export function fewestReplies(node: Json | null | undefined): number {
+  if (!node) return Number.POSITIVE_INFINITY;
+  const replies = (node.replies ?? []) as Json[];
+  if (!replies.length) {
+    const branches = (node.branches ?? []) as Json[];
+    return branches.length
+      ? Math.min(...branches.map((branch) => fewestReplies(branch.node)))
+      : 0;
+  }
+  return 1 + Math.min(...replies.map((reply) => fewestReplies(reply.next)));
+}
+
 /** Plays one life and returns every composed text it met. */
 export async function playLife(
   draw: Draw,
   days: number,
-): Promise<ComposedSample> {
+  options: { road?: boolean } = {},
+): Promise<PlayedLife> {
   const life = (await ask(
     "POST",
     `/api/newlife?${new URLSearchParams({ seed: draw.seed, placeKey: draw.placeKey })}`,
@@ -120,6 +190,19 @@ export async function playLife(
   const world = benchWorld();
   const core = world.core!;
   const texts: ComposedText[] = [];
+  const scenes: PlayedScene[] = [];
+  /** A yes to an ask to run, said in a scene on the road. */
+  let askedBy: string | undefined;
+  /** The reply played at a turn: by turn, but on the road the first ask to run is taken up. */
+  const replyOn = (replies: Json[], turn: number, purpose: string) => {
+    if (options.road && purpose === "ask-to-run" && !askedBy) {
+      const yes = replies.findIndex((reply) =>
+        /agree/.test(String(reply.line.move)),
+      );
+      if (yes >= 0) return yes;
+    }
+    return turn % replies.length;
+  };
   const town = String(life.placeName).split(",")[0]!.trim();
   const states = corePlaceStateIdentities();
   const stateName = String(life.placeName).split(",").at(-1)!.trim();
@@ -279,10 +362,12 @@ export async function playLife(
         },
       ];
       const path: number[] = [];
+      const said: Json[] = [...(talk.opening as Json[])];
       let node = talk.tree as Json | null;
       for (let turn = 0; node; turn += 1) {
         const replies = (node.replies ?? []) as Json[];
         const closing = node.end?.close ? [node.end.close] : [];
+        said.push(...(node.lines as Json[]), ...closing);
         screens.push({
           lines: [...(node.lines as Json[]), ...closing].map((line) =>
             composedLine(
@@ -292,20 +377,50 @@ export async function playLife(
           ),
           offered: replies.map((reply) => String(reply.line.text)),
         });
-        if (!replies.length) break;
-        const index = turn % replies.length;
+        if (!replies.length) {
+          // After a lie the page follows its first branch.
+          node = node.branches?.[0]?.node ?? null;
+          continue;
+        }
+        const index = replyOn(replies, turn, String(talk.purpose));
         const reply = replies[index]!;
         path.push(index);
+        said.push(reply.line);
         screens.push({
           lines: [composedLine(String(reply.line.text), me)],
           offered: [],
         });
         node = reply.next;
       }
-      await ask(
+      const record = await ask(
         "POST",
         `/api/story/reply?${new URLSearchParams({ momentId, typeKey: String(talk.typeKey), path: path.join(".") })}`,
       ).catch(() => null);
+      const purpose = String(talk.family ?? talk.purpose);
+      if (
+        options.road &&
+        talk.purpose === "ask-to-run" &&
+        said.some((line) => line.role === "asked" && /agree/.test(line.move))
+      )
+        askedBy ??= String(talk.typeKey);
+      scenes.push({
+        momentId,
+        typeKey: String(talk.typeKey),
+        purpose: String(talk.purpose),
+        ...(talk.family ? { family: String(talk.family) } : {}),
+        date: date(),
+        path,
+        lines: said.map((line) => ({
+          text: line.text,
+          role: line.role,
+          move: line.move,
+          speakerId: line.speakerId,
+          parts: line.parts,
+          ...(line.beat ? { beat: line.beat } : {}),
+        })),
+        record,
+        tree: options.road ? (talk.tree as Json) : null,
+      });
       texts.push({
         id: `scene:${date()}:${texts.length}`,
         kind: "scene",
@@ -315,6 +430,13 @@ export async function playLife(
         listenerId: me,
         presentIds,
         screens,
+        scene: {
+          typeKey: String(talk.typeKey),
+          purpose,
+          stakes: beatsAllowed(purpose),
+          fewestReplies: fewestReplies(talk.tree as Json),
+          playedReplies: path.length,
+        },
       });
       return;
     }
@@ -420,8 +542,9 @@ export async function playLife(
     ]);
   await toasts();
   await talkAround();
-  for (let day = 0; day < days; day += 1) {
-    let body = (await ask("POST", "/api/advance?mode=day"))!;
+  /** Plays every stop an advance ends on, and every scene staged at one, until the time runs. */
+  const drive = async (start: Json) => {
+    let body = start;
     for (let stops = 0; stops < MOST_STOPS; stops += 1) {
       if (body.pollingPlace || body.candidateMorning) {
         await ask("POST", "/api/polling-place/leave").catch(() => null);
@@ -440,9 +563,147 @@ export async function playLife(
         `/api/resume?${new URLSearchParams({ kind: "stop", pauseId: String(packet.pauseId ?? "") })}`,
       ))!;
     }
+  };
+  for (let day = 0; day < days; day += 1) {
+    await drive((await ask("POST", "/api/advance?mode=day"))!);
     await toasts();
     await talkAround();
   }
+
+  /** The road from the opening to the first race's night (`--road`). */
+  const playRoad = async (): Promise<RoadRecord> => {
+    const steps: RoadRecord["steps"] = [];
+    const reach = (step: string) => steps.push({ step, date: date() });
+    const racesNow = async () =>
+      ((await ask("GET", "/api/government/local-races"))?.races ??
+        []) as Json[];
+    const race = (await racesNow())
+      .filter((row) => row.mayAnnounce || row.playerMayFile)
+      .sort((a, b) =>
+        String(a.electionDate).localeCompare(String(b.electionDate)),
+      )[0];
+    if (!race) return { steps };
+    const out: RoadRecord = {
+      steps,
+      race: {
+        contestId: race.contestId,
+        title: race.title,
+        electionDate: race.electionDate,
+        filingOpens: race.filingOpens,
+        filingDeadline: race.filingDeadline,
+        filedWith: race.filedWith,
+      },
+    };
+    reach("race");
+    const filed = async () =>
+      (await racesNow()).some(
+        (row) =>
+          row.contestId === race.contestId &&
+          ((row.filers ?? []) as Json[]).some(
+            (filer) => filer.personId === me && !filer.announced,
+          ),
+      );
+    /** Runs the calendar to a date, playing every stop and scene on the way. */
+    const runTo = async (target: string) => {
+      for (let jump = 0; jump < MOST_JUMPS && date() < target; jump += 1) {
+        const body = await ask(
+          "POST",
+          `/api/advance?${new URLSearchParams({ mode: "calendar", date: target })}`,
+        ).catch(() => ask("POST", "/api/advance?mode=day"));
+        if (body) await drive(body);
+        await toasts();
+      }
+    };
+    await runTo(String(race.filingOpens ?? date()));
+    if (!(await filed())) {
+      reach("counter");
+      const filedWith = String(race.filedWith ?? "");
+      const openCounter = () =>
+        ask("POST", `/api/filing/open?${new URLSearchParams({ filedWith })}`);
+      let view = await openCounter().catch(() => null);
+      for (let wait = 0; view?.waiting && wait < MOST_STOPS; wait += 1) {
+        await drive({ packet: view.packet });
+        view = await openCounter().catch(() => null);
+      }
+      const counter: Json = { said: [], offered: [] };
+      const screens: ComposedScreen[] = [];
+      let visit = (view?.visit ?? view) as Json | null;
+      let shown = 0;
+      const record = () => {
+        const lines = ((visit?.lines ?? []) as Json[]).slice(shown);
+        shown = (visit?.lines ?? []).length;
+        const choices = (visit?.choices ?? []) as Json[];
+        counter.said.push(...lines.map((line) => String(line.text)));
+        counter.offered.push(choices.map((choice) => String(choice.text)));
+        screens.push({
+          lines: lines.map((line) =>
+            composedLine(String(line.text), line.speakerId ?? undefined),
+          ),
+          offered: choices.map((choice) => String(choice.text)),
+        });
+        return choices;
+      };
+      for (let turn = 0; visit && turn < MOST_REPLIES * 2; turn += 1) {
+        const choices = record();
+        const choice =
+          choices.find(
+            (row) =>
+              row.action?.kind === "pick" &&
+              row.action.contestId === race.contestId,
+          ) ??
+          choices.find((row) => row.action?.kind === "file") ??
+          choices.find((row) => row.action?.kind === "say");
+        if (!choice) break;
+        const filing = choice.action?.kind === "file";
+        visit = await ask(
+          "POST",
+          `/api/filing/choose?${new URLSearchParams({ key: String(choice.key) })}`,
+        ).catch(() => null);
+        if (filing) {
+          record();
+          break;
+        }
+      }
+      await ask("POST", "/api/filing/leave").catch(() => null);
+      if (screens.some((screen) => screen.lines.length))
+        texts.push({
+          id: `scene:${date()}:${texts.length}`,
+          kind: "scene",
+          date: date(),
+          minuteOfDay: minute(),
+          listenerId: me,
+          presentIds: [me],
+          screens,
+        });
+      if (!(await filed())) {
+        counter.filedBy = "file route";
+        await ask(
+          "POST",
+          `/api/file?${new URLSearchParams({ contestId: String(race.contestId) })}`,
+        ).catch((error) => (counter.fileError = String(error).slice(0, 300)));
+      }
+      out.counter = counter;
+    }
+    out.wayIn = askedBy ?? "counter";
+    if (await filed()) reach("filed");
+    await runTo(String(race.electionDate));
+    reach("election-day");
+    for (let day = 0; day < NIGHT_DAYS; day += 1) {
+      const night = await ask(
+        "GET",
+        `/api/election-night?${new URLSearchParams({ id: me })}`,
+      ).catch(() => null);
+      if (night) {
+        out.night = night;
+        reach("election-night");
+        if (night.resultMomentId) await playStory(String(night.resultMomentId));
+        break;
+      }
+      await drive((await ask("POST", "/api/advance?mode=day"))!);
+    }
+    return out;
+  };
+  const road = options.road ? await playRoad() : undefined;
   // A governor's or mayor's address the window did not reach: composed from
   // this world's records through the one function that records it, a proof.
   for (const level of ["state", "town"] as const) {
@@ -472,6 +733,9 @@ export async function playLife(
       ...(roles.has(person.id) ? { role: roles.get(person.id)! } : {}),
     }));
   return {
+    draw,
+    scenes,
+    ...(road ? { road } : {}),
     place: String(life.placeName),
     seed: draw.seed,
     playerId: me,
@@ -497,13 +761,18 @@ interface RuleTotal {
   }[];
 }
 
-export interface BaselineFile {
-  readonly about: string;
+interface BaselineRun {
   readonly days: number;
   readonly draws: readonly Draw[];
   readonly rules: Readonly<
     Record<string, { read: number; breaks: number; per100: number }>
   >;
+}
+
+export interface BaselineFile extends BaselineRun {
+  readonly about: string;
+  /** The same counts over lives played on to their first race's night (`--road`), kept apart. */
+  readonly road?: BaselineRun;
 }
 
 const rate = (row: { read: number; breaks: number }) =>
@@ -512,11 +781,14 @@ const rate = (row: { read: number; breaks: number }) =>
 function args(argv: readonly string[]) {
   const seeds: string[] = [];
   let draws = 0;
-  let days = DEFAULT_DAYS;
+  let days: number | undefined;
   let report: string | undefined;
   let placeKey: string | undefined;
   let write = false;
   let check = false;
+  let road = false;
+  let save: string | undefined;
+  let from: string | undefined;
   for (let i = 0; i < argv.length; i += 1) {
     const flag = argv[i];
     const next = () => argv[++i] ?? "";
@@ -527,8 +799,22 @@ function args(argv: readonly string[]) {
     else if (flag === "--place-key") placeKey = next();
     else if (flag === "--write-baseline") write = true;
     else if (flag === "--check") check = true;
+    else if (flag === "--road") road = true;
+    else if (flag === "--save") save = next();
+    else if (flag === "--from") from = next();
   }
-  return { seeds, draws, days, report, placeKey, write, check };
+  return {
+    seeds,
+    draws,
+    days,
+    report,
+    placeKey,
+    write,
+    check,
+    road,
+    save,
+    from,
+  };
 }
 
 async function main() {
@@ -538,19 +824,38 @@ async function main() {
       readFileSync(path.join(ROOT, "data/english/line-rules.json"), "utf8"),
     ) as { rules: ComposedRuleRow[] }
   ).rules.filter((rule) => rule.test.kind === "composed");
-  const committed = options.check
+  const file = existsSync(BASELINE)
     ? (JSON.parse(readFileSync(BASELINE, "utf8")) as BaselineFile)
     : undefined;
+  const committed = options.check
+    ? options.road
+      ? file?.road
+      : file
+    : undefined;
+  const saved = new Map<string, PlayedLife>();
+  for (const dir of [options.from, options.save])
+    if (dir && existsSync(dir))
+      for (const name of readdirSync(dir).filter((n) => n.endsWith(".json"))) {
+        const life = JSON.parse(
+          readFileSync(path.join(dir, name), "utf8"),
+        ) as PlayedLife;
+        if (life.draw) saved.set(life.draw.seed, life);
+      }
   const draws: Draw[] = committed
     ? [...committed.draws]
-    : [
-        ...options.seeds.map((seed, at) =>
-          drawFor(seed, at === 0 ? options.placeKey : undefined),
-        ),
-        ...Array.from({ length: options.draws }, () => drawFor(randomUUID())),
-      ];
+    : options.from
+      ? [...saved.values()].map((life) => life.draw)
+      : [
+          ...options.seeds.map((seed, at) =>
+            drawFor(seed, at === 0 ? options.placeKey : undefined),
+          ),
+          ...Array.from({ length: options.draws }, () => drawFor(randomUUID())),
+        ];
   if (!draws.length) draws.push(drawFor(randomUUID()));
-  const days = committed?.days ?? options.days;
+  const days =
+    committed?.days ??
+    options.days ??
+    (options.road ? ROAD_DAYS : DEFAULT_DAYS);
   const totals = new Map<string, RuleTotal>(
     rules.map((rule) => [rule.id, { read: 0, breaks: 0, examples: [] }]),
   );
@@ -562,12 +867,25 @@ async function main() {
   const kinds = new Map<string, number>();
   for (const draw of draws) {
     const started = Date.now();
-    const sample = await playLife(draw, days);
+    const sample =
+      saved.get(draw.seed) ??
+      (await playLife(draw, days, { road: options.road }));
+    if (options.save && !saved.has(draw.seed)) {
+      mkdirSync(options.save, { recursive: true });
+      writeFileSync(
+        path.join(options.save, `${draw.seed}.json`),
+        JSON.stringify(sample),
+      );
+    }
     for (const text of sample.texts)
       kinds.set(text.kind, (kinds.get(text.kind) ?? 0) + 1);
     say(
       `${sample.place}, seed ${draw.seed} (place key ${draw.placeKey}): ${sample.texts.length} texts in ${days} days, ${Math.round((Date.now() - started) / 1000)} s`,
     );
+    if (sample.road)
+      say(
+        `  road: ${String(sample.road.race?.title ?? "no race the player may run in")}; way in ${sample.road.wayIn ?? "none"}; ${sample.road.steps.map((row) => `${row.step} ${row.date}`).join(", ")}; ${sample.scenes.length} scenes`,
+      );
     const textOf = new Map(sample.texts.map((text) => [text.id, text]));
     for (const count of runComposedRules(rules, sample)) {
       const total = totals.get(count.rule)!;
@@ -618,14 +936,16 @@ async function main() {
     ]),
   );
   if (options.write) {
-    const file: BaselineFile = {
-      about:
-        "For each composed rule (data/english/line-rules.json, test kind composed): texts read, breaks and breaks per 100 texts over new lives played on these draws (npm run words:composed). A rule's rate may only fall: npm run words:composed -- --check replays these draws and fails when one rose. Write it again with --write-baseline on the same draws after a change that lowers a count, and quote the before and after in the pull request.",
-      days,
-      draws,
-      rules: fresh,
-    };
-    writeFileSync(BASELINE, `${JSON.stringify(file, null, 2)}\n`);
+    const run: BaselineRun = { days, draws, rules: fresh };
+    const written: BaselineFile = options.road
+      ? { ...file!, road: run }
+      : {
+          about:
+            "For each composed rule (data/english/line-rules.json, test kind composed): texts read, breaks and breaks per 100 texts over new lives played on these draws (npm run words:composed). A rule's rate may only fall: npm run words:composed -- --check replays these draws and fails when one rose. Write it again with --write-baseline on the same draws after a change that lowers a count, and quote the before and after in the pull request. `road` holds the same over lives played on to their first race's night (--road), apart from the rest.",
+          ...run,
+          ...(file?.road ? { road: file.road } : {}),
+        };
+    writeFileSync(BASELINE, `${JSON.stringify(written, null, 2)}\n`);
     say(`Wrote ${path.relative(ROOT, BASELINE)}`);
   }
   if (committed) {
