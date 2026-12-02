@@ -6,6 +6,7 @@
 // file, and what skipping forward to a day does.
 import { el, viewHeight } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
+import { giveReason } from "./hover-reason.mjs";
 import { listRow } from "./list-row.mjs";
 import { pager } from "./pager.mjs";
 import { stripBoard, stripSection } from "./strips.mjs";
@@ -68,6 +69,7 @@ export function calendarScreen({
   labels,
   onAdvance,
   onAttend,
+  onFile,
   held = false,
 }) {
   // The kinds the player has hidden stay hidden, and the key lists the kinds
@@ -155,21 +157,32 @@ export function calendarScreen({
               "div",
               { className: `calendar-entry${item.own ? " own" : ""}` },
               icon(item),
-              item.attend && onAttend
+              item.file && onFile
                 ? el(
                     "div",
                     { className: "what" },
                     el("span", { textContent: item.line }),
-                    // Once marked, the plan in the record's words.
-                    item.attend.plan
-                      ? el("span", {
-                          className: "attend-plan",
-                          textContent: item.attend.plan,
-                        })
-                      : "",
-                    attendButton(item),
+                    button(
+                      labels.fileForIt,
+                      () => onFile(item.file),
+                      "action small file-for-it",
+                    ),
                   )
-                : el("span", { className: "what", textContent: item.line }),
+                : item.attend && onAttend
+                  ? el(
+                      "div",
+                      { className: "what" },
+                      el("span", { textContent: item.line }),
+                      // Once marked, the plan in the record's words.
+                      item.attend.plan
+                        ? el("span", {
+                            className: "attend-plan",
+                            textContent: item.attend.plan,
+                          })
+                        : "",
+                      attendButton(item),
+                    )
+                  : el("span", { className: "what", textContent: item.line }),
             ),
             groupOf(item.kind),
           ),
@@ -239,7 +252,7 @@ export function calendarScreen({
     const step = (label, mark, fn) => {
       const b = button(mark, fn, "month-step");
       b.setAttribute("aria-label", label);
-      b.title = label;
+      giveReason(b, label);
       return b;
     };
     const header = el(
@@ -326,7 +339,7 @@ export function calendarScreen({
         );
         toggle.dataset.kind = group.key;
         toggle.setAttribute("aria-pressed", String(shown));
-        toggle.title = shown ? labels.hide : labels.show;
+        giveReason(toggle, shown ? labels.hide : labels.show);
         return toggle;
       }),
     );

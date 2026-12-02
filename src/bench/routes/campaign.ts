@@ -7,6 +7,7 @@ import {
   donationAsksView,
   answerAsk,
   campaignAct,
+  setPlatform,
   speechBegin,
   speechView,
   speechPick,
@@ -110,6 +111,23 @@ export const campaignRoutes: readonly Route[] = [
           askId: url.searchParams.get("askId") ?? "",
           answer: url.searchParams.get("answer") ?? "",
           amountMinor: Number(url.searchParams.get("amountMinor")) || undefined,
+        }),
+      );
+      return;
+    },
+  },
+  // One stand on the player's platform, set or taken off (the Platform page).
+  {
+    match: ({ request, url }) =>
+      request.method === "POST" && url.pathname === "/api/campaign/platform",
+    run: async ({ url, send }) => {
+      if (!state.player?.personId) throw new Error("Choose a resident first.");
+      send(
+        200,
+        setPlatform(requireCore(), state.player.personId, {
+          filingId: url.searchParams.get("filingId") ?? "",
+          question: url.searchParams.get("question") ?? "",
+          position: Number(url.searchParams.get("position")),
         }),
       );
       return;

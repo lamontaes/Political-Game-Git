@@ -7,6 +7,8 @@ import {
   donationAsksFor,
   askToVolunteer,
   campaignFor,
+  contestPositions,
+  setPlatformStand,
   petitionAsksAtDoors,
   signaturesToGather,
   commissionPoll,
@@ -185,6 +187,8 @@ export function campaignView(core: CoreState, personId: string) {
               electionDate: contest.electionDate,
             }
           : null,
+        // The questions this seat takes up: the Platform page's rows.
+        stands: contest ? contestPositions(api, contest) : [],
         campaign: {
           ...campaign,
           volunteers: volunteersApart(campaign).length,
@@ -637,6 +641,25 @@ const summary = (causes: readonly CauseRow[]) => ({
   cooler: causes.filter((row) => row.warmthAfter < row.warmthBefore).length,
   causes: causes.slice(0, 20),
 });
+
+/** The player sets or takes off one stand on their platform (the Platform page): 1 for, -1 against, 0 none. */
+export function setPlatform(
+  core: CoreState,
+  personId: string,
+  input: { filingId: string; question: string; position: number },
+) {
+  const api = coreAPI(core);
+  if (campaignFor(api, input.filingId).candidateId !== personId)
+    throw new Error("That is not your campaign.");
+  if (![-1, 0, 1].includes(input.position))
+    throw new Error("A stand is for, against or none.");
+  return setPlatformStand(
+    api,
+    input.filingId,
+    input.question,
+    input.position as -1 | 0 | 1,
+  );
+}
 
 /** One campaign act, done by the player, answered by each person reached. */
 export function campaignAct(

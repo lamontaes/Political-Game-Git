@@ -148,6 +148,7 @@ import {
   petitionOf,
   petitionSigners,
   raceAhead,
+  setFilingPlatform,
   signOutside,
   signPetition,
   standing,
@@ -858,20 +859,23 @@ export function campaignFor(api: CoreAPI, filingId: string): CampaignRow {
     contestId: filing.contestId,
     candidateId: filing.personId,
     // A filing with no stated platform (a standing candidate, an official)
-    // campaigns on what the candidate and their party stand for.
+    // campaigns on what the candidate and their party stand for. The player's
+    // stands are the player's own to set (`setPlatformStand`): none filled in.
     platform: filing.platform.length
       ? parsePlatform(filing.platform)
-      : candidatePlatform(
-          api,
-          filing.personId,
-          filing.party ?? null,
-          contestPositions(
+      : filing.personId === (api.state as CoreState).playerId
+        ? []
+        : candidatePlatform(
             api,
-            elections(api, "contests").get(
-              filing.contestId,
-            ) as unknown as ContestRow,
+            filing.personId,
+            filing.party ?? null,
+            contestPositions(
+              api,
+              elections(api, "contests").get(
+                filing.contestId,
+              ) as unknown as ContestRow,
+            ),
           ),
-        ),
     organizationId,
     volunteerIds: [],
     staffIds: [],
@@ -890,6 +894,62 @@ export function campaignFor(api: CoreAPI, filingId: string): CampaignRow {
   };
   table(api, "campaigns").put(opened as unknown as ModuleRow);
   return opened;
+}
+
+/**
+ * The one door that sets or clears a stand on a candidate's platform (owner,
+ * Dec 1: "Announce stops filling in stands. A Platform page lets him set and
+ * change them"): `position` is for (1), against (-1) or none (0, the stand
+ * is taken off). The question must be one the seat can run on
+ * (`contestStands`). The campaign's stands and their shares and the filing's
+ * stands and their reasons change together, so every reader of either sees
+ * the same platform.
+ */
+export function setPlatformStand(
+  api: CoreAPI,
+  filingId: string,
+  question: string,
+  position: -1 | 0 | 1,
+): CampaignRow {
+  const filing = elections(api, "filings").get(filingId) as unknown as
+    FilingRow | undefined;
+  if (!filing || filing.status === "withdrawn")
+    throw new Error(`No filing ${filingId}`);
+  const contest = elections(api, "contests").get(
+    filing.contestId,
+  ) as unknown as ContestRow;
+  if (!contestPositions(api, contest).includes(question))
+    throw new Error(`The seat does not take up ${question}`);
+  const campaign = campaignFor(api, filingId);
+  const platform: Stance[] = [
+    ...campaign.platform.filter((stand) => stand.question !== question),
+    ...(position === 0 ? [] : [{ question, position }]),
+  ];
+  // Keep the order the seat's questions are listed in, then any other stand.
+  const order = contestPositions(api, contest);
+  platform.sort(
+    (a, b) =>
+      (order.indexOf(a.question) + 1 || order.length + 1) -
+        (order.indexOf(b.question) + 1 || order.length + 1) ||
+      a.question.localeCompare(b.question),
+  );
+  setFilingPlatform(
+    api,
+    filingId,
+    platform.map((stand) => `${stand.question}=${stand.position}`),
+  );
+  const next: CampaignRow = {
+    ...campaign,
+    platform,
+    platformShares: recordTilted(
+      api,
+      filingId,
+      platform,
+      platformShares(api, platform),
+    ),
+  };
+  save(api, next);
+  return next;
 }
 
 /**
