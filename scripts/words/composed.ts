@@ -56,6 +56,8 @@ import { recordLocalAddress } from "../../src/director/local-address";
 import { addressPartsOf, saidOf } from "../../src/director/address-render";
 import { ADDRESS_FACT } from "../../src/director/opening-facts";
 import {
+  COMPOSED_CHECKS_DATA,
+  sentenceConnects,
   baselineFailures,
   runComposedRules,
   type ComposedBreak,
@@ -72,6 +74,7 @@ import {
 import { pronounFor } from "../../src/english/move-fit";
 import { beatsAllowed } from "../../src/director/scene-talk";
 import { drawPlace } from "../core2-year/place";
+import { frameOf } from "../sameness/skeleton";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const BASELINE = path.join(ROOT, "tests/guards/english/composed-baseline.json");
@@ -364,9 +367,11 @@ export async function playLife(
       const path: number[] = [];
       const said: Json[] = [...(talk.opening as Json[])];
       let node = talk.tree as Json | null;
+      let close: string | undefined;
       for (let turn = 0; node; turn += 1) {
         const replies = (node.replies ?? []) as Json[];
         const closing = node.end?.close ? [node.end.close] : [];
+        if (node.end?.close) close = String(node.end.close.text);
         said.push(...(node.lines as Json[]), ...closing);
         screens.push({
           lines: [...(node.lines as Json[]), ...closing].map((line) =>
@@ -436,6 +441,7 @@ export async function playLife(
           stakes: beatsAllowed(purpose),
           fewestReplies: fewestReplies(talk.tree as Json),
           playedReplies: path.length,
+          ...(close ? { close } : {}),
         },
       });
       return;
@@ -775,6 +781,53 @@ export interface BaselineFile extends BaselineRun {
   readonly road?: BaselineRun;
 }
 
+/** The across-lives frame count's row in the table and the baseline. */
+const FRAME_RULE = "frame-repeated-across-lives";
+
+/** Every life's scenes, talks, speeches, news and Journal in the order met, for a reader. */
+function printLives(lives: readonly PlayedLife[]): string {
+  const out: string[] = [];
+  for (const life of lives) {
+    const name = new Map(life.people.map((row) => [row.id, row.full]));
+    out.push(`# ${life.place}, seed ${life.seed}`);
+    if (life.road)
+      out.push(
+        `Road: ${String(life.road.race?.title ?? "no race")}; way in ${life.road.wayIn ?? "none"}; ${life.road.steps.map((row) => `${row.step} ${row.date}`).join(", ")}`,
+      );
+    for (const text of life.texts) {
+      const shape = text.scene
+        ? ` (${text.scene.typeKey}, ${text.scene.purpose}, stakes ${text.scene.stakes}, fewest replies ${text.scene.fewestReplies}, played ${text.scene.playedReplies})`
+        : "";
+      out.push("", `## ${text.date} ${text.kind}${shape}`);
+      for (const screen of text.screens) {
+        for (const line of screen.lines) {
+          const who =
+            line.speakerId === life.playerId
+              ? "You"
+              : line.speakerId
+                ? (name.get(line.speakerId) ?? "Someone")
+                : "";
+          out.push(who ? `- **${who}:** ${line.text}` : `- ${line.text}`);
+          const loose = sentenceConnects(
+            { ...text, screens: [{ lines: [line], offered: [] }] },
+            life,
+          );
+          if (loose.length)
+            out.push(
+              `  - (does not connect: ${loose.map((row) => row.quote).join(" / ")})`,
+            );
+        }
+        if (screen.offered.length)
+          out.push(
+            `  - offered: ${screen.offered.map((reply) => `"${reply}"`).join(" | ")}`,
+          );
+      }
+    }
+    out.push("");
+  }
+  return `${out.join("\n")}\n`;
+}
+
 const rate = (row: { read: number; breaks: number }) =>
   row.read ? Math.round((row.breaks / row.read) * PER * 10) / 10 : 0;
 
@@ -789,6 +842,7 @@ function args(argv: readonly string[]) {
   let road = false;
   let save: string | undefined;
   let from: string | undefined;
+  let print: string | undefined;
   for (let i = 0; i < argv.length; i += 1) {
     const flag = argv[i];
     const next = () => argv[++i] ?? "";
@@ -802,6 +856,7 @@ function args(argv: readonly string[]) {
     else if (flag === "--road") road = true;
     else if (flag === "--save") save = next();
     else if (flag === "--from") from = next();
+    else if (flag === "--print") print = next();
   }
   return {
     seeds,
@@ -814,6 +869,7 @@ function args(argv: readonly string[]) {
     road,
     save,
     from,
+    print,
   };
 }
 
@@ -865,6 +921,7 @@ async function main() {
     process.stdout.write(`${line}\n`);
   };
   const kinds = new Map<string, number>();
+  const lives: PlayedLife[] = [];
   for (const draw of draws) {
     const started = Date.now();
     const sample =
@@ -882,6 +939,7 @@ async function main() {
     say(
       `${sample.place}, seed ${draw.seed} (place key ${draw.placeKey}): ${sample.texts.length} texts in ${days} days, ${Math.round((Date.now() - started) / 1000)} s`,
     );
+    lives.push(sample);
     if (sample.road)
       say(
         `  road: ${String(sample.road.race?.title ?? "no race the player may run in")}; way in ${sample.road.wayIn ?? "none"}; ${sample.road.steps.map((row) => `${row.step} ${row.date}`).join(", ")}; ${sample.scenes.length} scenes`,
@@ -907,6 +965,48 @@ async function main() {
         JSON.stringify(sample, null, 1),
       );
   }
+  // A frame repeated across lives (the sameness gate's frameOf), counted over
+  // every sentence said in a scene or talk, once per life.
+  const parameter = (key: string) =>
+    (
+      COMPOSED_CHECKS_DATA.parameters as unknown as Record<
+        string,
+        { value: number }
+      >
+    )[key]!.value;
+  const livesOf = new Map<string, { lives: Set<string>; said: string }>();
+  for (const life of lives)
+    for (const text of life.texts)
+      if (/^(scene|talk:)/.test(text.kind))
+        for (const screen of text.screens)
+          for (const said of [
+            ...screen.lines.flatMap((line) => line.sentences),
+            ...screen.offered,
+          ]) {
+            const frame = frameOf(said);
+            if (frame.split(" ").length < parameter("echoLeastWords")) continue;
+            const row = livesOf.get(frame) ?? { lives: new Set(), said };
+            row.lives.add(life.seed);
+            livesOf.set(frame, row);
+          }
+  const least = Math.max(
+    parameter("frameLeastLives"),
+    Math.ceil(lives.length * parameter("frameLivesShare")),
+  );
+  const repeated = [...livesOf].filter(([, row]) => row.lives.size >= least);
+  if (options.road && lives.length >= parameter("frameLeastLives"))
+    totals.set(FRAME_RULE, {
+      read: livesOf.size,
+      breaks: repeated.length,
+      examples: repeated.slice(0, 3).map(([frame, row]) => ({
+        place: `${row.lives.size} of ${lives.length} lives`,
+        seed: "",
+        kind: "frame",
+        why: frame,
+        text: row.said,
+      })),
+    });
+  if (options.print) writeFileSync(options.print, printLives(lives));
   say("");
   say(
     `Texts by kind: ${[...kinds].map(([kind, n]) => `${kind} ${n}`).join(", ")}`,

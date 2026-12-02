@@ -91,6 +91,66 @@
       "tag": "TUNABLE",
       "spread": "1 to 2",
       "note": "The fewest subject words a speech's close (its last line) shares with what the speech said before it, places, people and the close's own frame words (closeFrameWords) set aside, for the close to name something from the speech (owner, Nov 16: \"She didn't really say anything that's in front of it\")."
+    },
+    "sceneMattersStakes": {
+      "value": 2,
+      "tag": "TUNABLE",
+      "spread": "2 to 3",
+      "note": "A scene whose purpose may open this many beats or more (purpose-arcs.json beats.stakes: low 1, mid 2, high 3) matters, and must not be able to end after one reply (owner, Dec 1: \"the 3-word answers and the nothing and the no, like the scenes aren't alive\"; Dec 1 wave, Story lead item 3)."
+    },
+    "sceneLeastReplies": {
+      "value": 2,
+      "tag": "TUNABLE",
+      "spread": "2 to 3",
+      "note": "The fewest replies a scene that matters may take to an end: a reply that settles it opens a beat the player answers (purpose-arcs.json beats)."
+    },
+    "replyLeastWords": {
+      "value": 2,
+      "tag": "SOURCED",
+      "source": "data/english/grades: the shortest replies the owner graded good are two words (\"I'm honored.\", \"Why me?\", scene-talk reply moves)",
+      "note": "A reply offered to the player shorter than this is shorter than every reply he graded good."
+    },
+    "closeLeastWords": {
+      "value": 4,
+      "tag": "SOURCED",
+      "source": "data/english/grades: the shortest close the owner graded good is four words (\"I won't forget this.\")",
+      "note": "A scene's close shorter than this is shorter than every close he graded good."
+    },
+    "addressLeastParts": {
+      "value": 10,
+      "tag": "TUNABLE",
+      "spread": "10 to 15",
+      "note": "The fewest boxes an address shows (the CTO's A on #10703, Dec 2: an address is 10 to 15 boxes)."
+    },
+    "addressMostParts": {
+      "value": 15,
+      "tag": "TUNABLE",
+      "spread": "10 to 15",
+      "note": "The most boxes an address shows (the CTO's A on #10703, Dec 2)."
+    },
+    "frameLivesShare": {
+      "value": 0.5,
+      "tag": "TUNABLE",
+      "spread": "0.3 to 0.6",
+      "note": "A sentence frame (scripts/sameness/skeleton.ts frameOf, the sameness gate's) said in this share of the lives played or more is a frame repeated across lives (Dec 1 wave, Story lead item 3)."
+    },
+    "frameLeastLives": {
+      "value": 3,
+      "tag": "TUNABLE",
+      "spread": "3 to 5",
+      "note": "The fewest lives a frame must be said in before it counts as repeated across lives, so two lives never make a repeat."
+    },
+    "connectOpeningWords": {
+      "value": 3,
+      "tag": "TUNABLE",
+      "spread": "2 to 4",
+      "note": "A word that reaches back (connectBack) counts only among a sentence's first this many words: later on, \"this\" or \"that\" names something new (\"What do you need from us this week?\"; owner, Oct 16: \"That's also a weird transition.\")."
+    },
+    "connectWordLeastLetters": {
+      "value": 3,
+      "tag": "TUNABLE",
+      "spread": "3 to 4",
+      "note": "A word this long or longer that is not a stopword, said in two sentences of a line, connects them (\"The filing fee is due Friday. The fee covers the ballot.\"). Shorter than the subject budget's floor so a fee, a tax or a job counts."
     }
   },
   "placeSaidOnlyAs": {
@@ -575,5 +635,68 @@
     "country",
     "nation"
   ],
-  "closeFrameWordsAbout": "The words a close's frame says whatever the speech was about (\"That's the work in front of ...\", \"thank you\", \"good night\", \"God bless this nation\"): they never count as naming something the speech said."
+  "closeFrameWordsAbout": "The words a close's frame says whatever the speech was about (\"That's the work in front of ...\", \"thank you\", \"good night\", \"God bless this nation\"): they never count as naming something the speech said.",
+  "bareAnswers": [
+    "yes",
+    "no",
+    "yeah",
+    "yep",
+    "nope",
+    "nah",
+    "sure",
+    "okay",
+    "ok",
+    "fine",
+    "no thanks",
+    "yes please",
+    "not really",
+    "of course",
+    "maybe",
+    "i guess"
+  ],
+  "connectBack": [
+    "it",
+    "its",
+    "that",
+    "this",
+    "these",
+    "those",
+    "they",
+    "them",
+    "their",
+    "theirs",
+    "he",
+    "him",
+    "his",
+    "she",
+    "her",
+    "hers",
+    "there",
+    "then",
+    "so",
+    "but",
+    "and",
+    "because",
+    "still",
+    "too",
+    "also",
+    "instead",
+    "otherwise",
+    "if",
+    "when",
+    "which",
+    "same",
+    "again",
+    "either",
+    "neither",
+    "else",
+    "another",
+    "other",
+    "yet",
+    "though",
+    "both",
+    "one",
+    "such",
+    "here"
+  ]
 }

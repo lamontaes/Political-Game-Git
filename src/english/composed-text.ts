@@ -74,6 +74,8 @@ export interface SceneShape {
   readonly fewestReplies: number;
   /** The replies on the path played. */
   readonly playedReplies: number;
+  /** The close said at the end of the path played, if one was. */
+  readonly close?: string;
 }
 
 /** A person the world could name: their full and given names and their role, if they hold one. */

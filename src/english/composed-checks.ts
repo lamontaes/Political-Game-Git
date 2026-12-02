@@ -1303,6 +1303,154 @@ const noCapitalAfterComma: ComposedCheck = (text) => {
   return found;
 };
 
+/** What the read loop's road checks read (Dec 1 wave, Story lead item 3). */
+const SCENE_MATTERS = value("sceneMattersStakes");
+const SCENE_LEAST_REPLIES = value("sceneLeastReplies");
+const REPLY_LEAST_WORDS = value("replyLeastWords");
+const CLOSE_LEAST_WORDS = value("closeLeastWords");
+const ADDRESS_LEAST_PARTS = value("addressLeastParts");
+const ADDRESS_MOST_PARTS = value("addressMostParts");
+const BARE = new Set(data.bareAnswers);
+const CONNECT_BACK = new Set(data.connectBack);
+const CONNECT_OPENING_WORDS = value("connectOpeningWords");
+
+/**
+ * A scene that matters (its purpose's stakes) that can end after fewer
+ * replies than a scene that matters takes: some first reply ends it, so no
+ * beat follows (owner, Dec 1: "like the scenes aren't alive").
+ */
+export const sceneGoesOnWhenItMatters: ComposedCheck = (text) => {
+  const scene = text.scene;
+  if (
+    !scene ||
+    scene.stakes < SCENE_MATTERS ||
+    scene.fewestReplies >= SCENE_LEAST_REPLIES
+  )
+    return [];
+  return [
+    breakOf(
+      "scene-goes-on-when-it-matters",
+      text,
+      zero,
+      `a ${scene.purpose} scene (${scene.typeKey}, stakes ${scene.stakes}) can end after ${scene.fewestReplies} ${scene.fewestReplies === one ? "reply" : "replies"}`,
+      text.screens[0]?.lines.map((line) => line.text).join(" ") ?? "",
+    ),
+  ];
+};
+
+/**
+ * A reply offered to the player shorter than every reply the owner graded
+ * good, and a scene's close shorter than every close he graded good.
+ */
+export const replyAsLongAsGradedGood: ComposedCheck = (text) => {
+  const found: ComposedBreak[] = [];
+  text.screens.forEach((screen, at) => {
+    for (const reply of screen.offered)
+      if (words(reply).length < REPLY_LEAST_WORDS)
+        found.push(
+          breakOf(
+            "reply-as-long-as-graded-good",
+            text,
+            at,
+            `a reply of ${words(reply).length} ${words(reply).length === one ? "word" : "words"}`,
+            reply,
+          ),
+        );
+  });
+  const close = text.scene?.close;
+  if (close && words(close).length < CLOSE_LEAST_WORDS)
+    found.push(
+      breakOf(
+        "reply-as-long-as-graded-good",
+        text,
+        text.screens.length - one,
+        `a close of ${words(close).length} words`,
+        close,
+      ),
+    );
+  return found;
+};
+
+/** A reply or a line that says only yes or no (`bareAnswers`), with nothing of the speaker's own. */
+export const noBareYesOrNo: ComposedCheck = (text) => {
+  const found: ComposedBreak[] = [];
+  const bare = (said: string) => BARE.has(words(said).join(" ").toLowerCase());
+  text.screens.forEach((screen, at) => {
+    for (const said of [
+      ...screen.offered,
+      ...screen.lines.map((line) => line.text),
+    ])
+      if (bare(said))
+        found.push(
+          breakOf("no-bare-yes-or-no", text, at, "says only yes or no", said),
+        );
+  });
+  return found;
+};
+
+/** The words of a sentence that carry its content, cut to a stem so "run" meets "running". */
+const contentStems = (sentence: string): Set<string> =>
+  new Set(
+    words(sentence)
+      .map((word) => word.toLowerCase())
+      .filter(
+        (word) =>
+          !STOP.has(word) && word.length >= value("connectWordLeastLetters"),
+      )
+      .map((word) => word.slice(zero, value("subjectWordLeastLetters"))),
+  );
+
+/**
+ * A sentence in a line that does not connect to the sentence before it in
+ * the same line: it shares no content word with it, and none of its first
+ * words reaches back (a pronoun, "then", "so", "but": `connectBack`). A heuristic:
+ * a sample rule that reports and ratchets, never one that pulls a line.
+ */
+export const sentenceConnects: ComposedCheck = (text) => {
+  const found: ComposedBreak[] = [];
+  text.screens.forEach((screen, at) => {
+    for (const line of screen.lines) {
+      const sentences = line.sentences;
+      for (let i = one; i < sentences.length; i += 1) {
+        const before = sentences[i - one]!;
+        const after = sentences[i]!;
+        if (before.trim().endsWith("?")) continue;
+        const reaches = words(after)
+          .slice(zero, CONNECT_OPENING_WORDS)
+          .some((word) => CONNECT_BACK.has(word.toLowerCase()));
+        const stems = contentStems(before);
+        const shares = [...contentStems(after)].some((stem) => stems.has(stem));
+        if (!reaches && !shares)
+          found.push(
+            breakOf(
+              "sentence-connects",
+              text,
+              at,
+              "shares no word with the sentence before and reaches no word back",
+              `${before} ${after}`,
+            ),
+          );
+      }
+    }
+  });
+  return found;
+};
+
+/** An address of fewer or more boxes than an address shows (the CTO's A, Dec 2: 10 to 15). */
+export const addressPartsInRange: ComposedCheck = (text) => {
+  const boxes = text.screens.length;
+  if (boxes >= ADDRESS_LEAST_PARTS && boxes <= ADDRESS_MOST_PARTS) return [];
+  return [
+    breakOf(
+      "address-parts-in-range",
+      text,
+      zero,
+      `${boxes} boxes`,
+      text.screens[0]?.lines[0]?.text ?? "",
+    ),
+  ];
+};
+
 /** Every composed check by its name: the names a rule row's `check` may hold. */
 export const COMPOSED_CHECKS: Readonly<Record<string, ComposedCheck>> = {
   "full-name-once-per-screen": fullNameOncePerScreen,
@@ -1333,6 +1481,11 @@ export const COMPOSED_CHECKS: Readonly<Record<string, ComposedCheck>> = {
   "name-check-does-work": nameCheckDoesWork,
   "close-names-the-body": closeNamesTheBody,
   "no-capital-after-comma": noCapitalAfterComma,
+  "scene-goes-on-when-it-matters": sceneGoesOnWhenItMatters,
+  "reply-as-long-as-graded-good": replyAsLongAsGradedGood,
+  "no-bare-yes-or-no": noBareYesOrNo,
+  "sentence-connects": sentenceConnects,
+  "address-parts-in-range": addressPartsInRange,
 };
 
 /** A composed rule's checks, as a list. */
