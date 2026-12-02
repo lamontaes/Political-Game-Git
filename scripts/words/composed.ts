@@ -89,6 +89,9 @@ const MOST_STOPS = 60;
 const DEFAULT_DAYS = 14;
 /** The most calendar jumps the road makes to reach a date (each ends at a stop). */
 const MOST_JUMPS = 400;
+/** The office-day engine, whose meeting holds an officeholder's clock. */
+const OFFICE_DAY = "core2-office-day-v1";
+const MEETING_HOLD = "office-day.meeting";
 /** The days played at home before the road starts (`--road`). */
 const ROAD_DAYS = 3;
 /** The days after election day the road waits for the night's returns. */
@@ -566,11 +569,31 @@ export async function playLife(
           row.kind === "interrupt" && row.moduleId === "p13-story-director",
       );
       if (moment?.recordId) await playStory(String(moment.recordId));
+      // A meeting of the player's own body holds the clock until it is
+      // sat: the road sits it and adjourns, as a player may.
+      const held = (packet.stop?.modules ?? []).find(
+        (row: Json) => row.hold && row.moduleId === OFFICE_DAY,
+      );
+      if (held?.reasonKey === MEETING_HOLD) {
+        const meeting = await ask("GET", "/api/meeting").catch(() => null);
+        if (meeting?.id)
+          await ask(
+            "POST",
+            `/api/meeting/adjourn?${new URLSearchParams({ meetingId: String(meeting.id) })}`,
+          ).catch(() => null);
+      }
       body = (await ask(
         "POST",
         `/api/resume?${new URLSearchParams({ kind: "stop", pauseId: String(packet.pauseId ?? "") })}`,
       ))!;
     }
+  };
+  /** A stop still holding the clock that the road cannot play (a desk, a floor vote), by its reason. */
+  const heldOpen = (): string | undefined => {
+    const open = world.player?.packet as Json | undefined;
+    if (open?.kind !== "stop") return undefined;
+    return (open.stop?.modules ?? []).find((row: Json) => row.hold)
+      ?.reasonKey as string | undefined;
   };
   for (let day = 0; day < days; day += 1) {
     await drive((await ask("POST", "/api/advance?mode=day"))!);
@@ -637,6 +660,11 @@ export async function playLife(
         // played first: the clock moves only from a choice or a finished day.
         const open = world.player?.packet as Json | undefined;
         if (open?.kind === "stop") await drive({ packet: open });
+        const held = heldOpen();
+        if (held) {
+          reach(`held: ${held}`);
+          return false;
+        }
         const body = await ask(
           "POST",
           `/api/advance?${new URLSearchParams({ mode: "calendar", date: target })}`,
@@ -645,8 +673,9 @@ export async function playLife(
         await toasts();
         if (nights) await watchEarlierNight();
       }
+      return true;
     };
-    await runTo(String(race.filingOpens ?? date()));
+    if (!(await runTo(String(race.filingOpens ?? date())))) return out;
     if (!(await filed())) {
       reach("counter");
       const filedWith = String(race.filedWith ?? "");
@@ -718,7 +747,7 @@ export async function playLife(
     }
     out.wayIn = askedBy ?? "counter";
     if (await filed()) reach("filed");
-    await runTo(String(race.electionDate), true);
+    if (!(await runTo(String(race.electionDate), true))) return out;
     reach("election-day");
     for (let day = 0; day < NIGHT_DAYS; day += 1) {
       const night = await ask(
