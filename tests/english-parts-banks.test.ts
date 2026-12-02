@@ -231,7 +231,8 @@ describe("English part banks", () => {
           // takes) may run to 16 words, the owner's Oct 16 rule "Not every
           // line short; some carry an argument or a reason". Nothing else moves.
           const answersAStand =
-            name === "conversation.json" && /^own-view-(back|take)/.test(part.move);
+            name === "conversation.json" &&
+            /^own-view-(back|take)/.test(part.move);
           expect(words.length).toBeLessThanOrEqual(
             answersAStand ? Math.max(bank.maxWords, 16) : bank.maxWords,
           );
