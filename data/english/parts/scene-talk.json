@@ -99703,10 +99703,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.homecoming-then-we-re-both-scared-and-both-that-s-a-start",
+      "key": "scene-talk.follow-comfort.homecoming-then-we-re-both-scared-and-we-re-both-here-that-s-a-start-and-place-can-wait",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then we're both scared and both. That's a start.",
+      "text": "Then we're both scared, and we're both here. That's a start, and {place} can wait.",
       "uses": [
         {
           "subject": "scene",
@@ -102335,10 +102335,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-comfort.move-in-ask-then-we-re-both-nervous-and-both-that-s-a-good-start",
+      "key": "scene-talk.follow-comfort.move-in-ask-then-we-re-both-nervous-and-we-re-both-here-that-s-a-good-start-for-place",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then we're both nervous and both. That's a good start.",
+      "text": "Then we're both nervous, and we're both here. That's a good start for {place}.",
       "uses": [
         {
           "subject": "scene",
