@@ -102775,7 +102775,7 @@
       "key": "scene-talk.follow-accept.fine-will-say-that-you-were-asked-and-the-door-stays-open",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Fine. {outlet} will say that you were asked, and the door stays open.",
+      "text": "Fine. {outlet} will say that you were asked, and you can change your mind.",
       "uses": [
         {
           "subject": "scene",
