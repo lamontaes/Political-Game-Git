@@ -261,6 +261,13 @@
     "citation": "Being asked to run by a party official is among the strongest pushes toward running: people recruited by party leaders, officeholders or activists are about twice as likely to consider a candidacy (Lawless and Fox 2010, It Still Takes a Candidate, Cambridge University Press, ch. 5). Pull on running from a party's ask, raised by the asked person's closeness to the chair who asked. Spread 0.5 to 2.",
     "stopgapId": "SG-P15-candidacy-weights"
   },
+  "candidacyGroupAskPull": {
+    "value": 0.5,
+    "tag": "TUNABLE",
+    "citation": "Being asked to run by activists or an organization pushes toward running: people recruited by party leaders, officeholders or activists are more likely to consider a candidacy (Lawless and Fox 2010, It Still Takes a Candidate, Cambridge University Press, ch. 5; the same finding the party-ask pull reads). Pull on running from a residents' group's ask, raised by the asked person's closeness to the group's speaker. Half the party's pull is an estimate (one group's word against a party's ballot line), not a figure from the source. Spread 0.25 to 1.",
+    "stopgapId": "SG-P15-candidacy-weights",
+    "role": "coefficient"
+  },
   "candidacyPartyAskTries": {
     "value": 3,
     "tag": "TUNABLE",

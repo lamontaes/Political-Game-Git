@@ -16,11 +16,7 @@
  * The cards on a string keep the library's own order, so a lookup binds the
  * same types in the same order the full loop did.
  */
-import {
-  CIRCUMSTANCES,
-  type CircumstanceLibrary,
-  type CircumstanceRow,
-} from "./circumstance";
+import type { CircumstanceLibrary, CircumstanceRow } from "./circumstance";
 import type {
   SituationCause,
   SituationLibrary,
@@ -68,10 +64,18 @@ function stringsOfCause(cause: SituationCause): string[] {
   return ["open"];
 }
 
-/** The index of every card by the strings it names, built once per library. */
+/** No circumstance rows: an index of the causes alone (the scheduler's). */
+const NO_ROWS = { rows: [] } as unknown as CircumstanceLibrary;
+
+/**
+ * The index of every card by the strings it names, built once per library.
+ * The circumstance rows are given by the reader that keeps them
+ * (circumstance.ts, the ledger), so this file reads no other director file
+ * and closes no import ring; without them it indexes the causes alone.
+ */
 export function cardsByString(
   library: SituationLibrary,
-  circumstances: CircumstanceLibrary = CIRCUMSTANCES,
+  circumstances: CircumstanceLibrary = NO_ROWS,
 ): StringIndex {
   let byRows = built.get(library);
   if (!byRows) built.set(library, (byRows = new WeakMap()));

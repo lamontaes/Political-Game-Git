@@ -2159,8 +2159,8 @@ export function announceCandidacy(
       filingOpens: filingWindowOpens(contest),
       electionDate: contest.electionDate,
       filedWith: rules.filedWith,
-      way: filing.announcedWay,
-      toldIds: filing.toldIds,
+      way: filing.announcedWay ?? "race-page",
+      toldIds: (filing.toldIds ?? []).join(","),
     },
   });
   // Each person who was told knows it, and says where they learned it: the

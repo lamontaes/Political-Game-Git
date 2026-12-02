@@ -653,7 +653,8 @@ export function circumstancePicks(
   const playerId = book.personId;
   const player = core.people.get(playerId);
   if (!player?.alive || !queue.length) return [];
-  const strings = options.strings ?? cardsByString(SITUATION_LIBRARY);
+  const strings =
+    options.strings ?? cardsByString(SITUATION_LIBRARY, CIRCUMSTANCES);
   let standing: PlayerStanding | undefined;
   const best = new Map<string, CircumstancePick>();
   for (const record of queue) {
