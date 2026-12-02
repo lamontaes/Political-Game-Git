@@ -326,5 +326,10 @@
         }
       ]
     }
+  },
+  "honorifics": {
+    "about": "The title someone the speaker knows but is not close to is said by, with their surname (owner, Dec 2: \"Sam or Mr. Ortiz or Senator Ortiz\"), by the pronoun on their record; someone with no he or she on record keeps their full name.",
+    "he": "Mr.",
+    "she": "Ms."
   }
 }
