@@ -101794,10 +101794,10 @@
       ]
     },
     {
-      "key": "scene-talk.close-thank.whatever-comes-next-after-the-race-for-office-you-handled-tonight-with-opponent",
+      "key": "scene-talk.close-thank.whatever-comes-next-after-the-race-for-office-you-handled-opponent-well",
       "move": "close-thank",
       "kind": "spoken",
-      "text": "Whatever comes next after the race for {office}, you handled tonight with {opponent} well.",
+      "text": "Whatever comes next after the race for {office}, you handled {opponent} well.",
       "uses": [
         {
           "subject": "scene",
@@ -101947,7 +101947,7 @@
       "key": "scene-talk.close-thank.whatever-margin-says-about-the-race-for-office-it-says-nothing-about-how-you-han",
       "move": "close-thank",
       "kind": "spoken",
-      "text": "Whatever {margin} says about the race for {office}, it says nothing about how you handled tonight, and I'm proud of you.",
+      "text": "Whatever {margin} says about the race for {office}, it says nothing about how you handled this, and I'm proud of you.",
       "uses": [
         {
           "subject": "scene",
@@ -102004,10 +102004,10 @@
       ]
     },
     {
-      "key": "scene-talk.close-thank.you-won-office-by-margin-be-as-kind-to-opponent-tonight-as-you-d-want-them-to-be",
+      "key": "scene-talk.close-thank.you-won-office-by-margin-be-as-kind-to-opponent-now-as-you-d-want-them-to-be-to",
       "move": "close-thank",
       "kind": "spoken",
-      "text": "You won {office} by {margin}. Be as kind to {opponent} tonight as you'd want them to be to you, and go enjoy the room.",
+      "text": "You won {office} by {margin}. Be as kind to {opponent} now as you'd want them to be to you, and go enjoy the room.",
       "uses": [
         {
           "subject": "scene",
@@ -102157,7 +102157,7 @@
       "key": "scene-talk.close-thank.everyone-who-worked-the-race-for-office-gets-to-share-margin-with-you-say-their",
       "move": "close-thank",
       "kind": "spoken",
-      "text": "Everyone who worked the race for {office} gets to share {margin} with you. Say their names tonight.",
+      "text": "Everyone who worked the race for {office} gets to share {margin} with you. Say their names out loud.",
       "uses": [
         {
           "subject": "scene",
@@ -102228,6 +102228,246 @@
           "key": "honor",
           "requiresFacts": ["opponent", "margin"],
           "onlyWhen": ["won", "stake-worked"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.close-thank.calling-opponent-was-the-hard-part-and-you-did-it-people-will-say-so-about-offic",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Calling {opponent} was the hard part, and you did it. People will say so about {office} for a long time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent", "office"],
+          "onlyWhen": ["lost"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.close-thank.i-watched-you-call-opponent-and-i-ll-say-it-straight-you-lost-office-well",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "I watched you call {opponent}, and I'll say it straight: you lost {office} well.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent", "office"],
+          "onlyWhen": ["lost"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.close-thank.whatever-you-do-next-the-way-you-handled-opponent-is-a-thing-you-did-right-remem",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Whatever you do next, the way you handled {opponent} is a thing you did right. Remember that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent"],
+          "onlyWhen": ["lost"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.close-thank.a-lot-of-people-lose-office-badly-you-didn-t-and-opponent-knows-it",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "A lot of people lose {office} badly. You didn't, and {opponent} knows it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["office", "opponent"],
+          "onlyWhen": ["lost"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.close-thank.go-opponent-will-be-watching-how-the-winner-of-office-behaves-and-so-will-everyo",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Go. {opponent} will be watching how the winner of {office} behaves, and so will everyone else.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "requiresFacts": ["opponent", "office"],
+          "onlyWhen": ["won"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.close-thank.you-won-office-be-generous-to-opponent-and-the-rest-will-take-care-of-itself",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "You won {office}. Be generous to {opponent}, and the rest will take care of itself.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "requiresFacts": ["office", "opponent"],
+          "onlyWhen": ["won"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.close-thank.thank-opponent-s-people-before-you-thank-your-own-they-ll-remember-you-started-t",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Thank {opponent}'s people before you thank your own. They'll remember you started there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "requiresFacts": ["opponent"],
+          "onlyWhen": ["won"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.close-thank.the-race-for-office-is-over-say-so-plainly-and-say-it-kindly-to-opponent",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "The race for {office} is over. Say so plainly, and say it kindly to {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "requiresFacts": ["office", "opponent"],
+          "onlyWhen": ["won"]
         }
       ],
       "bearing": "warm",
