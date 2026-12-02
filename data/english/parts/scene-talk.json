@@ -102294,7 +102294,7 @@
       "key": "scene-talk.state-request.last-time-you-wouldn-t-take-the-one-saturday-i-m-offering-again-for",
       "move": "state-request",
       "kind": "spoken",
-      "text": "Last time you wouldn't take the one Saturday. I'm offering again for {office}.",
+      "text": "Last time you turned down my offer of a Saturday. I'm offering again for {office}.",
       "uses": [
         {
           "subject": "scene",
