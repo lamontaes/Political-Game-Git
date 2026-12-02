@@ -14,6 +14,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 
 const KIND = "paragraph-test";
+const SHORT_KIND = "short-test";
+const REALM_KIND = "short-realm-test";
 const use = (requiresFacts: string[] = []) => [
   { subject: KIND, role: "test", requiresFacts },
 ];
@@ -60,6 +62,20 @@ const PIECES = [
     text: "I'll sign the first bill that does it.",
     uses: use(),
   },
+  ...["first", "again", "third"].map((move) => ({
+    key: `short-test.${move}`,
+    move: `short-${move}`,
+    text: `We owe {nation} a ${move} look at the budget.`,
+    uses: [{ subject: SHORT_KIND, role: "test", requiresFacts: ["nation"] }],
+  })),
+  ...["first", "again"].map((move) => ({
+    key: `short-realm-test.${move}`,
+    move: `realm-${move}`,
+    text: `Families in {realm-name} want a ${move} look at the budget.`,
+    uses: [
+      { subject: REALM_KIND, role: "test", requiresFacts: ["realm-name"] },
+    ],
+  })),
 ];
 
 vi.mock("../../../data/english/parts/outline.json", async (original) => {
@@ -91,12 +107,39 @@ vi.mock("../../../data/english/outlines.json", async (original) => {
             { name: "second", point: 1, shapes: ["turn-alone"] },
           ],
         },
+        [SHORT_KIND]: {
+          surface: "dialogue",
+          budgets: { nation: 1 },
+          sections: ["first", "again", "third"].map((move) => ({
+            name: move,
+            shapes: [`short-${move}`],
+          })),
+        },
+        [REALM_KIND]: {
+          surface: "dialogue",
+          budgets: { "realm-name": 1 },
+          shortForms: {
+            "realm-name": {
+              said: "the town",
+              endings: { County: "the county" },
+            },
+          },
+          sections: ["first", "again"].map((move) => ({
+            name: move,
+            shapes: [`realm-${move}`],
+          })),
+        },
       },
       shapes: {
         ...data.default.shapes,
         "context-then-stand": { moves: ["context", "stand"] },
         "lead-alone": { moves: ["lead", "missing?"] },
         "turn-alone": { moves: ["turn"] },
+        "short-first": { moves: ["short-first"] },
+        "short-again": { moves: ["short-again"] },
+        "short-third": { moves: ["short-third"] },
+        "realm-first": { moves: ["realm-first"] },
+        "realm-again": { moves: ["realm-again"] },
       },
     },
   };
@@ -201,6 +244,47 @@ describe("a further point", () => {
   });
 });
 
+describe("a slot whose budget is spent", () => {
+  it("is said by its short form, which has a budget of its own, instead of skipping the piece", () => {
+    const text = tell({
+      kind: SHORT_KIND,
+      facts: {
+        nation: { text: "America", sourceRecordIds: ["test:nation"] },
+      },
+      momentKey: "short",
+      worldSeed: "paragraph-test",
+      sourceRecordIds: ["test:text"],
+      knower: "person:paragraph-test" as never,
+    })!;
+    expect(text.sentences.map((row) => row.text)).toEqual([
+      "We owe America a first look at the budget.",
+      "We owe the country a again look at the budget.",
+    ]);
+  });
+});
+
+describe("a kind's own short form", () => {
+  const realm = (text: string) =>
+    tell({
+      kind: REALM_KIND,
+      facts: { "realm-name": { text, sourceRecordIds: ["test:realm"] } },
+      momentKey: "realm",
+      worldSeed: "paragraph-test",
+      sourceRecordIds: ["test:text"],
+      knower: "person:paragraph-test" as never,
+    })!.sentences.map((row) => row.text);
+  it("says the kind's short form, or the one its words end on", () => {
+    expect(realm("Millbrook")).toEqual([
+      "Families in Millbrook want a first look at the budget.",
+      "Families in the town want a again look at the budget.",
+    ]);
+    expect(realm("Washington County")).toEqual([
+      "Families in Washington County want a first look at the budget.",
+      "Families in the county want a again look at the budget.",
+    ]);
+  });
+});
+
 describe("addresses as recorded", () => {
   // Every sentence an address tells from the recorded inputs comes back from
   // its pieces in the same words (the record's `sentenceText`).
@@ -238,7 +322,10 @@ describe("addresses as recorded", () => {
           const back = sentenceText({
             pieces: sentence.pieces,
             values: Object.fromEntries(
-              sentence.facts.map((name) => [name, here[name]?.text ?? ""]),
+              sentence.facts.map((name) => [
+                name,
+                sentence.said?.[name] ?? here[name]?.text ?? "",
+              ]),
             ),
           });
           if (back !== sentence.text)
