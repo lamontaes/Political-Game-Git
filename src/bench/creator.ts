@@ -276,18 +276,28 @@ export const PLACE_SUGGESTIONS = 6;
  * county, read only for the states the few results touch.
  */
 export function creatorPlaceSearch(query: string, seed: string) {
-  // "Town, State": the town is searched, then only the states that begin as the rest reads.
-  const comma = query.indexOf(",");
-  const typed = (comma < 0 ? query : query.slice(0, comma))
-    .replace(/\s+/g, " ")
-    .trim();
-  const stateText =
+  // "Town, State": the town is searched, then only the states that begin as the rest reads. A town
+  // whose own name holds a comma ("Sinapalo, Rota") is searched whole when the rest names no state.
+  const comma = query.lastIndexOf(",");
+  const rest =
     comma < 0
       ? ""
       : query
           .slice(comma + 1)
           .trim()
           .toLowerCase();
+  const namesState =
+    rest !== "" &&
+    corePlaceStateIdentities().some(
+      (row) =>
+        row.name.toLowerCase().startsWith(rest) ||
+        row.jurisdictionKey.toLowerCase() === `us-${rest}`,
+    );
+  const split = comma >= 0 && namesState;
+  const typed = (split ? query.slice(0, comma) : query)
+    .replace(/\s+/g, " ")
+    .trim();
+  const stateText = split ? rest : "";
   if (typed.length === 0) return [];
   const states = new Map(
     corePlaceStateIdentities().map((row) => [row.jurisdictionKey, row]),

@@ -50,3 +50,15 @@ it("narrows to the state that follows a comma", () => {
   expect(found.length).toBeGreaterThan(0);
   for (const row of found) expect(row.state.name).toMatch(/^Illinois/);
 });
+
+it("finds a town whose own name holds a comma", () => {
+  const found = creatorPlaceSearch("Sinapalo, Rota", "seed");
+  expect(found.map((row) => row.key)).toContain("territory:MP:sinapalo-rota");
+  const withState = creatorPlaceSearch(
+    "Sinapalo, Rota, Northern Mariana Islands",
+    "seed",
+  );
+  expect(withState.map((row) => row.key)).toContain(
+    "territory:MP:sinapalo-rota",
+  );
+});

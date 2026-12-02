@@ -37,15 +37,15 @@ const FIELD_TYPES = "date|time|month|week|datetime-local|color";
 
 const SHAPES: readonly { name: string; pattern: RegExp }[] = [
   { name: "<select> in markup", pattern: /<select[\s>]/g },
-  { name: 'el("select")', pattern: /\b(?:el|createElement)\(\s*["']select["']/g },
+  {
+    name: 'el("select")',
+    pattern: /\b(?:el|createElement)\(\s*["']select["']/g,
+  },
   { name: "<datalist>", pattern: /<datalist[\s>]|["']datalist["']/g },
   { name: "input list=", pattern: /<input[^>]*\blist=/g },
   {
     name: "a native date, time or color field",
-    pattern: new RegExp(
-      `type\\s*[=:]\\s*["'](?:${FIELD_TYPES})["']`,
-      "g",
-    ),
+    pattern: new RegExp(`type\\s*[=:]\\s*["'](?:${FIELD_TYPES})["']`, "g"),
   },
   { name: "showPicker()", pattern: /\.showPicker\(/g },
   {

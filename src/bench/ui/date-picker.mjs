@@ -79,7 +79,10 @@ export function datePicker({ labels, monthNames, yearsFor, onChange, empty }) {
       .filter((row) => decadeOf(row.year) === shown)
       .map((row) => {
         const b = lit(
-          makeButton({ className: "action small", textContent: String(row.year) }),
+          makeButton({
+            className: "action small",
+            textContent: String(row.year),
+          }),
           row.year === date.year,
         );
         b.dataset.testid = `birth-year-${row.year}`;
