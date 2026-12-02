@@ -12477,8 +12477,8 @@
       "after": ["stand", "stand-reason", "acknowledge", "pledge"]
     },
     {
-      "key": "outline-call.greeting-congress.sotu-members-chambers-vp",
-      "move": "greeting-congress",
+      "key": "outline-call.greeting.sotu-members-chambers-vp",
+      "move": "greeting",
       "kind": "spoken",
       "text": "{the-vice-president}, members of the House and the Senate, and my fellow citizens.",
       "uses": [
@@ -12500,8 +12500,8 @@
       "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
     },
     {
-      "key": "outline-call.greeting-congress.sotu-congress-vp-everywhere",
-      "move": "greeting-congress",
+      "key": "outline-call.greeting.sotu-congress-vp-everywhere",
+      "move": "greeting",
       "kind": "spoken",
       "text": "{the-vice-president}, members of Congress, and fellow citizens everywhere.",
       "uses": [
@@ -12523,8 +12523,8 @@
       "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
     },
     {
-      "key": "outline-call.greeting-congress.sotu-congress-vp-tonight",
-      "move": "greeting-congress",
+      "key": "outline-call.greeting.sotu-congress-vp-tonight",
+      "move": "greeting",
       "kind": "spoken",
       "text": "Members of Congress, {the-vice-president}, and all of you listening tonight.",
       "uses": [
@@ -12546,8 +12546,8 @@
       "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
     },
     {
-      "key": "outline-call.greeting-congress.sotu-both-chambers-nation",
-      "move": "greeting-congress",
+      "key": "outline-call.greeting.sotu-both-chambers-nation",
+      "move": "greeting",
       "kind": "spoken",
       "text": "{the-vice-president}, members of both chambers, and the people of {nation}.",
       "uses": [
@@ -12569,8 +12569,8 @@
       "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
     },
     {
-      "key": "outline-call.greeting-congress.sotu-congress-nation",
-      "move": "greeting-congress",
+      "key": "outline-call.greeting.sotu-congress-nation",
+      "move": "greeting",
       "kind": "spoken",
       "text": "Members of Congress, and the people of {nation}.",
       "uses": [

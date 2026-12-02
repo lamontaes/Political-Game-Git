@@ -7130,50 +7130,6 @@
       "elements": ["diagnosis-before-acts"]
     },
     {
-      "key": "outline-theme.history.w5-inaugural-weight-2",
-      "move": "history",
-      "kind": "spoken",
-      "text": "Those who built this country did not wait until they were sure. They laid the first stone on {about} with the weather against them.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "history",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-analytical",
-        "personality-v1:facet-nostalgic"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["diagnosis-before-acts"]
-    },
-    {
-      "key": "outline-theme.history.w5-inaugural-weight-3",
-      "move": "history",
-      "kind": "spoken",
-      "text": "The hardest chapters of {nation} were written by people who kept working in the dark. {about} is one more of them.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "history",
-          "tie": "frame",
-          "requiresFacts": ["about", "nation"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-analytical",
-        "personality-v1:facet-nostalgic"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["diagnosis-before-acts"]
-    },
-    {
       "key": "outline-theme.hope.w5-inaugural-weight-1",
       "move": "hope",
       "kind": "spoken",
@@ -7240,94 +7196,6 @@
       "elements": ["sots-opens-with-a-claim-about-the-state"]
     },
     {
-      "key": "outline-theme.value.w5-inaugural-weight-1",
-      "move": "value",
-      "kind": "spoken",
-      "text": "I believe a country is measured by how it treats the ones with the least. That belief shapes what I will do on {about}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        }
-      ],
-      "after": ["pledge", "stand", "answer", "stand-reason"],
-      "lean": [
-        "personality-v1:facet-humble",
-        "personality-v1:facet-duty-bound"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["inaugural-leans-on-belief-image-pledge"]
-    },
-    {
-      "key": "outline-theme.value.w5-inaugural-weight-2",
-      "move": "value",
-      "kind": "spoken",
-      "text": "Where I come from, you keep your word and you look people in the eye. I will hold {about} to that standard.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        }
-      ],
-      "after": ["pledge", "stand", "answer", "stand-reason"],
-      "lean": [
-        "personality-v1:facet-humble",
-        "personality-v1:facet-duty-bound"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["inaugural-leans-on-belief-image-pledge"]
-    },
-    {
-      "key": "outline-theme.value.w5-inaugural-weight-3",
-      "move": "value",
-      "kind": "spoken",
-      "text": "I have spent my life in public service, and the lesson was plain: families come first. {about} is no exception.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        }
-      ],
-      "after": ["pledge", "stand", "answer", "stand-reason"],
-      "lean": [
-        "personality-v1:facet-humble",
-        "personality-v1:facet-duty-bound"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["inaugural-leans-on-belief-image-pledge"]
-    },
-    {
-      "key": "outline-theme.creed.w5-inaugural-weight-1",
-      "move": "creed",
-      "kind": "spoken",
-      "text": "I believe in a government that earns its place at your kitchen table, not one that talks past it. That is how I will approach {about}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "creed",
-          "tie": "stand",
-          "requiresFacts": ["about"]
-        }
-      ],
-      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-calm"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["inaugural-leans-on-belief-image-pledge"]
-    },
-    {
       "key": "outline-theme.creed.w5-inaugural-weight-2",
       "move": "creed",
       "kind": "spoken",
@@ -7341,57 +7209,6 @@
         }
       ],
       "lean": ["personality-v1:facet-sincere", "personality-v1:facet-calm"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["inaugural-leans-on-belief-image-pledge"]
-    },
-    {
-      "key": "outline-theme.creed.w5-inaugural-weight-3",
-      "move": "creed",
-      "kind": "spoken",
-      "text": "No one in {nation} should have to fight alone for a fair chance. That is what {about} is about.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "creed",
-          "tie": "stand",
-          "requiresFacts": ["about", "nation"]
-        }
-      ],
-      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-calm"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["inaugural-leans-on-belief-image-pledge"]
-    },
-    {
-      "key": "outline-theme.value.w5-same-in-every-room",
-      "move": "value",
-      "kind": "spoken",
-      "text": "On {theme-short}, you'll hear the same from me in every room, the ones where it costs me included.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        }
-      ],
-      "after": ["pledge", "stand", "answer", "stand-reason"],
-      "lean": ["personality-v1:facet-devoted", "personality-v1:facet-blunt"],
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
