@@ -101642,6 +101642,4086 @@
         "a-winner-waits-by-the-phone-for-a-concession",
         "concession-night-situation"
       ]
+    },
+    {
+      "key": "scene-talk.continue-condition.now-that-i-m-in-i-d-like-one-thing-a-real-job-in-the-race-for-office-not-just-a",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Now that I'm in, I'd like one thing: a real job in the race for {office}, not just a spot on a list.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-fair-you-ll-have-a-real-job-on-the-race-for-office-and-you-ll-know-what-i",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's fair. You'll have a real job on the race for {office}, and you'll know what it is before you leave today.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.now-that-i-m-in-i-d-like-one-thing-a-real-job-in-the-race-for-office-not-just-a",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-people-in-place-work-harder-when-they-know-what-s-theirs",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. People in {place} work harder when they know what's theirs.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-agree.that-s-fair-you-ll-have-a-real-job-on-the-race-for-office-and-you-ll-know-what-i",
+          "beat": "condition",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-give-you-a-real-job-on-office-once-you-ve-done-a-week-of-whatever-i-need-mo",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll give you a real job on {office} once you've done a week of whatever I need most. After that it's yours to shape.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.now-that-i-m-in-i-d-like-one-thing-a-real-job-in-the-race-for-office-not-just-a",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.a-week-is-fair-i-ll-show-up-for-the-race-for-office-and-then-we-ll-talk-about-th",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "A week is fair. I'll show up for the race for {office}, and then we'll talk about the job.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-bargain.i-ll-give-you-a-real-job-on-office-once-you-ve-done-a-week-of-whatever-i-need-mo",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-kind-of-job-on-office-do-you-have-in-mind-i-d-rather-know-what-you-want-bef",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What kind of job on {office} do you have in mind? I'd rather know what you want before I promise it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.now-that-i-m-in-i-d-like-one-thing-a-real-job-in-the-race-for-office-not-just-a",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.something-with-people-in-place-and-something-where-i-can-see-it-work-i-m-no-good",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Something with people in {place}, and something where I can see it work. I'm no good behind a spreadsheet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.what-kind-of-job-on-office-do-you-have-in-mind-i-d-rather-know-what-you-want-bef",
+          "beat": "condition",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-promise-you-a-specific-job-yet-i-ll-find-you-something-that-fits-as-the",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise you a specific job yet. I'll find you something that fits as the race for {office} takes shape.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.now-that-i-m-in-i-d-like-one-thing-a-real-job-in-the-race-for-office-not-just-a",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-i-ll-take-what-you-give-me-for-office-and-i-ll-ask-again-when-i-ve-earned-i",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then I'll take what you give me for {office}, and I'll ask again when I've earned it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-decline.i-can-t-promise-you-a-specific-job-yet-i-ll-find-you-something-that-fits-as-the",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.now-that-i-m-in-tell-me-straight-when-i-m-not-helping-the-race-for-office-i-d-ra",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Now that I'm in, tell me straight when I'm not helping the race for {office}. I'd rather hear it than be kept around to be polite.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-will-nobody-in-this-race-for-office-has-time-for-polite",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I will. Nobody in this race for {office} has time for polite.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.now-that-i-m-in-tell-me-straight-when-i-m-not-helping-the-race-for-office-i-d-ra",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-that-s-all-i-need-to-start-with-the-race-for-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. That's all I need to start with the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-agree.i-will-nobody-in-this-race-for-office-has-time-for-polite",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-tell-you-straight-if-you-tell-me-straight-when-office-is-asking-too-much-of",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll tell you straight if you tell me straight when {office} is asking too much of you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.now-that-i-m-in-tell-me-straight-when-i-m-not-helping-the-race-for-office-i-d-ra",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.deal-both-ways-then-for-as-long-as-the-race-for-office-runs",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Deal. Both ways, then, for as long as the race for {office} runs.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-bargain.i-ll-tell-you-straight-if-you-tell-me-straight-when-office-is-asking-too-much-of",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.i-ll-tell-you-straight-how-do-you-want-to-hear-it-in-private-or-in-front-of-the",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "I'll tell you straight. How do you want to hear it, in private or in front of the others who work the race for {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.now-that-i-m-in-tell-me-straight-when-i-m-not-helping-the-race-for-office-i-d-ra",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.in-private-please-hearing-it-in-front-of-the-others-on-office-would-be-hard-for",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "In private, please. Hearing it in front of the others on {office} would be hard for me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.i-ll-tell-you-straight-how-do-you-want-to-hear-it-in-private-or-in-front-of-the",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-ll-be-kind-about-it-but-i-won-t-promise-to-be-blunt-people-in-place-have-to-wa",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'll be kind about it, but I won't promise to be blunt. People in {place} have to want to stay.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-condition.now-that-i-m-in-tell-me-straight-when-i-m-not-helping-the-race-for-office-i-d-ra",
+          "beat": "condition",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.fair-i-ll-watch-for-the-signs-myself-in-place-and-out-of-it",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair. I'll watch for the signs myself, in {place} and out of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-decline.i-ll-be-kind-about-it-but-i-won-t-promise-to-be-blunt-people-in-place-have-to-wa",
+          "beat": "condition",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.i-m-glad-to-be-in-and-i-m-a-little-worried-i-ve-never-done-this-and-i-don-t-want",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'm glad to be in, and I'm a little worried. I've never done this, and I don't want to embarrass you in front of people in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.you-won-t-everybody-on-this-race-for-office-started-by-never-having-done-it",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "You won't. Everybody on this race for {office} started by never having done it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.i-m-glad-to-be-in-and-i-m-a-little-worried-i-ve-never-done-this-and-i-don-t-want",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-helps-more-than-a-script-would-for-office-thank-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That helps more than a script would for {office}. Thank you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-comfort.you-won-t-everybody-on-this-race-for-office-started-by-never-having-done-it",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-put-you-with-someone-who-s-done-it-before-in-the-race-for-office-and-i-ll-c",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll put you with someone who's done it before in the race for {office}, and I'll check in myself after your first shift.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.i-m-glad-to-be-in-and-i-m-a-little-worried-i-ve-never-done-this-and-i-don-t-want",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-it-helps-to-know-someone-on-office-is-checking-in",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. It helps to know someone on {office} is checking in.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-promise.i-ll-put-you-with-someone-who-s-done-it-before-in-the-race-for-office-and-i-ll-c",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-was-nervous-too-the-first-time-i-knocked-on-a-door-in-place-it-gets-easier-fas",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I was nervous too, the first time I knocked on a door in {place}. It gets easier fast.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.i-m-glad-to-be-in-and-i-m-a-little-worried-i-ve-never-done-this-and-i-don-t-want",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.then-i-ll-try-it-once-in-place-and-see-i-m-glad-you-said-it",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then I'll try it once in {place} and see. I'm glad you said it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-tell.i-was-nervous-too-the-first-time-i-knocked-on-a-door-in-place-it-gets-easier-fas",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.you-won-t-embarrass-me-everyone-in-place-starts-out-not-knowing-how",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You won't embarrass me. Everyone in {place} starts out not knowing how.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.i-m-glad-to-be-in-and-i-m-a-little-worried-i-ve-never-done-this-and-i-don-t-want",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.i-hope-you-re-right-i-ll-prove-it-to-place-by-showing-up",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "I hope you're right. I'll prove it to {place} by showing up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-disagree.you-won-t-embarrass-me-everyone-in-place-starts-out-not-knowing-how",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.now-that-i-ve-said-yes-to-the-race-for-office-i-keep-wondering-whether-i-ll-last",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "Now that I've said yes to the race for {office}, I keep wondering whether I'll last. I'm a person who starts things and drifts.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.lots-of-people-drift-the-ones-who-stay-with-office-are-the-ones-who-got-asked-to",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "Lots of people drift. The ones who stay with {office} are the ones who got asked to come back, and I'll ask.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.now-that-i-ve-said-yes-to-the-race-for-office-i-keep-wondering-whether-i-ll-last",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.then-ask-and-i-ll-answer-the-phone-for-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then ask, and I'll answer the phone for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-comfort.lots-of-people-drift-the-ones-who-stay-with-office-are-the-ones-who-got-asked-to",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-keep-your-shifts-small-so-you-can-keep-every-one-the-race-for-office-needs",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll keep your shifts small so you can keep every one. The race for {office} needs reliable more than it needs heroic.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.now-that-i-ve-said-yes-to-the-race-for-office-i-keep-wondering-whether-i-ll-last",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.small-then-i-can-keep-small-for-the-race-for-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Small, then. I can keep small for the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-promise.i-ll-keep-your-shifts-small-so-you-can-keep-every-one-the-race-for-office-needs",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-drifted-off-things-like-this-before-too-what-brought-me-back-to-place-was-one",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I drifted off things like this before, too. What brought me back to {place} was one person calling to say they'd missed me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.now-that-i-ve-said-yes-to-the-race-for-office-i-keep-wondering-whether-i-ll-last",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.that-s-kind-of-you-to-say-i-ll-take-the-call-about-office",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "That's kind of you to say. I'll take the call about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-tell.i-drifted-off-things-like-this-before-too-what-brought-me-back-to-place-was-one",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.you-didn-t-come-all-the-way-here-to-drift-you-came-to-be-useful-to-office",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You didn't come all the way here to drift. You came to be useful to {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-worry.now-that-i-ve-said-yes-to-the-race-for-office-i-keep-wondering-whether-i-ll-last",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.that-s-true-and-it-s-what-i-needed-to-hear-about-office",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "That's true, and it's what I needed to hear about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-disagree.you-didn-t-come-all-the-way-here-to-drift-you-came-to-be-useful-to-office",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.start-me-with-the-people-i-already-know-a-neighbor-in-place-will-listen-to-me-be",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Start me with the people I already know. A neighbor in {place} will listen to me before a stranger who knocked.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "worry>suggest",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "condition>suggest",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "story>suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-smart-take-your-own-street-in-place-first-and-tell-me-who-said-yes",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's smart. Take your own street in {place} first, and tell me who said yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.start-me-with-the-people-i-already-know-a-neighbor-in-place-will-listen-to-me-be",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-i-ll-start-with-the-people-i-know-in-place-and-report-back",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. I'll start with the people I know in {place} and report back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-agree.that-s-smart-take-your-own-street-in-place-first-and-tell-me-who-said-yes",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.who-do-you-already-know-in-place-i-d-like-a-sense-of-who-could-help-the-race-for",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who do you already know in {place}? I'd like a sense of who could help the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.start-me-with-the-people-i-already-know-a-neighbor-in-place-will-listen-to-me-be",
+          "beat": "suggest",
+          "requiresFacts": ["place", "office"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.my-own-street-my-building-and-the-people-i-run-into-every-week-in-place-enough-t",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "My own street, my building, and the people I run into every week in {place}. Enough to get us started.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.who-do-you-already-know-in-place-i-d-like-a-sense-of-who-could-help-the-race-for",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-you-start-with-people-in-place-who-don-t-know-you-a-friend-who-says-y",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather you start with people in {place} who don't know you. A friend who says yes to be kind doesn't tell me much.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.start-me-with-the-people-i-already-know-a-neighbor-in-place-will-listen-to-me-be",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-ll-do-both-then-for-office-the-friends-first-and-the-strangers-because-you-ask",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'll do both, then, for {office}. The friends first, and the strangers because you asked.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-decline.i-d-rather-you-start-with-people-in-place-who-don-t-know-you-a-friend-who-says-y",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.keep-the-script-short-for-office-if-i-say-the-same-three-things-at-every-door-i",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Keep the script short for {office}. If I say the same three things at every door, I'll sound like someone you meant to send.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "worry>suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "condition>suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "story>suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-write-you-three-things-to-say-about-office-and-i-ll-keep-them-short-enough",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll write you three things to say about {office}, and I'll keep them short enough to say twice.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.keep-the-script-short-for-office-if-i-say-the-same-three-things-at-every-door-i",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-three-things-about-office-i-can-remember",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. Three things about {office} I can remember.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-agree.i-ll-write-you-three-things-to-say-about-office-and-i-ll-keep-them-short-enough",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-three-things-would-you-want-people-in-place-to-hear-first",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What three things would you want people in {place} to hear first?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.keep-the-script-short-for-office-if-i-say-the-same-three-things-at-every-door-i",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.that-you-re-running-for-office-why-and-that-you-ll-listen-in-that-order",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "That you're running for {office}, why, and that you'll listen. In that order.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.what-three-things-would-you-want-people-in-place-to-hear-first",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-you-say-it-in-your-own-words-a-script-sounds-like-a-script-to-people",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather you say it in your own words. A script sounds like a script to people in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.keep-the-script-short-for-office-if-i-say-the-same-three-things-at-every-door-i",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-i-ll-try-my-own-words-on-office-and-you-tell-me-when-i-m-off",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then I'll try my own words on {office}, and you tell me when I'm off.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-decline.i-d-rather-you-say-it-in-your-own-words-a-script-sounds-like-a-script-to-people",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.someone-told-me-about-a-campaign-that-lost-and-what-they-remembered-was-the-nigh",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "Someone told me about a campaign that lost, and what they remembered was the night after, when everyone who'd helped stayed to clean up together. I'd like that for {office}, win or lose.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.who-told-you-that-story-i-d-like-to-know-what-that-race-for-office-looked-like-f",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who told you that story? I'd like to know what that race for {office} looked like from where they stood.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.someone-told-me-about-a-campaign-that-lost-and-what-they-remembered-was-the-nigh",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.a-friend-of-a-friend-after-a-run-for-school-board-she-lost-by-a-handful-and-she",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A friend of a friend, after a run for school board. She lost by a handful, and she called every volunteer by name the next day, even in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.who-told-you-that-story-i-d-like-to-know-what-that-race-for-office-looked-like-f",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-think-about-that-too-win-or-lose-i-want-the-people-who-help-with-office-to-lea",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I think about that too. Win or lose, I want the people who help with {office} to leave knowing each other.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.someone-told-me-about-a-campaign-that-lost-and-what-they-remembered-was-the-nigh",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.then-we-re-starting-from-the-same-place-in-the-race-for-office-that-s-why-i-want",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we're starting from the same place in the race for {office}. That's why I wanted to help.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-tell.i-think-about-that-too-win-or-lose-i-want-the-people-who-help-with-office-to-lea",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-it-s-good-to-have-someone-on-the-race-for-office-who-s",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me. It's good to have someone on the race for {office} who's thought about how it ends.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.someone-told-me-about-a-campaign-that-lost-and-what-they-remembered-was-the-nigh",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.i-m-glad-i-said-it-i-hope-i-m-useful-and-i-hope-you-remember-me-in-place-when-it",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'm glad I said it. I hope I'm useful, and I hope you remember me in {place} when it's over.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-it-s-good-to-have-someone-on-the-race-for-office-who-s",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.i-heard-about-a-neighbor-who-started-helping-a-campaign-by-folding-mailers-at-he",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "I heard about a neighbor who started helping a campaign by folding mailers at her kitchen table. She ended up running the whole volunteer room for the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "agree",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-did-she-do-that-made-the-difference-i-d-like-to-hear-how-it-grew-for-her-in",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What did she do that made the difference? I'd like to hear how it grew for her in the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.i-heard-about-a-neighbor-who-started-helping-a-campaign-by-folding-mailers-at-he",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.she-kept-showing-up-and-she-asked-everyone-she-met-in-place-to-do-one-small-thin",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "She kept showing up, and she asked everyone she met in {place} to do one small thing. That's all.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.what-did-she-do-that-made-the-difference-i-d-like-to-hear-how-it-grew-for-her-in",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-d-take-another-person-like-that-for-office-a-kitchen-table-is-a-good-start",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'd take another person like that for {office}. A kitchen table is a good start.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.i-heard-about-a-neighbor-who-started-helping-a-campaign-by-folding-mailers-at-he",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.then-i-ll-bring-my-own-table-to-the-race-for-office-i-only-need-to-know-where",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then I'll bring my own table to the race for {office}. I only need to know where.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-tell.i-d-take-another-person-like-that-for-office-a-kitchen-table-is-a-good-start",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-d-be-glad-to-have-a-kitchen-table-like-that-in-t",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me that. I'd be glad to have a kitchen table like that in the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.i-heard-about-a-neighbor-who-started-helping-a-campaign-by-folding-mailers-at-he",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.you-re-welcome-i-hope-that-s-you-someday-in-place",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "You're welcome. I hope that's you someday, in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-d-be-glad-to-have-a-kitchen-table-like-that-in-t",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-reason.i-understand-and-i-m-not-offended-i-only-asked-because-i-saw-how-many-people-in",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I understand, and I'm not offended. I only asked because I saw how many people in {place} haven't heard of the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["place", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "worry>reason",
+          "requiresFacts": ["place", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "condition>reason",
+          "requiresFacts": ["place", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "story>reason",
+          "requiresFacts": ["place", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "suggest>reason",
+          "requiresFacts": ["place", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-did-you-see-that-made-you-think-the-race-for-office-needed-more-help-i-d-li",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What did you see that made you think the race for {office} needed more help? I'd like to know.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.i-understand-and-i-m-not-offended-i-only-asked-because-i-saw-how-many-people-in",
+          "beat": "reason",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.a-few-people-i-talked-to-in-place-didn-t-know-there-was-a-race-i-thought-a-visit",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A few people I talked to in {place} didn't know there was a race. I thought a visit from someone they knew might help.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.what-did-you-see-that-made-you-think-the-race-for-office-needed-more-help-i-d-li",
+          "beat": "reason",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-m-not-saying-office-doesn-t-need-help-i-m-saying-i-can-t-manage-another-person",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I'm not saying {office} doesn't need help. I'm saying I can't manage another person right now, and I'd rather be honest.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.i-understand-and-i-m-not-offended-i-only-asked-because-i-saw-how-many-people-in",
+          "beat": "reason",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.then-say-that-and-i-ll-wait-for-office-i-d-rather-be-told-no-for-a-reason-than-f",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Then say that, and I'll wait for {office}. I'd rather be told no for a reason than for nothing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-disagree.i-m-not-saying-office-doesn-t-need-help-i-m-saying-i-can-t-manage-another-person",
+          "beat": "reason",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-accept.that-s-a-fair-reason-and-a-better-one-than-i-gave-you-i-ll-come-back-to-you-when",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "That's a fair reason, and a better one than I gave you. I'll come back to you when {office} has a place for you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.i-understand-and-i-m-not-offended-i-only-asked-because-i-saw-how-many-people-in",
+          "beat": "reason",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.thank-you-ask-when-you-re-ready-and-i-ll-still-be-here-for-office",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Thank you. Ask when you're ready, and I'll still be here for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-accept.that-s-a-fair-reason-and-a-better-one-than-i-gave-you-i-ll-come-back-to-you-when",
+          "beat": "reason",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-reason.that-s-fine-i-ll-tell-you-why-i-wanted-in-so-you-can-ask-me-again-it-s-the-way-t",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "That's fine. I'll tell you why I wanted in, so you can ask me again. It's the way things have felt in {place} the last few years.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "worry>reason",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "condition>reason",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "story>reason",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "suggest>reason",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.how-have-they-felt-i-d-like-to-hear-it-from-someone-who-isn-t-on-the-race-for-of",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How have they felt? I'd like to hear it from someone who isn't on the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.that-s-fine-i-ll-tell-you-why-i-wanted-in-so-you-can-ask-me-again-it-s-the-way-t",
+          "beat": "reason",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.like-nobody-in-place-is-listening-i-d-rather-help-someone-who-might-and-you-re-t",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Like nobody in {place} is listening. I'd rather help someone who might, and you're the one who came to my door.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.how-have-they-felt-i-d-like-to-hear-it-from-someone-who-isn-t-on-the-race-for-of",
+          "beat": "reason",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-m-not-turning-you-away-because-of-how-place-has-felt-i-m-turning-you-away-beca",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I'm not turning you away because of how {place} has felt. I'm turning you away because I can't handle more right now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.that-s-fine-i-ll-tell-you-why-i-wanted-in-so-you-can-ask-me-again-it-s-the-way-t",
+          "beat": "reason",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.then-i-ll-respect-that-and-keep-my-feeling-about-place-to-myself-call-me-if-it-c",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Then I'll respect that and keep my feeling about {place} to myself. Call me if it changes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-disagree.i-m-not-turning-you-away-because-of-how-place-has-felt-i-m-turning-you-away-beca",
+          "beat": "reason",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-accept.i-appreciate-that-it-s-a-good-reason-and-i-ll-remember-it-when-office-needs-peop",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "I appreciate that. It's a good reason, and I'll remember it when {office} needs people.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.that-s-fine-i-ll-tell-you-why-i-wanted-in-so-you-can-ask-me-again-it-s-the-way-t",
+          "beat": "reason",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.i-m-glad-i-d-work-hard-for-office-and-you-d-know-i-meant-it",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'm glad. I'd work hard for {office}, and you'd know I meant it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-accept.i-appreciate-that-it-s-a-good-reason-and-i-ll-remember-it-when-office-needs-peop",
+          "beat": "reason",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-counter.then-let-me-do-something-smaller-i-ll-put-a-sign-in-my-yard-in-place-and-i-ll-te",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "Then let me do something smaller. I'll put a sign in my yard in {place}, and I'll tell people on my street about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["place", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "worry>counter",
+          "requiresFacts": ["place", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "condition>counter",
+          "requiresFacts": ["place", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "story>counter",
+          "requiresFacts": ["place", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "suggest>counter",
+          "requiresFacts": ["place", "office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-helps-more-than-you-think-a-sign-in-the-right-yard-in-place-works-harder-th",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That helps more than you think. A sign in the right yard in {place} works harder than ten flyers.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.then-let-me-do-something-smaller-i-ll-put-a-sign-in-my-yard-in-place-and-i-ll-te",
+          "beat": "counter",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-i-ll-put-it-up-in-place-this-week",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. I'll put it up in {place} this week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-agree.that-helps-more-than-you-think-a-sign-in-the-right-yard-in-place-works-harder-th",
+          "beat": "counter",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-take-the-sign-and-the-street-and-i-ll-send-you-a-list-of-three-other-things",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll take the sign and the street, and I'll send you a list of three other things for {office} that don't need managing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.then-let-me-do-something-smaller-i-ll-put-a-sign-in-my-yard-in-place-and-i-ll-te",
+          "beat": "counter",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.three-things-i-can-do-for-office-without-being-managed-fair-i-ll-read-the-list",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Three things I can do for {office} without being managed. Fair. I'll read the list.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-bargain.i-ll-take-the-sign-and-the-street-and-i-ll-send-you-a-list-of-three-other-things",
+          "beat": "counter",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-not-have-a-sign-in-place-at-the-moment-i-ll-tell-you-when-that-change",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not have a sign in {place} at the moment. I'll tell you when that changes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.then-let-me-do-something-smaller-i-ll-put-a-sign-in-my-yard-in-place-and-i-ll-te",
+          "beat": "counter",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.understood-i-ll-tell-people-i-d-back-you-for-office-quietly-and-nothing-more",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Understood. I'll tell people I'd back you for {office} quietly, and nothing more.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-decline.i-d-rather-not-have-a-sign-in-place-at-the-moment-i-ll-tell-you-when-that-change",
+          "beat": "counter",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-counter.then-give-me-one-small-job-on-office-anything-with-a-start-and-an-end-so-you-don",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "Then give me one small job on {office}. Anything with a start and an end, so you don't have to think about me after.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "worry>counter",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "condition>counter",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "story>counter",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "suggest>counter",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.one-job-then-take-the-list-of-people-on-your-street-in-place-and-tell-me-which-o",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "One job, then: take the list of people on your street in {place} and tell me which ones will talk to me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.then-give-me-one-small-job-on-office-anything-with-a-start-and-an-end-so-you-don",
+          "beat": "counter",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-i-ll-have-it-done-for-office-by-the-end-of-the-week",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. I'll have it done for {office} by the end of the week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-agree.one-job-then-take-the-list-of-people-on-your-street-in-place-and-tell-me-which-o",
+          "beat": "counter",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-give-you-the-street-if-you-ll-also-take-one-shift-at-an-event-in-place-and",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll give you the street if you'll also take one shift at an event in {place}, and then we're even.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.then-give-me-one-small-job-on-office-anything-with-a-start-and-an-end-so-you-don",
+          "beat": "counter",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-works-street-and-one-event-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That works. Street and one event in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-bargain.i-ll-give-you-the-street-if-you-ll-also-take-one-shift-at-an-event-in-place-and",
+          "beat": "counter",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-don-t-have-a-job-like-that-yet-ask-me-again-when-the-race-for-office-has-settl",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I don't have a job like that yet. Ask me again when the race for {office} has settled into a routine.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-counter.then-give-me-one-small-job-on-office-anything-with-a-start-and-an-end-so-you-don",
+          "beat": "counter",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-i-will-i-ll-come-back-to-you-when-the-race-for-office-has-a-routine",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then I will. I'll come back to you when the race for {office} has a routine.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-decline.i-don-t-have-a-job-like-that-yet-ask-me-again-when-the-race-for-office-has-settl",
+          "beat": "counter",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.ask-the-people-in-place-who-already-help-with-other-things-and-see-if-any-of-the",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Ask the people in {place} who already help with other things, and see if any of them can give an evening.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "worry>suggest",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "condition>suggest",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "story>suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-a-good-idea-i-ll-ask-the-ones-i-already-know-who-help-out-around-place",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's a good idea. I'll ask the ones I already know who help out around {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.ask-the-people-in-place-who-already-help-with-other-things-and-see-if-any-of-the",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-start-with-whoever-you-saw-at-the-last-meeting-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Start with whoever you saw at the last meeting in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-agree.that-s-a-good-idea-i-ll-ask-the-ones-i-already-know-who-help-out-around-place",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.who-would-i-ask-i-don-t-know-who-already-helps-with-things-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who would I ask? I don't know who already helps with things in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.ask-the-people-in-place-who-already-help-with-other-things-and-see-if-any-of-the",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.the-people-who-run-the-food-pantry-the-ones-who-set-up-chairs-at-meetings-in-pla",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The people who run the food pantry, the ones who set up chairs at meetings in {place}. They're used to saying yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.who-would-i-ask-i-don-t-know-who-already-helps-with-things-in-place",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-not-pull-people-in-place-from-their-own-work-they-d-feel-pushed-and-i",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not pull people in {place} from their own work. They'd feel pushed, and I'd feel worse.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.ask-the-people-in-place-who-already-help-with-other-things-and-see-if-any-of-the",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-a-good-reason-i-won-t-pull-people-in-place-from-their-own-work",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's a good reason. I won't pull people in {place} from their own work.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-decline.i-d-rather-not-pull-people-in-place-from-their-own-work-they-d-feel-pushed-and-i",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.if-you-can-t-use-me-at-least-write-down-the-names-of-the-people-who-ve-said-they",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "If you can't use me, at least write down the names of the people who've said they want to help with {office}. They'll come back, but only if somebody keeps the list.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "worry>suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "condition>suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "story>suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-a-fair-point-i-ll-start-a-list-tonight-and-put-you-at-the-top-for-the-rac",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's a fair point. I'll start a list tonight and put you at the top for the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.if-you-can-t-use-me-at-least-write-down-the-names-of-the-people-who-ve-said-they",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-at-the-top-of-the-list-for-office-is-plenty",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. At the top of the list for {office} is plenty.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-agree.that-s-a-fair-point-i-ll-start-a-list-tonight-and-put-you-at-the-top-for-the-rac",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-do-i-do-with-the-list-for-office-once-i-have-it-i-haven-t-kept-one-before",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What do I do with the list for {office} once I have it? I haven't kept one before.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.if-you-can-t-use-me-at-least-write-down-the-names-of-the-people-who-ve-said-they",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.call-each-one-once-a-month-and-ask-one-question-about-place-that-s-all-it-takes",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Call each one once a month and ask one question about {place}. That's all it takes to keep them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.what-do-i-do-with-the-list-for-office-once-i-have-it-i-haven-t-kept-one-before",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-ll-keep-a-list-in-my-head-writing-down-names-in-place-feels-like-a-database-an",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'll keep a list in my head. Writing down names in {place} feels like a database, and I don't want that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-suggest.if-you-can-t-use-me-at-least-write-down-the-names-of-the-people-who-ve-said-they",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.fair-enough-keep-the-list-in-your-head-then-and-i-ll-ask-again-about-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair enough. Keep the list in your head, then, and I'll ask again about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-decline.i-ll-keep-a-list-in-my-head-writing-down-names-in-place-feels-like-a-database-an",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.someone-once-told-me-they-were-turned-down-by-a-campaign-they-wanted-to-join-the",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "Someone once told me they were turned down by a campaign they wanted to join. They came back three weeks later with a box of pizza, and they never left. I'd do the same for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-happened-after-the-pizza-i-d-like-to-know-what-the-campaign-for-office-said",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What happened after the pizza? I'd like to know what the campaign for {office} said when they showed up again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.someone-once-told-me-they-were-turned-down-by-a-campaign-they-wanted-to-join-the",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.they-laughed-and-then-they-handed-over-a-clipboard-they-were-there-until-electio",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "They laughed, and then they handed over a clipboard. They were there until election night in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.what-happened-after-the-pizza-i-d-like-to-know-what-the-campaign-for-office-said",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-won-t-forget-that-if-you-come-back-with-the-pizza-i-ll-find-you-something-to-d",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I won't forget that. If you come back with the pizza, I'll find you something to do for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.someone-once-told-me-they-were-turned-down-by-a-campaign-they-wanted-to-join-the",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.then-i-ll-bring-pizza-to-the-race-for-office-i-like-it-better-than-waiting",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then I'll bring pizza to the race for {office}. I like it better than waiting.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-tell.i-won-t-forget-that-if-you-come-back-with-the-pizza-i-ll-find-you-something-to-d",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-it-makes-the-no-easier-to-take-and-i-ll-remember-it-for",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me. It makes the no easier to take, and I'll remember it for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.someone-once-told-me-they-were-turned-down-by-a-campaign-they-wanted-to-join-the",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.you-re-welcome-i-hope-i-get-the-chance-to-try-it-in-place",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "You're welcome. I hope I get the chance to try it in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-it-makes-the-no-easier-to-take-and-i-ll-remember-it-for",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.people-always-say-you-can-t-tell-who-ll-show-up-when-it-counts-the-quiet-ones-tu",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "People always say you can't tell who'll show up when it counts. The quiet ones turn out to be the ones who hand out the water in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "decline",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.is-that-what-you-are-one-of-the-quiet-ones-i-d-like-to-know-what-you-d-be-good-a",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Is that what you are, one of the quiet ones? I'd like to know what you'd be good at for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.people-always-say-you-can-t-tell-who-ll-show-up-when-it-counts-the-quiet-ones-tu",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-d-be-the-one-who-stays-after-and-puts-the-chairs-away-at-the-events-for-office",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'd be the one who stays after and puts the chairs away at the events for {office}. Nobody asks, and nobody remembers.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-ask.is-that-what-you-are-one-of-the-quiet-ones-i-d-like-to-know-what-you-d-be-good-a",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.that-s-a-kind-way-to-put-it-i-ll-remember-the-water-the-next-time-i-need-hands-i",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "That's a kind way to put it. I'll remember the water the next time I need hands in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.people-always-say-you-can-t-tell-who-ll-show-up-when-it-counts-the-quiet-ones-tu",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.then-we-re-even-i-ll-still-be-around-in-place",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we're even. I'll still be around in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-tell.that-s-a-kind-way-to-put-it-i-ll-remember-the-water-the-next-time-i-need-hands-i",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-remember-that-when-i-ask-people-in-place-for-help",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me. I'll remember that when I ask people in {place} for help.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.people-always-say-you-can-t-tell-who-ll-show-up-when-it-counts-the-quiet-ones-tu",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.you-re-welcome-it-s-good-to-be-heard-in-place",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "You're welcome. It's good to be heard in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "offer-help",
+          "key": "favor-asked",
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-remember-that-when-i-ask-people-in-place-for-help",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "the-volunteer-becomes-the-floor-lead",
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
     }
   ]
 }
