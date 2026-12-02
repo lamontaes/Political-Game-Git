@@ -13,7 +13,7 @@ import {
   deskBill,
 } from "./strips.mjs";
 import { moneyWords, dateWords } from "../../english/plain-words.mjs";
-import { speechCard, debateCard } from "./campaign-acts.mjs";
+import { speechCard, debateCard, platformCard } from "./campaign-acts.mjs";
 import { pager } from "./pager.mjs";
 
 export async function campaignParts(ctx) {
@@ -23,6 +23,7 @@ export async function campaignParts(ctx) {
     filing,
     contest,
     campaign,
+    stands,
     pollSample,
     pollPrice,
     petition,
@@ -346,6 +347,16 @@ export async function campaignParts(ctx) {
               },
             }),
           ],
+        }),
+      },
+      // The player's own platform (owner, Dec 1): each question the seat takes up, for or
+      // against, set here and nowhere else; pressing the side already taken takes it off.
+      {
+        group: T.groupSpeak,
+        title: T.platform,
+        picture: pictures?.speech,
+        load: async () => ({
+          nodes: [platformCard({ ctx, filing, campaign, stands })],
         }),
       },
       // A debate the outlet invited the candidates to: one position (or a pass) on each question it asks.

@@ -7,6 +7,7 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import {
   atLargeGroup,
+  seatIsAnotherDistrict,
   standing,
   type ContestRow,
   type FilingRow,
@@ -38,24 +39,37 @@ it("after the filing deadline, every local seat on the next ballot lists its fil
       tried.push(`${where}: no local election on the calendar`);
       continue;
     }
-    const deadline = opening.races.reduce(
-      (last, race) => (race.filingDeadline > last ? race.filingDeadline : last),
-      "",
-    );
+    const deadline = opening.races
+      .filter((race) => LOCAL.has(race.officeLevel))
+      .reduce(
+        (last, race) =>
+          race.filingDeadline > last ? race.filingDeadline : last,
+        "",
+      );
     const day = addDays(makeIsoDate(deadline), 1);
     if (day >= opening.date) {
       tried.push(`${where}: filing closes on election day ${opening.date}`);
       continue;
     }
     if (day > core.date) advanceCore(core, day);
-    const shown = localRaces(core);
-    expect(shown.date, where).toBe(opening.date);
+    const everyRace = localRaces(core);
+    expect(everyRace.date, where).toBe(opening.date);
+    // The page lists the state and federal races the player could run in beside the town's; this
+    // test is about the town's own seats (elections-who-can-run.test.ts reads the rest).
+    const shown = {
+      ...everyRace,
+      races: everyRace.races.filter((race) => LOCAL.has(race.officeLevel)),
+    };
     const elections = coreAPI(core).moduleState(ELECTIONS);
     const contests = (
       elections.table("contests").rows() as unknown as ContestRow[]
     ).filter(
       (contest) =>
-        LOCAL.has(contest.level) && contest.electionDate === opening.date,
+        LOCAL.has(contest.level) &&
+        contest.electionDate === opening.date &&
+        // A body elected by district lists only the player's own district's seat (the page's rule,
+        // owner Nov 16, 0.111.1).
+        !seatIsAnotherDistrict(coreAPI(core), contest.id),
     );
     // Every seat is on the screen once: a body's at-large seats up together
     // as one race (atLargeGroup), its first contest's row naming them all.
