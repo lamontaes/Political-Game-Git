@@ -843,6 +843,15 @@ export function standFacts(
       ? { "law-name": fact(questionLaw(stand.question)!, ...asked) }
       : {}),
     ...(sideWords ? { side: fact(sideWords, ...asked) } : {}),
+    // The other side's own words, for the stand that says what it wants done.
+    ...(questionSide(stand.question, side === "for" ? "against" : "for")
+      ? {
+          "other-words": fact(
+            questionSide(stand.question, side === "for" ? "against" : "for")!,
+            ...asked,
+          ),
+        }
+      : {}),
     [stand.stance > P.zero ? "stance-for" : "stance-against"]: fact(
       "yes",
       ...asked,
