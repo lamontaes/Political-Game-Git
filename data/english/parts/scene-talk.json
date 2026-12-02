@@ -102244,7 +102244,7 @@
   "key": "scene-talk.reply-tell.i-ve-signed-things-i-forgot-before-this-one-for-i-wrote-on-my-calendar",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I've signed things I forgot before. This one for {office} I wrote on my calendar.",
+  "text": "People forget what they sign. I'll remember this one for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -102673,7 +102673,7 @@
   "key": "scene-talk.continue-story.my-first-ballot-was-a-sheet-like-this-one-for-i-carried-it-to-the-clerk-myself-a",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "My first ballot was a sheet like this one, for {office}. I carried it to the clerk myself, and I was short.",
+  "text": "A sheet like this one is how a candidate for {office} reaches the ballot, and every name counts.",
   "uses": [
     {
       "subject": "scene",
@@ -102706,7 +102706,7 @@
   "key": "scene-talk.reply-ask.what-did-the-clerk-say-when-you-carried-it-in-for",
   "move": "reply-ask",
   "kind": "spoken",
-  "text": "What did the clerk say when you carried it in for {office}?",
+  "text": "How many names does it take to reach the ballot for {office}?",
   "uses": [
     {
       "subject": "scene",
@@ -102739,7 +102739,7 @@
   "key": "scene-talk.follow-answer.she-counted-twice-told-me-i-was-short-and-sent-me-back-out-to-for-more-names",
   "move": "follow-answer",
   "kind": "spoken",
-  "text": "She counted twice, told me I was short, and sent me back out to {place} for more names.",
+  "text": "Enough that every name counts, and each one gets checked, so I'm gathering them street by street in {place}.",
   "uses": [
     {
       "subject": "scene",
@@ -102904,7 +102904,7 @@
   "key": "scene-talk.reply-tell.my-mother-carried-one-for-the-school-board-in-i-m-glad-to-sign-for-you",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "My mother carried one for the school board in {place}. I'm glad to sign for you.",
+  "text": "I've always thought people in {place} should have a choice. I'm glad to sign for you.",
   "uses": [
     {
       "subject": "scene",
@@ -102937,7 +102937,7 @@
   "key": "scene-talk.follow-comfort.she-sounds-like-someone-needed-thank-you-for-signing-and-tell-her-i-said-so",
   "move": "follow-comfort",
   "kind": "spoken",
-  "text": "She sounds like someone {place} needed. Thank you for signing, and tell her I said so.",
+  "text": "That's what I'm hoping for in {place}. Thank you for signing, and I mean it.",
   "uses": [
     {
       "subject": "scene",
@@ -103333,7 +103333,7 @@
   "key": "scene-talk.continue-counter.then-would-you-do-something-smaller-come-to-the-next-meeting-for-and-hear-me-out",
   "move": "continue-counter",
   "kind": "spoken",
-  "text": "Then would you do something smaller? Come to the next meeting for {office} and hear me out.",
+  "text": "Then would you do something smaller? Hear me out for a few minutes on {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -103366,7 +103366,7 @@
   "key": "scene-talk.reply-agree.i-ll-come-to-the-meeting-for-i-m-still-not-signing",
   "move": "reply-agree",
   "kind": "spoken",
-  "text": "I'll come to the meeting for {office}. I'm still not signing.",
+  "text": "I'll hear you out on {office}. I'm still not signing.",
   "uses": [
     {
       "subject": "scene",
@@ -103399,7 +103399,7 @@
   "key": "scene-talk.follow-thank.that-s-all-i-m-asking-thank-you-for-coming-out-for",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "That's all I'm asking. Thank you for coming out for {office}.",
+  "text": "That's all I'm asking. Thank you for hearing me out on {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -103432,7 +103432,7 @@
   "key": "scene-talk.reply-bargain.if-it-s-short-and-nobody-asks-me-to-sign-for-i-ll-come",
   "move": "reply-bargain",
   "kind": "spoken",
-  "text": "If it's short, and nobody asks me to sign for {office}, I'll come.",
+  "text": "If it's short, and nobody asks me to sign for {office}, I'll listen.",
   "uses": [
     {
       "subject": "scene",
@@ -103498,7 +103498,7 @@
   "key": "scene-talk.reply-decline.i-m-not-coming-to-a-meeting-for-leave-me-the-notice-if-you-have-to",
   "move": "reply-decline",
   "kind": "spoken",
-  "text": "I'm not coming to a meeting for {office}. Leave me the notice if you have to.",
+  "text": "I'm not giving you time on {office}. Leave me something to read if you have to.",
   "uses": [
     {
       "subject": "scene",
@@ -103531,7 +103531,7 @@
   "key": "scene-talk.follow-accept.fair-here-s-the-notice-if-matters-to-you-you-know-where-to-find-me",
   "move": "follow-accept",
   "kind": "spoken",
-  "text": "Fair. Here's the notice. If {office} matters to you, you know where to find me.",
+  "text": "Fair. Here's something to read. If {office} matters to you, you know where to find me.",
   "uses": [
     {
       "subject": "scene",
@@ -103597,7 +103597,7 @@
   "key": "scene-talk.reply-agree.the-family-two-doors-down-might-sign-for-try-them",
   "move": "reply-agree",
   "kind": "spoken",
-  "text": "The family two doors down might sign for {office}. Try them.",
+  "text": "Some of my neighbors might sign for {office}. Try my street.",
   "uses": [
     {
       "subject": "scene",
@@ -103729,7 +103729,7 @@
   "key": "scene-talk.reply-agree.fine-the-family-two-doors-down-might-hear-you-out-about",
   "move": "reply-agree",
   "kind": "spoken",
-  "text": "Fine. The family two doors down might hear you out about {office}.",
+  "text": "Fine. Some of my neighbors might hear you out about {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -103927,7 +103927,7 @@
   "key": "scene-talk.continue-story.i-was-told-no-on-my-first-petition-for-the-one-who-said-yes-the-second-time-is-w",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "I was told no on my first petition for {office}. The one who said yes the second time is why I'm on the ballot.",
+  "text": "Plenty of people say no to a petition the first time. Some come around when they hear why {office} matters.",
   "uses": [
     {
       "subject": "scene",
@@ -103960,7 +103960,7 @@
   "key": "scene-talk.reply-ask.who-said-yes-the-second-time-for-what-changed-their-mind",
   "move": "reply-ask",
   "kind": "spoken",
-  "text": "Who said yes the second time for {office}? What changed their mind?",
+  "text": "What changes people's minds about {office}?",
   "uses": [
     {
       "subject": "scene",
@@ -103993,7 +103993,7 @@
   "key": "scene-talk.follow-answer.a-neighbor-who-changed-her-mind-when-i-came-back-about",
   "move": "follow-answer",
   "kind": "spoken",
-  "text": "A neighbor who changed her mind when I came back about {office}.",
+  "text": "Mostly that someone came back and listened about {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -104092,7 +104092,7 @@
   "key": "scene-talk.reply-decline.i-m-not-her-and-i-m-still-saying-no-on",
   "move": "reply-decline",
   "kind": "spoken",
-  "text": "I'm not her, and I'm still saying no on {office}.",
+  "text": "That's fair, and I'm still saying no on {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -104158,7 +104158,7 @@
   "key": "scene-talk.reply-tell.i-said-no-to-a-candidate-once-and-i-still-wonder-about",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I said no to a candidate once, and I still wonder about {office}.",
+  "text": "I might change my mind, but not today on {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -104191,7 +104191,7 @@
   "key": "scene-talk.follow-comfort.wondering-isn-t-the-same-as-being-wrong-thank-you-for-telling-me-about",
   "move": "follow-comfort",
   "kind": "spoken",
-  "text": "Wondering isn't the same as being wrong. Thank you for telling me about {office}.",
+  "text": "That's fair. Thank you for telling me where you are on {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -104773,7 +104773,7 @@
   "key": "scene-talk.reply-agree.i-ll-tell-my-sister-this-week-about-she-listens-to-me-in",
   "move": "reply-agree",
   "kind": "spoken",
-  "text": "I'll tell my sister this week about {cause}. She listens to me in {place}.",
+  "text": "I'll tell people I know in {place} about {cause}.",
   "uses": [
     {
       "subject": "scene",
@@ -104806,7 +104806,7 @@
   "key": "scene-talk.follow-thank.thank-you-one-conversation-about-at-a-kitchen-table-does-more-than-i-can",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. One conversation about {cause} at a kitchen table does more than I can.",
+  "text": "Thank you. One conversation about {cause} does more than I can.",
   "uses": [
     {
       "subject": "scene",
@@ -104903,7 +104903,7 @@
   "key": "scene-talk.continue-story.thank-you-the-first-time-i-stood-up-for-i-was-alone-i-remember-the-one-person-wh",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "Thank you. The first time I stood up for {cause}, I was alone. I remember the one person who stayed.",
+  "text": "Thank you. Standing up for {cause} can feel lonely, and a yes like yours means a lot.",
   "uses": [
     {
       "subject": "scene",
@@ -104935,7 +104935,7 @@
   "key": "scene-talk.reply-ask.who-stayed-what-did-they-say-about-afterward",
   "move": "reply-ask",
   "kind": "spoken",
-  "text": "Who stayed? What did they say about {cause} afterward?",
+  "text": "What makes it lonely to stand up for {cause}?",
   "uses": [
     {
       "subject": "scene",
@@ -104967,7 +104967,7 @@
   "key": "scene-talk.follow-answer.a-woman-from-she-said-it-took-nerve-and-told-me-to-keep-going",
   "move": "follow-answer",
   "kind": "spoken",
-  "text": "A woman from {place}. She said it took nerve and told me to keep going.",
+  "text": "Most people agree in private and say nothing in public about {cause}.",
   "uses": [
     {
       "subject": "scene",
@@ -104999,7 +104999,7 @@
   "key": "scene-talk.reply-agree.she-was-right-about-the-nerve-it-takes-you-can-count-on-me-for",
   "move": "reply-agree",
   "kind": "spoken",
-  "text": "She was right about the nerve it takes. You can count on me for {cause}.",
+  "text": "Then I'll say it in public. You can count on me for {cause}.",
   "uses": [
     {
       "subject": "scene",
@@ -105064,7 +105064,7 @@
   "key": "scene-talk.reply-decline.i-m-glad-she-stayed-but-i-m-still-not-decided-on",
   "move": "reply-decline",
   "kind": "spoken",
-  "text": "I'm glad she stayed, but I'm still not decided on {cause}.",
+  "text": "That's fair, but I'm still not decided on {cause}.",
   "uses": [
     {
       "subject": "scene",
@@ -105128,7 +105128,7 @@
   "key": "scene-talk.reply-tell.my-father-stayed-to-the-end-of-a-meeting-on-once-i-think-of-him-now",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "My father stayed to the end of a meeting on {cause} once. I think of him now.",
+  "text": "People who stay in public for {cause} are rarer than they should be.",
   "uses": [
     {
       "subject": "scene",
@@ -105160,7 +105160,7 @@
   "key": "scene-talk.follow-comfort.he-sounds-like-someone-i-d-have-wanted-on-my-side-about",
   "move": "follow-comfort",
   "kind": "spoken",
-  "text": "He sounds like someone I'd have wanted on my side about {cause}.",
+  "text": "That's why a yes from you matters on {cause}.",
   "uses": [
     {
       "subject": "scene",
@@ -105192,7 +105192,7 @@
   "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-it-makes-me-glad-someone-stayed-for",
   "move": "reply-thank",
   "kind": "spoken",
-  "text": "Thank you for telling me that. It makes me glad someone stayed for {cause}.",
+  "text": "Thank you for saying so. It makes me glad to stand with you on {cause}.",
   "uses": [
     {
       "subject": "scene",
@@ -105322,7 +105322,7 @@
   "key": "scene-talk.follow-answer.a-neighbor-lost-her-house-in-nobody-was-fighting-for-her-on",
   "move": "follow-answer",
   "kind": "spoken",
-  "text": "A neighbor lost her house in {place}. Nobody was fighting for her on {cause}.",
+  "text": "Problems like {cause} go unanswered when nobody fights for them. I'd fight for it.",
   "uses": [
     {
       "subject": "scene",
@@ -105676,7 +105676,7 @@
   "key": "scene-talk.reply-agree.ask-the-woman-who-runs-the-diner-in-she-ll-tell-you-the-truth-about",
   "move": "reply-agree",
   "kind": "spoken",
-  "text": "Ask the woman who runs the diner in {place}. She'll tell you the truth about {cause}.",
+  "text": "Ask people in {place} who live with {cause}. They'll tell you the truth.",
   "uses": [
     {
       "subject": "scene",
@@ -105709,7 +105709,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-go-see-her-about-this-week",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll go see her about {cause} this week.",
+  "text": "Thank you. I'll go and ask them about {cause} this week.",
   "uses": [
     {
       "subject": "scene",
@@ -105806,7 +105806,7 @@
   "key": "scene-talk.continue-story.i-wasn-t-sure-about-the-first-time-either-it-took-me-a-long-time-in-to-see-it",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "I wasn't sure about {cause} the first time either. It took me a long time in {place} to see it.",
+  "text": "People aren't always sure about {cause} at first. It can take a while in {place} to see it.",
   "uses": [
     {
       "subject": "scene",
@@ -105839,7 +105839,7 @@
   "key": "scene-talk.reply-tell.i-changed-my-mind-about-once-and-it-took-years-to-admit-it",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I changed my mind about {cause} once, and it took years to admit it.",
+  "text": "I might change my mind about {cause} too, but it takes time.",
   "uses": [
     {
       "subject": "scene",
@@ -105871,7 +105871,7 @@
   "key": "scene-talk.follow-comfort.years-is-honest-thank-you-for-telling-me-about",
   "move": "follow-comfort",
   "kind": "spoken",
-  "text": "Years is honest. Thank you for telling me about {cause}.",
+  "text": "Time is fair. Thank you for telling me about {cause}.",
   "uses": [
     {
       "subject": "scene",
