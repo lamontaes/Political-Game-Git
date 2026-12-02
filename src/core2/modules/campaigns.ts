@@ -133,6 +133,7 @@ import {
   REFUSING_MOVES,
   answerInterview,
   candidateAnswers,
+  newsroomHere,
   PRESS_MODULE_ID,
 } from "./press";
 import { newsKey } from "./news";
@@ -141,10 +142,12 @@ import type { GroupQuartersType } from "../group-quarters-types";
 import {
   atLargeGroup,
   ballot,
+  campaigning,
   ELECTIONS_MODULE_ID,
   petitionCirculating,
   petitionOf,
   petitionSigners,
+  raceAhead,
   setFilingPlatform,
   signOutside,
   signPetition,
@@ -4925,10 +4928,13 @@ export function reachablePeople(
   api: CoreAPI,
   campaign: CampaignRow,
 ): readonly string[] {
+  // The list closes with the race: once its election day is past nobody is asked for anything.
+  const filing = filingOf(api, campaign.filingId);
+  if (!filing || !raceAhead(api, filing)) return [];
   const ids = new Set<string>(campaign.volunteerIds);
   const candidate = api.state.people.get(campaign.candidateId);
   if (candidate) for (const id of circleOf(api, candidate)) ids.add(id);
-  const label = filingOf(api, campaign.filingId)?.party ?? null;
+  const label = filing.party ?? null;
   if (label && api.state.modules.has(PARTIES_MODULE_ID)) {
     const party = partiesHere(api).find(
       (p) => p.name.toLowerCase() === label.toLowerCase(),
@@ -4956,7 +4962,11 @@ export function reachablePeople(
   for (const seat of contest
     ? atLargeGroup(api, contest)
     : [{ id: campaign.contestId }])
-    for (const f of ballot(api, seat.id)) {
+    for (const f of (
+      elections(api, "filings").query("byContest", [
+        seat.id,
+      ]) as unknown as FilingRow[]
+    ).filter(campaigning)) {
       if (f.personId === campaign.candidateId) continue;
       ids.delete(f.personId);
       const home = api.state.people.get(f.personId)?.householdId;
@@ -4964,6 +4974,8 @@ export function reachablePeople(
         for (const member of api.state.households.get(home)?.memberIds ?? [])
           ids.delete(member);
     }
+  // The people who write the town's news are not asked either.
+  for (const id of newsroomHere(api)) ids.delete(id);
   return [...ids].sort();
 }
 
@@ -7625,6 +7637,7 @@ export function askForSupport(api: CoreAPI, filingId: string): void {
           (id) =>
             id !== candidate.id &&
             !asked.has(id) &&
+            reachable.includes(id) &&
             !!api.state.people.get(id)?.alive,
         )
         .map((id) => ({

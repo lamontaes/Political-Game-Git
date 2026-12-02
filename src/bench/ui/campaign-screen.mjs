@@ -10,10 +10,39 @@ import {
   moneyFigure,
   dotRows,
   introText,
+  nameLink,
   deskBill,
 } from "./strips.mjs";
 import { moneyWords, dateWords } from "../../english/plain-words.mjs";
 import { speechCard, debateCard, platformCard } from "./campaign-acts.mjs";
+import { pager } from "./pager.mjs";
+
+/**
+ * A sentence with each candidate's name in it opening their card (owner, Dec 1, P40: "it won't let
+ * me click his name"). A candidate said again by first name opens the card too, unless two share it.
+ */
+export function namesOpening(text, candidates, open) {
+  candidates = candidates.filter((c) => !c.you);
+  const firsts = candidates.map((c) => c.name.split(" ")[0]);
+  const found = new Map();
+  for (const [at, c] of candidates.entries()) {
+    found.set(c.name, c.candidateId);
+    if (firsts.filter((f) => f === firsts[at]).length === 1)
+      found.set(firsts[at], c.candidateId);
+  }
+  const names = [...found.keys()].sort((a, b) => b.length - a.length);
+  if (!names.length) return [text];
+  // Whole words only: a short first name never links the start of "Board".
+  const pattern = new RegExp(
+    `(?<![\\p{L}])(${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}])`,
+    "u",
+  );
+  return text
+    .split(pattern)
+    .map((part) =>
+      found.has(part) ? nameLink(part, () => open(found.get(part))) : part,
+    );
+}
 
 export async function campaignParts(ctx) {
   const v = await ctx.api(`/api/campaign?id=${encodeURIComponent(ctx.me.id)}`);
@@ -28,8 +57,10 @@ export async function campaignParts(ctx) {
     petition,
     outings,
     standing,
+    causes,
     debates,
     team,
+    log,
     pictures,
     runningMate,
   } of v.campaigns) {
@@ -396,7 +427,7 @@ export async function campaignParts(ctx) {
       ...travelScreen({
         entries,
         // The only list under a trail tile is why the act is out of reach today.
-        labels: { whoIsThere: "", whatICanDo: T.notToday },
+        labels: { peopleOfInterest: "", whatICanDo: T.notToday },
       }),
       ...(ctx.campaignResult ? [line(ctx.campaignResult)] : []),
       ...ctx.campaignLines.map((text) => line(text)),
@@ -415,7 +446,14 @@ export async function campaignParts(ctx) {
           stripSection(
             1,
             ctx.controls.raceStanding.title,
-            ...(standing ?? []).map((text) => introText(text)),
+            ...(standing ?? []).map((text) =>
+              introText(
+                ...namesOpening(text, causes ?? [], (personId) => {
+                  ctx.closeSheet();
+                  ctx.showPerson({ personId });
+                }),
+              ),
+            ),
           ),
           ...(runningMate ? [ctx.ticketSection(filing, runningMate)] : []),
         ],
@@ -487,6 +525,55 @@ export async function campaignParts(ctx) {
                   ...team.volunteers.map((p) =>
                     ctx.row(p.name, labelsC.volunteer),
                   ),
+                ),
+              ]
+            : []),
+          // The log: each day's acts and what they did, from the campaign's records.
+          ...(log?.length
+            ? [
+                stripSection(
+                  5,
+                  ctx.controls.campaignLog.title,
+                  pager({
+                    items: log.map((entry) => ({
+                      label: dateWords(entry.date),
+                      value: [
+                        ctx.controls.campaignLog.acts[entry.act] ?? "",
+                        (entry.yes === undefined
+                          ? ctx.controls.campaignLog.reached
+                          : ctx.controls.campaignLog.asked
+                        ).replace("{n}", entry.reached),
+                        entry.yes === undefined
+                          ? ""
+                          : ctx.controls.campaignLog.yes.replace(
+                              "{n}",
+                              entry.yes,
+                            ),
+                        entry.warmer
+                          ? ctx.controls.campaignLog.warmer.replace(
+                              "{n}",
+                              entry.warmer,
+                            )
+                          : "",
+                        entry.cooler
+                          ? ctx.controls.campaignLog.cooler.replace(
+                              "{n}",
+                              entry.cooler,
+                            )
+                          : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" \u00b7 "),
+                    })),
+                    render: (entry) => dotRows([entry]),
+                    rows: 5,
+                    columns: 1,
+                    rowHeight: 32,
+                    gap: 4,
+                    growRows: true,
+                    wholeRows: true,
+                    className: "campaign-log",
+                  }),
                 ),
               ]
             : []),

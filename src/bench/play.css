@@ -121,6 +121,34 @@
   --brass-lo: #806337;
   --key: linear-gradient(#34343a, #1d1d20);
   --key-hover: linear-gradient(#3e3e44, #26262a);
+  /* The rail's round buttons, from the approved mock's .rbtn. */
+  --rail-size: 44px;
+  --rail-icon: 23px;
+  --rail-ink: #dcc48c;
+  --rail-ink-hover: #f6dfae;
+  --rail-ink-on: #fff3d6;
+  --rail-glass: radial-gradient(
+    circle at 50% 32%,
+    rgba(64, 60, 53, 0.96),
+    rgba(20, 19, 17, 0.96)
+  );
+  --rail-glass-on: radial-gradient(circle at 50% 32%, #8f7442, #4a3b22);
+  --rail-rest-shadow:
+    inset 0 1px 1px rgba(255, 236, 190, 0.36),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.6), 0 2px 7px rgba(0, 0, 0, 0.6);
+  --rail-hover-shadow:
+    inset 0 1px 1px rgba(255, 236, 190, 0.5),
+    0 0 18px 3px rgba(232, 196, 120, 0.36),
+    inset 0 0 14px rgba(232, 196, 120, 0.18), 0 2px 7px rgba(0, 0, 0, 0.6);
+  --rail-on-shadow:
+    inset 0 1px 0 rgba(255, 236, 190, 0.35), 0 0 16px rgba(232, 196, 120, 0.38);
+  --rail-dot: #f0c96a;
+  --rail-dot-size: 9px;
+  --rail-dot-glow:
+    0 0 0 2px rgba(20, 19, 17, 0.94), 0 0 8px rgba(240, 201, 106, 0.85);
+  --rail-tip-ink: #f6efe0;
+  --rail-tip-glass: rgba(18, 17, 15, 0.95);
+  --rail-tip-glow: 0 0 14px rgba(232, 196, 120, 0.24);
   --raised: linear-gradient(#4a4a50, #2a2a2e);
   --lying: #ffc9bd;
   /* The shared signal colors: the one place a menu reads them (color-blind mode swaps them). */
@@ -856,33 +884,39 @@ select:focus-visible {
   border-color: transparent;
   box-shadow: none;
 }
-/* Icons: gold line icons on round glass keys, a column over the player card. */
+/* The rail's round buttons (the approved mock's .rbtn, Nov 7): dark glass with soft light, a
+   gold line icon, no hairline ring. Hover is a warm halo, the open one a lit brass fill. */
 .ring {
   position: relative;
-  width: 52px;
-  height: 52px;
+  width: var(--rail-size);
+  height: var(--rail-size);
   display: grid;
   place-items: center;
-  background:
-    url("/ui/kit13/button-grain.svg") 0 0 / 96px 64px,
-    var(--key);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0;
+  color: var(--rail-ink);
+  background: var(--rail-glass);
+  border: 0;
   border-radius: 50%;
-  box-shadow:
-    0 2px 0 rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  box-shadow: var(--rail-rest-shadow);
 }
 .ring svg {
-  width: 28px;
-  height: 28px;
+  width: var(--rail-icon);
+  height: var(--rail-icon);
   fill: none;
-  stroke: var(--gold);
-  stroke-width: 1.6;
+  stroke: currentColor;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 /* Under a resting pointer on load nothing lights (play.mjs, the dock's settle). */
-#dock.settling .ring:hover,
+#dock.settling .ring:hover {
+  color: var(--rail-ink);
+  box-shadow: var(--rail-rest-shadow);
+}
+#dock.settling .ring.active:hover {
+  color: var(--rail-ink-on);
+  box-shadow: var(--rail-on-shadow);
+}
 #dock.settling .action:hover:not(:disabled) {
   background:
     url("/ui/kit13/button-grain.svg") 0 0 / 96px 64px,
@@ -898,17 +932,18 @@ select:focus-visible {
 .ring.unread::after {
   content: "";
   position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 11px;
-  height: 11px;
+  top: 3px;
+  right: 3px;
+  width: var(--rail-dot-size);
+  height: var(--rail-dot-size);
   border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 2px var(--iron);
+  background: var(--rail-dot);
+  box-shadow: var(--rail-dot-glow);
 }
 .ring.active {
-  background: var(--raised);
-  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--rail-ink-on);
+  background: var(--rail-glass-on);
+  box-shadow: var(--rail-on-shadow);
 }
 /* Thin light close X and return arrow. */
 .glyph {
@@ -1065,11 +1100,12 @@ select:focus-visible {
     0 0 16px rgba(214, 88, 64, 0.35);
 }
 .ring:hover {
-  background:
-    var(--halo-frame),
-    url("/ui/kit13/button-grain.svg") 0 0 / 96px 64px,
-    var(--key-hover);
-  box-shadow: var(--halo-glow);
+  color: var(--rail-ink-hover);
+  box-shadow: var(--rail-hover-shadow);
+}
+.ring.active:hover {
+  color: var(--rail-ink-on);
+  box-shadow: var(--rail-on-shadow);
 }
 .lie-scales:hover:not(:disabled) svg {
   filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7));
@@ -2229,7 +2265,8 @@ body:not(.dev) .dev-only {
 #game.sheet-open #talk,
 #game.sheet-open #person,
 #game.sheet-open #journal-note,
-#game.sheet-open #news-surface {
+#game.sheet-open #news-surface,
+#game.sheet-open #filing-note {
   visibility: hidden;
 }
 
@@ -2386,9 +2423,6 @@ body:not(.dev) .dev-only {
   font-size: var(--t-h1);
 }
 .calendar-day-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
   min-height: 96px;
 }
 .calendar-day-list .calendar-entry {
@@ -2546,7 +2580,8 @@ body:not(.dev) .dev-only {
   flex-direction: column;
   gap: 12px;
 }
-#game.person-open #news-surface {
+#game.person-open #news-surface,
+#game.person-open #filing-note {
   visibility: hidden;
 }
 @media (max-width: 700px) {
@@ -2604,7 +2639,8 @@ body:not(.dev) .dev-only {
 #game.cinema #journal-note {
   display: none;
 }
-#news-surface {
+#news-surface,
+#filing-note {
   top: var(--gutter);
   right: var(--gutter);
   z-index: 4;
@@ -2612,7 +2648,13 @@ body:not(.dev) .dev-only {
   max-width: 340px;
   padding: 12px 12px 12px 16px;
 }
-#news-surface-open {
+/* The filing note takes the other top corner. */
+#filing-note {
+  right: auto;
+  left: var(--gutter);
+}
+#news-surface-open,
+#filing-note-open {
   display: grid;
   gap: 4px;
   text-align: left;
@@ -3286,7 +3328,8 @@ details.entry[open] {
   object-fit: cover;
   margin: 0 30px 20px 0;
 }
-#game.sheet-open #news-surface {
+#game.sheet-open #news-surface,
+#game.sheet-open #filing-note {
   visibility: hidden;
 }
 @media (max-width: 1100px) {
@@ -4496,6 +4539,16 @@ details.entry[open] {
   font: var(--t-ui) var(--ui);
   color: var(--cream);
 }
+/* People of interest: small, under the place's hours (owner, Dec 1: "it should be small"). */
+.strip-screen .travel-people .sechead {
+  font-size: var(--t-label);
+}
+.travel-people .secbody {
+  padding: 4px 14px 2px;
+}
+.strip-screen .travel-people .hispeople {
+  font: 400 var(--t-ui)/1.4 var(--ui);
+}
 #sheet-body .travel-go {
   white-space: normal;
   text-align: left;
@@ -5346,23 +5399,25 @@ select.release-pick {
   pointer-events: none;
 }
 
-/* The rail's names (owner, Nov 8): a ring's name lights beside it after a quarter second of
-   hover or focus, in the menu look, and a dot marks what is unread. */
+/* The rail's names (owner, Nov 8): a button's name lights beside it after a quarter second of
+   hover or focus, on the mock's dark plate with its fading frame, and a dot marks what is unread. */
 .ring[data-name]::before {
   content: attr(data-name);
   position: absolute;
   left: calc(100% + 10px);
   top: 50%;
   transform: translateY(-50%);
-  padding: 5px 12px;
+  padding: 6px 12px;
   white-space: nowrap;
-  font: 600 var(--t-label) var(--ui);
-  color: var(--cream);
-  background: linear-gradient(rgba(34, 32, 29, 0.97), rgba(20, 19, 17, 0.97));
+  font: 500 var(--t-label) var(--ui);
+  color: var(--rail-tip-ink);
+  background:
+    var(--halo-line-x) top / 100% 1px no-repeat,
+    var(--halo-line-x) bottom / 100% 1px no-repeat,
+    var(--rail-tip-glass);
   border-radius: var(--radius-3);
-  box-shadow:
-    0 0 0 1px rgba(226, 191, 110, 0.18),
-    0 4px 12px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--rail-tip-glow);
+  text-shadow: none;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.14s ease 0s;

@@ -17,7 +17,11 @@ The owner, Dec 1: "So currently on that account, the 5-hour limit resets at 10:2
 - **When one fires,** first add one more wake 5 hours after the last one set, so five always wait. The chain runs 11:22 p.m. Dec 2, then 4:22 a.m., 9:22 a.m., 2:22 p.m., 7:22 p.m. and on, 5 hours apart. Then pick up your goal where you stopped, read #10703 since your last read, and post that you're back. If one fires while you're still limited and can't act, the next one is already waiting.
 - **After any restart,** check CronList. If fewer than five wakes wait, add the next times in the chain.
 - **The wake is only for coming back after the limit.** Never stop working to wait for it. A wake that fires while you're working just sets the next one, and you keep going.
-- The Ultra sessions have no wake: they have no session limit.
+- **The Ultra sessions get a wake too** (CTO, Dec 1, 11 p.m., after Congress and Reader ended their turns to wait and sat idle; the owner: "DO NOT LOSE TRACK OF THE ULTRA ACCOUNT. IT NEEDS TO WORK TO COMPLETION. ALL OF THEM").
+  - Set one recurring CronCreate at minutes 7 and 37 of every hour, with the prompt: `WAKE: read docs/coordination/wave-dec1/check-in.md, "The wake", and do it.`
+  - **When it fires:** read #10703 since your last read, act on any line for you, and carry on down your **Queue to completion** in `assignments.md`.
+  - If the queue is done and nothing of yours is open, post "<name>: complete" once and keep the wake for new lines.
+  - Never end a turn waiting on a CTO? answer: start the work of the answer you expect.
 
 ## Start (once)
 
