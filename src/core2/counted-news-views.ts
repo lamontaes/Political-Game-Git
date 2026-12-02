@@ -1,5 +1,4 @@
 /** Actual policy-story delivery uses the views engine on weighted adults. */
-import { ageOnDate, dateAtAge, makeIsoDate } from "./kernel/dates";
 import { registerDerivedCache } from "./snapshot";
 import { residentsRuntime } from "./residents-reads";
 import {
@@ -23,6 +22,30 @@ export interface CountedNewsGroup {
   readonly traits: PersonState["traits"];
   readonly audienceCount: number;
   readonly audienceByAge: ReadonlyMap<number, number>;
+}
+
+const isLeapYear = (year: number) =>
+  (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+
+/**
+ * Whole years between a birth date and a date, both valid dates written
+ * YYYY-MM-DD: `ageOnDate` read from the text, so a group of thousands of
+ * members is not validated date by date (a leap-day birthday turns a year older
+ * on Feb 28 in a year with no Feb 29).
+ */
+export function ageOnText(birth: string, date: string): number {
+  const year = Number(date.slice(0, 4));
+  let birthday = birth.slice(5);
+  if (birthday === "02-29" && !isLeapYear(year)) birthday = "02-28";
+  return year - Number(birth.slice(0, 4)) - (date.slice(5) < birthday ? 1 : 0);
+}
+
+/** The day a valid birth date turns `years` old: `dateAtAge` read from the text (Feb 29 falls on Feb 28 in a year with no Feb 29). */
+export function birthdayAtText(birth: string, years: number): string {
+  const year = Number(birth.slice(0, 4)) + years;
+  let monthDay = birth.slice(5);
+  if (monthDay === "02-29" && !isLeapYear(year)) monthDay = "02-28";
+  return `${String(year).padStart(4, "0")}-${monthDay}`;
 }
 
 const groupsCache = new WeakMap<
@@ -87,8 +110,8 @@ export function countedNewsGroups(api: CoreAPI): readonly CountedNewsGroup[] {
       const audienceByAge = new Map<number, number>();
       let next: string | undefined;
       for (const row of cached.rows) {
-        const age = ageOnDate(row.b, api.state.date);
-        const birthday = dateAtAge(makeIsoDate(row.b), Math.max(0, age + 1));
+        const age = ageOnText(row.b, api.state.date);
+        const birthday = birthdayAtText(row.b, Math.max(0, age + 1));
         if (!next || birthday < next) next = birthday;
         if (age < adult) continue;
         audienceByAge.set(age, (audienceByAge.get(age) ?? 0) + row.w);
@@ -117,27 +140,22 @@ export function countedNewsGroups(api: CoreAPI): readonly CountedNewsGroup[] {
     const traits: Record<string, number> = {};
     const byAge = new Map<number, number>();
     const audienceByAge = new Map<number, number>();
+    const votingAge = api.parameter("votingAge");
     for (const hix of group.households) {
       const h = store.households[hix]!;
       const weight = store.weightOf(h);
       for (const m of store.countedMembers(h)) {
         const voter = store.factsOf(m);
-        const age = ageOnDate(voter.birthDate, api.state.date);
-        const birthday = dateAtAge(
-          makeIsoDate(voter.birthDate),
-          Math.max(0, age + 1),
-        );
+        const age = ageOnText(voter.birthDate, api.state.date);
+        const birthday = birthdayAtText(voter.birthDate, Math.max(0, age + 1));
         if (!expires || birthday < expires) expires = birthday;
         rows.push({
           b: voter.birthDate,
           w: weight,
           counted: !api.state.people.has(voter.id),
         });
-        if (age < api.parameter("votingAge")) {
-          const turns = dateAtAge(
-            makeIsoDate(voter.birthDate),
-            api.parameter("votingAge"),
-          );
+        if (age < votingAge) {
+          const turns = birthdayAtText(voter.birthDate, votingAge);
           if (!adultAt || turns < adultAt) adultAt = turns;
           continue;
         }
