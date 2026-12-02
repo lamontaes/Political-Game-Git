@@ -12477,44 +12477,6 @@
       "after": ["stand", "stand-reason", "acknowledge", "pledge"]
     },
     {
-      "key": "outline-call.report.state-o-pay-in-is-up-this-year-and-the-people-who-earned-it-deserve-to-hear-it",
-      "move": "report",
-      "kind": "spoken",
-      "text": "Pay in {realm-name} is up this year, and the people who earned it deserve to hear it from me.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["realm-name", "pay-better"]
-        }
-      ],
-      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-humble"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["sots-opens-with-a-claim-about-the-state"]
-    },
-    {
-      "key": "outline-call.report.state-o-paychecks-in-look-better-than-they-did-a-year-ago-and-i-want-that-to-l",
-      "move": "report",
-      "kind": "spoken",
-      "text": "Paychecks in {realm-name} look better than they did a year ago, and I want that to last.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["realm-name", "pay-better"]
-        }
-      ],
-      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["sots-opens-with-a-claim-about-the-state"]
-    },
-    {
       "key": "outline-call.report.state-o-pay-in-slipped-this-year-and-i-d-be-lying-to-say-otherwise",
       "move": "report",
       "kind": "spoken",
@@ -12720,47 +12682,6 @@
       "elements": ["sots-opens-with-a-claim-about-the-state"]
     },
     {
-      "key": "outline-call.report.state-o-pay-has-been-rising-across-for-and-families-are-putting-that-money-to-",
-      "move": "report",
-      "kind": "spoken",
-      "text": "Pay has been rising across {nation} for {run-span}, and families are putting that money to work.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["nation", "run-good", "run-pay-ahead", "run-span"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-friendly",
-        "personality-v1:facet-tender-hearted"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
-      "key": "outline-call.report.state-o-more-americans-have-a-job-after-of-hiring-and-each-one-is-a-family-doi",
-      "move": "report",
-      "kind": "spoken",
-      "text": "More Americans have a job after {run-span} of hiring, and each one is a family doing better.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["run-good", "run-jobs-gained", "run-span"]
-        }
-      ],
-      "lean": ["personality-v1:facet-analytical", "personality-v1:facet-proud"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
       "key": "outline-call.report.state-o-families-across-have-gone-through-of-losing-work-and-nothing-i-say-ton",
       "move": "report",
       "kind": "spoken",
@@ -12801,50 +12722,6 @@
         }
       ],
       "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
-      "key": "outline-call.report.state-o-has-spent-the-year-recovering-from-the-and-no-one-in-this-room-should-",
-      "move": "report",
-      "kind": "spoken",
-      "text": "{nation} has spent the year recovering from the {the-disaster}, and no one in this room should say it's over.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["nation", "the-disaster"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-comforting"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
-      "key": "outline-call.report.state-o-tonight-is-still-counting-what-the-took-and-i-came-to-say-we-aren-t-do",
-      "move": "report",
-      "kind": "spoken",
-      "text": "Tonight {nation} is still counting what the {the-disaster} took, and I came to say we aren't done counting.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["nation", "the-disaster"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-tender-hearted",
-        "personality-v1:facet-calm"
-      ],
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
