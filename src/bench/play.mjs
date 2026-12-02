@@ -6480,7 +6480,8 @@ $("cr-random").addEventListener("click", async () => {
     `/api/creator/character?${new URLSearchParams({ seed: setup.seed, draw })}`,
   );
   // A newer press has gone out since: its draw is the one that lands.
-  if (draw !== setup.nameDraws) return;
+  const stale = () => draw !== setup.nameDraws;
+  if (stale()) return;
   const gender = keepGender ? setup.gender : who.gender;
   if (!setup.locks.has("town")) {
     setup.state = who.place.state;
@@ -6495,6 +6496,7 @@ $("cr-random").addEventListener("click", async () => {
         : await api(
             `/api/creator/name?${new URLSearchParams({ seed: setup.seed, draw, gender })}`,
           );
+    if (stale()) return;
     $("cr-given").value = name.givenName;
     $("cr-family").value = name.familyName;
     nameFigure();
@@ -6505,6 +6507,7 @@ $("cr-random").addEventListener("click", async () => {
     gender === who.gender
       ? who.look
       : await api(`/api/creator/appearance?${lookQuery({})}`);
+  if (stale()) return;
   // The locked rows go back on the drawn look, each by the pick that was on it.
   for (const row of lockedLook) {
     const pick = row.options?.find((option) => option.chosen)?.id;
@@ -6517,6 +6520,7 @@ $("cr-random").addEventListener("click", async () => {
       `/api/creator/appearance?${lookQuery({ recipe: JSON.stringify(look.recipe), row: row.id, pick })}`,
     );
   }
+  if (stale()) return;
   setup.previous = [];
   setup.initial = look.recipe;
   showLook(look);
