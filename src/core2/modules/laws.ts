@@ -16,6 +16,7 @@ import { historyOf } from "../past";
 import type { HistoryRow, HistorySource } from "../past-module";
 import { PAST_LAW_ENACTED, SESSION_FACT } from "../past-reads";
 import { coreAPI, registerModule } from "../state";
+import { registerDerivedCache } from "../snapshot";
 import type { CoreAPI, CoreState, Source } from "../types";
 import type { ModuleCalendarWork } from "../module-calendar";
 import type { ModuleRow } from "../module-data";
@@ -555,7 +556,36 @@ export function enactmentOf(
       session: null,
     };
   }
-  // A day-one law's history, from the one history reader by its law id.
+  // A day-one law's history, from the one history reader by its law id. Once
+  // play has started the world's past is written and cannot change, so the
+  // answer is kept per law (a floor asks it again for every member).
+  const played = api.state.date >= api.state.startedAt;
+  const kept = played ? pastEnactments.get(api.state) : undefined;
+  if (kept?.has(row.id)) return kept.get(row.id)!;
+  const found = pastEnactmentOf(api, row);
+  if (played) {
+    const held = kept ?? new Map();
+    held.set(row.id, found);
+    pastEnactments.set(api.state, held);
+  }
+  return found;
+}
+
+const pastEnactments = new WeakMap<
+  object,
+  Map<string, ReturnType<typeof pastEnactmentOf>>
+>();
+registerDerivedCache(pastEnactments);
+
+function pastEnactmentOf(
+  api: CoreAPI,
+  row: LawRowInput,
+): {
+  passedOn: string;
+  margin: number;
+  body: string | null;
+  session: Readonly<Record<string, string>> | null;
+} | null {
   const [history] = historyOf(
     api.state as CoreState,
     { nation: true },
