@@ -468,7 +468,6 @@
   },
   "polling": {
     "leaveBlank": "Leave blank",
-    "leaveRestBlank": "Leave the rest blank",
     "leave": "Leave",
     "forRace": "For {title}",
     "voteFor": "Vote for {n}",

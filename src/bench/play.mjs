@@ -1666,7 +1666,6 @@ function atThePolls(scene) {
           labels: {
             ...labels,
             blank: controls.polling?.leaveBlank,
-            blankRest: controls.polling?.leaveRestBlank,
           },
           onMark: async (contestId, candidateId) => {
             // The visit may already be over (voted, or the polls closed): the ballot closes

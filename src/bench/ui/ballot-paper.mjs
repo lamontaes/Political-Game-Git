@@ -101,12 +101,7 @@ export function ballotPaper({ contests, labels, onMark, know, onLeave }) {
           contest.candidates.flatMap(known),
         ),
       ),
-      choice(
-        contest.marked?.candidateIds.length && !contest.marked.done
-          ? labels.blankRest
-          : labels.blank,
-        null,
-      ),
+      choice(labels.blank, null),
     );
   }
   const leave = makeButton({ className: "action", textContent: labels.leave });

@@ -134,7 +134,7 @@ function pollingContest(
   api: CoreAPI,
   seats: readonly ContestRow[],
 ): PollingContest {
-  const contest = seats[0]!;
+  const [contest] = seats as [ContestRow, ...ContestRow[]];
   // At large the seats up together are one race with one field (`atLargeGroup`); a candidate
   // filed in several seats is listed once.
   const filings = [
@@ -273,7 +273,8 @@ export function markBallot(
   const api = coreAPI(core);
   const marked: Record<string, string | null> = { ...visit.record.marked };
   const open = contest.seatIds.filter((id) => !(id in marked));
-  if (!open.length) throw new Error("That race is already marked.");
+  const [nextSeat] = open;
+  if (nextSeat === undefined) throw new Error("That race is already marked.");
   if (candidateId === null) {
     // Leave blank: every seat of the race still open stays blank, and the race is done.
     for (const id of open) {
@@ -284,8 +285,8 @@ export function markBallot(
     // A mark takes the race's next open seat; one candidate takes one of the places.
     if (contest.seatIds.some((id) => marked[id] === candidateId))
       throw new Error("That candidate is already marked in this race.");
-    castBallot(api, visit.record.personId, open[0]!, candidateId);
-    marked[open[0]!] = candidateId;
+    castBallot(api, visit.record.personId, nextSeat, candidateId);
+    marked[nextSeat] = candidateId;
   }
   const record: PollingVisitRecord = {
     ...visit.record,
