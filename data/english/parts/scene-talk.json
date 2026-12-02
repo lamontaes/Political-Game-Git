@@ -101768,10 +101768,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-a-long-list-of-tests",
+      "key": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-making-me-prove-myself-every-day",
       "move": "continue-condition",
       "kind": "spoken",
-      "text": "After {away}, I need you to trust me again without a long list of tests.",
+      "text": "After {away}, I need you to trust me again without making me prove myself every day.",
       "uses": [
         {
           "subject": "scene",
@@ -102068,10 +102068,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-i-trust-you-this-room-is-yours-and-there-s-no-list-of-tests",
+      "key": "scene-talk.reply-agree.homecoming-i-trust-you-this-room-is-yours-and-you-don-t-have-to-prove-anything",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I trust you. This room is yours, and there's no list of tests.",
+      "text": "I trust you. This room is yours, and you don't have to prove anything.",
       "uses": [
         {
           "subject": "scene",
@@ -102080,7 +102080,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-a-long-list-of-tests",
+          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-making-me-prove-myself-every-day",
           "beat": "condition"
         }
       ],
@@ -102184,7 +102184,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-a-long-list-of-tests",
+          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-making-me-prove-myself-every-day",
           "beat": "condition"
         },
         {
@@ -102288,7 +102288,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-a-long-list-of-tests",
+          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-making-me-prove-myself-every-day",
           "beat": "condition"
         }
       ],
@@ -102452,7 +102452,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-a-long-list-of-tests",
+          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-making-me-prove-myself-every-day",
           "beat": "condition"
         },
         {
@@ -102962,70 +102962,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "worry",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-comfort.homecoming-there-have-been-questions-about-you-and-that-means-something",
-      "move": "reply-comfort",
-      "kind": "spoken",
-      "text": "There have been questions about you, and that means something.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-keep-thinking-about-how-child-will-look-at-me-i-don-t-know-what-i-ll-see",
-          "beat": "worry",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-keep-wondering-how-child-will-take-this-i-don-t-know-what-to-expect",
-          "beat": "worry",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-m-not-sure-how-to-start-with-child-after-away-i-m-scared-i-ll-say-it-wrong",
-          "beat": "worry",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-m-afraid-child-has-stopped-waiting-for-me-to-come-back",
-          "beat": "worry",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "comfort",
         "key": "arrival"
       },
       "elements": [
@@ -104710,66 +104646,6 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.homecoming-i-thought-about-this-room-too-more-than-i-said-out",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "I thought about this room too, more than I said, out.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-story.homecoming-away-was-long-i-thought-about-this-room-more-than-i-d-ever-say-out-loud",
-          "beat": "story"
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-tell.homecoming-i-never-got-that-board-fixed-i-think-i-was-waiting-for-you-to-find-it-again",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "I never got that board fixed. I think I was waiting for you to find it again.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-story.homecoming-the-first-night-in-place-i-stood-in-the-hall-and-couldn-t-remember-which-board-c",
-          "beat": "story"
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.reply-tell.homecoming-i-d-have-kept-the-radio-off-too-it-s-a-long-drive-with-that-on-your-mind",
       "move": "reply-tell",
       "kind": "spoken",
@@ -104971,36 +104847,6 @@
         }
       ],
       "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-answer.homecoming-the-first-one-and-then-the-long-middle-the-middle-was-the-worst-with-everything",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "The first one, and then the long middle. The middle was the worst, with everything so far away.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.reply-ask.homecoming-which-night-was-worst-in-the-stretch-before-you-got-back",
-          "beat": "story"
-        }
-      ],
-      "bearing": "hurt",
       "origin": "authored",
       "author": "Story Home",
       "date": "2026-12-02",
@@ -105303,16 +105149,6 @@
           "key": "arrival",
           "after": "scene-talk.follow-answer.homecoming-the-first-one-and-then-the-long-middle-of-those-away-the-middle-was-the-worst",
           "beat": "story"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.follow-answer.homecoming-the-first-one-and-then-the-long-middle-the-middle-was-the-worst-with-everything",
-          "beat": "story"
         }
       ],
       "bearing": "warm",
@@ -105575,7 +105411,7 @@
       "key": "scene-talk.continue-suggest.homecoming-you-took-my-suggestion-last-time-and-i-haven-t-forgotten-it-here-s-one-for-child",
       "move": "continue-suggest",
       "kind": "spoken",
-      "text": "You took my suggestion last time, and I haven't forgotten it. Here's one for {child}: a day at a time.",
+      "text": "You took my suggestion last time, and I haven't forgotten it. Here's one for {child}: take it one day at a time.",
       "uses": [
         {
           "subject": "scene",
@@ -105932,36 +105768,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "ask",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-tell.homecoming-i-thought-the-same-about-you-in-the-other-direction-i-m-glad-we-both-came",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "I thought the same about you, in the other direction. I'm glad we both came.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-story.homecoming-you-re-family-so-i-ll-tell-you-the-part-i-told-nobody-in-all-those-away-i-wasn-t",
-          "beat": "story"
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
         "key": "arrival"
       },
       "elements": [
