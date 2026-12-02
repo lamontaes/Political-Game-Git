@@ -103383,7 +103383,7 @@
       "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-keep-the-line-open-on",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. I'll keep the line open on {bill}.",
+      "text": "Thank you for telling me. I'll stay in touch on {bill}.",
       "uses": [
         {
           "subject": "scene",
