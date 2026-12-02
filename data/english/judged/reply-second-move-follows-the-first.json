@@ -2,7 +2,7 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7408,
+  "judged": 7515,
   "no": {
     "0d240j5aggs": {
       "keys": [
@@ -46,6 +46,13 @@
       ],
       "why": "The reply says there is nothing to wait for and to dial, but the line before warned that calling forfeits the recount, so it answers nothing raised."
     },
+    "0yh6hmwtow8": {
+      "keys": [
+        "scene-talk.state-request.thank-you-for-letting-me-help-last-time-i-m-back-for",
+        "scene-talk.reply-ask.why-now-name-what-made-you-want-in"
+      ],
+      "why": "the asker helped last time and is returning, so \"what made you want in?\" does not fit."
+    },
     "1524b77vnvj": {
       "keys": [
         "scene-talk.follow-answer.worse-than-our-poll-had-it-it-wasnt-close",
@@ -88,6 +95,13 @@
       ],
       "why": "The line before gives a vote detail and does not push a call, so Not yet answers nothing asked."
     },
+    "1ua0yan579s": {
+      "keys": [
+        "scene-talk.state-request.i-helped-you-before-i-d-like-to-help-again-with",
+        "scene-talk.reply-ask.why-now-name-what-made-you-want-in"
+      ],
+      "why": "the asker already helped before, so \"what made you want in?\" does not fit."
+    },
     "1yl45mnadg8": {
       "keys": [
         "scene-talk.state-ask.that-s-lead-votes-ahead-who-do-you-thank-first",
@@ -110,5 +124,5 @@
       "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
     }
   },
-  "yesHash": "13yegpgs2o8"
+  "yesHash": "0rgi5c56afr"
 }
