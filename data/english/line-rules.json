@@ -6301,7 +6301,7 @@
       "test": {
         "kind": "patterns",
         "patterns": [
-          "\\bturns? the television down, and the room goes quiet\\b"
+          "\\\\bturns? the television down, and the room goes quiet\\\\b"
         ]
       },
       "catches": [
@@ -6309,7 +6309,7 @@
       ],
       "spares": [
         "Dana turns the sound down on the screen at the back of the room.",
-        "The cheering from the other side of the room has stopped."
+        "The final numbers post on the screen."
       ]
     }
   ]
