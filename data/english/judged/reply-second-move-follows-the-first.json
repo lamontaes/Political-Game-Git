@@ -32,13 +32,6 @@
       ],
       "why": "The line before is about the poll timing and never raises calling or thanking workers."
     },
-    "0i9l0nzq02c": {
-      "keys": [
-        "scene-talk.follow-warn.careful-the-rest-of-the-room-for-office-is-listening-too",
-        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
-      ],
-      "why": "gloats, ignores the caution"
-    },
     "0jay4acx7gx": {
       "keys": [
         "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
@@ -137,12 +130,26 @@
       ],
       "why": "The reply does not answer who to thank first."
     },
+    "24lb17pv0pt": {
+      "keys": [
+        "scene-talk.follow-warn.careful-everyone-in-place-is-listening-too",
+        "scene-talk.reply-answer.i-want-to-thank-everyone-in-place-first-then-i-ll-think-about-what-s-next"
+      ],
+      "why": "Does not answer the warning to be careful; it changes the subject to thanks, and 'then I'll think about what's next' hangs off nothing that was said."
+    },
     "28vfr5i79qf": {
       "keys": [
         "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
         "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
       ],
       "why": "The line before only gives a vote detail and never raises calling, so refusing to call until thanking workers answers nothing."
+    },
+    "2a7jmfrmz1e": {
+      "keys": [
+        "scene-talk.follow-warn.careful-everyone-in-place-is-listening-too",
+        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
+      ],
+      "why": "Ignores the warning and brags; it also invents a history (nobody gave us a chance) and a 'we'. The second sentence does not follow from the first as an answer."
     },
     "2at1r5iqink": {
       "keys": [
@@ -159,5 +166,5 @@
       "why": "does not engage with asking for the first year"
     }
   },
-  "yesHash": "1yegnr6rhvs"
+  "yesHash": "1iemftadtee"
 }

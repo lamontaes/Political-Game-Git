@@ -101860,10 +101860,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.they-ll-remember-it-a-story-like-that-gets-told-for-years-and-office-will-be-in",
+      "key": "scene-talk.follow-accept.they-ll-remember-it-a-story-like-that-gets-told-for-years-and-the-race-for-offic",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "They'll remember it. A story like that gets told for years, and {office} will be in it.",
+      "text": "They'll remember it. A story like that gets told for years, and the race for {office} will be in it.",
       "uses": [
         {
           "subject": "scene",
@@ -102157,10 +102157,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-fair-to-both-sides-and-it-ll-sound-that-way-in-the-room-for-office",
+      "key": "scene-talk.follow-accept.that-s-fair-to-both-sides-and-it-ll-sound-that-way-to-everyone-in-the-room-and-t",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "That's fair to both sides, and it'll sound that way in the room for {office}.",
+      "text": "That's fair to both sides, and it'll sound that way to everyone in the room, and to {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -102170,7 +102170,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-tell.i-ll-tell-place-the-law-settled-it-and-that-both-of-us-have-people-who-deserve-a",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "calm",
@@ -102346,10 +102346,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-warn.careful-the-rest-of-the-room-for-office-is-listening-too",
+      "key": "scene-talk.follow-warn.careful-everyone-in-place-is-listening-too",
       "move": "follow-warn",
       "kind": "spoken",
-      "text": "Careful. The rest of the room for {office} is listening too.",
+      "text": "Careful. Everyone in {place} is listening too.",
       "uses": [
         {
           "subject": "scene",
@@ -102359,7 +102359,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-boast.best-place-knew-who-was-fighting-for-them-i-ll-say-that",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "guarded",
@@ -102805,10 +102805,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-tell.then-i-ll-say-your-names-and-thank-you-for-it-and-then-i-ll-thank-the-room-for-o",
+      "key": "scene-talk.reply-tell.then-i-ll-say-your-names-and-thank-you-for-it-and-then-i-ll-thank-the-room-and-p",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Then I'll say your names and thank you for it, and then I'll thank the room for {office}.",
+      "text": "Then I'll say your names and thank you for it, and then I'll thank the room and {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -102818,7 +102818,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.follow-answer.say-them-we-d-rather-hear-it-in-front-of-the-room-than-in-the-car-afterward-and",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
@@ -102886,10 +102886,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-the-right-order-and-it-ll-mean-something-at-home-when-office-is-over",
+      "key": "scene-talk.follow-accept.that-s-the-right-order-and-it-ll-mean-something-at-home-when-the-race-for-office",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "That's the right order, and it'll mean something at home when {office} is over.",
+      "text": "That's the right order, and it'll mean something at home when the race for {office} is over.",
       "uses": [
         {
           "subject": "scene",
@@ -102898,7 +102898,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-tell.then-i-ll-say-your-names-and-thank-you-for-it-and-then-i-ll-thank-the-room-for-o",
+          "after": "scene-talk.reply-tell.then-i-ll-say-your-names-and-thank-you-for-it-and-then-i-ll-thank-the-room-and-p",
           "requiresFacts": ["office"]
         }
       ],
@@ -102967,10 +102967,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-apologize.you-re-right-i-ll-leave-the-doubters-out-and-thank-the-room-for-office",
+      "key": "scene-talk.reply-apologize.you-re-right-i-ll-leave-the-doubters-out-and-thank-the-room-and-place",
       "move": "reply-apologize",
       "kind": "spoken",
-      "text": "You're right. I'll leave the doubters out and thank the room for {office}.",
+      "text": "You're right. I'll leave the doubters out and thank the room and {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -102980,7 +102980,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.follow-warn.don-t-make-the-speech-about-who-doubted-you-the-room-is-made-of-the-people-who-v",
-          "requiresFacts": ["place", "office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "contrite",
