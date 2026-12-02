@@ -40,6 +40,6 @@ Their reaction to something a body did, with their stake. The player's four repl
 
 ## Needs from the Story lead
 
-- **A beat after the answer.** After a thanked or accepted answer the scene closes (`terminalFollow`). A "not yet" should reach a condition, and a yes should reach an ask. That is the lead's `continue` path. Until it lands, closers are statements, never questions (nothing can be said after them).
+- **A beat after the answer.** The home talk has no beat inside a topic: it moves on through the topic chain (`carryOn` in `src/director/conversation.ts`) and nothing can be said after a back line, so my closers are statements, never questions. The lead's beats (`story-lead/scene-beats`, `terminalFollow`) cover the scene kinds in `scene-talk.json` (homecoming, new-baby, care-visit, move-in-ask and the other home purposes). My beats for those come next, in the lead's format.
 - **The 10-word cap on `conversation.json`** (`maxWords`). A reason needs a clause; the slots carry the long part today. I am not raising it.
 - **Most specific wins.** The composer prefers a wording it has not said lately. The old short replies stay eligible, so appending reasoned lines raises their share but cannot make every reply carry a reason.
