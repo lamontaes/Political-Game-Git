@@ -2313,10 +2313,12 @@ function trailView(part) {
   $("sheet-body").replaceChildren(...part.trail);
   $("sheet-body").classList.add("place-view");
 }
-/** Back to the trail after an act that stays on the screen (a poll, an ad, a speech's next step). */
-async function reopenTrail(filingId) {
+/** Back to the trail after an act that stays on the screen (a poll, an ad, a speech's next step), on the act's own card (`title`). */
+async function reopenTrail(filingId, title) {
   await openSheet("travel");
-  const part = (await campaignParts()).find((p) => p.filing.id === filingId);
+  const part = (await campaignParts({ filingId, title })).find(
+    (p) => p.filing.id === filingId,
+  );
   if (part) trailView(part);
 }
 
@@ -2575,6 +2577,11 @@ function closePerson() {
 async function personCardNode(...args) {
   return personCardNodeIn(screenContext, ...args);
 }
+/**
+ * A member card's height in pixels (`#sheet-body .member-card` in play.css): the row a pager of
+ * member cards is cut to, so a card is never taller than its row and the box never scrolls.
+ */
+const MEMBER_CARD_ROW = 68;
 /** The person card's bust column, in pixels: --card-bust in play.css. */
 const PERSON_CARD_BUST = 440;
 /** A card's life story section, marked so the card can set it in its second column. */
@@ -4721,7 +4728,13 @@ const sheets = {
     // How many rows of cards fit under the room's picture in this window:
     // the panel never scrolls, so a short window pages sooner.
     const rowsFor = (taken, most) =>
-      Math.max(1, Math.min(most, Math.floor((viewHeight() - taken) / 72)));
+      Math.max(
+        1,
+        Math.min(
+          most,
+          Math.floor((viewHeight() - taken) / (MEMBER_CARD_ROW + 8)),
+        ),
+      );
     const comingWords = (item) =>
       item.kind === "meeting"
         ? labels.regularMeeting
@@ -4852,7 +4865,7 @@ const sheets = {
               render: (node) => node,
               rows: big ? rowsFor(700, 3) : rowsFor(620, 4),
               columns: 2,
-              rowHeight: 64,
+              rowHeight: MEMBER_CARD_ROW,
               gap: 8,
               className: "members-pager",
             }),
@@ -5251,12 +5264,13 @@ const sheets = {
                   Math.min(
                     5,
                     Math.floor(
-                      (viewHeight() - 420 - (facts ? PARTY_FACTS_PX : 0)) / 72,
+                      (viewHeight() - 420 - (facts ? PARTY_FACTS_PX : 0)) /
+                        (MEMBER_CARD_ROW + 8),
                     ),
                   ),
                 ),
                 columns: 2,
-                rowHeight: 64,
+                rowHeight: MEMBER_CARD_ROW,
                 gap: 8,
               })
             : prose(labels.noHolders ?? "", "record-empty"),

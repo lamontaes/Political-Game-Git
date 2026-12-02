@@ -4950,6 +4950,8 @@ export function reachablePeople(
     campaign.candidateId,
   ]) as unknown as ImpressionRow[])
     if (row.heardOf) ids.add(row.voterId);
+  // The people the candidate told they would run (`announceCandidacy`) know it, so they can be asked.
+  for (const id of filing.toldIds ?? []) ids.add(id);
   ids.delete(campaign.candidateId);
   // Someone standing in the same race campaigns for themselves
   // (`rivalFiling`), so no campaign's list reaches them, nor the people they
