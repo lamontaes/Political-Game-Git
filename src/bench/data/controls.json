@@ -694,22 +694,6 @@
     "federal": "Federal"
   },
   "travel": {
-    "why": "Why it's listed",
-    "reasons": {
-      "work": "You work here",
-      "family": "Someone in your family works here",
-      "study": "Someone in your home goes to school here",
-      "studySelf": "You go to school here",
-      "known": "Someone you know works here",
-      "action": "Something to do now",
-      "serve": "You serve in office",
-      "member": "Your party's office",
-      "seat": "Your office",
-      "ownMeeting": "Your board meets today",
-      "meeting": "Its board meets today",
-      "filing": "You can file to run for office here",
-      "large": "One of the town's biggest workplaces"
-    },
     "memberHere": "Your party's office",
     "filing": "Filing office",
     "go": "Go to",
@@ -723,7 +707,7 @@
     "groupFiling": "Where you file",
     "groupTrail": "Campaign",
     "openLabel": "Open",
-    "whoIsThere": "Who's there",
+    "peopleOfInterest": "People of interest",
     "whatICanDo": "What I can do there"
   },
   "time": {
@@ -1416,6 +1400,30 @@
     "front-advanced": "Advanced",
     "front-pick": "Play as",
     "cr-screen": "Start a life"
+  },
+  "campaignLog": {
+    "title": "Log",
+    "reached": "{n} reached",
+    "asked": "{n} asked",
+    "yes": "{n} said yes",
+    "warmer": "+{n}",
+    "cooler": "\u2212{n}",
+    "acts": {
+      "door": "Doors",
+      "volunteer-door": "Volunteers",
+      "speech": "Speech",
+      "interview": "Interview",
+      "town-hall": "Forum",
+      "debate": "Debate",
+      "ad": "Ad",
+      "attack-ad": "Attack",
+      "donation-ask": "Calls",
+      "constituent-case": "Casework",
+      "mail": "Mail",
+      "event": "Event",
+      "endorsement-ask": "Endorsements",
+      "poll": "Poll"
+    }
   },
   "campaignBoard": {
     "title": "Campaign",

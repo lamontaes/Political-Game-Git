@@ -74,7 +74,7 @@ export const townRoutes: readonly Route[] = [
         picture: there.backdrop.url,
         who: there.people
           .filter((person) => person.personId !== id)
-          .map((person) => person.name),
+          .map((person) => ({ personId: person.personId, name: person.name })),
       });
       return;
     },
