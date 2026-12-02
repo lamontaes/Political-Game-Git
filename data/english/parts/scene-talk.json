@@ -112274,6 +112274,2259 @@
         "key": "threat"
       },
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.continue-condition.gathering-ask-don-t-lead-with-the-old-argument-start-with-how-absent-is-and-let-the-rest-come",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Don't lead with the old argument. Start with how {absent} is, and let the rest come out when it wants to.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.gathering-ask-tell-absent-i-asked-you-to-and-that-nobody-is-keeping-score",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Tell {absent} I asked you to, and that nobody is keeping score.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.gathering-ask-i-ll-start-with-how-they-are-the-old-things-can-wait",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll start with how they are. The old things can wait.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.gathering-ask-don-t-lead-with-the-old-argument-start-with-how-absent-is-and-let-the-rest-come",
+          "beat": "condition",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.gathering-ask-i-ll-tell-them-you-asked-and-that-nobody-is-counting",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll tell them you asked, and that nobody is counting.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.gathering-ask-tell-absent-i-asked-you-to-and-that-nobody-is-keeping-score",
+          "beat": "condition",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.gathering-ask-i-ll-start-with-how-they-are-but-if-it-comes-up-i-won-t-dodge-it",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll start with how they are, but if it comes up I won't dodge it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.gathering-ask-don-t-lead-with-the-old-argument-start-with-how-absent-is-and-let-the-rest-come",
+          "beat": "condition",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.gathering-ask-what-should-i-say-if-they-ask-why-it-took-this-long",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What should I say if they ask why it took this long?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.gathering-ask-don-t-lead-with-the-old-argument-start-with-how-absent-is-and-let-the-rest-come",
+          "beat": "condition",
+          "requiresFacts": ["absent"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.gathering-ask-tell-absent-i-asked-you-to-and-that-nobody-is-keeping-score",
+          "beat": "condition",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.gathering-ask-i-can-t-promise-to-leave-the-old-things-alone-if-they-bring-them-up",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise to leave the old things alone if they bring them up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.gathering-ask-don-t-lead-with-the-old-argument-start-with-how-absent-is-and-let-the-rest-come",
+          "beat": "condition",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.gathering-ask-i-d-rather-not-say-you-asked-it-should-come-from-me-with-no-one-in-between",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not say you asked. It should come from me, with no one in between.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.gathering-ask-tell-absent-i-asked-you-to-and-that-nobody-is-keeping-score",
+          "beat": "condition",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.gathering-ask-thank-you-that-s-all-i-wanted-and-it-s-more-than-they-ve-had-in-a-while",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's all I wanted, and it's more than they've had in a while.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.gathering-ask-fair-don-t-dodge-it-if-they-raise-it-just-don-t-be-the-one-to-start",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair. Don't dodge it if they raise it. Just don't be the one to start.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.reply-bargain.gathering-ask-i-ll-start-with-how-they-are-but-if-it-comes-up-i-won-t-dodge-it",
+          "beat": "condition",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.gathering-ask-say-it-took-you-a-while-to-know-what-to-say-that-s-the-truth-and-they-ll-hear-it",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Say it took you a while to know what to say. That's the truth, and they'll hear it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.gathering-ask-what-should-i-say-if-they-ask-why-it-took-this-long",
+          "beat": "condition",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.gathering-ask-alright-you-know-them-better-than-i-do-go-as-you-think-best",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. You know them better than I do. Go as you think best.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "decline",
+          "beat": "condition",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.gathering-ask-please-try-they-need-one-person-who-doesn-t-bring-the-old-things-up-first",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Please try. They need one person who doesn't bring the old things up first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "decline",
+          "beat": "condition",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.gathering-ask-i-m-afraid-absent-won-t-pick-up-or-will-and-i-won-t-know-what-i-ve-done",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'm afraid {absent} won't pick up, or will, and I won't know what I've done.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "agree",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.gathering-ask-i-worry-absent-has-stopped-expecting-anyone-to-call",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I worry {absent} has stopped expecting anyone to call.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "agree",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.gathering-ask-people-who-ve-been-quiet-for-a-while-usually-pick-up-on-the-second-try-they-will",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "People who've been quiet for a while usually pick up on the second try. They will.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.gathering-ask-i-m-afraid-absent-won-t-pick-up-or-will-and-i-won-t-know-what-i-ve-done",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.gathering-ask-i-worry-absent-has-stopped-expecting-anyone-to-call",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.gathering-ask-if-they-don-t-pick-up-i-ll-try-again-next-week-and-the-week-after",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "If they don't pick up, I'll try again next week, and the week after.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.gathering-ask-i-m-afraid-absent-won-t-pick-up-or-will-and-i-won-t-know-what-i-ve-done",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.gathering-ask-i-worry-absent-has-stopped-expecting-anyone-to-call",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.gathering-ask-i-ve-been-afraid-of-that-call-too-it-s-why-i-kept-putting-it-off",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I've been afraid of that call too. It's why I kept putting it off.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.gathering-ask-i-m-afraid-absent-won-t-pick-up-or-will-and-i-won-t-know-what-i-ve-done",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.gathering-ask-i-worry-absent-has-stopped-expecting-anyone-to-call",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.gathering-ask-you-don-t-know-what-they-expect-you-haven-t-asked-in-a-long-time",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You don't know what they expect. You haven't asked in a long time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.gathering-ask-i-worry-absent-has-stopped-expecting-anyone-to-call",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.gathering-ask-you-didn-t-do-anything-they-ll-pick-up-or-they-won-t-and-either-way-it-s-a-start",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You didn't do anything. They'll pick up or they won't, and either way it's a start.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.gathering-ask-i-m-afraid-absent-won-t-pick-up-or-will-and-i-won-t-know-what-i-ve-done",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.gathering-ask-i-needed-to-hear-that-thank-you-i-ll-hold-on-to-it-until-they-answer",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I needed to hear that. Thank you. I'll hold on to it until they answer.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "comfort",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.gathering-ask-thank-you-that-s-more-than-i-d-have-asked-for",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's more than I'd have asked for.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "promise",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.gathering-ask-you-ll-really-keep-trying-even-if-it-goes-badly-the-first-time",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "You'll really keep trying? Even if it goes badly the first time?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "promise",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.gathering-ask-then-we-re-both-afraid-of-it-and-you-re-doing-it-anyway-that-counts",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we're both afraid of it, and you're doing it anyway. That counts.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "tell",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.gathering-ask-what-were-you-afraid-they-would-say",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What were you afraid they would say?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "tell",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.gathering-ask-i-haven-t-asked-because-i-didn-t-want-the-answer-that-s-different-from-not-knowi",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "I haven't asked because I didn't want the answer. That's different from not knowing them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "disagree",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.gathering-ask-maybe-write-first-a-call-puts-absent-on-the-spot-and-a-letter-lets-absent-answer",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe write first. A call puts {absent} on the spot, and a letter lets {absent} answer when it's ready.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "agree",
+          "beat": "suggest",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.gathering-ask-maybe-pick-a-time-so-absent-knows-to-expect-it-and-isn-t-caught-off-guard",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe pick a time, so {absent} knows to expect it and isn't caught off guard.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "agree",
+          "beat": "suggest",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.gathering-ask-a-letter-first-is-kinder-i-ll-write-it-this-week",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "A letter first is kinder. I'll write it this week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.gathering-ask-maybe-write-first-a-call-puts-absent-on-the-spot-and-a-letter-lets-absent-answer",
+          "beat": "suggest",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.gathering-ask-a-time-makes-sense-i-ll-ask-them-when-would-suit",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "A time makes sense. I'll ask them when would suit.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.gathering-ask-maybe-pick-a-time-so-absent-knows-to-expect-it-and-isn-t-caught-off-guard",
+          "beat": "suggest",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.gathering-ask-what-should-i-put-in-it-so-it-s-heard-right",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What should I put in it, so it's heard right?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.gathering-ask-maybe-write-first-a-call-puts-absent-on-the-spot-and-a-letter-lets-absent-answer",
+          "beat": "suggest",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.gathering-ask-a-letter-is-easy-to-ignore-i-d-rather-they-heard-my-voice",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "A letter is easy to ignore. I'd rather they heard my voice.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.gathering-ask-maybe-write-first-a-call-puts-absent-on-the-spot-and-a-letter-lets-absent-answer",
+          "beat": "suggest",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.gathering-ask-i-d-rather-not-set-a-time-if-i-plan-it-i-ll-talk-myself-out-of-it",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not set a time. If I plan it, I'll talk myself out of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.gathering-ask-maybe-pick-a-time-so-absent-knows-to-expect-it-and-isn-t-caught-off-guard",
+          "beat": "suggest",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.gathering-ask-good-thank-you-they-ll-notice-you-took-the-trouble",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. They'll notice you took the trouble.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "agree",
+          "beat": "suggest",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.gathering-ask-say-you-ve-been-thinking-of-them-nothing-more-is-needed-in-a-first-letter",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Say you've been thinking of them. Nothing more is needed in a first letter.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.gathering-ask-what-should-i-put-in-it-so-it-s-heard-right",
+          "beat": "suggest",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.gathering-ask-alright-your-voice-then-call-when-you-can-stand-to",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. Your voice, then. Call when you can stand to.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.gathering-ask-are-you-sure-a-call-can-go-wrong-in-a-minute-and-they-would-remember-it",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Are you sure? A call can go wrong in a minute and they would remember it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.gathering-ask-the-last-time-i-talked-to-absent-it-was-about-nothing-i-remember-thinking-we-had",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "The last time I talked to {absent}, it was about nothing. I remember thinking we had time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "agree",
+          "beat": "story",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.gathering-ask-i-kept-a-place-for-absent-at-every-table-for-a-year-then-i-stopped-and-that-was",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "I kept a place for {absent} at every table for a year. Then I stopped, and that was worse.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "agree",
+          "beat": "story",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.gathering-ask-about-nothing-what-was-it-about-that-last-time",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "About nothing? What was it about, that last time?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-story.gathering-ask-the-last-time-i-talked-to-absent-it-was-about-nothing-i-remember-thinking-we-had",
+          "beat": "story",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.gathering-ask-what-made-you-stop-keeping-the-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What made you stop keeping the place?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-story.gathering-ask-i-kept-a-place-for-absent-at-every-table-for-a-year-then-i-stopped-and-that-was",
+          "beat": "story",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.gathering-ask-i-think-about-the-last-time-i-saw-them-more-than-i-say",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I think about the last time I saw them more than I say.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-story.gathering-ask-the-last-time-i-talked-to-absent-it-was-about-nothing-i-remember-thinking-we-had",
+          "beat": "story",
+          "requiresFacts": ["absent"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-story.gathering-ask-i-kept-a-place-for-absent-at-every-table-for-a-year-then-i-stopped-and-that-was",
+          "beat": "story",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.gathering-ask-thank-you-for-telling-me-i-didn-t-know-it-weighed-on-you-like-that",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me. I didn't know it weighed on you like that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-story.gathering-ask-the-last-time-i-talked-to-absent-it-was-about-nothing-i-remember-thinking-we-had",
+          "beat": "story",
+          "requiresFacts": ["absent"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-story.gathering-ask-i-kept-a-place-for-absent-at-every-table-for-a-year-then-i-stopped-and-that-was",
+          "beat": "story",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.gathering-ask-the-weather-a-game-on-in-the-background-i-d-give-a-lot-to-have-that-conversation",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The weather, a game on in the background. I'd give a lot to have that conversation again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.gathering-ask-about-nothing-what-was-it-about-that-last-time",
+          "beat": "story",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.gathering-ask-it-started-to-feel-like-waiting-and-i-didn-t-want-them-to-feel-like-a-thing-i-wa",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It started to feel like waiting, and I didn't want them to feel like a thing I waited for.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.gathering-ask-what-made-you-stop-keeping-the-place",
+          "beat": "story",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.gathering-ask-do-you-what-do-you-think-about-when-you-think-of-them",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Do you? What do you think about, when you think of them?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "tell",
+          "beat": "story",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.gathering-ask-then-we-both-do-that-s-something-to-say-to-them-when-you-reach-out",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we both do. That's something to say to them when you reach out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "tell",
+          "beat": "story",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.gathering-ask-i-ll-tell-you-more-about-them-when-you-ve-reached-out-i-promise",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll tell you more about them when you've reached out. I promise.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "thank",
+          "beat": "story",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-reason.gathering-ask-i-asked-because-absent-asks-about-you-when-we-speak-and-i-never-know-what-to-say",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I asked because {absent} asks about you when we speak, and I never know what to say.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-reason.gathering-ask-i-asked-because-it-s-been-long-enough-that-absent-has-stopped-bringing-it-up",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I asked because it's been long enough that {absent} has stopped bringing it up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.gathering-ask-they-ask-about-me-what-do-they-ask",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "They ask about me? What do they ask?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-reason.gathering-ask-i-asked-because-absent-asks-about-you-when-we-speak-and-i-never-know-what-to-say",
+          "beat": "reason",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.gathering-ask-you-can-t-put-that-on-me-i-m-not-the-only-one-who-stopped-calling",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You can't put that on me. I'm not the only one who stopped calling.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-reason.gathering-ask-i-asked-because-absent-asks-about-you-when-we-speak-and-i-never-know-what-to-say",
+          "beat": "reason",
+          "requiresFacts": ["absent"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-reason.gathering-ask-i-asked-because-it-s-been-long-enough-that-absent-has-stopped-bringing-it-up",
+          "beat": "reason",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-accept.gathering-ask-i-didn-t-know-that-about-them-i-ll-think-about-it",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "I didn't know that about them. I'll think about it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-reason.gathering-ask-i-asked-because-absent-asks-about-you-when-we-speak-and-i-never-know-what-to-say",
+          "beat": "reason",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-accept.gathering-ask-that-s-fair-it-has-been-a-long-time-give-me-a-few-days",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "That's fair. It has been a long time. Give me a few days.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-reason.gathering-ask-i-asked-because-it-s-been-long-enough-that-absent-has-stopped-bringing-it-up",
+          "beat": "reason",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.gathering-ask-only-if-you-re-well-and-if-you-re-still-in-the-same-place-it-isn-t-much-but-they",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Only if you're well, and if you're still in the same place. It isn't much, but they ask.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.gathering-ask-they-ask-about-me-what-do-they-ask",
+          "beat": "reason",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.gathering-ask-i-know-it-isn-t-only-you-but-you-re-the-one-i-m-asking",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "I know it isn't only you. But you're the one I'm asking.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "disagree",
+          "beat": "reason",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.gathering-ask-i-ll-hold-you-to-that-gently-i-ll-ask-after-it-in-a-few-days",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll hold you to that, gently. I'll ask after it in a few days.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "accept",
+          "beat": "reason",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-counter.gathering-ask-what-if-you-didn-t-call-or-write-and-just-sent-absent-a-card",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "What if you didn't call or write, and just sent {absent} a card?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-counter.gathering-ask-what-if-i-went-with-you-so-you-don-t-have-to-face-absent-alone",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "What if I went with you, so you don't have to face {absent} alone?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.gathering-ask-a-card-i-can-do-something-short-no-pressure",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "A card I can do. Something short, no pressure.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-counter.gathering-ask-what-if-you-didn-t-call-or-write-and-just-sent-absent-a-card",
+          "beat": "counter",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.gathering-ask-with-you-there-i-can-do-it-we-ll-go-together",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "With you there, I can do it. We'll go together.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-counter.gathering-ask-what-if-i-went-with-you-so-you-don-t-have-to-face-absent-alone",
+          "beat": "counter",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.gathering-ask-a-card-and-i-ll-decide-later-whether-it-s-more",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "A card, and I'll decide later whether it's more.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-counter.gathering-ask-what-if-you-didn-t-call-or-write-and-just-sent-absent-a-card",
+          "beat": "counter",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.gathering-ask-even-a-card-is-too-much-right-now-i-m-sorry",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Even a card is too much right now. I'm sorry.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-counter.gathering-ask-what-if-you-didn-t-call-or-write-and-just-sent-absent-a-card",
+          "beat": "counter",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.gathering-ask-i-d-rather-face-them-alone-or-not-at-all-having-you-there-would-make-it-harder",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather face them alone, or not at all. Having you there would make it harder.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-counter.gathering-ask-what-if-i-went-with-you-so-you-don-t-have-to-face-absent-alone",
+          "beat": "counter",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.gathering-ask-good-thank-you-that-s-all-they-need-for-now",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. That's all they need for now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "agree",
+          "beat": "counter",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.gathering-ask-that-s-fine-send-the-card-and-what-comes-after-is-up-to-you-and-them",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fine. Send the card, and what comes after is up to you and them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.reply-bargain.gathering-ask-a-card-and-i-ll-decide-later-whether-it-s-more",
+          "beat": "counter",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.gathering-ask-alright-i-won-t-ask-again-until-you-do-it-s-between-you-and-them",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. I won't ask again until you do. It's between you and them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.gathering-ask-i-ll-leave-it-but-i-ll-mention-you-to-them-if-that-s-alright",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I'll leave it, but I'll mention you to them, if that's alright.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
     }
   ]
 }
