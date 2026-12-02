@@ -3635,9 +3635,7 @@ details.entry[open] {
 .paper-briefs {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: none;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(210px, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px 28px;
   margin-top: 18px;
   padding-top: 12px;
