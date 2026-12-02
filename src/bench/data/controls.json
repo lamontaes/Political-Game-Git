@@ -21,6 +21,9 @@
       "formal": "Formal"
     }
   },
+  "choiceMenu": {
+    "find": "Search"
+  },
   "datePicker": {
     "year": "Year",
     "month": "Month",

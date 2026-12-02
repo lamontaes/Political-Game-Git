@@ -10,6 +10,16 @@ import { makeButton } from "./button.mjs";
 const COLUMN_ROWS = 12;
 /** The most columns a plate spreads over. */
 const MOST_COLUMNS = 4;
+/** A list longer than this is found by typing: the plate holds a search box and shows only the first few matches. */
+const SEARCH_AT = 15 * MOST_COLUMNS;
+/** The matches a searched plate shows at once (it never scrolls). */
+const SHOWN = 24;
+
+let words = {};
+/** The menu's own control names, from controls.json (`choiceMenu`): the search box's name. */
+export function setChoiceWords(value) {
+  words = value ?? {};
+}
 
 /** The nearest ancestor that clips what runs past it: where a plate must stay inside. */
 function clipBox(node) {
@@ -37,6 +47,10 @@ function keepInside(plate) {
   let at = plate.getBoundingClientRect();
   if (at.right > box.right)
     plate.style.left = `${-(at.right - box.right) / scale}px`;
+  at = plate.getBoundingClientRect();
+  // Never past the left edge either: pushed back right, whatever the right edge says.
+  if (at.left < box.left)
+    plate.style.left = `${parseFloat(plate.style.left || "0") + (box.left - at.left) / scale}px`;
   at = plate.getBoundingClientRect();
   if (
     at.bottom > box.bottom &&
@@ -77,6 +91,7 @@ export function dropPlate({ trigger, plate, onOpen }) {
     plate.hidden = false;
     keepInside(plate);
     trigger.setAttribute("aria-expanded", "true");
+    plate.querySelector(".choice-search")?.focus();
     document.addEventListener("pointerdown", outside, true);
     document.addEventListener("keydown", escape, true);
   };
@@ -116,14 +131,30 @@ export function choiceMenu({
   const flat = () =>
     list.flatMap((o) => (o.group ? o.options : [o])).filter(Boolean);
   const nameOf = (v) => flat().find((o) => String(o.value) === v);
+  let find = "";
+  const search = el("input", { type: "search", className: "choice-search" });
+  search.addEventListener("input", () => {
+    find = search.value.trim().toLowerCase();
+    draw();
+  });
+  const found = el("div", { className: "choice-found" });
   const draw = () => {
     trigger.textContent = nameOf(current)?.label ?? "";
-    const count = flat().length;
+    const everyone = flat();
+    const searched = everyone.length > SEARCH_AT;
+    const shown = searched
+      ? everyone
+          .filter(
+            (o) =>
+              !find || `${o.label} ${o.value}`.toLowerCase().includes(find),
+          )
+          .slice(0, SHOWN)
+      : null;
+    const rows = searched ? SHOWN / MOST_COLUMNS : COLUMN_ROWS;
+    const count = searched ? shown.length : everyone.length;
     plate.style.setProperty(
       "--choice-columns",
-      String(
-        Math.min(MOST_COLUMNS, Math.max(1, Math.ceil(count / COLUMN_ROWS))),
-      ),
+      String(Math.min(MOST_COLUMNS, Math.max(1, Math.ceil(count / rows)))),
     );
     const button = (o) => {
       const b = makeButton({
@@ -148,6 +179,15 @@ export function choiceMenu({
       });
       return b;
     };
+    if (searched) {
+      search.placeholder = words.find ?? "";
+      search.setAttribute("aria-label", words.find ?? "");
+      if (search.parentNode !== plate) plate.replaceChildren(search, found);
+      found.replaceChildren(...shown.map(button));
+      plate.classList.add("searched");
+      return;
+    }
+    plate.classList.remove("searched");
     plate.replaceChildren(
       ...list.map((o) =>
         o.group
@@ -164,7 +204,16 @@ export function choiceMenu({
       ),
     );
   };
-  const dropper = dropPlate({ trigger, plate });
+  const dropper = dropPlate({
+    trigger,
+    plate,
+    onOpen: () => {
+      if (flat().length <= SEARCH_AT) return;
+      search.value = "";
+      find = "";
+      draw();
+    },
+  });
   root.setOptions = (next, chosen) => {
     list = next;
     const all = flat();

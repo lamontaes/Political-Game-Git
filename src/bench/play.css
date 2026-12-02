@@ -1694,8 +1694,13 @@ input[type="range"]::-moz-range-thumb {
   grid-template-columns: repeat(var(--choice-columns, 1), max-content);
   gap: 2px 8px;
 }
-.choice-group {
+.choice-group,
+.choice-found {
   display: contents;
+}
+.choice-search {
+  grid-column: 1 / -1;
+  margin: 0 0 4px;
 }
 .choice-group-name {
   grid-column: 1 / -1;
