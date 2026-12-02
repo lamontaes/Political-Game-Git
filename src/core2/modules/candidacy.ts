@@ -1770,12 +1770,31 @@ export function partyProspects(
         ? []
         : (["no-party", "independent"] as const).flatMap((kind) =>
             (ties.query("byTie", [kind]) as unknown as TieRow[]).filter(
-              (tie) => !tie.partyId && Math.sign(tie.lean) === party.side,
+              (tie) => !tie.partyId,
             ),
           );
     const ranked = (rows: readonly TieRow[], member: boolean) =>
       rows
         .map(askable)
+        // Only with some inroads on record (owner, Oct 15: "The party asks
+        // someone to run only with some inroads on record"): the member knows
+        // the chair or the two have a tie. A stranger is never asked. Read
+        // first, so the few with inroads are the only ones weighed further.
+        .filter(
+          (person): person is PersonState =>
+            !!person &&
+            (person.knownIds.has(chairId) ||
+              api.state.relationships.has(
+                person.id < chairId
+                  ? `${person.id}:${chairId}`
+                  : `${chairId}:${person.id}`,
+              )),
+        )
+        // A leaner's lean is read as it is today, not as their tie wrote it.
+        .filter(
+          (person) =>
+            member || Math.sign(leanOf(api, person.id)) === party.side,
+        )
         .filter(
           (person): person is PersonState =>
             !!person?.alive &&
@@ -1792,18 +1811,6 @@ export function partyProspects(
               // A leaner joins on a yes, so membership is not yet asked of them.
               (check) =>
                 !check.met && (member || check.rule !== "party-member"),
-            ),
-        )
-        // Only with some inroads on record (owner, Oct 15: "The party asks
-        // someone to run only with some inroads on record"): the member knows
-        // the chair or the two have a tie. A stranger is never asked.
-        .filter(
-          (person) =>
-            person.knownIds.has(chairId) ||
-            api.state.relationships.has(
-              person.id < chairId
-                ? `${person.id}:${chairId}`
-                : `${chairId}:${person.id}`,
             ),
         )
         // Inroads first, then standing (Oct 14: a high-standing member may be
@@ -2002,7 +2009,7 @@ function writeAsk(
       partyId: party.id,
       party: party.name,
       // Asked as a member, or as someone with no party who leans its way.
-      member: partyTie(api, person.id)?.partyId === party.id,
+      member: partyTie(api, person.id)?.partyId === party.id ? "yes" : "no",
       contestId: contest.id,
       office: contest.title,
       filingDeadline: rules.deadline ?? contest.filingDeadline,

@@ -22,6 +22,7 @@ import {
   partyTie,
   type TieRow,
 } from "../../../src/core2/modules/parties";
+import { leanOf } from "../../../src/core2/modules/legislature";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
 
@@ -52,20 +53,22 @@ it(`a party asks a resident who leans its way, who joins on filing (seed ${SEED}
     const api = coreAPI(core);
     const asks: {
       id: string;
-      facts: Record<string, string | boolean>;
-      /** The asked person's tie the moment the ask was written. */
+      facts: Record<string, string>;
+      /** The asked person's tie and lean the moment the ask was written. */
       tie: TieRow | undefined;
+      lean: number;
     }[] = [];
     api.subscribeEvents(
       "party-leaner-test",
       [PARTY_ASKED_EVENT],
       (_, event) => {
-        const facts = event.facts as Record<string, string | boolean>;
-        if (facts.member === false)
+        const facts = event.facts as Record<string, string>;
+        if (facts.member === "no")
           asks.push({
             id: event.id,
             facts,
             tie: partyTie(api, String(facts.askedId)),
+            lean: leanOf(api, String(facts.askedId)),
           });
       },
     );
@@ -106,7 +109,7 @@ it(`a party asks a resident who leans its way, who joins on filing (seed ${SEED}
       expect(party, said).toBeDefined();
       // Asked with no party, leaning to the party's side, knowing its chair.
       expect(ask.tie?.partyId ?? null, said).toBeNull();
-      expect(Math.sign(ask.tie!.lean), said).toBe(party!.side);
+      expect(Math.sign(ask.lean), said).toBe(party!.side);
       expect(party!.side, said).not.toBe(0);
       const asked = core.people.get(ask.facts.askedId as PersonId)!;
       // With inroads on record: they know the chair, or the two have a tie.

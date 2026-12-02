@@ -855,12 +855,10 @@ function playerServiceRecord(api: CoreAPI, playerId: string): string | null {
     if (campaign) return campaign.id;
   }
   if (api.state.modules.has(PARTIES_MODULE_ID)) {
-    const partyId = partyTie(api, playerId)?.partyId;
-    const meeting = partyId
-      ? partyMeetings(api, partyId).find((m) =>
-          m.attendeeIds.includes(playerId),
-        )
-      : undefined;
+    // Any party's meeting they came to: one with no party may come as a guest.
+    const meeting = partiesHere(api)
+      .flatMap((party) => partyMeetings(api, party.id))
+      .find((m) => m.attendeeIds.includes(playerId));
     if (meeting) return meeting.id;
   }
   return null;
