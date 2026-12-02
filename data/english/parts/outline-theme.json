@@ -7319,34 +7319,6 @@
       "elements": ["diagnosis-before-acts"]
     },
     {
-      "key": "outline-theme.people.s3-n-hopeful-meet-the-people-of-nation-on-an-ordinary-day-and-you-ll-",
-      "move": "people",
-      "kind": "spoken",
-      "text": "Meet the people of {nation} on an ordinary day and you'll see why I'm optimistic.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "people",
-          "tie": "frame",
-          "requiresFacts": ["nation", "kind-hopeful"]
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "people",
-          "tie": "frame",
-          "requiresFacts": ["nation", "kind-hopeful"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-sincere",
-        "personality-v1:facet-tender-hearted"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["inaugural-vows-as-we-will-promises"]
-    },
-    {
       "key": "outline-theme.people.s3-n-hopeful-the-people-of-nation-are-already-ahead-of-their-governme",
       "move": "people",
       "kind": "spoken",
@@ -7519,34 +7491,6 @@
       "move": "families",
       "kind": "spoken",
       "text": "To the young families in {nation} starting out: there's a place for you here.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "families",
-          "tie": "frame",
-          "requiresFacts": ["nation", "kind-hopeful"]
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "families",
-          "tie": "frame",
-          "requiresFacts": ["nation", "kind-hopeful"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-tender-hearted",
-        "personality-v1:facet-comforting"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
-      "key": "outline-theme.families.s3-n-hopeful-to-every-household-in-nation-that-has-had-a-better-year-",
-      "move": "families",
-      "kind": "spoken",
-      "text": "To every household in {nation} that has had a better year: pass it on to a neighbor who hasn't.",
       "uses": [
         {
           "subject": "inaugural",
@@ -8261,28 +8205,6 @@
       "elements": ["diagnosis-before-acts"]
     },
     {
-      "key": "outline-theme.people.s3-s-hopeful-meet-the-people-of-realm-name-on-an-ordinary-day-and-you",
-      "move": "people",
-      "kind": "spoken",
-      "text": "Meet the people of {realm-name} on an ordinary day and you'll see why I'm optimistic.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "people",
-          "tie": "frame",
-          "requiresFacts": ["realm-name", "kind-hopeful"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-sincere",
-        "personality-v1:facet-tender-hearted"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["inaugural-vows-as-we-will-promises"]
-    },
-    {
       "key": "outline-theme.people.s3-s-hopeful-the-people-of-realm-name-are-already-ahead-of-their-gove",
       "move": "people",
       "kind": "spoken",
@@ -8419,28 +8341,6 @@
       "move": "families",
       "kind": "spoken",
       "text": "To the young families in {realm-name} starting out: there's a place for you here.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "families",
-          "tie": "frame",
-          "requiresFacts": ["realm-name", "kind-hopeful"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-tender-hearted",
-        "personality-v1:facet-comforting"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
-      "key": "outline-theme.families.s3-s-hopeful-to-every-household-in-realm-name-that-has-had-a-better-y",
-      "move": "families",
-      "kind": "spoken",
-      "text": "To every household in {realm-name} that has had a better year: pass it on to a neighbor who hasn't.",
       "uses": [
         {
           "subject": "state-of-the-state",
