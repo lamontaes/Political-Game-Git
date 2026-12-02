@@ -18,6 +18,7 @@
  */
 import { votesAreTownNews } from "./officials";
 import { coreAPI } from "../state";
+import { registerDerivedCache } from "../snapshot";
 import type {
   CoreAPI,
   CoreModule,
@@ -213,6 +214,40 @@ export function votesOf(
   )
     .slice()
     .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+}
+
+/** How many votes the record holds for a person: the cheap check a reader keeps its own copy of their votes by. */
+export function voteCountOf(api: CoreAPI, personId: string): number {
+  if (!api.state.modules.has(RECORD_MODULE_ID)) return 0;
+  return (
+    api
+      .moduleState(RECORD_MODULE_ID)
+      .table("votes")
+      .query("byPerson", [personId]) as unknown as VoteRecordRow[]
+  ).length;
+}
+
+const castCounts = new WeakMap<
+  object,
+  Map<string, { date: string; rows: number; cast: number }>
+>();
+registerDerivedCache(castCounts);
+
+/**
+ * How many votes `votesCast` returns for a person, read once a day while the
+ * record holds the same number of rows for them: a campaign weighing a rival's
+ * record asks for the count every day and needs no list.
+ */
+export function votesCastCountOf(api: CoreAPI, personId: string): number {
+  const rows = voteCountOf(api, personId);
+  const held = castCounts.get(api.state) ?? new Map();
+  castCounts.set(api.state, held);
+  const kept = held.get(personId);
+  if (kept && kept.date === api.state.date && kept.rows === rows)
+    return kept.cast;
+  const cast = votesCast(api.state as CoreState, personId).length;
+  held.set(personId, { date: api.state.date, rows, cast });
+  return cast;
 }
 
 /** A person's latest vote on one question (by date, then id), in one pass over their record. */
