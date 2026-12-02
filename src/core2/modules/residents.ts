@@ -1916,6 +1916,7 @@ export function takeResidentHousehold(
       source: h.source,
       ...(h.quarters ? { quarters: h.quarters } : {}),
       ...(h.since ? { since: h.since } : {}),
+      ...(h.shape ? { shape: h.shape } : {}),
       ...(h.employment ? { employment: h.employment } : {}),
     },
     people,

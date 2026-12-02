@@ -87,6 +87,14 @@ export interface PartUse {
    * the replies that take it up can follow).
    */
   setsFacts?: string[];
+  /**
+   * The beat this line is said inside (src/director/data/purpose-arcs.json
+   * `beats`): the beats opened on the path, joined by ">" ("condition", or
+   * "condition>reason" for a reason opened after the condition). A line with
+   * no beat is said only outside beats, so a beat's exchange never borrows
+   * the purpose's own lines, and a beat line never plays outside its beat.
+   */
+  beat?: string;
 }
 
 export interface BankPart {
@@ -138,6 +146,11 @@ const VOCATIVE_KEYS = new Set(
   PARTS.filter((part) => VOCATIVE.test(part.text)).map((part) => part.key),
 );
 /** Whether play may say this piece: the owner's grades do not hold it. */
+/** A bank piece's words, slots as written, by its key (none for a piece not in the bank). */
+export function pieceText(partKey: string): string | undefined {
+  return PART_BY_KEY.get(partKey)?.text;
+}
+
 export function shipped(partKey: string): boolean {
   return SHIPPED_KEYS.has(partKey);
 }
@@ -162,6 +175,8 @@ export interface SceneMove {
   /** The piece key of the line being answered; a piece may name it in `after`. */
   afterPiece?: string;
   outcome?: "resolved" | "refused" | "open";
+  /** The beat the move is said inside (`PartUse.beat`); none outside beats. */
+  beat?: string;
 }
 
 /** How a review page or a play session limits the wording. */
@@ -301,6 +316,24 @@ export function usesSpot(u: PartUse, use: SceneSpot): boolean {
 }
 
 /**
+ * Whether a line written for a beat (`PartUse.beat`) may be said inside the
+ * beat a move is in: the same chain, or a line that names one beat alone in
+ * a chain that ends in it (Story Night, Dec 2: "worry" serves the worry
+ * opened after a condition too, so a line is written once, not once per
+ * chain). A line with no beat is said only outside beats.
+ */
+function beatFits(
+  written: string | undefined,
+  said: string | undefined,
+): boolean {
+  if (!written || !said) return !written && !said;
+  return (
+    written === said ||
+    (!written.includes(">") && said.split(">").at(-one) === written)
+  );
+}
+
+/**
  * How closely one use of a piece fits a move, or -1 where it does not fit at
  * all. The one test `fitting` and the reply pairs (`reply-pairs.ts`) both
  * make, so the pairs the judges see are the pairs the picker can offer.
@@ -318,6 +351,14 @@ export function useFit(
   if (u.after && u.after !== use.after && u.after !== use.afterPiece)
     return -one;
   if (u.outcome && u.outcome !== use.outcome) return -one;
+  // A beat's lines play inside that beat only, and the rest only outside beats.
+  if (!beatFits(u.beat, use.beat)) return -one;
+  // A beat's opening line written to follow the ask's own yes or no (its
+  // `after`) opens that beat only at the top of the scene: inside another
+  // beat the same reply answers that beat, not the ask, so a nested opening
+  // is written for its chain or with no `after`.
+  if (u.step === "continue" && u.beat && u.after && u.beat !== use.beat)
+    return -one;
   if (u.requiresFacts?.some((name) => !facts[name])) return -one;
   if (u.onlyWhen?.some((name) => !facts[name])) return -one;
   if (u.excludesFacts?.some((name) => facts[name])) return -one;
@@ -330,6 +371,9 @@ export function useFit(
     (u.set ? four + two : zero) +
     (u.key ? two : zero) +
     (u.after ? (u.after === use.afterPiece ? four + four : one) : zero) +
+    // A line written for this exact chain of beats beats one written for
+    // its last beat alone.
+    (u.beat && u.beat === use.beat && u.beat.includes(">") ? four : zero) +
     // A piece that checks a fact the record holds says more than one that
     // does not: every fact it checks counts once, whether the words name it
     // (requiresFacts) or only rely on it (onlyWhen).

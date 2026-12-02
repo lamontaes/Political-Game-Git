@@ -6,7 +6,7 @@ import { budgetView, setPriority } from "../budget";
 import { lawChanges } from "../changes";
 import { lawDid } from "../law-did";
 import { economyView, worldPanels } from "../economy";
-import { calendarItems } from "../calendar";
+import { calendarItems, filingNotices } from "../calendar";
 import {
   politicsStates,
   stateLegislators,
@@ -135,6 +135,16 @@ export const governmentRoutes: readonly Route[] = [
       url.pathname === "/api/government/local-races",
     run: async ({ send }) => {
       send(200, localRaces(requireCore()));
+      return;
+    },
+  },
+  {
+    match: ({ request, url }) =>
+      request.method === "GET" &&
+      url.pathname === "/api/government/filing-notices",
+    run: async ({ send }) => {
+      const core = requireCore();
+      send(200, core.playerId ? filingNotices(core, core.playerId) : []);
       return;
     },
   },

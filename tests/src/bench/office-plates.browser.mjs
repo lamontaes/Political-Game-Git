@@ -130,7 +130,7 @@ try {
     .first();
   if (await budget.count()) {
     assert.ok(
-      await budget.locator("select").count(),
+      await budget.locator(".choice-menu").count(),
       "the budget lines sit on the board with a choice each",
     );
     assert.equal(await scrolls(), false, "the budget section scrolls");

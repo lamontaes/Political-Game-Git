@@ -1226,7 +1226,9 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     placeId: town,
     memberIds: plan.ids,
     source,
-    ...(plan.quarters ? { quarters: plan.quarters } : {}),
+    ...(plan.quarters
+      ? { quarters: plan.quarters }
+      : { shape: plan.skeleton.shape }),
   }));
   const familyLinks: FamilyLink[] = [];
   const familyPast = new Map<
