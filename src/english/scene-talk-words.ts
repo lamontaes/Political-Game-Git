@@ -146,6 +146,11 @@ const VOCATIVE_KEYS = new Set(
   PARTS.filter((part) => VOCATIVE.test(part.text)).map((part) => part.key),
 );
 /** Whether play may say this piece: the owner's grades do not hold it. */
+/** A bank piece's words, slots as written, by its key (none for a piece not in the bank). */
+export function pieceText(partKey: string): string | undefined {
+  return PART_BY_KEY.get(partKey)?.text;
+}
+
 export function shipped(partKey: string): boolean {
   return SHIPPED_KEYS.has(partKey);
 }
