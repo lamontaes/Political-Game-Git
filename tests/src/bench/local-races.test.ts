@@ -7,6 +7,7 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import {
   atLargeGroup,
+  seatIsAnotherDistrict,
   standing,
   type ContestRow,
   type FilingRow,
@@ -64,7 +65,11 @@ it("after the filing deadline, every local seat on the next ballot lists its fil
       elections.table("contests").rows() as unknown as ContestRow[]
     ).filter(
       (contest) =>
-        LOCAL.has(contest.level) && contest.electionDate === opening.date,
+        LOCAL.has(contest.level) &&
+        contest.electionDate === opening.date &&
+        // A body elected by district lists only the player's own district's seat (the page's rule,
+        // owner Nov 16, 0.111.1).
+        !seatIsAnotherDistrict(coreAPI(core), contest.id),
     );
     // Every seat is on the screen once: a body's at-large seats up together
     // as one race (atLargeGroup), its first contest's row naming them all.

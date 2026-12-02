@@ -5,6 +5,7 @@
 // file, and what skipping forward to a day does.
 import { el, viewHeight } from "./dom.mjs";
 import { makeButton } from "./button.mjs";
+import { giveReason } from "./hover-reason.mjs";
 import { listRow } from "./list-row.mjs";
 import { pager } from "./pager.mjs";
 import { stripBoard, stripSection } from "./strips.mjs";
@@ -254,7 +255,7 @@ export function calendarScreen({
     const step = (label, mark, fn) => {
       const b = button(mark, fn, "month-step");
       b.setAttribute("aria-label", label);
-      b.title = label;
+      giveReason(b, label);
       return b;
     };
     const header = el(
@@ -340,7 +341,7 @@ export function calendarScreen({
         );
         toggle.dataset.kind = group.key;
         toggle.setAttribute("aria-pressed", String(shown));
-        toggle.title = shown ? labels.hide : labels.show;
+        giveReason(toggle, shown ? labels.hide : labels.show);
         return toggle;
       }),
     );
