@@ -100711,6 +100711,1167 @@
         "concession-thanks-the-ones-who-worked",
         "concession-night-situation"
       ]
+    },
+{
+  "key": "scene-talk.continue-condition.one-thing-before-you-say-it-in-public-tell-me-if-there-s-anything-in-my-record-f",
+  "move": "continue-condition",
+  "kind": "spoken",
+  "text": "One thing before you say it in public: tell me if there's anything in my record for {office} that you'd want me to answer for.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "continue",
+      "move": "condition",
+      "role": "asker",
+      "after": "agree",
+      "beat": "condition",
+      "requiresFacts": [
+        "office"
+      ]
     }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "condition",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "earnest"
+},
+{
+  "key": "scene-talk.reply-agree.there-s-one-thing-i-d-want-you-to-say-plainly-what-you-ll-do-in-if-you-win",
+  "move": "reply-agree",
+  "kind": "spoken",
+  "text": "There's one thing. I'd want you to say plainly what you'll do in {office} if you win.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "reply",
+      "move": "agree",
+      "role": "asked",
+      "after": "scene-talk.continue-condition.one-thing-before-you-say-it-in-public-tell-me-if-there-s-anything-in-my-record-f",
+      "beat": "condition",
+      "requiresFacts": [
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "agree",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "steady"
+},
+{
+  "key": "scene-talk.follow-thank.fair-i-ll-say-it-plainly-and-you-can-hold-me-to-it-for",
+  "move": "follow-thank",
+  "kind": "spoken",
+  "text": "Fair. I'll say it plainly, and you can hold me to it for {office}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "follow",
+      "move": "thank",
+      "role": "asker",
+      "after": "scene-talk.reply-agree.there-s-one-thing-i-d-want-you-to-say-plainly-what-you-ll-do-in-if-you-win",
+      "beat": "condition",
+      "requiresFacts": [
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "thank",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "warm"
+},
+{
+  "key": "scene-talk.reply-bargain.i-ll-stand-beside-you-if-you-meet-people-in-first-not-just-reporters",
+  "move": "reply-bargain",
+  "kind": "spoken",
+  "text": "I'll stand beside you if you meet people in {place} first, not just reporters.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "reply",
+      "move": "bargain",
+      "role": "asked",
+      "after": "scene-talk.continue-condition.one-thing-before-you-say-it-in-public-tell-me-if-there-s-anything-in-my-record-f",
+      "beat": "condition",
+      "requiresFacts": [
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "bargain",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "calm"
+},
+{
+  "key": "scene-talk.follow-accept.deal-i-ll-spend-the-first-week-in-listening",
+  "move": "follow-accept",
+  "kind": "spoken",
+  "text": "Deal. I'll spend the first week in {place} listening.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "follow",
+      "move": "accept",
+      "role": "asker",
+      "after": "scene-talk.reply-bargain.i-ll-stand-beside-you-if-you-meet-people-in-first-not-just-reporters",
+      "beat": "condition",
+      "requiresFacts": [
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "accept",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "calm"
+},
+{
+  "key": "scene-talk.continue-worry.i-ll-say-it-i-worry-your-name-next-to-mine-could-cost-you-something-in",
+  "move": "continue-worry",
+  "kind": "spoken",
+  "text": "I'll say it: I worry your name next to mine could cost you something in {place}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "continue",
+      "move": "worry",
+      "role": "asker",
+      "after": "agree",
+      "beat": "worry",
+      "requiresFacts": [
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "worry",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "earnest"
+},
+{
+  "key": "scene-talk.reply-comfort.don-t-worry-about-me-i-picked-my-side-in-a-while-ago",
+  "move": "reply-comfort",
+  "kind": "spoken",
+  "text": "Don't worry about me. I picked my side in {place} a while ago.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "reply",
+      "move": "comfort",
+      "role": "asked",
+      "after": "scene-talk.continue-worry.i-ll-say-it-i-worry-your-name-next-to-mine-could-cost-you-something-in",
+      "beat": "worry",
+      "requiresFacts": [
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "comfort",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "steady"
+},
+{
+  "key": "scene-talk.follow-thank.thank-you-that-means-more-than-you-know-in",
+  "move": "follow-thank",
+  "kind": "spoken",
+  "text": "Thank you. That means more than you know in {place}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "follow",
+      "move": "thank",
+      "role": "asker",
+      "after": "scene-talk.reply-comfort.don-t-worry-about-me-i-picked-my-side-in-a-while-ago",
+      "beat": "worry",
+      "requiresFacts": [
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "thank",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "warm"
+},
+{
+  "key": "scene-talk.reply-promise.if-it-costs-me-anything-i-ll-say-it-was-worth-it-for",
+  "move": "reply-promise",
+  "kind": "spoken",
+  "text": "If it costs me anything, I'll say it was worth it for {office}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "reply",
+      "move": "promise",
+      "role": "asked",
+      "after": "scene-talk.continue-worry.i-ll-say-it-i-worry-your-name-next-to-mine-could-cost-you-something-in",
+      "beat": "worry",
+      "requiresFacts": [
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "promise",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "warm"
+},
+{
+  "key": "scene-talk.follow-thank.then-i-ll-work-to-make-it-worth-it-thank-you-for-risking-it-for",
+  "move": "follow-thank",
+  "kind": "spoken",
+  "text": "Then I'll work to make it worth it. Thank you for risking it for {office}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "follow",
+      "move": "thank",
+      "role": "asker",
+      "after": "scene-talk.reply-promise.if-it-costs-me-anything-i-ll-say-it-was-worth-it-for",
+      "beat": "worry",
+      "requiresFacts": [
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "thank",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "warm"
+},
+{
+  "key": "scene-talk.reply-tell.i-ve-lost-friends-over-less-in-i-can-take-it",
+  "move": "reply-tell",
+  "kind": "spoken",
+  "text": "I've lost friends over less in {place}. I can take it.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "reply",
+      "move": "tell",
+      "role": "asked",
+      "after": "scene-talk.continue-worry.i-ll-say-it-i-worry-your-name-next-to-mine-could-cost-you-something-in",
+      "beat": "worry",
+      "requiresFacts": [
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "tell",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "calm"
+},
+{
+  "key": "scene-talk.follow-comfort.then-i-m-in-good-company-thank-you-for-standing-with-me-in",
+  "move": "follow-comfort",
+  "kind": "spoken",
+  "text": "Then I'm in good company. Thank you for standing with me in {place}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "follow",
+      "move": "comfort",
+      "role": "asker",
+      "after": "scene-talk.reply-tell.i-ve-lost-friends-over-less-in-i-can-take-it",
+      "beat": "worry",
+      "requiresFacts": [
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "comfort",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "warm"
+},
+{
+  "key": "scene-talk.continue-suggest.would-you-say-it-somewhere-people-will-hear-it-in-a-few-words-from-you-could-mov",
+  "move": "continue-suggest",
+  "kind": "spoken",
+  "text": "Would you say it somewhere people will hear it in {place}? A few words from you could move a lot of voters for {office}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "continue",
+      "move": "suggest",
+      "role": "asker",
+      "after": "agree",
+      "beat": "suggest",
+      "requiresFacts": [
+        "office",
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "suggest",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "hopeful"
+},
+{
+  "key": "scene-talk.reply-agree.i-ll-say-it-at-the-next-meeting-in-give-me-the-date-for",
+  "move": "reply-agree",
+  "kind": "spoken",
+  "text": "I'll say it at the next meeting in {place}. Give me the date for {office}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "reply",
+      "move": "agree",
+      "role": "asked",
+      "after": "scene-talk.continue-suggest.would-you-say-it-somewhere-people-will-hear-it-in-a-few-words-from-you-could-mov",
+      "beat": "suggest",
+      "requiresFacts": [
+        "office",
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "agree",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "steady"
+},
+{
+  "key": "scene-talk.follow-thank.thank-you-i-ll-send-the-date-for-today",
+  "move": "follow-thank",
+  "kind": "spoken",
+  "text": "Thank you. I'll send the date for {office} today.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "follow",
+      "move": "thank",
+      "role": "asker",
+      "after": "scene-talk.reply-agree.i-ll-say-it-at-the-next-meeting-in-give-me-the-date-for",
+      "beat": "suggest",
+      "requiresFacts": [
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "thank",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "warm"
+},
+{
+  "key": "scene-talk.continue-story.the-first-time-anyone-backed-me-for-i-nearly-cried-i-d-been-alone-in-for-so-long",
+  "move": "continue-story",
+  "kind": "spoken",
+  "text": "The first time anyone backed me for {office}, I nearly cried. I'd been alone in {place} for so long.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "continue",
+      "move": "story",
+      "role": "asker",
+      "after": "agree",
+      "beat": "story",
+      "requiresFacts": [
+        "office",
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "story",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "wistful"
+},
+{
+  "key": "scene-talk.reply-tell.i-m-sorry-you-were-alone-that-long-in-i-ll-stand-with-you-now-on",
+  "move": "reply-tell",
+  "kind": "spoken",
+  "text": "I'm sorry you were alone that long in {place}. I'll stand with you now on {office}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "reply",
+      "move": "tell",
+      "role": "asked",
+      "after": "scene-talk.continue-story.the-first-time-anyone-backed-me-for-i-nearly-cried-i-d-been-alone-in-for-so-long",
+      "beat": "story",
+      "requiresFacts": [
+        "place",
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "tell",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "warm"
+},
+{
+  "key": "scene-talk.follow-comfort.that-is-more-than-i-hoped-for-thank-you-for-standing-with-me-on",
+  "move": "follow-comfort",
+  "kind": "spoken",
+  "text": "That is more than I hoped for. Thank you for standing with me on {office}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "follow",
+      "move": "comfort",
+      "role": "asker",
+      "after": "scene-talk.reply-tell.i-m-sorry-you-were-alone-that-long-in-i-ll-stand-with-you-now-on",
+      "beat": "story",
+      "requiresFacts": [
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "comfort",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "warm"
+},
+{
+  "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-it-makes-me-glad-to-back-you-for",
+  "move": "reply-thank",
+  "kind": "spoken",
+  "text": "Thank you for telling me that. It makes me glad to back you for {office}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "reply",
+      "move": "thank",
+      "role": "asked",
+      "after": "scene-talk.continue-story.the-first-time-anyone-backed-me-for-i-nearly-cried-i-d-been-alone-in-for-so-long",
+      "beat": "story",
+      "requiresFacts": [
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "thank",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "warm"
+},
+{
+  "key": "scene-talk.follow-promise.i-ll-try-to-deserve-it-you-ll-be-proud-of-how-i-run",
+  "move": "follow-promise",
+  "kind": "spoken",
+  "text": "I'll try to deserve it. You'll be proud of how I run {office}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "follow",
+      "move": "promise",
+      "role": "asker",
+      "after": "scene-talk.reply-thank.thank-you-for-telling-me-that-it-makes-me-glad-to-back-you-for",
+      "beat": "story",
+      "requiresFacts": [
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "promise",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "warm"
+},
+{
+  "key": "scene-talk.continue-reason.may-i-ask-why-i-m-not-asking-you-to-change-your-mind-only-to-understand-for",
+  "move": "continue-reason",
+  "kind": "spoken",
+  "text": "May I ask why? I'm not asking you to change your mind, only to understand for {office}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "continue",
+      "move": "reason",
+      "role": "asker",
+      "after": "refuse",
+      "beat": "reason",
+      "requiresFacts": [
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "reason",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "earnest"
+},
+{
+  "key": "scene-talk.reply-accept.it-isn-t-about-you-i-don-t-take-sides-in-and-that-includes",
+  "move": "reply-accept",
+  "kind": "spoken",
+  "text": "It isn't about you. I don't take sides in {place}, and that includes {office}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "reply",
+      "move": "accept",
+      "role": "asked",
+      "after": "scene-talk.continue-reason.may-i-ask-why-i-m-not-asking-you-to-change-your-mind-only-to-understand-for",
+      "beat": "reason",
+      "requiresFacts": [
+        "office",
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "accept",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "calm"
+},
+{
+  "key": "scene-talk.follow-promise.then-i-ll-respect-that-the-offer-to-talk-about-stays-open",
+  "move": "follow-promise",
+  "kind": "spoken",
+  "text": "Then I'll respect that. The offer to talk about {office} stays open.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "follow",
+      "move": "promise",
+      "role": "asker",
+      "after": "scene-talk.reply-accept.it-isn-t-about-you-i-don-t-take-sides-in-and-that-includes",
+      "beat": "reason",
+      "requiresFacts": [
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "promise",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "hopeful"
+},
+{
+  "key": "scene-talk.continue-counter.then-would-you-say-something-smaller-you-could-just-tell-people-in-you-d-listen",
+  "move": "continue-counter",
+  "kind": "spoken",
+  "text": "Then would you say something smaller? You could just tell people in {place} you'd listen to me on {office}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "continue",
+      "move": "counter",
+      "role": "asker",
+      "after": "refuse",
+      "beat": "counter",
+      "requiresFacts": [
+        "office",
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "counter",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "hopeful"
+},
+{
+  "key": "scene-talk.reply-agree.i-can-say-i-d-listen-that-s-true-and-it-s-all-i-ll-say-about",
+  "move": "reply-agree",
+  "kind": "spoken",
+  "text": "I can say I'd listen. That's true, and it's all I'll say about {office}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "reply",
+      "move": "agree",
+      "role": "asked",
+      "after": "scene-talk.continue-counter.then-would-you-say-something-smaller-you-could-just-tell-people-in-you-d-listen",
+      "beat": "counter",
+      "requiresFacts": [
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "agree",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "steady"
+},
+{
+  "key": "scene-talk.follow-thank.that-s-all-i-m-asking-thank-you-for-the-word-in",
+  "move": "follow-thank",
+  "kind": "spoken",
+  "text": "That's all I'm asking. Thank you for the word in {place}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "follow",
+      "move": "thank",
+      "role": "asker",
+      "after": "scene-talk.reply-agree.i-can-say-i-d-listen-that-s-true-and-it-s-all-i-ll-say-about",
+      "beat": "counter",
+      "requiresFacts": [
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "thank",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "warm"
+},
+{
+  "key": "scene-talk.reply-bargain.i-ll-say-i-d-listen-if-you-won-t-quote-me-on-anywhere-else",
+  "move": "reply-bargain",
+  "kind": "spoken",
+  "text": "I'll say I'd listen if you won't quote me on {office} anywhere else.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "reply",
+      "move": "bargain",
+      "role": "asked",
+      "after": "scene-talk.continue-counter.then-would-you-say-something-smaller-you-could-just-tell-people-in-you-d-listen",
+      "beat": "counter",
+      "requiresFacts": [
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "bargain",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "calm"
+},
+{
+  "key": "scene-talk.follow-accept.agreed-i-ll-keep-it-to-and-nowhere-else",
+  "move": "follow-accept",
+  "kind": "spoken",
+  "text": "Agreed. I'll keep it to {place} and nowhere else.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "follow",
+      "move": "accept",
+      "role": "asker",
+      "after": "scene-talk.reply-bargain.i-ll-say-i-d-listen-if-you-won-t-quote-me-on-anywhere-else",
+      "beat": "counter",
+      "requiresFacts": [
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "accept",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "calm"
+},
+{
+  "key": "scene-talk.continue-suggest.then-is-there-someone-in-who-might-back-me-for-i-d-take-an-introduction",
+  "move": "continue-suggest",
+  "kind": "spoken",
+  "text": "Then is there someone in {place} who might back me for {office}? I'd take an introduction.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "continue",
+      "move": "suggest",
+      "role": "asker",
+      "after": "refuse",
+      "beat": "suggest",
+      "requiresFacts": [
+        "office",
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "suggest",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "hopeful"
+},
+{
+  "key": "scene-talk.reply-agree.talk-to-the-people-at-the-hardware-store-in-they-like-candidates-who-show-up-for",
+  "move": "reply-agree",
+  "kind": "spoken",
+  "text": "Talk to the people at the hardware store in {place}. They like candidates who show up for {office}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "reply",
+      "move": "agree",
+      "role": "asked",
+      "after": "scene-talk.continue-suggest.then-is-there-someone-in-who-might-back-me-for-i-d-take-an-introduction",
+      "beat": "suggest",
+      "requiresFacts": [
+        "office",
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "agree",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "calm"
+},
+{
+  "key": "scene-talk.follow-thank.thank-you-i-ll-go-there-this-week-for",
+  "move": "follow-thank",
+  "kind": "spoken",
+  "text": "Thank you. I'll go there this week for {office}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "follow",
+      "move": "thank",
+      "role": "asker",
+      "after": "scene-talk.reply-agree.talk-to-the-people-at-the-hardware-store-in-they-like-candidates-who-show-up-for",
+      "beat": "suggest",
+      "requiresFacts": [
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "thank",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "warm"
+},
+{
+  "key": "scene-talk.continue-story.a-neighbor-in-once-told-me-no-too-they-came-to-every-rally-for-anyway",
+  "move": "continue-story",
+  "kind": "spoken",
+  "text": "A neighbor in {place} once told me no too. They came to every rally for {office} anyway.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "continue",
+      "move": "story",
+      "role": "asker",
+      "after": "refuse",
+      "beat": "story",
+      "requiresFacts": [
+        "office",
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "story",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "wistful"
+},
+{
+  "key": "scene-talk.reply-tell.i-ve-said-no-to-a-candidate-before-and-still-gone-to-hear-them-in",
+  "move": "reply-tell",
+  "kind": "spoken",
+  "text": "I've said no to a candidate before and still gone to hear them in {place}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "reply",
+      "move": "tell",
+      "role": "asked",
+      "after": "scene-talk.continue-story.a-neighbor-in-once-told-me-no-too-they-came-to-every-rally-for-anyway",
+      "beat": "story",
+      "requiresFacts": [
+        "place"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "tell",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "calm"
+},
+{
+  "key": "scene-talk.follow-comfort.that-s-all-i-could-ask-thank-you-for-hearing-me-out-on",
+  "move": "follow-comfort",
+  "kind": "spoken",
+  "text": "That's all I could ask. Thank you for hearing me out on {office}.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "follow",
+      "move": "comfort",
+      "role": "asker",
+      "after": "scene-talk.reply-tell.i-ve-said-no-to-a-candidate-before-and-still-gone-to-hear-them-in",
+      "beat": "story",
+      "requiresFacts": [
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "comfort",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "warm"
+},
+{
+  "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-m-still-a-no-on-but-i-ll-listen",
+  "move": "reply-thank",
+  "kind": "spoken",
+  "text": "Thank you for telling me that. I'm still a no on {office}, but I'll listen.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "reply",
+      "move": "thank",
+      "role": "asked",
+      "after": "scene-talk.continue-story.a-neighbor-in-once-told-me-no-too-they-came-to-every-rally-for-anyway",
+      "beat": "story",
+      "requiresFacts": [
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "thank",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "calm"
+},
+{
+  "key": "scene-talk.follow-promise.then-i-ll-earn-the-rest-you-ll-hear-from-me-about-again",
+  "move": "follow-promise",
+  "kind": "spoken",
+  "text": "Then I'll earn the rest. You'll hear from me about {office} again.",
+  "uses": [
+    {
+      "subject": "scene",
+      "purpose": "ask-endorsement",
+      "key": "favor-asked",
+      "step": "follow",
+      "move": "promise",
+      "role": "asker",
+      "after": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-m-still-a-no-on-but-i-ll-listen",
+      "beat": "story",
+      "requiresFacts": [
+        "office"
+      ]
+    }
+  ],
+  "origin": "authored",
+  "author": "Story Campaign (W3, the campaign asks)",
+  "date": "2026-12-02",
+  "tag": {
+    "move": "promise",
+    "key": "favor-asked"
+  },
+  "elements": [
+    "every-candidate-is-asked-the-same-questions"
+  ],
+  "bearing": "hopeful"
+}
   ]
 }
