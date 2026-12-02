@@ -101671,10 +101671,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.we-can-cover-the-next-few-months-i-just-want-to-see-the-numbers-once-and-then-i",
+      "key": "scene-talk.reply-tell.we-can-cover-the-next-few-months-of-given-and-i-just-want-to-see-the-numbers-onc",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "We can cover the next few months. I just want to see the numbers once, and then I'll stop thinking about {office}.",
+      "text": "We can cover the next few months of {given}, and I just want to see the numbers once.",
       "uses": [
         {
           "subject": "scene",
@@ -101684,7 +101684,7 @@
           "purpose": "family-loss",
           "key": "loss",
           "after": "scene-talk.follow-ask.how-though-i-d-like-to-know-how-we-re-handling-given-before-the-next-bill-comes",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["given"]
         }
       ],
       "bearing": "guarded",

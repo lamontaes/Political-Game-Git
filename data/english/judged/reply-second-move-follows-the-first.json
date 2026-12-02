@@ -2,7 +2,7 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7408,
+  "judged": 7439,
   "no": {
     "0d240j5aggs": {
       "keys": [
@@ -103,5 +103,5 @@
       "why": "The line only reports where the opponent did best; a refusal to call before thanking staff does not answer it."
     }
   },
-  "yesHash": "0b5ids8dddc"
+  "yesHash": "188ft8kch9m"
 }
