@@ -2,35 +2,14 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7411,
+  "judged": 7447,
   "no": {
-    "12afc8os0mo": {
+    "021bvur2xlx": {
       "keys": [
-        "scene-talk.follow-confront.you-say-that-like-it-ends-it-the-crowd-is-still-waiting-on",
+        "scene-talk.follow-confront.if-i-ve-got-the-record-wrong-show-the-crowd-in-where",
         "scene-talk.reply-confess.you-re-right-opponent-i-said-more-than-i-should-have"
       ],
-      "why": "'You're right' agrees with a jab that the crowd is still waiting on the office; it neither answers nor moves on."
-    },
-    "1524b77vnvj": {
-      "keys": [
-        "scene-talk.follow-answer.worse-than-our-poll-had-it-it-wasnt-close",
-        "scene-talk.reply-refuse.not-yet-i-m-not-calling-opponent-until-the-count-is-certain"
-      ],
-      "why": "The aide only states that the loss was not close and asks for nothing, so \"Not yet. I'm not calling...\" answers a request that was never made."
-    },
-    "1d7r1gxir1h": {
-      "keys": [
-        "scene-talk.follow-confront.if-i-ve-got-the-record-wrong-show-the-crowd-where",
-        "scene-talk.reply-confess.you-re-right-opponent-i-said-more-than-i-should-have"
-      ],
-      "why": "Conceding 'You're right' answers a conditional challenge that asserted nothing, and never shows where the record is wrong."
-    },
-    "22sbbq2bkkj": {
-      "keys": [
-        "scene-talk.follow-confront.words-are-easy-name-one-thing-you-ve-done-for-people-here-that-they-can-check",
-        "scene-talk.reply-confess.you-re-right-opponent-i-said-more-than-i-should-have"
-      ],
-      "why": "A blanket concession does not name one thing the player has done, which is what was asked."
+      "why": "The rival only said 'if I've got the record wrong, show the crowd where', so 'You're right, I said more than I should have' agrees with a claim nobody made and ignores the request to show where."
     },
     "0d240j5aggs": {
       "keys": [
@@ -74,6 +53,13 @@
       ],
       "why": "The reply says there is nothing to wait for and to dial, but the line before warned that calling forfeits the recount, so it answers nothing raised."
     },
+    "1524b77vnvj": {
+      "keys": [
+        "scene-talk.follow-answer.worse-than-our-poll-had-it-it-wasnt-close",
+        "scene-talk.reply-refuse.not-yet-i-m-not-calling-opponent-until-the-count-is-certain"
+      ],
+      "why": "The aide only states that the loss was not close and asks for nothing, so \"Not yet. I'm not calling...\" answers a request that was never made."
+    },
     "15jucg8v69t": {
       "keys": [
         "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
@@ -109,6 +95,13 @@
       ],
       "why": "The line before gives a vote detail and does not push a call, so Not yet answers nothing asked."
     },
+    "1q3m9nxtqfe": {
+      "keys": [
+        "scene-talk.follow-confront.you-say-that-like-it-ends-it-the-crowd-in-is-still-waiting-for-you-to-say-someth",
+        "scene-talk.reply-confess.you-re-right-opponent-i-said-more-than-i-should-have"
+      ],
+      "why": "The rival complains the player has said too little ('still waiting for you to say something'), so confessing 'I said more than I should have' contradicts the earlier line."
+    },
     "1yl45mnadg8": {
       "keys": [
         "scene-talk.state-ask.that-s-lead-votes-ahead-who-do-you-thank-first",
@@ -131,5 +124,5 @@
       "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
     }
   },
-  "yesHash": "1p68bjz0ufs"
+  "yesHash": "21fvq0kx8k6"
 }
