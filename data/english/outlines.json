@@ -6,7 +6,17 @@
   "kinds": {
     "inaugural": {
       "surface": "dialogue",
-      "bridges": ["theme", "second", "third"],
+      "bridges": [
+        "theme",
+        "second",
+        "third",
+        "story",
+        "history",
+        "people",
+        "hope",
+        "families",
+        "call"
+      ],
       "budgets": {
         "*": 3,
         "theme-name": 1,
