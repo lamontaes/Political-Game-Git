@@ -35,6 +35,7 @@ import {
   type CandidateInputs,
 } from "./electorate-inputs";
 import { countParties, type RacePlace, type SampleVoter } from "./electorate";
+import { governmentProperName } from "./government-proper-name";
 import {
   lawSession,
   sessionQuestions,
@@ -1276,7 +1277,9 @@ function openingLocal(
     const whole =
       office.level === "county"
         ? (counties.find(
-            (place) => place.id === `county:${usps}|${office.governmentName}`,
+            (place) =>
+              place.id ===
+              `county:${usps}|${governmentProperName(office.governmentName, office.jurisdiction, "county")}`,
           )?.eligible ?? town)
         : town;
     if (!whole || whole <= 0) continue;

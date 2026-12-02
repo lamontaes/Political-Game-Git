@@ -1,0 +1,123 @@
+# Dec 1 wave: the live queue
+
+The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So every session, on both accounts, holds one standing goal: work its section of this file. New work goes here, never into a new goal. Only the CTO edits this file.
+
+**How it works:**
+
+- At every wake, fetch main and read your section.
+- Take your first unfinished item and build it to its Done when.
+- Work each item on its own branch, named `<role>/<item>` (for example `elections/e1`).
+- **Use the advisor liberally** (owner, Nov 26 and Dec 2): before every change, every design choice, every post that claims something, and before you say an item is up.
+- **An item is finished for you the moment you post one of these on #10703.** You don't wait for the CTO's mark:
+  - "<session>: <item> up as #N", with its PR marked ready and the proof in its body;
+  - "<session>: <item> posted", for an item whose Done when is a post;
+  - "<session>: <item> can't build", with why, the file and the line.
+- Then take the next item.
+- **Your goal holds when every item in your section is finished.** Post "<session>: queue empty" once and end your turn. Your wake brings you back when the CTO adds items.
+- The CTO marks items `up #N` and `done` at check-ins. "CTO's to fold" lines are the CTO's, never yours to wait on.
+- Merging is the CTO's job, never part of a Done when. When the CTO asks on #10703, fix your own open PRs: merge main in, or fix a red check that's yours.
+
+GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't push only to kick CI.
+
+## Elections
+
+- **E1. A win's news names the count and the other side.** Story Night's road read (#10703, 17:50 UTC): a win's story plays only the bare fallback, "Ella Sharpe takes Council member." The winner record the press desk reads has no `contested`, `atLarge`, `seat` or `winners` fact, so none of the 32 election-result pieces in the news bank can play. A one-vote win (121 to 120 in Demopolis, AL, five of six seats) reads like a landslide, and the returns line names only the top finisher before "You take it."
+  - Add the facts where the result is recorded (the one history), not in the press desk.
+  - **Worse, found since** (Story Night, #10703, 18:56 and 18:58 UTC): a winner's story can say the winner "came up short". Wallace SD (unopposed, "You won.") printed "Devon Yoder came up short in the race for Council member." Night's lead, not yet run: the road's story may come from `src/core2/past-news.ts`, which writes `election-result` with only `contestId`, `winnerId` and `winnerVotes`, or its `read.happened` is empty, so `day` is null. `printed-words.ts` `electionResult` sets the facts, so find which path the road's story takes. Ask Story Night for the `lives4` seeds.
+  - **Done when:** a played win at a drawn seed (`npm run words:composed -- --road`) prints a story with the count and the other side, and never says a winner came up short; a race with several seats names its winners; a test fails on main and passes on your branch.
+- CTO's to fold: #11307 (primary pairs), when Actions is back.
+
+## Reader
+
+- **R1. The President's addresses on the calendar.** The owner, Dec 2: "I thought it was a presidential address, not a State of the Union... What is the timeline here?" In the Story lead's export (`docs/story/playable/scenes.json` on `story-lead/playable-export`):
+  - Cherokee Ridge's first address to Congress plays May 16, 2025.
+  - Tumalo has none in 2025, but has a "Fellow citizens" address on Jan. 9, 2026 and a State of the Union on March 2, 2026.
+  - The calendar is `src/core2/office-day-federal-calendar.ts` (`jointAddress`) and `src/core2/office-day-federal-president.ts`.
+  - Trace each address to the calendar day or the day the road reached it. Fix it at the source: one inaugural (Jan. 20), one first-year address to Congress in its real week, then one State of the Union a year. Anything else needs its own occasion from the world (an address after a disaster). The address record carries its occasion.
+  - **Done when:** a table of every President's address by date and occasion, at road-1, road-2, road-3 and both saves, matches that rule; a test fails on main and passes on your branch.
+- **R2. The morning-after paper carries the result** (his stop S52; the CTO's answer to your 15:40 CTO?: it's a gap, not by design).
+  - The result runs in the paper's first issue after the count, on the paper's own schedule. For a daily, that's the morning after.
+  - **Done when:** in Renee's save, advanced past the count, News shows the result in the paper's first issue after it. If her paper is a daily, that's Nov. 5.
+- **R3. Governors' and mayors' addresses get news stories.** Story Speeches (#10703, 17:16 UTC): the press desk has no story kind for either, so their stories don't exist. Add them the way #11314 tells the President's address, through the outline planner, with the bank's own composition as the fallback.
+  - **Done when:** a played life's News carries a story the day after the governor's and the mayor's address, naming what was said; a test fails on main.
+
+## Congress
+
+- `done` **C1. Close the hearing count by the law rows.** Trace the majority's short agenda (you found two questions where it wants the law changed) to the law rows in force at each of the five seeds. Build nothing unless the trace finds an engine fault.
+  - **Done when:** the table is posted on #10703 ("Congress: C1 posted").
+- **C2. Other members' bills carry co-sponsors** (stopgap `SG-LEGISLATURE-cosponsors-player-bills`). Members sign on to the bills they agree with, by the one rule every member uses, so the chair's names-on-the-bill term reads something. Remove the stopgap row.
+  - **Done when:** at three drawn seeds, members' bills carry co-sponsors; the committee rows show the term nonzero where co-sponsors exist; a test fails on main; post before and after on hearings and acts.
+- CTO's to fold: #11315 (count script), when Actions is back.
+
+## Screens
+
+- **S1. Main's look check, red in about one drawn world in three.** Loop `ui-look` in drawn worlds until `politics > Government · div.members-pager.pager scrolls` and `politics > Bills · div.mx3col scrolls` reproduce, then fix both. Both are yours, from the pager and tab work.
+  - **Done when:** 20 drawn worlds in a row pass `ui-look`, listed with their seeds.
+- **S2. The Journal pop-up on the home screen** (stop 6, from Reader): it still shows January's text on Nov. 5 and Nov. 12. Replay: the Marietta life, advanced to Nov. 5 and then Nov. 12.
+  - **Done when:** the pop-up shows the newest Journal page on both days.
+- `done` CTO's to fold: #11294 and #11290, merged 1:45 p.m. ET.
+
+## Speed
+
+- `can't build (18:33 UTC: every cut changed winners)` **SP1. The focus circle in campaign work, reading 1** (CTO, 12:00 p.m. ET). State and federal races the player isn't in run on their calendar and results; the town and county stay at full detail. Measure first in a scratch tree, as you planned: winners, counts and turnout against base, then the year times. Post the measurement and who reads each campaign table before you build.
+  - **Done when:** year 4 at seed 79cd2d683232789e is under the bar, and the calibration checks hold (the re-election totals and their paired ablation, from the governing-measurement skill).
+- `done #11309` **SP2. #11309** conflicts with main after #11308.
+  - **Done when:** main is merged into #11309 and you've posted "Speed: SP2 up as #11309".
+- **SP3. The scaled turn** (your 18:33 finding: cutting turns changed every state and federal winner and some town races). Keep every turn for the races outside the circle, but run them at a lower cadence and weight each turn's effect by the days it stands for. That's the one engine doing less often what it already does, not a new system. Elections' queue is empty, so the change in `src/core2/modules/campaigns.ts` (`campaignWork`, the cadence lines) is yours; post "Speed: for Elections" with the diff before you build.
+  - **Done when:** at seed 79cd2d683232789e and two drawn seeds, the calibration checks hold (the re-election totals and their paired ablation, from the governing-measurement skill), the town and county races are unchanged, and the year-4 time is posted against base. If it doesn't reach the bar, post "can't build" with the numbers.
+
+## Story (the Max account)
+
+**How Story works the queue** (on top of the rules at the top of this file):
+
+- **Your wake:** besides the limit chain in check-in.md, keep one recurring wake at minutes 22 and 52 of every hour, so a quiet queue never leaves you idle for hours.
+- **At every wake, grade first.** Grade every batch waiting on you, then work your items.
+- **A writing item is finished when you post "<session>: <item> up for grading as #N"** on its draft PR. Marking it ready after its grade passes is a chore for your next wake, not part of the item.
+- **The ring:** Home grades Filing, Filing grades Campaign, Campaign grades Night, Night grades Speeches, and Speeches grades Home. The Story lead checks each grade.
+- **The two-hour fallback** (CTO, Dec 2): when a batch's grader hasn't posted for two hours, the next session in the ring that didn't write it grades it instead.
+- **A grade is the pre-grade** (the `pre-grade` skill): read on the played packet at three drawn places, the sameness gate where it applies, the owner's plain-sense test first ("would a plain person know exactly what this means and say it out loud?"), then his Dec 2 rulings in OWNER-DECISIONS. A lean read is not a grade. Post "<session>: graded <writer> batch #N", with a verdict per line. A grade posted is finished for you.
+- **The advisor, a ton** (owner, Dec 2: "very important for the story sessions to use the advisor button a ton, especially for skills and interpretations of my grades"). Call it on every reading of his grades, every grade you give, every skill line and every batch you mark ready. Each grade and each skills PR carries "Advisor: <what it changed or confirmed>".
+- **Mark a batch ready only after its grade passes** and the gates are green. The CTO merges ready, graded batches at check-ins. Never edit or delete a bank line: a failed line is replaced by a new one, and the rules pull the old one.
+
+**Grades owed now:**
+
+- Story Night's six (#11214, #11230, #11259, #11291, #11301, #11313): **Story Speeches**, by the fallback.
+- Story Filing's (#11173, #11222, #11231, #11234, #11237, #11292, #11299): **Story Home**, after its plain-sense reread.
+- Story Campaign's open beats (#11245, #11248, #11249, #11250, #11251, #11263, #11295): **Story Filing**. If Filing is still quiet at your wake, **Story Home** takes them by the fallback.
+- Story Speeches' (#11314 and the address batches as each is pushed): **Story Night**.
+- Story Home's (#11164, #11171, #11238): **Story Speeches**, after Night's six.
+
+### Story lead
+
+- **SL1. #11286** conflicts with main since #11285 merged. Merge main in.
+- **SL2. #11229** is red on `unit`, and **#11296** is red on `guards`. Fix both, or post that the red is main's, with the test name.
+- **SL3. The bridge between boxes** (owner, Dec 2, on the inaugural: a jump from the storms to optimism is "a jarring transition"). The planner says how each point follows from the one before, and one address holds one stand per question (box 2 against more foreign aid, box 7 for it, failed).
+  - **Done when:** a played inaugural at three drawn places has no point without its bridge, and no question said both ways; a test fails on main. Story Speeches waits on this.
+- **SL4. Today's readings, back through the advisor:** the ten cards (#11304), the address notes (`docs/coordination/wave-dec1/notes/2026-12-02-scene-player-addresses.md`) and the four line grades. Post what changed ("Story lead: SL4 posted").
+- **SL5. The fourth export head**, with the forced kinds, the concession call included. Post it ("Story lead: SL5 posted").
+- **SL6. The ways in, A and B, as one PR**, with the world change (who runs, in three drawn worlds) and whether a fresh player who goes to the meeting gets asked. That's once Story Filing's `invite-meeting` lines land, or with the stand-in reply record by 4 p.m. ET, labeled as one.
+
+### Story Home
+
+- **SH1. The plain-sense reread of your open lines** (your 17:27 UTC plan): openers first. Rewrite the failures as new lines, with their replies tied to them. Post the counts.
+- **SH2. Re-grade Story Filing's batches** (above), with his test first.
+
+### Story Filing
+
+- **SF1. `invite-meeting` lines** on `story-lead/party-meeting-invite-scene` (the lead's 18:45 UTC post): the chair calls to invite the player to the meeting on `{day}`. Replies are ask, agree and decline; after a no, press or accept. With `guest`, the chair says anyone's welcome and going doesn't sign them up. Open the PR from that branch.
+- **SF2. Grade Story Campaign's beats** (above).
+
+### Story Campaign
+
+- **SC1. #11187** (the town hall) is red on `repository` and `validate`. Merge main in and fix what's yours.
+- **SC2. Merge main into your open beats PRs** so their checks run fresh once Actions is back.
+
+### Story Night
+
+- **SN1. The concession call's opening** (the lead's 17:05 UTC find): "{name} turns the television down, and the room goes quiet around you" describes a home, but the call happens at the returns party. Write new openers for that room. The rules pull the old one.
+
+### Story Speeches
+
+- **SS1. Grade Story Night's six** (above). Then grade Story Home's three.
+- **SS2. The inaugural, from his A2v1 notes** (OWNER-DECISIONS, Dec 2, "The President's addresses"): weight and imagery in the point lines, the event named ("which storm"), the speaker's record in their own voice, no riddle lines. The bridges are SL3.
+- **SS3. The mayors' "the town"** left in three address boxes, from your `outlines.json` short forms. Use the place's own word ("here", the town's name, "the county").
