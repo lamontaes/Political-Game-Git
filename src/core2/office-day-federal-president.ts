@@ -630,9 +630,14 @@ export function deliverAddress(
     source: { tag: address.tag, citation: address.sourceUrl, asOf: day },
     publicRecord: true,
     news: true,
-    facts: Object.fromEntries(
-      statements.map((s) => [s.question, String(s.position)]),
-    ),
+    facts: {
+      ...Object.fromEntries(
+        statements.map((s) => [s.question, String(s.position)]),
+      ),
+      // The occasion the calendar gave it, which the director's address of the
+      // same day carries too (`address:occasion`).
+      occasion: address.kind,
+    },
   });
   const id = `joint-address:${api.state.date}`;
   officeHost.keep(api, {
