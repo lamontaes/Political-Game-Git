@@ -357,7 +357,7 @@ export function toldSentences(
     return point
       ? asOpening(
           row,
-          { ...withoutPointFacts(facts), ...point.facts },
+          { ...(withoutPointFacts(facts) as Facts), ...point.facts },
           point.question,
         )
       : asOpening(row, facts, plan.points[P.zero]?.question ?? null);

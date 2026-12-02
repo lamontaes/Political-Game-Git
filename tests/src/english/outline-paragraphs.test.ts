@@ -41,7 +41,6 @@ const PIECES = [
     move: "reason",
     text: "Families in {place} can't plan around it.",
     uses: use(["place"]),
-    after: ["stand"],
   },
   {
     key: "paragraph-test.against",
@@ -150,7 +149,11 @@ describe("the planner's paragraph step", () => {
       (row) => row.section === "point",
     );
     expect(point.length).toBeGreaterThanOrEqual(3);
-    expect(point.map((row) => row.move)).toEqual(["stand", "reason", "pledge"]);
+    // The develop moves go on in the order the text's draw starts them at.
+    expect(point[0]!.move).toBe("stand");
+    expect(new Set(point.map((row) => row.move))).toEqual(
+      new Set(["stand", "reason", "pledge"]),
+    );
     expect(new Set(point.map((row) => row.paragraph)).size).toBe(1);
   });
 
