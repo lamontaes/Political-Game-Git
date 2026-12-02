@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T23:01:25.973Z",
+ "generatedAt": "2026-12-02T23:20:40.592Z",
  "mainSha": "46e03d011233b7a7a0d8a2d2b24ee9b77b54fa93",
  "branches": [
   "main",
@@ -51,6 +51,7 @@
   "story-speeches/ss4-bridges",
   "story-lead/sl8",
   "story-lead/sl7",
+  "story-lead/an-address",
   "story-lead/playable-export"
  ],
  "notes": [
@@ -41455,7 +41456,7 @@
     "office": "president"
    },
    "boxes": [
-    "Vice President Michelle Harrison, members of Congress, and fellow citizens everywhere. I came into a America that was already carrying a heavy load, and I say so to explain, not to excuse.",
+    "Vice President Michelle Harrison, members of Congress, and fellow citizens everywhere. I came into an America that was already carrying a heavy load, and I say so to explain, not to excuse.",
     "We have argued about more foreign aid before, and each time the country came out of it a little fairer. Patience pays.",
     "Plenty of families are saving a little again, after four years of better pay.",
     "Which brings me to the wider world, where people have asked me where I stand. As of today, we send dollars abroad that could help people at home. I'm against any move to increase foreign aid, and I'd veto the bill. Those who'd increase foreign aid love America as much as I do.",
