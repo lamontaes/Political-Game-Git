@@ -13,7 +13,7 @@ import {
   rowsOnRecord,
 } from "../../../src/director/strings";
 
-const index = cardsByString(SITUATION_LIBRARY);
+const index = cardsByString(SITUATION_LIBRARY, CIRCUMSTANCES);
 
 /** The causes the full loop tried before the index: every type, every cause, in order. */
 function everyCauseThatCouldMatch(moment: {
@@ -40,7 +40,7 @@ function everyCauseThatCouldMatch(moment: {
 
 describe("the director's strings", () => {
   it("is built once per library", () => {
-    expect(cardsByString(SITUATION_LIBRARY)).toBe(index);
+    expect(cardsByString(SITUATION_LIBRARY, CIRCUMSTANCES)).toBe(index);
   });
 
   it("reaches the same causes as the full loop, in library order, for every label the library names", () => {

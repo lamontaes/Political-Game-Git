@@ -42,6 +42,7 @@ import type {
 } from "../core2/types";
 import directorJson from "./data/director.json" with { type: "json" };
 import {
+  CIRCUMSTANCES,
   circumstanceLabel,
   circumstancePicks,
   queuedOf,
@@ -298,7 +299,7 @@ export function createDirector(
     circumstanceLast: new Map(),
   };
   /** The cards on each string (strings.ts): a record's circumstance rows by its kind. */
-  const strings = cardsByString(SITUATION_LIBRARY);
+  const strings = cardsByString(SITUATION_LIBRARY, CIRCUMSTANCES);
   /** Today's records some circumstance could stage, as they are recorded. */
   const circumstanceQueue: QueuedRecord[] = [];
   /** Records held for rows that come days after them (the morning after), by the day they come. */
