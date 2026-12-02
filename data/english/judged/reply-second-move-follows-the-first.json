@@ -2,15 +2,1996 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7151,
+  "judged": 7778,
   "no": {
+    "00ag6ws2vvi": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "00rboe20404": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-for-office-i-won-t-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "00x77wfe34t": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "017uj3f2r7x": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.i-m-not-signing-ask-someone-in-place-who-knows-you-better"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "01d19az1yq6": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-for-office-i-won-t-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "01jv1bvktr3": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "01lqwmvfaje": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-decline.we-re-on-different-sides-of-i-can-t-sign-for-you-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "01o1ur4ril9": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "01rg1hyzxev": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "01toj12hong": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.sure-people-in-place-should-get-to-choose-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "01xnxvyo5b5": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "02pfohn7hsq": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "02vvgpd8zgc": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "036zosyt0c0": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0383dsfyv9p": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "03m6ozmkldt": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "04lnxpmfg2x": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "04nu2yuoob9": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-before-vote-day"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "05ds7zx3los": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "06gj7sdbi5m": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "06vkcp866nm": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.sure-people-in-place-should-get-to-choose-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "07f9ch1wxew": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "07ngt2256k1": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.my-name-s-on-enough-lists-in-place-i-ll-pass-on-the-petition"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "07rpxa8myr0": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "07uq33oy9ex": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "07vlp9xfgyy": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "080seub8020": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "08832vgqyl2": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "08y0gwbrl03": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.sure-everybody-in-place-should-get-a-shot-give-me-the-pen"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "09c774a6s2n": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "09gnjtnuz3v": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-on-the-race-for-office",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "09k5dqebx96": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.we-re-on-different-sides-of-i-can-t-sign-for-you-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "09ko1vvm1jf": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "09mo2zxxz7h": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "09timpgkxn1": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-decline.i-m-with-you-on-but-i-don-t-sign-petitions-at-the-door-come-back-when-you-re-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0bn5z63zfar": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0bv6sijuztc": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0csinorny6e": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0dp2urqc2wc": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0eflo9pqcix": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0ekr2ysyap5": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0eoiuq2mi5j": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.fine-i-ll-put-my-name-down-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0exyo5m8iae": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.sure-everybody-in-place-should-get-a-shot-give-me-the-pen"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "0fpo7xxyjk8": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "0g79hkm74np": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0gk882rij3k": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0gr0gkai7m9": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0grxbb69tsb": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0guf0z29d1y": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-for-office-i-won-t-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0gz19lu5mdy": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.i-m-not-signing-ask-someone-in-place-who-knows-you-better"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0h5t7b5qhih": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.my-name-s-on-enough-lists-in-place-i-ll-pass-on-the-petition"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0hjh71muik8": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0hjmcka4hlv": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.no-i-d-be-signing-for-someone-i-know-nothing-about-and-nobody-in-place-asked-me-to"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0hux6p32omf": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0i2wiwuy2y4": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "0j0otxepn4b": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0j39zxwj5s3": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.we-re-on-different-sides-of-i-can-t-sign-for-you-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0jr18mgt8sd": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-been-by-yet",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate asked a question about the rival and this reply does not answer it."
+    },
+    "0k0w0zmrsek": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "0kc8pyb14v5": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0khsfmgle4h": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-before-vote-day"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0klgmcvtq5j": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "0kumtb5nemk": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0kzctiiewhe": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.we-re-on-different-sides-of-i-can-t-sign-for-you-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0l3i5ppsftq": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0lkoq8qi80j": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.self-you-didn-t-need-to-ask-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0ls5elcza1i": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.i-m-with-you-on-but-i-don-t-sign-petitions-at-the-door-come-back-when-you-re-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0m2qjcuwmi3": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0mfg5ncfagu": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0n2gx92gh9f": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-been-by-yet",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate asked a question about the rival and this reply does not answer it."
+    },
+    "0n6bag8tttt": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.alright-i-ll-sign-for-office-right-here"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0ncajv9t3ly": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.my-name-s-on-enough-lists-in-place-i-ll-pass-on-the-petition"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0ndz9fswlkb": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0np5xivbvqu": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0ok36bbicd5": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.you-ve-been-by-before-i-m-still-not-signing-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0ons4dsse35": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-decline.i-m-with-you-on-but-i-don-t-sign-petitions-at-the-door-come-back-when-you-re-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0pbtu2qo61l": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.alright-i-ll-sign-for-office-right-here"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0pcfeslwplz": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0pczrlncf8h": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0pvi8ebg8uj": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-said-where-they-stand-on-about",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate asked a question about the rival and this reply does not answer it."
+    },
+    "0pvlonlikgi": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-before-vote-day"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0qkf5x5z0pk": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0r5u3jrla7n": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.alright-i-ll-sign-for-office-right-here"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0raamzhezch": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0rci0evjfi2": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0rzth6hc7yt": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0sl0c7kjuaa": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0spipzx8v9q": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.sure-everyone-in-place-should-have-a-say-in-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0syu477ve3z": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-in-place-i-won-t-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0t7dk0m1pej": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "0tcicpzh7pj": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0tl0kmlpi51": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.sure-everyone-in-place-should-have-a-say-in-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0tlvrmryg6f": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-decline.i-m-with-you-on-but-i-don-t-sign-petitions-at-the-door-come-back-when-you-re-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0tn7om2i5rw": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0tpc5v6tq6f": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.hand-me-the-pen-i-d-like-to-see-your-name-on-the-ballot-in-place"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0tsg6z5x29g": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.you-ve-been-by-before-i-m-still-not-signing-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0u0oqo5h71e": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.i-m-not-signing-ask-someone-in-place-who-knows-you-better"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0ubn31nu0jj": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0uqaxcehw27": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.no-i-d-be-signing-for-someone-i-know-nothing-about-and-nobody-in-place-asked-me-to"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0uzi4p505u6": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-decline.we-re-on-different-sides-of-i-can-t-sign-for-you-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0vbl9rs0wl3": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0vexu5i47k1": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0vf9il2dj9u": {
+      "keys": [
+        "scene-talk.follow-press.here-s-where-i-am-i-d-stand",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "Asks the candidate what they would do after the candidate already said where they stand."
+    },
+    "0vg5s0z1inm": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.hand-me-the-pen-i-d-like-to-see-your-name-on-the-ballot-in-place"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "0vhbixwaucw": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0wkfp1p1ruy": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0wkqoumdvze": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.hand-me-the-pen-i-d-like-to-see-your-name-on-the-ballot-in-place"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0wxq5s8z9xj": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0wz0swp82vs": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-decline.i-m-with-you-on-but-i-don-t-sign-petitions-at-the-door-come-back-when-you-re-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0x3rrcq0qhb": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0xm99k1474w": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0xo7r7g57jh": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-been-by-yet",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate asked a question about the rival and this reply does not answer it."
+    },
+    "0y5wo84nvqj": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0yh0210qwbm": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0zgfccq49vc": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-decline.i-m-with-you-on-but-i-don-t-sign-petitions-at-the-door-come-back-when-you-re-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "0zthe0qzhgu": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "0zubtrfq7p0": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.no-i-d-be-signing-for-someone-i-know-nothing-about-and-nobody-in-place-asked-me-to"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "106zk0sxqch": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.sure-everybody-in-place-should-get-a-shot-give-me-the-pen"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "10m3z50pyrt": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "10z8jreylqu": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.sure-everybody-in-place-should-get-a-shot-give-me-the-pen"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "10zrj8p0r63": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.self-you-didn-t-need-to-ask-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "11u3dppc5cy": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "11ud6vtj0hw": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "12dpmcuki2o": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "12jgyh08sjr": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "137hlovj0pl": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-decline.we-re-on-different-sides-of-i-can-t-sign-for-you-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "139trjdrb7k": {
+      "keys": [
+        "scene-talk.follow-press.we-can-disagree-on-and-still-give-the-ballot-a-second-name-for",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "Says \"I'm with you\" right after the candidate framed it as a disagreement."
+    },
+    "13cpbszvnge": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "13uwpu4x1om": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "14i1c9w8adq": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-on-the-race-for-office",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
     "1524b77vnvj": {
       "keys": [
         "scene-talk.follow-answer.worse-than-our-poll-had-it-it-wasnt-close",
         "scene-talk.reply-refuse.not-yet-i-m-not-calling-opponent-until-the-count-is-certain"
       ],
       "why": "The aide only states that the loss was not close and asks for nothing, so \"Not yet. I'm not calling...\" answers a request that was never made."
+    },
+    "15s7lte8hao": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-on-the-race-for-office",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "1600ov1tg3f": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "16cdbgls1rr": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.i-m-not-signing-ask-someone-in-place-who-knows-you-better"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "16p6c2l5br2": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "16t6vd6k8oy": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "16vcooh3ffq": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-said-where-they-stand-on-about",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate asked a question about the rival and this reply does not answer it."
+    },
+    "16wu733qji3": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "17841jgnead": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "17jsx449ju6": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.sure-people-in-place-should-get-to-choose-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "17wvjuzph5l": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-said-where-they-stand-on-about",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate asked a question about the rival and this reply does not answer it."
+    },
+    "18bmntadpot": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1981ldkze5k": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "19ngh4vebf9": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "19ngw7gewl8": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "19qa0ohdkxq": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "19xst9wvl3l": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.sure-everyone-in-place-should-have-a-say-in-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "1ajmhujk07c": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.sure-people-in-place-should-get-to-choose-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "1b3jprvph6q": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.self-you-didn-t-need-to-ask-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1bum3an1kfn": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-in-place-i-won-t-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1cawyw305qe": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1cxh48dxwxp": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.sure-everyone-in-place-should-have-a-say-in-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "1d0mabqxrr0": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1deppgl3pbu": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1elu3vbpmeu": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.i-m-with-you-on-but-i-don-t-sign-petitions-at-the-door-come-back-when-you-re-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1erc3saeuop": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "1ezqwetrbxh": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.self-you-didn-t-need-to-ask-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1g1ql5bqy23": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-for-office-i-won-t-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1g5emnlmuuv": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1gavh2t9w1b": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1gdcvsurxmv": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1gl3qgepev9": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1gq1bilmi2e": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.fine-i-ll-put-my-name-down-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1gtokxkqszc": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1gtyrc711jc": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.hand-me-the-pen-i-d-like-to-see-your-name-on-the-ballot-in-place"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1gw6if1szzq": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.fine-i-ll-put-my-name-down-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1gyw2c052kn": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1gyxkgmcmtl": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.sure-people-in-place-should-get-to-choose-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1h2bgl5xdyl": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1hbo4xthiif": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-decline.we-re-on-different-sides-of-i-can-t-sign-for-you-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1htqu25t54n": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.fine-i-ll-put-my-name-down-for-office"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "1hz14gx7zlr": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.hand-me-the-pen-i-d-like-to-see-your-name-on-the-ballot-in-place"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "1i5ugv92tfm": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1ixoa7j1ldn": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1jjzesyabev": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.sure-people-in-place-should-get-to-choose-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1jqqgxm2j3s": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1jtj7j7bmil": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.alright-i-ll-sign-for-office-right-here"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "1k4a401dv7q": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.i-m-not-signing-ask-someone-in-place-who-knows-you-better"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1kgyf6qqeta": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-decline.i-m-with-you-on-but-i-don-t-sign-petitions-at-the-door-come-back-when-you-re-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1kqgja9tj64": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1l9rv2e1yz2": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "1laicz06a0u": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1lfitl4woyx": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.no-i-d-be-signing-for-someone-i-know-nothing-about-and-nobody-in-place-asked-me-to"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1m1r6m5q5wi": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.hand-me-the-pen-i-d-like-to-see-your-name-on-the-ballot-in-place"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1mjs7n3g6ch": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.hand-me-the-pen-i-d-like-to-see-your-name-on-the-ballot-in-place"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1n1huqekzun": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1npwanvfbvj": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-said-where-they-stand-on-about",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate asked a question about the rival and this reply does not answer it."
+    },
+    "1o2dsojt08w": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-in-place-i-won-t-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1p40p08u5ry": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.sure-everybody-in-place-should-get-a-shot-give-me-the-pen"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1phj08yseu7": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "1po8vo5ufzf": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1pt4gcmnuu9": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1pw5j8b33tp": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.my-name-s-on-enough-lists-in-place-i-ll-pass-on-the-petition"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1qdlwyajssp": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "1r2ewywtogc": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-decline.we-re-on-different-sides-of-i-can-t-sign-for-you-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1rbdzmehuak": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.sure-everybody-in-place-should-get-a-shot-give-me-the-pen"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1rdci38f072": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.i-m-with-you-on-but-i-don-t-sign-petitions-at-the-door-come-back-when-you-re-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1rdeb7eru3j": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.sure-everybody-in-place-should-get-a-shot-give-me-the-pen"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "1rgqiwqri4a": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1rtstes276n": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.you-ve-been-by-before-i-m-still-not-signing-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1sbv3i2op2m": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1sotj62hga5": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1ss5huuzq43": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1sskdy7t7zg": {
+      "keys": [
+        "scene-talk.follow-press.then-you-know-what-i-d-do-on-a-signature-only-gets-me-the-chance-to-do-it",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "Asks the candidate what they would do after the candidate already said where they stand."
+    },
+    "1t0a2icj1sz": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1t9xnm3tdlj": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.self-you-didn-t-need-to-ask-i-ll-sign"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "1uxl5qmxt7u": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1v1mxx0gj3h": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1v536oc7la2": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "1v7a0qmyo3h": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "1v7rdq6lw17": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-decline.we-re-on-different-sides-of-i-can-t-sign-for-you-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1vmt9eogac5": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1vt1nlosy7s": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1whdg5zjr3e": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.we-re-on-different-sides-of-i-can-t-sign-for-you-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1x7elckqscz": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1xsri9aesau": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1yelalvxx1m": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "1zinczof8a5": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "2038ny0ig5i": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.i-m-with-you-on-but-i-don-t-sign-petitions-at-the-door-come-back-when-you-re-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "20b86ejh2sa": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "218l34jueeh": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "21i7ejbg9xo": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "21juy3zr9bm": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.self-you-didn-t-need-to-ask-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "21t2223bfyx": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "21yvchbbmts": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "21zmlzup9u3": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.sure-everyone-in-place-should-have-a-say-in-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "22927sa7pm7": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.my-name-s-on-enough-lists-in-place-i-ll-pass-on-the-petition"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "22jyjycvs3z": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "22n8lueyzb2": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-been-by-yet",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate asked a question about the rival and this reply does not answer it."
+    },
+    "23575u524ur": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "23cfelyv4be": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "23g17fguxia": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-before-vote-day"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "23scuww12j7": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "24ancc8ffb8": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-agree.fine-i-ll-put-my-name-down-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "24l75miyep0": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.fine-i-ll-put-my-name-down-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "24lpm0ipq4c": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "25ljhoupl8o": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.sure-everyone-in-place-should-have-a-say-in-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "26drpsqwv4s": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-in-place-i-won-t-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "26w11mry4md": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2714vian2ie": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "271df09a32r": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "272ucp4ysck": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-said-where-they-stand-on-about",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate asked a question about the rival and this reply does not answer it."
+    },
+    "275dmrsizig": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.alright-i-ll-sign-for-office-right-here"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "27bxjqw2ei9": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.you-ve-been-by-before-i-m-still-not-signing-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "27hepxs3erl": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-said-where-they-stand-on-about",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate asked a question about the rival and this reply does not answer it."
+    },
+    "27rpxygm5qj": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.fine-i-ll-put-my-name-down-for-office"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "27whi0s5iiz": {
+      "keys": [
+        "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+        "scene-talk.reply-agree.sure-people-in-place-should-get-to-choose-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "285j4s45jr9": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "285mixkjd3z": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.alright-i-ll-sign-for-office-right-here"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "28b0g0q39ja": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-on-the-race-for-office",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "28kx3ubn7cc": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "28y4q4gkhb6": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.you-ve-been-by-before-i-m-still-not-signing-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "29fviisvazs": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.self-you-didn-t-need-to-ask-i-ll-sign"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "29kdp5ad6e4": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "29kg4kr7qfh": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.no-i-d-be-signing-for-someone-i-know-nothing-about-and-nobody-in-place-asked-me-to"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "29ogaxezbw9": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.we-re-on-different-sides-of-i-can-t-sign-for-you-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2a6zkcsiyfd": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "2a8df094vsy": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2a9435ij9q2": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-for-office-i-won-t-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2a9x756qr5g": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2abukv25j4i": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "2almnq8ritb": {
+      "keys": [
+        "scene-talk.follow-press.has-rival-been-by-yet",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate asked a question about the rival and this reply does not answer it."
+    },
+    "2aqquinh8hg": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2arxvko4us3": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2ayxuvi1slc": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "2c1n9xi16ud": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-my-run-for-office-thank-you",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2caj2ztuyj2": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.alright-i-ll-sign-for-office-right-here"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2cqa2aj2dcx": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "2crav9bno1w": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2cx8thj4x6e": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2cy0qwfbklv": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-on-the-race-for-office",
+        "scene-talk.reply-agree.we-don-t-see-the-same-way-i-ll-sign-anyway-because-the-ballot-should-have-more-t"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "2cz116i8yb9": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2dfix05nw2t": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2djhgs5sdeg": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2dr8vfxal71": {
+      "keys": [
+        "scene-talk.follow-thank.thanks-that-means-more-coming-from-you-every-name-counts-for-office",
+        "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2e6hmk535lf": {
+      "keys": [
+        "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-on-the-race-for-office",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate just accepted a refusal and moved on, so agreeing to sign here ignores that exchange."
+    },
+    "2eg7pgx5xlw": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+        "scene-talk.reply-decline.i-m-with-you-on-but-i-don-t-sign-petitions-at-the-door-come-back-when-you-re-on"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2ej0780go7k": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+        "scene-talk.reply-agree.sure-everyone-in-place-should-have-a-say-in-who-s-on-the-ballot-so-i-ll-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2emsrv2dyhz": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-before-vote-day"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2etvgqa0nx8": {
+      "keys": [
+        "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
+        "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2f2j4n1s6ez": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-that-s-one-more-before-due",
+        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2ffjfe47qv5": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+        "scene-talk.reply-agree.i-m-with-you-on-so-i-ll-sign-tell-me-what-you-d-do-about-it"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2fn7z4yeyb4": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+        "scene-talk.reply-decline.not-today-thanks-i-don-t-know-enough-about-the-race-for-office"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
+    },
+    "2fnpxl099wv": {
+      "keys": [
+        "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+        "scene-talk.reply-decline.i-don-t-follow-the-race-in-place-i-won-t-sign"
+      ],
+      "why": "The candidate is thanking the resident as if they already signed, so this reply repeats or contradicts it."
     }
   },
-  "yesHash": "2dpnfepeyqa"
+  "yesHash": "112592zs8he"
 }
