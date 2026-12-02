@@ -34,6 +34,7 @@ import outlineJournalBank from "../../data/english/parts/outline-journal.json" w
 import type { EntityId } from "../core2/kernel/brands";
 import { stableHash } from "../core2/kernel/ids";
 import { admittedParts, directorSlots } from "./bank-parts";
+import { SAID_AS_DATA } from "./said-as";
 import {
   renderGroundedEnglish,
   type AuthoredEnglishVariant,
@@ -122,6 +123,8 @@ interface ShapeRow {
 }
 
 const OUTLINES = outlineData as unknown as {
+  /** Slots said by their short form once their budget is spent (`shortWhenSpent`). */
+  readonly shortWhenSpent?: readonly string[];
   readonly disasterWords: Readonly<Record<string, string>>;
   readonly kinds: Readonly<Record<string, OutlineRow>>;
   readonly shapes: Readonly<Record<string, ShapeRow>>;
@@ -270,6 +273,42 @@ const slotsOf = (text: string) =>
  */
 const saidOf = (facts: TellingFacts, slot: string) =>
   (facts[slot]?.text ?? slot).toLowerCase().replace(/[.!?]+$/, "");
+
+/**
+ * The short form a spent slot is said by (`said-as.json` `slotAgain`, the one
+ * table the scene composer reads too), for the slots `shortWhenSpent` names:
+ * a slot whose short form reads right in every kind of text.
+ */
+const SHORT_WHEN_SPENT: Readonly<Record<string, string>> = Object.fromEntries(
+  (OUTLINES.shortWhenSpent ?? []).flatMap((slot) => {
+    const short = (
+      SAID_AS_DATA as unknown as { slotAgain?: Record<string, unknown> }
+    ).slotAgain?.[slot];
+    return typeof short === "string" ? [[slot, short]] : [];
+  }),
+);
+
+/**
+ * The facts with each slot whose full words have spent their budget said by
+ * its short form instead ("the country" for the nation's name; Story
+ * Speeches and the CTO, Dec 2), the records it cites the same. The short
+ * form has a budget of its own, counted as its own words.
+ */
+function shortWhereSpent(
+  kind: string,
+  facts: TellingFacts,
+  spent: ReadonlyMap<string, number>,
+): TellingFacts {
+  let out: Record<string, TellingFacts[string]> | null = null;
+  for (const [slot, short] of Object.entries(SHORT_WHEN_SPENT)) {
+    const fact = facts[slot];
+    if (!fact?.text || fact.text === short) continue;
+    if ((spent.get(saidOf(facts, slot)) ?? 0) < budgetOf(kind, slot)) continue;
+    out ??= { ...facts };
+    out[slot] = { ...fact, text: short };
+  }
+  return out ?? facts;
+}
 
 /** How many sentences may say a slot's words: the slot's own budget, else the row's default (`*`). */
 const budgetOf = (kind: string, slot: string) => {
@@ -445,7 +484,11 @@ function wordMove(
   text: string;
   facts: readonly string[];
   ids: readonly EntityId[];
+  /** What each of the piece's slots said, as the budgets count it. */
+  said: readonly string[];
 } | null {
+  // A slot whose budget is spent is said short where it has a short form.
+  const said = shortWhereSpent(input.kind, input.facts, spent);
   const fitting = partsOf(input.kind).filter(
     (part) =>
       part.move === move &&
@@ -454,8 +497,7 @@ function wordMove(
       !(part.use.excludesFacts ?? []).some((fact) => !!input.facts[fact]) &&
       slotsOf(part.text).every(
         (slot) =>
-          (spent.get(saidOf(input.facts, slot)) ?? 0) <
-          budgetOf(input.kind, slot),
+          (spent.get(saidOf(said, slot)) ?? 0) < budgetOf(input.kind, slot),
       ),
   );
   const earlier = new Set(input.said ?? []);
@@ -500,7 +542,7 @@ function wordMove(
       bankVersion: BANK_VERSION,
       stage: move,
       sourceRecordIds: input.sourceRecordIds,
-      facts: input.facts,
+      facts: said,
       ...(input.knower
         ? {
             speaker: { personId: input.knower, traits: {} },
@@ -537,6 +579,7 @@ function wordMove(
     ),
     facts: result.usedFactKeys,
     ids: result.sourceRecordIds,
+    said: [...new Set(slotsOf(part.text).map((slot) => saidOf(said, slot)))],
   };
 }
 
@@ -679,9 +722,7 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
         )
           continue;
         taken.add(worded.part.key);
-        for (const said of new Set(
-          slotsOf(worded.part.text).map((slot) => saidOf(here, slot)),
-        ))
+        for (const said of worded.said)
           spending.set(said, (spending.get(said) ?? 0) + 1);
         saying.push({
           section: section.name,
@@ -735,9 +776,7 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
         spending,
       );
       if (bridge) {
-        for (const said of new Set(
-          slotsOf(bridge.part.text).map((slot) => saidOf(here, slot)),
-        ))
+        for (const said of bridge.said)
           spent.set(said, (spent.get(said) ?? 0) + 1);
         told = [
           {

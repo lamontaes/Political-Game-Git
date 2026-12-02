@@ -272,9 +272,10 @@
     }
   },
   "slotAgain": {
-    "about": "Once a line in a scene has said an office or a seat in full, every later line of that scene says it short (the CTO, Dec 2, on Story Home's grade of the clerk's lines: \"county commissioner in District 1\" three times in four lines; the owner, Nov 12: \"saying the full name every time. There needs to be pronouns and titles\"). By the slot the line fills; words only, the scene composer reads them (src/director/scene-talk.ts). The town said once is \"the town\" after (the CTO, Dec 2, 04:22), and the opponent their surname (\"{surname}\": the last word of the name the record gives, without what they are).",
+    "about": "Once a line in a scene has said an office or a seat in full, every later line of that scene says it short (the CTO, Dec 2, on Story Home's grade of the clerk's lines: \"county commissioner in District 1\" three times in four lines; the owner, Nov 12: \"saying the full name every time. There needs to be pronouns and titles\"). By the slot the line fills; words only, the scene composer reads them (src/director/scene-talk.ts). The town said once is \"the town\" after (the CTO, Dec 2, 04:22), and the opponent their surname (\"{surname}\": the last word of the name the record gives, without what they are). The nation's name said its budget's worth of times in an address is \"the country\" after (the outline planner, for the slots outlines.json shortWhenSpent names).",
     "office": "the seat",
     "seat": "the seat",
+    "nation": "the country",
     "nounsAfter": [
       "debate",
       "debates",
