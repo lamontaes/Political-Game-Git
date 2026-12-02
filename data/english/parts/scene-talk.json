@@ -103709,7 +103709,7 @@
       "key": "scene-talk.follow-press.that-s-good-but-i-d-like-to-know-you-ll-hold-the-line-on-even-if-the-others-don.agr",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "That's good. But I'd like to know you'll hold the line on {issue} even if the others don't.",
+      "text": "That's good. But I'd like to know you'll stay with {issue} even if the others don't.",
       "uses": [
         {
           "subject": "scene",
@@ -103743,7 +103743,7 @@
       "key": "scene-talk.reply-answer.i-ll-hold-it-on-as-far-as-i-can-where-i-can-t-you-ll-hear-it-from-me-before-you.agr",
       "move": "reply-answer",
       "kind": "spoken",
-      "text": "I'll hold it on {issue} as far as I can. Where I can't, you'll hear it from me before you hear it from anyone else.",
+      "text": "I'll keep to it on {issue} as far as I can. Where I can't, you'll hear it from me first.",
       "uses": [
         {
           "subject": "scene",
@@ -103811,7 +103811,7 @@
       "key": "scene-talk.reply-offer.then-sit-where-i-can-see-you-next-time-it-ll-keep-me-honest-on.agr",
       "move": "reply-offer",
       "kind": "spoken",
-      "text": "Then sit where I can see you next time. It'll keep me honest on {issue}.",
+      "text": "Then sit where I can see you next time. It will remind me what I promised on {issue}.",
       "uses": [
         {
           "subject": "scene",
@@ -104215,7 +104215,7 @@
       "key": "scene-talk.reply-relent.that-was-my-miss-you-deserved-more-than-a-nod-and-the-next-hand-on.dec",
       "move": "reply-relent",
       "kind": "spoken",
-      "text": "That was my miss. You deserved more than a nod and the next hand on {issue}.",
+      "text": "That was my mistake. You deserved a real answer on {issue}, not a nod and the next question.",
       "uses": [
         {
           "subject": "scene",
