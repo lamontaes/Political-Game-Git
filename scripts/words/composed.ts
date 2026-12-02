@@ -109,6 +109,14 @@ const DAY_AFTER_OPENING = 1;
 /** The most days one jump goes toward the election, so each night is read before the next. */
 /** How long the force pass runs before the life is saved with what it reached (two 60-minute lives saved nothing, Dec 2). */
 const FORCE_MINUTES = 45;
+/** Kinds forced before the rest, when the life never met them. */
+const FORCE_FIRST: readonly string[] = [
+  "race-lost",
+  "race-won",
+  "family-filing",
+  "filing",
+  "advice",
+];
 const NIGHTS_EVERY_DAYS = 30;
 /** The days after election day the road waits for the night's returns. */
 const NIGHT_DAYS = 3;
@@ -1001,7 +1009,13 @@ export async function playLife(
     const start = unmet.length
       ? Number.parseInt(stableHash(draw.seed).slice(0, 8), 16) % unmet.length
       : 0;
-    const toForce = [...unmet.slice(start), ...unmet.slice(0, start)];
+    const rotated = [...unmet.slice(start), ...unmet.slice(0, start)];
+    // The kinds the owner's page asked for first (CTO, Dec 2: election
+    // night's other scenes, the clerk's counter, family filing, the mentor,
+    // the concession call), then the rest from this life's place.
+    const first = (type: Json) =>
+      FORCE_FIRST.includes(String(type.key)) ? 0 : 1;
+    const toForce = [...rotated].sort((a, b) => first(a) - first(b));
     const until = Date.now() + FORCE_MINUTES * 60_000;
     for (const [at, type] of toForce.entries()) {
       if (Date.now() > until) {
