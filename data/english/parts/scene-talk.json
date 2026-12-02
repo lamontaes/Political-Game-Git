@@ -100700,7 +100700,7 @@
       "key": "scene-talk.follow-answer.then-call-the-ones-who-matter-most-and-send-word-through-the-rest-nobody-from-of",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Then call the ones who matter most, and send word through the rest. Nobody from {office} will mind how it reached them.",
+      "text": "Then call the ones who matter most, and send word through the rest. Nobody from {office} will care how it reached them.",
       "uses": [
         {
           "subject": "scene",
