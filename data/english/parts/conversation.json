@@ -18305,6 +18305,190 @@
       "date": "2026-12-02"
     },
     {
+      "key": "conversation.own-view-back-core.because-reason-for-and-i-haven-t-heard-anyone-give-me-a-better-reason-yet",
+      "move": "own-view-back-core",
+      "kind": "spoken",
+      "text": "Because {reason-for}, and I haven't heard anyone give me a better reason yet.",
+      "uses": [
+        {
+          "move": "own-view-back-core",
+          "subject": "own-view-back",
+          "role": "core",
+          "requiresFacts": ["has-reason", "side-for", "reason-for"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "core"
+      },
+      "bearing": "steady",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-back-core.honestly-it-comes-down-to-this-reason-for-everything-else-i-hear-is-noise-next-t",
+      "move": "own-view-back-core",
+      "kind": "spoken",
+      "text": "Honestly, it comes down to this: {reason-for}. Everything else I hear is noise next to it.",
+      "uses": [
+        {
+          "move": "own-view-back-core",
+          "subject": "own-view-back",
+          "role": "core",
+          "requiresFacts": ["has-reason", "side-for", "reason-for"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "core"
+      },
+      "bearing": "blunt",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-back-core.i-never-said-it-out-loud-before-but-reason-for-that-s-all-it-is-for-me",
+      "move": "own-view-back-core",
+      "kind": "spoken",
+      "text": "I never said it out loud before, but {reason-for}. That's all it is for me.",
+      "uses": [
+        {
+          "move": "own-view-back-core",
+          "subject": "own-view-back",
+          "role": "core",
+          "requiresFacts": ["has-reason", "side-for", "reason-for"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "core"
+      },
+      "bearing": "tender",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-back-core.because-reason-against-and-i-haven-t-heard-anyone-give-me-a-better-reason-yet",
+      "move": "own-view-back-core",
+      "kind": "spoken",
+      "text": "Because {reason-against}, and I haven't heard anyone give me a better reason yet.",
+      "uses": [
+        {
+          "move": "own-view-back-core",
+          "subject": "own-view-back",
+          "role": "core",
+          "requiresFacts": ["has-reason", "side-against", "reason-against"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "core"
+      },
+      "bearing": "steady",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-back-core.honestly-it-comes-down-to-this-reason-against-everything-else-i-hear-is-noise-ne",
+      "move": "own-view-back-core",
+      "kind": "spoken",
+      "text": "Honestly, it comes down to this: {reason-against}. Everything else I hear is noise next to it.",
+      "uses": [
+        {
+          "move": "own-view-back-core",
+          "subject": "own-view-back",
+          "role": "core",
+          "requiresFacts": ["has-reason", "side-against", "reason-against"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "core"
+      },
+      "bearing": "blunt",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-back-core.i-never-said-it-out-loud-before-but-reason-against-that-s-all-it-is-for-me",
+      "move": "own-view-back-core",
+      "kind": "spoken",
+      "text": "I never said it out loud before, but {reason-against}. That's all it is for me.",
+      "uses": [
+        {
+          "move": "own-view-back-core",
+          "subject": "own-view-back",
+          "role": "core",
+          "requiresFacts": ["has-reason", "side-against", "reason-against"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "core"
+      },
+      "bearing": "tender",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-back-core.every-raise-at-employer-costs-somebody-s-hours-and-i-ve-seen-whose-go-first",
+      "move": "own-view-back-core",
+      "kind": "spoken",
+      "text": "Every raise at {employer} costs somebody's hours, and I've seen whose go first.",
+      "uses": [
+        {
+          "move": "own-view-back-core",
+          "subject": "own-view-back",
+          "role": "core",
+          "requiresFacts": ["why-payroll", "employer"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "core"
+      },
+      "bearing": "guarded",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-back-core.rent-in-place-keeps-climbing-and-pay-doesn-t-so-i-stopped-believing-it-would-wor",
+      "move": "own-view-back-core",
+      "kind": "spoken",
+      "text": "Rent in {place} keeps climbing and pay doesn't, so I stopped believing it would work out.",
+      "uses": [
+        {
+          "move": "own-view-back-core",
+          "subject": "own-view-back",
+          "role": "core",
+          "requiresFacts": ["why-money", "place"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-back",
+        "part": "core"
+      },
+      "bearing": "guarded",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
       "key": "conversation.own-view-say-core.you-bring-up-about-and-i-m-dead-set-against",
       "move": "own-view-say-core",
       "kind": "spoken",
@@ -38344,6 +38528,81 @@
       "origin": "authored",
       "author": "the before-and-around writer",
       "date": "2026-11-24"
+    },
+    {
+      "key": "conversation.own-view-take-core.i-m-glad-you-see-it-that-way-decider-should-hear-it-from-more-people-than-us",
+      "move": "own-view-take-core",
+      "kind": "spoken",
+      "text": "I'm glad you see it that way. {decider} should hear it from more people than us.",
+      "uses": [
+        {
+          "move": "own-view-take-core",
+          "subject": "own-view-take",
+          "role": "core",
+          "requiresFacts": ["stand", "decider"],
+          "stages": ["agree"],
+          "excludesFacts": ["story-decided"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-take",
+        "part": "core"
+      },
+      "bearing": "warm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-take-core.i-d-rather-argue-about-about-with-you-than-agree-with-a-stranger",
+      "move": "own-view-take-core",
+      "kind": "spoken",
+      "text": "I'd rather argue about {about} with you than agree with a stranger.",
+      "uses": [
+        {
+          "move": "own-view-take-core",
+          "subject": "own-view-take",
+          "role": "core",
+          "requiresFacts": ["stand", "about"],
+          "stages": ["disagree"],
+          "excludesFacts": ["story-decided"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-take",
+        "part": "core"
+      },
+      "bearing": "warm",
+      "elements": ["father-and-daughter-who-would-rather-not-talk-politics"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.own-view-take-core.fair-enough-come-back-to-me-after-decider-votes-and-tell-me-whether-you-still-th",
+      "move": "own-view-take-core",
+      "kind": "spoken",
+      "text": "Fair enough. Come back to me after {decider} votes and tell me whether you still think so.",
+      "uses": [
+        {
+          "move": "own-view-take-core",
+          "subject": "own-view-take",
+          "role": "core",
+          "requiresFacts": ["stand", "decider"],
+          "stages": ["disagree"],
+          "excludesFacts": ["story-decided"]
+        }
+      ],
+      "piece": {
+        "of": "own-view-take",
+        "part": "core"
+      },
+      "bearing": "calm",
+      "elements": ["father-and-daughter-who-would-rather-not-talk-politics"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
     },
     {
       "key": "conversation.own-view-say-core.side-for-since-you-ask-i-think-reason-for",
