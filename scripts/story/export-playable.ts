@@ -217,7 +217,7 @@ function main() {
       // The people the scene stages carry `personId`; everyone who speaks,
       // staged or heard, is kept beside the staging as `cast`.
       const people = ((scene.stage?.people ?? []) as Json[])
-        .map((row) => ({ ...row, id: row.personId ?? row.id }))
+        .map((row): Json => ({ ...row, id: row.personId ?? row.id }))
         .filter((row) => row.id !== life.playerId);
       const speakers = new Set(
         Object.values(built.nodes)

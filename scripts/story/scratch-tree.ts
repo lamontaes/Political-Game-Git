@@ -89,7 +89,7 @@ function union(ours: Json, theirs: Json, own: ReadonlySet<string>): Json {
         at.set(key, merged.length);
         merged.push(item);
       } else if (item && typeof item === "object" && own.has(item.key))
-        merged[at.get(key)] = item;
+        merged[at.get(key)!] = item;
     }
     return merged;
   }

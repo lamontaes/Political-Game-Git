@@ -123,13 +123,13 @@ type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-ex
 async function ask(
   method: string,
   route: string,
-  body?: Json,
+  payload?: Json,
 ): Promise<Json | null> {
   const reply = await benchRequest(
     method,
     new URL(route, "http://bench"),
     { developer: true },
-    body ? JSON.stringify(body) : "",
+    payload ? JSON.stringify(payload) : "",
   );
   const body = JSON.parse(String(reply.body)) as Json | null;
   if (reply.status !== 200)
