@@ -101514,6 +101514,243 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
+      "key": "scene-talk.reply-ask.do-i-need-to-be-in-a-party-to-file-for-seat",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Do I need to be in a party to file for {seat}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "ask", "key": "routine" },
+      "bearing": "curious",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-ask.if-i-want-a-party-behind-me-for-seat-who-do-i-see",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "If I want a party behind me for {seat}, who do I see?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "ask", "key": "routine" },
+      "bearing": "guarded",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-ask.can-i-file-for-seat-on-my-own-or-does-a-party-have-to-back-me",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Can I file for {seat} on my own, or does a party have to back me?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "ask", "key": "routine" },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.no-i-take-your-papers-for-seat-whether-you-have-a-party-or-not-whether-a-party-p",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "No. I take your papers for {seat} whether you have a party or not. Whether a party puts its name on you for the race is the county party's call, and their office is where you'd ask.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.do-i-need-to-be-in-a-party-to-file-for-seat",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "answer", "key": "routine" },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.you-can-file-for-seat-on-your-own-and-plenty-do-a-party-s-name-on-the-ballot-is",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "You can file for {seat} on your own, and plenty do. A party's name on the ballot is a different thing, and the county party decides that, not me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.do-i-need-to-be-in-a-party-to-file-for-seat",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "answer", "key": "routine" },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.the-county-party-i-only-take-papers-but-they-re-the-ones-who-decide-who-carries",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The county party. I only take papers, but they're the ones who decide who carries their name for {seat}, and I'd see them before {deadline} comes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.if-i-want-a-party-behind-me-for-seat-who-do-i-see",
+          "requiresFacts": ["seat", "deadline"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "answer", "key": "routine" },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.start-with-the-county-party-s-office-they-ll-tell-you-what-they-want-from-a-cand",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Start with the county party's office. They'll tell you what they want from a candidate for {seat}, and they can tell you faster than I can before {deadline}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.if-i-want-a-party-behind-me-for-seat-who-do-i-see",
+          "requiresFacts": ["seat", "deadline"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "answer", "key": "routine" },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.that-s-a-question-for-the-county-party-not-for-me-i-d-go-and-ask-them-what-they",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "That's a question for the county party, not for me. I'd go and ask them what they look for in a candidate before {deadline} passes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.if-i-want-a-party-behind-me-for-seat-who-do-i-see",
+          "requiresFacts": ["office", "deadline"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "answer", "key": "routine" },
+      "bearing": "steady",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.on-your-own-is-fine-i-file-everyone-the-same-way-and-nothing-in-my-book-says-a-p",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "On your own is fine. I file everyone the same way, and nothing in my book says a party has to sign for you. If you want the county party behind you for {seat}, go and see them, and do it before {deadline}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.can-i-file-for-seat-on-my-own-or-does-a-party-have-to-back-me",
+          "requiresFacts": ["seat", "deadline"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "answer", "key": "routine" },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.neither-your-papers-for-seat-go-in-with-me-the-same-either-way-a-party-backing-y",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Neither. Your papers for {seat} go in with me the same either way. A party backing you is something you'd get from the county party, and it can wait until after you file.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.can-i-file-for-seat-on-my-own-or-does-a-party-have-to-back-me",
+          "requiresFacts": ["seat"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "answer", "key": "routine" },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
       "key": "scene-talk.follow-answer.i-can-tell-you-what-the-records-say-about-seat-and-the-rest-is-yours-to-find-out",
       "move": "follow-answer",
       "kind": "spoken",
