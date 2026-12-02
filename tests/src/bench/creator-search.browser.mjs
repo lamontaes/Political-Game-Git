@@ -1,6 +1,7 @@
 /* global process, console, document, getComputedStyle */
-// The state and town search fields in the creator carry the gold edge at rest
-// and on focus (the Kit 13 gold, #d6bd84). Run against the bench:
+// The creator's one town search field carries the gold edge at rest and on focus (the Kit 13
+// gold, #d6bd84), and so does it while it holds a typed search with its plate of towns open. Run
+// against the bench:
 //   BENCH_PORT=3000 node tests/src/bench/creator-search.browser.mjs [out-prefix]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -31,26 +32,22 @@ try {
   await page.locator("#cr-given").fill("Test");
   await page.locator("#cr-family").fill("Person");
   await page.waitForFunction(() => document.getElementById("cr-given").value);
-  await page.locator('[data-testid="state-search"]').waitFor();
-  await page.mouse.move(1400, 880);
-  const rest = await border("state-search");
-  console.log("state search at rest", rest);
-  if (prefix) await page.screenshot({ path: `${prefix}-states.png` });
-  assert.ok(isGold(rest), "the state search shows no gold edge at rest");
-  await page.locator('[data-testid="state-search"]').focus();
-  assert.ok(isGold(await border("state-search")), "no gold edge on focus");
-  await page.locator("#cr-states button").first().click();
   await page.locator('[data-testid="place-search"]').waitFor();
   await page.mouse.move(1400, 880);
   const town = await border("place-search");
   console.log("town search at rest", town);
+  if (prefix) await page.screenshot({ path: `${prefix}-town.png` });
   assert.ok(isGold(town), "the town search shows no gold edge at rest");
   await page.locator('[data-testid="place-search"]').focus();
   assert.ok(isGold(await border("place-search")), "no gold edge on focus");
+  // Typing opens the plate of towns; the field keeps its edge.
+  await page.locator('[data-testid="place-search"]').fill("Mar");
+  await page.locator("#cr-towns button").first().waitFor();
+  assert.ok(isGold(await border("place-search")), "no gold edge while typing");
+  if (prefix) await page.screenshot({ path: `${prefix}-towns.png` });
   await page.mouse.move(1400, 880);
   await page.locator("#cr-given").evaluate((n) => n.blur());
-  if (prefix) await page.screenshot({ path: `${prefix}-towns.png` });
-  console.log("PASS both searches carry the gold edge");
+  console.log("PASS the town search carries the gold edge");
 } finally {
   await browser.close();
 }

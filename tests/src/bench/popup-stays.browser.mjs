@@ -59,7 +59,7 @@ try {
       out[`${panelId}After`] = !toast.hidden;
       hideToast(toast);
     }
-    // Up when a menu opens: it comes down and returns when the menu closes.
+    // Up when a menu opens: it was seen, so it comes down and is dropped (CTO, Dec 2, rule (b)).
     showToast(toast, 8);
     const sheet = document.getElementById("sheet");
     sheet.hidden = false;
@@ -91,8 +91,8 @@ try {
   );
   assert.equal(
     held.upAfterMenu,
-    true,
-    "the pop-up did not return after the menu",
+    false,
+    "a pop-up the player had seen came back after the menu",
   );
   assert.equal(held.closed, true, "the pop-up did not close at once");
   assert.deepEqual(errors, [], errors.join("; "));

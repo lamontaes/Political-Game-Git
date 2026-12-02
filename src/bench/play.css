@@ -68,6 +68,12 @@
 
 /* ---- Kit 13 tokens ---- */
 :root {
+  /* The creator keeps one size: the portrait's room and the look rows' room are reserved, so the panel never moves as rows come and go. */
+  --creator-portrait: 196px;
+  --creator-rows: 412px;
+  /* A creator row's lock, and a day of the date picker. */
+  --lock-size: 26px;
+  --date-cell: 38px;
   /* Issues: the space between the Level and In force bars. */
   --issues-gap: 18px;
   /* A week's row in the calendar's month: room for two things named on a day. */
@@ -81,6 +87,9 @@
   --panel-art: url("/ui/kit13/panel.png");
   --panel-edge: 40px;
   --panel-edge-small: 26px;
+  --here-pad-top: 14px;
+  --here-pad-x: 18px;
+  --here-pad-bottom: 6px;
   --panel-tint: rgba(14, 13, 11, 0.42);
   --panel-tint-inset: 4px;
   --panel-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
@@ -121,6 +130,34 @@
   --brass-lo: #806337;
   --key: linear-gradient(#34343a, #1d1d20);
   --key-hover: linear-gradient(#3e3e44, #26262a);
+  /* The rail's round buttons, from the approved mock's .rbtn. */
+  --rail-size: 44px;
+  --rail-icon: 23px;
+  --rail-ink: #dcc48c;
+  --rail-ink-hover: #f6dfae;
+  --rail-ink-on: #fff3d6;
+  --rail-glass: radial-gradient(
+    circle at 50% 32%,
+    rgba(64, 60, 53, 0.96),
+    rgba(20, 19, 17, 0.96)
+  );
+  --rail-glass-on: radial-gradient(circle at 50% 32%, #8f7442, #4a3b22);
+  --rail-rest-shadow:
+    inset 0 1px 1px rgba(255, 236, 190, 0.36),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.6), 0 2px 7px rgba(0, 0, 0, 0.6);
+  --rail-hover-shadow:
+    inset 0 1px 1px rgba(255, 236, 190, 0.5),
+    0 0 18px 3px rgba(232, 196, 120, 0.36),
+    inset 0 0 14px rgba(232, 196, 120, 0.18), 0 2px 7px rgba(0, 0, 0, 0.6);
+  --rail-on-shadow:
+    inset 0 1px 0 rgba(255, 236, 190, 0.35), 0 0 16px rgba(232, 196, 120, 0.38);
+  --rail-dot: #f0c96a;
+  --rail-dot-size: 9px;
+  --rail-dot-glow:
+    0 0 0 2px rgba(20, 19, 17, 0.94), 0 0 8px rgba(240, 201, 106, 0.85);
+  --rail-tip-ink: #f6efe0;
+  --rail-tip-glass: rgba(18, 17, 15, 0.95);
+  --rail-tip-glow: 0 0 14px rgba(232, 196, 120, 0.24);
   --raised: linear-gradient(#4a4a50, #2a2a2e);
   --lying: #ffc9bd;
   /* The shared signal colors: the one place a menu reads them (color-blind mode swaps them). */
@@ -254,7 +291,6 @@ body {
 /* Only what is typed into stays selectable. */
 input,
 textarea,
-select,
 [contenteditable] {
   user-select: text;
   -webkit-user-select: text;
@@ -342,14 +378,14 @@ ol {
   max-width: 100%;
   margin: 0 auto;
 }
-/* No plate and no band behind the busts (CTO, Nov 24: boxes, against the owner's
-   Nov 5 and Nov 23 rules): each bust stands straight on the room in a soft pool
-   of light that fades out. */
+/* A strip stands straight on the room, each bust in a soft pool of light that fades
+   out (the talk box's speaker and a set's screen). The corner's people stand on one
+   dark glass plate instead (#here, below). */
 .bust-strip .busts-person {
   position: relative;
   isolation: isolate;
 }
-.bust-strip .busts-person::before {
+:is(#talk-strip, #tv-screen) .bust-strip .busts-person::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -414,7 +450,7 @@ ol {
   color: var(--text);
   padding-bottom: 8px;
   white-space: nowrap;
-  /* Read on a bright sky now that no dark pool sits behind it. */
+  /* Read on a bright sky when no plate sits behind it. */
   text-shadow:
     0 1px 2px rgba(0, 0, 0, 0.9),
     0 0 6px rgba(0, 0, 0, 0.6);
@@ -527,8 +563,46 @@ ol {
   top: calc(var(--gutter) + 1px);
   right: var(--gutter);
 }
+/* One dark, see-through glass plate behind the group, the same as the menu panels
+   (owner, Dec 1 sitting: "Dark glass plate"; Nov 24: "They need to have some kind of box"). */
 #here .bust-strip {
   --bust: 96px;
+  isolation: isolate;
+  padding: var(--here-pad-top) var(--here-pad-x) var(--here-pad-bottom);
+  border: 2.5px solid transparent;
+  border-image: var(--panel-art) 64 fill / var(--panel-edge-small) stretch;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  box-shadow: var(--panel-shadow);
+}
+#here .bust-strip::before {
+  content: "";
+  position: absolute;
+  inset: var(--panel-tint-inset);
+  z-index: -1;
+  pointer-events: none;
+  background: var(--panel-tint);
+}
+#here .busts-row {
+  padding: 0;
+}
+/* A cell a bust and its gap wide: a long name wraps under its bust and never runs into
+   the next one's (owner, Dec 1 sitting, S20). */
+#here .bust-strip .busts-person {
+  width: calc(var(--mine) * 1.3);
+}
+#here .busts-name,
+#here .busts-role {
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* The speaker leaves the corner for the box: a plate with nobody left on it is gone. */
+#game:has(#talk:not([hidden]))
+  #here
+  .bust-strip:not(:has(.busts-person:not(.in-talk))) {
+  display: none;
 }
 /* A menu or the front screens take the room. */
 #game.sheet-open #here,
@@ -564,11 +638,6 @@ ol {
   #here
   .bust-strip {
   --bust: 96px;
-}
-#game:has(:is(#ballot, #election-day, #returns, #meeting, #desk):not([hidden]))
-  #here
-  .busts-row {
-  padding: 0 8px;
 }
 /* Three stand in the room the panel leaves; the rest are the faces on it. */
 #game:has(:is(#ballot, #election-day, #returns, #meeting, #desk):not([hidden]))
@@ -733,9 +802,24 @@ button:disabled {
   cursor: default;
   opacity: 0.4;
 }
+/* A disabled button takes no pointer events of its own; the hover reason finds it by position
+   (ui/hover-reason.mjs) and shows its reason on one small plate in the panel's look. */
+.reason-plate {
+  position: fixed;
+  z-index: 60;
+  max-width: 260px;
+  padding: 8px 12px;
+  pointer-events: none;
+  border-image-width: var(--panel-edge-small);
+  color: var(--cream);
+  font: 500 var(--t-label) / 1.35 var(--ui);
+}
+.reason-plate[hidden] {
+  display: none;
+}
+
 button:focus-visible,
-input:focus-visible,
-select:focus-visible {
+input:focus-visible {
   outline: 1px solid var(--gold);
   outline-offset: 2px;
 }
@@ -840,33 +924,39 @@ select:focus-visible {
   border-color: transparent;
   box-shadow: none;
 }
-/* Icons: gold line icons on round glass keys, a column over the player card. */
+/* The rail's round buttons (the approved mock's .rbtn, Nov 7): dark glass with soft light, a
+   gold line icon, no hairline ring. Hover is a warm halo, the open one a lit brass fill. */
 .ring {
   position: relative;
-  width: 52px;
-  height: 52px;
+  width: var(--rail-size);
+  height: var(--rail-size);
   display: grid;
   place-items: center;
-  background:
-    url("/ui/kit13/button-grain.svg") 0 0 / 96px 64px,
-    var(--key);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0;
+  color: var(--rail-ink);
+  background: var(--rail-glass);
+  border: 0;
   border-radius: 50%;
-  box-shadow:
-    0 2px 0 rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  box-shadow: var(--rail-rest-shadow);
 }
 .ring svg {
-  width: 28px;
-  height: 28px;
+  width: var(--rail-icon);
+  height: var(--rail-icon);
   fill: none;
-  stroke: var(--gold);
-  stroke-width: 1.6;
+  stroke: currentColor;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 /* Under a resting pointer on load nothing lights (play.mjs, the dock's settle). */
-#dock.settling .ring:hover,
+#dock.settling .ring:hover {
+  color: var(--rail-ink);
+  box-shadow: var(--rail-rest-shadow);
+}
+#dock.settling .ring.active:hover {
+  color: var(--rail-ink-on);
+  box-shadow: var(--rail-on-shadow);
+}
 #dock.settling .action:hover:not(:disabled) {
   background:
     url("/ui/kit13/button-grain.svg") 0 0 / 96px 64px,
@@ -882,17 +972,18 @@ select:focus-visible {
 .ring.unread::after {
   content: "";
   position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 11px;
-  height: 11px;
+  top: 3px;
+  right: 3px;
+  width: var(--rail-dot-size);
+  height: var(--rail-dot-size);
   border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 2px var(--iron);
+  background: var(--rail-dot);
+  box-shadow: var(--rail-dot-glow);
 }
 .ring.active {
-  background: var(--raised);
-  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--rail-ink-on);
+  background: var(--rail-glass-on);
+  box-shadow: var(--rail-on-shadow);
 }
 /* Thin light close X and return arrow. */
 .glyph {
@@ -1049,11 +1140,12 @@ select:focus-visible {
     0 0 16px rgba(214, 88, 64, 0.35);
 }
 .ring:hover {
-  background:
-    var(--halo-frame),
-    url("/ui/kit13/button-grain.svg") 0 0 / 96px 64px,
-    var(--key-hover);
-  box-shadow: var(--halo-glow);
+  color: var(--rail-ink-hover);
+  box-shadow: var(--rail-hover-shadow);
+}
+.ring.active:hover {
+  color: var(--rail-ink-on);
+  box-shadow: var(--rail-on-shadow);
 }
 .lie-scales:hover:not(:disabled) svg {
   filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7));
@@ -1066,8 +1158,7 @@ select:focus-visible {
 /* Fields. Search: icon and text at rest, a thin box on hover, a solid box with a caret when
    clicked. Dropdown: plain text at rest with no chevron, a thin box on hover, a plain list when
    open. */
-input,
-select {
+input {
   font: 400 var(--t-ui) var(--ui);
   color: var(--text);
   background: transparent;
@@ -1082,12 +1173,10 @@ select {
     border-color 0.2s ease,
     background-color 0.2s ease;
 }
-input:hover:not(:focus),
-select:hover:not(:focus) {
+input:hover:not(:focus) {
   border-color: rgba(242, 237, 228, 0.28);
 }
-input:focus,
-select:focus {
+input:focus {
   outline: none;
   background-color: rgba(8, 8, 9, 0.72);
   border-color: var(--gold);
@@ -1117,28 +1206,6 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 input#place::-webkit-calendar-picker-indicator {
   display: none;
-}
-/* A dropdown is a control at rest (menu look: "clickable things need a cue
-   at rest"): the glass of a button and a small mark at its right. */
-select {
-  -webkit-appearance: none;
-  appearance: none;
-  padding: 5px 30px 5px 12px;
-  cursor: pointer;
-  border-color: rgba(255, 255, 255, 0.16);
-  border-radius: var(--control-radius);
-  background:
-    linear-gradient(45deg, transparent 50%, var(--gold) 50%) calc(100% - 17px)
-      55% / 6px 6px no-repeat,
-    linear-gradient(135deg, var(--gold) 50%, transparent 50%) calc(100% - 11px)
-      55% / 6px 6px no-repeat,
-    var(--key);
-}
-select option,
-select optgroup {
-  background: var(--c-1f1f21);
-  color: var(--text);
-  padding: 4px 8px;
 }
 /* Checkboxes: a gold outline; checked, a gold check. */
 input[type="checkbox"] {
@@ -1272,30 +1339,9 @@ input[type="range"]::-moz-range-thumb {
   padding: 6px 10px;
   flex: 1 1 auto;
 }
-#cr-character .date-row {
-  margin: 0;
-  grid-template-columns: minmax(0, 6.2fr) minmax(0, 2.9fr) minmax(0, 7.9fr);
-  gap: 6px;
-}
-/* Room at the right for the dropdown's mark, so a long month ("November")
-   and "1982 (age 42)" are never drawn under it. */
-#cr-character .date-row select {
-  padding: 5px 18px 5px 7px;
-  font-size: var(--t-label);
-  background-position:
-    calc(100% - 11px) 55%,
-    calc(100% - 5px) 55%,
-    0 0;
-}
-#cr-character .group.row > :not(.label):not(.date-row):not(.choices) {
+#cr-character .group.row > :not(.label-cell):not(.choices):not(.date-picker) {
   grid-column: 1 / -1;
   justify-self: start;
-}
-#cr-character .date-row .field {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 4px;
 }
 #cr-character .choices .action {
   white-space: nowrap;
@@ -1358,7 +1404,9 @@ input[type="range"]::-moz-range-thumb {
 }
 /* A picked button is a lit brass fill: no corner mark on any control (owner, Nov 5). */
 .action[aria-pressed="true"],
-.action[aria-pressed="true"]:hover {
+.action[aria-pressed="true"]:hover,
+#sheet-body .action[aria-pressed="true"],
+#sheet-body .action[aria-pressed="true"]:hover {
   color: var(--iron);
   text-shadow: none;
   border-color: transparent;
@@ -1373,29 +1421,10 @@ input[type="range"]::-moz-range-thumb {
     0 0 14px rgba(214, 189, 132, 0.35);
 }
 /* The creator's fields always show their box, empty or filled. */
-#cr-character .field input,
-#cr-character .field select {
+#cr-character .field input {
   border-color: rgba(242, 237, 228, 0.28);
   background-color: rgba(8, 8, 9, 0.45);
 }
-/* Month, day and year on one line, each label over its box, one height. */
-.date-row {
-  display: grid;
-  grid-template-columns: 3fr 1.4fr 2.6fr;
-  gap: 10px;
-  margin: 6px 0 8px;
-}
-.date-row .field {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 4px;
-  padding: 0;
-}
-.date-row select {
-  width: 100%;
-  max-width: none;
-}
-
 /* ---- Title screen ---- */
 .menu {
   left: 56px;
@@ -1517,18 +1546,10 @@ input[type="range"]::-moz-range-thumb {
 #front:has(#cr-screen:not([hidden])) {
   width: min(1180px, calc(var(--vw) * 0.94));
 }
-/* Before a gender is picked there is no person and no look: the creator is its one column,
-   and a second column opens beside it with the person once a gender is picked (owner, Nov 17). */
-#front:has(#cr-screen.no-gender:not([hidden])) {
-  width: min(560px, calc(var(--vw) * 0.94));
-}
 #cr-screen {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 22px;
   align-items: start;
-}
-#cr-screen.no-gender {
-  grid-template-columns: minmax(0, 1fr);
 }
 #cr-look-col {
   display: flex;
@@ -1536,11 +1557,18 @@ input[type="range"]::-moz-range-thumb {
   gap: 8px;
   align-items: stretch;
 }
-#cr-look-col[hidden] {
-  display: none;
+/* Before a gender is picked the look's room stays, so nothing moves when the person arrives
+   (owner, Dec 1: the panel jumped). */
+#cr-look-col.waiting {
+  visibility: hidden;
 }
 #cr-figure {
   align-items: center;
+  height: var(--creator-portrait);
+}
+#cr-rows {
+  min-height: var(--creator-rows);
+  align-content: start;
 }
 #cr-figure .strip-name {
   text-align: center;
@@ -1563,33 +1591,29 @@ input[type="range"]::-moz-range-thumb {
 #cr-screen .secbody {
   padding-bottom: 8px;
 }
-/* The place list takes the rest of its column, so the creator has no dead space under
-   it; it scrolls only when it holds more than the column's height (owner, Nov 17:
-   no empty space in the creator). */
+/* The two columns have their room from the first frame; nothing in the panel scrolls. */
 #cr-screen.strip-screen {
   align-items: stretch;
 }
 #cr-who-col,
 #cr-place-sec,
 #cr-place-sec .secbody,
-#cr-place,
-#cr-state-pick:not([hidden]),
-#cr-town-pick:not([hidden]) {
+#cr-place {
   display: flex;
   flex-direction: column;
   min-height: 0;
 }
 #cr-place-sec,
 #cr-place-sec .secbody,
-#cr-place,
-#cr-state-pick,
-#cr-town-pick {
+#cr-place {
   flex: 1 1 auto;
 }
-#cr-screen .choice-list {
-  flex: 1 1 150px;
-  min-height: 150px;
-  max-height: none;
+#cr-town-pick {
+  position: relative;
+}
+/* The typed town's matches: a dark glass plate under the field, a few rows, never scrolling. */
+#cr-towns {
+  width: 100%;
 }
 #cr-screen .acts {
   justify-content: flex-end;
@@ -1648,37 +1672,23 @@ input[type="range"]::-moz-range-thumb {
 #cr-character .group.missing input {
   border-color: var(--red);
 }
-/* The states and towns: a box of rows that scrolls inside itself, under the
-   game's own thin scroller (owner, Oct 28: no native scroller; Oct 29: no Back or
-   Continue on any menu). */
-.choice-list {
-  max-height: 400px;
-  overflow-y: auto;
-  margin-top: 6px;
-}
 /* Every menu body that holds more than it shows scrolls inside its panel with the
    game's own scroller: a thin gold bar, never the system's. */
-.choice-list,
 #sheet-body,
 #person-facts,
-#news-reader-body,
 #ballot-races,
 .pick-list {
   scrollbar-width: thin;
   scrollbar-color: rgba(214, 189, 132, 0.55) transparent;
 }
-.choice-list::-webkit-scrollbar,
 #sheet-body::-webkit-scrollbar,
 #person-facts::-webkit-scrollbar,
-#news-reader-body::-webkit-scrollbar,
 #ballot-races::-webkit-scrollbar,
 .pick-list::-webkit-scrollbar {
   width: 6px;
 }
-.choice-list::-webkit-scrollbar-thumb,
 #sheet-body::-webkit-scrollbar-thumb,
 #person-facts::-webkit-scrollbar-thumb,
-#news-reader-body::-webkit-scrollbar-thumb,
 #ballot-races::-webkit-scrollbar-thumb,
 .pick-list::-webkit-scrollbar-thumb {
   background: rgba(214, 189, 132, 0.55);
@@ -1686,6 +1696,167 @@ input[type="range"]::-moz-range-thumb {
 }
 #front input[type="search"] {
   width: 100%;
+}
+/* A creator row's name, with its lock before it. */
+.label-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lock-toggle {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--lock-size);
+  height: var(--lock-size);
+  padding: 0;
+  color: var(--text-3);
+  background: none;
+  border: 0;
+  border-radius: var(--control-radius);
+  cursor: pointer;
+}
+.lock-toggle svg {
+  width: 100%;
+  height: 100%;
+}
+.lock-toggle:hover {
+  color: var(--text-strong);
+  background: var(--pick-hover);
+  box-shadow: var(--pick-hover-glow);
+}
+.lock-toggle[aria-pressed="true"],
+.lock-toggle[aria-pressed="true"]:hover {
+  color: var(--iron);
+  background: linear-gradient(
+    var(--brass-hi),
+    var(--gold) 55%,
+    var(--brass-lo)
+  );
+  box-shadow: none;
+}
+/* The game's own menu in place of the system's pop-up list: a button that names the choice,
+   and a dark glass plate of buttons under it. A long list spreads over columns, never scrolls. */
+.choice-menu,
+.date-picker {
+  position: relative;
+  display: inline-block;
+}
+.choice-trigger,
+.date-trigger {
+  margin: 0;
+  text-align: left;
+}
+.choice-plate,
+.date-plate {
+  position: absolute;
+  isolation: isolate;
+  z-index: 30;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  padding: 10px;
+  /* The menu panel's own edge and glass (a small cut), not a drawn rectangle. */
+  border: 2.5px solid transparent;
+  border-image: var(--panel-art) 64 fill / var(--panel-edge-small) stretch;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  box-shadow: var(--panel-shadow);
+}
+.choice-plate::before,
+.date-plate::before {
+  content: "";
+  position: absolute;
+  inset: var(--panel-tint-inset);
+  z-index: -1;
+  pointer-events: none;
+  background: var(--panel-tint);
+}
+.choice-plate[hidden],
+.date-plate[hidden] {
+  display: none;
+}
+.choice-plate:not(.town-plate) {
+  display: grid;
+  grid-template-columns: repeat(var(--choice-columns, 1), max-content);
+  gap: 2px 8px;
+}
+.choice-group,
+.choice-found {
+  display: contents;
+}
+.choice-search {
+  grid-column: 1 / -1;
+  margin: 0 0 4px;
+}
+.choice-group-name {
+  grid-column: 1 / -1;
+  font: var(--group-font);
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.choice-option {
+  margin: 0;
+  text-align: left;
+  white-space: nowrap;
+}
+.town-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  left: 0;
+  right: 0;
+}
+.town-plate .item.town {
+  margin: 0;
+  width: 100%;
+  text-align: left;
+}
+/* A match is one line: the town, and its count at the right. */
+.town-plate .item.town .town-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.town-plate .item.town span,
+.town-plate .item.town small {
+  display: inline;
+}
+/* The date picker's plate: the year by decade, then the month, then the day. */
+.date-plate {
+  display: grid;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(var(--vw) * 0.9);
+}
+.date-section {
+  display: grid;
+  gap: 4px;
+}
+.date-decades,
+.date-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.date-months {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 4px;
+}
+.date-days {
+  display: grid;
+  grid-template-columns: repeat(7, var(--date-cell));
+  gap: 4px;
+}
+.date-plate .action {
+  margin: 0;
+  padding: 4px 8px;
+  min-height: var(--lock-size);
+}
+.date-days .action {
+  padding: 4px 0;
 }
 .look-row {
   display: grid;
@@ -1700,19 +1871,27 @@ input[type="range"]::-moz-range-thumb {
   gap: 6px;
   justify-content: center;
 }
-.swatch-row {
-  grid-template-columns: 110px auto 1fr;
+/* A creator row: its lock, its name, then the pictures with the chosen one's name straight after,
+   so the name sits by what it names. */
+.look-row.has-lock {
+  grid-template-columns: var(--lock-size) 96px 1fr;
+  align-items: center;
 }
-.swatch-row .look-value {
-  grid-column: 3;
+.swatches,
+.pictures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.swatches {
+  gap: 3px;
+}
+.look-row.has-lock .look-value {
   justify-content: flex-start;
   color: var(--text-2);
   font: 500 var(--t-label) var(--ui);
-}
-.swatches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
+  margin-left: 4px;
 }
 .swatch-button {
   width: 20px;
@@ -1740,20 +1919,6 @@ input[type="range"]::-moz-range-thumb {
   );
 }
 /* A row of pictures (hairstyle, facial hair, top): frameless crops that light when chosen. */
-.picture-row {
-  grid-template-columns: 110px auto 1fr;
-}
-.picture-row .look-value {
-  grid-column: 3;
-  justify-content: flex-start;
-  color: var(--text-2);
-  font: 500 var(--t-label) var(--ui);
-}
-.pictures {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
 .pick-picture {
   width: 44px;
   height: 44px;
@@ -2079,7 +2244,7 @@ body:not(.dev) .dev-only {
   top: 50%;
   bottom: auto;
   transform: translate(-50%, -50%);
-  width: min(760px, calc(var(--vw) - 2 * var(--gutter)));
+  width: min(1000px, calc(var(--vw) - 2 * var(--gutter)));
   max-height: calc(var(--vh) - 2 * var(--gutter));
   padding: 30px 40px;
 }
@@ -2183,7 +2348,7 @@ body:not(.dev) .dev-only {
 #sheet-body .campaign > div {
   margin-top: 4px;
 }
-#sheet-body .campaign select,
+#sheet-body .campaign .choice-menu,
 #sheet-body .campaign input {
   margin-right: 12px;
 }
@@ -2211,7 +2376,8 @@ body:not(.dev) .dev-only {
 #game.sheet-open #talk,
 #game.sheet-open #person,
 #game.sheet-open #journal-note,
-#game.sheet-open #news-surface {
+#game.sheet-open #news-surface,
+#game.sheet-open #filing-note {
   visibility: hidden;
 }
 
@@ -2368,9 +2534,6 @@ body:not(.dev) .dev-only {
   font-size: var(--t-h1);
 }
 .calendar-day-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
   min-height: 96px;
 }
 .calendar-day-list .calendar-entry {
@@ -2528,7 +2691,8 @@ body:not(.dev) .dev-only {
   flex-direction: column;
   gap: 12px;
 }
-#game.person-open #news-surface {
+#game.person-open #news-surface,
+#game.person-open #filing-note {
   visibility: hidden;
 }
 @media (max-width: 700px) {
@@ -2586,7 +2750,8 @@ body:not(.dev) .dev-only {
 #game.cinema #journal-note {
   display: none;
 }
-#news-surface {
+#news-surface,
+#filing-note {
   top: var(--gutter);
   right: var(--gutter);
   z-index: 4;
@@ -2594,7 +2759,13 @@ body:not(.dev) .dev-only {
   max-width: 340px;
   padding: 12px 12px 12px 16px;
 }
-#news-surface-open {
+/* The filing note takes the other top corner. */
+#filing-note {
+  right: auto;
+  left: var(--gutter);
+}
+#news-surface-open,
+#filing-note-open {
   display: grid;
   gap: 4px;
   text-align: left;
@@ -2606,63 +2777,7 @@ body:not(.dev) .dev-only {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
 }
-#news-reader {
-  inset: var(--gutter) var(--gutter) var(--gutter) calc(var(--gutter) + 300px);
-  z-index: 7;
-  display: grid;
-  grid-template-columns: 1fr 280px;
-  gap: 28px;
-  padding: 26px 30px;
-  overflow: hidden;
-}
-#news-reader {
-  grid-template-rows: minmax(0, 1fr);
-}
-.news-reader-main {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-#news-reader-body {
-  flex: 1;
-  min-height: 0;
-  position: relative;
-  overflow-y: auto;
-}
-#news-reader .heading {
-  margin: 0 0 12px;
-  font: 600 var(--t-h1)/1.15 var(--speech);
-}
-#news-reader .paper-masthead {
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 10px;
-  margin-bottom: 18px;
-}
-#news-reader .paper-masthead h2 {
-  margin: 0 0 6px;
-}
-#news-reader.paper {
-  padding: 26px 30px;
-}
-#news-reader-body .prose {
-  font: var(--t-h3)/1.5 var(--speech);
-}
-#news-reader-more {
-  border-left: 1px solid rgba(214, 189, 132, 0.4);
-  padding-left: 18px;
-}
-#news-reader .quote {
-  font-style: italic;
-  margin: 6px 0 0;
-}
-#news-reader .acts {
-  text-align: right;
-  margin-bottom: 12px;
-}
-#news-reader-more .prose {
-  margin: 0;
-  padding: 10px 0;
-}
+
 /* The scenes the player lets stop the day (Options). */
 .scene-filter {
   display: grid;
@@ -2676,12 +2791,6 @@ body:not(.dev) .dev-only {
   align-items: center;
   font: 400 var(--t-label) var(--ui);
   color: var(--text-2);
-}
-@media (max-width: 900px) {
-  #news-reader {
-    inset: var(--gutter);
-    grid-template-columns: 1fr;
-  }
 }
 
 /* ---- Polling place (director/scenes-and-filters, owner Oct 14, 2026) ----
@@ -2851,10 +2960,6 @@ body:not(.dev) .dev-only {
   gap: 6px;
 }
 
-/* Outlet layouts use the approved outer frame and record-fed stories. */
-#sheet-body:has(.paper) {
-  max-width: none;
-}
 /* The record screen (ui/screen.mjs): every screen of one person's or one place's records. */
 .record-title {
   font: 600 var(--t-h1) var(--name);
@@ -3150,7 +3255,8 @@ body:not(.dev) .dev-only {
 /* The state filter under the level tabs: the kit's dropdown, boxed at rest as
    the main menu's typing boxes are (owner, Oct 28: "a separate box, like the
    main menu's"), reading the state's name. */
-select.government-state {
+/* The choice menu's own box does the boxing. */
+.choice-menu.government-state {
   display: block;
   margin: -10px 0 22px;
   border-color: rgba(214, 189, 132, 0.55);
@@ -3268,22 +3374,9 @@ details.entry[open] {
   object-fit: cover;
   margin: 0 30px 20px 0;
 }
-#game.sheet-open #news-surface {
+#game.sheet-open #news-surface,
+#game.sheet-open #filing-note {
   visibility: hidden;
-}
-@media (max-width: 1100px) {
-  #sheet-body .lead .story-headline {
-    font-size: var(--t-h2);
-  }
-  .story-lede {
-    font-size: var(--t-read);
-  }
-  .paper {
-    padding: 0;
-  }
-  .paper-masthead h2 {
-    font-size: var(--t-h1);
-  }
 }
 
 /* A pictured card: the room, its name, who is there, why it is listed. */
@@ -3539,141 +3632,7 @@ details.entry[open] {
   justify-content: flex-start;
 }
 
-/* ---- News is the paper (owner, Oct 28, point 25; the paper's looks,
-   news3.png; art/newspaper-mockups). The sheet is the page: cream or white
-   stock, ink, the paper's type and columns, no panel chrome. ---- */
-:root {
-  --paper-cream: #f3ecdb;
-  --paper-white: #fbfaf6;
-  --paper-ink: #1f1b14;
-  --paper-rule: rgba(31, 27, 20, 0.38);
-  --paper-red: #b3202a;
-  --paper-blue: #1d4a7a;
-}
-/* The masthead names the paper: the sheet's own title is not shown, the close
-   X sits in the corner in ink. */
-.paper {
-  font: var(--t-read)/1.45 var(--speech);
-  color: var(--paper-ink);
-}
-.paper-masthead {
-  text-align: center;
-  margin: 0;
-}
-/* The engraved masthead (art/newspaper-mockups): the paper's name in ink, set
-   in the plate; the kit's engraveMasthead sizes the strip and the plate. */
-.paper-masthead .engraved,
-#news-reader .paper-masthead h2.engraved {
-  position: relative;
-  width: min(100%, 760px);
-  margin: 0 auto;
-  background: center / 100% 100% no-repeat;
-  color: var(--c-2b241b);
-  font: 700 var(--t-fluid-18-38-0022) / 1 var(--name);
-  letter-spacing: 0.04em;
-}
-.paper-masthead .engraved .plate,
-#news-reader .paper-masthead h2.engraved .plate {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-.paper-dateline {
-  display: flex;
-  justify-content: space-between;
-  margin: 6px 0 16px;
-  padding: 5px 0;
-  border-top: 1px solid var(--paper-ink);
-  border-bottom: 3px double var(--paper-ink);
-  font: var(--t-label)/1.2 var(--ui);
-  letter-spacing: 0.05em;
-}
-/* The paper's page arrows, at the end of the dateline (ui/newspaper.mjs). */
-.paper-stories {
-  display: grid;
-  grid-template-columns: 1.7fr 1fr;
-  gap: 0 28px;
-}
-.paper-stories:has(.paper-side) {
-  grid-template-columns: 1.7fr 1fr 0.8fr;
-}
-.paper-side {
-  grid-row: 1 / span 2;
-  grid-column: 3;
-  padding-left: 20px;
-  border-left: 1px solid var(--paper-rule);
-}
-.paper-story.side + .paper-story.side {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--paper-rule);
-}
-/* A brief is a headline and a line, never opened (owner, Oct 29 and Nov 1:
-   "I click on it, nothing happens"): set small and plain, in the paper's sans,
-   so nothing on it looks like the headlines that open. */
-#sheet-body .side-headline {
-  margin: 0 0 4px;
-  color: var(--paper-ink);
-  font: 600 var(--t-label)/1.35 var(--ui);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: default;
-}
-.paper-column {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-left: 24px;
-  border-left: 1px solid var(--paper-rule);
-}
-.paper-story.second + .paper-story {
-  padding-top: 12px;
-  border-top: 1px solid var(--paper-rule);
-}
-.paper-briefs {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px 28px;
-  margin-top: 18px;
-  padding-top: 12px;
-  border-top: 3px double var(--paper-ink);
-}
-#sheet-body .story-headline {
-  display: block;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  background: none;
-  border: 0;
-  box-shadow: none;
-  color: var(--paper-ink);
-  font: 700 var(--t-h3)/1.15 var(--speech);
-  text-align: left;
-  text-shadow: none;
-}
-#sheet-body .story-headline::after {
-  display: none;
-}
-#sheet-body .story-headline:hover:not(:disabled) {
-  background: none;
-  color: var(--paper-red);
-}
-#sheet-body .lead .story-headline {
-  font-size: var(--t-name);
-  letter-spacing: -0.01em;
-}
-/* A front page that would run past the paper's foot sets its lead smaller
-   (ui/newspaper.mjs, the page never scrolls). */
-#sheet-body .paper.tight .lead .story-headline {
-  font-size: var(--t-h1);
-}
-.story-lede {
-  margin: 8px 0 12px;
-  font: italic var(--t-h3)/1.35 var(--speech);
-}
+/* A story's picture, in the News menu's page. */
 .story-image {
   display: block;
   width: 100%;
@@ -3682,139 +3641,7 @@ details.entry[open] {
   object-position: center 20%;
   margin: 6px 0 12px;
 }
-.story-body {
-  columns: 2 240px;
-  column-gap: 24px;
-  column-rule: 1px solid var(--paper-rule);
-}
-.story-text {
-  margin: 0 0 10px;
-  font: var(--t-read)/1.5 var(--speech);
-}
-.story-body .story-text {
-  break-inside: avoid;
-}
-.story-body .story-text.drop-cap::first-letter {
-  float: left;
-  margin: 4px 6px 0 0;
-  font: 700 var(--t-name)/0.8 var(--speech);
-}
-#sheet-body .paper-story.second .story-headline {
-  font-size: var(--t-h3);
-}
-.paper-story.second .story-lede {
-  margin: 6px 0 0;
-  font: var(--t-ui)/1.4 var(--speech);
-}
-#sheet-body .paper-story.brief .story-headline {
-  font-size: var(--t-read);
-}
-/* A modern daily: white stock, the name on a blue bar, sans type. */
-.paper-modern {
-  font-family: var(--ui);
-}
-.paper-modern .paper-masthead {
-  padding: 14px 20px;
-  background: var(--paper-blue);
-  text-align: left;
-}
-.paper-modern .paper-dateline {
-  margin-top: 0;
-  border-top: 0;
-  border-bottom: 1px solid var(--paper-rule);
-}
-.paper-modern .paper-stories {
-  grid-template-columns: 1.5fr 1fr;
-}
-#sheet-body .paper-modern .story-headline {
-  font-family: var(--ui);
-  letter-spacing: -0.02em;
-}
-.paper-modern .story-lede {
-  font: var(--t-h3)/1.4 var(--ui);
-  color: var(--c-3a3a3a);
-}
-.paper-modern .story-text {
-  font-family: var(--ui);
-}
-.paper-modern .paper-column {
-  border-left: 0;
-  border-top: 3px solid var(--paper-blue);
-  padding: 10px 0 0;
-}
-.paper-modern .paper-briefs {
-  border-top: 3px solid var(--paper-blue);
-}
-/* A tabloid: white stock, the name on a red banner, the
-   lead headline in capitals, the briefs under red rules. */
-.paper-tabloid {
-  font-family: var(--ui);
-}
-.paper-tabloid .paper-masthead {
-  padding: 10px 20px;
-  background: var(--paper-red);
-}
-.paper-tabloid .paper-dateline {
-  justify-content: flex-end;
-  margin-top: 0;
-  border-top: 0;
-  border-bottom: 0;
-}
-.paper-tabloid .paper-stories {
-  grid-template-columns: 2fr 1fr;
-}
-#sheet-body .paper-tabloid .lead .story-headline {
-  font: 900 var(--t-name)/1 var(--ui);
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-}
-#sheet-body .paper-tabloid .story-headline {
-  font-family: var(--ui);
-}
-.paper-tabloid .paper-column {
-  border-left: 0;
-  padding-left: 0;
-}
-.paper-tabloid .paper-briefs {
-  border-top: 0;
-}
-.paper-tabloid .paper-briefs .paper-story,
-.paper-tabloid .paper-column .paper-story {
-  border-top: 4px solid var(--paper-red);
-  padding-top: 8px;
-}
-.paper-tabloid .story-lede,
-.paper-tabloid .story-text {
-  font-family: var(--ui);
-}
-/* A small-town weekly: the engraved courthouse masthead, two even columns. */
-.paper-weekly .paper-stories {
-  grid-template-columns: 1fr 1fr;
-}
-#sheet-body .paper-weekly .lead .story-headline {
-  font-size: var(--t-h1);
-}
-/* The first evening's paper (the reader over the scene) is the same page. */
-#news-reader {
-  background: var(--paper-cream);
-  color: var(--paper-ink);
-  text-shadow: none;
-  border-color: var(--c-d8ccae);
-  border-image: none;
-}
-#news-reader::before,
-#news-reader::after {
-  display: none;
-}
-#news-reader .paper-masthead {
-  border-bottom: 3px double var(--paper-ink);
-}
-#news-reader-more {
-  border-left: 1px solid var(--paper-rule);
-}
-#news-reader .heading {
-  font: 700 var(--t-h1)/1.15 var(--speech);
-}
+
 /* The parties' colors, by the party's name on the record. */
 .party-democratic {
   --party: var(--party-democratic);
@@ -3883,7 +3710,7 @@ details.entry[open] {
   gap: 6px;
   margin: 0;
 }
-.split-controls select.government-state {
+.split-controls .choice-menu.government-state {
   margin: 0;
 }
 .split-body {
@@ -4325,15 +4152,15 @@ details.entry[open] {
   width: min(1000px, calc(var(--vw) * 0.88));
   max-width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
   gap: 26px;
   align-items: start;
   font-family: var(--ui);
 }
-/* The patch notes and bills lists are the pager's own box and scroll there; the list around it is no second
+/* The patch notes, bills and elections lists are the pager's own box and scroll there; the list around it is no second
    scroll and no cap at 46% of the window (owner, Nov 23: "none of these scrollers ... when there's ample dead
    space"; the Bills list stopped at its fourth bill with the sheet's room below it empty). */
-.roster-screen:is(.patch-notes, .bills) > .pick-list.roster {
+.roster-screen:is(.patch-notes, .bills, .elections-screen) > .pick-list.roster {
   max-height: none;
   overflow: visible;
 }
@@ -4351,10 +4178,6 @@ details.entry[open] {
 }
 .travel-left {
   min-height: 0;
-  max-height: calc(100vh - 230px);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(214, 189, 132, 0.4) transparent;
 }
 .travel-group {
   margin: 12px 0 6px;
@@ -4363,14 +4186,17 @@ details.entry[open] {
   text-transform: uppercase;
   color: var(--gold);
 }
+/* Tiles flow into as many columns as the panel holds and are short, so Travel and the campaign
+   trail (fifteen or so tiles) fit their panel and nothing scrolls (owner, Nov 23, C14: "the panel
+   scrolls"; Dec 1, S29: the trail's panel shrank to two columns with a scroll bar). */
 .travel-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 10px;
 }
 #sheet-body .travel-tile {
   position: relative;
-  height: 104px;
+  height: 84px;
   padding: 0;
   overflow: hidden;
   border: 1px solid transparent;
@@ -4403,18 +4229,6 @@ details.entry[open] {
   inset: 0;
   background: linear-gradient(transparent 30%, rgba(0, 0, 0, 0.78));
 }
-/* The campaign trail has fifteen or so tiles: they take the panel's width in more columns and a
-   shorter tile, so the trail fits its panel and nothing scrolls (owner, Nov 23, C14: "the panel scrolls"). */
-#sheet-body.place-view .travel-screen {
-  width: 100%;
-  grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
-}
-#sheet-body.place-view .travel-grid {
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-}
-#sheet-body.place-view .travel-tile {
-  height: 84px;
-}
 #sheet-body .travel-tile:hover,
 #sheet-body .travel-tile:focus-visible,
 #sheet-body .travel-tile[aria-pressed="true"] {
@@ -4441,7 +4255,7 @@ details.entry[open] {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.65));
+  background: linear-gradient(transparent 25%, rgba(0, 0, 0, 0.82));
 }
 .travel-hero h2,
 #sheet-body .travel-hero h2 {
@@ -4477,6 +4291,16 @@ details.entry[open] {
   padding: 0 0 0 18px;
   font: var(--t-ui) var(--ui);
   color: var(--cream);
+}
+/* People of interest: small, under the place's hours (owner, Dec 1: "it should be small"). */
+.strip-screen .travel-people .sechead {
+  font-size: var(--t-label);
+}
+.travel-people .secbody {
+  padding: 4px 14px 2px;
+}
+.strip-screen .travel-people .hispeople {
+  font: 400 var(--t-ui)/1.4 var(--ui);
 }
 #sheet-body .travel-go {
   white-space: normal;
@@ -4611,13 +4435,6 @@ details.entry[open] {
 .patch-notes .split-body {
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
 }
-select.release-pick {
-  font: 800 var(--t-fluid-18-24-0018) / 1.2 var(--name);
-  color: var(--text-strong);
-  max-width: 100%;
-  padding: 2px 6px;
-  margin: 0 0 2px -6px;
-}
 .release-date {
   margin: 0 0 10px;
   color: var(--text-2);
@@ -4645,19 +4462,6 @@ select.release-pick {
 
 /* A short window gives the budgets ring less room. */
 @media (max-height: 780px) {
-}
-/* The news paper is read inside its own box: the menu itself never scrolls as a page. */
-#sheet-body:has(.paper) {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-#sheet-body > .paper {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(31, 27, 20, 0.45) transparent;
 }
 
 /* A short window gives each record section less padding. */
@@ -5270,8 +5074,13 @@ select.release-pick {
   text-transform: uppercase;
   color: var(--gold2);
 }
-.strip-board .board-cols:has(.setting) {
-  grid-template-columns: minmax(280px, 1fr) minmax(220px, 0.6fr);
+/* Options: the settings, the scenes that may stop the day and dev mode side by side, so the panel
+   never scrolls (owner, Dec 1, S1: "menus never scroll"). */
+.strip-board .board-cols:has(.setting),
+.strip-board .board-cols.two:has(.setting) {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(210px, 1fr);
 }
 
 /* Patch notes (Nov 8 front mock, fr-notes): builds at the left, the notes in strips. */
@@ -5328,23 +5137,25 @@ select.release-pick {
   pointer-events: none;
 }
 
-/* The rail's names (owner, Nov 8): a ring's name lights beside it after a quarter second of
-   hover or focus, in the menu look, and a dot marks what is unread. */
+/* The rail's names (owner, Nov 8): a button's name lights beside it after a quarter second of
+   hover or focus, on the mock's dark plate with its fading frame, and a dot marks what is unread. */
 .ring[data-name]::before {
   content: attr(data-name);
   position: absolute;
   left: calc(100% + 10px);
   top: 50%;
   transform: translateY(-50%);
-  padding: 5px 12px;
+  padding: 6px 12px;
   white-space: nowrap;
-  font: 600 var(--t-label) var(--ui);
-  color: var(--cream);
-  background: linear-gradient(rgba(34, 32, 29, 0.97), rgba(20, 19, 17, 0.97));
+  font: 500 var(--t-label) var(--ui);
+  color: var(--rail-tip-ink);
+  background:
+    var(--halo-line-x) top / 100% 1px no-repeat,
+    var(--halo-line-x) bottom / 100% 1px no-repeat,
+    var(--rail-tip-glass);
   border-radius: var(--radius-3);
-  box-shadow:
-    0 0 0 1px rgba(226, 191, 110, 0.18),
-    0 4px 12px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--rail-tip-glow);
+  text-shadow: none;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.14s ease 0s;
@@ -5593,6 +5404,21 @@ select.release-pick {
 .news-board {
   width: 100%;
 }
+/* The papers' tabs stay on one row however many a place has (owner, Dec 1, S24: "Nation" alone on a
+   second line): they give up padding first and then shrink to fit, the full name on hover. */
+.news-board .tab-rail {
+  flex-wrap: nowrap;
+  width: 100%;
+}
+#sheet-body .news-board .tab {
+  flex: 0 1 auto;
+  /* Short names (call letters) are cut last; the long ones give way first. */
+  min-width: 4.5em;
+  padding-inline: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .news-masthead {
   display: flex;
   align-items: baseline;
@@ -5767,6 +5593,12 @@ select.release-pick {
   align-items: flex-start;
   justify-content: flex-start;
   gap: 2px;
+}
+/* An aside under its name wraps inside the row: a long body name is never cut at the list's edge
+   (Reader, Dec 2: "The list column clips long body names"). */
+.pick-list[data-stacked] .pick span {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 #sheet-body .pick-list .pick:hover,
 #sheet-body .pick-list .pick:focus-visible {
