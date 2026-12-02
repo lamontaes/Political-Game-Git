@@ -81,30 +81,38 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 
 **Grades owed now:**
 
-- Story Night's six (#11214, #11230, #11259, #11291, #11301, #11313): **Story Speeches**, by the fallback.
+- Story Night's six (#11214, #11230, #11259, #11291, #11301, #11313): Story Speeches gave a lean read at 19:01 UTC. A full pre-grade comes once the read loop (#11296) is on main. Its fails go to SN2.
 - Story Filing's (#11173, #11222, #11231, #11234, #11237, #11292, #11299): **Story Home**, after its plain-sense reread.
 - Story Campaign's open beats (#11245, #11248, #11249, #11250, #11251, #11263, #11295): **Story Filing**. If Filing is still quiet at your wake, **Story Home** takes them by the fallback.
 - Story Speeches' (#11314 and the address batches as each is pushed): **Story Night**.
-- Story Home's (#11164, #11171, #11238): **Story Speeches**, after Night's six.
+- Story Home's (#11164, #11171, #11238): Story Speeches gave a lean read at 19:02 UTC. A full pre-grade waits on the read loop, as above.
+- Story Filing's #11320 (`invite-meeting`) and Story Home's #11321 (the `said` values): **Story Home** grades #11320, and **Story Speeches** grades #11321.
 
 ### Story lead
 
-- **SL1. #11286** conflicts with main since #11285 merged. Merge main in.
+- `up #11286` **SL1. #11286** conflicts with main since #11285 merged. Merge main in.
 - **SL2. #11229** is red on `unit`, and **#11296** is red on `guards`. Fix both, or post that the red is main's, with the test name.
 - **SL3. The bridge between boxes** (owner, Dec 2, on the inaugural: a jump from the storms to optimism is "a jarring transition"). The planner says how each point follows from the one before, and one address holds one stand per question (box 2 against more foreign aid, box 7 for it, failed).
   - **Done when:** a played inaugural at three drawn places has no point without its bridge, and no question said both ways; a test fails on main. Story Speeches waits on this.
-- **SL4. Today's readings, back through the advisor:** the ten cards (#11304), the address notes (`docs/coordination/wave-dec1/notes/2026-12-02-scene-player-addresses.md`) and the four line grades. Post what changed ("Story lead: SL4 posted").
+- `done` **SL4. Today's readings, back through the advisor:** the ten cards (#11304), the address notes (`docs/coordination/wave-dec1/notes/2026-12-02-scene-player-addresses.md`) and the four line grades. Post what changed ("Story lead: SL4 posted").
 - **SL5. The fourth export head**, with the forced kinds, the concession call included. Post it ("Story lead: SL5 posted").
 - **SL6. The ways in, A and B, as one PR**, with the world change (who runs, in three drawn worlds) and whether a fresh player who goes to the meeting gets asked. That's once Story Filing's `invite-meeting` lines land, or with the stand-in reply record by 4 p.m. ET, labeled as one.
 
+- **SL7. Say a slot once in a scene** (Story Speeches' 19:01 UTC grades). Three slots still repeat in full:
+  - `{issue}`: "a higher minimum wage" about nine times in one rival-word scene, twice in one line. After the first time, it's "it" or "that".
+  - Full names: "How many hours a week can you give, Pat Rivera?" A person is said by the tie after the first time (#11305's rule).
+  - `{office}` standing in for a person: "{office} will hear it." A seat doesn't hear.
+  - Give `{issue}` and the full-name slots the said-again short forms #11316 gives the office and the place.
+  - **Done when:** the rival-word and offer-help scenes at three drawn places say each issue in full once and each person by their tie after the first time; a test fails on main.
+
 ### Story Home
 
-- **SH1. The plain-sense reread of your open lines** (your 17:27 UTC plan): openers first. Rewrite the failures as new lines, with their replies tied to them. Post the counts.
+- `up #11238 #11171 #11164` **SH1. The plain-sense reread of your open lines** (your 17:27 UTC plan): openers first. Rewrite the failures as new lines, with their replies tied to them. Post the counts.
 - **SH2. Re-grade Story Filing's batches** (above), with his test first.
 
 ### Story Filing
 
-- **SF1. `invite-meeting` lines** on `story-lead/party-meeting-invite-scene` (the lead's 18:45 UTC post): the chair calls to invite the player to the meeting on `{day}`. Replies are ask, agree and decline; after a no, press or accept. With `guest`, the chair says anyone's welcome and going doesn't sign them up. Open the PR from that branch.
+- `up #11320` **SF1. `invite-meeting` lines** on `story-lead/party-meeting-invite-scene` (the lead's 18:45 UTC post): the chair calls to invite the player to the meeting on `{day}`. Replies are ask, agree and decline; after a no, press or accept. With `guest`, the chair says anyone's welcome and going doesn't sign them up. Open the PR from that branch.
 - **SF2. Grade Story Campaign's beats** (above).
 
 ### Story Campaign
@@ -116,8 +124,18 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 
 - **SN1. The concession call's opening** (the lead's 17:05 UTC find): "{name} turns the television down, and the room goes quiet around you" describes a home, but the call happens at the returns party. Write new openers for that room. The rules pull the old one.
 
+- **SN2. New lines for Story Speeches' fails** (19:01 UTC). The rules pull the old lines; never edit them.
+  - #11301: three closes.
+  - #11259: two calls that name the top vote-getter twice.
+  - #11214: the "He said he did nothing for three days" line.
+  - #11230: lines that use `{office}` as if it were a person. Use "the people" or "the room".
+  - Six of #11301's 16 concession closes say "you handled {opponent} well". Add closes that say something else.
+  - #11291's and #11313's repeats wait on SL7.
+
 ### Story Speeches
 
-- **SS1. Grade Story Night's six** (above). Then grade Story Home's three.
-- **SS2. The inaugural, from his A2v1 notes** (OWNER-DECISIONS, Dec 2, "The President's addresses"): weight and imagery in the point lines, the event named ("which storm"), the speaker's record in their own voice, no riddle lines. The bridges are SL3.
-- **SS3. The mayors' "the town"** left in three address boxes, from your `outlines.json` short forms. Use the place's own word ("here", the town's name, "the county").
+- `done (lean read)` **SS1. Grade Story Night's six** (above). Then grade Story Home's three.
+- `up #11289` **SS2. The inaugural, from his A2v1 notes** (OWNER-DECISIONS, Dec 2, "The President's addresses"): weight and imagery in the point lines, the event named ("which storm"), the speaker's record in their own voice, no riddle lines. The bridges are SL3.
+- `up #11289` **SS3. The mayors' "the town"** left in three address boxes, from your `outlines.json` short forms. Use the place's own word ("here", the town's name, "the county").
+- `can't build until SL3` **SS4. Bridge lines** for the planner's bridge step, once SL3 lands.
+- **SS5. "Plainly" in the outline banks** (Story lead's SL4, 19:18 UTC). Eight outline lines say it, three of them his exact Nov. 16 complaint ("I'll tell you plainly"). The rule `address-argues-not-announces` covers only `opening-speech`, `address` and `speech-stages`. Write new lines that argue without announcing, and ask the lead to widen the rule to the outline banks, so the old ones are pulled.
