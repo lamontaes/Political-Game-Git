@@ -101642,6 +101642,769 @@
         "a-winner-waits-by-the-phone-for-a-concession",
         "concession-night-situation"
       ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.there-are-only-a-few-of-them-and-the-signs-are-all-about-walks-over",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "There are only a few of them, and the signs are all about {area}. {name} walks over.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "requiresFacts": ["rally", "area", "turnout-few"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.a-group-has-come-out-for-and-the-mood-is-good-catches-your-eye-and-waves-you-for",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "A group has come out for {area}, and the mood is good. {name} catches your eye and waves you forward.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "requiresFacts": ["rally", "area", "turnout-group"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.a-crowd-fills-the-lawn-all-of-it-about-clears-a-spot-for-you-at-the-front",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "A crowd fills the lawn, all of it about {area}. {name} clears a spot for you at the front.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "requiresFacts": ["rally", "area", "turnout-crowd"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.people-keep-arriving-and-the-talk-is-all-finds-you-at-the-edge-of-it",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "People keep arriving, and the talk is all {area}. {name} finds you at the edge of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "requiresFacts": ["rally", "area", "turnout-many"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.state-request.we-came-out-about-would-you-say-a-few-words",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "We came out about {area}. Would you say a few words?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.state-request.everyone-here-has-something-to-say-about-and-we-d-like-to-hear-from-you-a-few-wo",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Everyone here has something to say about {area}, and we'd like to hear from you. A few words?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.state-request.there-aren-t-many-of-us-but-we-mean-it-about-will-you-say-a-few-words",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "There aren't many of us, but we mean it about {area}. Will you say a few words?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["rally", "area", "turnout-few"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.state-request.look-at-this-crowd-it-s-all-about-will-you-say-a-few-words",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Look at this crowd. It's all about {area}. Will you say a few words?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["rally", "area", "turnout-crowd"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.state-request.nobody-s-asking-you-to-promise-anything-on-we-d-just-like-you-to-stand-up-and-sa",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Nobody's asking you to promise anything on {area}. We'd just like you to stand up and say something.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-say-a-few-words-matters-to-the-people-here-and-they-should-hear-it-from-me",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll say a few words. {area} matters to the people here, and they should hear it from me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-agree.alright-i-ll-keep-it-short-and-i-ll-say-what-i-think-about-not-what-s-easy",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Alright. I'll keep it short, and I'll say what I think about {area}, not what's easy.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-agree.give-me-a-minute-at-the-front-i-ll-speak-on-and-then-i-ll-listen",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Give me a minute at the front. I'll speak on {area}, and then I'll listen.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-asking-this-is-your-day-on-not-mine-so-i-ll-stand-back-and-listen",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for asking. This is your day on {area}, not mine, so I'll stand back and listen.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-thank.i-m-glad-you-came-out-about-i-d-rather-hear-you-than-talk-over-you",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I'm glad you came out about {area}. I'd rather hear you than talk over you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-thank.thanks-for-the-invitation-if-i-speak-it-becomes-about-me-and-this-is-about",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thanks for the invitation. If I speak, it becomes about me, and this is about {area}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-promise.i-won-t-make-a-speech-but-i-ll-take-what-i-hear-here-about-back-with-me-and-i-ll",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I won't make a speech, but I'll take what I hear here about {area} back with me, and I'll answer you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-promise.no-speech-today-i-ll-read-every-sign-out-here-on-and-come-back-to-you",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "No speech today. I'll read every sign out here on {area} and come back to you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-that-s-what-we-hoped-you-d-say-about",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's what we hoped you'd say about {area}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.good-people-here-have-waited-to-hear-it-on",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Fine. People here have waited to hear it on {area}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-accept.fair-enough-standing-here-counts-for-something-on",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair enough. Standing here counts for something on {area}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "thank",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-fine-listening-to-us-on-is-a-start",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fine. Listening to us on {area} is a start.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "thank",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-thank.we-ll-hold-you-to-it-on-thank-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "We'll hold you to it on {area}. Thank you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "promise",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-press.that-s-something-how-will-we-hear-back-on",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "That's something. How will we hear back on {area}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "promise",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-come-back-to-this-spot-and-tell-you-where-stands-and-i-won-t-wait-to-be-ask",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll come back to this spot and tell you where {area} stands, and I won't wait to be asked.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "after": "scene-talk.follow-press.that-s-something-how-will-we-hear-back-on",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-agree.then-i-ll-say-this-much-now-i-heard-you-on-and-i-ll-keep-listening",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then I'll say this much now: I heard you on {area}, and I'll keep listening.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.follow-press.that-s-something-how-will-we-hear-back-on",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-asking-you-ll-hear-from-me-here-on-and-i-ll-come-to-you-before-you",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for asking. You'll hear from me here on {area}, and I'll come to you before you have to ask again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "rally-word",
+          "key": "honor",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "after": "scene-talk.follow-press.that-s-something-how-will-we-hear-back-on",
+          "requiresFacts": ["rally", "area"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the rally word)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "residents-take-the-microphone-at-a-rally",
+        "a-crowd-gathers-before-the-meeting"
+      ],
+      "bearing": "warm"
     }
   ]
 }
