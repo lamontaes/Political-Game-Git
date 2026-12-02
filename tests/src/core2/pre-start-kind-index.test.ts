@@ -74,6 +74,11 @@ describe("a read of the pre-start history by kind", () => {
   it("reads again after a write of that kind, and only that kind", () => {
     const core = world();
     play();
+    // The first write sorts the whole history and builds its index, so it drops every list;
+    // the writes after it insert in order and touch only their own kinds.
+    recordPreStartLater(core, "fixture-later", [
+      row("later-0", "kind.a", "2023-01-10"),
+    ]);
     const before = preStartHistory(core, { kind: "kind.a" }).length;
     preStartHistory(core, { kind: "kind.b" });
     const walk = vi.spyOn(pastRowsOf(core) as HistoryRecord[], "filter");
@@ -103,6 +108,24 @@ describe("a read of the pre-start history by kind", () => {
         row("run-0", "kind.a", "2022-03-01"),
       ]),
     ).toThrow();
+    expect(preStartHistory(core, { kind: "kind.a" })).toEqual(
+      preStartHistory(core).filter((each) => each.kind === "kind.a"),
+    );
+  });
+
+  it("reads a kind as a scan does after a refused write and a later write of another kind", () => {
+    const core = world();
+    expect(() =>
+      recordPreStartLater(core, "fixture-later", [
+        row("later-z", "kind.a", "2022-02-01"),
+        row("run-0", "kind.a", "2022-03-01"),
+      ]),
+    ).toThrow();
+    // Read after the refusal (the history is unsorted), then write only another kind.
+    preStartHistory(core, { kind: "kind.a" });
+    recordPreStartLater(core, "fixture-later", [
+      row("later-b", "kind.b", "2022-01-15"),
+    ]);
     expect(preStartHistory(core, { kind: "kind.a" })).toEqual(
       preStartHistory(core).filter((each) => each.kind === "kind.a"),
     );

@@ -159,6 +159,8 @@ function insertInOrder(
   } catch (error) {
     for (const row of added) history.push(row);
     indexes.delete(history);
+    // The history is left unsorted: no kind's list is as a later sort will leave it.
+    dropKindRows(history);
     throw error;
   }
   // Equal rows keep their write order, after the history's own, as in a
@@ -329,8 +331,9 @@ export function recordPreStartLater(
   const history = histories.get(core);
   if (!world || !history) return;
   readIndexes.delete(history);
-  // Dropping a row restated by the new ones can take out any kind's row.
-  if (own?.drop?.length) dropKindRows(history);
+  // Dropping a row restated by the new ones can take out any kind's row, and a write with no
+  // index sorts the whole history, so only a write that inserts in order keeps the other kinds.
+  if (own?.drop?.length || !indexes.get(history)) dropKindRows(history);
   else dropKindRows(history, new Set(rows.map((row) => row.kind)));
   let window = world;
   if (own) {
