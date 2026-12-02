@@ -1075,7 +1075,11 @@ export async function playLife(
     // the concession call), then the rest from this life's place.
     const first = (type: Json) =>
       FORCE_FIRST.includes(String(type.key)) ? 0 : 1;
-    const toForce = [...rotated].sort((a, b) => first(a) - first(b));
+    const only = (process.env.FORCE_KINDS ?? "").split(",").filter(Boolean);
+    const toForce = [...rotated]
+      .sort((a, b) => first(a) - first(b))
+      // `FORCE_KINDS=a,b` forces only those (a check of the pass itself).
+      .filter((type) => !only.length || only.includes(String(type.key)));
     const until = Date.now() + FORCE_MINUTES * 60_000;
     for (const [at, type] of toForce.entries()) {
       if (Date.now() > until) {
@@ -1096,6 +1100,9 @@ export async function playLife(
         forced.push(`${type.key}: refused`);
         continue;
       }
+      process.stderr.write(
+        `forced ${type.key}: staged ${caused.staged} recipe ${caused.recipe ?? "-"} ${caused.reason ?? ""}\n`,
+      );
       const open = world.player?.packet as Json | undefined;
       if (open?.kind === "stop") await drive({ packet: open });
       const next = await ask("POST", "/api/advance?mode=day").catch(() => null);
