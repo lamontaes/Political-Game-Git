@@ -1115,10 +1115,19 @@ export function runDesk(
 ): PrintedStory[] {
   const p = ctx.parameter;
   const since = addDays(makeIsoDate(api.state.date), -p("storyFreshDays"));
+  // A race that fills several seats at once is one count told once: the
+  // seats of a race this outlet has printed are not open again (told on one
+  // issue, the others would run on each issue after it).
+  const seatsTold = new Set(
+    wire
+      .filter((item) => item.facts?.race && ctx.printed(item.id, outlet.id))
+      .map((item) => item.facts!.race),
+  );
   const open = wire.filter(
     (item) =>
       item.date >= since &&
       !ctx.printed(item.id, outlet.id) &&
+      !(item.kind === "election-result" && seatsTold.has(item.facts?.race)) &&
       !(outlet.tier === "national" && !nationalCarries(item)) &&
       // A legal notice runs in the town's paper of record only.
       !(item.kind === NOTICE_KIND && ctx.paperOfRecord?.(outlet) === false),
