@@ -102098,10 +102098,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.what-would-make-you-stop-helping-with-office-i-d-like-to-know-where-the-line-is",
+      "key": "scene-talk.reply-ask.i-ll-tell-you-straight-how-do-you-want-to-hear-it-in-private-or-in-front-of-the",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What would make you stop helping with {office}? I'd like to know where the line is.",
+      "text": "I'll tell you straight. How do you want to hear it, in private or in front of the others on {office}?",
       "uses": [
         {
           "subject": "scene",
@@ -102141,7 +102141,7 @@
           "role": "asker",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.reply-ask.what-would-make-you-stop-helping-with-office-i-d-like-to-know-where-the-line-is",
+          "after": "scene-talk.reply-ask.i-ll-tell-you-straight-how-do-you-want-to-hear-it-in-private-or-in-front-of-the",
           "beat": "condition",
           "requiresFacts": ["place"]
         }
@@ -103943,10 +103943,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-accept.that-s-a-fair-reason-and-i-wish-i-d-said-it-that-way-i-ll-come-back-to-you-when",
+      "key": "scene-talk.reply-accept.that-s-a-fair-reason-and-a-better-one-than-i-gave-you-i-ll-come-back-to-you-when",
       "move": "reply-accept",
       "kind": "spoken",
-      "text": "That's a fair reason, and I wish I'd said it that way. I'll come back to you when {office} has a place for you.",
+      "text": "That's a fair reason, and a better one than I gave you. I'll come back to you when {office} has a place for you.",
       "uses": [
         {
           "subject": "scene",
@@ -103986,7 +103986,7 @@
           "role": "asker",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.reply-accept.that-s-a-fair-reason-and-i-wish-i-d-said-it-that-way-i-ll-come-back-to-you-when",
+          "after": "scene-talk.reply-accept.that-s-a-fair-reason-and-a-better-one-than-i-gave-you-i-ll-come-back-to-you-when",
           "beat": "reason",
           "requiresFacts": ["office"]
         }
@@ -105435,10 +105435,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-for-telling-me-it-makes-the-no-easier-to-take-and-easier-to-take-back",
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-it-makes-the-no-easier-to-take-and-i-ll-remember-it-for",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. It makes the no easier to take, and easier to take back on {office}.",
+      "text": "Thank you for telling me. It makes the no easier to take, and I'll remember it for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -105478,7 +105478,7 @@
           "role": "asker",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.reply-thank.thank-you-for-telling-me-it-makes-the-no-easier-to-take-and-easier-to-take-back",
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-it-makes-the-no-easier-to-take-and-i-ll-remember-it-for",
           "beat": "story",
           "requiresFacts": ["place"]
         }
@@ -105600,10 +105600,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.i-think-she-d-like-you-i-ll-remember-the-water-the-next-time-i-need-hands-in-pla",
+      "key": "scene-talk.reply-tell.that-s-a-kind-way-to-put-it-i-ll-remember-the-water-the-next-time-i-need-hands-i",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I think she'd like you. I'll remember the water the next time I need hands in {place}.",
+      "text": "That's a kind way to put it. I'll remember the water the next time I need hands in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -105643,7 +105643,7 @@
           "role": "asker",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.reply-tell.i-think-she-d-like-you-i-ll-remember-the-water-the-next-time-i-need-hands-in-pla",
+          "after": "scene-talk.reply-tell.that-s-a-kind-way-to-put-it-i-ll-remember-the-water-the-next-time-i-need-hands-i",
           "beat": "story",
           "requiresFacts": ["place"]
         }
