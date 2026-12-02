@@ -87,6 +87,9 @@
   --panel-art: url("/ui/kit13/panel.png");
   --panel-edge: 40px;
   --panel-edge-small: 26px;
+  --here-pad-top: 14px;
+  --here-pad-x: 18px;
+  --here-pad-bottom: 6px;
   --panel-tint: rgba(14, 13, 11, 0.42);
   --panel-tint-inset: 4px;
   --panel-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
@@ -375,14 +378,14 @@ ol {
   max-width: 100%;
   margin: 0 auto;
 }
-/* No plate and no band behind the busts (CTO, Nov 24: boxes, against the owner's
-   Nov 5 and Nov 23 rules): each bust stands straight on the room in a soft pool
-   of light that fades out. */
+/* A strip stands straight on the room, each bust in a soft pool of light that fades
+   out (the talk box's speaker and a set's screen). The corner's people stand on one
+   dark glass plate instead (#here, below). */
 .bust-strip .busts-person {
   position: relative;
   isolation: isolate;
 }
-.bust-strip .busts-person::before {
+:is(#talk-strip, #tv-screen) .bust-strip .busts-person::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -447,7 +450,7 @@ ol {
   color: var(--text);
   padding-bottom: 8px;
   white-space: nowrap;
-  /* Read on a bright sky now that no dark pool sits behind it. */
+  /* Read on a bright sky when no plate sits behind it. */
   text-shadow:
     0 1px 2px rgba(0, 0, 0, 0.9),
     0 0 6px rgba(0, 0, 0, 0.6);
@@ -560,8 +563,46 @@ ol {
   top: calc(var(--gutter) + 1px);
   right: var(--gutter);
 }
+/* One dark, see-through glass plate behind the group, the same as the menu panels
+   (owner, Dec 1 sitting: "Dark glass plate"; Nov 24: "They need to have some kind of box"). */
 #here .bust-strip {
   --bust: 96px;
+  isolation: isolate;
+  padding: var(--here-pad-top) var(--here-pad-x) var(--here-pad-bottom);
+  border: 2.5px solid transparent;
+  border-image: var(--panel-art) 64 fill / var(--panel-edge-small) stretch;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  box-shadow: var(--panel-shadow);
+}
+#here .bust-strip::before {
+  content: "";
+  position: absolute;
+  inset: var(--panel-tint-inset);
+  z-index: -1;
+  pointer-events: none;
+  background: var(--panel-tint);
+}
+#here .busts-row {
+  padding: 0;
+}
+/* A cell a bust and its gap wide: a long name wraps under its bust and never runs into
+   the next one's (owner, Dec 1 sitting, S20). */
+#here .bust-strip .busts-person {
+  width: calc(var(--mine) * 1.3);
+}
+#here .busts-name,
+#here .busts-role {
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* The speaker leaves the corner for the box: a plate with nobody left on it is gone. */
+#game:has(#talk:not([hidden]))
+  #here
+  .bust-strip:not(:has(.busts-person:not(.in-talk))) {
+  display: none;
 }
 /* A menu or the front screens take the room. */
 #game.sheet-open #here,
@@ -597,11 +638,6 @@ ol {
   #here
   .bust-strip {
   --bust: 96px;
-}
-#game:has(:is(#ballot, #election-day, #returns, #meeting, #desk):not([hidden]))
-  #here
-  .busts-row {
-  padding: 0 8px;
 }
 /* Three stand in the room the panel leaves; the rest are the faces on it. */
 #game:has(:is(#ballot, #election-day, #returns, #meeting, #desk):not([hidden]))
