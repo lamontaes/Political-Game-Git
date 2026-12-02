@@ -26,8 +26,7 @@ import {
  * any level in the jurisdiction. Whoever decides to run files with the place's filing office,
  * on a platform from their own views.
  */
-import { votesCast } from "./record";
-import { RECORD_MODULE_ID } from "./record-writes";
+import { voteCountOf, votesCast } from "./record";
 import { registerDerivedCache } from "../snapshot";
 import { leanOf } from "./legislature";
 import { viewOn } from "./views";
@@ -456,12 +455,7 @@ function incumbentVotes(
   api: CoreAPI,
   incumbentId: string,
 ): readonly { question: string; sign: number }[] {
-  const count = api.state.modules.has(RECORD_MODULE_ID)
-    ? api
-        .moduleState(RECORD_MODULE_ID)
-        .table("votes")
-        .query("byPerson", [incumbentId]).length
-    : 0;
+  const count = voteCountOf(api, incumbentId);
   let held = incumbentVoteReads.get(api.state);
   if (!held) {
     held = new Map();
