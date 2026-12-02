@@ -6357,7 +6357,7 @@
           "words": "They loved you up there. What do you need from us this week? That's also a weird transition. Like, they loved you up there. Like, you know, it's like right after a speech. What do you need from us? It's like really awkward. Like, why not"
         }
       ],
-      "note": "Composed check over lives played from Start Game to their first race's night (npm run words:composed -- --road; Dec 1 wave, Story lead item 3). Sample: it reports and ratchets in the baseline's road section; it pulls no bank line. A heuristic: a sentence after a question is never flagged; the words that reach back are connectBack in data/english/composed-checks.json.",
+      "note": "Composed check over lives played from Start Game to their first race's night (npm run words:composed -- --road; Dec 1 wave, Story lead item 3). Sample: it reports and ratchets in the baseline's road section; it pulls no bank line. A heuristic: a sentence after a question is never flagged; the words that reach back are connectBack in data/english/composed-checks.json. Precision is low: in a sample of 10 breaks over 13 road lives (Dec 2), about 4 were real gaps (a greeting going straight to a point, two facts set side by side) and the rest connect by sense that shared words cannot see (\"There's a little room on $13. Tell me the number you had in mind.\"). Read its count as a trend, never a list to fix line by line.",
       "status": "sample",
       "test": {
         "kind": "composed",
