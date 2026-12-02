@@ -781,6 +781,25 @@ export interface BaselineFile extends BaselineRun {
   readonly road?: BaselineRun;
 }
 
+/**
+ * A saved life with each scene's stakes read again from its purpose by
+ * today's table (purpose-arcs.json beats.stakes), so a life played on a tree
+ * without one is judged by the same measure.
+ */
+function withStakes(life: PlayedLife): PlayedLife {
+  return {
+    ...life,
+    texts: life.texts.map((text) =>
+      text.scene
+        ? {
+            ...text,
+            scene: { ...text.scene, stakes: beatsAllowed(text.scene.purpose) },
+          }
+        : text,
+    ),
+  };
+}
+
 /** The across-lives frame count's row in the table and the baseline. */
 const FRAME_RULE = "frame-repeated-across-lives";
 
@@ -895,7 +914,7 @@ async function main() {
         const life = JSON.parse(
           readFileSync(path.join(dir, name), "utf8"),
         ) as PlayedLife;
-        if (life.draw) saved.set(life.draw.seed, life);
+        if (life.draw) saved.set(life.draw.seed, withStakes(life));
       }
   const draws: Draw[] = committed
     ? [...committed.draws]
