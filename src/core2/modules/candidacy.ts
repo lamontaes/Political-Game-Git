@@ -98,6 +98,7 @@ import {
   PARTIES_MODULE_ID,
   partiesHere,
   partyMeetings,
+  joinParty,
   partyTie,
   tieBeforeFiling,
   type PartyRow,
@@ -1038,6 +1039,7 @@ function fileFor(
   contest: ContestRow,
   partisan: boolean,
 ): NonNullable<CandidacyDecision["filing"]> {
+  if (partisan) joinIfAsked(api, person.id, contest.id);
   const result = fileCandidacy(api, {
     personId: person.id,
     contestId: contest.id,
@@ -1757,51 +1759,75 @@ export function partyProspects(
     if (!chairId || !api.state.people.has(chairId)) continue;
     const named = party.name.toLowerCase();
     if (filings.some((row) => row.party?.toLowerCase() === named)) continue;
-    const members = (ties.query("byParty", [party.id]) as unknown as TieRow[])
-      .filter((tie) => tie.tie === "party")
-      .map((tie) => api.state.people.get(tie.personId as PersonId))
-      .filter(
-        (person): person is PersonState =>
-          !!person?.alive &&
-          person.id !== chairId &&
-          // The chair recruits from outside their own home: someone who lives
-          // with the chair is not visited, so the ask would stage no scene.
-          person.householdId !== api.state.people.get(chairId)?.householdId &&
-          person.placeId === town.townPlaceId &&
-          !asked.has(person.id) &&
-          ageOnDate(person.birthDate, date) >= rules.minimumAge &&
-          !committed.has(person.id) &&
-          !filings.some((row) => row.personId === person.id) &&
-          !checkEligibility(api, person.id, contest.id, party.name).some(
-            (check) => !check.met,
-          ),
-      )
-      // Only with some inroads on record (owner, Oct 15: "The party asks
-      // someone to run only with some inroads on record"): the member knows
-      // the chair or the two have a tie. A stranger is never asked.
-      .filter(
-        (person) =>
-          person.knownIds.has(chairId) ||
-          api.state.relationships.has(
-            person.id < chairId
-              ? `${person.id}:${chairId}`
-              : `${chairId}:${person.id}`,
-          ),
-      )
-      // Inroads first, then standing (Oct 14: a high-standing member may be
-      // propositioned).
-      .map((person) => ({
-        person,
-        closeness: closenessBetween(api.state, person.id, chairId),
-      }))
-      .sort(
-        (a, b) =>
-          b.closeness - a.closeness ||
-          b.person.knownIds.size - a.person.knownIds.size ||
-          a.person.id.localeCompare(b.person.id),
-      )
-      .map((row) => row.person)
-      .slice(0, c(api, "candidacyPartyAskTries"));
+    const askable = (tie: TieRow) =>
+      api.state.people.get(tie.personId as PersonId);
+    // Its members first, then those with no party whose lean is on its side
+    // (story pattern A05: "a party member or lean to the party"); a leaner who
+    // says yes joins before filing (`joinIfAsked`). A party on neither side
+    // has no leaners.
+    const leaners =
+      party.side === 0
+        ? []
+        : (["no-party", "independent"] as const).flatMap((kind) =>
+            (ties.query("byTie", [kind]) as unknown as TieRow[]).filter(
+              (tie) => !tie.partyId && Math.sign(tie.lean) === party.side,
+            ),
+          );
+    const ranked = (rows: readonly TieRow[], member: boolean) =>
+      rows
+        .map(askable)
+        .filter(
+          (person): person is PersonState =>
+            !!person?.alive &&
+            person.id !== chairId &&
+            // The chair recruits from outside their own home: someone who lives
+            // with the chair is not visited, so the ask would stage no scene.
+            person.householdId !== api.state.people.get(chairId)?.householdId &&
+            person.placeId === town.townPlaceId &&
+            !asked.has(person.id) &&
+            ageOnDate(person.birthDate, date) >= rules.minimumAge &&
+            !committed.has(person.id) &&
+            !filings.some((row) => row.personId === person.id) &&
+            !checkEligibility(api, person.id, contest.id, party.name).some(
+              // A leaner joins on a yes, so membership is not yet asked of them.
+              (check) =>
+                !check.met && (member || check.rule !== "party-member"),
+            ),
+        )
+        // Only with some inroads on record (owner, Oct 15: "The party asks
+        // someone to run only with some inroads on record"): the member knows
+        // the chair or the two have a tie. A stranger is never asked.
+        .filter(
+          (person) =>
+            person.knownIds.has(chairId) ||
+            api.state.relationships.has(
+              person.id < chairId
+                ? `${person.id}:${chairId}`
+                : `${chairId}:${person.id}`,
+            ),
+        )
+        // Inroads first, then standing (Oct 14: a high-standing member may be
+        // propositioned).
+        .map((person) => ({
+          person,
+          closeness: closenessBetween(api.state, person.id, chairId),
+        }))
+        .sort(
+          (a, b) =>
+            b.closeness - a.closeness ||
+            b.person.knownIds.size - a.person.knownIds.size ||
+            a.person.id.localeCompare(b.person.id),
+        )
+        .map((row) => row.person);
+    const members = [
+      ...ranked(
+        (ties.query("byParty", [party.id]) as unknown as TieRow[]).filter(
+          (tie) => tie.tie === "party",
+        ),
+        true,
+      ),
+      ...ranked(leaners, false),
+    ].slice(0, c(api, "candidacyPartyAskTries"));
     out.push({ party, chairId, members });
   }
   return out;
@@ -1943,7 +1969,7 @@ function askForSuccessor(api: CoreAPI, contest: ContestRow): void {
   }
 }
 
-/** One party's ask to one member, kept as the record the member and the chair both hold. */
+/** One party's ask to one member or leaner, kept as the record they and the chair both hold. */
 function writeAsk(
   api: CoreAPI,
   contest: ContestRow,
@@ -1967,7 +1993,7 @@ function writeAsk(
     placeId: town.townPlaceId,
     source: {
       tag: "SOURCED",
-      citation: `The ${party.name} party's chair asks a member to run for ${contest.title}`,
+      citation: `The ${party.name} party's chair asks someone to run for ${contest.title}`,
       asOf: date,
     },
     facts: {
@@ -1975,6 +2001,8 @@ function writeAsk(
       chairId,
       partyId: party.id,
       party: party.name,
+      // Asked as a member, or as someone with no party who leans its way.
+      member: partyTie(api, person.id)?.partyId === party.id,
       contestId: contest.id,
       office: contest.title,
       filingDeadline: rules.deadline ?? contest.filingDeadline,
@@ -2022,21 +2050,46 @@ function askBeforeWeighing(
   return written;
 }
 
-/** The ask that reached this person for this seat from their party, if one was written. */
+/**
+ * The ask that reached this person for this seat from a party, if one was
+ * written: their own party's, or, for someone with no party, the ask of a
+ * party they lean toward (`partyProspects`).
+ */
 function askOf(
   api: CoreAPI,
   contestId: string,
   personId: PersonId,
-): { readonly recordId: string; readonly chairId: PersonId } | undefined {
+):
+  | {
+      readonly recordId: string;
+      readonly chairId: PersonId;
+      readonly partyId: string;
+    }
+  | undefined {
   if (!api.state.modules.has(PARTIES_MODULE_ID)) return undefined;
   const tie = partyTie(api, personId);
-  if (!tie?.partyId) return undefined;
-  const recordId = `${PARTY_ASKED_EVENT}:${contestId}:${tie.partyId}:${personId}`;
-  if (!api.state.eventIds.has(recordId)) return undefined;
-  const chairId = partiesHere(api).find(
-    (row) => row.id === tie.partyId,
-  )?.leaderId;
-  return chairId ? { recordId, chairId: chairId as PersonId } : undefined;
+  for (const party of partiesHere(api)) {
+    if (tie?.partyId && party.id !== tie.partyId) continue;
+    const recordId = `${PARTY_ASKED_EVENT}:${contestId}:${party.id}:${personId}`;
+    if (!api.state.eventIds.has(recordId) || !party.leaderId) continue;
+    return { recordId, chairId: party.leaderId as PersonId, partyId: party.id };
+  }
+  return undefined;
+}
+
+/**
+ * Someone with no party whom a party asked to run for this seat joins it as
+ * they file under its label (American parties take any voter who registers
+ * with them: `joinParty`). A member, or someone no party asked, is unchanged.
+ */
+function joinIfAsked(
+  api: CoreAPI,
+  personId: PersonId,
+  contestId: string,
+): void {
+  if (partyTie(api, personId)?.partyId) return;
+  const ask = askOf(api, contestId, personId);
+  if (ask) joinParty(api, personId, ask.partyId);
 }
 
 /**
