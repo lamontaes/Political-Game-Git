@@ -7112,6 +7112,26 @@
       "elements": ["point-opens-calling-back"]
     },
     {
+      "key": "outline-call.bridge.you-cannot-talk-about-nation-this-year-without-talking-about",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "You cannot talk about {nation} this year without talking about the disaster first.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["the-disaster", "nation"],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["report", "charge"],
+      "origin": "authored",
+      "author": "the call-and-charge writer",
+      "date": "2026-11-24",
+      "elements": ["point-opens-calling-back"]
+    },
+    {
       "key": "outline-call.bridge.you-cannot-talk-about-realmname-this-year-without-talking-about",
       "move": "bridge",
       "kind": "spoken",

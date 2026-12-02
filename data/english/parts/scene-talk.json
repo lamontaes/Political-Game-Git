@@ -98687,6 +98687,37 @@
       ]
     },
     {
+      "key": "scene-talk.follow-answer.a-man-who-ran-four-times-before-he-won-once-he-said-the-calls-started-the-week-a",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A man who ran four times before he won once. He said the calls started the week after the first loss, and none of them were about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.who-told-you-that-about-place-i-d-like-to-know-if-it-was-true-for-them",
+          "beat": "story",
+          "requiresFacts": ["place", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
       "key": "scene-talk.reply-tell.i-did-meet-a-lot-of-people-in-place-some-of-them-i-d-call-first-win-or-lose",
       "move": "reply-tell",
       "kind": "spoken",
