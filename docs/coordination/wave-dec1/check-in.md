@@ -23,6 +23,7 @@ The owner, Dec 1: "So currently on that account, the 5-hour limit resets at 10:2
   - If the queue is done and nothing of yours is open, post "<name>: complete" once and keep the wake for new lines.
   - Never end a turn waiting on a CTO? answer: start the work of the answer you expect.
   - **But never loop.** If everything you have left waits only on another session's work (its lines, its PR), post that once with what you're waiting on, then end your turn. Your wake brings you back. A turn that says "nothing has changed" twice is a loop: stop it (CTO, Dec 2, after Elections looped nine times on one PR waiting for Story's line).
+  - **A done-when never names a merge.** "The PR is up, ready, with its proof" is done; merging is the CTO's job. A goal that ends in "merged" can't be met while CI is down, and the stop hook then loops the session (CTO, Dec 2: Elections and Reader in the GitHub Actions outage).
 
 ## Start (once)
 
