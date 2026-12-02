@@ -1,6 +1,6 @@
 {
   "id": "federal-questions-2026",
-  "about": "Research for gov-congress-passes-policy-laws (plan unit C2, docs/reports/world-governing-plan-2026-10-29.md): for each federal-level question, the law in force, the latest Senate floor vote on it, what in the town reads it, and whether a Congress drawn from real party shares can honestly clear 60 Senate votes on it. Nothing reads this file yet; unit C3 wires the chosen questions. The ranked candidates are in docs/research/evidence/federal-questions-2026-10-29.md.",
+  "about": "Research for gov-congress-passes-policy-laws (plan unit C2, docs/reports/world-governing-plan-2026-10-29.md): for each federal-level question, the law in force, the latest Senate floor vote on it, what in the town reads it, and whether a Congress drawn from real party shares can honestly clear 60 Senate votes on it. src/core2/modules/world-legislating.ts reads it: Congress files only on a question whose reader is not null (FEDERAL_ADMITTED), and a member files only on a question with a roll-call axis in federal-issue-axes-2026.json. The ranked candidates are in docs/research/evidence/federal-questions-2026-10-29.md.",
   "fetched": "2026-10-29 to 2026-10-30",
   "method": "Three finders researched nine questions each from fetched pages, and a separate verifier refetched every roll call, statute quote and code line; its corrections are applied here. The writer then refetched every roll call cited: Senate votes from Voteview's roll-call API (senate.gov refused fetches with 403) and House votes from the Clerk's XML. Code lines were read on main at the commit this file was added on.",
   "fields": {
@@ -377,11 +377,11 @@
           "verified": true
         }
       ],
-      "reader": null,
-      "readerReads": null,
-      "readerNote": "No law-reach handler. The outcome-web link drug-negotiation-to-out-of-pocket moves health.drug-out-of-pocket only in the web's ledger (src/core2/data/outcome-web/unwired.json:281, reason at :283: the engine doesn't read the factor); SG-EW-HEALTH-condition-record is open. Medicare holders pay nothing and buy no drugs (src/core2/modules/coverage.ts:280-286, premiumMonthlyMinor 0).",
-      "reachesNamedResident": false,
-      "cheapestReader": "A monthly Medicare out-of-pocket drug charge in the coverage engine beside payCountedPremiums (src/core2/modules/coverage.ts:423), scaled by the web's health.drug-out-of-pocket factor: a new payment flow, not a cheap wire. It also needs a US yes starting row first, or Congress could 'enact' a law already in force.",
+      "reader": "src/core2/medical-bills.ts:559",
+      "readerReads": "key",
+      "readerNote": "The medical-bills engine reads the key with lawInForce at medical-bills.ts:559: where a yes holds, each Medicare member's monthly bill for drugs falls by the researched share (the web link drug-negotiation-to-out-of-pocket), and a lawApplied row names the person (what: medicare-drug-bill-lowered; a counted group where the member is not a full person). The test is tests/src/core2/drug-negotiation-medicare-bills.test.ts. The starting row is in data/research/laws/starting-law-2026/health-human-services.json.",
+      "reachesNamedResident": true,
+      "cheapestReader": "Already built.",
       "sixtyVotes": false,
       "why": "Both the enactment and the narrowing passed by reconciliation on party lines, the latest drug-price vote was party-line (47-53), and the nearest bipartisan drug-cost vote stopped at 57. There is no reader."
     },
@@ -580,11 +580,11 @@
           "verified": true
         }
       ],
-      "reader": null,
-      "readerReads": null,
-      "readerNote": "Stopgap SG-WEB-crime-justice-links-unread (open): no engine sentences or holds federal prisoners, since every case is tried in the state's courts. The link federal-mandatory-minimums-to-crime is 'about-zero' and mandatory-minimum-cut-to-federal-prisoners is 'outcome-not-produced'. convict (src/core2/modules/justice.ts:890) sentences bribery cases only.",
+      "reader": "src/core2/modules/federal-courts.ts:164",
+      "readerReads": "key",
+      "readerNote": "The federal-courts module reads the key with lawInForce at federal-courts.ts:164 each month: where a yes holds, the mean sentence of the people admitted after the law took effect falls toward that of cases relieved of a minimum, the Bureau of Prisons' stock falls as they leave, and a lawApplied row counts the group (what: federal-sentence-shortened). The test is tests/src/core2/federal-courts.test.ts. It reaches a counted group of federal prisoners, not a named resident.",
       "reachesNamedResident": false,
-      "cheapestReader": "A federal sentencing row read where a named defendant's custody months are set, which needs a federal drug-prosecution path that does not exist. Not cheap.",
+      "cheapestReader": "Already built.",
       "sixtyVotes": true,
       "why": "A reduction cleared cloture 82-12 in 2018 with 33 Republicans, which clears 60 in today's Senate at those rates. But this Congress's own vote (84-16 in 2025) extended the minimums, and no engine sentences anyone federally. It qualifies on the votes and fails on the reader."
     },
@@ -815,11 +815,11 @@
         "verified": true
       },
       "otherVotes": [],
-      "reader": null,
-      "readerReads": null,
-      "readerNote": "The outcome-web link federal-loan-cap-to-high-cost-loans feeds finance.high-cost-loans, which no engine reads (src/core2/modules/prices-web-gaps.ts:11 registers SG-EFFECT-WEB-prices-high-cost-loans).",
+      "reader": "src/core2/modules/credit.ts:1711",
+      "readerReads": "key",
+      "readerNote": "The credit engine reads the federal key beside the state's (credit.ts:1591-1594 LOAN_CAPS, the read at :1711, the governing choice at :1803-1810): where a yes holds, every household quoted a small-dollar loan is quoted no more than the catalog ceiling (consumerLoanRateCap) and a lawApplied row is written on the household (what: quote-capped or quote-within-cap). The target is a household (a counted group where it stands for several), which lawReach (src/core2/law-reach/applied.ts) counts and reachedBy (src/core2/law-reach/host.ts) does not list, since that lists only a target that is a person. The test is tests/src/core2/law-wiring-small-dollar-lenders.test.ts. Stopgap SG-GOV-REACH-A-consumer-credit.",
       "reachesNamedResident": false,
-      "cheapestReader": "The credit engine already reads the state question us-policy-positions:business-commerce.cap-consumer-loan-rates (src/core2/modules/credit.ts:1176 constant, :1197 read, ceiling :1228-1234, lawApplied :1236-1246, payment :1092-1110); reading the federal key at the same sites needs no new mechanic. Two catches: lawApplied targets a household, which reachedBy drops (src/core2/law-reach/host.ts:350), and the ceiling (consumerLoanRateCap 0.36 in reach-group-a-parameters.json) does not bind a bank loan near 13 percent; a 10 percent cap would.",
+      "cheapestReader": "Already built.",
       "sixtyVotes": false,
       "why": "The only Senate floor vote on a national consumer rate cap failed 33-60, with 38 of 39 voting Republicans and 22 Democrats against. No floor vote has followed."
     },
@@ -1527,11 +1527,11 @@
           "verified": true
         }
       ],
-      "reader": null,
-      "readerReads": null,
-      "readerNote": "debtLimit 41100000000000 in data/research/money/federal-budget-fy2025.json is read by no .ts file, and borrowFederal (src/core2/budgets-treasury.ts:911-948) borrows whatever the Treasury lacks with no limit. The key appears only in question-powers.json and question-names.json.",
+      "reader": "src/core2/budgets-treasury.ts:1316",
+      "readerReads": "key",
+      "readerNote": "borrowFederal (src/core2/budgets-treasury.ts:1304) reads the key with lawInForce at :1316. Where a yes holds, the Treasury borrows no more than the room under the statutory limit (federalDebtLimit, debtLimitMinor) and the month's payments are prorated by the close, and it writes a lawApplied row on the Treasury's organization (what: borrowing-held-to-the-debt-limit). The test is tests/src/core2/debt-limit-binds.test.ts. Stopgap SG-LAWS-debt-limit-binding. The starting row is in data/research/laws/starting-law-2026/fiscal.json.",
       "reachesNamedResident": false,
-      "cheapestReader": "borrowFederal checks a US law row for the limit, and the federal budget's adoption cuts lines by the 'pay for' amount. Either one moves money only between the Treasury and outside debt-holder groups (src/core2/data/budgets/federal-debt.json); neither reaches a named town resident.",
+      "cheapestReader": "Already built.",
       "sixtyVotes": true,
       "why": "The 2023 pairing of a suspension with spending limits cleared 63-36 with 44 Democrats and 17 Republicans. The latest rise was party-line reconciliation, which the engine has no path for (src/core2/modules/legislature.ts has no reconciliation path; the same 60-vote test gates the federal budget's adoption at :923-929). It qualifies on the votes and fails on the reader."
     },
@@ -1686,11 +1686,11 @@
           "verified": true
         }
       ],
-      "reader": null,
-      "readerReads": null,
-      "readerNote": "src/core2/outcome-web-labor-waiting.test.ts:181-191 asserts that no starting row, handler or reader names the question or its dial 'immigration-admission'. data/research/outcome-web/links.json:3978-3995 (more-immigration-to-workforce): \"No engine reads the law either ... the population and regional models have no inflow from abroad, so nobody arrives because of it.\"",
+      "reader": "src/core2/country-law.ts:196",
+      "readerReads": "key",
+      "readerNote": "The country tier's month reads the key at country-law.ts:196 (abroadFactor): where a yes holds, arrivals from abroad rise by the researched share (data/research/migration/mover-rates-acs-2024.json). It moves the country tier's flows, not a named resident.",
       "reachesNamedResident": false,
-      "cheapestReader": "Nothing cheap: it needs an inflow from abroad in the population and regional models, a new mechanic.",
+      "cheapestReader": "Already built.",
       "sixtyVotes": false,
       "why": "The only recent floor vote that would have admitted more immigrants failed cloture 49-50 with 4 Republicans yes. There is no reader and no stance row."
     },
@@ -1855,11 +1855,11 @@
           "verified": true
         }
       ],
-      "reader": null,
-      "readerReads": null,
-      "readerNote": "Nothing reads the key. declare() (src/core2/modules/disasters.ts:237-269) pays FEMA Public Assistance's recorded federal obligation from the Treasury to the county's and town's governments on the declaration date (:268-269). Its payHouseholds (:307-336) pays housing assistance into the counted residents' account, which is not the sec. 5172 or 5170b share.",
+      "reader": "src/core2/modules/disasters.ts:529",
+      "readerReads": "key",
+      "readerNote": "declare() reads the key with lawInForce at disasters.ts:529: where a yes holds, the federal share of each government's eligible disaster costs falls below the statutory 75 percent and the governments are paid that much less, with a lawApplied row on each government's organization (what: disaster-federal-share-lowered). The test is tests/src/core2/disaster-cost-share.test.ts. Stopgap SG-LAWS-disaster-share-size. It reaches government books, not a named person, and the question has no axis in federal-issue-axes-2026.json, so no member files it yet.",
       "reachesNamedResident": false,
-      "cheapestReader": "Scale declare()'s payment by the federal share in force over 75 percent. It reaches government books, not a named person, and only in a year with a recorded declaration (src/core2/data/disasters/declarations.json, latest 2026-10-09).",
+      "cheapestReader": "Already built.",
       "sixtyVotes": false,
       "why": "Nothing that shifts disaster costs to states has reached either floor, and the one reform bill has only a committee vote and no Senate companion."
     },
@@ -1883,11 +1883,11 @@
           "verified": true
         }
       ],
-      "reader": null,
-      "readerReads": null,
-      "readerNote": "The business duty reads only the state key: DATA_PRIVACY_QUESTION (src/core2/modules/business.ts:1269-1270), BUSINESS_DUTIES (:1283-1296) and readBusinessDuty's lawInForce (:1319), adding the cost only for a governing yes (:1342-1343). The state key's reach row is records-only (reach-group-a.json:601-617).",
+      "reader": "src/core2/modules/business.ts:1613",
+      "readerReads": "key",
+      "readerNote": "readBusinessDuty (business.ts:1610) reads the key with lawInForce at :1613 through the BUSINESS_DUTIES entry for FEDERAL_DATA_PRIVACY_QUESTION: where a yes holds and the state has no privacy law of its own, each employing town business over the statute's size test pays a monthly compliance cost, recorded as the law applied. The test is tests/src/core2/federal-data-privacy-law.test.ts. It reaches named organizations and a person only through their books, and the question has no axis in federal-issue-axes-2026.json, so no member files it yet.",
       "reachesNamedResident": false,
-      "cheapestReader": "One more BUSINESS_DUTIES entry with the federal key and businessDataPrivacyShareOfCosts: each employing town business pays a monthly compliance cost, recorded as the law applied through lawOfCost (business.ts:1371-1394). It reaches named organizations, and a person only through their books.",
+      "cheapestReader": "Already built.",
       "sixtyVotes": false,
       "why": "No comprehensive privacy bill has reached either floor: the 53-2 committee vote in 2022 stalled and the 2024 markup was canceled. There is no floor record to set a consensus share and no evidence of 60."
     },
