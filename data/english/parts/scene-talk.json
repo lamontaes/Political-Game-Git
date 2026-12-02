@@ -103084,10 +103084,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-that-i-m-glad-i-asked-and-i-m",
+      "key": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-that-i-m-glad-i-asked-and-i-m-not-going-anywhere",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me that. I'm glad I asked, and I'm.",
+      "text": "Thank you for telling me that. I'm glad I asked, and I'm not going anywhere.",
       "uses": [
         {
           "subject": "scene",
@@ -103392,10 +103392,10 @@
       "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
     },
     {
-      "key": "scene-talk.reply-agree.proposal-ask-thank-you-for-telling-me-how-you-got-here-i-m-glad-i-asked",
+      "key": "scene-talk.reply-agree.proposal-ask-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-we-re-doing-this",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me how you got here. I'm glad I asked.",
+      "text": "Thank you for telling me that. I'm glad I asked, and glad we're doing this.",
       "uses": [
         {
           "subject": "scene",
@@ -105467,7 +105467,7 @@
           "role": "asker",
           "purpose": "care-visit",
           "key": "routine",
-          "after": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-that-i-m-glad-i-asked-and-i-m",
+          "after": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-that-i-m-glad-i-asked-and-i-m-not-going-anywhere",
           "beat": "story",
           "requiresFacts": ["relative"]
         },
@@ -105478,7 +105478,7 @@
           "role": "asker",
           "purpose": "care-visit",
           "key": "routine",
-          "after": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-that-i-m-glad-i-asked-and-i-m",
+          "after": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-that-i-m-glad-i-asked-and-i-m-not-going-anywhere",
           "beat": "story",
           "requiresFacts": ["relative"]
         }
@@ -105630,7 +105630,7 @@
           "role": "asker",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-agree.proposal-ask-thank-you-for-telling-me-how-you-got-here-i-m-glad-i-asked",
+          "after": "scene-talk.reply-agree.proposal-ask-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-we-re-doing-this",
           "beat": "story",
           "requiresFacts": ["child"]
         }
