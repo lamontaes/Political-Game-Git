@@ -16,9 +16,12 @@ import { snapshotExplicitControlV1 } from "../core2/player-control-state-v1";
 import { coreAPI } from "../core2/state";
 import {
   allContests,
+  atLargeGroup,
+  filingOf,
   filingOfficeFor,
   LOCAL_LEVELS,
   playerFilingBar,
+  playerRaceReachable,
   standing,
   type ContestRow,
   type FilingRow,
@@ -77,6 +80,65 @@ const ICON_KINDS = [
   "election",
 ] as const;
 
+/** A race the player announced for whose filing window is open: a notice that stays until they file. */
+export interface FilingNotice {
+  contestId: string;
+  /** The office that takes the filing (the counter File for it opens). */
+  filedWith: string;
+  /** Open since the window opened; closing in the window's last week. */
+  stage: "open" | "closing";
+  /** The Calendar's own line for that filing date, from the English engine's bank. */
+  line: string;
+}
+
+/**
+ * The notices the player must not miss, derived from the records each time they are asked for (so
+ * a game loaded onto an open window shows one too): for each race the player announced for and has
+ * not filed in, once its window is open, "you can start filing" (the Calendar's filing-opens
+ * line); in the window's last week, "filing closes" (its filing-deadline line). A week is the
+ * world's own `daysPerWeek`; the lead is a choice the CTO is asked about on the PR.
+ */
+export function filingNotices(
+  core: CoreState,
+  personId: string,
+): FilingNotice[] {
+  if (!core.modules.has(ELECTIONS)) return [];
+  const api = coreAPI(core);
+  const week = api.parameter("daysPerWeek");
+  const out: FilingNotice[] = [];
+  const seen = new Set<string>();
+  for (const contest of allContests(api) as unknown as ContestRow[]) {
+    if (
+      filingOf(api, `filing:${contest.id}:${personId}`)?.status !== "announced"
+    )
+      continue;
+    // The engine's one bar: open window, the player may file, nobody has filed for them yet.
+    if (playerFilingBar(api, contest.id) !== null) continue;
+    const filedWith = filingOfficeFor(api, contest.id)?.filedWith;
+    if (!filedWith) continue;
+    const group = atLargeGroup(api, contest);
+    const first = group[0]!.id;
+    if (seen.has(first)) continue;
+    seen.add(first);
+    const closing =
+      contest.filingDeadline <= addDays(makeIsoDate(core.date), week);
+    const line = screenLineByMove(
+      "calendar",
+      closing ? "filing-deadline" : "filing-opens",
+      group.length > 1 ? "seats" : "plain",
+      { office: contest.title, count: group.length },
+    );
+    if (!line) continue;
+    out.push({
+      contestId: first,
+      filedWith,
+      stage: closing ? "closing" : "open",
+      line,
+    });
+  }
+  return out;
+}
+
 /**
  * The dated things ahead of a person that they act on or feel: the filing dates and
  * elections of the races here, and their family's birthdays. Seats of one office that
@@ -118,6 +180,14 @@ export function calendarItems(
           election: contest.electionDate,
         }[kind];
         if (!inWindow(date)) continue;
+        // The player's own calendar tells them "you can start filing" only for a race the
+        // elections engine says they could run in (one who-can-run rule); an election day is public.
+        if (
+          (kind === "filing-opens" || kind === "filing-deadline") &&
+          personId === core.playerId &&
+          !playerRaceReachable(api, contest.id)
+        )
+          continue;
         const own = filed.has(contest.id);
         // The player's own race stands alone; other seats of one office share a line.
         const key = own
