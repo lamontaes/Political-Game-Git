@@ -113832,10 +113832,10 @@
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
     },
     {
-      "key": "scene-talk.follow-promise.rescue-ask-alright-i-ll-let-them-know-you-re-not-ready-and-that-s-okay",
+      "key": "scene-talk.follow-promise.rescue-ask-alright-i-ll-let-child-know-you-re-not-ready-and-that-s-okay",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "Alright, I'll let them know you're not ready, and that's okay.",
+      "text": "Alright, I'll let {child} know you're not ready, and that's okay.",
       "uses": [
         {
           "subject": "scene",
@@ -131283,10 +131283,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.breakup-tell-is-that-wise-they-notice-tension-even-when-nobody-raises-a-voice",
+      "key": "scene-talk.follow-press.breakup-tell-is-that-wise-child-notices-tension-even-when-nobody-raises-a-voice",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Is that wise? They notice tension even when nobody raises a voice.",
+      "text": "Is that wise? {child} notices tension even when nobody raises a voice.",
       "uses": [
         {
           "subject": "scene",
@@ -131296,7 +131296,8 @@
           "purpose": "breakup-tell",
           "key": "loss",
           "after": "decline",
-          "beat": "suggest"
+          "beat": "suggest",
+          "requiresFacts": ["child"]
         }
       ],
       "bearing": "guarded",
@@ -132441,10 +132442,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.gathering-ask-you-ve-done-more-than-expected-they-ll-feel-it-when-it-arrives",
+      "key": "scene-talk.follow-thank.gathering-ask-you-ve-done-more-than-expected-absent-will-feel-it-when-it-arrives",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "You've done more than expected. They'll feel it when it arrives.",
+      "text": "You've done more than expected. {absent} will feel it when it arrives.",
       "uses": [
         {
           "subject": "scene",
@@ -143742,10 +143743,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.proposal-ask-that-leaves-them-room-to-adjust-which-seems-kinder",
+      "key": "scene-talk.follow-thank.proposal-ask-that-gives-child-room-to-adjust-which-seems-kinder",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "That leaves them room to adjust, which seems kinder.",
+      "text": "That gives {child} room to adjust, which seems kinder.",
       "uses": [
         {
           "subject": "scene",
