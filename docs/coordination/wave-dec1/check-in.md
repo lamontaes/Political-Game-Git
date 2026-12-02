@@ -19,10 +19,12 @@ The owner, Dec 1: "So currently on that account, the 5-hour limit resets at 10:2
 - **The wake is only for coming back after the limit.** Never stop working to wait for it. A wake that fires while you're working just sets the next one, and you keep going.
 - **The Ultra sessions get a wake too** (CTO, Dec 1, 11 p.m., after Congress and Reader ended their turns to wait and sat idle; the owner: "DO NOT LOSE TRACK OF THE ULTRA ACCOUNT. IT NEEDS TO WORK TO COMPLETION. ALL OF THEM").
   - Set one recurring CronCreate at minutes 7 and 37 of every hour, with the prompt: `WAKE: read docs/coordination/wave-dec1/check-in.md, "The wake", and do it.`
-  - **When it fires:** read #10703 since your last read, act on any line for you, and carry on down your **Queue to completion** in `assignments.md`.
+  - **When it fires:** read #10703 since your last read, act on any line for you, and carry on with your section of `docs/coordination/wave-dec1/queue.md` (from Dec 2, it replaces the Queue to completion in `assignments.md`).
+- **The Story sessions also keep a recurring wake** at minutes 22 and 52 of every hour (CTO, Dec 2; the owner: "so that way they'll all keep working and grading"), with the same prompt. When it fires: grade first, then carry on with your part of the Story section of `queue.md`.
   - If the queue is done and nothing of yours is open, post "<name>: complete" once and keep the wake for new lines.
   - Never end a turn waiting on a CTO? answer: start the work of the answer you expect.
   - **But never loop.** If everything you have left waits only on another session's work (its lines, its PR), post that once with what you're waiting on, then end your turn. Your wake brings you back. A turn that says "nothing has changed" twice is a loop: stop it (CTO, Dec 2, after Elections looped nine times on one PR waiting for Story's line).
+  - **A done-when never names a merge.** "The PR is up, ready, with its proof" is done; merging is the CTO's job. A goal that ends in "merged" can't be met while CI is down, and the stop hook then loops the session (CTO, Dec 2: Elections and Reader in the GitHub Actions outage).
 
 ## Start (once)
 
@@ -91,6 +93,10 @@ The owner, Dec 1: "they will all have fable advisor so tell them to abuse the bu
 - Call it before every change, every design choice and every post that claims something.
 - Call it whenever a result surprises you, and before you say "done".
 - On Nov 26 it caught claims resting on code comments, wrong counts and fixes that weren't proven, before they went out.
+- **The Story sessions, most of all** (owner, Dec 2: "very important for the story sessions to use the advisor button a ton, especially for skills and interpretations of my grades and all that. It's very important.").
+  - Call it on every reading of his grades before it becomes a rule, a note or a rewrite.
+  - Call it on every skill line, every ring grade and every batch you mark ready.
+  - Grade entries and skills PR bodies carry "Advisor: <what it changed or confirmed>" (`story-writer`, `words-engine`).
 
 ## Rules (they hold for every session)
 
