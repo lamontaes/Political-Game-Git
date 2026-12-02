@@ -38,9 +38,12 @@
       "by": "owner (spoken, Dec 2, 2026, playing samples of the open Story PRs), recorded by the CTO on #10703 at 15:16 UTC",
       "line": "I'd rather have lost by 80 votes with you than won without you.",
       "note": "That one's fine.",
-      "parts": [
-        "scene-talk.reply-thank.thank-you-for-putting-it-in-with-me-i-d-rather-have-lost-by-margin-with-you-than"
-      ]
+      "parts": [],
+      "pendingPart": {
+        "key": "scene-talk.reply-thank.thank-you-for-putting-it-in-with-me-i-d-rather-have-lost-by-margin-with-you-than",
+        "pr": 11187,
+        "why": "The piece is in open PR #11187, not yet on main; it moves to parts when #11187 merges (tests/guards/english/liked-lines-stay.test.ts reads main's banks)."
+      }
     }
   ]
 }
