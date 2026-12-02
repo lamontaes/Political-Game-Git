@@ -53,6 +53,18 @@ const pushed: ConversationData = {
   },
 } as ConversationData;
 
+// The bank now holds push lines (Story Campaign's); "no push line" is the data
+// with every push subject taken out.
+const bare = {
+  ...CONVERSATION_DATA,
+  subjects: Object.fromEntries(
+    Object.entries(
+      (CONVERSATION_DATA as unknown as { subjects: Record<string, unknown> })
+        .subjects,
+    ).filter(([name]) => !/-push-/.test(name)),
+  ),
+} as ConversationData;
+
 function sitting(data: ConversationData): {
   conversation: Conversation;
   published: InterviewAnswer[][];
@@ -119,9 +131,9 @@ describe("an interview's follow-up", () => {
   });
 
   it("with no push line, moves to the next question as before", () => {
-    const { conversation } = sitting(CONVERSATION_DATA);
+    const { conversation } = sitting(bare);
     const first = conversation.choices[0]!;
-    saySitting(core, conversation, CONVERSATION_DATA, first.key);
+    saySitting(core, conversation, bare, first.key);
     expect(conversation.choices.every((row) => row.key.startsWith("1:"))).toBe(
       true,
     );
