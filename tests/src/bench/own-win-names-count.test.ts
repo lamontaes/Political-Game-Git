@@ -74,8 +74,19 @@ it("the player's own win names the count and the other side, and the winners of 
         const family = core.people.get(pid as EntityId)!.familyName;
         const said = `${where}: ${mine.recordId} told as ${family}'s: ${text}`;
         expect(text, said).toContain(family);
-        expect(text, `${said} (a winner never came up short)`).not.toMatch(
-          /came up short|lost the race|came in (?:second|third)/i,
+        // No sentence that names this winner says they lost. A story may
+        // say another candidate "came in third", so each sentence is read on
+        // its own (Wellesley, Massachusetts: "Sampson came in third").
+        const toldAsLoss = text
+          .split(/(?<=[.!?])\s+|\s\|\s/)
+          .filter((sentence) => sentence.includes(family))
+          .filter((sentence) =>
+            /came up short|lost the race|came in (?:second|third)/i.test(
+              sentence,
+            ),
+          );
+        expect(toldAsLoss, `${said} (a winner never came up short)`).toEqual(
+          [],
         );
         if (unopposed) {
           expect(text, `${said} (no one ran against them)`).toMatch(
