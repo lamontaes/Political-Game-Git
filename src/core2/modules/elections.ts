@@ -336,6 +336,9 @@ export interface FilingRow {
     "announced" | "petitioning" | "on-ballot" | "short" | "withdrawn";
   /** The day the candidate announced, where they announced before filing. */
   readonly announcedOn?: string;
+  /** The way the announcement was made (`AnnounceWay`), and who was told it, by person id. */
+  readonly announcedWay?: AnnounceWay;
+  readonly toldIds?: readonly string[];
   /** How a candidate the world put on the ballot came to stand (an incumbent again, a party's nominee). */
   readonly how?: string;
   /**
@@ -2035,6 +2038,23 @@ export function setFilingPlatform(
 export const CANDIDATE_ANNOUNCED_EVENT = "candidate-announced";
 
 /**
+ * How a candidate says they will run (owner, Nov 17: "announcing has to work
+ * somehow... a bunch of different ways"; "Elections records the way and who
+ * heard"): the race page's Announce, a quiet word to someone close, the
+ * party's office, a public moment, the first vote asked before filing. The
+ * announcement is the one record `announceCandidacy` writes; a scene that
+ * stages a way passes it and the people who were told.
+ */
+export const ANNOUNCE_WAYS = [
+  "race-page",
+  "quiet-word",
+  "party-office",
+  "public-moment",
+  "first-vote-ask",
+] as const;
+export type AnnounceWay = (typeof ANNOUNCE_WAYS)[number];
+
+/**
  * Announce for a race whose filing window has not opened yet (owner, Nov 17:
  * "Run now, file on the date. From day one the player can announce for a
  * coming race, form a campaign committee, raise money and gather petition
@@ -2053,6 +2073,10 @@ export function announceCandidacy(
     readonly contestId: string;
     readonly platform: readonly string[];
     readonly party?: string | null;
+    /** The way the announcement is made; the race page's own button where none is given. */
+    readonly way?: AnnounceWay;
+    /** The people the candidate told, for a way that tells someone (a word at home, the party's chair). */
+    readonly toldIds?: readonly string[];
   },
 ):
   | { readonly status: "refused"; readonly unmet: readonly RequirementCheck[] }
@@ -2108,6 +2132,10 @@ export function announceCandidacy(
     ),
     party: input.party ?? null,
     status: "announced",
+    announcedWay: input.way ?? "race-page",
+    toldIds: [...new Set(input.toldIds ?? [])].filter(
+      (id) => id !== input.personId && api.state.people.has(id),
+    ),
   };
   table(api, "filings").put(filing as unknown as ModuleRow);
   // A public record: the campaign engine forms the committee on it and the
@@ -2131,8 +2159,20 @@ export function announceCandidacy(
       filingOpens: filingWindowOpens(contest),
       electionDate: contest.electionDate,
       filedWith: rules.filedWith,
+      way: filing.announcedWay,
+      toldIds: filing.toldIds,
     },
   });
+  // Each person who was told knows it, and says where they learned it: the
+  // announcement's own record (the next talk reads it).
+  for (const id of filing.toldIds ?? [])
+    api.observe(id, {
+      key: `candidate:${input.personId}`,
+      value: contest.id,
+      learnedAt: makeIsoDate(today),
+      sourceId: `${CANDIDATE_ANNOUNCED_EVENT}:${filing.id}:${today}`,
+      access: "told",
+    });
   return { status: "announced", filing };
 }
 
