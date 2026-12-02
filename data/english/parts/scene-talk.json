@@ -101752,10 +101752,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-tell.then-i-m-telling-the-room-every-vote-counted-and-that-office-will-have-my-work-w",
+      "key": "scene-talk.reply-tell.then-i-m-telling-the-room-every-vote-counted-and-that-the-work-for-office-is-for",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Then I'm telling the room every vote counted, and that {office} will have my work, whoever gave me theirs.",
+      "text": "Then I'm telling the room every vote counted, and that the work for {office} is for everyone, whoever gave me their vote.",
       "uses": [
         {
           "subject": "scene",
@@ -101845,7 +101845,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-tell.then-i-m-telling-the-room-every-vote-counted-and-that-office-will-have-my-work-w",
+          "after": "scene-talk.reply-tell.then-i-m-telling-the-room-every-vote-counted-and-that-the-work-for-office-is-for",
           "requiresFacts": ["office"]
         }
       ],
@@ -102454,10 +102454,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.that-puts-the-credit-where-it-belongs-the-volunteers-for-office-will-hear-that",
+      "key": "scene-talk.follow-accept.that-puts-the-credit-where-it-belongs-the-volunteers-will-hear-that-and-so-will",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "That puts the credit where it belongs. The volunteers for {office} will hear that.",
+      "text": "That puts the credit where it belongs. The volunteers will hear that, and so will {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -102467,7 +102467,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-answer.that-the-people-in-place-who-stayed-with-us-all-the-way-are-why-it-came-out-wide",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
@@ -102643,10 +102643,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.exactly-the-volunteers-for-office-will-hear-that",
+      "key": "scene-talk.follow-accept.exactly-the-volunteers-will-hear-that-and-so-will-place",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Exactly. The volunteers for {office} will hear that.",
+      "text": "Exactly. The volunteers will hear that, and so will {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -102656,7 +102656,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-tell.then-i-ll-thank-the-volunteers-and-let-the-count-for-office-say-the-rest",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
@@ -102859,10 +102859,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.they-ll-hear-their-names-from-you-first-and-the-room-for-office-second",
+      "key": "scene-talk.follow-accept.they-ll-hear-their-names-from-you-first-and-the-rest-of-the-room-in-place-second",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "They'll hear their names from you first, and the room for {office} second.",
+      "text": "They'll hear their names from you first, and the rest of the room in {place} second.",
       "uses": [
         {
           "subject": "scene",
@@ -102872,7 +102872,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-answer.then-i-ll-say-them-first-before-i-thank-anyone-else-for-office",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
@@ -103075,10 +103075,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-honest-and-it-ll-get-quoted-tomorrow-office-will-hear-it",
+      "key": "scene-talk.follow-accept.that-s-honest-and-it-ll-get-quoted-tomorrow-everyone-in-place-will-hear-it",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "That's honest, and it'll get quoted tomorrow. {office} will hear it.",
+      "text": "That's honest, and it'll get quoted tomorrow. Everyone in {place} will hear it.",
       "uses": [
         {
           "subject": "scene",
@@ -103088,7 +103088,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-tell.i-m-going-to-say-the-work-starts-tomorrow-and-that-lead-votes-is-where-i-begin-n",
-          "requiresFacts": ["place", "office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
@@ -103183,10 +103183,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.leave-the-number-alone-and-let-office-speak-for-itself",
+      "key": "scene-talk.follow-accept.leave-the-number-alone-and-let-the-people-in-place-speak-for-themselves",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Leave the number alone and let {office} speak for itself.",
+      "text": "Leave the number alone and let the people in {place} speak for themselves.",
       "uses": [
         {
           "subject": "scene",
@@ -103196,7 +103196,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-answer.then-i-ll-leave-the-number-out-and-talk-about-office",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
