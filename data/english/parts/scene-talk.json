@@ -115372,10 +115372,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.housemate-arrives-chores-together-works-for-me-i-ll-take-the-dishes-until-i-know-the-house",
+      "key": "scene-talk.follow-accept.housemate-arrives-chores-together-works-for-me-i-ll-take-the-dishes-until-i-know-the-house-and-pla",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Chores together works for me. I'll take the dishes until I know the house.",
+      "text": "Chores together works for me. I'll take the dishes until I know the house, and {place} too.",
       "uses": [
         {
           "subject": "scene",
@@ -115401,10 +115401,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-bargain.housemate-arrives-chores-i-can-do-could-the-room-have-a-lock-though-i-d-feel-better",
+      "key": "scene-talk.follow-bargain.housemate-arrives-chores-i-can-do-could-the-room-have-a-lock-though-i-d-feel-better-in-place",
       "move": "follow-bargain",
       "kind": "spoken",
-      "text": "Chores I can do. Could the room have a lock, though? I'd feel better.",
+      "text": "Chores I can do. Could the room have a lock, though? I'd feel better in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -115459,10 +115459,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-plea.housemate-arrives-please-i-ll-sleep-on-the-floor-and-be-gone-by-the-end-of-the-week",
+      "key": "scene-talk.follow-plea.housemate-arrives-please-i-ll-sleep-on-the-floor-and-be-gone-by-the-end-of-the-week-in-place",
       "move": "follow-plea",
       "kind": "spoken",
-      "text": "Please. I'll sleep on the floor and be gone by the end of the week.",
+      "text": "Please. I'll sleep on the floor and be gone by the end of the week in {place}.",
       "uses": [
         {
           "subject": "scene",
