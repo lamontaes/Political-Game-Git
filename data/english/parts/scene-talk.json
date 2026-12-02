@@ -92716,151 +92716,6 @@
       "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
     },
     {
-      "key": "scene-talk.reply-agree.then-i-ll-call-opponent-now-and-say-i-m-asking-for-the-recount-they-ll-hear-it-f",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Then I'll call {opponent} now and say I'm asking for the recount. They'll hear it from me first.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "concession-call",
-          "key": "loss",
-          "after": "scene-talk.follow-press.that-s-your-right-and-nobody-can-say-otherwise-just-call-opponent-yourself-and-s",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "solemn",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "agree",
-        "key": "loss"
-      },
-      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-refuse.the-clerk-can-tell-opponent-i-m-asking-a-call-today-sounds-like-the-first-step-t",
-      "move": "reply-refuse",
-      "kind": "spoken",
-      "text": "The clerk can tell {opponent} I'm asking. A call today sounds like the first step to giving up.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "refuse",
-          "role": "asked",
-          "purpose": "concession-call",
-          "key": "loss",
-          "after": "scene-talk.follow-press.that-s-your-right-and-nobody-can-say-otherwise-just-call-opponent-yourself-and-s",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "firm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "refuse",
-        "key": "loss"
-      },
-      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
-    },
-    {
-      "key": "scene-talk.follow-plea.a-notice-from-the-clerk-reads-cold-and-tomorrow-is-a-long-time-to-leave-opponent",
-      "move": "follow-plea",
-      "kind": "spoken",
-      "text": "A notice from the clerk reads cold, and tomorrow is a long time to leave {opponent} wondering. One call doesn't take the recount away from you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "plea",
-          "role": "asker",
-          "purpose": "concession-call",
-          "key": "loss",
-          "requiresFacts": ["opponent"],
-          "after": "scene-talk.reply-refuse.then-i-m-asking-first-opponent-can-hear-it-from-me-tomorrow-once-i-know-what-the"
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "plea",
-          "role": "asker",
-          "purpose": "concession-call",
-          "key": "loss",
-          "requiresFacts": ["opponent"],
-          "after": "scene-talk.reply-refuse.the-clerk-can-tell-opponent-i-m-asking-a-call-today-sounds-like-the-first-step-t"
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "plea",
-        "key": "loss"
-      },
-      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-agree.fine-one-call-to-opponent-and-i-ll-say-i-m-asking-for-the-recount-and-nothing-mo",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Fine. One call to {opponent}, and I'll say I'm asking for the recount and nothing more.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "concession-call",
-          "key": "loss",
-          "after": "scene-talk.follow-plea.a-notice-from-the-clerk-reads-cold-and-tomorrow-is-a-long-time-to-leave-opponent",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "solemn",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "agree",
-        "key": "loss"
-      },
-      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-refuse.no-call-today-i-ll-call-opponent-when-the-recount-is-done-and-they-can-hold-me-t",
-      "move": "reply-refuse",
-      "kind": "spoken",
-      "text": "No call today. I'll call {opponent} when the recount is done, and they can hold me to that.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "refuse",
-          "role": "asked",
-          "purpose": "concession-call",
-          "key": "loss",
-          "after": "scene-talk.follow-plea.a-notice-from-the-clerk-reads-cold-and-tomorrow-is-a-long-time-to-leave-opponent",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "firm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "refuse",
-        "key": "loss"
-      },
-      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
-    },
-    {
       "key": "scene-talk.reply-agree.then-i-ll-tell-my-people-first-and-call-opponent-right-after-in-the-same-hour",
       "move": "reply-agree",
       "kind": "spoken",
@@ -93501,155 +93356,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.alright-i-ll-call-opponent-and-say-i-m-waiting-on-the-state-s-count-and-that-i-l",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Alright. I'll call {opponent} and say I'm waiting on the state's count, and that I'll say more when it's done.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "concession-call",
-          "key": "loss",
-          "after": "scene-talk.follow-press.nobody-s-blaming-you-for-waiting-just-tell-opponent-that-s-what-you-re-doing-so",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "solemn",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "agree",
-        "key": "loss"
-      },
-      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-refuse.i-m-not-calling-opponent-while-the-state-is-counting-anything-i-say-now-is-one-m",
-      "move": "reply-refuse",
-      "kind": "spoken",
-      "text": "I'm not calling {opponent} while the state is counting. Anything I say now is one more thing to take back.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "refuse",
-          "role": "asked",
-          "purpose": "concession-call",
-          "key": "loss",
-          "after": "scene-talk.follow-press.nobody-s-blaming-you-for-waiting-just-tell-opponent-that-s-what-you-re-doing-so",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "firm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "refuse",
-        "key": "loss"
-      },
-      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
-    },
-    {
-      "key": "scene-talk.follow-press.then-i-ll-tell-opponent-you-re-waiting-but-a-message-from-me-isn-t-a-call-from-y",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "Then I'll tell {opponent} you're waiting. But a message from me isn't a call from you, and people will notice.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "purpose": "concession-call",
-          "key": "loss",
-          "requiresFacts": ["opponent"],
-          "after": "scene-talk.reply-refuse.then-i-ll-wait-for-the-recount-if-i-call-opponent-now-i-can-t-take-it-back"
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "purpose": "concession-call",
-          "key": "loss",
-          "requiresFacts": ["opponent"],
-          "after": "scene-talk.reply-refuse.i-m-not-calling-opponent-while-the-state-is-counting-anything-i-say-now-is-one-m"
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "press",
-        "key": "loss"
-      },
-      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-agree.fine-a-short-call-to-opponent-and-i-ll-say-i-m-waiting-on-the-state",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Fine. A short call to {opponent}, and I'll say I'm waiting on the state.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "concession-call",
-          "key": "loss",
-          "after": "scene-talk.follow-press.then-i-ll-tell-opponent-you-re-waiting-but-a-message-from-me-isn-t-a-call-from-y",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "solemn",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "agree",
-        "key": "loss"
-      },
-      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-refuse.no-message-either-i-ll-talk-to-opponent-when-the-state-is-done-counting",
-      "move": "reply-refuse",
-      "kind": "spoken",
-      "text": "No message either. I'll talk to {opponent} when the state is done counting.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "refuse",
-          "role": "asked",
-          "purpose": "concession-call",
-          "key": "loss",
-          "after": "scene-talk.follow-press.then-i-ll-tell-opponent-you-re-waiting-but-a-message-from-me-isn-t-a-call-from-y",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "braced",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "refuse",
-        "key": "loss"
-      },
-      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
-    },
-    {
-      "key": "scene-talk.state-request.your-volunteers-worked-the-race-for-office-for-months-and-they-re-waiting-to-hea",
+      "key": "scene-talk.state-request.whoever-worked-on-the-race-for-office-with-you-will-want-to-hear-what-you-say-op",
       "move": "state-request",
       "kind": "spoken",
-      "text": "Your volunteers worked the race for {office} for months, and they're waiting to hear what you'll say. {opponent} is waiting to hear from you too.",
+      "text": "Whoever worked on the race for {office} with you will want to hear what you say. {opponent} is waiting to hear from you too.",
       "uses": [
         {
           "subject": "scene",
@@ -93673,10 +93383,10 @@
       "elements": ["concession-night-situation"]
     },
     {
-      "key": "scene-talk.reply-agree.then-i-ll-call-opponent-first-and-tell-my-volunteers-after-they-d-want-me-to-do",
+      "key": "scene-talk.reply-agree.then-i-ll-call-opponent-first-and-tell-the-people-who-worked-my-race-after-they",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Then I'll call {opponent} first and tell my volunteers after. They'd want me to do it right.",
+      "text": "Then I'll call {opponent} first and tell the people who worked my race after. They'd want me to do it right.",
       "uses": [
         {
           "subject": "scene",
@@ -93685,7 +93395,7 @@
           "role": "asked",
           "purpose": "concession-call",
           "key": "loss",
-          "after": "scene-talk.state-request.your-volunteers-worked-the-race-for-office-for-months-and-they-re-waiting-to-hea",
+          "after": "scene-talk.state-request.whoever-worked-on-the-race-for-office-with-you-will-want-to-hear-what-you-say-op",
           "requiresFacts": ["opponent"]
         }
       ],
@@ -93700,10 +93410,10 @@
       "elements": ["concession-night-situation"]
     },
     {
-      "key": "scene-talk.reply-ask.would-it-be-wrong-to-tell-my-volunteers-before-i-call-opponent",
+      "key": "scene-talk.reply-ask.would-it-be-wrong-to-tell-the-people-who-worked-my-race-before-i-call-opponent",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Would it be wrong to tell my volunteers before I call {opponent}?",
+      "text": "Would it be wrong to tell the people who worked my race before I call {opponent}?",
       "uses": [
         {
           "subject": "scene",
@@ -93712,7 +93422,7 @@
           "role": "asked",
           "purpose": "concession-call",
           "key": "loss",
-          "after": "scene-talk.state-request.your-volunteers-worked-the-race-for-office-for-months-and-they-re-waiting-to-hea",
+          "after": "scene-talk.state-request.whoever-worked-on-the-race-for-office-with-you-will-want-to-hear-what-you-say-op",
           "requiresFacts": ["opponent"]
         }
       ],
@@ -93727,10 +93437,10 @@
       "elements": ["concession-night-situation"]
     },
     {
-      "key": "scene-talk.reply-refuse.my-volunteers-gave-months-of-their-lives-to-office-i-m-telling-them-first-and-th",
+      "key": "scene-talk.reply-refuse.the-people-who-worked-on-office-with-me-come-first-i-m-telling-them-and-then-i-l",
       "move": "reply-refuse",
       "kind": "spoken",
-      "text": "My volunteers gave months of their lives to {office}. I'm telling them first, and then I'll call {opponent}.",
+      "text": "The people who worked on {office} with me come first. I'm telling them, and then I'll call {opponent}.",
       "uses": [
         {
           "subject": "scene",
@@ -93739,7 +93449,7 @@
           "role": "asked",
           "purpose": "concession-call",
           "key": "loss",
-          "after": "scene-talk.state-request.your-volunteers-worked-the-race-for-office-for-months-and-they-re-waiting-to-hea",
+          "after": "scene-talk.state-request.whoever-worked-on-the-race-for-office-with-you-will-want-to-hear-what-you-say-op",
           "requiresFacts": ["office", "opponent"]
         }
       ],
@@ -93754,10 +93464,10 @@
       "elements": ["concession-night-situation"]
     },
     {
-      "key": "scene-talk.follow-thank.that-s-the-right-order-your-volunteers-will-see-it-and-know-the-race-ended-well",
+      "key": "scene-talk.follow-thank.that-s-the-right-order-the-people-who-worked-your-race-will-see-it-and-know-it-e",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "That's the right order. Your volunteers will see it and know the race ended well, and {opponent} will hear it too.",
+      "text": "That's the right order. The people who worked your race will see it and know it ended well, and {opponent} will hear it too.",
       "uses": [
         {
           "subject": "scene",
@@ -93766,7 +93476,7 @@
           "role": "asker",
           "purpose": "concession-call",
           "key": "loss",
-          "after": "scene-talk.reply-agree.then-i-ll-call-opponent-first-and-tell-my-volunteers-after-they-d-want-me-to-do",
+          "after": "scene-talk.reply-agree.then-i-ll-call-opponent-first-and-tell-the-people-who-worked-my-race-after-they",
           "requiresFacts": ["opponent"]
         }
       ],
@@ -93781,10 +93491,10 @@
       "elements": ["concession-night-situation"]
     },
     {
-      "key": "scene-talk.follow-answer.it-wouldn-t-be-wrong-but-they-ll-talk-and-opponent-could-hear-it-from-someone-el",
+      "key": "scene-talk.follow-answer.it-wouldn-t-be-wrong-but-word-gets-around-and-opponent-could-hear-it-from-someon",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "It wouldn't be wrong, but they'll talk, and {opponent} could hear it from someone else first. A short call first keeps it clean.",
+      "text": "It wouldn't be wrong, but word gets around, and {opponent} could hear it from someone else first. A short call first keeps it clean.",
       "uses": [
         {
           "subject": "scene",
@@ -93793,7 +93503,7 @@
           "role": "asker",
           "purpose": "concession-call",
           "key": "loss",
-          "after": "scene-talk.reply-ask.would-it-be-wrong-to-tell-my-volunteers-before-i-call-opponent",
+          "after": "scene-talk.reply-ask.would-it-be-wrong-to-tell-the-people-who-worked-my-race-before-i-call-opponent",
           "requiresFacts": ["opponent"]
         }
       ],
@@ -93820,7 +93530,7 @@
           "role": "asker",
           "purpose": "concession-call",
           "key": "loss",
-          "after": "scene-talk.reply-refuse.my-volunteers-gave-months-of-their-lives-to-office-i-m-telling-them-first-and-th",
+          "after": "scene-talk.reply-refuse.the-people-who-worked-on-office-with-me-come-first-i-m-telling-them-and-then-i-l",
           "requiresFacts": ["opponent"]
         }
       ],
@@ -93847,7 +93557,7 @@
           "role": "asked",
           "purpose": "concession-call",
           "key": "loss",
-          "after": "scene-talk.follow-answer.it-wouldn-t-be-wrong-but-they-ll-talk-and-opponent-could-hear-it-from-someone-el",
+          "after": "scene-talk.follow-answer.it-wouldn-t-be-wrong-but-word-gets-around-and-opponent-could-hear-it-from-someon",
           "requiresFacts": ["opponent"]
         }
       ],
@@ -93862,10 +93572,10 @@
       "elements": ["concession-night-situation"]
     },
     {
-      "key": "scene-talk.reply-refuse.my-volunteers-come-first-opponent-can-hear-it-from-me-right-after-i-ve-thanked-t",
+      "key": "scene-talk.reply-refuse.the-people-who-worked-my-race-come-first-opponent-can-hear-it-from-me-right-afte",
       "move": "reply-refuse",
       "kind": "spoken",
-      "text": "My volunteers come first. {opponent} can hear it from me right after I've thanked them.",
+      "text": "The people who worked my race come first. {opponent} can hear it from me right after I've thanked them.",
       "uses": [
         {
           "subject": "scene",
@@ -93874,7 +93584,7 @@
           "role": "asked",
           "purpose": "concession-call",
           "key": "loss",
-          "after": "scene-talk.follow-answer.it-wouldn-t-be-wrong-but-they-ll-talk-and-opponent-could-hear-it-from-someone-el",
+          "after": "scene-talk.follow-answer.it-wouldn-t-be-wrong-but-word-gets-around-and-opponent-could-hear-it-from-someon",
           "requiresFacts": ["opponent"]
         }
       ],
@@ -94679,10 +94389,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-tell.i-m-going-to-thank-the-volunteers-first-then-i-ll-say-the-votes-i-didn-t-get-in",
+      "key": "scene-talk.reply-tell.i-m-going-to-thank-the-volunteers-first-the-votes-i-didn-t-get-in-place-matter-a",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I'm going to thank the volunteers first. Then I'll say the votes I didn't get in {place} matter as much as the ones I did.",
+      "text": "I'm going to thank the volunteers first. The votes I didn't get in {place} matter as much as the ones I did, and I'll say so.",
       "uses": [
         {
           "subject": "scene",
@@ -94799,7 +94509,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-tell.i-m-going-to-thank-the-volunteers-first-then-i-ll-say-the-votes-i-didn-t-get-in",
+          "after": "scene-talk.reply-tell.i-m-going-to-thank-the-volunteers-first-the-votes-i-didn-t-get-in-place-matter-a",
           "requiresFacts": ["place"]
         }
       ],
@@ -97710,10 +97420,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-ask.are-you-all-staying-through-the-speech-to-place-or-heading-home",
+      "key": "scene-talk.reply-ask.are-you-all-staying-through-the-speech-for-office-or-heading-home",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Are you all staying through the speech to {place}, or heading home?",
+      "text": "Are you all staying through the speech for {office}, or heading home?",
       "uses": [
         {
           "subject": "scene",
@@ -97723,7 +97433,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.state-ask.the-family-is-waiting-to-see-you-before-you-go-out-to-place-what-do-you-tell-the",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["place", "office"]
         }
       ],
       "bearing": "curious",
@@ -97764,10 +97474,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.good-they-ll-want-to-hear-that-from-you-before-place-does-and-it-ll-mean-more-th",
+      "key": "scene-talk.follow-accept.good-they-ll-want-to-hear-that-from-you-before-anyone-else-does-and-it-ll-mean-m",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Good. They'll want to hear that from you before {place} does, and it'll mean more than any speech.",
+      "text": "Good. They'll want to hear that from you before anyone else does, and it'll mean more than any speech about {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -97777,7 +97487,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-answer.that-i-ll-come-to-them-first-before-i-thank-place-they-got-me-here",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["place", "office"]
         }
       ],
       "bearing": "warm",
@@ -97791,10 +97501,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-all-they-need-to-hear-go-ahead-place-is-waiting-for-you-out-there",
+      "key": "scene-talk.follow-accept.that-s-all-they-need-to-hear-go-ahead-the-speech-for-office-is-waiting",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "That's all they need to hear. Go ahead, {place} is waiting for you out there.",
+      "text": "That's all they need to hear. Go ahead, the speech for {office} is waiting.",
       "uses": [
         {
           "subject": "scene",
@@ -97804,7 +97514,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-tell.i-m-going-to-tell-them-i-couldn-t-have-run-for-office-without-them-and-that-i-ll",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["place", "office"]
         }
       ],
       "bearing": "warm",
@@ -97821,7 +97531,7 @@
       "key": "scene-talk.follow-answer.we-re-staying-if-we-leave-you-ll-see-our-faces-in-the-crowd-and-lose-your-place",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "We're staying. If we leave, you'll see our faces in the crowd and lose your place, and {place} is a lot to lose.",
+      "text": "We're staying. If we leave, you'll see our faces in the crowd and lose your place, and {office} is a lot to lose.",
       "uses": [
         {
           "subject": "scene",
@@ -97830,8 +97540,8 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-ask.are-you-all-staying-through-the-speech-to-place-or-heading-home",
-          "requiresFacts": ["place"]
+          "after": "scene-talk.reply-ask.are-you-all-staying-through-the-speech-for-office-or-heading-home",
+          "requiresFacts": ["place", "office"]
         }
       ],
       "bearing": "warm",
@@ -97899,10 +97609,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-tell.then-you-ll-hear-it-first-and-i-ll-say-it-again-to-place",
+      "key": "scene-talk.reply-tell.then-you-ll-hear-it-first-and-i-ll-say-it-again-for-office",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Then you'll hear it first, and I'll say it again to {place}.",
+      "text": "Then you'll hear it first, and I'll say it again for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -97912,7 +97622,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.follow-answer.we-re-staying-if-we-leave-you-ll-see-our-faces-in-the-crowd-and-lose-your-place",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["place", "office"]
         }
       ],
       "bearing": "warm",
@@ -97926,10 +97636,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-apologize.you-re-right-i-ll-thank-them-quietly-and-let-the-speech-do-the-rest-for-place",
+      "key": "scene-talk.reply-apologize.you-re-right-i-ll-thank-them-quietly-and-let-the-speech-do-the-rest-for-office",
       "move": "reply-apologize",
       "kind": "spoken",
-      "text": "You're right. I'll thank them quietly and let the speech do the rest for {place}.",
+      "text": "You're right. I'll thank them quietly and let the speech do the rest for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -97939,7 +97649,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.follow-warn.say-it-softer-they-ll-hear-pride-and-the-room-is-full-of-people-in-place-who-did",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["place", "office"]
         }
       ],
       "bearing": "contrite",
