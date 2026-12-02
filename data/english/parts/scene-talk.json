@@ -123697,6 +123697,1298 @@
         "brothers-on-opposite-campaigns-stop-speaking",
         "a-sibling-calls-with-a-spare-hotel-night"
       ]
+    },
+    {
+      "key": "scene-talk.continue-condition.no-diploma-home-whatever-you-decide-about-school-short-i-d-like-you-to-tell-me-before-you-tell-a",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Whatever you decide about {school-short}, I'd like you to tell me before you tell anyone else.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "answer",
+          "beat": "condition",
+          "requiresFacts": ["school-short"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "promise",
+          "beat": "condition",
+          "requiresFacts": ["school-short"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.no-diploma-home-if-you-go-back-to-school-short-i-want-to-help-with-the-paperwork-not-the-decisio",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "If you go back to {school-short}, I want to help with the paperwork, not the decision.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "answer",
+          "beat": "condition",
+          "requiresFacts": ["school-short"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "promise",
+          "beat": "condition",
+          "requiresFacts": ["school-short"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.no-diploma-home-i-ll-tell-you-first-i-owe-you-that-after-school-short",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll tell you first. I owe you that, after {school-short}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-condition.no-diploma-home-whatever-you-decide-about-school-short-i-d-like-you-to-tell-me-before-you-tell-a",
+          "beat": "condition",
+          "requiresFacts": ["school-short"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.no-diploma-home-paperwork-yes-the-decision-i-have-to-make-myself",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Paperwork, yes. The decision I have to make myself.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-condition.no-diploma-home-if-you-go-back-to-school-short-i-want-to-help-with-the-paperwork-not-the-decisio",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.no-diploma-home-i-ll-tell-you-first-but-give-me-a-few-days-to-work-it-out-on-my-own",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll tell you first, but give me a few days to work it out on my own.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-condition.no-diploma-home-whatever-you-decide-about-school-short-i-d-like-you-to-tell-me-before-you-tell-a",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.no-diploma-home-what-would-you-want-me-to-say-if-i-m-not-sure-yet",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would you want me to say, if I'm not sure yet?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-condition.no-diploma-home-whatever-you-decide-about-school-short-i-d-like-you-to-tell-me-before-you-tell-a",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.no-diploma-home-i-can-t-promise-to-tell-you-first-i-might-not-know-myself-until-i-do-it",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise to tell you first. I might not know myself until I do it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-condition.no-diploma-home-whatever-you-decide-about-school-short-i-d-like-you-to-tell-me-before-you-tell-a",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.no-diploma-home-thank-you-that-s-all-i-m-asking-and-it-s-enough",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's all I'm asking, and it's enough.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "agree",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.no-diploma-home-a-few-days-is-fine-i-ll-be-here-when-you-ve-worked-it-out",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "A few days is fine. I'll be here when you've worked it out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.reply-bargain.no-diploma-home-i-ll-tell-you-first-but-give-me-a-few-days-to-work-it-out-on-my-own",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.no-diploma-home-say-you-re-not-sure-that-s-an-answer-i-can-live-with-and-it-s-better-than-silenc",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Say you're not sure. That's an answer I can live with, and it's better than silence.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.reply-ask.no-diploma-home-what-would-you-want-me-to-say-if-i-m-not-sure-yet",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.no-diploma-home-alright-i-d-rather-hear-it-late-than-not-at-all",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. I'd rather hear it late than not at all.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.no-diploma-home-even-a-text-even-one-line-i-just-don-t-want-to-hear-about-school-short-from-some",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Even a text. Even one line. I just don't want to hear about {school-short} from someone else.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "decline",
+          "beat": "condition",
+          "requiresFacts": ["school-short"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.no-diploma-home-i-m-afraid-you-ll-think-this-closes-a-door-at-school-short-it-doesn-t-and-i-want",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'm afraid you'll think this closes a door at {school-short}. It doesn't, and I want you to believe that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "answer",
+          "beat": "worry",
+          "requiresFacts": ["school-short"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.no-diploma-home-i-m-afraid-i-pushed-too-hard-about-school-short-and-that-s-part-of-why-this-happ",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'm afraid I pushed too hard about {school-short}, and that's part of why this happened.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "promise",
+          "beat": "worry",
+          "requiresFacts": ["school-short"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.no-diploma-home-i-don-t-think-the-door-is-closed-i-think-i-m-just-tired",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I don't think the door is closed. I think I'm just tired.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-worry.no-diploma-home-i-m-afraid-you-ll-think-this-closes-a-door-at-school-short-it-doesn-t-and-i-want",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.no-diploma-home-you-didn-t-push-too-hard-i-d-have-felt-it-if-you-had",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "You didn't push too hard. I'd have felt it if you had.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-worry.no-diploma-home-i-m-afraid-i-pushed-too-hard-about-school-short-and-that-s-part-of-why-this-happ",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.no-diploma-home-i-ll-look-at-what-going-back-would-take-before-i-decide-it-s-closed",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll look at what going back would take, before I decide it's closed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-worry.no-diploma-home-i-m-afraid-you-ll-think-this-closes-a-door-at-school-short-it-doesn-t-and-i-want",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.no-diploma-home-i-wondered-whether-i-was-the-one-letting-you-down-i-m-glad-you-said-it",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I wondered whether I was the one letting you down. I'm glad you said it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-worry.no-diploma-home-i-m-afraid-i-pushed-too-hard-about-school-short-and-that-s-part-of-why-this-happ",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.no-diploma-home-you-didn-t-cause-this-it-happened-because-i-stopped-going-not-because-of-you",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You didn't cause this. It happened because I stopped going, not because of you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-worry.no-diploma-home-i-m-afraid-i-pushed-too-hard-about-school-short-and-that-s-part-of-why-this-happ",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.no-diploma-home-good-that-helps-thank-you-for-saying-it-out-loud",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. That helps. Thank you for saying it out loud.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "comfort",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.no-diploma-home-thank-you-that-s-all-i-wanted-to-hear",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's all I wanted to hear.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.no-diploma-home-then-we-both-wondered-better-that-we-say-it-than-carry-it",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we both wondered. Better that we say it than carry it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.no-diploma-home-that-s-kind-but-i-know-what-i-said-and-when-i-m-not-sure-it-didn-t-land-hard",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "That's kind. But I know what I said, and when. I'm not sure it didn't land hard.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "disagree",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.no-diploma-home-maybe-talk-to-someone-at-school-short-before-you-decide-just-to-hear-what-s-actu",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe talk to someone at {school-short} before you decide, just to hear what's actually possible.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "answer",
+          "beat": "suggest",
+          "requiresFacts": ["school-short"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.no-diploma-home-maybe-start-with-one-class-not-all-of-them-so-it-doesn-t-feel-like-starting-over",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe start with one class, not all of them, so it doesn't feel like starting over at {school-short}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "promise",
+          "beat": "suggest",
+          "requiresFacts": ["school-short"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.no-diploma-home-i-ll-call-them-this-week-and-ask-what-s-possible",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll call them this week and ask what's possible.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-suggest.no-diploma-home-maybe-talk-to-someone-at-school-short-before-you-decide-just-to-hear-what-s-actu",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.no-diploma-home-one-class-is-something-i-can-face-i-ll-ask-about-it",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "One class is something I can face. I'll ask about it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-suggest.no-diploma-home-maybe-start-with-one-class-not-all-of-them-so-it-doesn-t-feel-like-starting-over",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.no-diploma-home-who-should-i-ask-for-i-don-t-know-who-handles-that",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who should I ask for? I don't know who handles that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-suggest.no-diploma-home-maybe-talk-to-someone-at-school-short-before-you-decide-just-to-hear-what-s-actu",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.no-diploma-home-i-d-rather-not-go-back-there-i-ll-find-another-way-to-finish",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not go back there. I'll find another way to finish.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-suggest.no-diploma-home-maybe-talk-to-someone-at-school-short-before-you-decide-just-to-hear-what-s-actu",
+          "beat": "suggest"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-suggest.no-diploma-home-maybe-start-with-one-class-not-all-of-them-so-it-doesn-t-feel-like-starting-over",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.no-diploma-home-good-thank-you-you-don-t-have-to-do-it-alone",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. You don't have to do it alone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "agree",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.no-diploma-home-start-with-the-front-office-and-ask-who-handles-students-who-left-they-ll-know",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Start with the front office and ask who handles students who left. They'll know.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.reply-ask.no-diploma-home-who-should-i-ask-for-i-don-t-know-who-handles-that",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.no-diploma-home-alright-another-way-then-i-just-want-you-to-finish-somewhere",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. Another way, then. I just want you to finish somewhere.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.no-diploma-home-another-way-where-though-i-d-like-to-help-you-find-one-that-isn-t-harder",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Another way where, though? I'd like to help you find one that isn't harder.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.no-diploma-home-i-didn-t-finish-what-i-started-at-your-age-either-it-took-me-years-to-say-so-and",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "I didn't finish what I started at your age either. It took me years to say so, and {school-short} is why I'm saying it now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "answer",
+          "beat": "story",
+          "requiresFacts": ["school-short"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.no-diploma-home-there-was-a-night-i-sat-in-the-kitchen-and-told-no-one-how-it-went-i-never-said",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "There was a night I sat in the kitchen and told no one how it went. I never said a word about {school-short}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "promise",
+          "beat": "story",
+          "requiresFacts": ["school-short"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.no-diploma-home-what-did-you-do-next-i-d-like-to-know-how-you-got-past-it",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What did you do next? I'd like to know how you got past it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-story.no-diploma-home-i-didn-t-finish-what-i-started-at-your-age-either-it-took-me-years-to-say-so-and",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.no-diploma-home-i-haven-t-told-anyone-how-bad-it-felt-it-s-good-to-hear-someone-else-did-too",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I haven't told anyone how bad it felt. It's good to hear someone else did too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-story.no-diploma-home-i-didn-t-finish-what-i-started-at-your-age-either-it-took-me-years-to-say-so-and",
+          "beat": "story"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-story.no-diploma-home-there-was-a-night-i-sat-in-the-kitchen-and-told-no-one-how-it-went-i-never-said",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.no-diploma-home-thank-you-for-telling-me-it-makes-it-easier-to-say-it-myself",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me. It makes it easier to say it myself.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-story.no-diploma-home-i-didn-t-finish-what-i-started-at-your-age-either-it-took-me-years-to-say-so-and",
+          "beat": "story"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "scene-talk.continue-story.no-diploma-home-there-was-a-night-i-sat-in-the-kitchen-and-told-no-one-how-it-went-i-never-said",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.no-diploma-home-i-worked-and-i-told-myself-i-d-go-back-i-didn-t-for-a-long-time-i-d-rather-you-d",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I worked, and I told myself I'd go back. I didn't, for a long time. I'd rather you didn't wait.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "ask",
+          "beat": "story"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.no-diploma-home-then-neither-of-us-has-to-pretend-that-alone-helps",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then neither of us has to pretend. That alone helps.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.no-diploma-home-i-ll-tell-you-more-about-it-whenever-you-want-a-little-at-a-time",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll tell you more about it whenever you want, a little at a time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "no-diploma-home",
+          "key": "no-diploma",
+          "after": "thank",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "no-diploma"
+      },
+      "elements": [
+        "a-child-drops-off-medicaid-over-paperwork",
+        "a-parent-pays-for-college-as-a-duty-and-hides-the-math"
+      ]
     }
   ]
 }
