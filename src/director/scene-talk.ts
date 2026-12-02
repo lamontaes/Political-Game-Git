@@ -3016,6 +3016,7 @@ export function composeSceneTalk(
       (move) =>
         !path.beats.includes(move) && beatReplies(arc, move).length > zero,
     );
+    const chainOf = (move: string) => [...path.beats, move].join(">");
     const worded = moves.flatMap((move) => {
       const line = render(
         {
@@ -3032,19 +3033,50 @@ export function composeSceneTalk(
         `${path.id}:beat:${move}`,
         path.said,
       );
-      if (!line) beatGaps.add(`${gapLabel}/beat/${move} after ${reply.move}`);
+      if (!line)
+        beatGaps.add(`${gapLabel}/beat/${chainOf(move)} after ${reply.move}`);
       return line ? [{ candidate: move, line }] : [];
     });
     const unsaid = worded.filter(
       (row) => !path.said.has(row.line.parts[zero] ?? ""),
     );
+    // A beat opens only where the player can answer it: one of its replies
+    // can be worded inside it; otherwise its missing replies are listed.
+    const answerable = (row: (typeof unsaid)[number]) => {
+      const said = addParts(path.said, row.line);
+      const ok = beatReplies(arc, row.candidate).some(
+        (move) =>
+          !!render(
+            {
+              step: "reply",
+              move,
+              role: "asked",
+              ...base,
+              after: row.candidate,
+              ...(row.line.parts[zero]
+                ? { afterPiece: row.line.parts[zero] }
+                : {}),
+              ...beatTag([...path.beats, row.candidate]),
+            },
+            cast.askedId,
+            askedTraits,
+            `${path.id}:beat:${row.candidate}:reply:${move}`,
+            said,
+          ),
+      );
+      if (!ok)
+        beatGaps.add(
+          `${gapLabel}/beat/${chainOf(row.candidate)} reply after ${row.candidate}`,
+        );
+      return ok;
+    };
     const [best] = byLean(
       core,
       closest(unsaid, (row) => row.line, reply),
       (row) => row.candidate,
       askerTraits,
       (row) => `${scene}:${path.id}:beat:${row.candidate}`,
-    );
+    ).filter(answerable);
     if (!best) return false;
     best.line.round = round;
     node.lines.push(best.line);
@@ -3581,6 +3613,28 @@ export function settledEnding(
     if (found) return found;
   }
   return undefined;
+}
+
+/**
+ * What the record of a reply carries, by the node it reaches (the one rule
+ * every writer of `scene.reply` reads: purpose-scene.ts `replyInScene`, the
+ * filing counter): where its answer opens a beat, the purpose settled on it
+ * and its ending is written here; an end past a beat carries only what the
+ * beat left; any other end carries its ending as before.
+ */
+export function replyRecordEnding(reached: TreeNode | null | undefined): {
+  ending?: ReturnType<typeof settledEnding>;
+  beat?: { move: string; leaves: string; taken: boolean };
+} {
+  if (!reached) return {};
+  const node = playedNode(reached);
+  const left = node.end?.ending?.beat;
+  if (node.beat) {
+    const ending = settledEnding(node);
+    return { ...(ending ? { ending } : {}), ...(left ? { beat: left } : {}) };
+  }
+  if (left) return { beat: left };
+  return node.end?.ending ? { ending: node.end.ending } : {};
 }
 
 /** A close, if there is one, as the field of an ending. */

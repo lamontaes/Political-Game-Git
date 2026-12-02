@@ -17,9 +17,11 @@ import { advanceCore } from "../../../src/core2/life";
 import { applyCoreEvent } from "../../../src/core2/state";
 import { relationFacts } from "../../../src/director/relation-facts";
 import bank from "../../../data/english/parts/scene-talk.json" with { type: "json" };
+import arcs from "../../../src/director/data/purpose-arcs.json" with { type: "json" };
 import {
   beatsAllowed,
   composeSceneTalk,
+  replyRecordEnding,
   type SceneTalk,
   type TreeNode,
 } from "../../../src/director/scene-talk";
@@ -260,6 +262,127 @@ describe("the web inside a scene", () => {
       expect(row.beats.length).toBeLessThanOrEqual(beatsAllowed(PURPOSE));
       expect(new Set(row.beats).size).toBe(row.beats.length);
     }
+  });
+
+  it("a beat the player cannot answer never opens: its missing replies are listed", () => {
+    const opening = BEAT_PARTS.filter((row) =>
+      row.uses.some((u) => u.step === "continue"),
+    );
+    const talk = compose([...bankParts, ...opening]);
+    expect(paths(talk.tree).every((row) => row.beats.length === 0)).toBe(true);
+    expect(talk.beatGaps).toContain(
+      `${PURPOSE}/beat/condition reply after condition`,
+    );
+  });
+
+  it("the reply that settles the ask carries its ending, and the last reply in a beat carries only what the beat left", () => {
+    const talk = compose([...bankParts, ...BEAT_PARTS]);
+    const agree = talk.tree.replies.find((row) => row.line.move === "agree")!;
+    // The yes: its answer opens the condition, so the yes keeps "You'll run".
+    expect(replyRecordEnding(agree.next)).toEqual({
+      ending: expect.objectContaining({ id: "running", keeps: "promise" }),
+    });
+    const beat = firstBeat(agree.next!)!;
+    const declined = beat.replies.find((row) => row.line.move === "decline")!;
+    expect(declined.line.beat).toBe("condition");
+    // Turning the condition down ends the talk: that record keeps only the beat.
+    const end = replyRecordEnding(declined.next);
+    expect(end).toEqual({
+      beat: { move: "condition", leaves: "condition", taken: false },
+    });
+  });
+
+  it("every beat and chain written for a scene of the road to office stays under the node bound, with no button that leads nowhere", () => {
+    const shape = arcs.beats as unknown as {
+      after: Record<string, string[]>;
+      replies: Record<string, string[]>;
+    };
+    // Every reply and answer move an exchange inside a beat can reach.
+    const replyMoves = [
+      ...new Set([
+        ...Object.values(shape.replies).flat(),
+        "relent",
+        "refuse",
+        "confront",
+        "apologize",
+        "request",
+      ]),
+    ];
+    const answerMoves = [
+      "thank",
+      "accept",
+      "answer",
+      "press",
+      "plea",
+      "refuse",
+      "promise",
+      "confront",
+      "deflect",
+      "disagree",
+      "comfort",
+      "bargain",
+      "threaten",
+      "ask",
+    ];
+    const chains: string[][] = [];
+    for (const moves of Object.values(shape.after)) {
+      const grow = (chain: string[]) => {
+        if (chain.length) chains.push(chain);
+        if (chain.length >= beatsAllowed(PURPOSE)) return;
+        for (const move of moves)
+          if (!chain.includes(move)) grow([...chain, move]);
+      };
+      grow([]);
+    }
+    const loose = (
+      step: string,
+      move: string,
+      role: "asker" | "asked",
+      beat: string,
+    ) => ({
+      subject: "scene",
+      step,
+      move,
+      role,
+      purpose: PURPOSE,
+      key,
+      beat,
+    });
+    const every: BankPart[] = [
+      ...new Set(chains.map((c) => c.join(">"))),
+    ].flatMap((beat) => {
+      const move = beat.split(">").at(-1)!;
+      return [
+        part(`full.${beat}.open`, `About {place}, the ${beat} part.`, [
+          loose("continue", move, "asker", beat) as ReturnType<typeof use>,
+        ]),
+        ...replyMoves.map((reply) =>
+          part(
+            `full.${beat}.reply.${reply}`,
+            `In {place}, my ${reply} to the ${beat}.`,
+            [loose("reply", reply, "asked", beat) as ReturnType<typeof use>],
+          ),
+        ),
+        ...answerMoves.map((answer) =>
+          part(
+            `full.${beat}.follow.${answer}`,
+            `In {place}, my ${answer} inside the ${beat}.`,
+            [loose("follow", answer, "asker", beat) as ReturnType<typeof use>],
+          ),
+        ),
+      ];
+    });
+    const talk = compose([...bankParts, ...every]);
+    const dead = (node: TreeNode): number =>
+      node.replies.reduce(
+        (sum, reply) => sum + (reply.next ? dead(reply.next) : 1),
+        0,
+      );
+    expect(paths(talk.tree).some((row) => row.beats.length > 1)).toBe(true);
+    expect({ nodes: talk.nodes, dead: dead(talk.tree) }).toEqual({
+      nodes: talk.nodes,
+      dead: 0,
+    });
   });
 
   // Last: it moves the shared world a day on.

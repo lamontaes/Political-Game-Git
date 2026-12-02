@@ -136,7 +136,7 @@ import {
   composeSceneTalk,
   lastAnswerAlong,
   playedNode,
-  settledEnding,
+  replyRecordEnding,
   type AskStanding,
   type PurposeType,
   type SceneTalk,
@@ -3733,13 +3733,7 @@ export function replyInScene(
   // its ending is written here; an end past a beat writes only what the beat
   // left (purpose-arcs.json `beats`), so every reader of the ending sees it
   // once, on the reply that settled it.
-  const reachedEnding = reached?.end?.ending;
-  const ending = reached?.beat
-    ? settledEnding(reached)
-    : reachedEnding?.beat
-      ? undefined
-      : reachedEnding;
-  const beatLeft = reachedEnding?.beat;
+  const { ending, beat: beatLeft } = replyRecordEnding(reached);
   const aboutQuestion = scene.facts.find((row) => row.key === "about");
   // The concession call: conceding, or refusing to that night, is marked on
   // the reply for the press to put on the public record.
