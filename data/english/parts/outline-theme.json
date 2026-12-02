@@ -6125,10 +6125,10 @@
       "elements": ["diagnosis-before-acts"]
     },
     {
-      "key": "outline-theme.today.nat-i-ll-say-it-as-plainly-as-i-can",
+      "key": "outline-theme.today.nat-start-from-what-people-can-see-for-themselves",
       "move": "today",
       "kind": "spoken",
-      "text": "I'll say it as plainly as I can: {today-clause}",
+      "text": "Start from what people can see for themselves: {today-clause}",
       "uses": [
         {
           "subject": "state-of-the-union",
@@ -6234,10 +6234,10 @@
       "elements": ["diagnosis-before-acts"]
     },
     {
-      "key": "outline-theme.today.nat-i-m-not-going-to-dress-it-up",
+      "key": "outline-theme.today.nat-most-people-have-lived-this-one-already",
       "move": "today",
       "kind": "spoken",
-      "text": "I'm not going to dress it up: {today-clause}",
+      "text": "Most people have lived this one already: {today-clause}",
       "uses": [
         {
           "subject": "state-of-the-union",
@@ -6259,22 +6259,22 @@
       "elements": ["diagnosis-before-acts"]
     },
     {
-      "key": "outline-theme.today.nat-put-plainly-here-is-how-i-see-it",
+      "key": "outline-theme.today.nat-ask-a-family-how-it-looks-from-their-kitchen-table-and-you-ll-hear-tha",
       "move": "today",
       "kind": "spoken",
-      "text": "Put plainly, here is how I see it: {today}",
+      "text": "Ask a family how it looks from their kitchen table, and you'll hear that {today-clause}",
       "uses": [
         {
           "subject": "state-of-the-union",
           "role": "today",
           "tie": "stand",
-          "requiresFacts": ["today"]
+          "requiresFacts": ["today-clause"]
         },
         {
           "subject": "state-of-the-state",
           "role": "today",
           "tie": "stand",
-          "requiresFacts": ["today"]
+          "requiresFacts": ["today-clause"]
         }
       ],
       "lean": ["personality-v1:facet-calm", "personality-v1:facet-practical"],
