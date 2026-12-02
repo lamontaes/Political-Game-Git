@@ -90,7 +90,12 @@ import { travelScreen } from "./ui/travel-screen.mjs";
 import { meetingItem } from "./ui/meeting-item.mjs";
 
 import { prose, heading, labeled, smallText } from "./ui/text.mjs";
-import { engraveMasthead, readerBody, readerMore } from "./ui/newspaper.mjs";
+import {
+  editionDate,
+  engraveMasthead,
+  readerBody,
+  readerMore,
+} from "./ui/newspaper.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
 import {
   stripScreen,
@@ -582,7 +587,12 @@ function openNewsReader(news) {
   };
   $("news-reader-masthead").textContent = outlet.name ?? controls.news.desk;
   engraveMasthead($("news-reader-masthead"), outlet);
-  $("news-reader-date").textContent = dateWords(today(), { weekday: true });
+  $("news-reader-date").textContent = dateWords(
+    editionDate(news.stories, today()),
+    {
+      weekday: true,
+    },
+  );
   $("news-reader").className = `panel paper paper-${
     ["broadsheet", "modern", "tabloid", "weekly"].includes(outlet.layout)
       ? outlet.layout
@@ -882,6 +892,9 @@ function renderPacket(value) {
   packet = value ?? packet;
   const open = packet?.kind === "stop";
   $("hour").disabled = $("day").disabled = $("week").disabled = busy || open;
+  // A press while a press is still running does nothing (`act` takes one at a time), so
+  // the button says so instead of looking pressable and ignoring the click.
+  $("continue").disabled = busy;
   show("continue", packet?.kind === "stop");
   if (packet) {
     clockAt = packet.at;
@@ -982,6 +995,13 @@ async function act(path) {
       // (or, with no ballot here, go on with the day).
       await electionMorning(result.pollingPlace);
       busy = false;
+      // A Continue already spent the stop that brought the day here, so sending it again
+      // is refused as stale (every election morning reached by Continue, the second
+      // request of the recorded replays): take back what the server holds instead.
+      if (path.startsWith("/api/resume")) {
+        if (!(await resyncOpenStop())) await refresh();
+        return;
+      }
       return act(path);
     }
     await refresh();
@@ -1663,7 +1683,10 @@ function atThePolls(scene) {
       $("ballot").replaceChildren(
         ballotPaper({
           contests: scene.contests,
-          labels: { ...labels, blank: controls.polling?.leaveBlank },
+          labels: {
+            ...labels,
+            blank: controls.polling?.leaveBlank,
+          },
           onMark: async (contestId, candidateId) => {
             // The visit may already be over (voted, or the polls closed): the ballot closes
             // with it and goes on, never a live button on a ballot nobody is standing at.
@@ -3540,8 +3563,9 @@ const sheets = {
       calendarScreen({
         date,
         items,
-        labels,
+        labels: { ...labels, fileForIt: controls.localRaces.fileForIt },
         held: packet?.kind === "stop",
+        onFile: ({ contestId, filedWith }) => openFiling(filedWith, contestId),
         onAdvance: (day) => {
           closeSheet();
           act(`/api/advance?mode=calendar&date=${day}`);
@@ -4275,28 +4299,27 @@ const sheets = {
         closeSheet();
         act(`/api/advance?mode=calendar&date=${race.filingOpens}`);
       });
-      // A race the player cannot run for says so on a disabled button, never on a caption under
-      // the buttons (the CTO's send-back, Nov 24; the Nov 8 no-subtext rule), and then offers no
-      // Sim to a filing date that is not theirs. A race not yet open says it through its dates
-      // and its Sim button alone.
+      // A race the player cannot file for today keeps its File for it, disabled, and says why when
+      // the pointer rests on it: the engine's reason in words (owner, Dec 1: "put the reason on the
+      // disabled button itself ... where you hover over it and then it tells you"), never a caption
+      // under the buttons (the Nov 8 no-subtext rule) and never a native title. A race whose filing
+      // hasn't opened keeps its Sim to the opening day.
+      const whyNot =
+        cannotFileWords ?? (race.bar ? closedOfficeWords(race, labels) : null);
       const refusedButton =
-        !mayFile &&
-        !race.mayAnnounce &&
-        !race.announced &&
-        !cannotFileWords &&
-        race.bar &&
-        race.bar !== "window-not-open" &&
-        labels.refusal[race.bar]
+        !filed.has(race.contestId) && !(mayFile && !cannotFile) && whyNot
           ? makeButton({
-              textContent: closedOfficeWords(race, labels),
+              textContent: labels.fileForIt,
               disabled: true,
+              reason: whyNot,
             })
           : null;
+      if (refusedButton) refusedButton.dataset.testid = "file-for-it-disabled";
       const raceButtons = [
         ...(mayFile && !cannotFile ? [fileButton] : []),
         ...(race.mayAnnounce ? [announceButton] : []),
         ...(refusedButton ? [refusedButton] : []),
-        ...(opensLater && !refusedButton ? [simButton] : []),
+        ...(opensLater && race.bar === "window-not-open" ? [simButton] : []),
       ];
       return [
         rosterTitle(
@@ -4401,9 +4424,6 @@ const sheets = {
               ]),
             ),
             ...(raceButtons.length ? [buttonRow(...raceButtons)] : []),
-            ...(cannotFileWords
-              ? [prose(cannotFileWords, "record-empty")]
-              : []),
           ),
         ),
       ];
@@ -4613,7 +4633,8 @@ const sheets = {
           .map((item) => ({
             key: item.id,
             label: item.title,
-            aside: item.number,
+            // The number and the body that has the bill: two bodies number alike.
+            aside: [item.number, item.body].filter(Boolean).join(" · "),
           })),
       })),
       render: (entry, show) => void openBillPaper(entry.key, show, () => {}),
@@ -5738,6 +5759,12 @@ function fitPagersNow(root, waits = 30) {
         break;
       }
       growIntoRoom(box);
+      // The pager cuts itself back to whole rows when its grid settles, after this fit: it asks
+      // for the room again then.
+      if (!box.dataset.grows) {
+        box.dataset.grows = "";
+        box.addEventListener("pagerfit", () => growIntoRoom(box));
+      }
     }
     // The News list is a capped list, not a pager: it takes the room the same way.
     for (const list of root.querySelectorAll(".news-list")) growIntoRoom(list);
