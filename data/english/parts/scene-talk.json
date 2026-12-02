@@ -102144,7 +102144,7 @@
   "key": "scene-talk.follow-thank.thank-you-people-in-don-t-always-follow-through-so-that-helps",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. People in {place} don't always follow through, so that helps.",
+  "text": "That helps. People in {place} don't always follow through.",
   "uses": [
     {
       "subject": "scene",
@@ -102376,7 +102376,7 @@
   "key": "scene-talk.follow-thank.thank-you-a-sheet-on-your-block-does-more-for-than-i-can-do-at-the-door",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. A sheet on your block does more for {office} than I can do at the door.",
+  "text": "I appreciate it. A sheet on your block does more for {office} than I can do at the door.",
   "uses": [
     {
       "subject": "scene",
@@ -102508,7 +102508,7 @@
   "key": "scene-talk.follow-thank.thank-you-every-door-you-knock-on-for-is-one-i-don-t-have-to",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. Every door you knock on for {office} is one I don't have to.",
+  "text": "That means a lot. Every door you knock on for {office} is one I don't have to.",
   "uses": [
     {
       "subject": "scene",
@@ -102805,7 +102805,7 @@
   "key": "scene-talk.follow-thank.thank-you-that-s-the-kind-of-luck-i-m-hoping-for-in",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. That's the kind of luck I'm hoping for in {place}.",
+  "text": "I'm glad to hear it. That's the kind of luck I'm hoping for in {place}.",
   "uses": [
     {
       "subject": "scene",
@@ -103168,7 +103168,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-won-t-forget-that-you-changed-your-mind-for",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I won't forget that you changed your mind for {office}.",
+  "text": "That's kind of you. I won't forget that you changed your mind for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -103630,7 +103630,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-tell-them-you-pointed-me-their-way-for",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll tell them you pointed me their way for {office}.",
+  "text": "Much appreciated. I'll tell them you pointed me their way for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -103762,7 +103762,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-be-polite-and-i-ll-be-quick-about",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll be polite and I'll be quick about {office}.",
+  "text": "That helps. I'll be polite and I'll be quick about {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -104806,7 +104806,7 @@
   "key": "scene-talk.follow-thank.thank-you-one-conversation-about-at-a-kitchen-table-does-more-than-i-can",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. One conversation about {cause} does more than I can.",
+  "text": "I appreciate it. One conversation about {cause} does more than I can.",
   "uses": [
     {
       "subject": "scene",
@@ -105031,7 +105031,7 @@
   "key": "scene-talk.follow-thank.thank-you-that-s-the-kind-of-person-needs-on",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. That's the kind of person {place} needs on {cause}.",
+  "text": "That means a lot. That's the kind of person {place} needs on {cause}.",
   "uses": [
     {
       "subject": "scene",
@@ -105709,7 +105709,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-go-see-her-about-this-week",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll go and ask them about {cause} this week.",
+  "text": "I'm glad to hear it. I'll go and ask them about {cause} this week.",
   "uses": [
     {
       "subject": "scene",
