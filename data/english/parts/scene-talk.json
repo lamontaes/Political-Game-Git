@@ -103811,7 +103811,7 @@
       "key": "scene-talk.reply-offer.then-sit-where-i-can-see-you-next-time-it-ll-keep-me-honest-on.agr",
       "move": "reply-offer",
       "kind": "spoken",
-      "text": "I will. Sit where I can see you next time, and ask me again about {issue}.",
+      "text": "I will. Ask me about {issue} again next time, and I'll tell you where it stands.",
       "uses": [
         {
           "subject": "scene",
