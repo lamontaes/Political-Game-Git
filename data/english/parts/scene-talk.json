@@ -101731,7 +101731,7 @@
       "key": "scene-talk.reply-bargain.i-ll-stand-beside-you-if-you-meet-people-in-first-not-just-reporters",
       "move": "reply-bargain",
       "kind": "spoken",
-      "text": "I'll stand beside you if you meet people in {place} first, not just reporters.",
+      "text": "Nothing in your record bothers me. I'd just like you to meet people in {place} first, not only reporters.",
       "uses": [
         {
           "subject": "scene",
@@ -101787,7 +101787,7 @@
       "key": "scene-talk.continue-worry.i-ll-say-it-i-worry-your-name-next-to-mine-could-cost-you-something-in",
       "move": "continue-worry",
       "kind": "spoken",
-      "text": "I'll say it: I worry your name next to mine could cost you something in {place}.",
+      "text": "I worry your name next to mine could cost you something in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -102151,7 +102151,7 @@
       "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-it-makes-me-glad-to-back-you-for",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me that. It makes me glad to back you for {office}.",
+      "text": "Thanks for explaining. It makes me glad to back you for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -102571,7 +102571,7 @@
       "key": "scene-talk.follow-comfort.that-s-all-i-could-ask-thank-you-for-hearing-me-out-on",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "That's all I could ask. Thank you for hearing me out on {office}.",
+      "text": "That works for me. Thank you for hearing me out on {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -102599,7 +102599,7 @@
       "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-m-still-a-no-on-but-i-ll-listen",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me that. I'm still a no on {office}, but I'll listen.",
+      "text": "I appreciate you saying that. I'm still a no on {office}, but I'll listen.",
       "uses": [
         {
           "subject": "scene",
