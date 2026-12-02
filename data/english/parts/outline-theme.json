@@ -6522,42 +6522,6 @@
       "elements": ["diagnosis-before-acts"]
     },
     {
-      "key": "outline-theme.long-view.dv-if-we-do-this-well-nation-won-t-notice-in-a-year-it-will-notice-in-twe",
-      "move": "long-view",
-      "kind": "spoken",
-      "text": "If we do this well, {nation} won't notice in a year. It will notice in twenty.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "long-view",
-          "tie": "stand",
-          "requiresFacts": ["nation"]
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "long-view",
-          "tie": "stand",
-          "requiresFacts": ["nation"]
-        }
-      ],
-      "after": [
-        "today",
-        "stand",
-        "stand-reason",
-        "answer",
-        "creed",
-        "contrast",
-        "pledge",
-        "anchor",
-        "question"
-      ],
-      "lean": ["personality-v1:facet-ambitious", "personality-v1:facet-calm"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["diagnosis-before-acts"]
-    },
-    {
       "key": "outline-theme.pledge.dv-i-ll-push-to-to-from-the-first-week-not-the-last",
       "move": "pledge",
       "kind": "spoken",
