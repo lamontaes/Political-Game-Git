@@ -898,9 +898,16 @@ export async function playLife(
       // reached the export).
       const spoken = steps.filter((step) => step.lines.length);
       if (spoken.length) {
+        // The visit ends at the last screen, filed; a choice not taken ends there.
         let tree: Json | null = null;
+        const notTaken = (): Json => ({
+          lines: [],
+          replies: [],
+          end: { outcome: "not-taken" },
+        });
         for (const step of [...spoken].reverse())
           tree = {
+            ...(tree ? {} : { end: { outcome: "filed" } }),
             lines: step.lines.map((line) => ({
               text: String(line.text),
               role: line.speakerId === me ? "asked" : "asker",
@@ -909,7 +916,7 @@ export async function playLife(
             })),
             replies: step.choices.map((choice, at) => ({
               line: { text: String(choice.text), move: "say", role: "asked" },
-              next: at === step.picked ? tree : null,
+              next: at === step.picked && tree ? tree : notTaken(),
             })),
           };
         const clerkIds = [
