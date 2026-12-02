@@ -104083,10 +104083,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.homecoming-i-counted-too-i-wasn-t-sure-you-d-still-be",
+      "key": "scene-talk.reply-tell.homecoming-i-counted-the-days-too-i-wasn-t-sure-you-d-still-be-waiting",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I counted too. I wasn't sure you'd still be.",
+      "text": "I counted the days too. I wasn't sure you'd still be waiting.",
       "uses": [
         {
           "subject": "scene",
