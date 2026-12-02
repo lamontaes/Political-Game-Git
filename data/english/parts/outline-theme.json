@@ -6099,35 +6099,6 @@
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
-      "key": "outline-theme.acknowledge.dv-i-know-not-everyone-in-nation-sees-it-this-way-and-i-mean-to-keep-list",
-      "move": "acknowledge",
-      "kind": "spoken",
-      "text": "I know not everyone in {nation} sees it this way, and I mean to keep listening.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "acknowledge",
-          "tie": "stand",
-          "requiresFacts": ["nation"]
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "acknowledge",
-          "tie": "stand",
-          "requiresFacts": ["nation"]
-        }
-      ],
-      "after": ["stand", "stand-reason", "pledge"],
-      "lean": [
-        "personality-v1:facet-humble",
-        "personality-v1:facet-fair-minded"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["inaugural-point-opens-on-a-contrast"]
-    },
-    {
       "key": "outline-theme.acknowledge.dv-some-of-you-in-nation-will-think-i-m-wrong-about-this-and-you-may-be-r",
       "move": "acknowledge",
       "kind": "spoken",
@@ -6727,29 +6698,6 @@
       "author": "Story Speeches",
       "date": "2026-12-02",
       "elements": ["inaugural-vows-as-we-will-promises"]
-    },
-    {
-      "key": "outline-theme.acknowledge.dv-not-everyone-in-realm-name-sees-it-this-way-and-i-mean-to-keep-listeni",
-      "move": "acknowledge",
-      "kind": "spoken",
-      "text": "Not everyone in {realm-name} sees it this way, and I mean to keep listening.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "acknowledge",
-          "tie": "stand",
-          "requiresFacts": ["realm-name"]
-        }
-      ],
-      "after": ["stand", "stand-reason", "pledge"],
-      "lean": [
-        "personality-v1:facet-humble",
-        "personality-v1:facet-fair-minded"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["inaugural-point-opens-on-a-contrast"]
     },
     {
       "key": "outline-theme.acknowledge.dv-i-won-t-pretend-the-other-side-has-nothing-to-say-here-in-realm-name-o",
