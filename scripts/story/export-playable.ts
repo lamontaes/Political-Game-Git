@@ -18,6 +18,8 @@
 import { execSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { bustPath } from "../../src/bench/bust";
 import type { PlayedLife, PlayedScene } from "../words/composed";
 
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -212,16 +214,20 @@ function main() {
       cuts += built.cuts;
       lies += built.lies;
       wrong.push(...checkNodes(built, id));
-      const people = ((scene.stage?.people ?? []) as Json[]).filter(
-        (row) => row.id !== life.playerId,
-      );
+      // The people the scene stages carry `personId`; everyone who speaks,
+      // staged or heard, is kept beside the staging as `cast`.
+      const people = ((scene.stage?.people ?? []) as Json[])
+        .map((row) => ({ ...row, id: row.personId ?? row.id }))
+        .filter((row) => row.id !== life.playerId);
       const speakers = new Set(
         Object.values(built.nodes)
           .map((node) => node.speaker)
           .filter((who) => who !== "narrator" && who !== "player"),
       );
       const heard = new Map(
-        ((scene.stage?.cast ?? []) as Json[]).map((row) => [row.id, row]),
+        (((scene as Json).cast ?? scene.stage?.cast ?? []) as Json[]).map(
+          (row) => [row.id, row],
+        ),
       );
       const cast = [...speakers].map((who) => {
         const row = people.find((person) => person.id === who);
@@ -231,12 +237,19 @@ function main() {
           name: row?.name ?? name.get(who) ?? "",
           relationToPlayer: row?.role ?? heard.get(who)?.role ?? null,
           role: who === scene.askerId ? "asker" : "present",
-          bust: bust ? { layers: bust.layers } : null,
+          // Each layer as its file in the repo, by the game's own resolver.
+          bust: bust
+            ? {
+                layers: (bust.layers as string[]).map((url) =>
+                  path.relative(ROOT, fileURLToPath(bustPath(url))),
+                ),
+              }
+            : null,
         };
       });
       for (const row of cast)
         for (const layer of row.bust?.layers ?? [])
-          if (!existsSync(path.join(ROOT, layer.replace(/^\//, ""))))
+          if (!existsSync(path.join(ROOT, layer)))
             wrong.push(
               `${id}: ${row.name}'s bust layer ${layer} is not on disk`,
             );
