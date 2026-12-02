@@ -9080,10 +9080,10 @@
       }
     },
     {
-      "key": "journal.office-own-won.when-the-count-was-done-i-had-won-office-and-the-work-of-it-started-the-next-day",
+      "key": "journal.office-own-won.when-the-count-was-done-i-had-won-the-race-for-office-and-the-work-of-it-started",
       "move": "office-own-won",
       "kind": "spoken",
-      "text": "When the count was done, I had won {office}, and the work of it started the next day.",
+      "text": "When the count was done, I had won the race for {office}, and the work of it started the next day.",
       "uses": [
         {
           "move": "office-own-won",
@@ -9114,10 +9114,10 @@
       ]
     },
     {
-      "key": "journal.office-own-won.i-won-office-on-the-count-and-went-home-to-a-house-that-needed-the-same-things-i",
+      "key": "journal.office-own-won.i-won-the-race-for-office-on-the-count-and-went-home-to-a-house-that-needed-the",
       "move": "office-own-won",
       "kind": "spoken",
-      "text": "I won {office} on the count and went home to a house that needed the same things it had needed the day before.",
+      "text": "I won the race for {office} on the count and went home to a house that needed the same things it had needed the day before.",
       "uses": [
         {
           "move": "office-own-won",
@@ -9182,10 +9182,10 @@
       ]
     },
     {
-      "key": "journal.office-own-won.once-the-last-place-reported-i-knew-i-had-won-office-and-i-read-the-count-twice",
+      "key": "journal.office-own-won.once-the-last-place-reported-i-knew-i-had-won-the-race-for-office-and-i-read-the",
       "move": "office-own-won",
       "kind": "spoken",
-      "text": "Once the last place reported, I knew I had won {office}, and I read the count twice to be sure.",
+      "text": "Once the last place reported, I knew I had won the race for {office}, and I read the count twice to be sure.",
       "uses": [
         {
           "move": "office-own-won",
@@ -9216,10 +9216,10 @@
       ]
     },
     {
-      "key": "journal.office-own-won-close.i-won-office-by-a-handful-of-votes-and-it-was-close-enough-that-i-never-forgot-h",
+      "key": "journal.office-own-won-close.i-won-the-race-for-office-by-a-handful-of-votes-and-it-was-close-enough-that-i-n",
       "move": "office-own-won-close",
       "kind": "spoken",
-      "text": "I won {office} by a handful of votes, and it was close enough that I never forgot how few they were.",
+      "text": "I won the race for {office} by a handful of votes, and it was close enough that I never forgot how few they were.",
       "uses": [
         {
           "move": "office-own-won-close",
@@ -9284,10 +9284,10 @@
       ]
     },
     {
-      "key": "journal.office-own-won-close.it-was-close-for-office-close-enough-that-the-count-mattered-more-than-anything",
+      "key": "journal.office-own-won-close.the-race-for-office-was-close-close-enough-that-the-count-mattered-more-than-any",
       "move": "office-own-won-close",
       "kind": "spoken",
-      "text": "It was close for {office}, close enough that the count mattered more than anything I had said, and I won.",
+      "text": "The race for {office} was close, close enough that the count mattered more than anything I had said, and I won.",
       "uses": [
         {
           "move": "office-own-won-close",
@@ -9318,10 +9318,10 @@
       ]
     },
     {
-      "key": "journal.office-own-won-close.i-won-office-so-narrowly-in-a-race-so-close-that-i-went-over-every-place-i-had-c",
+      "key": "journal.office-own-won-close.i-won-the-race-for-office-so-narrowly-in-a-count-so-close-that-i-went-over-every",
       "move": "office-own-won-close",
       "kind": "spoken",
-      "text": "I won {office} so narrowly, in a race so close, that I went over every place I had campaigned in.",
+      "text": "I won the race for {office} so narrowly, in a count so close, that I went over every place I had campaigned in.",
       "uses": [
         {
           "move": "office-own-won-close",
@@ -9352,10 +9352,10 @@
       ]
     },
     {
-      "key": "journal.office-own-won-wide.office-wasn-t-close-i-won-it-by-enough-that-nobody-asked-for-the-count-to-be-che",
+      "key": "journal.office-own-won-wide.the-race-for-office-wasn-t-close-i-won-it-by-enough-that-nobody-asked-for-the-co",
       "move": "office-own-won-wide",
       "kind": "spoken",
-      "text": "{office} wasn't close. I won it by enough that nobody asked for the count to be checked.",
+      "text": "The race for {office} wasn't close. I won it by enough that nobody asked for the count to be checked.",
       "uses": [
         {
           "move": "office-own-won-wide",
@@ -9386,10 +9386,10 @@
       ]
     },
     {
-      "key": "journal.office-own-won-wide.i-won-office-in-a-race-that-wasn-t-close-and-i-started-on-the-work-without-waiti",
+      "key": "journal.office-own-won-wide.i-won-the-race-for-office-and-it-wasn-t-close-so-i-started-on-the-work-without-w",
       "move": "office-own-won-wide",
       "kind": "spoken",
-      "text": "I won {office} in a race that wasn't close, and I started on the work without waiting for anyone to say so.",
+      "text": "I won the race for {office} and it wasn't close, so I started on the work without waiting for anyone to say so.",
       "uses": [
         {
           "move": "office-own-won-wide",
@@ -9454,10 +9454,10 @@
       ]
     },
     {
-      "key": "journal.office-own-won-wide.i-won-office-and-it-wasn-t-close-nobody-argued-with-the-margin",
+      "key": "journal.office-own-won-wide.i-won-the-race-for-office-and-it-wasn-t-close-nobody-argued-with-the-margin",
       "move": "office-own-won-wide",
       "kind": "spoken",
-      "text": "I won {office}, and it wasn't close; nobody argued with the margin.",
+      "text": "I won the race for {office}, and it wasn't close; nobody argued with the margin.",
       "uses": [
         {
           "move": "office-own-won-wide",
@@ -9488,10 +9488,10 @@
       ]
     },
     {
-      "key": "journal.office-own-lost.i-lost-office-on-the-count-and-i-went-back-to-what-i-had-before-the-race",
+      "key": "journal.office-own-lost.i-lost-the-race-for-office-on-the-count-and-i-went-back-to-what-i-had-before-the",
       "move": "office-own-lost",
       "kind": "spoken",
-      "text": "I lost {office} on the count, and I went back to what I had before the race.",
+      "text": "I lost the race for {office} on the count, and I went back to what I had before the race.",
       "uses": [
         {
           "move": "office-own-lost",
@@ -9522,10 +9522,10 @@
       ]
     },
     {
-      "key": "journal.office-own-lost.the-count-for-office-was-not-mine-i-lost-and-that-ended-the-race-and-began-a-dif",
+      "key": "journal.office-own-lost.the-count-in-the-race-for-office-was-not-mine-i-lost-and-that-ended-the-race-and",
       "move": "office-own-lost",
       "kind": "spoken",
-      "text": "The count for {office} was not mine. I lost, and that ended the race and began a different year.",
+      "text": "The count in the race for {office} was not mine. I lost, and that ended the race and began a different year.",
       "uses": [
         {
           "move": "office-own-lost",
@@ -9556,10 +9556,10 @@
       ]
     },
     {
-      "key": "journal.office-own-lost.i-didn-t-win-office-the-count-settled-it-and-i-put-the-campaign-away",
+      "key": "journal.office-own-lost.i-didn-t-win-the-race-for-office-the-count-settled-it-and-i-put-the-campaign-awa",
       "move": "office-own-lost",
       "kind": "spoken",
-      "text": "I didn't win {office}. The count settled it, and I put the campaign away.",
+      "text": "I didn't win the race for {office}. The count settled it, and I put the campaign away.",
       "uses": [
         {
           "move": "office-own-lost",
@@ -9590,10 +9590,10 @@
       ]
     },
     {
-      "key": "journal.office-own-lost.when-the-last-place-reported-i-had-lost-office-and-i-thanked-the-people-who-had",
+      "key": "journal.office-own-lost.when-the-last-place-reported-i-had-lost-the-race-for-office-and-there-was-nothin",
       "move": "office-own-lost",
       "kind": "spoken",
-      "text": "When the last place reported, I had lost {office}, and I thanked the people who had helped.",
+      "text": "When the last place reported, I had lost the race for {office}, and there was nothing left to count.",
       "uses": [
         {
           "move": "office-own-lost",
@@ -9624,10 +9624,10 @@
       ]
     },
     {
-      "key": "journal.office-own-lost-close.i-lost-office-in-a-close-race-by-so-few-votes-that-i-went-over-the-count-in-my-h",
+      "key": "journal.office-own-lost-close.i-lost-the-race-for-office-in-a-close-count-by-so-few-votes-that-i-went-over-it",
       "move": "office-own-lost-close",
       "kind": "spoken",
-      "text": "I lost {office} in a close race, by so few votes that I went over the count in my head for a long time.",
+      "text": "I lost the race for {office} in a close count, by so few votes that I went over it in my head for a long time.",
       "uses": [
         {
           "move": "office-own-lost-close",
@@ -9658,10 +9658,10 @@
       ]
     },
     {
-      "key": "journal.office-own-lost-close.i-lost-office-by-so-few-votes-that-it-was-close-enough-for-people-to-keep-bringi",
+      "key": "journal.office-own-lost-close.i-lost-the-race-for-office-by-so-few-votes-that-it-was-close-enough-for-people-t",
       "move": "office-own-lost-close",
       "kind": "spoken",
-      "text": "I lost {office} by so few votes that it was close enough for people to keep bringing it up.",
+      "text": "I lost the race for {office} by so few votes that it was close enough for people to keep bringing it up.",
       "uses": [
         {
           "move": "office-own-lost-close",
@@ -9692,10 +9692,10 @@
       ]
     },
     {
-      "key": "journal.office-own-lost-close.it-was-close-for-office-and-i-lost-a-few-more-votes-and-the-year-would-have-gone",
+      "key": "journal.office-own-lost-close.the-race-for-office-was-close-and-i-lost-a-few-more-votes-and-the-year-would-hav",
       "move": "office-own-lost-close",
       "kind": "spoken",
-      "text": "It was close for {office}, and I lost. A few more votes and the year would have gone another way.",
+      "text": "The race for {office} was close, and I lost. A few more votes and the year would have gone another way.",
       "uses": [
         {
           "move": "office-own-lost-close",
@@ -9760,10 +9760,10 @@
       ]
     },
     {
-      "key": "journal.office-own-lost-wide.i-lost-office-and-it-wasn-t-close-the-voters-had-made-up-their-minds-and-i-took",
+      "key": "journal.office-own-lost-wide.i-lost-the-race-for-office-and-it-wasn-t-close-the-voters-had-made-up-their-mind",
       "move": "office-own-lost-wide",
       "kind": "spoken",
-      "text": "I lost {office}, and it wasn't close. The voters had made up their minds, and I took it as an answer.",
+      "text": "I lost the race for {office}, and it wasn't close. The voters had made up their minds, and I took it as an answer.",
       "uses": [
         {
           "move": "office-own-lost-wide",
@@ -9794,10 +9794,10 @@
       ]
     },
     {
-      "key": "journal.office-own-lost-wide.i-lost-office-in-a-race-that-wasn-t-close-and-it-told-me-more-than-a-close-one-w",
+      "key": "journal.office-own-lost-wide.i-lost-the-race-for-office-and-it-wasn-t-close-which-told-me-more-than-a-close-o",
       "move": "office-own-lost-wide",
       "kind": "spoken",
-      "text": "I lost {office} in a race that wasn't close, and it told me more than a close one would have.",
+      "text": "I lost the race for {office} and it wasn't close, which told me more than a close one would have.",
       "uses": [
         {
           "move": "office-own-lost-wide",
@@ -9862,10 +9862,10 @@
       ]
     },
     {
-      "key": "journal.office-own-lost-wide.i-lost-office-and-it-wasn-t-close-so-i-spent-the-next-weeks-working-out-why",
+      "key": "journal.office-own-lost-wide.i-lost-the-race-for-office-and-it-wasn-t-close-so-i-spent-the-next-weeks-working",
       "move": "office-own-lost-wide",
       "kind": "spoken",
-      "text": "I lost {office}, and it wasn't close, so I spent the next weeks working out why.",
+      "text": "I lost the race for {office}, and it wasn't close, so I spent the next weeks working out why.",
       "uses": [
         {
           "move": "office-own-lost-wide",
