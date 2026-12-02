@@ -94389,10 +94389,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-tell.i-m-going-to-thank-the-volunteers-first-the-votes-i-didn-t-get-in-place-matter-a",
+      "key": "scene-talk.reply-tell.i-m-going-to-thank-the-volunteers-first-and-then-everyone-in-place-who-voted-the",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I'm going to thank the volunteers first. The votes I didn't get in {place} matter as much as the ones I did, and I'll say so.",
+      "text": "I'm going to thank the volunteers first, and then everyone in {place} who voted the other way.",
       "uses": [
         {
           "subject": "scene",
@@ -94509,7 +94509,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-tell.i-m-going-to-thank-the-volunteers-first-the-votes-i-didn-t-get-in-place-matter-a",
+          "after": "scene-talk.reply-tell.i-m-going-to-thank-the-volunteers-first-and-then-everyone-in-place-who-voted-the",
           "requiresFacts": ["place"]
         }
       ],
@@ -97501,10 +97501,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-all-they-need-to-hear-go-ahead-the-speech-for-office-is-waiting",
+      "key": "scene-talk.follow-accept.that-s-all-they-need-to-hear-go-ahead-and-give-the-speech-for-office",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "That's all they need to hear. Go ahead, the speech for {office} is waiting.",
+      "text": "That's all they need to hear. Go ahead and give the speech for {office}.",
       "uses": [
         {
           "subject": "scene",
