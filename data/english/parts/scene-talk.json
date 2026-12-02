@@ -101768,10 +101768,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-a-long-list-of-tests",
+      "key": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-making-me-prove-myself-every-day",
       "move": "continue-condition",
       "kind": "spoken",
-      "text": "After {away}, I need you to trust me again without a long list of tests.",
+      "text": "After {away}, I need you to trust me again without making me prove myself every day.",
       "uses": [
         {
           "subject": "scene",
@@ -102068,10 +102068,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-i-trust-you-this-room-is-yours-and-there-s-no-list-of-tests",
+      "key": "scene-talk.reply-agree.homecoming-i-trust-you-this-room-is-yours-and-you-don-t-have-to-prove-anything",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I trust you. This room is yours, and there's no list of tests.",
+      "text": "I trust you. This room is yours, and you don't have to prove anything.",
       "uses": [
         {
           "subject": "scene",
@@ -102080,7 +102080,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-a-long-list-of-tests",
+          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-making-me-prove-myself-every-day",
           "beat": "condition"
         }
       ],
@@ -102184,7 +102184,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-a-long-list-of-tests",
+          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-making-me-prove-myself-every-day",
           "beat": "condition"
         },
         {
@@ -102288,7 +102288,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-a-long-list-of-tests",
+          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-making-me-prove-myself-every-day",
           "beat": "condition"
         }
       ],
@@ -102452,7 +102452,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-a-long-list-of-tests",
+          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-making-me-prove-myself-every-day",
           "beat": "condition"
         },
         {
@@ -102962,70 +102962,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "worry",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-comfort.homecoming-there-have-been-questions-about-you-and-that-means-something",
-      "move": "reply-comfort",
-      "kind": "spoken",
-      "text": "There have been questions about you, and that means something.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-keep-thinking-about-how-child-will-look-at-me-i-don-t-know-what-i-ll-see",
-          "beat": "worry",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-keep-wondering-how-child-will-take-this-i-don-t-know-what-to-expect",
-          "beat": "worry",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-m-not-sure-how-to-start-with-child-after-away-i-m-scared-i-ll-say-it-wrong",
-          "beat": "worry",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-m-afraid-child-has-stopped-waiting-for-me-to-come-back",
-          "beat": "worry",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "comfort",
         "key": "arrival"
       },
       "elements": [
@@ -104710,66 +104646,6 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.homecoming-i-thought-about-this-room-too-more-than-i-said-out",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "I thought about this room too, more than I said, out.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-story.homecoming-away-was-long-i-thought-about-this-room-more-than-i-d-ever-say-out-loud",
-          "beat": "story"
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-tell.homecoming-i-never-got-that-board-fixed-i-think-i-was-waiting-for-you-to-find-it-again",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "I never got that board fixed. I think I was waiting for you to find it again.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-story.homecoming-the-first-night-in-place-i-stood-in-the-hall-and-couldn-t-remember-which-board-c",
-          "beat": "story"
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.reply-tell.homecoming-i-d-have-kept-the-radio-off-too-it-s-a-long-drive-with-that-on-your-mind",
       "move": "reply-tell",
       "kind": "spoken",
@@ -104971,36 +104847,6 @@
         }
       ],
       "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-answer.homecoming-the-first-one-and-then-the-long-middle-the-middle-was-the-worst-with-everything",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "The first one, and then the long middle. The middle was the worst, with everything so far away.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.reply-ask.homecoming-which-night-was-worst-in-the-stretch-before-you-got-back",
-          "beat": "story"
-        }
-      ],
-      "bearing": "hurt",
       "origin": "authored",
       "author": "Story Home",
       "date": "2026-12-02",
@@ -105498,10 +105344,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-answer.move-in-ask-mostly-money-and-a-little-that-i-don-t-know-yet-how-it-works-to-share-a-door",
+      "key": "scene-talk.follow-answer.move-in-ask-mostly-money-and-a-little-that-i-don-t-know-yet-how-it-will-work-to-live-togethe",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Mostly money, and a little that I don't know yet how it works to share a door.",
+      "text": "Mostly money, and a little that I don't know yet how it will work to live together.",
       "uses": [
         {
           "subject": "scene",
@@ -106545,33 +106391,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "thank",
-        "key": "favor-asked"
-      },
-      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
-    },
-    {
-      "key": "scene-talk.follow-answer.move-in-ask-i-wasn-t-sure-it-d-be-welcome-i-m-still-not-sure-i-m-just",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "I wasn't sure it'd be welcome. I'm still not sure. I'm just.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "move-in-ask",
-          "key": "favor-asked",
-          "after": "scene-talk.reply-ask.move-in-ask-twice-what-stopped-you-from-knocking",
-          "beat": "story"
-        }
-      ],
-      "bearing": "hurt",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
         "key": "favor-asked"
       },
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
@@ -108180,36 +107999,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.care-visit-around-and-around-and-back-to-the-same-corner-i-couldn-t-make-myself-turn-in",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "Around and around, and back to the same corner. I couldn't make myself turn in.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "care-visit",
-          "key": "routine",
-          "after": "scene-talk.reply-ask.care-visit-where-did-you-drive-all-that-hour",
-          "beat": "story"
-        }
-      ],
-      "bearing": "hurt",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "routine"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"
-      ]
-    },
-    {
       "key": "scene-talk.follow-ask.care-visit-would-you-you-always-seem-so-sure-of-yourself",
       "move": "follow-ask",
       "kind": "spoken",
@@ -108330,10 +108119,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-condition.friend-ask-one-thing-don-t-make-it-a-thing-about-work-i-get-enough-of-that-in-place",
+      "key": "scene-talk.continue-condition.friend-ask-one-thing-let-s-not-talk-about-work-i-get-enough-of-that-in-place",
       "move": "continue-condition",
       "kind": "spoken",
-      "text": "One thing: don't make it a thing about work. I get enough of that in {place}.",
+      "text": "One thing: let's not talk about work. I get enough of that in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -108402,7 +108191,7 @@
           "role": "asked",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.continue-condition.friend-ask-one-thing-don-t-make-it-a-thing-about-work-i-get-enough-of-that-in-place",
+          "after": "scene-talk.continue-condition.friend-ask-one-thing-let-s-not-talk-about-work-i-get-enough-of-that-in-place",
           "beat": "condition"
         }
       ],
@@ -108462,7 +108251,7 @@
           "role": "asked",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "scene-talk.continue-condition.friend-ask-one-thing-don-t-make-it-a-thing-about-work-i-get-enough-of-that-in-place",
+          "after": "scene-talk.continue-condition.friend-ask-one-thing-let-s-not-talk-about-work-i-get-enough-of-that-in-place",
           "beat": "condition"
         }
       ],
@@ -109642,36 +109431,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "answer",
-        "key": "routine"
-      },
-      "elements": [
-        "friendship-began-on-the-job",
-        "asking-a-friend-for-a-lead-after-a-layoff"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-confront.friend-ask-it-was-kind-and-i-know-it-that-doesn-t-change-what-i-have-left",
-      "move": "follow-confront",
-      "kind": "spoken",
-      "text": "It was kind, and I know it. That doesn't change what I have left.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "confront",
-          "role": "asker",
-          "purpose": "friend-ask",
-          "key": "routine",
-          "after": "disagree",
-          "beat": "reason"
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "confront",
         "key": "routine"
       },
       "elements": [
@@ -112554,16 +112313,6 @@
           "key": "arrival",
           "after": "scene-talk.follow-answer.homecoming-the-first-one-and-then-the-long-middle-of-those-away-the-middle-was-the-worst",
           "beat": "story"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.follow-answer.homecoming-the-first-one-and-then-the-long-middle-the-middle-was-the-worst-with-everything",
-          "beat": "story"
         }
       ],
       "bearing": "warm",
@@ -112826,16 +112575,6 @@
           "purpose": "care-visit",
           "key": "routine",
           "after": "scene-talk.follow-answer.care-visit-because-saying-it-made-it-real-i-thought-since-of-not-saying-it-would-make-it-sm",
-          "beat": "story"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "care-visit",
-          "key": "routine",
-          "after": "scene-talk.follow-answer.care-visit-around-and-around-and-back-to-the-same-corner-i-couldn-t-make-myself-turn-in",
           "beat": "story"
         }
       ],
@@ -113229,10 +112968,10 @@
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
     },
     {
-      "key": "scene-talk.continue-reason.move-in-ask-it-isn-t-about-you-i-m-just-not-ready-to-share-a-door-in-place-yet",
+      "key": "scene-talk.continue-reason.move-in-ask-it-isn-t-about-you-i-m-just-not-ready-to-live-together-in-place-yet",
       "move": "continue-reason",
       "kind": "spoken",
-      "text": "It isn't about you. I'm just not ready to share a door in {place} yet.",
+      "text": "It isn't about you. I'm just not ready to live together in {place} yet.",
       "uses": [
         {
           "subject": "scene",
@@ -113256,10 +112995,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.continue-counter.move-in-ask-what-if-i-stay-weekends-for-a-month-first-and-we-see-how-place-treats-us",
+      "key": "scene-talk.continue-counter.move-in-ask-what-if-i-stay-weekends-for-a-month-first-and-we-see-how-it-goes-in-place",
       "move": "continue-counter",
       "kind": "spoken",
-      "text": "What if I stay weekends for a month first, and we see how {place} treats us?",
+      "text": "What if I stay weekends for a month first, and we see how it goes in {place}?",
       "uses": [
         {
           "subject": "scene",
@@ -113295,7 +113034,7 @@
           "role": "asked",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.continue-reason.move-in-ask-it-isn-t-about-you-i-m-just-not-ready-to-share-a-door-in-place-yet",
+          "after": "scene-talk.continue-reason.move-in-ask-it-isn-t-about-you-i-m-just-not-ready-to-live-together-in-place-yet",
           "beat": "reason"
         }
       ],
@@ -113305,33 +113044,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "ask",
-        "key": "favor-asked"
-      },
-      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
-    },
-    {
-      "key": "scene-talk.reply-disagree.move-in-ask-you-say-that-but-i-asked-because-it-matters-i-don-t-want-it-to-slide",
-      "move": "reply-disagree",
-      "kind": "spoken",
-      "text": "You say that, but I asked because it matters. I don't want it to slide.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "move-in-ask",
-          "key": "favor-asked",
-          "after": "scene-talk.continue-reason.move-in-ask-it-isn-t-about-you-i-m-just-not-ready-to-share-a-door-in-place-yet",
-          "beat": "reason"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "disagree",
         "key": "favor-asked"
       },
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
@@ -113349,7 +113061,7 @@
           "role": "asked",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.continue-reason.move-in-ask-it-isn-t-about-you-i-m-just-not-ready-to-share-a-door-in-place-yet",
+          "after": "scene-talk.continue-reason.move-in-ask-it-isn-t-about-you-i-m-just-not-ready-to-live-together-in-place-yet",
           "beat": "reason"
         }
       ],
@@ -113457,7 +113169,7 @@
           "role": "asked",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.continue-counter.move-in-ask-what-if-i-stay-weekends-for-a-month-first-and-we-see-how-place-treats-us",
+          "after": "scene-talk.continue-counter.move-in-ask-what-if-i-stay-weekends-for-a-month-first-and-we-see-how-it-goes-in-place",
           "beat": "counter"
         }
       ],
@@ -113484,7 +113196,7 @@
           "role": "asked",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.continue-counter.move-in-ask-what-if-i-stay-weekends-for-a-month-first-and-we-see-how-place-treats-us",
+          "after": "scene-talk.continue-counter.move-in-ask-what-if-i-stay-weekends-for-a-month-first-and-we-see-how-it-goes-in-place",
           "beat": "counter"
         }
       ],
@@ -113511,7 +113223,7 @@
           "role": "asked",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.continue-counter.move-in-ask-what-if-i-stay-weekends-for-a-month-first-and-we-see-how-place-treats-us",
+          "after": "scene-talk.continue-counter.move-in-ask-what-if-i-stay-weekends-for-a-month-first-and-we-see-how-it-goes-in-place",
           "beat": "counter"
         }
       ],
@@ -115290,10 +115002,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-condition.gathering-ask-tell-absent-i-asked-you-to-and-that-nobody-is-keeping-score",
+      "key": "scene-talk.continue-condition.gathering-ask-tell-absent-i-asked-you-to-and-that-nobody-is-angry-anymore",
       "move": "continue-condition",
       "kind": "spoken",
-      "text": "Tell {absent} I asked you to, and that nobody is keeping score.",
+      "text": "Tell {absent} I asked you to, and that nobody is angry anymore.",
       "uses": [
         {
           "subject": "scene",
@@ -115366,7 +115078,7 @@
           "role": "asked",
           "purpose": "gathering-ask",
           "key": "loss",
-          "after": "scene-talk.continue-condition.gathering-ask-tell-absent-i-asked-you-to-and-that-nobody-is-keeping-score",
+          "after": "scene-talk.continue-condition.gathering-ask-tell-absent-i-asked-you-to-and-that-nobody-is-angry-anymore",
           "beat": "condition",
           "requiresFacts": ["absent"]
         }
@@ -115441,7 +115153,7 @@
           "role": "asked",
           "purpose": "gathering-ask",
           "key": "loss",
-          "after": "scene-talk.continue-condition.gathering-ask-tell-absent-i-asked-you-to-and-that-nobody-is-keeping-score",
+          "after": "scene-talk.continue-condition.gathering-ask-tell-absent-i-asked-you-to-and-that-nobody-is-angry-anymore",
           "beat": "condition",
           "requiresFacts": ["absent"]
         }
@@ -115505,7 +115217,7 @@
           "role": "asked",
           "purpose": "gathering-ask",
           "key": "loss",
-          "after": "scene-talk.continue-condition.gathering-ask-tell-absent-i-asked-you-to-and-that-nobody-is-keeping-score",
+          "after": "scene-talk.continue-condition.gathering-ask-tell-absent-i-asked-you-to-and-that-nobody-is-angry-anymore",
           "beat": "condition",
           "requiresFacts": ["absent"]
         }
@@ -115740,49 +115452,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "worry",
-        "key": "loss"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night",
-        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-comfort.gathering-ask-people-who-ve-been-quiet-for-a-while-usually-pick-up-on-the-second-try-they-will",
-      "move": "reply-comfort",
-      "kind": "spoken",
-      "text": "People who've been quiet for a while usually pick up on the second try. They will.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "gathering-ask",
-          "key": "loss",
-          "after": "scene-talk.continue-worry.gathering-ask-i-m-afraid-absent-won-t-pick-up-or-will-and-i-won-t-know-what-i-ve-done",
-          "beat": "worry",
-          "requiresFacts": ["absent"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "gathering-ask",
-          "key": "loss",
-          "after": "scene-talk.continue-worry.gathering-ask-i-worry-absent-has-stopped-expecting-anyone-to-call",
-          "beat": "worry",
-          "requiresFacts": ["absent"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "comfort",
         "key": "loss"
       },
       "elements": [
@@ -116155,10 +115824,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-suggest.gathering-ask-maybe-write-first-a-call-puts-absent-on-the-spot-and-a-letter-lets-absent-answer",
+      "key": "scene-talk.continue-suggest.gathering-ask-maybe-write-first-a-call-might-catch-absent-at-a-bad-moment-and-a-letter-can-be",
       "move": "continue-suggest",
       "kind": "spoken",
-      "text": "Maybe write first. A call puts {absent} on the spot, and a letter lets {absent} answer when it's ready.",
+      "text": "Maybe write first. A call might catch {absent} at a bad moment, and a letter can be answered when {absent} is ready.",
       "uses": [
         {
           "subject": "scene",
@@ -116231,7 +115900,7 @@
           "role": "asked",
           "purpose": "gathering-ask",
           "key": "loss",
-          "after": "scene-talk.continue-suggest.gathering-ask-maybe-write-first-a-call-puts-absent-on-the-spot-and-a-letter-lets-absent-answer",
+          "after": "scene-talk.continue-suggest.gathering-ask-maybe-write-first-a-call-might-catch-absent-at-a-bad-moment-and-a-letter-can-be",
           "beat": "suggest",
           "requiresFacts": ["absent"]
         }
@@ -116295,7 +115964,7 @@
           "role": "asked",
           "purpose": "gathering-ask",
           "key": "loss",
-          "after": "scene-talk.continue-suggest.gathering-ask-maybe-write-first-a-call-puts-absent-on-the-spot-and-a-letter-lets-absent-answer",
+          "after": "scene-talk.continue-suggest.gathering-ask-maybe-write-first-a-call-might-catch-absent-at-a-bad-moment-and-a-letter-can-be",
           "beat": "suggest",
           "requiresFacts": ["absent"]
         }
@@ -116327,7 +115996,7 @@
           "role": "asked",
           "purpose": "gathering-ask",
           "key": "loss",
-          "after": "scene-talk.continue-suggest.gathering-ask-maybe-write-first-a-call-puts-absent-on-the-spot-and-a-letter-lets-absent-answer",
+          "after": "scene-talk.continue-suggest.gathering-ask-maybe-write-first-a-call-might-catch-absent-at-a-bad-moment-and-a-letter-can-be",
           "beat": "suggest",
           "requiresFacts": ["absent"]
         }
@@ -117073,38 +116742,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.gathering-ask-only-if-you-re-well-and-if-you-re-still-in-the-same-place-it-isn-t-much-but-they",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "Only if you're well, and if you're still in the same place. It isn't much, but they ask.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "gathering-ask",
-          "key": "loss",
-          "after": "scene-talk.reply-ask.gathering-ask-they-ask-about-me-what-do-they-ask",
-          "beat": "reason",
-          "requiresFacts": ["absent"]
-        }
-      ],
-      "bearing": "hurt",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "loss"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night",
-        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
-      ]
-    },
-    {
       "key": "scene-talk.follow-promise.gathering-ask-i-ll-hold-you-to-that-gently-i-ll-ask-after-it-in-a-few-days",
       "move": "follow-promise",
       "kind": "spoken",
@@ -117616,7 +117253,7 @@
       "key": "scene-talk.continue-suggest.homecoming-you-took-my-suggestion-last-time-and-i-haven-t-forgotten-it-here-s-one-for-child",
       "move": "continue-suggest",
       "kind": "spoken",
-      "text": "You took my suggestion last time, and I haven't forgotten it. Here's one for {child}: a day at a time.",
+      "text": "You took my suggestion last time, and I haven't forgotten it. Here's one for {child}: take it one day at a time.",
       "uses": [
         {
           "subject": "scene",
@@ -117973,36 +117610,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "ask",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-tell.homecoming-i-thought-the-same-about-you-in-the-other-direction-i-m-glad-we-both-came",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "I thought the same about you, in the other direction. I'm glad we both came.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-story.homecoming-you-re-family-so-i-ll-tell-you-the-part-i-told-nobody-in-all-those-away-i-wasn-t",
-          "beat": "story"
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
         "key": "arrival"
       },
       "elements": [
@@ -118495,36 +118102,6 @@
       ]
     },
     {
-      "key": "scene-talk.reply-bargain.housemate-arrives-half-of-a-share-until-you-find-work-and-we-ll-look-again-then",
-      "move": "reply-bargain",
-      "kind": "spoken",
-      "text": "Half of a share until you find work, and we'll look again then.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "bargain",
-          "role": "asked",
-          "purpose": "housemate-arrives",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.housemate-arrives-one-thing-i-d-like-to-pay-my-share-from-the-first-week-even-if-it-s-small-so-i-m",
-          "beat": "condition"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "bargain",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-sibling-calls-with-a-spare-hotel-night",
-        "family-agreement-decides-whether-politics-can-be-spoken"
-      ]
-    },
-    {
       "key": "scene-talk.reply-ask.housemate-arrives-what-would-be-a-fair-share-do-you-think-for-a-room-here",
       "move": "reply-ask",
       "kind": "spoken",
@@ -118607,36 +118184,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "thank",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-sibling-calls-with-a-spare-hotel-night",
-        "family-agreement-decides-whether-politics-can-be-spoken"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-accept.housemate-arrives-that-s-fair-half-then-and-i-ll-tell-you-when-work-turns-up",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That's fair. Half, then, and I'll tell you when work turns up.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "housemate-arrives",
-          "key": "arrival",
-          "after": "scene-talk.reply-bargain.housemate-arrives-half-of-a-share-until-you-find-work-and-we-ll-look-again-then",
-          "beat": "condition"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
         "key": "arrival"
       },
       "elements": [
@@ -119177,36 +118724,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "ask",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-sibling-calls-with-a-spare-hotel-night",
-        "family-agreement-decides-whether-politics-can-be-spoken"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-tell.housemate-arrives-plenty-of-people-have-needed-a-room-and-hated-explaining-why-it-stays-with-you",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "Plenty of people have needed a room and hated explaining why. It stays with you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "housemate-arrives",
-          "key": "arrival",
-          "after": "scene-talk.continue-story.housemate-arrives-i-ve-moved-a-lot-and-this-is-the-first-time-anyone-s-said-take-the-room-without",
-          "beat": "story"
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
         "key": "arrival"
       },
       "elements": [
@@ -119788,36 +119305,6 @@
           "after": "scene-talk.continue-worry.owed-apology-i-m-afraid-it-will-happen-again-every-time-the-mail-comes-i-ll-wonder-about-paym",
           "beat": "worry",
           "requiresFacts": ["payment"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "comfort",
-        "key": "routine"
-      },
-      "elements": [
-        "a-year-of-short-withholding-comes-due-at-once",
-        "home-equity-is-the-savings-and-the-race-uses-it-up"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-comfort.owed-apology-it-s-handled-the-thing-that-got-in-the-way-is-behind-us",
-      "move": "reply-comfort",
-      "kind": "spoken",
-      "text": "It's handled. The thing that got in the way is behind us.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "owed-apology",
-          "key": "routine",
-          "after": "scene-talk.continue-worry.owed-apology-i-believe-you-i-m-just-afraid-the-thing-that-got-in-the-way-of-payment-is-still",
-          "beat": "worry"
         }
       ],
       "bearing": "warm",
@@ -120458,36 +119945,6 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.owed-apology-i-felt-both-at-once-when-it-came-out-i-couldn-t-tell-which-was-first",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "I felt both at once when it came out. I couldn't tell which was first.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "owed-apology",
-          "key": "routine",
-          "after": "scene-talk.continue-story.owed-apology-when-i-heard-what-had-happened-with-payment-i-didn-t-know-whether-to-be-angry-or",
-          "beat": "story"
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
-        "key": "routine"
-      },
-      "elements": [
-        "a-year-of-short-withholding-comes-due-at-once",
-        "home-equity-is-the-savings-and-the-race-uses-it-up"
-      ]
-    },
-    {
       "key": "scene-talk.reply-thank.owed-apology-i-hadn-t-realized-it-hit-you-that-hard-it-means-something-that-you-said",
       "move": "reply-thank",
       "kind": "spoken",
@@ -121038,10 +120495,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-worry.new-baby-i-m-worried-you-re-running-on-nothing-are-you-eating-is-anyone-feeding-you-while",
+      "key": "scene-talk.continue-worry.new-baby-i-m-worried-you-aren-t-getting-enough-sleep-or-food-is-anyone-feeding-you-while",
       "move": "continue-worry",
       "kind": "spoken",
-      "text": "I'm worried you're running on nothing. Are you eating? Is anyone feeding you while {kid} keeps you up?",
+      "text": "I'm worried you aren't getting enough sleep or food. Is anyone feeding you while {kid} keeps you up?",
       "uses": [
         {
           "subject": "scene",
@@ -121112,7 +120569,7 @@
           "role": "asked",
           "purpose": "new-baby",
           "key": "honor",
-          "after": "scene-talk.continue-worry.new-baby-i-m-worried-you-re-running-on-nothing-are-you-eating-is-anyone-feeding-you-while",
+          "after": "scene-talk.continue-worry.new-baby-i-m-worried-you-aren-t-getting-enough-sleep-or-food-is-anyone-feeding-you-while",
           "beat": "worry",
           "requiresFacts": ["kid"]
         }
@@ -121143,7 +120600,7 @@
           "role": "asked",
           "purpose": "new-baby",
           "key": "honor",
-          "after": "scene-talk.continue-worry.new-baby-i-m-worried-you-re-running-on-nothing-are-you-eating-is-anyone-feeding-you-while",
+          "after": "scene-talk.continue-worry.new-baby-i-m-worried-you-aren-t-getting-enough-sleep-or-food-is-anyone-feeding-you-while",
           "beat": "worry"
         }
       ],
@@ -121153,37 +120610,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "tell",
-        "key": "honor"
-      },
-      "elements": [
-        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
-        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-comfort.new-baby-it-s-right-kid-is-fine-i-just-needed-to-say-the-boring-part-out-loud",
-      "move": "reply-comfort",
-      "kind": "spoken",
-      "text": "It's right. {kid} is fine. I just needed to say the boring part out loud.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "new-baby",
-          "key": "honor",
-          "after": "scene-talk.continue-worry.new-baby-is-it-all-eating-sleeping-and-staring-it-scares-people-when-they-can-t-tell-if-k",
-          "beat": "worry",
-          "requiresFacts": ["kid"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "comfort",
         "key": "honor"
       },
       "elements": [
@@ -121204,7 +120630,7 @@
           "role": "asked",
           "purpose": "new-baby",
           "key": "honor",
-          "after": "scene-talk.continue-worry.new-baby-i-m-worried-you-re-running-on-nothing-are-you-eating-is-anyone-feeding-you-while",
+          "after": "scene-talk.continue-worry.new-baby-i-m-worried-you-aren-t-getting-enough-sleep-or-food-is-anyone-feeding-you-while",
           "beat": "worry",
           "requiresFacts": ["kid"]
         },
@@ -122976,37 +122402,6 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.breakup-tell-saying-that-helps-me-remember-it-the-right-way-after-all-of-it",
-      "move": "reply-thank",
-      "kind": "spoken",
-      "text": "Saying that helps me remember it the right way, after all of it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "thank",
-          "role": "asked",
-          "purpose": "breakup-tell",
-          "key": "loss",
-          "after": "scene-talk.continue-story.breakup-tell-the-first-night-we-met-i-thought-it-would-last-forever-after-together-i-still-th",
-          "beat": "story",
-          "requiresFacts": ["together"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "loss"
-      },
-      "elements": [
-        "brothers-on-opposite-campaigns-stop-speaking",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.reply-thank.breakup-tell-i-kept-things-too-i-m-glad-you-told-me-about-the-note",
       "move": "reply-thank",
       "kind": "spoken",
@@ -123515,10 +122910,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-worry.no-diploma-home-i-m-afraid-you-ll-think-this-closes-a-door-at-school-short-it-doesn-t-and-i-want",
+      "key": "scene-talk.continue-worry.no-diploma-home-i-m-afraid-you-ll-think-you-can-never-go-back-to-school-short-you-can-and-i-want",
       "move": "continue-worry",
       "kind": "spoken",
-      "text": "I'm afraid you'll think this closes a door at {school-short}. It doesn't, and I want you to believe that.",
+      "text": "I'm afraid you'll think you can never go back to {school-short}. You can, and I want you to believe that.",
       "uses": [
         {
           "subject": "scene",
@@ -123619,7 +123014,7 @@
           "role": "asked",
           "purpose": "no-diploma-home",
           "key": "no-diploma",
-          "after": "scene-talk.continue-worry.no-diploma-home-i-m-afraid-you-ll-think-this-closes-a-door-at-school-short-it-doesn-t-and-i-want",
+          "after": "scene-talk.continue-worry.no-diploma-home-i-m-afraid-you-ll-think-you-can-never-go-back-to-school-short-you-can-and-i-want",
           "beat": "worry"
         }
       ],
@@ -125208,36 +124603,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "thank",
-        "key": "loss"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "family-grief-sets-the-clock-on-a-run"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-accept.funeral-cause-alright-what-was-left-behind-is-a-fine-thing-to-say-too",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Alright. What was left behind is a fine thing to say, too.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "funeral-cause",
-          "key": "loss",
-          "after": "decline",
-          "beat": "suggest"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
         "key": "loss"
       },
       "elements": [
@@ -127530,10 +126895,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-reason.funeral-cause-i-didn-t-mean-to-put-you-on-the-spot-the-service-for-deceased-is-soon-and-we-nee",
+      "key": "scene-talk.continue-reason.funeral-cause-i-didn-t-mean-to-surprise-you-with-this-the-service-for-deceased-is-soon-and-we",
       "move": "continue-reason",
       "kind": "spoken",
-      "text": "I didn't mean to put you on the spot. The service for {deceased} is soon, and we need more people to speak.",
+      "text": "I didn't mean to surprise you with this. The service for {deceased} is soon, and we need more people to speak.",
       "uses": [
         {
           "subject": "scene",
@@ -127613,7 +126978,7 @@
           "role": "asked",
           "purpose": "funeral-cause",
           "key": "loss",
-          "after": "scene-talk.continue-reason.funeral-cause-i-didn-t-mean-to-put-you-on-the-spot-the-service-for-deceased-is-soon-and-we-nee",
+          "after": "scene-talk.continue-reason.funeral-cause-i-didn-t-mean-to-surprise-you-with-this-the-service-for-deceased-is-soon-and-we",
           "beat": "reason"
         }
       ],
@@ -127673,7 +127038,7 @@
           "role": "asked",
           "purpose": "funeral-cause",
           "key": "loss",
-          "after": "scene-talk.continue-reason.funeral-cause-i-didn-t-mean-to-put-you-on-the-spot-the-service-for-deceased-is-soon-and-we-nee",
+          "after": "scene-talk.continue-reason.funeral-cause-i-didn-t-mean-to-surprise-you-with-this-the-service-for-deceased-is-soon-and-we",
           "beat": "reason"
         }
       ],
@@ -128427,36 +127792,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "thank",
-        "key": "loss"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "family-grief-sets-the-clock-on-a-run"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-answer.funeral-cause-more-than-most-things-you-don-t-need-to-say-much-only-to-know-someone-is-there",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "More than most things. You don't need to say much, only to know someone is there.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "funeral-cause",
-          "key": "loss",
-          "after": "scene-talk.reply-ask.funeral-cause-does-having-someone-beside-you-really-help",
-          "beat": "story"
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
         "key": "loss"
       },
       "elements": [
@@ -130396,36 +129731,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.diploma-home-the-small-ones-first-they-re-easier-and-they-get-you-moving",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "The small ones first. They're easier, and they get you moving.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "diploma-home",
-          "key": "diploma",
-          "after": "scene-talk.reply-ask.diploma-home-where-should-we-start-the-big-things-or-the-small-ones",
-          "beat": "suggest"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "diploma"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "family-grief-sets-the-clock-on-a-run"
-      ]
-    },
-    {
       "key": "scene-talk.follow-accept.diploma-home-alright-on-your-own-first-i-ll-be-here-after",
       "move": "follow-accept",
       "kind": "spoken",
@@ -131407,66 +130712,6 @@
       "elements": [
         "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
         "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-thank.owed-apology-hearing-it-plainly-eased-something-in-me-i-appreciate-you-saying-it",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "Hearing it plainly eased something in me. I appreciate you saying it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "owed-apology",
-          "key": "routine",
-          "after": "comfort",
-          "beat": "worry"
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "routine"
-      },
-      "elements": [
-        "a-year-of-short-withholding-comes-due-at-once",
-        "home-equity-is-the-savings-and-the-race-uses-it-up"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-thank.owed-apology-saying-it-out-loud-made-it-easier-to-carry-it-meant-something",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "Saying it out loud made it easier to carry. It meant something.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "owed-apology",
-          "key": "routine",
-          "after": "comfort",
-          "beat": "worry"
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "routine"
-      },
-      "elements": [
-        "a-year-of-short-withholding-comes-due-at-once",
-        "home-equity-is-the-savings-and-the-race-uses-it-up"
       ]
     },
     {
@@ -132654,36 +131899,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.funeral-cause-say-the-word-if-it-shifts-for-you-i-ll-make-space",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "Say the word if it shifts for you. I'll make space.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "purpose": "funeral-cause",
-          "key": "loss",
-          "after": "decline",
-          "beat": "counter"
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "press",
-        "key": "loss"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "family-grief-sets-the-clock-on-a-run"
-      ]
-    },
-    {
       "key": "scene-talk.follow-accept.family-absence-fair-then-i-ll-stop-expecting-more-than-you-can-give-and-say-what-i-need",
       "move": "follow-accept",
       "kind": "spoken",
@@ -133568,36 +132783,6 @@
       "move": "follow-thank",
       "kind": "spoken",
       "text": "You handled it the right way. I'm glad we talked.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "funeral-cause",
-          "key": "loss",
-          "after": "agree",
-          "beat": "condition"
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "loss"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "family-grief-sets-the-clock-on-a-run"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-thank.funeral-cause-that-feels-respectful-to-me-your-care-shows",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "That feels respectful to me. Your care shows.",
       "uses": [
         {
           "subject": "scene",
@@ -135215,10 +134400,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.letter-ask-i-m-not-keeping-score-so-take-your-time",
+      "key": "scene-talk.follow-accept.letter-ask-i-m-in-no-hurry-so-take-your-time",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "I'm not keeping score, so take your time.",
+      "text": "I'm in no hurry, so take your time.",
       "uses": [
         {
           "subject": "scene",
@@ -135898,36 +135083,6 @@
       "move": "follow-ask",
       "kind": "spoken",
       "text": "How do you cope with the doubts? Mine keep me awake.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "owed-apology",
-          "key": "routine",
-          "after": "tell",
-          "beat": "worry"
-        }
-      ],
-      "bearing": "curious",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "ask",
-        "key": "routine"
-      },
-      "elements": [
-        "a-year-of-short-withholding-comes-due-at-once",
-        "home-equity-is-the-savings-and-the-race-uses-it-up"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-ask.owed-apology-when-wondering-starts-what-helps-you-i-can-t-seem-to-shut-it-off",
-      "move": "follow-ask",
-      "kind": "spoken",
-      "text": "When wondering starts, what helps you? I can't seem to shut it off.",
       "uses": [
         {
           "subject": "scene",
@@ -137938,34 +137093,6 @@
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
     },
     {
-      "key": "scene-talk.follow-answer.rescue-ask-mine-don-t-carry-the-way-yours-do-i-wish-they-did",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "Mine don't carry the way yours do. I wish they did.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "rescue-ask",
-          "key": "threat",
-          "after": "scene-talk.reply-ask.rescue-ask-why-does-it-have-to-be-me-and-not-you",
-          "beat": "reason",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "hurt",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "threat"
-      },
-      "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
-    },
-    {
       "key": "scene-talk.follow-thank.proposal-ask-gentle-and-slow-sounds-right-to-me-no-need-for-fanfare",
       "move": "follow-thank",
       "kind": "spoken",
@@ -138349,10 +137476,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.housemate-arrives-fine-i-ll-take-you-at-your-word-and-stop-keeping-score",
+      "key": "scene-talk.follow-accept.housemate-arrives-fine-i-ll-take-you-at-your-word-and-let-it-go",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Fine, I'll take you at your word and stop keeping score.",
+      "text": "Fine, I'll take you at your word and let it go.",
       "uses": [
         {
           "subject": "scene",
@@ -138827,33 +137954,6 @@
       "move": "follow-promise",
       "kind": "spoken",
       "text": "Give me time to settle in and I'll fill in the rest.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "promise",
-          "role": "asker",
-          "purpose": "move-in-ask",
-          "key": "favor-asked",
-          "after": "thank",
-          "beat": "story"
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "promise",
-        "key": "favor-asked"
-      },
-      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
-    },
-    {
-      "key": "scene-talk.follow-promise.move-in-ask-there-s-a-longer-version-waiting-and-you-ll-hear-it-from-me",
-      "move": "follow-promise",
-      "kind": "spoken",
-      "text": "There's a longer version waiting, and you'll hear it from me.",
       "uses": [
         {
           "subject": "scene",
@@ -139694,70 +138794,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-promise.gathering-ask-do-your-part-and-i-ll-fill-you-in-on-the-rest",
-      "move": "follow-promise",
-      "kind": "spoken",
-      "text": "Do your part and I'll fill you in on the rest.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "promise",
-          "role": "asker",
-          "purpose": "gathering-ask",
-          "key": "loss",
-          "after": "thank",
-          "beat": "story",
-          "requiresFacts": ["absent"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "promise",
-        "key": "loss"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night",
-        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-promise.gathering-ask-a-bit-more-waits-on-you-making-that-first-move",
-      "move": "follow-promise",
-      "kind": "spoken",
-      "text": "A bit more waits on you making that first move.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "promise",
-          "role": "asker",
-          "purpose": "gathering-ask",
-          "key": "loss",
-          "after": "thank",
-          "beat": "story",
-          "requiresFacts": ["absent"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "promise",
-        "key": "loss"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night",
-        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
-      ]
-    },
-    {
       "key": "scene-talk.follow-answer.no-diploma-home-even-a-maybe-works-for-me-i-just-don-t-want-you-shutting-me-out",
       "move": "follow-answer",
       "kind": "spoken",
@@ -139951,33 +138987,6 @@
         "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
         "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
       ]
-    },
-    {
-      "key": "scene-talk.follow-accept.move-in-ask-that-seems-reasonable-to-me-i-ll-respect-the-limits-that-come-with-it",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That seems reasonable to me. I'll respect the limits that come with it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "move-in-ask",
-          "key": "favor-asked",
-          "after": "scene-talk.reply-bargain.move-in-ask-weekends-and-a-key-so-you-can-come-early",
-          "beat": "counter"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "favor-asked"
-      },
-      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
       "key": "scene-talk.follow-accept.move-in-ask-sounds-right-i-won-t-take-it-for-granted",
@@ -140528,37 +139537,6 @@
       "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
     },
     {
-      "key": "scene-talk.follow-thank.letter-ask-you-offered-what-i-could-actually-accept-it-eased-something-in-me",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "You offered what I could actually accept. It eased something in me.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "letter-ask",
-          "key": "news-received",
-          "after": "agree",
-          "beat": "counter",
-          "excludesFacts": ["nearby"]
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "news-received"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
-      ]
-    },
-    {
       "key": "scene-talk.follow-thank.letter-ask-that-was-the-right-amount-any-more-and-i-d-have-pulled-back",
       "move": "follow-thank",
       "kind": "spoken",
@@ -140773,36 +139751,6 @@
       "elements": [
         "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
         "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-answer.owed-apology-a-steady-run-of-it-month-after-month-then-i-ll-believe-it",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "A steady run of it, month after month. Then I'll believe it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "owed-apology",
-          "key": "routine",
-          "after": "scene-talk.reply-ask.owed-apology-what-would-it-take-for-you-to-stop-worrying-about-payment",
-          "beat": "condition"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "routine"
-      },
-      "elements": [
-        "a-year-of-short-withholding-comes-due-at-once",
-        "home-equity-is-the-savings-and-the-race-uses-it-up"
       ]
     },
     {
@@ -143915,36 +142863,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.owed-apology-a-memory-alone-failed-us-last-time-let-s-have-some-kind-of-nudge",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "A memory alone failed us last time. Let's have some kind of nudge.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "purpose": "owed-apology",
-          "key": "routine",
-          "after": "decline",
-          "beat": "suggest"
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "press",
-        "key": "routine"
-      },
-      "elements": [
-        "a-year-of-short-withholding-comes-due-at-once",
-        "home-equity-is-the-savings-and-the-race-uses-it-up"
-      ]
-    },
-    {
       "key": "scene-talk.follow-thank.funeral-cause-having-you-next-to-me-is-all-i-m-asking",
       "move": "follow-thank",
       "kind": "spoken",
@@ -144430,66 +143348,6 @@
       "elements": [
         "a-text-asking-if-you-want-to-talk",
         "family-grief-sets-the-clock-on-a-run"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-accept.housemate-arrives-fair-enough-half-it-is-when-money-comes-in-you-ll-hear-first",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Fair enough, half it is. When money comes in, you'll hear first.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "housemate-arrives",
-          "key": "arrival",
-          "after": "scene-talk.reply-bargain.housemate-arrives-half-of-a-share-until-you-find-work-and-we-ll-look-again-then",
-          "beat": "condition"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-sibling-calls-with-a-spare-hotel-night",
-        "family-agreement-decides-whether-politics-can-be-spoken"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-accept.housemate-arrives-splitting-it-works-i-ll-keep-you-posted-as-soon-as-work-picks-up",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Splitting it works. I'll keep you posted as soon as work picks up.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "housemate-arrives",
-          "key": "arrival",
-          "after": "scene-talk.reply-bargain.housemate-arrives-half-of-a-share-until-you-find-work-and-we-ll-look-again-then",
-          "beat": "condition"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-sibling-calls-with-a-spare-hotel-night",
-        "family-agreement-decides-whether-politics-can-be-spoken"
       ]
     },
     {
@@ -145796,33 +144654,6 @@
       "elements": ["pattern-b6-07-the-morning-after-the-late-meeting"]
     },
     {
-      "key": "scene-talk.follow-comfort.move-in-ask-we-re-both-jittery-and-still-showing-up-that-counts-for-something",
-      "move": "follow-comfort",
-      "kind": "spoken",
-      "text": "We're both jittery and still showing up. That counts for something.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "comfort",
-          "role": "asker",
-          "purpose": "move-in-ask",
-          "key": "favor-asked",
-          "after": "tell",
-          "beat": "worry"
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "comfort",
-        "key": "favor-asked"
-      },
-      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
-    },
-    {
       "key": "scene-talk.follow-comfort.move-in-ask-nerves-on-both-sides-is-natural-we-ll-find-our-footing",
       "move": "follow-comfort",
       "kind": "spoken",
@@ -146167,37 +144998,6 @@
       },
       "elements": [
         "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-accept.breakup-tell-you-ll-close-it-out-everything-before-that-i-ll-keep-kind",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "You'll close it out. Everything before that, I'll keep kind.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "breakup-tell",
-          "key": "loss",
-          "after": "scene-talk.reply-bargain.breakup-tell-the-same-words-but-i-d-like-to-say-the-last-line-myself",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "loss"
-      },
-      "elements": [
-        "brothers-on-opposite-campaigns-stop-speaking",
         "a-sibling-calls-with-a-spare-hotel-night"
       ]
     },
@@ -147382,36 +146182,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.job-offer-fair-enough-we-ll-agree-on-what-counts-before-you-begin",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Fair enough. We'll agree on what counts before you begin.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "job-offer",
-          "key": "favor-asked",
-          "after": "scene-talk.reply-bargain.job-offer-a-trial-week-but-i-d-like-a-say-in-how-it-s-judged",
-          "beat": "condition"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "favor-asked"
-      },
-      "elements": [
-        "a-hiring-manager-puts-a-verbal-offer-in-writing",
-        "offer-deadline-one-to-two-days-fair"
-      ]
-    },
-    {
       "key": "scene-talk.follow-answer.job-offer-mostly-that-you-show-up-ask-questions-and-don-t-pretend-to-know-what-you-don-t",
       "move": "follow-answer",
       "kind": "spoken",
@@ -148272,36 +147042,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "ask",
-        "key": "favor-asked"
-      },
-      "elements": [
-        "a-hiring-manager-puts-a-verbal-offer-in-writing",
-        "offer-deadline-one-to-two-days-fair"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-tell.job-offer-i-think-i-ll-spend-mine-the-same-way-it-s-good-to-know-it-s-normal",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "I think I'll spend mine the same way. It's good to know it's normal.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "job-offer",
-          "key": "favor-asked",
-          "after": "scene-talk.continue-story.job-offer-the-first-day-somewhere-new-is-odd-for-everyone-people-who-come-to-employer-say",
-          "beat": "story"
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
         "key": "favor-asked"
       },
       "elements": [
@@ -150902,10 +149642,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-reason.letter-ask-i-ll-be-honest-it-stung-a-little-with-nearby-so-close-i-d-like-to-understand-it",
+      "key": "scene-talk.continue-reason.letter-ask-i-ll-be-honest-it-hurt-a-little-with-nearby-so-close-i-d-like-to-understand-it",
       "move": "continue-reason",
       "kind": "spoken",
-      "text": "I'll be honest: it stung a little, with {nearby} so close. I'd like to understand it.",
+      "text": "I'll be honest: it hurt a little, with {nearby} so close. I'd like to understand it.",
       "uses": [
         {
           "subject": "scene",
@@ -150957,7 +149697,7 @@
           "role": "asked",
           "purpose": "letter-ask",
           "key": "news-received",
-          "after": "scene-talk.continue-reason.letter-ask-i-ll-be-honest-it-stung-a-little-with-nearby-so-close-i-d-like-to-understand-it",
+          "after": "scene-talk.continue-reason.letter-ask-i-ll-be-honest-it-hurt-a-little-with-nearby-so-close-i-d-like-to-understand-it",
           "beat": "reason",
           "excludesFacts": ["hometown"]
         }
@@ -150999,7 +149739,7 @@
           "role": "asked",
           "purpose": "letter-ask",
           "key": "news-received",
-          "after": "scene-talk.continue-reason.letter-ask-i-ll-be-honest-it-stung-a-little-with-nearby-so-close-i-d-like-to-understand-it",
+          "after": "scene-talk.continue-reason.letter-ask-i-ll-be-honest-it-hurt-a-little-with-nearby-so-close-i-d-like-to-understand-it",
           "beat": "reason",
           "excludesFacts": ["hometown"]
         }
@@ -151041,7 +149781,7 @@
           "role": "asked",
           "purpose": "letter-ask",
           "key": "news-received",
-          "after": "scene-talk.continue-reason.letter-ask-i-ll-be-honest-it-stung-a-little-with-nearby-so-close-i-d-like-to-understand-it",
+          "after": "scene-talk.continue-reason.letter-ask-i-ll-be-honest-it-hurt-a-little-with-nearby-so-close-i-d-like-to-understand-it",
           "beat": "reason",
           "excludesFacts": ["hometown"]
         }
@@ -151476,37 +150216,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.letter-ask-that-s-all-i-wanted-really-a-small-start-counts",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "That's all I wanted, really. A small start counts.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "letter-ask",
-          "key": "news-received",
-          "after": "agree",
-          "beat": "counter",
-          "excludesFacts": ["hometown"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "news-received"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
-      ]
-    },
-    {
       "key": "scene-talk.follow-accept.letter-ask-you-pick-then-i-ll-fit-around-you",
       "move": "follow-accept",
       "kind": "spoken",
@@ -151845,10 +150554,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.housemate-arrives-simple-things-mostly-rice-and-beans-a-soup-whatever-is-cheap-and-filling",
+      "key": "scene-talk.follow-answer.housemate-arrives-simple-things-mostly-whatever-is-cheap-and-filling",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Simple things, mostly. Rice and beans, a soup, whatever is cheap and filling.",
+      "text": "Simple things, mostly. Whatever is cheap and filling.",
       "uses": [
         {
           "subject": "scene",
@@ -152047,6 +150756,176 @@
         "key": "threat"
       },
       "elements": ["a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong"]
+    },
+    {
+      "key": "scene-talk.reply-tell.job-offer-i-think-my-first-day-will-go-the-same-way-it-s-good-to-know-that-s-normal",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I think my first day will go the same way. It's good to know that's normal.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "job-offer",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-story.job-offer-the-first-day-somewhere-new-is-odd-for-everyone-people-who-come-to-employer-say",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "a-hiring-manager-puts-a-verbal-offer-in-writing",
+        "offer-deadline-one-to-two-days-fair"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.housemate-arrives-i-won-t-ask-you-to-explain-nobody-should-have-to-to-get-a-room",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I won't ask you to explain. Nobody should have to, to get a room.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.continue-story.housemate-arrives-i-ve-moved-a-lot-and-this-is-the-first-time-anyone-s-said-take-the-room-without",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.owed-apology-i-didn-t-say-anything-either-and-i-wish-i-had",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I didn't say anything either, and I wish I had.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-story.owed-apology-the-night-i-saw-the-notice-about-payment-i-sat-in-the-car-for-an-hour-before-i-c",
+          "beat": "story"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-story.owed-apology-when-i-heard-what-had-happened-with-payment-i-didn-t-know-whether-to-be-angry-or",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.gathering-ask-it-s-alright-to-wait-i-ll-check-in-with-you-and-we-ll-see-what-they-say",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "It's alright to wait. I'll check in with you, and we'll see what they say.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.gathering-ask-i-m-afraid-absent-won-t-pick-up-or-will-and-i-won-t-know-what-i-ve-done",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "gathering-ask",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.gathering-ask-i-worry-absent-has-stopped-expecting-anyone-to-call",
+          "beat": "worry",
+          "requiresFacts": ["absent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.move-in-ask-i-do-want-to-help-but-i-need-to-know-soon-so-i-can-plan-around-it",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I do want to help, but I need to know soon so I can plan around it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "move-in-ask",
+          "key": "favor-asked",
+          "after": "scene-talk.continue-reason.move-in-ask-it-isn-t-about-you-i-m-just-not-ready-to-live-together-in-place-yet",
+          "beat": "reason"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     }
   ]
 }
