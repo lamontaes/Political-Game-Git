@@ -101787,7 +101787,7 @@
       "key": "scene-talk.continue-worry.i-ll-be-honest-i-worry-will-die-in-committee-before-anyone-looks-at-it",
       "move": "continue-worry",
       "kind": "spoken",
-      "text": "I'll be honest: I worry {bill} will die in committee before anyone looks at it.",
+      "text": "I worry {bill} will die in committee before anyone looks at it.",
       "uses": [
         {
           "subject": "scene",
@@ -102207,7 +102207,7 @@
       "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-ll-remember-it-when-comes-up",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me that. I'll remember it when {bill} comes up.",
+      "text": "Good to know. I'll remember it when {bill} comes up.",
       "uses": [
         {
           "subject": "scene",
@@ -102403,7 +102403,7 @@
       "key": "scene-talk.continue-worry.good-i-ll-be-honest-i-worry-will-die-in-committee-before-anyone-looks-at-it",
       "move": "continue-worry",
       "kind": "spoken",
-      "text": "Good. I'll be honest: I worry {bill} will die in committee before anyone looks at it.",
+      "text": "Okay. I worry {bill} will die in committee before anyone looks at it.",
       "uses": [
         {
           "subject": "scene",
@@ -102599,7 +102599,7 @@
       "key": "scene-talk.continue-suggest.good-would-you-meet-a-few-people-who-d-be-affected-by-it-helps-to-hear-from-them",
       "move": "continue-suggest",
       "kind": "spoken",
-      "text": "Good. Would you meet a few people who'd be affected by {bill}? It helps to hear from them directly.",
+      "text": "Fine. Would you meet a few people who'd be affected by {bill}? It helps to hear from them directly.",
       "uses": [
         {
           "subject": "scene",
@@ -102739,7 +102739,7 @@
       "key": "scene-talk.continue-story.good-i-came-to-this-after-i-watched-what-happened-when-nobody-looked-at-a-proble",
       "move": "continue-story",
       "kind": "spoken",
-      "text": "Good. I came to this after I watched what happened when nobody looked at a problem like the one behind {bill}.",
+      "text": "Right. I came to this after I watched what happened when nobody looked at a problem like the one behind {bill}.",
       "uses": [
         {
           "subject": "scene",
@@ -102823,7 +102823,7 @@
       "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-keep-it-in-mind-when-comes-up",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. I'll keep it in mind when {bill} comes up.",
+      "text": "I appreciate you telling me. I'll keep it in mind when {bill} comes up.",
       "uses": [
         {
           "subject": "scene",
@@ -103383,7 +103383,7 @@
       "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-keep-the-line-open-on",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. I'll stay in touch on {bill}.",
+      "text": "Thanks for telling me. I'll stay in touch on {bill}.",
       "uses": [
         {
           "subject": "scene",
@@ -103411,7 +103411,7 @@
       "key": "scene-talk.follow-promise.that-s-all-i-ask-i-ll-call-again-on",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "That's all I ask. I'll call again on {bill}.",
+      "text": "That's enough for me. I'll call again on {bill}.",
       "uses": [
         {
           "subject": "scene",
