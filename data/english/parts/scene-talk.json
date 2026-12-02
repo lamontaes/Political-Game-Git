@@ -99430,16 +99430,6 @@
           "key": "routine",
           "after": "scene-talk.continue-reason.friend-ask-it-isn-t-about-you-this-month-in-place-has-used-up-most-of-what-i-ve-got",
           "beat": "reason"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "friend-ask",
-          "key": "routine",
-          "after": "scene-talk.continue-reason.friend-ask-i-asked-because-i-d-like-to-know-you-outside-place-s-usual-places-that-s-all",
-          "beat": "reason"
         }
       ],
       "bearing": "calm",
@@ -99768,7 +99758,37 @@
           "role": "asked",
           "purpose": "friend-ask",
           "key": "routine",
-          "after": "counter",
+          "after": "scene-talk.continue-counter.friend-ask-what-about-coffee-instead-twenty-minutes-any-morning-you-like-in-place",
+          "beat": "counter"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "routine"
+      },
+      "elements": [
+        "friendship-began-on-the-job",
+        "asking-a-friend-for-a-lead-after-a-layoff"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.friend-ask-i-d-rather-not-name-a-month-i-don-t-want-to-promise-a-date-in-place-i-can-t-keep",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not name a month. I don't want to promise a date in {place} I can't keep.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "friend-ask",
+          "key": "routine",
+          "after": "scene-talk.continue-counter.friend-ask-how-about-next-month-once-place-has-quieted-down",
           "beat": "counter"
         }
       ],
