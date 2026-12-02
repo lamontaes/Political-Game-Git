@@ -110,6 +110,13 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - Give `{issue}` and the full-name slots the said-again short forms #11316 gives the office and the place.
   - **Done when:** the rival-word and offer-help scenes at three drawn places say each issue in full once and each person by their tie after the first time; a test fails on main.
 
+- **SL8, first: his failed lines stop playing** (CTO, 3:53 p.m. ET). Every line the owner failed on Dec 2 gets a judged-fail verdict that pulls it, by key:
+  - the A2v1 boxes (`docs/coordination/wave-dec1/notes/2026-12-02-scene-player-addresses.md`);
+  - the this-or-that fails and the four line grades (OWNER-DECISIONS, Dec 2);
+  - "this room tonight" outside a State of the Union.
+  - Add a check that fails the build when a line with his fail on record can play. Then cut a new export head on the same three worlds.
+  - **Done when:** the head plays 0 of his failed lines, and its post gives the count of lines that differ against f5cf77f6.
+
 ### Story Home
 
 - `up #11238 #11171 #11164` **SH1. The plain-sense reread of your open lines** (your 17:27 UTC plan): openers first. Rewrite the failures as new lines, with their replies tied to them. Post the counts.
