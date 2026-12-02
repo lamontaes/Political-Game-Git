@@ -71,6 +71,8 @@ export interface FilingContest {
     first?: { name: string; recordId: string; filedOn?: string };
     recordIds: readonly string[];
   };
+  /** The signatures the law's petition asks of a candidate here (zero where it asks none), from the elections engine. */
+  signatures?: number;
   sourceIds: readonly string[];
 }
 /** GOV's `FilingRequirements`. */
@@ -775,6 +777,16 @@ function raceFacts(
       };
   } else if (filed)
     facts["none-filed"] = { text: "yes", sourceRecordIds: [contest.id] };
+  // The petition the law asks of a candidate here: the count, or that it asks
+  // none (the clerk takes the filing at the counter).
+  if (contest.signatures !== undefined) {
+    if (contest.signatures > zero)
+      facts.signatures = {
+        text: String(contest.signatures),
+        sourceRecordIds: ids,
+      };
+    else facts["no-signatures"] = { text: "yes", sourceRecordIds: ids };
+  }
   return facts;
 }
 
