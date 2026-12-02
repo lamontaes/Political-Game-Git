@@ -102236,7 +102236,7 @@
       "key": "scene-talk.follow-comfort.good-writing-it-down-is-half-of-it-thank-you-for-caring-about",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Good. Writing it down is half of it. Thank you for caring about {office}.",
+      "text": "Good. Writing the date down helps. Thank you for caring about {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -102763,7 +102763,7 @@
       "key": "scene-talk.reply-decline.that-sounds-like-a-lot-of-work-i-ll-keep-my-own-name-for-on-the-shelf",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "That sounds like a lot of work. I'll keep my own name for {office} on the shelf.",
+      "text": "That sounds like a lot of work. I'll stay out of it for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -103042,7 +103042,7 @@
       "key": "scene-talk.reply-agree.then-my-name-goes-on-it-after-all-close-enough-is-close-enough-for",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Then my name goes on it after all. Close enough is close enough for {office}.",
+      "text": "Then my name goes on it after all. You're close enough to count for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -103910,7 +103910,7 @@
       "key": "scene-talk.follow-thank.i-will-thank-you-for-leaving-the-door-open-on",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "I will. Thank you for leaving the door open on {office}.",
+      "text": "I will. Thank you for being willing to hear from me again on {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -104183,7 +104183,7 @@
       "key": "scene-talk.follow-thank.then-my-word-means-something-thank-you-for-keeping-me-honest-on",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Then my word means something. Thank you for keeping me honest on {cause}.",
+      "text": "Then my word means something. Thank you for checking me on {cause}.",
       "uses": [
         {
           "subject": "scene",
@@ -104267,7 +104267,7 @@
       "key": "scene-talk.reply-decline.i-gave-you-my-vote-not-a-leash-i-m-not-keeping-score-on",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I gave you my vote, not a leash. I'm not keeping score on {cause}.",
+      "text": "I gave you my vote. I won't be checking up on you about {cause}.",
       "uses": [
         {
           "subject": "scene",
@@ -104435,7 +104435,7 @@
       "key": "scene-talk.follow-thank.then-i-ll-earn-it-thank-you-for-telling-folks-in-what-you-heard",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Then I'll earn it. Thank you for telling folks in {place} what you heard.",
+      "text": "Then I'll work for it. Thank you for telling people in {place} what you heard.",
       "uses": [
         {
           "subject": "scene",
@@ -104491,7 +104491,7 @@
       "key": "scene-talk.follow-comfort.believing-it-is-half-the-work-thank-you-for-saying-so-about",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Believing it is half the work. Thank you for saying so about {cause}.",
+      "text": "Believing in it matters. Thank you for saying so about {cause}.",
       "uses": [
         {
           "subject": "scene",
