@@ -61,12 +61,17 @@ export interface RelationFacts {
 
 const PASSED = rulesFile.passedBetween;
 
+/** Whether a scene reply's move is a refusal (scene-talk-rules.json passedBetween.refused): the one list every reader of a no uses. */
+export function isRefusal(move: string | undefined): boolean {
+  return !!move && PASSED.refused.includes(move);
+}
+
 /**
  * What earlier scene replies between two people say: who came to whom and how
  * the one asked answered (a `scene.reply` names the player first; its `asked`
  * fact is there only where the player asked, and its `move` is the answerer's).
  */
-function passedBetween(
+export function passedBetween(
   core: Readonly<CoreState>,
   askerId: PersonId,
   askedId: PersonId,
@@ -114,7 +119,7 @@ function passedBetween(
       event.facts?.keeps !== "promise" || event.facts?.settled === "help";
     if (move && PASSED.helped.includes(move) && kept)
       passed.helpedBefore.push(id);
-    if (move && PASSED.refused.includes(move)) passed.refusedBefore.push(id);
+    if (isRefusal(move)) passed.refusedBefore.push(id);
   }
   return passed;
 }
