@@ -31,6 +31,7 @@ import { CIVIC_FILLS, civicFill } from "./civic-roles";
 import { stakeholders } from "./family-stake";
 import { attendedSchool } from "../core2/past";
 import type { Moment, PersonLedger } from "./types";
+import { cardsByString, causesOnMoment } from "./strings";
 import { LETTER_TYPE, letterFacts, SAID_YES } from "./letter-facts";
 import { nextMeetingFacts } from "./meeting-facts";
 import { isPayrollOrganization } from "../english/journal-words";
@@ -934,31 +935,35 @@ export function scheduleMoment(
   const rank = paceRank(library, book, moment);
   const found: SceneBinding[] = [];
   let coverage: CoverageRow | undefined;
-  for (const type of library.types)
-    for (const cause of type.causes) {
-      if (!causeMatches(cause, book, moment, core)) continue;
-      const bound = bindType(
-        type,
-        cause,
-        core,
-        book,
-        moment,
-        library,
-        options.preferredSettings?.get(type.key),
-      );
-      if ("failure" in bound)
-        coverage ??= {
-          momentId: moment.id,
-          personId: moment.personId,
-          label: moment.label,
-          impact: moment.impact,
-          reason: bound.failure,
-          typeKey: type.key,
-          detail: bound.detail,
-        };
-      else if (!found.some((row) => row.typeKey === bound.typeKey))
-        found.push(bound);
-    }
+  // Only the causes on the moment's own strings are tried (strings.ts), in
+  // the library's order: type by type, cause by cause.
+  for (const { type, cause } of causesOnMoment(
+    cardsByString(library),
+    moment,
+  )) {
+    if (!causeMatches(cause, book, moment, core)) continue;
+    const bound = bindType(
+      type,
+      cause,
+      core,
+      book,
+      moment,
+      library,
+      options.preferredSettings?.get(type.key),
+    );
+    if ("failure" in bound)
+      coverage ??= {
+        momentId: moment.id,
+        personId: moment.personId,
+        label: moment.label,
+        impact: moment.impact,
+        reason: bound.failure,
+        typeKey: type.key,
+        detail: bound.detail,
+      };
+    else if (!found.some((row) => row.typeKey === bound.typeKey))
+      found.push(bound);
+  }
   // One cause stages one scene: a type that yields to another bound for this
   // moment is dropped (what the player allows is decided after, below).
   const staged = found.filter((row) => {
