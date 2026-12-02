@@ -478,10 +478,17 @@ export function localRaces(core: CoreState) {
   if (!core.modules.has(ELECTIONS)) return { date: null, races: [] };
   // The town's own races, and above it the ones the player could run in (the engine's
   // one rule, `playerRaceReachable`): a state legislature's and Congress's seats at home.
-  const contests = (allContests(api) as unknown as ContestRow[]).filter(
-    (contest) =>
-      contest.electionDate >= core.date &&
-      (LOCAL_LEVELS.has(contest.level) || playerRaceReachable(api, contest.id)),
+  const ahead = (allContests(api) as unknown as ContestRow[]).filter(
+    (contest) => contest.electionDate >= core.date,
+  );
+  // Above the town, only each such office's next election: the page lists a coming ballot,
+  // never the same seat again for every year the engine has scheduled.
+  const nextAbove = nextOwnContests(
+    api,
+    ahead.filter((contest) => !LOCAL_LEVELS.has(contest.level)),
+  );
+  const contests = ahead.filter(
+    (contest) => LOCAL_LEVELS.has(contest.level) || nextAbove.has(contest.id),
   );
   // The town's next ballot day is its own local elections' (the day the page names); a state or
   // federal race the player could run in joins it by its office's own next election below.
