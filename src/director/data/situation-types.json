@@ -164,7 +164,8 @@
       "cause:event:serve-asked",
       "cause:event:recall-petition",
       "cause:event:job-offered",
-      "cause:event:sign-on-asked"
+      "cause:event:sign-on-asked",
+      "cause:event:endorsement-asked"
     ],
     "ownRecordSettings": [
       "home",
@@ -4479,7 +4480,12 @@
     },
     {
       "key": "cause-invite",
-      "weights": [{ "read": "declined-party", "weight": 1 }],
+      "weights": [
+        {
+          "read": "declined-party",
+          "weight": 1
+        }
+      ],
       "receive": {
         "age": "any",
         "counterpart": "apart",
