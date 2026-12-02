@@ -101647,7 +101647,7 @@
       "key": "scene-talk.continue-condition.good-one-condition-on-our-side-we-ask-every-candidate-for-the-same-questions-and",
       "move": "continue-condition",
       "kind": "spoken",
-      "text": "Good. One condition on our side: we ask every candidate for {office} the same questions, and you answer them on the record.",
+      "text": "Glad to hear it. One condition on our side: we ask every candidate for {office} the same questions, and you answer them on the record.",
       "uses": [
         {
           "subject": "scene",
@@ -101815,7 +101815,7 @@
       "key": "scene-talk.follow-accept.understood-we-ll-ask-them-all-and-you-can-pass-on-any-one-on-the-record-for",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Understood. We'll ask them all, and you can pass on any one on the record for {office}.",
+      "text": "No problem. We'll ask them all, and you can pass on any one on the record for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -101843,7 +101843,7 @@
       "key": "scene-talk.continue-worry.before-we-start-i-ll-say-it-i-worry-you-ll-get-questions-you-don-t-expect-about",
       "move": "continue-worry",
       "kind": "spoken",
-      "text": "Before we start, I'll say it: I worry you'll get questions you don't expect about {office}. Do you want a few ahead of time?",
+      "text": "Before we start, I worry you'll get questions you don't expect about {office}. Do you want a few ahead of time?",
       "uses": [
         {
           "subject": "scene",
@@ -102011,7 +102011,7 @@
       "key": "scene-talk.follow-comfort.good-then-will-ask-what-voters-ask-and-nothing-sneakier",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Good. Then {outlet} will ask what voters ask, and nothing sneakier.",
+      "text": "Okay. Then {outlet} will ask what voters ask, and nothing sneakier.",
       "uses": [
         {
           "subject": "scene",
@@ -102095,7 +102095,7 @@
       "key": "scene-talk.follow-thank.good-will-set-a-chair-for-them",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. {outlet} will set a chair for them.",
+      "text": "Fine. {outlet} will set a chair for them.",
       "uses": [
         {
           "subject": "scene",
@@ -102263,7 +102263,7 @@
       "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-ll-answer-plainly-for",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me that. I'll answer plainly for {outlet}.",
+      "text": "That's useful to know. I'll answer plainly for {outlet}.",
       "uses": [
         {
           "subject": "scene",
@@ -102319,7 +102319,7 @@
       "key": "scene-talk.continue-reason.may-i-say-why-asks-voters-for-read-us-to-decide-and-a-blank-page-next-to-your-na",
       "move": "continue-reason",
       "kind": "spoken",
-      "text": "May I say why {outlet} asks? Voters for {office} read us to decide, and a blank page next to your name speaks for you.",
+      "text": "May I say why {outlet} asks? Voters for {office} read us to decide, and they should see your answers next to the others.",
       "uses": [
         {
           "subject": "scene",
@@ -102571,7 +102571,7 @@
       "key": "scene-talk.follow-accept.understood-will-say-you-were-asked",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Understood. {outlet} will say you were asked.",
+      "text": "Okay. {outlet} will say you were asked.",
       "uses": [
         {
           "subject": "scene",
@@ -102711,7 +102711,7 @@
       "key": "scene-talk.follow-accept.understood-will-print-that-it-was-offered",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Understood. {outlet} will print that it was offered.",
+      "text": "Fine. {outlet} will print that it was offered.",
       "uses": [
         {
           "subject": "scene",
@@ -102823,7 +102823,7 @@
       "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-m-still-saying-no-to-on",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. I'm still saying no to {outlet} on {office}.",
+      "text": "I appreciate you telling me. I'm still saying no to {outlet} on {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -102879,7 +102879,7 @@
       "key": "scene-talk.continue-condition.good-one-condition-every-candidate-for-gets-the-same-time-on-the-stage-and-the-c",
       "move": "continue-condition",
       "kind": "spoken",
-      "text": "Good. One condition: every candidate for {office} gets the same time on the stage, and the clock applies to you too.",
+      "text": "Right. One condition: every candidate for {office} gets the same time on the stage, and the clock applies to you too.",
       "uses": [
         {
           "subject": "scene",
@@ -103019,7 +103019,7 @@
       "key": "scene-talk.reply-decline.i-ll-come-but-i-won-t-promise-to-stop-when-the-clock-says-on",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'll come, but I won't promise to stop when the clock says on {office}.",
+      "text": "I'll come, but I won't promise to stop talking when time is called on {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -103047,7 +103047,7 @@
       "key": "scene-talk.follow-accept.understood-s-moderator-will-keep-time-either-way",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Understood. {outlet}'s moderator will keep time either way.",
+      "text": "That's your call. {outlet}'s moderator will keep time either way.",
       "uses": [
         {
           "subject": "scene",
@@ -103075,7 +103075,7 @@
       "key": "scene-talk.continue-worry.i-ll-say-it-plainly-i-worry-the-stage-will-get-loud-and-the-debate-for-will-turn",
       "move": "continue-worry",
       "kind": "spoken",
-      "text": "I'll say it plainly: I worry the stage will get loud, and the debate for {office} will turn into a shouting match.",
+      "text": "I worry the stage will get loud, and the debate for {office} will turn into a shouting match.",
       "uses": [
         {
           "subject": "scene",
@@ -103467,7 +103467,7 @@
       "key": "scene-talk.follow-comfort.then-you-know-why-we-ask-is-glad-you-re-coming",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then you know why we ask. {outlet} is glad you're coming.",
+      "text": "So you know why we ask. {outlet} is glad you're coming.",
       "uses": [
         {
           "subject": "scene",
@@ -103495,7 +103495,7 @@
       "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-ll-be-at-the-debate-not-the-empty-podium",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me that. I'll be at the {outlet} debate, not the empty podium.",
+      "text": "Good to know. I'll be at the {outlet} debate, not the empty podium.",
       "uses": [
         {
           "subject": "scene",
@@ -103803,7 +103803,7 @@
       "key": "scene-talk.follow-accept.understood-will-say-you-were-invited",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Understood. {outlet} will say you were invited.",
+      "text": "I see. {outlet} will say you were invited.",
       "uses": [
         {
           "subject": "scene",
@@ -103943,7 +103943,7 @@
       "key": "scene-talk.follow-accept.understood-will-leave-the-podium-empty",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Understood. {outlet} will leave the podium empty.",
+      "text": "No problem. {outlet} will leave the podium empty.",
       "uses": [
         {
           "subject": "scene",
@@ -104055,7 +104055,7 @@
       "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-m-still-a-no-on-the-debate-for",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. I'm still a no on the debate for {office}.",
+      "text": "Thanks for telling me. I'm still a no on the debate for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -104363,7 +104363,7 @@
       "key": "scene-talk.follow-thank.that-helps-i-ll-be-there-early-saturday-for",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "That helps. I'll be there early Saturday for {office}.",
+      "text": "That's useful. I'll be there early Saturday for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -104699,7 +104699,7 @@
       "key": "scene-talk.follow-comfort.a-pothole-will-do-it-thank-you-for-running-for",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "That will do it. Thank you for running for {office}.",
+      "text": "That's a good reason to run. Thank you for running for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -104727,7 +104727,7 @@
       "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-it-s-why-i-want-you-on-this-for",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me that. It's why I want you on this for {office}.",
+      "text": "Thanks for explaining. It's why I want you on this for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -104923,7 +104923,7 @@
       "key": "scene-talk.follow-thank.thank-you-i-ll-be-there-at-nine-for",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "That helps. I'll be there at nine for {office}.",
+      "text": "Good, that works. I'll be there at nine for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -105035,7 +105035,7 @@
       "key": "scene-talk.follow-accept.understood-i-ll-wait-for-your-call-about",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Understood. I'll wait for your call about {office}.",
+      "text": "Okay. I'll wait for your call about {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -105287,7 +105287,7 @@
       "key": "scene-talk.reply-thank.thank-you-for-telling-me-it-s-still-no-for-but-i-m-glad-you-came",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. It's still no for {office}, but I'm glad you came.",
+      "text": "I appreciate you telling me. It's still no for {office}, but I'm glad you came.",
       "uses": [
         {
           "subject": "scene",
