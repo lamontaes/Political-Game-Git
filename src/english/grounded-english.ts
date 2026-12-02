@@ -127,6 +127,8 @@ export type GroundedEnglishResult =
     };
 
 const SLOT = /\{\{([a-z][a-z0-9-]*)\}\}/g;
+/** Marks a slot's words that a line's "a" stands before and that open on a vowel sound. */
+const AN_MARK = "\u0001";
 
 /**
  * Variant selection changes wording only. Semantic effects belong to the
@@ -195,12 +197,24 @@ export function renderGroundedEnglish(
             // The line's own "the" before a slot whose words already open on
             // one is said once ("about the {{seat}} race" with "the Bradford
             // Township Board of Supervisors"; Story Campaign, Dec 2).
-            return /\bthe\s$/i.test(whole.slice(Math.max(0, at - 4), at))
-              ? said.replace(/^the\s+/i, "")
+            if (/\bthe\s$/i.test(whole.slice(Math.max(0, at - 4), at)))
+              return said.replace(/^the\s+/i, "");
+            // The line's own "a" before words that open on a vowel sound
+            // says "an" (the CTO, Dec 2: "I came into a America"); marked
+            // here, said below.
+            return /(?:^|\s)[Aa]\s$/.test(
+              whole.slice(Math.max(0, at - 3), at),
+            ) &&
+              /^[aeiou]/i.test(said) &&
+              !/^(?:u[nst]|use|uni|one|once|eu)/i.test(said)
+              ? `${AN_MARK}${said}`
               : said;
           },
         )
-  ).replace(/,+(?=[.!?;:,)"\u201d])/g, "");
+  )
+    .replace(/,+(?=[.!?;:,)"\u201d])/g, "")
+    .replace(new RegExp(`\\b([Aa]) ${AN_MARK}`, "g"), "$1n ")
+    .replaceAll(AN_MARK, "");
 
   const sourceRecordIds = new Set<EntityId>(packet.sourceRecordIds);
   for (const key of factKeys)
