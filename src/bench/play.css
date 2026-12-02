@@ -4260,7 +4260,13 @@ details.entry[open] {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 25%, rgba(0, 0, 0, 0.82));
+  /* The shade is dark where a name that wraps to two lines begins, so the name reads on a bright
+     picture too (the look check's title rule, a lit office in a drawn world). */
+  background: linear-gradient(
+    transparent 5%,
+    rgba(0, 0, 0, 0.55) 35%,
+    rgba(0, 0, 0, 0.85)
+  );
 }
 .travel-hero h2,
 #sheet-body .travel-hero h2 {
