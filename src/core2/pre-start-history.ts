@@ -159,6 +159,8 @@ function insertInOrder(
   } catch (error) {
     for (const row of added) history.push(row);
     indexes.delete(history);
+    // The history is left unsorted: no kind's list is as a later sort will leave it.
+    dropKindRows(history);
     throw error;
   }
   // Equal rows keep their write order, after the history's own, as in a
@@ -329,6 +331,10 @@ export function recordPreStartLater(
   const history = histories.get(core);
   if (!world || !history) return;
   readIndexes.delete(history);
+  // Dropping a row restated by the new ones can take out any kind's row, and a write with no
+  // index sorts the whole history, so only a write that inserts in order keeps the other kinds.
+  if (own?.drop?.length || !indexes.get(history)) dropKindRows(history);
+  else dropKindRows(history, new Set(rows.map((row) => row.kind)));
   let window = world;
   if (own) {
     const born = core.people.get(own.person)?.birthDate;
@@ -378,6 +384,42 @@ export function pastForLater(
     (module as PreStartModule).preStart?.later?.(core, people);
 }
 
+/**
+ * Each kind's rows in history order, kept beside the history and never saved:
+ * a read by kind used to walk the whole history each time (a law's enactment
+ * is asked per law, so Bills walked it once per law). A kind is listed the
+ * first time it is asked and dropped by every write that could change it.
+ */
+const kindRows = new WeakMap<
+  readonly HistoryRecord[],
+  Map<string, readonly HistoryRecord[]>
+>();
+
+function kindRowsOf(
+  history: readonly HistoryRecord[],
+  kind: string,
+): readonly HistoryRecord[] {
+  let byKind = kindRows.get(history);
+  if (!byKind) kindRows.set(history, (byKind = new Map()));
+  let rows = byKind.get(kind);
+  if (!rows)
+    byKind.set(kind, (rows = history.filter((row) => row.kind === kind)));
+  return rows;
+}
+
+/** Drops what is kept beside a history whose rows changed: every kind's list, or only these kinds'. */
+export function dropKindRows(
+  history: readonly HistoryRecord[],
+  kinds?: Iterable<string>,
+): void {
+  if (!kinds) {
+    kindRows.delete(history);
+    return;
+  }
+  const byKind = kindRows.get(history);
+  if (byKind) for (const kind of kinds) byKind.delete(kind);
+}
+
 /** What happened before the start, oldest first. */
 export function preStartHistory(
   core: CoreState,
@@ -389,6 +431,24 @@ export function preStartHistory(
     (!filter.placeId || row.placeId === filter.placeId) &&
     (!filter.personId || row.personIds?.includes(filter.personId));
   const index = filter.personId ? indexes.get(history) : undefined;
+  // A read by kind, as most readers make it, is the kind's rows kept beside the history.
+  if (filter.kind && !filter.personId) {
+    const rows = (kindRowsOf(history, filter.kind) as HistoryRecord[]).filter(
+      kept,
+    );
+    // Bookkeeping reads the whole history beside the kind's rows.
+    if (bookkeeping()) {
+      const scanned = history.filter(kept);
+      if (
+        scanned.length !== rows.length ||
+        scanned.some((row, i) => row !== rows[i])
+      )
+        throw new Error(
+          `The pre-start history's rows of kind ${filter.kind} differ from a scan.`,
+        );
+    }
+    return rows;
+  }
   if (!index) return history.filter(kept);
   const rows = (index.byPerson.get(filter.personId!) ?? []).filter(kept);
   // Bookkeeping reads the whole history beside the person's rows.

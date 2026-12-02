@@ -5,6 +5,7 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { coreAPI } from "../../../src/core2/state";
 import {
+  checkEligibility,
   LOCAL_LEVELS,
   seatIsAnotherDistrict,
 } from "../../../src/core2/modules/elections";
@@ -103,6 +104,14 @@ describe.each(PLACES)("the Elections page at $name", ({ at, name }) => {
     ))
       expect(race.cannotFile, where).toBeNull();
     const own = races.find((r) => r.bar === "window-not-open")!;
+    // The clerk's check says which side of the window today is on, so each is told its own way.
+    const deadline = checkEligibility(
+      coreAPI(core),
+      core.playerId!,
+      own.contestId,
+    ).find((check) => check.rule === "filing-deadline")!;
+    expect(deadline.met, where).toBe(false);
+    expect(deadline.window, where).toBe("before-open");
     expect(
       () => fileForOffice(core, core.playerId!, own.contestId),
       where,

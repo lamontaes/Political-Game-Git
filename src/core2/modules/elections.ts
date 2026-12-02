@@ -309,6 +309,8 @@ export interface RequirementCheck {
   readonly source: string;
   /** For an unmet minimum age: the day they turn the required age. */
   readonly metOn?: string;
+  /** For an unmet filing deadline: which side of the window today is on (the clerk says each its own way). */
+  readonly window?: "before-open" | "after-close";
 }
 
 export interface FilingRow {
@@ -1803,6 +1805,11 @@ export function checkEligibility(
           : deadline,
       actual: today,
       source: contest.sources.join(" ; "),
+      ...(today > deadline
+        ? { window: "after-close" as const }
+        : contest.filingOpens !== null && today < contest.filingOpens
+          ? { window: "before-open" as const }
+          : {}),
     },
     {
       rule: "already-filed",

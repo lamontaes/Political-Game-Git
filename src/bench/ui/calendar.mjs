@@ -1,4 +1,3 @@
-/* global localStorage */
 // The calendar: a compact month of day tiles with a small
 // icon for each thing on the day, the chosen day on a plate of its own between, and Coming up
 // beside it paged inside its box (owner, Oct 29: a menu never scrolls as a page). The screen
@@ -39,21 +38,10 @@ const GROUPS = [
 ];
 const groupOf = (kind) =>
   GROUPS.find((group) => group.kinds.includes(kind))?.key ?? "meeting";
-const HIDDEN_KEY = "ocd-calendar-hidden";
-const savedHidden = () => {
-  try {
-    return new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY) ?? "[]"));
-  } catch {
-    return new Set();
-  }
-};
-const saveHidden = (hidden) => {
-  try {
-    localStorage.setItem(HIDDEN_KEY, JSON.stringify([...hidden]));
-  } catch {
-    // The choice still holds for this screen.
-  }
-};
+// The kinds the player hides hold for this play session only: every launch opens with every kind
+// on (owner, Dec 1: the filing dates and elections filters start on). A kept choice in the browser
+// opened a calendar with a kind a past click had hidden, and nothing on screen said so.
+const hiddenKinds = new Set();
 
 /**
  * Whether a chosen day offers the jump to it: a later day, and no stop open. A stop waiting
@@ -74,7 +62,7 @@ export function calendarScreen({
 }) {
   // The kinds the player has hidden stay hidden, and the key lists the kinds
   // the calendar has (never a key for a kind with nothing to show).
-  const hidden = savedHidden();
+  const hidden = hiddenKinds;
   let items = every;
   let byDate = new Map();
   let ahead = [];
@@ -143,8 +131,11 @@ export function calendarScreen({
   // The chosen day on its plate: weekday, the date large, how far off it is, each thing on
   // it with its icon, and the jump to it.
   const drawDay = () => {
+    // The player's own lines first, then the ones with a File for it, then the rest.
     const day = (byDate.get(selected) ?? []).toSorted(
-      (a, b) => Number(b.own) - Number(a.own),
+      (a, b) =>
+        Number(b.own) - Number(a.own) ||
+        Number(Boolean(b.file)) - Number(Boolean(a.file)),
     );
     const weekday = new Date(`${selected}T12:00:00`).toLocaleDateString(
       "en-US",
@@ -192,7 +183,19 @@ export function calendarScreen({
       stripSection(
         2,
         `${weekday}, ${dayWords(selected)}`,
-        el("div", { className: "calendar-day-list" }, ...lines),
+        // A day with many things (every office's filing opens on one morning) sits in the one
+        // long-list box, so each line and its File for it stay reachable.
+        pager({
+          items: lines,
+          render: (node) => node,
+          rows: Math.max(4, Math.min(9, Math.floor((viewHeight() - 620) / 52))),
+          columns: 1,
+          rowHeight: 44,
+          gap: 8,
+          growRows: true,
+          wholeRows: true,
+          className: "calendar-day-list",
+        }),
         ...(offersJump({ selected, date, held })
           ? [
               button(
@@ -328,7 +331,6 @@ export function calendarScreen({
           () => {
             if (hidden.has(group.key)) hidden.delete(group.key);
             else hidden.add(group.key);
-            saveHidden(hidden);
             rebuild();
             drawKey();
             drawMonth();
