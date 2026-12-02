@@ -4748,10 +4748,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-agree.somebody-finally-said-it-out-loud-on-said",
+      "key": "conversation.address-point-answer-agree.it-s-good-to-hear-someone-else-on-said",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "Somebody finally said it out loud on {said}.",
+      "text": "It's good to hear someone else on {said}.",
       "uses": [
         {
           "move": "address-point-answer-agree",
@@ -4919,10 +4919,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-agree.i-can-t-tell-yet-i-d-want-to-see-place-first",
+      "key": "conversation.address-point-answer-agree.i-can-t-tell-yet-i-d-ask-people-in-place-first",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "I can't tell yet. I'd want to see {place} first.",
+      "text": "I can't tell yet. I'd ask people in {place} first.",
       "uses": [
         {
           "move": "address-point-answer-agree",
