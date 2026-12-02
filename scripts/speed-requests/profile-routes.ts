@@ -11,6 +11,7 @@
  *
  * Read the profile with read-profile.mjs. Measurement only.
  */
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { Session } from "node:inspector/promises";
 import { tmpdir } from "node:os";
@@ -67,7 +68,7 @@ for (const route of routes)
     const t0 = performance.now();
     const reply = await benchRequest(method, url, { developer: false });
     console.log(
-      `${Math.round(performance.now() - t0)} ms  ${route}  status ${reply.status}`,
+      `${Math.round(performance.now() - t0)} ms  ${route}  status ${reply.status}  body ${createHash("sha256").update(reply.body).digest("hex").slice(0, 12)}`,
     );
   }
 const { profile } = await session.post("Profiler.stop");
