@@ -100327,10 +100327,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-good-thank-you-i-think-that-s-the-right-pace-for-child",
+      "key": "scene-talk.follow-thank.homecoming-that-s-a-relief-thank-you-i-think-that-s-the-right-pace-for-child",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. I think that's the right pace for {child}.",
+      "text": "That's a relief, thank you. I think that's the right pace for {child}.",
       "uses": [
         {
           "subject": "scene",
@@ -100358,10 +100358,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-good-thank-you-one-thing-at-a-time-in-place-is-what-i-need",
+      "key": "scene-talk.follow-thank.homecoming-alright-good-thank-you-one-thing-at-a-time-in-place-is-what-i-need",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. One thing at a time in {place} is what I need.",
+      "text": "Alright, good. Thank you. One thing at a time in {place} is what I need.",
       "uses": [
         {
           "subject": "scene",
@@ -100511,10 +100511,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.homecoming-are-you-sure-child-might-not-be-ready-for-all-of-it",
+      "key": "scene-talk.follow-press.homecoming-really-child-might-not-be-ready-for-all-of-it",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Are you sure? {child} might not be ready for all of it.",
+      "text": "Really? {child} might not be ready for all of it.",
       "uses": [
         {
           "subject": "scene",
@@ -100573,10 +100573,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.homecoming-are-you-sure-a-quiet-week-might-be-kinder-to-child-than-place-watching",
+      "key": "scene-talk.follow-press.homecoming-are-you-sure-about-that-a-quiet-week-might-be-kinder-to-child-than-place-watchin",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Are you sure? A quiet week might be kinder to {child} than {place} watching.",
+      "text": "Are you sure about that? A quiet week might be kinder to {child} than {place} watching.",
       "uses": [
         {
           "subject": "scene",
@@ -101798,10 +101798,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-thank.move-in-ask-good-thank-you-then-we-both-know-where-we-stand",
+      "key": "scene-talk.follow-thank.move-in-ask-yes-that-s-what-i-hoped-thank-you-then-we-both-know-where-we-stand",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. Then we both know where we stand.",
+      "text": "Yes, that's what I hoped. Thank you. Then we both know where we stand.",
       "uses": [
         {
           "subject": "scene",
@@ -102688,10 +102688,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-thank.move-in-ask-good-thank-you-a-month-at-a-time-in-place-is-what-i-need",
+      "key": "scene-talk.follow-thank.move-in-ask-good-that-settles-my-mind-a-month-at-a-time-in-place-is-what-i-need",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. A month at a time in {place} is what I need.",
+      "text": "Good. That settles my mind. A month at a time in {place} is what I need.",
       "uses": [
         {
           "subject": "scene",
@@ -102796,10 +102796,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-press.move-in-ask-are-you-sure-i-don-t-want-to-land-in-place-before-you-re-ready",
+      "key": "scene-talk.follow-press.move-in-ask-can-i-ask-you-to-think-about-it-first-i-don-t-want-to-land-in-place-before-you-r",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Are you sure? I don't want to land in {place} before you're ready.",
+      "text": "Can I ask you to think about it first? I don't want to land in {place} before you're ready.",
       "uses": [
         {
           "subject": "scene",
@@ -104239,10 +104239,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.care-visit-good-thank-you-that-s-the-kindest-way-to-do-it-for-relative",
+      "key": "scene-talk.follow-thank.care-visit-i-m-glad-thank-you-that-s-the-kindest-way-to-do-it-for-relative",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. That's the kindest way to do it for {relative}.",
+      "text": "I'm glad. Thank you. That's the kindest way to do it for {relative}.",
       "uses": [
         {
           "subject": "scene",
@@ -104362,10 +104362,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.care-visit-are-you-sure-relative-may-need-a-quiet-hour-before-it-sinks-in",
+      "key": "scene-talk.follow-press.care-visit-is-that-what-you-want-relative-may-need-a-quiet-hour-before-it-sinks-in",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Are you sure? {relative} may need a quiet hour before it sinks in.",
+      "text": "Is that what you want? {relative} may need a quiet hour before it sinks in.",
       "uses": [
         {
           "subject": "scene",
@@ -104976,10 +104976,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.friend-ask-good-thank-you-an-hour-will-do-me-good",
+      "key": "scene-talk.follow-thank.friend-ask-better-already-thank-you-an-hour-will-do-me-good",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. An hour will do me good.",
+      "text": "Better already. Thank you. An hour will do me good.",
       "uses": [
         {
           "subject": "scene",
@@ -105096,10 +105096,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.friend-ask-are-you-sure-i-don-t-want-to-keep-you-from-your-afternoon",
+      "key": "scene-talk.follow-press.friend-ask-take-a-minute-before-you-say-that-i-don-t-want-to-keep-you-from-your-afternoon",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Are you sure? I don't want to keep you from your afternoon.",
+      "text": "Take a minute before you say that? I don't want to keep you from your afternoon.",
       "uses": [
         {
           "subject": "scene",
@@ -105576,10 +105576,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.friend-ask-good-thank-you-that-takes-the-pressure-off",
+      "key": "scene-talk.follow-thank.friend-ask-okay-thank-you-that-takes-the-pressure-off",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. That takes the pressure off.",
+      "text": "Okay. Thank you. That takes the pressure off.",
       "uses": [
         {
           "subject": "scene",
@@ -105666,10 +105666,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.friend-ask-are-you-sure-i-d-hate-for-the-two-of-us-to-run-out-of-things-to-say",
+      "key": "scene-talk.follow-press.friend-ask-hold-on-though-i-d-hate-for-the-two-of-us-to-run-out-of-things-to-say",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Are you sure? I'd hate for the two of us to run out of things to say.",
+      "text": "Hold on, though. I'd hate for the two of us to run out of things to say.",
       "uses": [
         {
           "subject": "scene",
@@ -106416,10 +106416,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.friend-ask-good-thank-you-that-s-more-than-i-expected-from-place-this-week",
+      "key": "scene-talk.follow-thank.friend-ask-that-helps-thank-you-that-s-more-than-i-expected-from-place-this-week",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. That's more than I expected from {place} this week.",
+      "text": "That helps. Thank you. That's more than I expected from {place} this week.",
       "uses": [
         {
           "subject": "scene",
@@ -106749,10 +106749,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.proposal-ask-good-thank-you-that-s-exactly-what-i-was-hoping-for-with-child-beside-us",
+      "key": "scene-talk.follow-thank.proposal-ask-good-then-thank-you-for-that-that-s-exactly-what-i-was-hoping-for-with-child-bes",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. That's exactly what I was hoping for, with {child} beside us.",
+      "text": "Good, then. Thank you for that. That's exactly what I was hoping for, with {child} beside us.",
       "uses": [
         {
           "subject": "scene",
@@ -106780,10 +106780,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.proposal-ask-good-thank-you-i-d-hoped-you-d-want-the-same",
+      "key": "scene-talk.follow-thank.proposal-ask-that-s-a-relief-thank-you-i-d-hoped-you-d-want-the-same",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. I'd hoped you'd want the same.",
+      "text": "That's a relief, thank you. I'd hoped you'd want the same.",
       "uses": [
         {
           "subject": "scene",
@@ -107508,10 +107508,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.proposal-ask-good-thank-you-a-quiet-start-in-place-is-what-i-wanted",
+      "key": "scene-talk.follow-thank.proposal-ask-alright-good-thank-you-a-quiet-start-in-place-is-what-i-wanted",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. A quiet start in {place} is what I wanted.",
+      "text": "Alright, good. Thank you. A quiet start in {place} is what I wanted.",
       "uses": [
         {
           "subject": "scene",
@@ -107599,10 +107599,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.proposal-ask-are-you-sure-i-don-t-want-a-calendar-in-place-to-hurry-us",
+      "key": "scene-talk.follow-press.proposal-ask-you-don-t-have-to-decide-right-now-i-don-t-want-a-calendar-in-place-to-hurry-us",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Are you sure? I don't want a calendar in {place} to hurry us.",
+      "text": "You don't have to decide right now. I don't want a calendar in {place} to hurry us.",
       "uses": [
         {
           "subject": "scene",
@@ -108758,10 +108758,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.rescue-ask-good-thank-you-we-ll-have-child-in-the-middle-of-it-not-outside-it",
+      "key": "scene-talk.follow-thank.rescue-ask-yes-that-s-what-i-hoped-thank-you-we-ll-have-child-in-the-middle-of-it-not-outsi",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. We'll have {child} in the middle of it, not outside it.",
+      "text": "Yes, that's what I hoped. Thank you. We'll have {child} in the middle of it, not outside it.",
       "uses": [
         {
           "subject": "scene",
@@ -113397,10 +113397,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.gathering-ask-good-thank-you-they-ll-notice-you-took-the-trouble",
+      "key": "scene-talk.follow-thank.gathering-ask-good-that-settles-my-mind-they-ll-notice-you-took-the-trouble",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. They'll notice you took the trouble.",
+      "text": "Good. That settles my mind. They'll notice you took the trouble.",
       "uses": [
         {
           "subject": "scene",
@@ -113493,10 +113493,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.gathering-ask-are-you-sure-a-call-can-go-wrong-in-a-minute-and-they-would-remember-it",
+      "key": "scene-talk.follow-press.gathering-ask-really-a-call-can-go-wrong-in-a-minute-and-they-would-remember-it",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Are you sure? A call can go wrong in a minute and they would remember it.",
+      "text": "Really? A call can go wrong in a minute and they would remember it.",
       "uses": [
         {
           "subject": "scene",
@@ -114443,10 +114443,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.gathering-ask-good-thank-you-that-s-all-they-need-for-now",
+      "key": "scene-talk.follow-thank.gathering-ask-i-m-glad-thank-you-that-s-all-they-need-for-now",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. That's all they need for now.",
+      "text": "I'm glad. Thank you. That's all they need for now.",
       "uses": [
         {
           "subject": "scene",
