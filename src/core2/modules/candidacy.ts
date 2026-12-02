@@ -1761,7 +1761,7 @@ export function partyProspects(
     if (filings.some((row) => row.party?.toLowerCase() === named)) continue;
     const askable = (tie: TieRow) =>
       api.state.people.get(tie.personId as PersonId);
-    // Its members first, then those with no party whose lean is on its side
+    // Its members and those with no party whose lean is on its side
     // (story pattern A05: "a party member or lean to the party"); a leaner who
     // says yes joins before filing (`joinIfAsked`). A party on neither side
     // has no leaners.
@@ -1817,15 +1817,14 @@ export function partyProspects(
         // propositioned).
         .map((person) => ({
           person,
+          member,
           closeness: closenessBetween(api.state, person.id, chairId),
-        }))
-        .sort(
-          (a, b) =>
-            b.closeness - a.closeness ||
-            b.person.knownIds.size - a.person.knownIds.size ||
-            a.person.id.localeCompare(b.person.id),
-        )
-        .map((row) => row.person);
+        }));
+    // Everyone with inroads, ranked as a chair picks: those the chair is
+    // closest to first, a member before a leaner only where they are as
+    // close, then those the most people know (Story lead SL6, Dec 2: a
+    // regular at the meetings the chair knows well outranks a member the chair
+    // has never met).
     const members = [
       ...ranked(
         (ties.query("byParty", [party.id]) as unknown as TieRow[]).filter(
@@ -1834,7 +1833,16 @@ export function partyProspects(
         true,
       ),
       ...ranked(leaners, false),
-    ].slice(0, c(api, "candidacyPartyAskTries"));
+    ]
+      .sort(
+        (a, b) =>
+          b.closeness - a.closeness ||
+          Number(b.member) - Number(a.member) ||
+          b.person.knownIds.size - a.person.knownIds.size ||
+          a.person.id.localeCompare(b.person.id),
+      )
+      .map((row) => row.person)
+      .slice(0, c(api, "candidacyPartyAskTries"));
     out.push({ party, chairId, members });
   }
   return out;
