@@ -2,6 +2,7 @@
 // The game screen on the new core: one scene, the player card, the menus.
 // Words on screen are record data, engine text and control names only.
 import { makeButton, buttonRow } from "./ui/button.mjs";
+import { giveReason } from "./ui/hover-reason.mjs";
 import { face as drawFace } from "./ui/face.mjs";
 import {
   talkLine,
@@ -853,6 +854,9 @@ function renderPacket(value) {
   packet = value ?? packet;
   const open = packet?.kind === "stop";
   $("hour").disabled = $("day").disabled = $("week").disabled = busy || open;
+  // A stop in the way says so on hover; a press still running is over in a moment and says nothing.
+  for (const id of ["hour", "day", "week"])
+    giveReason($(id), open ? (controls.time?.stopped ?? "") : "");
   // A press while a press is still running does nothing (`act` takes one at a time), so
   // the button says so instead of looking pressable and ignoring the click.
   $("continue").disabled = busy;
@@ -1837,6 +1841,7 @@ function replies(choices, onPick) {
 mountTalkKeys(() => $("game").classList.contains("sheet-open"));
 function setScales({ available, on }) {
   $("talk-lie").disabled = !available;
+  giveReason($("talk-lie"), available ? "" : (controls.talkBox?.noLie ?? ""));
   $("talk-lie").classList.toggle("on", Boolean(available && on));
 }
 function renderTalk(value) {
@@ -6270,6 +6275,7 @@ async function openCreator() {
   if (!birthday) drawBirthday();
   if (!birthday.get().year) await defaultBirthday();
   attachLocks();
+  markLookButtons();
   frontPanel("cr-screen");
 }
 $("new-life").addEventListener("click", () => frontPanel("front-new"));
@@ -6435,9 +6441,21 @@ function showLook(view) {
     ...view.rows.filter((r) => r.tab === tab).map(row),
   );
   fitPortrait(view, tab);
+  markLookButtons();
+}
+/** Reset and Undo are pressable only once there is a change to undo; disabled, each says why on hover. */
+function markLookButtons() {
   $("cr-reset").disabled =
     JSON.stringify(setup.recipe) === JSON.stringify(setup.initial);
+  giveReason(
+    $("cr-reset"),
+    $("cr-reset").disabled ? (controls.creator?.nothingToReset ?? "") : "",
+  );
   $("cr-undo").disabled = setup.previous.length === 0;
+  giveReason(
+    $("cr-undo"),
+    $("cr-undo").disabled ? (controls.creator?.nothingToUndo ?? "") : "",
+  );
 }
 const lookQuery = (extra) =>
   new URLSearchParams({

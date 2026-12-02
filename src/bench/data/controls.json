@@ -1,6 +1,8 @@
 {
   "about": "Control names for the play screen: what each choice button does and the label for what ended a skip, named like any other control. They are not lines anyone says; the English engine's words replace them when it has them.",
   "creator": {
+    "nothingToReset": "Nothing has been changed yet.",
+    "nothingToUndo": "There is no change to undo yet.",
     "people": "people",
     "about": "about",
     "countyLine": "in {county}",
@@ -728,6 +730,7 @@
     "whatICanDo": "What I can do there"
   },
   "time": {
+    "stopped": "Something is waiting for you. Press Continue first.",
     "hour": "Hour",
     "day": "Day",
     "week": "Week",
@@ -1134,6 +1137,7 @@
     "live": "Live"
   },
   "talkBox": {
+    "noLie": "There is nothing false you could say here.",
     "continue": "Continue",
     "skipScene": "Skip scene",
     "markGap": "Mark gap"

@@ -49,6 +49,15 @@ function showReason(node) {
 /** The button with a reason under the pointer, the topmost one: a hit test over the reasons on screen. */
 function reasonAt(x, y) {
   for (const node of document.querySelectorAll("[data-reason]")) {
+    // A control that is not drawn (a `visibility: hidden` column that is still waiting for its
+    // content, a closed panel) has no reason to give.
+    if (
+      !node.checkVisibility({
+        checkVisibilityCSS: true,
+        visibilityProperty: true,
+      })
+    )
+      continue;
     const at = node.getBoundingClientRect();
     if (
       at.width &&
