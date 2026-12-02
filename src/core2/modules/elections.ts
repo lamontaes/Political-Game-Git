@@ -309,6 +309,8 @@ export interface RequirementCheck {
   readonly source: string;
   /** For an unmet minimum age: the day they turn the required age. */
   readonly metOn?: string;
+  /** For an unmet filing deadline: which side of the window today is on (the clerk says each its own way). */
+  readonly window?: "before-open" | "after-close";
 }
 
 export interface FilingRow {
@@ -1280,8 +1282,11 @@ interface PlayerOfficeRow {
 const PLAYER_OFFICES =
   playerOffices.playerOffices as readonly PlayerOfficeRow[];
 
-/** The levels of a home's own local governments: its city, its town or township, its county. */
-const LOCAL_LEVELS: ReadonlySet<string> = new Set([
+/**
+ * The levels of a home's own local governments: its city, its town or township, its county. The one
+ * set: the screens that name the town's own government read it from here (owner, Dec 1).
+ */
+export const LOCAL_LEVELS: ReadonlySet<string> = new Set([
   "city",
   "township",
   "county",
@@ -1544,6 +1549,22 @@ export function seatIsAnotherDistrict(
 }
 
 /**
+ * Whether a race is one the player could run in at any level: an office their list names
+ * (`playerMayFileForKind`), a seat that covers their home, and of a local body's seats only their own
+ * district's. The dates are no part of it (a window not yet open still lists the race, `playerFilingBar`).
+ * The one rule the Elections page and the Calendar read for who can run, state and federal races
+ * included (owner, Dec 1, S55: the Elections page kept its own local-only set and never listed them).
+ */
+export function playerRaceReachable(api: CoreAPI, contestId: string): boolean {
+  const bar = playerFilingBar(api, contestId);
+  return (
+    bar !== "not-your-office" &&
+    bar !== "not-your-town" &&
+    !seatIsAnotherDistrict(api, contestId)
+  );
+}
+
+/**
  * Whether the player may run in this contest today: an office the player runs
  * for (`playerMayFileForKind`), a seat that covers their home, its filing
  * window open (`filingWindowOpen`), and of a local body's seats only the one
@@ -1784,6 +1805,11 @@ export function checkEligibility(
           : deadline,
       actual: today,
       source: contest.sources.join(" ; "),
+      ...(today > deadline
+        ? { window: "after-close" as const }
+        : contest.filingOpens !== null && today < contest.filingOpens
+          ? { window: "before-open" as const }
+          : {}),
     },
     {
       rule: "already-filed",
@@ -1901,7 +1927,8 @@ export function fileCandidacy(
   input: {
     readonly personId: string;
     readonly contestId: string;
-    readonly platform: readonly string[];
+    /** The stands as "question=position"; left out, the announced filing's own stay. */
+    readonly platform?: readonly string[];
     readonly party?: string | null;
   },
 ):
@@ -1934,17 +1961,20 @@ export function fileCandidacy(
   // on the date").
   const announced = table(api, "filings").get(id) as unknown as
     FilingRow | undefined;
+  const stands =
+    input.platform ??
+    (announced && announced.status !== "withdrawn" ? announced.platform : []);
   const filing: FilingRow = {
     id,
     contestId: input.contestId,
     personId: input.personId,
     filedOn: today,
     filedWith: rules.filedWith,
-    platform: [...input.platform],
+    platform: [...stands],
     platformWhy: standReasons(
       api,
       contest,
-      input.platform,
+      stands,
       input.personId,
       input.party,
     ),
@@ -1960,6 +1990,39 @@ export function fileCandidacy(
   // (the voting engine's check, on the announcement): read it back.
   const kept = table(api, "filings").get(id) as unknown as FilingRow;
   return { status: kept.status, filing: kept };
+}
+
+/**
+ * The one door that changes a filing's stands (owner, Dec 1: the player's own
+ * platform is set by the player, never filled in for them): the new stands as
+ * "question=position", their reasons re-read, on the filing row every reader
+ * of `filing.platform` sees. The campaign's own copy is kept by
+ * `setPlatformStand` in the campaigns module, which calls this.
+ */
+export function setFilingPlatform(
+  api: CoreAPI,
+  filingId: string,
+  platform: readonly string[],
+): FilingRow {
+  const held = table(api, "filings").get(filingId) as unknown as
+    FilingRow | undefined;
+  if (!held) throw new Error(`No filing ${filingId}`);
+  const contest = table(api, "contests").get(
+    held.contestId,
+  ) as unknown as ContestRow;
+  const next: FilingRow = {
+    ...held,
+    platform: [...platform],
+    platformWhy: standReasons(
+      api,
+      contest,
+      platform,
+      held.personId,
+      held.party,
+    ),
+  };
+  table(api, "filings").put(next as unknown as ModuleRow);
+  return next;
 }
 
 /** The kind of the public record of a candidate announcing before filing. */

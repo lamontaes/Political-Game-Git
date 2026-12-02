@@ -1444,13 +1444,7 @@ function councilBudget(
         yes,
         no,
       });
-      const cloture =
-        chamber === FEDERAL_SENATE &&
-        yes <
-          Math.ceil(
-            members(api, chamber).length *
-              campaignParameter("senateClotureShare"),
-          );
+      const cloture = yes < clotureVotesNeeded(api, chamber);
       if (yes <= no || cloture)
         return { adopted: false, tallies, rows, against };
     }
@@ -1495,6 +1489,43 @@ function councilBudget(
   }
   if (!kept.length) result = { ...result, adopted: false };
   for (const row of result.rows) table(api, "votes").put(row);
+  // Each member's side of each budget line is on the record like any bill's
+  // (the page of the body that took the roll reads it there), with the
+  // outcome of the chamber's own roll: a majority short of cloture fails it.
+  const stances = billStances(api, { ...bill, provisions: kept } as BillRow);
+  for (const tally of result.tallies) {
+    const carried =
+      tally.yes > tally.no &&
+      tally.yes >= clotureVotesNeeded(api, tally.chamber);
+    recordRoll(
+      api,
+      (
+        result.rows as unknown as {
+          memberId: string;
+          chamber: string;
+          vote: string;
+        }[]
+      )
+        .filter(
+          (r) =>
+            r.chamber === tally.chamber &&
+            (r.vote === "yes" || r.vote === "no"),
+        )
+        .flatMap((r) =>
+          stances.map((stance) => ({
+            personId: r.memberId,
+            body: tally.chamber,
+            billId: bill.id,
+            measureId: bill.number,
+            stance: {
+              question: stance.question,
+              position: r.vote === "yes" ? stance.position : -stance.position,
+            },
+          })),
+        ),
+      carried,
+    );
+  }
   // Each chamber's roll call on the budget is public record the press reads,
   // like any bill's.
   for (const chamber of chambers.chambers) {
@@ -4771,6 +4802,21 @@ function isState(api: CoreAPI, bill: BillRow): boolean {
 }
 
 /**
+ * The yes votes a chamber's floor needs to end debate: three fifths of the
+ * Senate's sworn members (cloture), and nothing beyond a simple majority in a
+ * chamber without that rule (0). One reading for the floor roll, the budget
+ * roll, the stage view and the floor trade, so the trade seeks the bar the
+ * roll applies.
+ */
+export function clotureVotesNeeded(api: CoreAPI, chamber: string): number {
+  return chamber === FEDERAL_SENATE
+    ? Math.ceil(
+        members(api, chamber).length * campaignParameter("senateClotureShare"),
+      )
+    : 0;
+}
+
+/**
  * Whether a committee's chair holds a hearing on a bill: the chair's own
  * position on it (`position`) plus their temperament, at the decision's
  * calibrated weight, is not against it. A chair who is a name not filled in
@@ -5765,7 +5811,12 @@ function floorAmendmentsRun(
     (table(api, "bills").get(bill.id) as unknown as BillRow | undefined) ??
     bill;
   if (roll.length < 3) return start;
-  const need = Math.floor(roll.length / 2) + 1;
+  // The floor trade seeks the votes the floor's roll will ask for: a majority, and in the Senate the
+  // three fifths that end debate. (A committee's markup seeks its own majority.)
+  const need = Math.max(
+    Math.floor(roll.length / 2) + 1,
+    stage === "floor" ? clotureVotesNeeded(api, chamber) : 0,
+  );
   let current = start;
   const totals = new Map<string, number>();
   // A vote already cast is that member's vote: their own choice, a promise
@@ -6421,12 +6472,7 @@ function countVote(api: CoreAPI, billId: string, anyDay: boolean): BillRow {
       tieBreak: true,
     } as unknown as ModuleRow);
   // The Senate first needs three fifths of its sworn members to end debate.
-  const cloture =
-    chamber === FEDERAL_SENATE &&
-    tally.yes <
-      Math.ceil(
-        members(api, chamber).length * campaignParameter("senateClotureShare"),
-      );
+  const cloture = tally.yes < clotureVotesNeeded(api, chamber);
   // The roll is closed: its member rows go to the record with the outcome.
   recordRoll(api, counted.rows, !(tally.yes <= tally.no || cloture));
   if (tally.yes <= tally.no || cloture) {
@@ -8331,13 +8377,7 @@ export function billEnding(api: CoreAPI, billId: string): BillEnding {
   for (const chamber of [...chambersOf(api, bill)].reverse()) {
     const count = floorCountOf(api, bill.id, chamber);
     if (!count || count.carried) continue;
-    const needed =
-      chamber === FEDERAL_SENATE
-        ? Math.ceil(
-            members(api, chamber).length *
-              campaignParameter("senateClotureShare"),
-          )
-        : 0;
+    const needed = clotureVotesNeeded(api, chamber);
     return count.yes > count.no && count.yes < needed
       ? { how: "cloture-short", chamber, yes: count.yes, no: count.no, needed }
       : { how: "floor-lost", chamber, yes: count.yes, no: count.no };

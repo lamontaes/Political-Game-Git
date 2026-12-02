@@ -324,6 +324,7 @@ export function demoteHousehold(
       memberIds: [...members],
       source,
       ...(home.quarters ? { quarters: home.quarters } : {}),
+      ...(home.shape ? { shape: home.shape } : {}),
     },
     people: people.map((p) => asCounted(p, members, awardFacts)),
     jobs,

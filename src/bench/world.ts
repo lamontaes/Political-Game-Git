@@ -413,7 +413,7 @@ type BuildOptions = {
    */
   warmUpDays?: number;
   /**
-   * The creator's choice of who the player is, applied before the warm-up runs, while the world is still on
+   * The creator's choice of who the player is, applied before the past is run and before the warm-up, while the world is still on
    * the day it was built: the player picks who they are before their first day, and the weeks the world
    * runs on its own are lived as that person (core chooseIdentityV1 takes only that day).
    */
@@ -887,6 +887,10 @@ function* benchWorldStages(
   // The government's history before day one (M1-14): how each official
   // reached their seat, kept for the person card to read. It takes
   // milliseconds, being coarse steps over the records the opening wrote.
+  // The creator's choice of who the player is comes first, so the past's birth
+  // rows (the player's and the brothers' and sisters' the identity call moves)
+  // are written from the chosen birthday, not from the resident drawn for it.
+  if (playerId) options.chooseIdentity?.(core, playerId);
   const preStart = defaultPreStart(core);
   if (preStart)
     runPreStart(core, preStartWindow(core, preStart.from, preStart.step));
@@ -897,7 +901,6 @@ function* benchWorldStages(
   // Last, so everyone the opening seated has a health coverage record on day one
   // (people who arrive later get theirs on the next 1st); the household pays its premium.
   openCoverage(core);
-  if (playerId) options.chooseIdentity?.(core, playerId);
   if (warmUp) {
     yield "warmup";
     director.whileWarming(() => warmUpOpening(core, startDate, playerId));
