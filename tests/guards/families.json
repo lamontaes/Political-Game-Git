@@ -179,6 +179,7 @@
         "src/core2/modules/candidacy-constants.ts",
         "tests/src/core2/at-large-choices.test.ts",
         "tests/src/core2/at-large-race.test.ts",
+        "tests/src/core2/multi-member-district.test.ts",
         "tests/src/core2/ballot-dead-candidate.test.ts",
         "tests/src/core2/ballot-measures.test.ts",
         "tests/src/core2/ballot-order.test.ts",
