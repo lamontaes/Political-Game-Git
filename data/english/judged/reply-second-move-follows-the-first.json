@@ -2,127 +2,15 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7308,
+  "judged": 7151,
   "no": {
-    "0eeuuqzpaud": {
-      "keys": [
-        "scene-talk.state-ask.you-won-by-lead-votes-what-do-you-say-to-the-people-who-voted-the-other-way",
-        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
-      ],
-      "why": "Boast does not answer what to say to the people who voted the other way."
-    },
-    "0hj1vb18b54": {
-      "keys": [
-        "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
-        "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
-      ],
-      "why": "Jumps to refusing to call; the line before was only about the poll."
-    },
-    "0rrw8a9elcq": {
-      "keys": [
-        "scene-talk.state-request.the-count-is-in-opponent-ran-strongest-in-best-place-and-nobody-expects-the-numb",
-        "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
-      ],
-      "why": "Jumps to refusing to call; the line before never raised a call."
-    },
-    "0xypwr6lc9q": {
-      "keys": [
-        "scene-talk.follow-answer.a-call-is-a-courtesy-and-a-recount-is-your-right-but-once-you-say-you-lost-the-r",
-        "scene-talk.reply-agree.then-theres-nothing-to-wait-for-dial-it"
-      ],
-      "why": "Says there is nothing to wait for, but the line before argued that calling undercuts the recount."
-    },
-    "0yg4j1zgjc3": {
-      "keys": [
-        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-in-place-they-we",
-        "scene-talk.reply-apologize.fair-enough-i-won-t-say-anything-about-opponent-that-i-can-t-take-back"
-      ],
-      "why": "Reply about not speaking of the opponent does not answer the poll remark."
-    },
-    "13hj2i2wfdz": {
-      "keys": [
-        "scene-talk.state-ask.you-won-the-race-for-office-by-one-vote-do-you-say-that-to-the-room",
-        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
-      ],
-      "why": "Boast does not answer whether to tell the room it was one vote."
-    },
     "1524b77vnvj": {
       "keys": [
         "scene-talk.follow-answer.worse-than-our-poll-had-it-it-wasnt-close",
         "scene-talk.reply-refuse.not-yet-i-m-not-calling-opponent-until-the-count-is-certain"
       ],
       "why": "The aide only states that the loss was not close and asks for nothing, so \"Not yet. I'm not calling...\" answers a request that was never made."
-    },
-    "15jucg8v69t": {
-      "keys": [
-        "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
-        "scene-talk.reply-refuse.not-yet-i-m-not-calling-opponent-until-the-count-is-certain"
-      ],
-      "why": "Answers a call question nobody asked; the line before was about the poll."
-    },
-    "182gh0dmq45": {
-      "keys": [
-        "scene-talk.state-ask.best-place-gave-you-your-biggest-share-tonight-are-you-going-there-first",
-        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
-      ],
-      "why": "Boast does not answer whether to go to the best place first."
-    },
-    "1deste8kses": {
-      "keys": [
-        "scene-talk.state-ask.before-you-go-out-the-family-wants-to-know-if-you-ll-say-their-names-when-you-th",
-        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
-      ],
-      "why": "Boast does not answer the family's question about saying their names."
-    },
-    "1fbwgcaau7p": {
-      "keys": [
-        "scene-talk.follow-warn.a-win-by-lead-votes-is-a-win-not-a-mandate-the-people-who-lost-tonight-are-still",
-        "scene-talk.reply-apologize.fair-enough-i-won-t-say-anything-about-opponent-that-i-can-t-take-back"
-      ],
-      "why": "Reply about not speaking of the opponent does not answer the mandate remark."
-    },
-    "1i52gkn8qgi": {
-      "keys": [
-        "scene-talk.follow-warn.a-win-by-lead-votes-is-a-win-not-a-mandate-the-people-who-lost-tonight-are-still",
-        "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
-      ],
-      "why": "Cuts a line about the opponent; the line before was about mandate and constituents."
-    },
-    "1ngwjtl1knu": {
-      "keys": [
-        "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
-        "scene-talk.reply-refuse.not-yet-i-m-not-calling-opponent-until-the-count-is-certain"
-      ],
-      "why": "Answers a call question nobody asked; the line before was about where the opponent did best."
-    },
-    "215tvyn5jto": {
-      "keys": [
-        "scene-talk.state-request.the-count-is-in-opponent-ran-strongest-in-best-place-and-nobody-expects-the-numb",
-        "scene-talk.reply-refuse.not-yet-i-m-not-calling-opponent-until-the-count-is-certain"
-      ],
-      "why": "Answers a call question nobody asked; the line before just reported the count."
-    },
-    "26c70mi9arm": {
-      "keys": [
-        "scene-talk.follow-answer.that-s-the-question-a-call-to-opponent-tonight-says-you-accept-the-result-before",
-        "scene-talk.reply-agree.then-theres-nothing-to-wait-for-dial-it"
-      ],
-      "why": "Says there is nothing to wait for right after being told a call can't be taken back before the recount."
-    },
-    "28vfr5i79qf": {
-      "keys": [
-        "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
-        "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
-      ],
-      "why": "Jumps to refusing to call; the line before never raised a call."
-    },
-    "2at1r5iqink": {
-      "keys": [
-        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-in-place-they-we",
-        "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
-      ],
-      "why": "Cuts a line about the opponent; the line before was about the poll."
     }
   },
-  "yesHash": "2czhaawftcp"
+  "yesHash": "2dpnfepeyqa"
 }
