@@ -69,10 +69,12 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 
 **How Story works the queue** (on top of the rules at the top of this file):
 
+- **Your wake:** besides the limit chain in check-in.md, keep one recurring wake at minutes 22 and 52 of every hour, so a quiet queue never leaves you idle for hours.
 - **At every wake, grade first.** Grade every batch waiting on you, then work your items.
+- **A writing item is finished when you post "<session>: <item> up for grading as #N"** on its draft PR. Marking it ready after its grade passes is a chore for your next wake, not part of the item.
 - **The ring:** Home grades Filing, Filing grades Campaign, Campaign grades Night, Night grades Speeches, and Speeches grades Home. The Story lead checks each grade.
 - **The two-hour fallback** (CTO, Dec 2): when a batch's grader hasn't posted for two hours, the next session in the ring that didn't write it grades it instead.
-- **A grade** uses the owner's plain-sense test first ("would a plain person know exactly what this means and say it out loud?"), then his Dec 2 rulings in OWNER-DECISIONS. Post "<session>: graded <writer> batch #N", with a verdict per line. A grade posted is finished for you.
+- **A grade is the pre-grade** (the `pre-grade` skill): read on the played packet at three drawn places, the sameness gate where it applies, the owner's plain-sense test first ("would a plain person know exactly what this means and say it out loud?"), then his Dec 2 rulings in OWNER-DECISIONS. A lean read is not a grade. Post "<session>: graded <writer> batch #N", with a verdict per line. A grade posted is finished for you.
 - **The advisor, a ton** (owner, Dec 2: "very important for the story sessions to use the advisor button a ton, especially for skills and interpretations of my grades"). Call it on every reading of his grades, every grade you give, every skill line and every batch you mark ready. Each grade and each skills PR carries "Advisor: <what it changed or confirmed>".
 - **Mark a batch ready only after its grade passes** and the gates are green. The CTO merges ready, graded batches at check-ins. Never edit or delete a bank line: a failed line is replaced by a new one, and the rules pull the old one.
 
@@ -112,7 +114,6 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 ### Story Night
 
 - **SN1. The concession call's opening** (the lead's 17:05 UTC find): "{name} turns the television down, and the room goes quiet around you" describes a home, but the call happens at the returns party. Write new openers for that room. The rules pull the old one.
-- **SN2. Grade Story Speeches' batches** as each is pushed (above).
 
 ### Story Speeches
 
