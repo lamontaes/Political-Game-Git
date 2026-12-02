@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -26,10 +27,11 @@ it(
   { timeout: 300_000 },
   () => {
     setBookkeeping(false);
-    const place = drawPlace(
-      process.env.GOLDEN_PATH_SEED ?? "window-refusal",
-      "window",
-    );
+    const seed =
+      process.env.GOLDEN_PATH_SEED ?? randomBytes(10).toString("hex");
+    const place = drawPlace(seed, "filing-window-refusal");
+    process.stdout.write(`${place.name} (${place.key}), seed ${seed}
+`);
     const { core, playerId } = buildBenchWorld(place.seed, gameStartDate(), {
       twoLevel: true,
       placeKey: place.key,

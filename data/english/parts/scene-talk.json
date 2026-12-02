@@ -99229,10 +99229,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-tell-race.right-now-there-are-filed-so-far-for-it-opponent-first",
+      "key": "scene-talk.state-tell-race.right-now-it-s-filed-so-far-for-it-opponent-first",
       "move": "state-tell-race",
       "kind": "spoken",
-      "text": "Right now there are {filed-so-far} for it, {opponent} first.",
+      "text": "Right now it's {filed-so-far} for it, {opponent} first.",
       "uses": [
         {
           "subject": "scene",
@@ -100151,10 +100151,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-one-seat-per-body.you-already-sit-on-body-and-nobody-holds-two-seats-on-one-body-i-can-t-take-seat",
+      "key": "scene-talk.state-rule-one-seat-per-body.you-already-sit-on-the-body-and-nobody-holds-two-seats-on-one-body-i-can-t-take",
       "move": "state-rule-one-seat-per-body",
       "kind": "spoken",
-      "text": "You already sit on {body}, and nobody holds two seats on one body. I can't take {seat}.",
+      "text": "You already sit on the {body}, and nobody holds two seats on one body. I can't take {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -100174,10 +100174,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-one-seat-per-body.body-can-t-have-you-in-two-seats-and-you-re-in-one-now-that-rules-out-seat",
+      "key": "scene-talk.state-rule-one-seat-per-body.the-body-can-t-have-you-in-two-seats-and-you-re-in-one-now-that-rules-out-seat",
       "move": "state-rule-one-seat-per-body",
       "kind": "spoken",
-      "text": "{body} can't have you in two seats, and you're in one now. That rules out {seat}.",
+      "text": "The {body} can't have you in two seats, and you're in one now. That rules out {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -100289,10 +100289,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-accept-terms.alright-thanks-for-telling-me-about-seat",
+      "key": "scene-talk.state-accept-terms.then-seat-will-have-to-wait-i-ll-look-at-what-i-can-change",
       "move": "state-accept-terms",
       "kind": "spoken",
-      "text": "Alright. Thanks for telling me about {seat}.",
+      "text": "Then {seat} will have to wait. I'll look at what I can change.",
       "uses": [
         {
           "subject": "scene",
@@ -100380,10 +100380,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-accept-terms.i-didn-t-know-that-about-seat-thank-you",
+      "key": "scene-talk.state-accept-terms.that-s-a-fair-rule-for-seat-i-ll-come-back-when-i-can-meet-it",
       "move": "state-accept-terms",
       "kind": "spoken",
-      "text": "I didn't know that about {seat}. Thank you.",
+      "text": "That's a fair rule for {seat}. I'll come back when I can meet it.",
       "uses": [
         {
           "subject": "scene",
@@ -101730,7 +101730,7 @@
       "key": "scene-talk.follow-answer.neither-your-papers-for-seat-go-in-with-me-the-same-either-way-a-party-backing-y",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Neither. Your papers for {seat} go in with me the same either way. A party backing you is something you'd get from the county party, and it can wait until after you file.",
+      "text": "Neither. Your papers for {seat} go in with me the same either way. A party backing you is something you'd get from the county party.",
       "uses": [
         {
           "subject": "scene",
@@ -101962,10 +101962,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.i-can-t-answer-that-for-you-i-can-tell-you-filed-so-far-have-filed-so-far-and-it",
+      "key": "scene-talk.follow-answer.i-can-t-answer-that-for-you-i-can-tell-you-it-s-filed-so-far-on-the-list-so-far",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I can't answer that for you. I can tell you {filed-so-far} have filed so far, and it's a real seat.",
+      "text": "I can't answer that for you. I can tell you it's {filed-so-far} on the list so far, and it's a real seat.",
       "uses": [
         {
           "subject": "scene",
@@ -102082,10 +102082,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.i-could-and-then-you-d-find-out-in-a-week-that-something-s-wrong-with-your-seat",
+      "key": "scene-talk.follow-answer.i-could-and-then-you-d-find-out-in-a-week-that-something-s-wrong-with-the-papers",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I could, and then you'd find out in a week that something's wrong with your {seat} papers. I'd rather catch it with you standing here.",
+      "text": "I could, and then you'd find out in a week that something's wrong with the papers for {seat}. I'd rather catch it with you standing here.",
       "uses": [
         {
           "subject": "scene",
