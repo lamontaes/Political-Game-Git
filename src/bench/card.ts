@@ -200,6 +200,8 @@ export function personCard(core: CoreState, personId: string) {
     alive: person.alive,
     home: household && {
       householdId: household.id,
+      // How the town drew the home (housemates, a couple...), where it did.
+      shape: household.shape,
       members: household.memberIds
         .filter((id) => id !== personId)
         .map((id) => ({
