@@ -503,6 +503,30 @@ export const SENTENCE_WORDS: ReadonlySet<string> = new Set([
   "On",
 ]);
 
+/**
+ * One sentence from pieces already filled, in order: the one rule every
+ * sentence made of several pieces is said by (the outline planner's joined
+ * clauses, and an address's record re-saying its sentences,
+ * src/director/address-render.ts `sentenceText`). Each piece after a full
+ * stop, and the first, begins with a capital; a piece after one that ends on
+ * a comma (a clause) goes on in lower case where its first word takes a
+ * capital only at a sentence's start; a comma left before a closing mark goes.
+ */
+export function joinPieces(filled: readonly string[]): string {
+  let text = "";
+  for (const piece of filled) {
+    const first = /^[^\s,]+/.exec(piece)?.[0] ?? "";
+    const said =
+      !text || /[.!?]["”]?$/.test(text)
+        ? piece.charAt(0).toUpperCase() + piece.slice(1)
+        : /,$/.test(text) && SENTENCE_WORDS.has(first)
+          ? piece.charAt(0).toLowerCase() + piece.slice(1)
+          : piece;
+    text = text ? `${text} ${said}` : said;
+  }
+  return text.replace(/,+(?=[.!?;:)"”])/g, "");
+}
+
 /** A joined clause's first word in the case a clause after a comma takes. */
 function clauseStart(text: string): string {
   const first = /^[^\s,]+/.exec(text)?.[0] ?? "";

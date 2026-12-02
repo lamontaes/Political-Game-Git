@@ -453,6 +453,22 @@ export class CountedStore {
     return out;
   }
 
+  /**
+   * Add a member's traits, each times `weight`, to `into` (one slot per trait
+   * name): the sum a group's mean is made from, read from the columns in
+   * place, as `packedTraits` gives each value, with no view and no key lookup.
+   */
+  addTraitsTo(into: Float64Array, member: number, weight: number): void {
+    const width = this.traitNames.length;
+    const exact = this.hasExact ? this.exactTraits.get(member) : undefined;
+    if (exact) {
+      for (let i = 0; i < width; i++) into[i]! += (exact[i] ?? 0) * weight;
+      return;
+    }
+    const base = member * width;
+    for (let i = 0; i < width; i++) into[i]! += this.traits[base + i]! * weight;
+  }
+
   /** A member's traits read in place from the columns. */
   packedTraits(member: number): PackedTraits {
     if (!this.traitView) {

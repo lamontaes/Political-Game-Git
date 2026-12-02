@@ -115,6 +115,8 @@ export function countedNewsGroups(api: CoreAPI): readonly CountedNewsGroup[] {
     let adultAt: string | undefined;
     const rows: { b: string; w: number; counted: boolean }[] = [];
     const traits: Record<string, number> = {};
+    const traitSums = new Float64Array(store.traitNames.length);
+    let traitsSeen = false;
     const byAge = new Map<number, number>();
     const audienceByAge = new Map<number, number>();
     for (const hix of group.households) {
@@ -150,10 +152,8 @@ export function countedNewsGroups(api: CoreAPI): readonly CountedNewsGroup[] {
         byAge.set(age, (byAge.get(age) ?? 0) + weight);
         lean += countedLean(api, voter) * weight;
         engagement += countedEngagement(api, voter) * weight;
-        // Packed traits are inherited getters, so Object.entries is empty.
-        for (const kind of store.traitNames)
-          traits[kind] =
-            (traits[kind] ?? 0) + (voter.traits[kind] ?? 0) * weight;
+        store.addTraitsTo(traitSums, m, weight);
+        traitsSeen = true;
       }
     }
     if (audienceCount <= 0) {
@@ -166,7 +166,13 @@ export function countedNewsGroups(api: CoreAPI): readonly CountedNewsGroup[] {
       });
       continue;
     }
-    for (const kind of Object.keys(traits)) traits[kind]! /= count || 1;
+    // Each trait's weighted sum, added member by member in the order the
+    // members are read, divided by the counted weight (as before: only a
+    // group with a counted adult has trait keys).
+    if (traitsSeen)
+      store.traitNames.forEach((kind, ix) => {
+        traits[kind] = traitSums[ix]! / (count || 1);
+      });
     const value: CountedNewsGroup = {
       id: groupPersonId(group.id),
       placeId: group.placeId,
