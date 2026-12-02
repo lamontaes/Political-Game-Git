@@ -41,6 +41,8 @@ import {
   type ComposedMove,
 } from "../english/english-composition";
 import { addressesGivenBy } from "../core2/modules/people";
+import { jointAddress } from "../core2/modules/office-day";
+import { makeIsoDate, yearOf } from "../core2/kernel/dates";
 import type {
   OpeningLevel,
   OpeningMove,
@@ -121,11 +123,36 @@ export interface OpeningSentence {
   };
 }
 
+/** The occasions a President's address is given on (`ADDRESS_FACT.occasion`). */
+export type AddressOccasion =
+  "inaugural" | "joint-address" | "state-of-the-union";
+
+/**
+ * The occasion of the address given today: the oath when the offices engine
+ * recorded the taking of office today, else the calendar's own kind for the
+ * year when today is the day it sets (a new term's first-year address is not
+ * a State of the Union). Null for an address told on a day the calendar does
+ * not set (the opening of a game that starts mid-year): it has no occasion to
+ * record.
+ */
+export function addressOccasionOf(
+  core: Readonly<CoreState>,
+  kind: AddressTellingKind,
+): AddressOccasion | null {
+  if (kind === "inaugural") return "inaugural";
+  // stopgapId: SG-WORDS-address-occasion-unsaid
+  markWordsStopgap("SG-WORDS-address-occasion-unsaid");
+  const given = jointAddress(yearOf(makeIsoDate(core.date)));
+  return given.date === core.date ? given.kind : null;
+}
+
 export interface OpeningStory {
   /** The public event the address is recorded as. */
   readonly id: string;
   readonly date: string;
   readonly speechKind: OpeningSpeechKind;
+  /** The occasion the calendar gave it: the oath, a new term's first-year address to Congress, or a State of the Union. */
+  readonly occasion: AddressOccasion | null;
   /** The kind of address it is (crisis, combative, hopeful, victory, mourning, policy), picked from the world and the President. */
   readonly addressKind: AddressKind;
   /** The world's story the address opens on (address-story.ts), "steady" when none. */
@@ -861,6 +888,7 @@ export function composeOpeningStory(
     id,
     date: core.date,
     speechKind: kind,
+    occasion: addressOccasionOf(core, kind),
     addressKind,
     story,
     theme,
@@ -943,6 +971,7 @@ export function recordOpeningStory(
       [ADDRESS_FACT.president]: story.president.id,
       [ADDRESS_FACT.speaker]: story.president.id,
       [ADDRESS_FACT.kind]: story.speechKind,
+      ...(story.occasion ? { [ADDRESS_FACT.occasion]: story.occasion } : {}),
       [ADDRESS_FACT.airsAtMinute]: String(
         addressAiring(core, core.people.get(playerId)!.placeId).minuteOfDay,
       ),
