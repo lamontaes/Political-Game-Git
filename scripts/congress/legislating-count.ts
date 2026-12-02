@@ -214,6 +214,16 @@ if (process.env.DETAIL) {
           status: b.status,
           failedOn: b.failedOn,
           moot: b.moot ? b.moot.question : undefined,
+          rolls: [
+            ...new Set(
+              recordVotes.filter((v) => v.billId === b.id).map((v) => v.body),
+            ),
+          ].map((body) => {
+            const rows = recordVotes.filter(
+              (v) => v.billId === b.id && v.body === body,
+            );
+            return `${short(body)} ${rows.filter((v) => v.stance.position > 0).length}-${rows.filter((v) => v.stance.position < 0).length} passed=${rows[0]!.passed}`;
+          }),
           passed: (b.chambersPassed ?? []).map(
             (r) => `${short(r.chamber)} ${r.yes}-${r.no}/${r.members}`,
           ),
