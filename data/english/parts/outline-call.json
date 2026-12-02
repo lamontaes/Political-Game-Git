@@ -5827,26 +5827,6 @@
       "elements": ["sots-opens-with-a-claim-about-the-state"]
     },
     {
-      "key": "outline-call.report.state-of-the-state-realmname-is-in-a-hard-stretch-and-im-going-to",
-      "move": "report",
-      "kind": "spoken",
-      "text": "{realm-name} is in a hard stretch, and I'm going to say so plainly.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["realm-name", "kind-crisis"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["sots-opens-with-a-claim-about-the-state"]
-    },
-    {
       "key": "outline-call.report.state-of-the-state-this-is-not-an-ordinary-year-for-realmname-and-i",
       "move": "report",
       "kind": "spoken",
@@ -11973,26 +11953,6 @@
           "role": "report",
           "tie": "record",
           "requiresFacts": ["nation", "context-years"],
-          "excludesFacts": []
-        }
-      ],
-      "elements": ["opens-on-the-occasion"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"]
-    },
-    {
-      "key": "outline-call.report.w2-having-held-office-before-i-know-how-slowly-a-country",
-      "move": "report",
-      "kind": "spoken",
-      "text": "Having held office before, I know how slowly a country like {nation} turns, and I would rather say it plainly.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["nation", "prior-office"],
           "excludesFacts": []
         }
       ],

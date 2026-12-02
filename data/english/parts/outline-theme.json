@@ -1498,38 +1498,6 @@
       "elements": ["inaugural-leans-on-belief-image-pledge"]
     },
     {
-      "key": "outline-theme.value.inaugural-i-ll-keep-saying-it-plainly-on-even-when-it-costs-me",
-      "move": "value",
-      "kind": "spoken",
-      "text": "I'll keep saying it plainly on {theme-short}, even when it costs me.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "value",
-          "tie": "frame",
-          "requiresFacts": ["theme-short"]
-        }
-      ],
-      "after": ["pledge", "stand", "answer", "stand-reason"],
-      "lean": ["personality-v1:facet-devoted", "personality-v1:facet-blunt"],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["inaugural-leans-on-belief-image-pledge"]
-    },
-    {
       "key": "outline-theme.value.inaugural-watch-what-i-do-on-not-just-what-i-say-today",
       "move": "value",
       "kind": "spoken",
