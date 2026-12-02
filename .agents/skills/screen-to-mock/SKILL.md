@@ -78,3 +78,4 @@ One line each: what happened, its cause, and what to do. From the crew threads (
 Read each file here when its moment comes:
 
 - `references/legislation-screens.md`: when you change a bill screen (src/bench/ui/bill-*.mjs) or the bill paper.
+- Dec 2 (Screens, panels): a menu scrolled because a `max-height` plus `overflow-y: auto` was put on a list to fit one world, so a bigger world made it scroll again. Fit by layout, not by capping: let tiles flow into as many columns as the panel holds (`repeat(auto-fill, minmax(150px, 1fr))`) and put the settings side by side with `grid-auto-flow: column`. Then delete the scroll rule, so the scan's baseline entry for it can go. A reopen state such as Politics' last tab is kept per life (`politicsLast.for`) and falls back to the first tab when that tab is gone. `ui-look` is world-dependent: confirm a baseline entry is gone from the CSS before you delete it, never rewrite the baseline from one world's run.
