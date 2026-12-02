@@ -3640,7 +3640,7 @@ export function composeSceneTalk(
 /** The short form of a slot once a scene has said it in full (data/english/said-as.json `slotAgain`). */
 const SLOT_AGAIN_ROW = (
   SAID_AS_DATA as unknown as {
-    slotAgain: Record<string, string | readonly string[]>;
+    slotAgain: Record<string, unknown>;
   }
 ).slotAgain;
 const SLOT_AGAIN = Object.fromEntries(
@@ -3649,6 +3649,21 @@ const SLOT_AGAIN = Object.fromEntries(
     return slot !== "about" && typeof short === "string";
   }),
 );
+/** A slot's short form that keeps the slot's own words ("{same}": a place keeps its name). */
+const SAME = "{same}";
+/** An office said again, by the first of these its words hold ("the council seat"). */
+const OFFICE_WORDS = (SLOT_AGAIN_ROW.officeWords ?? []) as readonly {
+  readonly has: string;
+  readonly said: string;
+}[];
+/** The phrases a slot said again drops, or says otherwise, where they end a sentence. */
+const TAILS = (SLOT_AGAIN_ROW.tails ?? {}) as Readonly<
+  Record<
+    string,
+    readonly { readonly after: readonly string[]; readonly say: string }[]
+  >
+>;
+const OFFICE_SLOTS: ReadonlySet<string> = new Set(["office", "seat"]);
 /** The nouns a slot names something longer with ("the {office} debate"): the slot keeps its full words before them. */
 const NOUNS_AFTER = (SLOT_AGAIN_ROW.nounsAfter ?? []) as readonly string[];
 
@@ -3665,7 +3680,7 @@ export function saysAttributively(
   if (!template) return false;
   return Object.keys(SLOT_AGAIN).some(
     (slot) =>
-      known[slot] !== full[slot] &&
+      known[slot]?.text !== full[slot]?.text &&
       new RegExp(
         `\\b(?:[Tt]he|[Aa]n?)\\s+\\{${slot}\\}|\\{${slot}\\}\\s+(?:${NOUNS_AFTER.join("|")})\\b`,
       ).test(template),
@@ -3706,15 +3721,26 @@ export function shortAfterSaid(
     // A person's short form is their surname: the last word of their name,
     // without the appositive that says what they are.
     const name = fact.bare ?? fact.text.split(",").at(zero)!.trim();
-    const short = again.replace("{surname}", name.split(/\s+/).at(-one)!);
-    if (fact.text === short) continue;
+    const lower = fact.text.toLowerCase();
+    const short =
+      again === SAME
+        ? fact.text
+        : OFFICE_SLOTS.has(slot)
+          ? (OFFICE_WORDS.find((row) => lower.includes(row.has))?.said ?? again)
+          : again.replace("{surname}", name.split(/\s+/).at(-one)!);
+    const tails = TAILS[slot];
+    if (fact.text === short && !tails) continue;
     const said = (text: string) =>
       text.includes(fact.text) || (!!fact.bare && text.includes(fact.bare));
     if (!texts.some(said)) continue;
     out ??= { ...facts };
     const { bare, ...rest } = fact;
+    out[slot] = {
+      ...(short === fact.text ? fact : rest),
+      text: short,
+      ...(tails ? { tails } : {}),
+    };
     void bare;
-    out[slot] = { ...rest, text: short };
   }
   return out ?? facts;
 }
