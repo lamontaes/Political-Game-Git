@@ -45,6 +45,11 @@
           ]
         },
         {
+          "name": "history",
+          "camera": "country",
+          "shapes": ["history-told"]
+        },
+        {
           "name": "theme",
           "when": ["about"],
           "camera": "country",
@@ -126,6 +131,16 @@
             "spread": [3, 5],
             "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
           }
+        },
+        {
+          "name": "people",
+          "camera": "families",
+          "shapes": ["people-told"]
+        },
+        {
+          "name": "hope",
+          "camera": "country",
+          "shapes": ["hope-told"]
         },
         {
           "name": "call",
@@ -262,6 +277,11 @@
           ]
         },
         {
+          "name": "history",
+          "camera": "country",
+          "shapes": ["history-told"]
+        },
+        {
           "name": "theme",
           "when": ["about"],
           "camera": "country",
@@ -343,6 +363,16 @@
             "spread": [3, 5],
             "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
           }
+        },
+        {
+          "name": "people",
+          "camera": "families",
+          "shapes": ["people-told"]
+        },
+        {
+          "name": "hope",
+          "camera": "country",
+          "shapes": ["hope-told"]
         },
         {
           "name": "call",
@@ -486,6 +516,11 @@
           ]
         },
         {
+          "name": "history",
+          "camera": "country",
+          "shapes": ["history-told"]
+        },
+        {
           "name": "theme",
           "when": ["about"],
           "camera": "country",
@@ -567,6 +602,16 @@
             "spread": [3, 5],
             "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
           }
+        },
+        {
+          "name": "people",
+          "camera": "families",
+          "shapes": ["people-told"]
+        },
+        {
+          "name": "hope",
+          "camera": "country",
+          "shapes": ["hope-told"]
         },
         {
           "name": "call",
@@ -874,6 +919,11 @@
           ]
         },
         {
+          "name": "history",
+          "camera": "country",
+          "shapes": ["history-told"]
+        },
+        {
           "name": "theme",
           "when": ["about"],
           "camera": "country",
@@ -952,6 +1002,16 @@
             "spread": [3, 5],
             "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
           }
+        },
+        {
+          "name": "people",
+          "camera": "families",
+          "shapes": ["people-told"]
+        },
+        {
+          "name": "hope",
+          "camera": "country",
+          "shapes": ["hope-told"]
         },
         {
           "name": "call",
@@ -1084,6 +1144,11 @@
           ]
         },
         {
+          "name": "history",
+          "camera": "country",
+          "shapes": ["history-told"]
+        },
+        {
           "name": "theme",
           "when": ["about"],
           "camera": "country",
@@ -1162,6 +1227,16 @@
             "spread": [3, 5],
             "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
           }
+        },
+        {
+          "name": "people",
+          "camera": "families",
+          "shapes": ["people-told"]
+        },
+        {
+          "name": "hope",
+          "camera": "country",
+          "shapes": ["hope-told"]
         },
         {
           "name": "call",
@@ -1572,6 +1647,15 @@
     },
     "margin-then-who-then-effect": {
       "moves": ["margin", "who?", "why?", "effect?"]
+    },
+    "history-told": {
+      "moves": ["history", "history-meaning?"]
+    },
+    "people-told": {
+      "moves": ["people", "people-meaning?"]
+    },
+    "hope-told": {
+      "moves": ["hope", "hope-turn?"]
     }
   },
   "weights": {
