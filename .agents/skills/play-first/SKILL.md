@@ -86,6 +86,8 @@ State is one of `started`, `pushed`, `PR opened #N`, `ready for recheck #N`, `bl
 
 Set `OCD_STORAGE_OVERRIDE="cloud session, owner approved Oct 14"` on every npm command; never ask the owner to confirm it. On the owner's Mac: no clone, no `git worktree add`, no `npm ci`.
 
+Gotchas (Dec 2, Elections): `npm run ui-look` needs the bench running; locally set `BENCH_BROWSER=/opt/pw-browsers/chromium`. It draws a random place per fresh life and CI prints the seed, so a red there is read by that seed, not by a pinned place. A generic `.pick-list` is capped at 46vh, so a long list in a sheet scrolls twice and the panel stays short; give the screen its own override beside patch-notes and bills in `play.css`.
+
 ## More in this folder
 
 Read each file here when its moment comes:
