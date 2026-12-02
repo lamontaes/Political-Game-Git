@@ -1,6 +1,7 @@
 /** Actual policy-story delivery uses the views engine on weighted adults. */
 import { ageOnDate, dateAtAge, makeIsoDate } from "./kernel/dates";
 import { registerDerivedCache } from "./snapshot";
+import type { CountedStore } from "./counted-groups";
 import { residentsRuntime } from "./residents-reads";
 import {
   countedEngagement,
@@ -47,6 +48,49 @@ const groupsCache = new WeakMap<
   }
 >();
 registerDerivedCache(groupsCache);
+
+/**
+ * How much each counted member follows politics, kept by member. It is fixed
+ * by who they are (their id, birth date and place, none of which changes for
+ * a member) and the place and age's average, so a group that is rebuilt reads
+ * it back instead of working it out for every member again. A member that
+ * has no value yet holds NaN.
+ */
+const keptEngagement = new WeakMap<
+  CoreState,
+  { store: CountedStore; values: Float64Array }
+>();
+registerDerivedCache(keptEngagement);
+export function engagementOfMember(
+  api: CoreAPI,
+  store: CountedStore,
+  member: number,
+  voter: Parameters<typeof countedEngagement>[1],
+): number {
+  // A restore clears the cache, and a store made again (a load, a rebuild)
+  // starts it over: a kept value is only read back for the store it came from.
+  let entry = keptEngagement.get(api.state as CoreState);
+  if (!entry || entry.store !== store || entry.values.length <= member) {
+    const grown = new Float64Array(
+      Math.max(
+        store.memberCount,
+        member + 1,
+        entry?.store === store ? entry.values.length * 2 : 0,
+      ),
+    ).fill(Number.NaN);
+    if (entry?.store === store) grown.set(entry.values);
+    keptEngagement.set(
+      api.state as CoreState,
+      (entry = { store, values: grown }),
+    );
+  }
+  const kept = entry.values;
+  const held = kept[member]!;
+  if (!Number.isNaN(held)) return held;
+  const value = countedEngagement(api, voter);
+  kept[member] = value;
+  return value;
+}
 const groupPersonId = (id: string) => `counted-news:${id}`;
 
 /** Read packed members only when their group changed or a birthday is due. */
@@ -151,7 +195,7 @@ export function countedNewsGroups(api: CoreAPI): readonly CountedNewsGroup[] {
         count += weight;
         byAge.set(age, (byAge.get(age) ?? 0) + weight);
         lean += countedLean(api, voter) * weight;
-        engagement += countedEngagement(api, voter) * weight;
+        engagement += engagementOfMember(api, store, m, voter) * weight;
         store.addTraitsTo(traitSums, m, weight);
         traitsSeen = true;
       }
