@@ -6284,6 +6284,30 @@
           "speech:player"
         ]
       }
+    },
+    {
+      "id": "address-argues-not-announces-outline",
+      "says": "An outline address argues its points too: no promise to say it plainly.",
+      "judges": "line",
+      "from": [
+        {
+          "date": "2026-11-16",
+          "words": "With Vice President Sandra Solomon here, I'll tell you plainly... what does that have to do with anything? And then I'll tell you plainly. I don't like that. Americans don't talk like that."
+        }
+      ],
+      "status": "enforced",
+      "note": "The outline banks' half of address-argues-not-announces (Nov 16), which covers only opening-speech, address and speech-stages and fails the build. Eight outline lines still said \"plainly\" (the Story lead's SL4, Dec 2); Story Speeches wrote their replacements in #11289. This rule pulls the old ones and does not fail the build, since bank lines are never deleted.",
+      "test": {
+        "kind": "patterns",
+        "patterns": ["\\bplainly\\b"]
+      },
+      "applies": {
+        "banks": ["outline-call", "outline-theme", "outline-local"]
+      },
+      "catches": [
+        "To the families in {nation} who read the news and wonder what any of it means for them: I'll tell you plainly."
+      ],
+      "spares": ["You'll hear the same from me in every room."]
     }
   ]
 }

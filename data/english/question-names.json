@@ -1605,7 +1605,7 @@
     },
     "us-policy-positions:labor-workforce.right-to-work": {
       "about": "right-to-work rules",
-      "said": "union dues",
+      "said": "the union dues ban",
       "to": "ban required union dues",
       "for": "ban required union dues",
       "against": "say no to right-to-work rules",
@@ -3038,7 +3038,7 @@
     },
     "us-policy-positions:government-operations.broaden-local-authority": {
       "about": "more local government power",
-      "said": "what towns get to decide",
+      "said": "home rule",
       "to": "give local governments more authority",
       "for": "give local governments more authority",
       "against": "say no to more local government power",
@@ -4994,7 +4994,7 @@
     },
     "budget-line:naturalResources": {
       "about": "more spending on land and water",
-      "said": "the creeks and woods",
+      "said": "land and water protection",
       "to": "do more to care for our creeks and woods",
       "for": "do more to care for our creeks and woods",
       "against": "leave the care of the land to the people who own it",
