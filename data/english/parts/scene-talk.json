@@ -103716,10 +103716,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-confront.move-in-ask-i-know-it-matters-that-s-why-i-can-t-answer-it-tonight",
+      "key": "scene-talk.follow-confront.move-in-ask-i-know-it-matters-that-s-why-i-can-t-answer-it-today",
       "move": "follow-confront",
       "kind": "spoken",
-      "text": "I know it matters. That's why I can't answer it tonight.",
+      "text": "I know it matters. That's why I can't answer it today.",
       "uses": [
         {
           "subject": "scene",
@@ -105202,10 +105202,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-then-that-s-settled-for-tonight-i-m-glad-we-got-that-far-with-child-asleep-down",
+      "key": "scene-talk.follow-thank.homecoming-alright-i-m-glad-we-got-that-far-with-child-asleep-down-the-hall",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Then that's settled for tonight. I'm glad we got that far, with {child} asleep down the hall.",
+      "text": "Alright. I'm glad we got that far, with {child} asleep down the hall.",
       "uses": [
         {
           "subject": "scene",
@@ -105335,10 +105335,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.follow-thank.move-in-ask-then-it-s-settled-between-us-i-ll-go-and-tell-asked-has-family",
+      "key": "scene-talk.follow-thank.move-in-ask-alright-then-we-re-agreed-i-ll-go-and-tell-asked-has-family",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Then it's settled between us. I'll go and tell {asked-has-family}.",
+      "text": "Alright, then we're agreed. I'll go and tell {asked-has-family}.",
       "uses": [
         {
           "subject": "scene",
@@ -105433,10 +105433,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-thank.care-visit-then-it-s-settled-i-ll-leave-the-telling-of-relative-to-you-and-i-ll-rest",
+      "key": "scene-talk.follow-thank.care-visit-then-it-s-yours-to-tell-i-ll-leave-relative-to-you-and-i-ll-rest",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Then it's settled. I'll leave the telling of {relative} to you, and I'll rest.",
+      "text": "Then it's yours to tell. I'll leave {relative} to you, and I'll rest.",
       "uses": [
         {
           "subject": "scene",
