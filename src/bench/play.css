@@ -733,6 +733,22 @@ button:disabled {
   cursor: default;
   opacity: 0.4;
 }
+/* A disabled button takes no pointer events of its own; the hover reason finds it by position
+   (ui/hover-reason.mjs) and shows its reason on one small plate in the panel's look. */
+.reason-plate {
+  position: fixed;
+  z-index: 60;
+  max-width: 260px;
+  padding: 8px 12px;
+  pointer-events: none;
+  border-image-width: var(--panel-edge-small);
+  color: var(--cream);
+  font: 500 var(--t-label) / 1.35 var(--ui);
+}
+.reason-plate[hidden] {
+  display: none;
+}
+
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
