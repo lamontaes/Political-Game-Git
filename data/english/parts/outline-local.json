@@ -1232,26 +1232,6 @@
       "elements": ["stump-ends-on-thanks-or-an-inclusive-promise"]
     },
     {
-      "key": "outline-local.report.nothing-took-more-of-my-time-this-year-than",
-      "move": "report",
-      "kind": "spoken",
-      "text": "Nothing took more of my time this year than {theme-name}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "report",
-          "tie": "frame",
-          "requiresFacts": ["theme-name"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-polite"],
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "elements": ["mayor-tours-the-departments", "state-of-the-city-situation"]
-    },
-    {
       "key": "outline-local.report.the-budget-stayed-steady-this-year-and-that-let-us-keep-working-on",
       "move": "report",
       "kind": "spoken",
@@ -4322,35 +4302,6 @@
           "role": "stand",
           "tie": "stand",
           "requiresFacts": ["stance-against", "belief"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["contrast"],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "elements": ["inaugural-point-opens-on-a-contrast"],
-      "issues": ["none"]
-    },
-    {
-      "key": "outline-local.stand.i-m-for-it-and-here-s-why",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "I'm for it, and here's why: {belief}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["stance-for", "belief"],
-          "excludesFacts": []
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["stance-for", "belief"],
           "excludesFacts": []
         }
       ],
