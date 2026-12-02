@@ -131,7 +131,8 @@
       "cause:event:serve-asked",
       "cause:event:recall-petition",
       "cause:event:job-offered",
-      "cause:event:sign-on-asked"
+      "cause:event:sign-on-asked",
+      "cause:event:party-meeting-invited"
     ],
     "ownRecordSettings": [
       "home",
