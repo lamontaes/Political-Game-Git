@@ -913,6 +913,31 @@ function districtPartOfCounty(api: CoreAPI, contest: ContestRow): number {
 }
 
 /**
+ * What a candidate's petition for a contest will be asked, before anyone files:
+ * the count this world's clerk checks (`petitionNeededHere`) by the law of the
+ * side they would file on (`filingSideFor`), the same read `openFilingPetition`
+ * makes when the filing opens. Zero where the law asks no signatures. The
+ * clerk's counter and the board read it, so neither keeps its own count.
+ */
+export function petitionAskedOf(
+  api: CoreAPI,
+  contestId: string,
+  party: string | null,
+): number | null {
+  const contest = api
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("contests")
+    .get(contestId) as unknown as ContestRow | undefined;
+  if (!contest) return null;
+  const rule = filingRulesFor(
+    api,
+    contest,
+    filingSideFor(api, contest, party),
+  ).petition;
+  return petitionNeededHere(api, contest, rule, party);
+}
+
+/**
  * The signatures a petition needs in this world: the number the race's own
  * law sets for the race's own electorate (owner, Nov 14). A town race reads
  * the town's voters, and its petition asks no more names than the town has.
@@ -3818,10 +3843,16 @@ export function castBallot(
   contestId: string,
   candidateId: string | null,
 ): void {
-  if (
-    candidateId !== null &&
-    !ballot(api, contestId).some((f) => f.personId === candidateId)
-  )
+  // A body's at-large seats up together are one race, one field (`atLargeGroup`): a voter's
+  // mark in any of its seats is for anyone filed for any of them.
+  const seat = api
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("contests")
+    .get(contestId) as unknown as ContestRow | undefined;
+  const field = (seat ? atLargeGroup(api, seat) : [{ id: contestId }]).flatMap(
+    (row) => ballot(api, row.id),
+  );
+  if (candidateId !== null && !field.some((f) => f.personId === candidateId))
     throw new Error(`${candidateId} isn't on the ballot for ${contestId}`);
   table(api, "chosen").put({
     id: `${contestId}|${voterId}`,
@@ -3990,13 +4021,16 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
     // vote or stay home on their own reasons like everyone else.
     // The player's chosen ballot, kept on whichever seat's contest they
     // marked it in.
-    const chosen = group
+    // At large, the voter marks up to as many candidates as there are seats, one in each seat's
+    // contest: every one marked counts (`choices`), a blank in a seat counts for no one.
+    const marks = group
       .map(
         (row) =>
           table(api, "chosen").get(`${row.id}|${voter.id}`) as unknown as
             { candidateId: string | null } | undefined,
       )
-      .find(Boolean);
+      .filter((row) => row !== undefined);
+    const chosen = marks[0];
     // The player's ballot is the player's own: the engine never casts it.
     // With none chosen, the player didn't vote in this race.
     if (voter.id === playerId && !chosen) {
@@ -4043,9 +4077,11 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
     // At large, a voter votes for up to as many as there are seats, by the
     // same choice rule (their first places); the first is kept as their choice.
     const choices: readonly string[] = chosen
-      ? chosen.candidateId
-        ? [chosen.candidateId]
-        : []
+      ? [
+          ...new Set(
+            marks.flatMap((row) => (row.candidateId ? [row.candidateId] : [])),
+          ),
+        ].slice(0, seats)
       : !t.votes
         ? []
         : filings.some((f) => f.personId === voter.id)

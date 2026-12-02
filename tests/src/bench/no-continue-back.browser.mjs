@@ -77,14 +77,14 @@ try {
     "Place:",
     await page.locator("#card-place").innerText(),
   );
-  // The opening evening's paper: the news toast opens the reader.
+  // The opening evening's paper: the news toast opens the News menu on its story.
   const toast = page.locator("#news-surface-open");
   if (await toast.isVisible().catch(() => false)) {
     await toast.click();
-    await page.locator("#news-reader:not([hidden])").waitFor();
+    await page.locator(".news-board .news-story.lead").waitFor();
     await page.waitForTimeout(600);
-    await check("news reader");
-    await page.locator("#news-reader-close").click();
+    await check("news menu");
+    await page.locator("#sheet-close").click();
   }
   const tabs = await page
     .locator("#rings [data-tab]")

@@ -4,6 +4,7 @@ import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { coreAPI } from "../../../src/core2/state";
 import {
+  atLargeGroup,
   ELECTIONS_MODULE_ID,
   ticketGovernorContest,
   ticketOfficeContest,
@@ -86,14 +87,18 @@ describe("election day at the polls", () => {
     expect(visit).toBeTruthy();
     // An office the law elects on the governor's ticket is marked with the
     // governor, on the governor's block: not a race of its own.
-    expect(visit.contests.map((row) => row.id)).toEqual(
-      contests
-        .filter(
-          (row) =>
-            row.electionDate === date && !ticketGovernorContest(api, row),
-        )
-        .map((row) => row.id)
-        .sort((a, b) => a.localeCompare(b)),
+    // A body's at-large seats up together are one race, listed as its first seat (`atLargeGroup`).
+    expect(visit.contests.map((row) => row.id).sort()).toEqual(
+      [
+        ...new Set(
+          contests
+            .filter(
+              (row) =>
+                row.electionDate === date && !ticketGovernorContest(api, row),
+            )
+            .map((row) => atLargeGroup(api, row)[0]!.id),
+        ),
+      ].sort(),
     );
     for (const row of visit.contests) {
       const ticket = ticketOfficeContest(
