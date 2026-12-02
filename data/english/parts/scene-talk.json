@@ -92764,10 +92764,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-tell-race.nobody-has-filed-for-office-yet-yours-would-be-the-first-name-on-my-list",
+      "key": "scene-talk.state-tell-race.nobody-has-filed-for-seat-yet-yours-would-be-the-first-name-on-my-list",
       "move": "state-tell-race",
       "kind": "spoken",
-      "text": "Nobody has filed for {office} yet. Yours would be the first name on my list.",
+      "text": "Nobody has filed for {seat} yet. Yours would be the first name on my list.",
       "uses": [
         {
           "subject": "scene",
@@ -92776,7 +92776,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["none-filed", "office"]
+          "requiresFacts": ["none-filed", "seat"]
         }
       ],
       "origin": "authored",
@@ -92787,10 +92787,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-tell-race.the-list-for-office-is-empty-so-far-you-d-be-first",
+      "key": "scene-talk.state-tell-race.the-list-for-seat-is-empty-so-far-you-d-be-first",
       "move": "state-tell-race",
       "kind": "spoken",
-      "text": "The list for {office} is empty so far. You'd be first.",
+      "text": "The list for {seat} is empty so far. You'd be first.",
       "uses": [
         {
           "subject": "scene",
@@ -92799,7 +92799,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["none-filed", "office"]
+          "requiresFacts": ["none-filed", "seat"]
         }
       ],
       "origin": "authored",
@@ -92810,10 +92810,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-tell-race.i-don-t-have-anyone-for-office-yet-that-could-change-by-the-end-of-the-week",
+      "key": "scene-talk.state-tell-race.i-don-t-have-anyone-for-seat-yet-that-could-change-by-the-end-of-the-week",
       "move": "state-tell-race",
       "kind": "spoken",
-      "text": "I don't have anyone for {office} yet. That could change by the end of the week.",
+      "text": "I don't have anyone for {seat} yet. That could change by the end of the week.",
       "uses": [
         {
           "subject": "scene",
@@ -92822,7 +92822,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["none-filed", "office"]
+          "requiresFacts": ["none-filed", "seat"]
         }
       ],
       "origin": "authored",
@@ -92856,10 +92856,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-tell-duty.office-runs-term-years-once-you-re-in",
+      "key": "scene-talk.state-tell-duty.that-runs-term-years-once-you-re-in",
       "move": "state-tell-duty",
       "kind": "spoken",
-      "text": "{office} runs {term} years once you're in.",
+      "text": "That runs {term} years once you're in.",
       "uses": [
         {
           "subject": "scene",
@@ -92868,7 +92868,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "term"]
+          "requiresFacts": ["term"]
         }
       ],
       "origin": "authored",
@@ -92879,10 +92879,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-tell-duty.the-term-for-office-is-term-years-so-you-d-be-signing-up-for-that-long",
+      "key": "scene-talk.state-tell-duty.the-term-is-term-years-so-you-d-be-signing-up-for-that-long",
       "move": "state-tell-duty",
       "kind": "spoken",
-      "text": "The term for {office} is {term} years, so you'd be signing up for that long.",
+      "text": "The term is {term} years, so you'd be signing up for that long.",
       "uses": [
         {
           "subject": "scene",
@@ -92891,7 +92891,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "term"]
+          "requiresFacts": ["term"]
         }
       ],
       "origin": "authored",
@@ -92902,10 +92902,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-tell-duty.you-d-serve-term-years-if-you-win-office",
+      "key": "scene-talk.state-tell-duty.you-d-serve-term-years-if-you-win",
       "move": "state-tell-duty",
       "kind": "spoken",
-      "text": "You'd serve {term} years if you win {office}.",
+      "text": "You'd serve {term} years if you win.",
       "uses": [
         {
           "subject": "scene",
@@ -92914,7 +92914,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "term"]
+          "requiresFacts": ["term"]
         }
       ],
       "origin": "authored",
@@ -92922,99 +92922,6 @@
       "date": "2026-12-01",
       "tag": { "move": "tell-duty", "key": "routine" },
       "bearing": "warm",
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
-      "key": "scene-talk.state-tell-duty.you-d-be-working-with-the-body-and-it-s-term-years-at-a-time",
-      "move": "state-tell-duty",
-      "kind": "spoken",
-      "text": "You'd be working with the {body}, and it's {term} years at a time.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "tell-duty",
-          "role": "asker",
-          "purpose": "filing-clerk",
-          "key": "routine",
-          "requiresFacts": ["term", "body"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": { "move": "tell-duty", "key": "routine" },
-      "bearing": "calm",
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
-      "key": "scene-talk.state-tell-duty.you-d-be-working-with-the-body-and-the-term-is-term-years",
-      "move": "state-tell-duty",
-      "kind": "spoken",
-      "text": "You'd be working with the {body}, and the term is {term} years.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "tell-duty",
-          "role": "asker",
-          "purpose": "filing-clerk",
-          "key": "routine",
-          "requiresFacts": ["term", "body"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": { "move": "tell-duty", "key": "routine" },
-      "bearing": "plain",
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
-      "key": "scene-talk.state-tell-duty.the-body-is-where-the-work-happens-and-the-term-is-term-years",
-      "move": "state-tell-duty",
-      "kind": "spoken",
-      "text": "The {body} is where the work happens, and the term is {term} years.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "tell-duty",
-          "role": "asker",
-          "purpose": "filing-clerk",
-          "key": "routine",
-          "requiresFacts": ["term", "body"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": { "move": "tell-duty", "key": "routine" },
-      "bearing": "steady",
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
-      "key": "scene-talk.state-tell-duty.you-d-be-dealing-with-the-body-on-this-one",
-      "move": "state-tell-duty",
-      "kind": "spoken",
-      "text": "You'd be dealing with the {body} on this one.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "tell-duty",
-          "role": "asker",
-          "purpose": "filing-clerk",
-          "key": "routine",
-          "requiresFacts": ["body"],
-          "excludesFacts": ["term"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": { "move": "tell-duty", "key": "routine" },
-      "bearing": "calm",
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
@@ -94715,10 +94622,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.it-s-a-term-year-term-and-the-body-is-who-you-d-be-working-with",
+      "key": "scene-talk.follow-answer.it-s-a-term-year-term-and-you-d-have-to-stand-for-it-again-after-that",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "It's a {term}-year term, and the {body} is who you'd be working with.",
+      "text": "It's a {term}-year term, and you'd have to stand for it again after that.",
       "uses": [
         {
           "subject": "scene",
@@ -94728,7 +94635,7 @@
           "purpose": "filing-clerk",
           "key": "routine",
           "after": "scene-talk.reply-ask.how-long-would-i-be-in-seat-if-i-won",
-          "requiresFacts": ["term", "body"]
+          "requiresFacts": ["term"]
         }
       ],
       "origin": "authored",
