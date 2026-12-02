@@ -101967,7 +101967,7 @@
   "key": "scene-talk.reply-tell.i-ve-seen-bills-like-stall-before-i-know-how-to-push",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I've seen bills like {bill} stall before. I know how to push.",
+  "text": "Bills like {bill} can stall. I know how to push.",
   "uses": [
     {
       "subject": "scene",
@@ -102063,7 +102063,7 @@
   "key": "scene-talk.reply-agree.set-it-up-i-ll-meet-them-about-next-week",
   "move": "reply-agree",
   "kind": "spoken",
-  "text": "Set it up. I'll meet them about {bill} next week.",
+  "text": "Set it up. I'll meet them about {bill}.",
   "uses": [
     {
       "subject": "scene",
@@ -102191,7 +102191,7 @@
   "key": "scene-talk.continue-story.i-came-to-this-after-i-watched-what-happened-when-nobody-looked-at-a-problem-lik",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "I came to this after I watched what happened when nobody looked at a problem like the one behind {bill}.",
+  "text": "Problems like the one behind {bill} get worse when nobody looks at them.",
   "uses": [
     {
       "subject": "scene",
@@ -102223,7 +102223,7 @@
   "key": "scene-talk.reply-tell.i-ve-watched-that-happen-too-it-s-why-i-take-calls-on",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I've watched that happen too. It's why I take calls on {bill}.",
+  "text": "That happens. It's why I take calls on {bill}.",
   "uses": [
     {
       "subject": "scene",
@@ -102671,7 +102671,7 @@
   "key": "scene-talk.reply-tell.i-ve-watched-bills-like-stall-and-i-know-who-to-call",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I've watched bills like {bill} stall, and I know who to call.",
+  "text": "Bills like {bill} can stall, and I know who to call.",
   "uses": [
     {
       "subject": "scene",
@@ -102767,7 +102767,7 @@
   "key": "scene-talk.reply-agree.set-it-up-for-next-week-i-ll-hear-them-out-on",
   "move": "reply-agree",
   "kind": "spoken",
-  "text": "Set it up for next week. I'll hear them out on {bill}.",
+  "text": "Set it up. I'll hear them out on {bill}.",
   "uses": [
     {
       "subject": "scene",
@@ -102927,7 +102927,7 @@
   "key": "scene-talk.reply-tell.i-ve-watched-that-happen-as-well-it-s-why-i-answer-calls-about",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I've watched that happen as well. It's why I answer calls about {bill}.",
+  "text": "That happens a lot. It's why I answer calls about {bill}.",
   "uses": [
     {
       "subject": "scene",
@@ -103535,7 +103535,7 @@
   "key": "scene-talk.continue-story.i-wrote-a-check-to-a-candidate-once-and-never-heard-a-word-about-the-bill-i-care",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "I wrote a check to a candidate once and never heard a word about the bill I cared about, like {bill}.",
+  "text": "Donors often give and never hear a word back about a bill like {bill}.",
   "uses": [
     {
       "subject": "scene",
