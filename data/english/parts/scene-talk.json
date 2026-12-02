@@ -102170,7 +102170,7 @@
       "key": "scene-talk.follow-thank.good-people-here-have-waited-to-hear-it-on",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. People here have waited to hear it on {area}.",
+      "text": "Fine. People here have waited to hear it on {area}.",
       "uses": [
         {
           "subject": "scene",
