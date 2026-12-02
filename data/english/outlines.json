@@ -186,7 +186,7 @@
       ],
       "orders": [
         {
-          "sections": ["story", "theme", "second", "call"],
+          "sections": ["story", "theme", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-sincere",
             "personality-v1:facet-duty-bound",
@@ -195,7 +195,7 @@
           ]
         },
         {
-          "sections": ["call", "story", "theme", "second"],
+          "sections": ["call", "story", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-mediating",
             "personality-v1:facet-forgiving",
@@ -204,7 +204,7 @@
           ]
         },
         {
-          "sections": ["theme", "second", "story", "call"],
+          "sections": ["theme", "second", "third", "story", "call"],
           "pull": [
             "personality-v1:facet-assertive",
             "personality-v1:facet-ambitious",
@@ -213,7 +213,7 @@
           ]
         },
         {
-          "sections": ["story", "call", "theme", "second"],
+          "sections": ["story", "call", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-blunt",
             "personality-v1:facet-practical",
@@ -222,7 +222,7 @@
           ]
         },
         {
-          "sections": ["theme", "story", "second", "call"],
+          "sections": ["theme", "story", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-nostalgic",
             "personality-v1:facet-sensitive",
@@ -231,7 +231,7 @@
           ]
         },
         {
-          "sections": ["story", "theme", "call", "second"],
+          "sections": ["story", "theme", "call", "second", "third"],
           "pull": [
             "personality-v1:facet-zealous",
             "personality-v1:facet-dramatic",
@@ -428,7 +428,7 @@
       ],
       "orders": [
         {
-          "sections": ["story", "theme", "second", "call"],
+          "sections": ["story", "theme", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-sincere",
             "personality-v1:facet-duty-bound",
@@ -437,7 +437,7 @@
           ]
         },
         {
-          "sections": ["call", "story", "theme", "second"],
+          "sections": ["call", "story", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-mediating",
             "personality-v1:facet-forgiving",
@@ -446,7 +446,7 @@
           ]
         },
         {
-          "sections": ["theme", "second", "story", "call"],
+          "sections": ["theme", "second", "third", "story", "call"],
           "pull": [
             "personality-v1:facet-assertive",
             "personality-v1:facet-ambitious",
@@ -455,7 +455,7 @@
           ]
         },
         {
-          "sections": ["story", "call", "theme", "second"],
+          "sections": ["story", "call", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-blunt",
             "personality-v1:facet-practical",
@@ -464,7 +464,7 @@
           ]
         },
         {
-          "sections": ["theme", "story", "second", "call"],
+          "sections": ["theme", "story", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-nostalgic",
             "personality-v1:facet-sensitive",
@@ -473,7 +473,7 @@
           ]
         },
         {
-          "sections": ["story", "theme", "call", "second"],
+          "sections": ["story", "theme", "call", "second", "third"],
           "pull": [
             "personality-v1:facet-zealous",
             "personality-v1:facet-dramatic",
@@ -677,7 +677,7 @@
       ],
       "orders": [
         {
-          "sections": ["story", "theme", "second", "call"],
+          "sections": ["story", "theme", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-sincere",
             "personality-v1:facet-duty-bound",
@@ -686,7 +686,7 @@
           ]
         },
         {
-          "sections": ["call", "story", "theme", "second"],
+          "sections": ["call", "story", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-mediating",
             "personality-v1:facet-forgiving",
@@ -695,7 +695,7 @@
           ]
         },
         {
-          "sections": ["theme", "second", "story", "call"],
+          "sections": ["theme", "second", "third", "story", "call"],
           "pull": [
             "personality-v1:facet-assertive",
             "personality-v1:facet-ambitious",
@@ -704,7 +704,7 @@
           ]
         },
         {
-          "sections": ["story", "call", "theme", "second"],
+          "sections": ["story", "call", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-blunt",
             "personality-v1:facet-practical",
@@ -713,7 +713,7 @@
           ]
         },
         {
-          "sections": ["theme", "story", "second", "call"],
+          "sections": ["theme", "story", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-nostalgic",
             "personality-v1:facet-sensitive",
@@ -722,7 +722,7 @@
           ]
         },
         {
-          "sections": ["story", "theme", "call", "second"],
+          "sections": ["story", "theme", "call", "second", "third"],
           "pull": [
             "personality-v1:facet-zealous",
             "personality-v1:facet-dramatic",
@@ -1087,7 +1087,7 @@
       ],
       "orders": [
         {
-          "sections": ["story", "theme", "second", "call"],
+          "sections": ["story", "theme", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-sincere",
             "personality-v1:facet-duty-bound",
@@ -1096,7 +1096,7 @@
           ]
         },
         {
-          "sections": ["call", "story", "theme", "second"],
+          "sections": ["call", "story", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-mediating",
             "personality-v1:facet-forgiving",
@@ -1105,7 +1105,7 @@
           ]
         },
         {
-          "sections": ["theme", "second", "story", "call"],
+          "sections": ["theme", "second", "third", "story", "call"],
           "pull": [
             "personality-v1:facet-assertive",
             "personality-v1:facet-ambitious",
@@ -1114,7 +1114,7 @@
           ]
         },
         {
-          "sections": ["story", "call", "theme", "second"],
+          "sections": ["story", "call", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-blunt",
             "personality-v1:facet-practical",
@@ -1123,7 +1123,7 @@
           ]
         },
         {
-          "sections": ["theme", "story", "second", "call"],
+          "sections": ["theme", "story", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-nostalgic",
             "personality-v1:facet-sensitive",
@@ -1132,7 +1132,7 @@
           ]
         },
         {
-          "sections": ["story", "theme", "call", "second"],
+          "sections": ["story", "theme", "call", "second", "third"],
           "pull": [
             "personality-v1:facet-zealous",
             "personality-v1:facet-dramatic",
@@ -1322,7 +1322,7 @@
       ],
       "orders": [
         {
-          "sections": ["story", "theme", "second", "call"],
+          "sections": ["story", "theme", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-sincere",
             "personality-v1:facet-duty-bound",
@@ -1331,7 +1331,7 @@
           ]
         },
         {
-          "sections": ["call", "story", "theme", "second"],
+          "sections": ["call", "story", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-mediating",
             "personality-v1:facet-forgiving",
@@ -1340,7 +1340,7 @@
           ]
         },
         {
-          "sections": ["theme", "second", "story", "call"],
+          "sections": ["theme", "second", "third", "story", "call"],
           "pull": [
             "personality-v1:facet-assertive",
             "personality-v1:facet-ambitious",
@@ -1349,7 +1349,7 @@
           ]
         },
         {
-          "sections": ["story", "call", "theme", "second"],
+          "sections": ["story", "call", "theme", "second", "third"],
           "pull": [
             "personality-v1:facet-blunt",
             "personality-v1:facet-practical",
@@ -1358,7 +1358,7 @@
           ]
         },
         {
-          "sections": ["theme", "story", "second", "call"],
+          "sections": ["theme", "story", "second", "third", "call"],
           "pull": [
             "personality-v1:facet-nostalgic",
             "personality-v1:facet-sensitive",
@@ -1367,7 +1367,7 @@
           ]
         },
         {
-          "sections": ["story", "theme", "call", "second"],
+          "sections": ["story", "theme", "call", "second", "third"],
           "pull": [
             "personality-v1:facet-zealous",
             "personality-v1:facet-dramatic",
