@@ -90,7 +90,12 @@ import { travelScreen } from "./ui/travel-screen.mjs";
 import { meetingItem } from "./ui/meeting-item.mjs";
 
 import { prose, heading, labeled, smallText } from "./ui/text.mjs";
-import { engraveMasthead, readerBody, readerMore } from "./ui/newspaper.mjs";
+import {
+  editionDate,
+  engraveMasthead,
+  readerBody,
+  readerMore,
+} from "./ui/newspaper.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
 import {
   stripScreen,
@@ -582,7 +587,9 @@ function openNewsReader(news) {
   };
   $("news-reader-masthead").textContent = outlet.name ?? controls.news.desk;
   engraveMasthead($("news-reader-masthead"), outlet);
-  $("news-reader-date").textContent = dateWords(today(), { weekday: true });
+  $("news-reader-date").textContent = dateWords(editionDate(lead, today()), {
+    weekday: true,
+  });
   $("news-reader").className = `panel paper paper-${
     ["broadsheet", "modern", "tabloid", "weekly"].includes(outlet.layout)
       ? outlet.layout

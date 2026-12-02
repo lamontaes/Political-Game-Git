@@ -33,6 +33,15 @@ const MASTHEADS = {
     },
   ],
 };
+/**
+ * The date the paper's masthead prints: the edition's own, the day its lead story
+ * ran (the news row's `date`), not the day the player opens it. A paper read the
+ * morning after prints the day before's date; one with no dated lead falls back
+ * to the day it is read.
+ */
+export function editionDate(lead, today) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(lead?.date ?? "") ? lead.date : today;
+}
 /** One of `list`, always the same one for the same record. */
 const sameFor = (list, key) =>
   list[
