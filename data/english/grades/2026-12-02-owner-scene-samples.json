@@ -41,8 +41,8 @@
       "parts": [],
       "pendingPart": {
         "key": "scene-talk.reply-thank.thank-you-for-putting-it-in-with-me-i-d-rather-have-lost-by-margin-with-you-than",
-        "pr": 11187,
-        "why": "The piece is in open PR #11187, not yet on main; it moves to parts when #11187 merges (tests/guards/english/liked-lines-stay.test.ts reads main's banks)."
+        "pr": 11214,
+        "why": "The piece is in open PR #11214, not yet on main; it moves to parts when #11214 merges (tests/guards/english/liked-lines-stay.test.ts reads main's banks)."
       }
     }
   ]
