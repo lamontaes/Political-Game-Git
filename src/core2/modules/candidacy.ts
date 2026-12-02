@@ -26,8 +26,15 @@ import {
  * any level in the jurisdiction. Whoever decides to run files with the place's filing office,
  * on a platform from their own views.
  */
-import { votesCast } from "./record";
+import { voteCountOf, votesCast } from "./record";
+import { registerDerivedCache } from "../snapshot";
 import { leanOf } from "./legislature";
+import {
+  groupsHere,
+  groupStance,
+  INTEREST_GROUPS_MODULE_ID,
+  type GroupRow,
+} from "./interest-group-rows";
 import { viewOn } from "./views";
 import { bookkeeping } from "../bookkeeping";
 import {
@@ -321,11 +328,14 @@ export function candidacyReasons(
     contest,
   );
   // Being asked by the party draws a person to run, the more so the closer
-  // they are to the chair who asked.
-  if (contest.askedBy)
-    reasons.partyAsked =
-      c(api, "candidacyPartyAskPull") *
+  // they are to the chair who asked; a group's ask is weighed the same way at
+  // its own strength.
+  if (contest.askedBy) {
+    const kind = askKindOf(contest.askedBy.recordId);
+    reasons[ASK_REASON[kind]] =
+      c(api, ASK_PULL[kind]) *
       (one + closenessBetween(api.state, person.id, contest.askedBy.chairId));
+  }
   // What the household said when the person said they would run again after
   // a loss (the talk at home, docs/lanes/agreements/1-3.md): a relative
   // behind them pulls toward running, one who doubts it pulls away, each the
@@ -414,7 +424,7 @@ function recordGapOf(
 ): number {
   const zero = api.parameter("zero");
   if (!contest.incumbentId || contest.incumbentId === person.id) return zero;
-  const votes = votesCast(api.state as CoreState, contest.incumbentId);
+  const votes = incumbentVotes(api, contest.incumbentId);
   if (!votes.length) return zero;
   const lean = leanOf(api, person.id, counted ? person : undefined);
   return Math.min(
@@ -424,12 +434,51 @@ function recordGapOf(
         sum +
         Math.max(
           zero,
-          -viewOn(api, person.id, vote.stance.question, lean) *
-            Math.sign(vote.stance.position),
+          -viewOn(api, person.id, vote.question, lean) * vote.sign,
         ),
       zero,
     ) / votes.length,
   );
+}
+
+/**
+ * An incumbent's votes as the gap reads them (the question and the side), read
+ * once for the day and kept while their count on the record stays the same: every
+ * resident weighing the seat reads the same votes, and a vote's stance never
+ * changes once it is cast.
+ */
+const incumbentVoteReads = new WeakMap<
+  object,
+  Map<
+    string,
+    {
+      date: string;
+      count: number;
+      votes: readonly { question: string; sign: number }[];
+    }
+  >
+>();
+registerDerivedCache(incumbentVoteReads);
+
+function incumbentVotes(
+  api: CoreAPI,
+  incumbentId: string,
+): readonly { question: string; sign: number }[] {
+  const count = voteCountOf(api, incumbentId);
+  let held = incumbentVoteReads.get(api.state);
+  if (!held) {
+    held = new Map();
+    incumbentVoteReads.set(api.state, held);
+  }
+  const kept = held.get(incumbentId);
+  if (kept && kept.date === api.state.date && kept.count === count)
+    return kept.votes;
+  const votes = votesCast(api.state as CoreState, incumbentId).map((vote) => ({
+    question: vote.stance.question,
+    sign: Math.sign(vote.stance.position),
+  }));
+  held.set(incumbentId, { date: api.state.date, count, votes });
+  return votes;
 }
 
 /**
@@ -1469,6 +1518,7 @@ export function fileRunners(
     if (!decisionOf(api, contest.id, person.id))
       decideAsked(api, contest, person, chairId, recordId);
   askForCandidates(api, contest);
+  askForGroupCandidates(api, contest);
   askForSuccessor(api, contest);
 }
 
@@ -1614,6 +1664,35 @@ export function weighAnnouncing(api: CoreAPI, contest: ContestRow): void {
 export const PARTY_ASKED_EVENT = "party-asked";
 /** An outgoing holder asked a resident to succeed them in a seat no one filed for. */
 export const SUCCESSOR_ASKED_EVENT = "successor-asked";
+/**
+ * A residents' group whose way the seat's holder voted against asked one of
+ * its members to run (story pattern A09, "Someone put your name in").
+ */
+export const GROUP_ASKED_EVENT = "group-asked";
+/** The asks to run a person weighs or answers, by who asked. */
+type AskKind =
+  | typeof PARTY_ASKED_EVENT
+  | typeof GROUP_ASKED_EVENT
+  | typeof SUCCESSOR_ASKED_EVENT;
+/** The reason an ask is weighed as, by its kind, so a decision says who asked. */
+const ASK_REASON: Readonly<Record<AskKind, string>> = {
+  [PARTY_ASKED_EVENT]: "partyAsked",
+  [GROUP_ASKED_EVENT]: "groupAsked",
+  [SUCCESSOR_ASKED_EVENT]: "successorAsked",
+};
+/** The pull of an ask, by its kind; a holder's ask is weighed as a party's is. */
+const ASK_PULL: Readonly<Record<AskKind, string>> = {
+  [PARTY_ASKED_EVENT]: "candidacyPartyAskPull",
+  [GROUP_ASKED_EVENT]: "candidacyGroupAskPull",
+  [SUCCESSOR_ASKED_EVENT]: "candidacyPartyAskPull",
+};
+/** An ask's kind from its record id, which opens with it. */
+const askKindOf = (recordId: string): AskKind =>
+  recordId.startsWith(`${GROUP_ASKED_EVENT}:`)
+    ? GROUP_ASKED_EVENT
+    : recordId.startsWith(`${SUCCESSOR_ASKED_EVENT}:`)
+      ? SUCCESSOR_ASKED_EVENT
+      : PARTY_ASKED_EVENT;
 /** The replies in an ask's scene that mean yes. */
 const AGREEING_MOVES: ReadonlySet<string> = new Set(["agree", "relent"]);
 /** The replies in an ask's scene that mean no, or not now. */
@@ -1764,7 +1843,36 @@ function askForSuccessor(api: CoreAPI, contest: ContestRow): void {
     .moduleState(CANDIDACY_MODULE_ID)
     .table("weighed")
     .get(contest.id) as unknown as WeighedContest | undefined;
-  const prospects = (weighedRow?.askedIds ?? [])
+  // The player never weighs a seat in the day's weighing, so the holder
+  // reaches them only by knowing them (an ask is the holder's own); their
+  // pull is the same reasons the weighing would give them, read, not decided.
+  const playerId = (api.state as CoreState).playerId as PersonId | undefined;
+  const player = playerId ? api.state.people.get(playerId) : undefined;
+  const reachesPlayer =
+    !!player &&
+    (player.knownIds.has(holderId) ||
+      api.state.relationships.has(
+        player.id < holderId
+          ? `${player.id}:${holderId}`
+          : `${holderId}:${player.id}`,
+      ));
+  const openSeat: OpenContest = {
+    contestId: contest.id,
+    officeName: contest.title,
+    filingDeadline: rules.deadline ?? contest.filingDeadline,
+    seatId: contest.seatId,
+    sourceIds: [contest.id, stood.id],
+  };
+  const pullOf = (person: PersonState) =>
+    Object.values(
+      isExplicitlyControlledPersonV1(api.state, person.id)
+        ? candidacyReasons(api, person, openSeat)
+        : (decisionOf(api, contest.id, person.id)?.reasons ?? {}),
+    ).reduce((x, y) => x + y, 0);
+  const prospects = [
+    ...(weighedRow?.askedIds ?? []),
+    ...(reachesPlayer && player ? [player.id] : []),
+  ]
     .map((id) => api.state.people.get(id))
     .filter(
       (person): person is PersonState =>
@@ -1773,15 +1881,10 @@ function askForSuccessor(api: CoreAPI, contest: ContestRow): void {
         person.placeId === town.townPlaceId &&
         !asked.has(person.id) &&
         !committed.has(person.id) &&
-        !isExplicitlyControlledPersonV1(api.state, person.id) &&
+        !decisionOf(api, contest.id, person.id)?.run &&
         ageOnDate(person.birthDate, date) >= rules.minimumAge,
     )
-    .map((person) => ({
-      person,
-      pull: Object.values(
-        decisionOf(api, contest.id, person.id)?.reasons ?? {},
-      ).reduce((x, y) => x + y, 0),
-    }))
+    .map((person) => ({ person, pull: pullOf(person) }))
     .sort((x, y) => y.pull - x.pull || x.person.id.localeCompare(y.person.id))
     .filter(
       ({ person }) =>
@@ -1813,6 +1916,9 @@ function askForSuccessor(api: CoreAPI, contest: ContestRow): void {
         filingDeadline: rules.deadline ?? contest.filingDeadline,
       },
     });
+    // The player answers in the scene the ask stages, and the holder waits on
+    // that answer (`answerAsk`).
+    if (isExplicitlyControlledPersonV1(api.state, person.id)) break;
     const decision = decideToRun(
       api,
       person.id,
@@ -1944,6 +2050,8 @@ function decideAsked(
   person: PersonState,
   chairId: PersonId,
   recordId: string,
+  /** A party's ask is for its label; a group's runs under the seat's own rule. */
+  partisan = true,
 ): boolean {
   const rules = filingRulesFor(api, contest, "party");
   const incumbent = (
@@ -1978,9 +2086,231 @@ function decideAsked(
     true,
   );
   if (!decision?.run) return false;
-  const filing = fileFor(api, person, contest, true);
+  const filing = fileFor(api, person, contest, partisan);
   table(api).put({ ...decision, filing } as unknown as { id: string });
   return filing.status !== "refused";
+}
+
+/**
+ * The residents' groups that would ask someone to run for a seat, each with
+ * its speaker and the members it would ask in turn (story pattern A09,
+ * "Someone put your name in"; recruitment by activists and organizations,
+ * Lawless and Fox 2010, ch. 5). A group asks when the seat's holder voted
+ * against its way on its own question (the holder's recorded votes, the same
+ * read the record gap uses) and none of its members has filed for the seat.
+ * It asks the members it has inroads with, as a party does: those closest to
+ * its speaker first, then those the most people know.
+ */
+export function groupProspects(
+  api: CoreAPI,
+  contest: ContestRow,
+): {
+  readonly group: GroupRow;
+  readonly organizerId: PersonId;
+  readonly question: string;
+  readonly members: readonly PersonState[];
+}[] {
+  if (!api.state.modules.has(INTEREST_GROUPS_MODULE_ID)) return [];
+  const holderId = (
+    servingTermsOnSeat(api, contest.seatId) as unknown as TermRow[]
+  )[0]?.personId as PersonId | null | undefined;
+  if (!holderId) return [];
+  const votes = incumbentVotes(api, holderId);
+  if (!votes.length) return [];
+  const date = api.state.date;
+  const town = api
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("town")
+    .get("town") as unknown as { townPlaceId: string };
+  const filings = api
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("filings")
+    .query("byContest", [contest.id]) as unknown as FilingRow[];
+  const committed = committedOn(api, contest.electionDate, contest.id);
+  const rules = filingRulesFor(api, contest, "party");
+  const asked = askedToday(api);
+  const partisan = Boolean(seatParty(api, contest));
+  const out: {
+    group: GroupRow;
+    organizerId: PersonId;
+    question: string;
+    members: PersonState[];
+  }[] = [];
+  for (const group of groupsHere(api)) {
+    const memberIds = group.memberPersonIds ?? [];
+    const organizerId = group.lobbyistId as PersonId | null;
+    if (!memberIds.length || !organizerId) continue;
+    if (!api.state.people.get(organizerId)?.alive) continue;
+    const crossed = groupStance(group).find((stand) =>
+      votes.some(
+        (vote) =>
+          vote.question === stand.question &&
+          vote.sign === -Math.sign(stand.position),
+      ),
+    );
+    if (!crossed) continue;
+    if (filings.some((row) => memberIds.includes(row.personId))) continue;
+    const members = memberIds
+      .map((id) => api.state.people.get(id as PersonId))
+      .filter(
+        (person): person is PersonState =>
+          !!person?.alive &&
+          person.id !== organizerId &&
+          person.id !== holderId &&
+          person.placeId === town.townPlaceId &&
+          !asked.has(person.id) &&
+          ageOnDate(person.birthDate, date) >= rules.minimumAge &&
+          !committed.has(person.id) &&
+          !decisionOf(api, contest.id, person.id)?.run &&
+          !checkEligibility(
+            api,
+            person.id,
+            contest.id,
+            partisan ? partyOf(api, person.id) : null,
+          ).some((check) => !check.met),
+      )
+      // Only with some inroads on record, as a party asks (owner, Oct 15).
+      .filter(
+        (person) =>
+          person.knownIds.has(organizerId) ||
+          api.state.relationships.has(
+            person.id < organizerId
+              ? `${person.id}:${organizerId}`
+              : `${organizerId}:${person.id}`,
+          ),
+      )
+      .map((person) => ({
+        person,
+        closeness: closenessBetween(api.state, person.id, organizerId),
+      }))
+      .sort(
+        (a, b) =>
+          b.closeness - a.closeness ||
+          b.person.knownIds.size - a.person.knownIds.size ||
+          a.person.id.localeCompare(b.person.id),
+      )
+      .slice(0, c(api, "candidacyPartyAskTries"))
+      .map(({ person }) => person);
+    if (members.length)
+      out.push({ group, organizerId, question: crossed.question, members });
+  }
+  return out;
+}
+
+/**
+ * Who put the member's name forward: the fellow member they are closest to,
+ * by their tie (pattern A09's "close tie"), or none where no tie reaches one.
+ */
+function nominatorOf(
+  api: CoreAPI,
+  group: GroupRow,
+  personId: PersonId,
+  organizerId: PersonId,
+): PersonId | undefined {
+  let best: { id: PersonId; closeness: number } | undefined;
+  for (const id of group.memberPersonIds ?? []) {
+    if (id === personId || id === organizerId) continue;
+    if (!api.state.people.get(id as PersonId)?.alive) continue;
+    const closeness = closenessBetween(api.state, personId, id as PersonId);
+    if (closeness <= api.parameter("zero")) continue;
+    if (
+      !best ||
+      closeness > best.closeness ||
+      (closeness === best.closeness && id < best.id)
+    )
+      best = { id: id as PersonId, closeness };
+  }
+  return best?.id;
+}
+
+/** One group's ask to one member, kept as the record the member and its speaker both hold. */
+function writeGroupAsk(
+  api: CoreAPI,
+  contest: ContestRow,
+  group: GroupRow,
+  organizerId: PersonId,
+  question: string,
+  person: PersonState,
+  recordId: string,
+): void {
+  const town = api
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("town")
+    .get("town") as unknown as { townPlaceId: string };
+  const rules = filingRulesFor(api, contest, "party");
+  const date = api.state.date;
+  const holderId = (
+    servingTermsOnSeat(api, contest.seatId) as unknown as TermRow[]
+  )[0]?.personId as PersonId | undefined;
+  const nominatedById = nominatorOf(api, group, person.id, organizerId);
+  askedToday(api).add(person.id);
+  api.emit({
+    id: recordId,
+    date,
+    kind: GROUP_ASKED_EVENT,
+    personIds: [
+      person.id,
+      organizerId,
+      ...(nominatedById ? [nominatedById] : []),
+    ],
+    placeId: town.townPlaceId,
+    source: {
+      tag: "SOURCED",
+      citation: `A residents' group asks a member to run for ${contest.title} against a holder who voted against it`,
+      asOf: date,
+    },
+    facts: {
+      askedId: person.id,
+      organizerId,
+      groupId: group.id,
+      question,
+      contestId: contest.id,
+      office: contest.title,
+      filingDeadline: rules.deadline ?? contest.filingDeadline,
+      ...(holderId ? { holderId } : {}),
+      ...(nominatedById ? { nominatedById } : {}),
+    },
+  });
+}
+
+/**
+ * Each residents' group that would ask asks its members in turn, after the
+ * day's weighing: a member weighs the ask among their reasons, and the first
+ * who decides to run files. The player answers in the scene the ask stages,
+ * and the group waits on that answer (`answerAsk`).
+ */
+function askForGroupCandidates(
+  api: CoreAPI,
+  contest: ContestRow,
+  /** Only this group asks: its next member, after the player's answer. */
+  onlyGroupId?: string,
+): void {
+  const partisan = Boolean(seatParty(api, contest));
+  for (const { group, organizerId, question, members } of groupProspects(
+    api,
+    contest,
+  )) {
+    if (onlyGroupId && group.id !== onlyGroupId) continue;
+    for (const person of members) {
+      const recordId = `${GROUP_ASKED_EVENT}:${contest.id}:${group.id}:${person.id}`;
+      // One ask a day: a member of two groups the holder crossed is asked by
+      // the first, as a party asks one member a day.
+      if (api.state.eventIds.has(recordId) || askedToday(api).has(person.id))
+        continue;
+      writeGroupAsk(
+        api,
+        contest,
+        group,
+        organizerId,
+        question,
+        person,
+        recordId,
+      );
+      if (isExplicitlyControlledPersonV1(api.state, person.id)) break;
+      if (decideAsked(api, contest, person, organizerId, recordId, partisan))
+        break;
+    }
+  }
 }
 
 function askForCandidates(
@@ -1996,7 +2326,7 @@ function askForCandidates(
       if (api.state.eventIds.has(recordId)) continue;
       writeAsk(api, contest, party, chairId, person, recordId);
       // The player answers in the scene the ask stages, and the party waits
-      // on that answer: a yes is the decision to run (`answerPartyAsk`), a no
+      // on that answer: a yes is the decision to run (`answerAsk`), a no
       // or a not-now sends the party on to its next member.
       if (isExplicitlyControlledPersonV1(api.state, person.id)) break;
       if (decideAsked(api, contest, person, chairId, recordId)) break;
@@ -2104,13 +2434,22 @@ function askNextAfterRefusal(
   if (!contest) return;
   const rules = filingRulesFor(api, contest, "party");
   if (api.state.date > (rules.deadline ?? contest.filingDeadline)) return;
-  askForCandidates(api, contest, String(ask.facts?.partyId ?? ""));
+  if (ask.kind === GROUP_ASKED_EVENT)
+    askForGroupCandidates(api, contest, String(ask.facts?.groupId ?? ""));
+  else if (ask.kind === SUCCESSOR_ASKED_EVENT) askForSuccessor(api, contest);
+  else askForCandidates(api, contest, String(ask.facts?.partyId ?? ""));
 }
 
-function answerPartyAsk(api: CoreAPI, event: Readonly<CoreEventInput>): void {
+function answerAsk(api: CoreAPI, event: Readonly<CoreEventInput>): void {
   const facts = event.facts ?? {};
   const ask = api.state.durableLog.get(String(facts.causeId ?? ""));
-  if (ask?.kind !== PARTY_ASKED_EVENT) return;
+  if (
+    ask?.kind !== PARTY_ASKED_EVENT &&
+    ask?.kind !== GROUP_ASKED_EVENT &&
+    ask?.kind !== SUCCESSOR_ASKED_EVENT
+  )
+    return;
+  const kind = ask.kind as AskKind;
   if (REFUSING_MOVES.has(String(facts.move))) {
     askNextAfterRefusal(api, ask);
     return;
@@ -2132,13 +2471,18 @@ function answerPartyAsk(api: CoreAPI, event: Readonly<CoreEventInput>): void {
     contestId: contest.id,
     date: api.state.date,
     run: true,
-    reasons: { partyAsked: c(api, "candidacyPartyAskPull") },
+    reasons: { [ASK_REASON[kind]]: c(api, ASK_PULL[kind]) },
     scores: [],
     sourceIds: [contest.id, ask.id, event.id],
   };
   table(api).put({
     ...row,
-    filing: fileFor(api, person, contest, true),
+    filing: fileFor(
+      api,
+      person,
+      contest,
+      kind === PARTY_ASKED_EVENT || Boolean(seatParty(api, contest)),
+    ),
   } as unknown as { id: string });
 }
 
@@ -2376,7 +2720,7 @@ export const candidacyModule: CoreModule = {
       endRunsOfTheDead(api, event);
       return;
     }
-    answerPartyAsk(api, event);
+    answerAsk(api, event);
     noteHouseholdBacking(api, event);
   },
   reasonProviders: {

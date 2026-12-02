@@ -93,19 +93,17 @@ try {
   );
   if (shot) {
     await page.screenshot({ path: `${shot}-night.png` });
-    await page.locator("#news-surface").click();
-    await page.locator("#news-reader").waitFor();
+    await page.locator("#news-surface-open").click();
+    await page.locator(".news-board .news-story.lead").waitFor();
     const visibleRates = (
-      await page
-        .locator("#news-reader .prose, #news-reader .speech")
-        .allInnerTexts()
+      await page.locator(".news-page .news-text p").allInnerTexts()
     ).filter((text) => /unemployment/i.test(text) && /\d/.test(text));
-    assert.ok(visibleRates.length > 0, "the first-night reader shows a rate");
+    assert.ok(visibleRates.length > 0, "the first-night story shows a rate");
     assert.deepEqual(
       visibleRates.filter((text) => !scoped(text)),
       [],
     );
-    console.log("Visible first-night reader rates:", visibleRates);
+    console.log("Visible first-night story rates:", visibleRates);
     await page.screenshot({ path: `${shot}-news.png` });
   }
   console.log("PASS every unemployment rate names its place");

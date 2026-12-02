@@ -187,10 +187,17 @@ export function renderGroundedEnglish(
           SLOT,
           (slot, key: string, at: number, whole: string) => {
             const fact = packet.facts[key]!;
-            return fact.bare !== undefined &&
+            const said =
+              fact.bare !== undefined &&
               /[,'\u2019]/.test(whole.charAt(at + slot.length))
-              ? fact.bare
-              : fact.text;
+                ? fact.bare
+                : fact.text;
+            // The line's own "the" before a slot whose words already open on
+            // one is said once ("about the {{seat}} race" with "the Bradford
+            // Township Board of Supervisors"; Story Campaign, Dec 2).
+            return /\bthe\s$/i.test(whole.slice(Math.max(0, at - 4), at))
+              ? said.replace(/^the\s+/i, "")
+              : said;
           },
         )
   ).replace(/,+(?=[.!?;:,)"\u201d])/g, "");
