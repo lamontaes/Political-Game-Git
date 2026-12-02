@@ -91559,10 +91559,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-open.office-is-on-the-screen-now-and-each-place-reports-as-its-ballots-are-counted",
+      "key": "scene-talk.narrate-returns-open.the-race-for-office-is-on-the-screen-now-and-each-place-reports-as-its-ballots-a",
       "move": "narrate-returns-open",
       "kind": "spoken",
-      "text": "{office} is on the screen now, and each place reports as its ballots are counted.",
+      "text": "The race for {office} is on the screen now, and each place reports as its ballots are counted.",
       "uses": [
         {
           "subject": "scene",
@@ -91820,10 +91820,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-call.that-s-the-last-place-winner-wins-office",
+      "key": "scene-talk.narrate-returns-call.that-s-the-last-place-winner-wins-the-race-for-office",
       "move": "narrate-returns-call",
       "kind": "spoken",
-      "text": "That's the last place. {winner} wins {office}.",
+      "text": "That's the last place. {winner} wins the race for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -91849,10 +91849,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-call.office-is-decided-winner-wins-it-with-cast-ballots-in-the-count",
+      "key": "scene-talk.narrate-returns-call.the-race-for-office-is-decided-winner-wins-it-with-cast-ballots-in-the-count",
       "move": "narrate-returns-call",
       "kind": "spoken",
-      "text": "{office} is decided: {winner} wins it, with {cast} ballots in the count.",
+      "text": "The race for {office} is decided: {winner} wins it, with {cast} ballots in the count.",
       "uses": [
         {
           "subject": "scene",
@@ -91907,10 +91907,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-call.winner-wins-office-nothing-left-to-report-can-change-that",
+      "key": "scene-talk.narrate-returns-call.winner-wins-the-race-for-office-nothing-left-to-report-can-change-that",
       "move": "narrate-returns-call",
       "kind": "spoken",
-      "text": "{winner} wins {office}. Nothing left to report can change that.",
+      "text": "{winner} wins the race for {office}. Nothing left to report can change that.",
       "uses": [
         {
           "subject": "scene",
@@ -91965,10 +91965,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-unopposed.winner-wins-office-with-no-one-else-on-the-ballot",
+      "key": "scene-talk.narrate-returns-unopposed.winner-wins-the-race-for-office-with-no-one-else-on-the-ballot",
       "move": "narrate-returns-unopposed",
       "kind": "spoken",
-      "text": "{winner} wins {office} with no one else on the ballot.",
+      "text": "{winner} wins the race for {office} with no one else on the ballot.",
       "uses": [
         {
           "subject": "scene",
