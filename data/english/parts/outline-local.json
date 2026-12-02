@@ -4972,10 +4972,10 @@
       "elements": ["state-of-the-city-situation"]
     },
     {
-      "key": "outline-local.today.start-with-where-things-stand",
+      "key": "outline-local.today.start-with-how-i-see-it",
       "move": "today",
       "kind": "spoken",
-      "text": "Start with where things stand. {today}",
+      "text": "Start with how I see it. {today}",
       "uses": [
         {
           "subject": "town-address",
@@ -5000,10 +5000,10 @@
       "elements": ["state-of-the-city-situation"]
     },
     {
-      "key": "outline-local.today.here-s-the-situation-plain",
+      "key": "outline-local.today.here-s-how-it-looks-to-me",
       "move": "today",
       "kind": "spoken",
-      "text": "Here's the situation, plain: {today-clause}",
+      "text": "Here's how it looks to me: {today-clause}",
       "uses": [
         {
           "subject": "town-address",
@@ -5053,10 +5053,10 @@
       "elements": ["state-of-the-city-situation"]
     },
     {
-      "key": "outline-local.today.look-at-in-and-what-you-find-is-this",
+      "key": "outline-local.today.look-at-in-and-here-is-what-i-see",
       "move": "today",
       "kind": "spoken",
-      "text": "Look at {theme-name} in {realm-name}, and what you find is this: {today-clause}",
+      "text": "Look at {theme-name} in {realm-name}, and here is what I see: {today-clause}",
       "uses": [
         {
           "subject": "town-address",
@@ -5081,10 +5081,10 @@
       "elements": ["state-of-the-city-situation"]
     },
     {
-      "key": "outline-local.today.you-live-with-this-already-so-i-ll-say-it-straight",
+      "key": "outline-local.today.you-live-with-this-already-so-i-ll-say-how-i-see-it",
       "move": "today",
       "kind": "spoken",
-      "text": "You live with this already, so I'll say it straight: {today-clause}",
+      "text": "You live with this already, so I'll say how I see it: {today-clause}",
       "uses": [
         {
           "subject": "town-address",
