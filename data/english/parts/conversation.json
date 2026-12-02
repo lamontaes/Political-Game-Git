@@ -37234,7 +37234,7 @@
       "key": "conversation.interview-question-answer-plain.push-i-ve-thought-hard-about-and-i-m-for-it",
       "move": "interview-question-answer-plain",
       "kind": "spoken",
-      "text": "I've weighed {about}, and I come down on the side of the people it would help.",
+      "text": "I weighed {about}. I side with the people it helps.",
       "uses": [
         {
           "move": "interview-question-answer-plain",
@@ -37306,7 +37306,7 @@
       "key": "conversation.interview-question-answer-plain.push-no-i-m-against-and-i-ll-say-why",
       "move": "interview-question-answer-plain",
       "kind": "spoken",
-      "text": "I'm against {about}. I don't think it would do what it promises.",
+      "text": "I'm against {about}. It won't deliver what it promises.",
       "uses": [
         {
           "move": "interview-question-answer-plain",
@@ -37378,7 +37378,7 @@
       "key": "conversation.interview-question-answer-plain.push-i-oppose-because-the-cost-is-too-high",
       "move": "interview-question-answer-plain",
       "kind": "spoken",
-      "text": "No on {about}. I'd rather say so than promise what I can't deliver.",
+      "text": "No on {about}. I won't promise what I can't deliver.",
       "uses": [
         {
           "move": "interview-question-answer-plain",
@@ -37570,7 +37570,7 @@
       "key": "conversation.interview-question-answer-further.push-i-said-no-on-when-it-counted-that-s-my-record",
       "move": "interview-question-answer-further",
       "kind": "spoken",
-      "text": "I said no on {about} when it counted. It's my record.",
+      "text": "I said no on {about} when it counted.",
       "uses": [
         {
           "move": "interview-question-answer-further",
