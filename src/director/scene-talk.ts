@@ -28,6 +28,7 @@ import { traitLean } from "../core2/choice";
 import { decisionKinds } from "../core2/trait-decision-table";
 import { P } from "../core2/parameters";
 import { stableHash } from "../core2/kernel/ids";
+import { seatAgain } from "../english/journal-words";
 import type { CoreState, PersonId } from "../core2/types";
 import arcsFile from "./data/purpose-arcs.json" with { type: "json" };
 import { variantArc, variantFamilies } from "./arc-variant";
@@ -3640,7 +3641,7 @@ export function composeSceneTalk(
 /** The short form of a slot once a scene has said it in full (data/english/said-as.json `slotAgain`). */
 const SLOT_AGAIN_ROW = (
   SAID_AS_DATA as unknown as {
-    slotAgain: Record<string, string | readonly string[]>;
+    slotAgain: Record<string, unknown>;
   }
 ).slotAgain;
 const SLOT_AGAIN = Object.fromEntries(
@@ -3649,13 +3650,25 @@ const SLOT_AGAIN = Object.fromEntries(
     return slot !== "about" && typeof short === "string";
   }),
 );
+/** A slot's short form that keeps the slot's own words ("{same}": a place keeps its name). */
+const SAME = "{same}";
+/** The phrases a slot said again drops, or says otherwise, where they end a sentence. */
+const TAILS = (SLOT_AGAIN_ROW.tails ?? {}) as Readonly<
+  Record<
+    string,
+    readonly { readonly after: readonly string[]; readonly say: string }[]
+  >
+>;
+const OFFICE_SLOTS: ReadonlySet<string> = new Set(["office", "seat"]);
 /** The nouns a slot names something longer with ("the {office} debate"): the slot keeps its full words before them. */
 const NOUNS_AFTER = (SLOT_AGAIN_ROW.nounsAfter ?? []) as readonly string[];
+/** The words a slot is said as a title after ("as {office}"): the slot keeps its full words after them. */
+const WORDS_BEFORE = (SLOT_AGAIN_ROW.wordsBefore ?? []) as readonly string[];
 
 /**
  * Whether a piece says a slot that is said short here as part of a longer
- * name: an article right before it ("the {office} debate") or a word right
- * after it ("{office} race").
+ * name: an article right before it ("the {office} debate"), a word right
+ * after it ("{office} race"), or a title's word before it ("as {office}").
  */
 export function saysAttributively(
   template: string | undefined,
@@ -3665,9 +3678,9 @@ export function saysAttributively(
   if (!template) return false;
   return Object.keys(SLOT_AGAIN).some(
     (slot) =>
-      known[slot] !== full[slot] &&
+      known[slot]?.text !== full[slot]?.text &&
       new RegExp(
-        `\\b(?:[Tt]he|[Aa]n?)\\s+\\{${slot}\\}|\\{${slot}\\}\\s+(?:${NOUNS_AFTER.join("|")})\\b`,
+        `\\b(?:[Tt]he|[Aa]n?|${WORDS_BEFORE.join("|")})\\s+\\{${slot}\\}|\\{${slot}\\}\\s+(?:${NOUNS_AFTER.join("|")})\\b`,
       ).test(template),
   );
 }
@@ -3706,15 +3719,25 @@ export function shortAfterSaid(
     // A person's short form is their surname: the last word of their name,
     // without the appositive that says what they are.
     const name = fact.bare ?? fact.text.split(",").at(zero)!.trim();
-    const short = again.replace("{surname}", name.split(/\s+/).at(-one)!);
-    if (fact.text === short) continue;
+    const short =
+      again === SAME
+        ? fact.text
+        : OFFICE_SLOTS.has(slot)
+          ? (seatAgain(fact.text) ?? again)
+          : again.replace("{surname}", name.split(/\s+/).at(-one)!);
+    const tails = TAILS[slot];
+    if (fact.text === short && !tails) continue;
     const said = (text: string) =>
       text.includes(fact.text) || (!!fact.bare && text.includes(fact.bare));
     if (!texts.some(said)) continue;
     out ??= { ...facts };
     const { bare, ...rest } = fact;
+    out[slot] = {
+      ...(short === fact.text ? fact : rest),
+      text: short,
+      ...(tails ? { tails } : {}),
+    };
     void bare;
-    out[slot] = { ...rest, text: short };
   }
   return out ?? facts;
 }
