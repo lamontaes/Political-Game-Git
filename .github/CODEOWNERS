@@ -138,6 +138,8 @@
 /tests/src/core2/modules/parties.ts @lamontaes
 /src/core2/modules/interest-groups.ts @lamontaes
 /tests/src/core2/modules/interest-groups.ts @lamontaes
+/src/core2/modules/interest-group-rows.ts @lamontaes
+/tests/src/core2/modules/interest-group-rows.ts @lamontaes
 /src/core2/ballot-order.ts @lamontaes
 /tests/src/core2/ballot-order.ts @lamontaes
 /src/core2/party-sides.ts @lamontaes
@@ -186,6 +188,8 @@
 /tests/src/core2/modules/candidacy-constants.ts @lamontaes
 /tests/src/core2/at-large-choices.test.ts @lamontaes
 /tests/src/core2/at-large-race.test.ts @lamontaes
+/tests/src/core2/at-large-standing.test.ts @lamontaes
+/tests/src/core2/announce-way.test.ts @lamontaes
 /tests/src/core2/multi-member-district.test.ts @lamontaes
 /tests/src/core2/ballot-dead-candidate.test.ts @lamontaes
 /tests/src/core2/ballot-measures.test.ts @lamontaes
@@ -231,6 +235,7 @@
 /tests/src/core2/folded-causes-window.test.ts @lamontaes
 /tests/src/core2/free-block.test.ts @lamontaes
 /tests/src/core2/governor-running-mates.test.ts @lamontaes
+/tests/src/core2/group-ask.test.ts @lamontaes
 /tests/src/core2/group-endorsement-stance.test.ts @lamontaes
 /tests/src/core2/group-quarters-electorate.test.ts @lamontaes
 /tests/src/core2/head-pay-market.test.ts @lamontaes
@@ -1202,6 +1207,7 @@
 /tests/src/core2/moves-state-records.test.ts @lamontaes
 /tests/src/core2/moves-web.test.ts @lamontaes
 /tests/src/core2/moves.test.ts @lamontaes
+/tests/src/core2/news-history-kind-index.test.ts @lamontaes
 /tests/src/core2/news-telling.test.ts @lamontaes
 /tests/src/core2/news.test.ts @lamontaes
 /tests/src/core2/other-state-income-tax-pull.test.ts @lamontaes
