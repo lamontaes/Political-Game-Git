@@ -610,7 +610,13 @@ export async function playLife(
     for (let stops = 0; stops < MOST_STOPS; stops += 1) {
       if (body.pollingPlace || body.candidateMorning) {
         await ask("POST", "/api/polling-place/leave").catch(() => null);
-        body = (await ask("POST", "/api/advance?mode=day"))!;
+        // A refusal here (a choice left open) ends this stop loop; the
+        // road's next jump names it and ends the life, saved.
+        const next = await ask("POST", "/api/advance?mode=day").catch(
+          () => null,
+        );
+        if (!next) break;
+        body = next;
         continue;
       }
       const packet = body.packet as Json | undefined;
@@ -633,10 +639,12 @@ export async function playLife(
             `/api/meeting/adjourn?${new URLSearchParams({ meetingId: String(meeting.id) })}`,
           ).catch(() => null);
       }
-      body = (await ask(
+      const resumed = await ask(
         "POST",
         `/api/resume?${new URLSearchParams({ kind: "stop", pauseId: String(packet.pauseId ?? "") })}`,
-      ))!;
+      ).catch(() => null);
+      if (!resumed) break;
+      body = resumed;
     }
   };
   /** A stop still holding the clock that the road cannot play (a desk, a floor vote), by its reason. */
@@ -647,7 +655,9 @@ export async function playLife(
       ?.reasonKey as string | undefined;
   };
   for (let day = 0; day < days; day += 1) {
-    await drive((await ask("POST", "/api/advance?mode=day"))!);
+    const next = await ask("POST", "/api/advance?mode=day").catch(() => null);
+    if (!next) break;
+    await drive(next);
     await toasts();
     await talkAround();
   }
@@ -871,7 +881,18 @@ export async function playLife(
         if (night.resultMomentId) await playStory(String(night.resultMomentId));
         break;
       }
-      await drive((await ask("POST", "/api/advance?mode=day"))!);
+      // A scene staged for the morning (a rival's word on election day) is
+      // played before the day goes on, as before every jump.
+      const open = world.player?.packet as Json | undefined;
+      if (open?.kind === "stop") await drive({ packet: open });
+      const next = await ask("POST", "/api/advance?mode=day").catch(
+        (error: unknown) => {
+          reach(`stuck: ${String(error).slice(0, ERROR_WORDS)}`);
+          return null;
+        },
+      );
+      if (!next) break;
+      await drive(next);
     }
     return out;
   };
