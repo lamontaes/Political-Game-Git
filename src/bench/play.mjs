@@ -5471,14 +5471,21 @@ const sheets = {
     // One law's page: what is in force at each level and since when, the statute, the
     // measure that enacted it, what is coming, what changed, what it did and how members voted.
     const lawPage = async (law) => {
-      const inForce = law.levels
-        .filter((l) => l.row)
-        .flatMap((l) => [
+      // Levels that began the same day say it once, after the last of them; otherwise each says its own.
+      const held = law.levels.filter((l) => l.row);
+      const oneDay =
+        held.length > 1 &&
+        new Set(held.map((l) => l.row.effectiveDate)).size === 1 &&
+        held[0].row.effectiveDate;
+      const inForce = [
+        ...held.flatMap((l) => [
           row(setBy(l.level), lawText(law, l.row.value, l.row.unit)),
-          ...(l.row.effectiveDate
+          ...(l.row.effectiveDate && !oneDay
             ? [row(labels.since, dateWords(l.row.effectiveDate))]
             : []),
-        ]);
+        ]),
+        ...(oneDay ? [row(labels.since, dateWords(oneDay))] : []),
+      ];
       const statutes = law.levels
         .filter((l) => l.row?.terms?.cite)
         .map((l) => row(labels.statute, l.row.terms.cite));
