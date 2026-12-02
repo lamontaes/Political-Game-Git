@@ -15,6 +15,7 @@ import { describe, expect, it, vi } from "vitest";
 
 const KIND = "paragraph-test";
 const SHORT_KIND = "short-test";
+const REALM_KIND = "short-realm-test";
 const use = (requiresFacts: string[] = []) => [
   { subject: KIND, role: "test", requiresFacts },
 ];
@@ -67,6 +68,14 @@ const PIECES = [
     text: `We owe {nation} a ${move} look at the budget.`,
     uses: [{ subject: SHORT_KIND, role: "test", requiresFacts: ["nation"] }],
   })),
+  ...["first", "again"].map((move) => ({
+    key: `short-realm-test.${move}`,
+    move: `realm-${move}`,
+    text: `Families in {realm-name} want a ${move} look at the budget.`,
+    uses: [
+      { subject: REALM_KIND, role: "test", requiresFacts: ["realm-name"] },
+    ],
+  })),
 ];
 
 vi.mock("../../../data/english/parts/outline.json", async (original) => {
@@ -106,6 +115,20 @@ vi.mock("../../../data/english/outlines.json", async (original) => {
             shapes: [`short-${move}`],
           })),
         },
+        [REALM_KIND]: {
+          surface: "dialogue",
+          budgets: { "realm-name": 1 },
+          shortForms: {
+            "realm-name": {
+              said: "the town",
+              endings: { County: "the county" },
+            },
+          },
+          sections: ["first", "again"].map((move) => ({
+            name: move,
+            shapes: [`realm-${move}`],
+          })),
+        },
       },
       shapes: {
         ...data.default.shapes,
@@ -115,6 +138,8 @@ vi.mock("../../../data/english/outlines.json", async (original) => {
         "short-first": { moves: ["short-first"] },
         "short-again": { moves: ["short-again"] },
         "short-third": { moves: ["short-third"] },
+        "realm-first": { moves: ["realm-first"] },
+        "realm-again": { moves: ["realm-again"] },
       },
     },
   };
@@ -234,6 +259,28 @@ describe("a slot whose budget is spent", () => {
     expect(text.sentences.map((row) => row.text)).toEqual([
       "We owe America a first look at the budget.",
       "We owe the country a again look at the budget.",
+    ]);
+  });
+});
+
+describe("a kind's own short form", () => {
+  const realm = (text: string) =>
+    tell({
+      kind: REALM_KIND,
+      facts: { "realm-name": { text, sourceRecordIds: ["test:realm"] } },
+      momentKey: "realm",
+      worldSeed: "paragraph-test",
+      sourceRecordIds: ["test:text"],
+      knower: "person:paragraph-test" as never,
+    })!.sentences.map((row) => row.text);
+  it("says the kind's short form, or the one its words end on", () => {
+    expect(realm("Millbrook")).toEqual([
+      "Families in Millbrook want a first look at the budget.",
+      "Families in the town want a again look at the budget.",
+    ]);
+    expect(realm("Washington County")).toEqual([
+      "Families in Washington County want a first look at the budget.",
+      "Families in the county want a again look at the budget.",
     ]);
   });
 });

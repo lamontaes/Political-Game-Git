@@ -93,6 +93,20 @@ interface OutlineRow {
   readonly surface: EnglishSurface;
   /** How many sentences of the text may say a fact's slot, by fact (the composer's budgets). */
   readonly budgets?: Readonly<Record<string, number>>;
+  /**
+   * This kind's own short forms for a spent slot, beside the shared ones
+   * (`shortWhenSpent`): what it says, and what it says instead where the
+   * slot's words end on a word (a place named "... County" is "the county").
+   */
+  readonly shortForms?: Readonly<
+    Record<
+      string,
+      {
+        readonly said: string;
+        readonly endings?: Readonly<Record<string, string>>;
+      }
+    >
+  >;
   readonly sections: readonly SectionRow[];
   /**
    * The orders its movable sections may take (the first is the row's own).
@@ -309,8 +323,9 @@ const SHORT_WHEN_SPENT: Readonly<Record<string, string>> = Object.fromEntries(
 /**
  * The facts with each slot whose full words have spent their budget said by
  * its short form instead ("the country" for the nation's name; Story
- * Speeches and the CTO, Dec 2), the records it cites the same. The short
- * form has a budget of its own, counted as its own words.
+ * Speeches and the CTO, Dec 2), the records it cites the same: the kind's
+ * own short form (`shortForms`) first, else the shared one. The short form
+ * has a budget of its own, counted as its own words.
  */
 function shortWhereSpent(
   kind: string,
@@ -318,9 +333,20 @@ function shortWhereSpent(
   spent: ReadonlyMap<string, number>,
 ): TellingFacts {
   let out: Record<string, TellingFacts[string]> | null = null;
-  for (const [slot, short] of Object.entries(SHORT_WHEN_SPENT)) {
+  const own = outlineRow(kind).shortForms ?? {};
+  const slots = new Set([
+    ...Object.keys(SHORT_WHEN_SPENT),
+    ...Object.keys(own),
+  ]);
+  for (const slot of slots) {
     const fact = facts[slot];
-    if (!fact?.text || fact.text === short) continue;
+    if (!fact?.text) continue;
+    const form = own[slot];
+    const ending = Object.entries(form?.endings ?? {}).find(([word]) =>
+      new RegExp(`\\b${word}$`).test(fact.text.trim()),
+    );
+    const short = ending?.[1] ?? form?.said ?? SHORT_WHEN_SPENT[slot];
+    if (!short || fact.text === short) continue;
     if ((spent.get(saidOf(facts, slot)) ?? 0) < budgetOf(kind, slot)) continue;
     out ??= { ...facts };
     out[slot] = { ...fact, text: short };
