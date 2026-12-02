@@ -21,7 +21,7 @@ import { playTownRace } from "../../support/campaign-race-test-kit";
 // sitting, and tells the race once. Drawn places, a seed the builder did not choose; a place whose
 // first year holds no town race is passed over and named.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
-const DRAWS = 8;
+const DRAWS = 24;
 
 it("prints the town's race result in an outlet's first issue after the count", () => {
   setBookkeeping(false);
@@ -107,4 +107,4 @@ it("prints the town's race result in an outlet's first issue after the count", (
     checked,
     `a place with a town race and a printed result in ${DRAWS} draws; passed over: ${passedOver.join("; ")}`,
   ).toBeGreaterThan(0);
-}, 1_200_000);
+}, 2_700_000);
