@@ -2,6 +2,12 @@
 
 The CTO's only writer. When two rulings conflict, the most recent wins unless the older one makes more sense; either way the conflict is flagged here. Per-area digests of the owner's earlier Drive rulings live in `docs/coordination/prior-rulings/`; every session reads its area's digest before asking. Open questions block the release build (stopgap kind `owner-decision`). Rulings stay here so no session asks twice.
 
+## Dec 2, 2026: the Story batches and speed (owner, verbatim; recorded by the CTO)
+
+- **Lines that make no sense:** read samples of the open Story batches and said: "these seem trash" and "it's more like there was one thing like I will let the room say the rest and all that stuff near that one though it just didn't even make any sense." The line he meant: "Maybe you tell one small story about Sam Ortiz, and let the room supply the rest." Every line must be plain speech a person would say out loud and a listener would understand exactly. Figurative or riddle-like lines fail. This is the same rule as his Nov 12, Nov 23 and Nov 24 "what does that mean" grades. It's checked first in every grade.
+- **Speed and full people:** asked again whether big towns keep every resident as a full person, he said "i've answered this multiple times". The standing law stands (Oct 7: "It should only do stuff in their vicinity... simulate stuff when you click it"; Oct 8: "keep the result, not the reasoning"): full detail only in the player's circle, with the rest on its calendar and kept as results.
+- **Merges:** "You have my standing authority for merges." (Dec 1, 7:18 p.m.)
+
 ## Dec 1, 2026: after playing v0.115.2 (owner, verbatim; recorded by the CTO)
 
 His sitting notes, line by line, are in `docs/coordination/wave-dec1/notes/`. The work these rulings start is `docs/coordination/wave-dec1/assignments.md`.
