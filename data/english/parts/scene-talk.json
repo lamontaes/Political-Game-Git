@@ -104186,10 +104186,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.homecoming-really-they-might-not-be-ready-for-all-of-it",
+      "key": "scene-talk.follow-press.homecoming-really-that-may-be-too-much-for-them-to-take-in-all-at-once",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Really? They might not be ready for all of it.",
+      "text": "Really? That may be too much for them to take in all at once.",
       "uses": [
         {
           "subject": "scene",
@@ -105869,10 +105869,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-coming-from-someone-who-saw-them-that-means-a-great-deal",
+      "key": "scene-talk.follow-thank.homecoming-that-means-a-great-deal-to-me-coming-from-you",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Coming from someone who saw them, that means a great deal.",
+      "text": "That means a great deal to me, coming from you.",
       "uses": [
         {
           "subject": "scene",
@@ -106557,10 +106557,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-it-s-something-that-we-reached-this-point-at-all",
+      "key": "scene-talk.follow-thank.homecoming-just-getting-this-far-means-a-lot-to-me",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "It's something that we reached this point at all.",
+      "text": "Just getting this far means a lot to me.",
       "uses": [
         {
           "subject": "scene",
