@@ -91148,6 +91148,4851 @@
       },
       "elements": ["students-and-staff-plead-for-programs-at-the-microphone"],
       "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.state-request.the-count-in-the-race-for-office-is-close-enough-that-you-could-ask-for-a-recoun",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "The count in the race for {office} is close enough that you could ask for a recount. {opponent} is waiting to hear whether you will.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent", "recount-offered", "office"],
+          "onlyWhen": ["lost"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-won-t-put-place-through-a-recount-opponent-won-this-one-and-i-d-rather-say-so",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I won't put {place} through a recount. {opponent} won this one, and I'd rather say so tonight than drag it out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.the-count-in-the-race-for-office-is-close-enough-that-you-could-ask-for-a-recoun",
+          "requiresFacts": ["opponent", "place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-ask.if-i-call-opponent-tonight-can-i-still-ask-for-the-recount",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "If I call {opponent} tonight, can I still ask for the recount?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.the-count-in-the-race-for-office-is-close-enough-that-you-could-ask-for-a-recoun",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.it-s-close-enough-to-ask-so-i-m-asking-i-m-not-calling-opponent-until-the-recoun",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "It's close enough to ask, so I'm asking. I'm not calling {opponent} until the recount is done.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.the-count-in-the-race-for-office-is-close-enough-that-you-could-ask-for-a-recoun",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-say-it-the-way-you-d-want-to-hear-it-opponent-will-remember-how-you-ended-t",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Say it the way you'd want to hear it. {opponent} will remember how you ended this.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-agree.i-won-t-put-place-through-a-recount-opponent-won-this-one-and-i-d-rather-say-so",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-answer.a-call-is-a-courtesy-and-a-recount-is-your-right-but-once-you-say-you-lost-the-r",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A call is a courtesy and a recount is your right, but once you say you lost the race for {office}, nobody will take the second part seriously.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.if-i-call-opponent-tonight-can-i-still-ask-for-the-recount",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-press.that-s-your-right-and-nobody-can-say-otherwise-just-call-opponent-yourself-and-s",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "That's your right, and nobody can say otherwise. Just call {opponent} yourself and say you're asking, so they don't hear it from a reporter first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-refuse.it-s-close-enough-to-ask-so-i-m-asking-i-m-not-calling-opponent-until-the-recoun",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-agree.then-i-won-t-ask-i-ll-call-opponent-and-say-it-plainly",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then I won't ask. I'll call {opponent} and say it plainly.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-answer.a-call-is-a-courtesy-and-a-recount-is-your-right-but-once-you-say-you-lost-the-r",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.then-i-m-asking-first-opponent-can-hear-it-from-me-tomorrow-once-i-know-what-the",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "Then I'm asking first. {opponent} can hear it from me tomorrow, once I know what the recount says.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-answer.a-call-is-a-courtesy-and-a-recount-is-your-right-but-once-you-say-you-lost-the-r",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.state-request.the-poll-you-paid-for-had-this-closer-than-it-came-out-opponent-is-waiting-on-yo",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "The poll you paid for had this closer than it came out. {opponent} is waiting on your call.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent", "poll-wider"],
+          "onlyWhen": ["recount-none", "lost"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-believed-that-poll-and-it-was-wrong-opponent-won-and-i-m-not-going-to-argue-wi",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I believed that poll, and it was wrong. {opponent} won, and I'm not going to argue with the count.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.the-poll-you-paid-for-had-this-closer-than-it-came-out-opponent-is-waiting-on-yo",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.how-did-the-poll-miss-the-race-for-office-by-that-much",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How did the poll miss the race for {office} by that much?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.the-poll-you-paid-for-had-this-closer-than-it-came-out-opponent-is-waiting-on-yo",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-refuse.that-poll-told-my-people-we-could-win-they-re-owed-more-tonight-than-a-phone-cal",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "That poll told my people we could win. They're owed more tonight than a phone call to {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.the-poll-you-paid-for-had-this-closer-than-it-came-out-opponent-is-waiting-on-yo",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-tell-opponent-the-race-was-a-good-one-people-in-place-will-hear-about",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. Tell {opponent} the race was a good one. People in {place} will hear about the call.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-agree.i-believed-that-poll-and-it-was-wrong-opponent-won-and-i-m-not-going-to-argue-wi",
+          "requiresFacts": ["opponent", "place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.it-asked-people-in-place-before-election-day-and-some-hadn-t-decided-yet-the-cou",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It asked people in {place} before election day, and some hadn't decided yet. The count is everyone who showed up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.how-did-the-poll-miss-the-race-for-office-by-that-much",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.they-ll-want-the-truth-more-than-they-want-a-few-more-hours-call-opponent-then-t",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "They'll want the truth more than they want a few more hours. Call {opponent}, then tell them the poll was wrong.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-refuse.that-poll-told-my-people-we-could-win-they-re-owed-more-tonight-than-a-phone-cal",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.then-it-was-never-going-to-tell-me-more-than-the-count-does-get-opponent-on-the",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then it was never going to tell me more than the count does. Get {opponent} on the line.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-answer.it-asked-people-in-place-before-election-day-and-some-hadn-t-decided-yet-the-cou",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-refuse.then-my-people-hear-it-from-me-before-i-call-opponent-they-believed-that-poll-be",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "Then my people hear it from me before I call {opponent}. They believed that poll because I did.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-answer.it-asked-people-in-place-before-election-day-and-some-hadn-t-decided-yet-the-cou",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.it-came-in-closer-than-your-poll-said-and-it-still-isn-t-enough-opponent-is-wait",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "It came in closer than your poll said, and it still isn't enough. {opponent} is waiting for your call.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent", "poll-closer"],
+          "onlyWhen": ["recount-none", "lost"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.closer-than-the-poll-doesn-t-mean-enough-i-ll-call-opponent-while-i-m-still-prou",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Closer than the poll doesn't mean enough. I'll call {opponent} while I'm still proud of how we ran.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.it-came-in-closer-than-your-poll-said-and-it-still-isn-t-enough-opponent-is-wait",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.did-we-pick-up-votes-late-in-place-or-did-the-poll-just-have-it-wrong",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Did we pick up votes late in {place}, or did the poll just have it wrong?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.it-came-in-closer-than-your-poll-said-and-it-still-isn-t-enough-opponent-is-wait",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-refuse.we-came-closer-than-anyone-in-place-said-we-would-i-m-not-hanging-up-on-that-ton",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "We came closer than anyone in {place} said we would. I'm not hanging up on that tonight.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.it-came-in-closer-than-your-poll-said-and-it-still-isn-t-enough-opponent-is-wait",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "proud",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.you-did-come-closer-and-opponent-knows-it-that-s-why-the-call-matters",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "You did come closer, and {opponent} knows it. That's why the call matters.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-agree.closer-than-the-poll-doesn-t-mean-enough-i-ll-call-opponent-while-i-m-still-prou",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The poll was taken in {place} before election day, and the count is closer than it was. Whether it was the last week or people changing their minds, nobody can say.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.did-we-pick-up-votes-late-in-place-or-did-the-poll-just-have-it-wrong",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-plea.you-came-closer-and-that-s-the-reason-to-call-opponent-will-remember-how-you-end",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "You came closer, and that's the reason to call. {opponent} will remember how you ended it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-refuse.we-came-closer-than-anyone-in-place-said-we-would-i-m-not-hanging-up-on-that-ton",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "plea",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-enough-for-me-we-closed-it-and-i-won-t-take-that-back-by-waiting-dial-opp",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's enough for me. We closed it, and I won't take that back by waiting. Dial {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-refuse.if-we-were-still-gaining-in-place-i-want-one-more-night-with-it-before-i-call-an",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "If we were still gaining in {place}, I want one more night with it before I call anyone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.we-re-all-here-and-we-re-all-watching-the-phone-opponent-has-heard-nothing-from",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "We're all here, and we're all watching the phone. {opponent} has heard nothing from you yet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["kin", "opponent"],
+          "onlyWhen": ["lost"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-call-opponent-in-front-of-all-of-you-i-d-rather-you-hear-me-say-it-than-gue",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll call {opponent} in front of all of you. I'd rather you hear me say it than guess.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.we-re-all-here-and-we-re-all-watching-the-phone-opponent-has-heard-nothing-from",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.does-anyone-want-to-be-in-the-room-when-i-call-opponent-or-do-i-make-this-call-a",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Does anyone want to be in the room when I call {opponent}, or do I make this call alone?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.we-re-all-here-and-we-re-all-watching-the-phone-opponent-has-heard-nothing-from",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-refuse.not-with-all-of-you-watching-me-do-it-give-me-a-few-minutes-and-i-ll-call-oppone",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "Not with all of you watching me do it. Give me a few minutes, and I'll call {opponent} when I can say it right.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.we-re-all-here-and-we-re-all-watching-the-phone-opponent-has-heard-nothing-from",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.whatever-you-say-to-opponent-we-re-still-proud-of-you-go-ahead",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Whatever you say to {opponent}, we're still proud of you. Go ahead.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-agree.i-ll-call-opponent-in-front-of-all-of-you-i-d-rather-you-hear-me-say-it-than-gue",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.whoever-you-want-in-the-room-is-in-the-room-the-rest-of-us-will-wait-outside-and",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Whoever you want in the room is in the room. The rest of us will wait outside, and nobody will think less of you for calling {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.does-anyone-want-to-be-in-the-room-when-i-call-opponent-or-do-i-make-this-call-a",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-plea.we-ll-go-then-but-opponent-is-waiting-and-the-longer-it-takes-the-harder-it-gets",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "We'll go, then. But {opponent} is waiting, and the longer it takes the harder it gets to dial.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-refuse.not-with-all-of-you-watching-me-do-it-give-me-a-few-minutes-and-i-ll-call-oppone",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "plea",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.then-stay-i-d-rather-say-it-with-you-here-get-opponent-on-the-line",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then stay. I'd rather say it with you here. Get {opponent} on the line.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-answer.whoever-you-want-in-the-room-is-in-the-room-the-rest-of-us-will-wait-outside-and",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-refuse.then-give-me-the-room-i-ll-call-opponent-when-i-can-say-it-without-anyone-watchi",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "Then give me the room. I'll call {opponent} when I can say it without anyone watching.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-answer.whoever-you-want-in-the-room-is-in-the-room-the-rest-of-us-will-wait-outside-and",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.the-count-is-in-opponent-ran-strongest-in-best-place-and-nobody-expects-the-numb",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "The count is in. {opponent} ran strongest in {best-place}, and nobody expects the numbers to move.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent", "best-place"],
+          "onlyWhen": ["recount-none", "lost"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-wanted-best-place-and-opponent-earned-it-get-opponent-on-the-phone",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I wanted {best-place}, and {opponent} earned it. Get {opponent} on the phone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.the-count-is-in-opponent-ran-strongest-in-best-place-and-nobody-expects-the-numb",
+          "requiresFacts": ["best-place", "opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.was-best-place-the-whole-difference",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Was {best-place} the whole difference?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.the-count-is-in-opponent-ran-strongest-in-best-place-and-nobody-expects-the-numb",
+          "requiresFacts": ["best-place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-refuse.people-in-best-place-told-me-they-were-with-me-i-m-not-calling-anyone-until-i-kn",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "People in {best-place} told me they were with me. I'm not calling anyone until I know why they weren't.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.the-count-is-in-opponent-ran-strongest-in-best-place-and-nobody-expects-the-numb",
+          "requiresFacts": ["best-place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.opponent-ran-strongest-in-best-place-and-you-ran-a-good-race-everywhere-else-say",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "{opponent} ran strongest in {best-place}, and you ran a good race everywhere else. Say that on the phone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-agree.i-wanted-best-place-and-opponent-earned-it-get-opponent-on-the-phone",
+          "requiresFacts": ["opponent", "best-place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "{best-place} is where {opponent} did best, but I can't tell you more than that. The rest of {place} is in the same count.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.was-best-place-the-whole-difference",
+          "requiresFacts": ["best-place", "opponent", "place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-plea.ask-them-tomorrow-tonight-the-call-is-what-people-in-best-place-and-everywhere-e",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "Ask them tomorrow. Tonight the call is what people in {best-place} and everywhere else will remember.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-refuse.people-in-best-place-told-me-they-were-with-me-i-m-not-calling-anyone-until-i-kn",
+          "requiresFacts": ["best-place"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "plea",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.then-it-wasn-t-one-place-it-was-all-of-us-i-ll-call-opponent",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then it wasn't one place. It was all of us. I'll call {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-refuse.if-it-was-best-place-i-want-to-know-why-before-i-say-anything-people-there-told",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "If it was {best-place}, I want to know why before I say anything. People there told me they were with me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
+          "requiresFacts": ["best-place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.the-count-is-close-enough-that-the-state-will-recount-it-on-its-own-opponent-wan",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "The count is close enough that the state will recount it on its own. {opponent} wants to know if you'll call before then.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent", "recount-automatic"],
+          "onlyWhen": ["lost"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-agree.the-state-will-count-again-but-it-s-opponent-s-race-to-lose-now-i-d-rather-say-i",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "The state will count again, but it's {opponent}'s race to lose now. I'd rather say it than make them wait on a machine.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.the-count-is-close-enough-that-the-state-will-recount-it-on-its-own-opponent-wan",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-ask.if-the-state-counts-place-again-anyway-what-am-i-calling-opponent-about",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "If the state counts {place} again anyway, what am I calling {opponent} about?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.the-count-is-close-enough-that-the-state-will-recount-it-on-its-own-opponent-wan",
+          "requiresFacts": ["place", "opponent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.the-state-is-counting-place-again-so-the-race-for-office-isn-t-over-i-won-t-call",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "The state is counting {place} again, so the race for {office} isn't over. I won't call until that's done.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.state-request.the-count-is-close-enough-that-the-state-will-recount-it-on-its-own-opponent-wan",
+          "requiresFacts": ["place", "office"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-a-gracious-thing-to-do-with-the-recount-still-ahead-opponent-will-know-wh",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's a gracious thing to do, with the recount still ahead. {opponent} will know what it cost you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-agree.the-state-will-count-again-but-it-s-opponent-s-race-to-lose-now-i-d-rather-say-i",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-answer.that-s-the-question-a-call-to-opponent-tonight-says-you-accept-the-result-before",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "That's the question. A call to {opponent} tonight says you accept the result before the recount, and you can't take it back later.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.if-the-state-counts-place-again-anyway-what-am-i-calling-opponent-about",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-press.nobody-s-blaming-you-for-waiting-just-tell-opponent-that-s-what-you-re-doing-so",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Nobody's blaming you for waiting. Just tell {opponent} that's what you're doing, so it doesn't look like you're hiding.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-refuse.the-state-is-counting-place-again-so-the-race-for-office-isn-t-over-i-won-t-call",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-agree.then-i-ll-accept-it-i-won-t-have-people-say-i-waited-for-a-number-to-change-dial",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then I'll accept it. I won't have people say I waited for a number to change. Dial {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-answer.that-s-the-question-a-call-to-opponent-tonight-says-you-accept-the-result-before",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.then-i-ll-wait-for-the-recount-if-i-call-opponent-now-i-can-t-take-it-back",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "Then I'll wait for the recount. If I call {opponent} now, I can't take it back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-answer.that-s-the-question-a-call-to-opponent-tonight-says-you-accept-the-result-before",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-agree.then-i-ll-call-opponent-now-and-say-i-m-asking-for-the-recount-they-ll-hear-it-f",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then I'll call {opponent} now and say I'm asking for the recount. They'll hear it from me first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-press.that-s-your-right-and-nobody-can-say-otherwise-just-call-opponent-yourself-and-s",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.the-clerk-can-tell-opponent-i-m-asking-a-call-tonight-sounds-like-the-first-step",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "The clerk can tell {opponent} I'm asking. A call tonight sounds like the first step to giving up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-press.that-s-your-right-and-nobody-can-say-otherwise-just-call-opponent-yourself-and-s",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-plea.a-notice-from-the-clerk-reads-cold-and-tomorrow-is-a-long-time-to-leave-opponent",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "A notice from the clerk reads cold, and tomorrow is a long time to leave {opponent} wondering. One call doesn't take the recount away from you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent"],
+          "after": "scene-talk.reply-refuse.then-i-m-asking-first-opponent-can-hear-it-from-me-tomorrow-once-i-know-what-the"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent"],
+          "after": "scene-talk.reply-refuse.the-clerk-can-tell-opponent-i-m-asking-a-call-tonight-sounds-like-the-first-step"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "plea",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-agree.fine-one-call-to-opponent-and-i-ll-say-i-m-asking-for-the-recount-and-nothing-mo",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fine. One call to {opponent}, and I'll say I'm asking for the recount and nothing more.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-plea.a-notice-from-the-clerk-reads-cold-and-tomorrow-is-a-long-time-to-leave-opponent",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.no-call-tonight-i-ll-call-opponent-when-the-recount-is-done-and-they-can-hold-me",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "No call tonight. I'll call {opponent} when the recount is done, and they can hold me to that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-plea.a-notice-from-the-clerk-reads-cold-and-tomorrow-is-a-long-time-to-leave-opponent",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-agree.then-i-ll-tell-my-people-first-and-call-opponent-right-after-in-the-same-hour",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then I'll tell my people first and call {opponent} right after, in the same hour.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-press.they-ll-want-the-truth-more-than-they-want-a-few-more-hours-call-opponent-then-t",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-refuse.not-before-my-people-hear-it-they-believed-that-poll-because-i-did-and-the-call",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "Not before my people hear it. They believed that poll because I did, and the call to {opponent} comes after they do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-press.they-ll-want-the-truth-more-than-they-want-a-few-more-hours-call-opponent-then-t",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.then-tell-them-now-in-the-room-the-call-to-opponent-is-next-and-it-gets-harder-t",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Then tell them now, in the room. The call to {opponent} is next, and it gets harder the longer that poll stays your last word.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent"],
+          "after": "scene-talk.reply-refuse.then-my-people-hear-it-from-me-before-i-call-opponent-they-believed-that-poll-be"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent"],
+          "after": "scene-talk.reply-refuse.not-before-my-people-hear-it-they-believed-that-poll-because-i-did-and-the-call"
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.fine-i-ll-tell-them-and-then-i-ll-call-opponent",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fine. I'll tell them, and then I'll call {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-press.then-tell-them-now-in-the-room-the-call-to-opponent-is-next-and-it-gets-harder-t",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-refuse.no-i-ll-call-opponent-in-the-morning-once-i-know-what-i-m-telling-my-people",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "No. I'll call {opponent} in the morning, once I know what I'm telling my people.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-press.then-tell-them-now-in-the-room-the-call-to-opponent-is-next-and-it-gets-harder-t",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.then-i-ll-call-we-came-closer-than-anyone-thought-and-i-want-opponent-to-hear-th",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Then I'll call. We came closer than anyone thought, and I want {opponent} to hear that from me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-plea.you-came-closer-and-that-s-the-reason-to-call-opponent-will-remember-how-you-end",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-refuse.i-m-not-ready-to-say-out-loud-that-closer-wasn-t-enough-give-me-until-the-mornin",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "I'm not ready to say out loud that closer wasn't enough. Give me until the morning to call {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-plea.you-came-closer-and-that-s-the-reason-to-call-opponent-will-remember-how-you-end",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-plea.a-call-isn-t-a-speech-opponent-knows-how-close-it-was-and-nobody-will-think-less",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "A call isn't a speech. {opponent} knows how close it was, and nobody will think less of a candidate who got that near.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent"],
+          "after": "scene-talk.reply-refuse.if-we-were-still-gaining-in-place-i-want-one-more-night-with-it-before-i-call-an"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent"],
+          "after": "scene-talk.reply-refuse.i-m-not-ready-to-say-out-loud-that-closer-wasn-t-enough-give-me-until-the-mornin"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "plea",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.alright-i-ll-say-we-got-close-and-that-opponent-earned-it",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Alright. I'll say we got close, and that {opponent} earned it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-plea.a-call-isn-t-a-speech-opponent-knows-how-close-it-was-and-nobody-will-think-less",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-refuse.no-close-doesn-t-feel-like-losing-yet-i-ll-call-opponent-when-it-does",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "No. Close doesn't feel like losing yet. I'll call {opponent} when it does.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-plea.a-call-isn-t-a-speech-opponent-knows-how-close-it-was-and-nobody-will-think-less",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.thank-you-for-the-room-i-ll-call-opponent-as-soon-as-the-door-is-shut",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Thank you for the room. I'll call {opponent} as soon as the door is shut.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-plea.we-ll-go-then-but-opponent-is-waiting-and-the-longer-it-takes-the-harder-it-gets",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-refuse.not-yet-even-alone-i-don-t-trust-my-voice-tonight-and-opponent-deserves-better-t",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "Not yet, even alone. I don't trust my voice tonight, and {opponent} deserves better than that call.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-plea.we-ll-go-then-but-opponent-is-waiting-and-the-longer-it-takes-the-harder-it-gets",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-plea.we-won-t-push-but-opponent-will-hear-something-tonight-from-you-or-from-the-tele",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "We won't push. But {opponent} will hear something tonight, from you or from the television, and we'd rather it was you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent"],
+          "after": "scene-talk.reply-refuse.then-give-me-the-room-i-ll-call-opponent-when-i-can-say-it-without-anyone-watchi"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent"],
+          "after": "scene-talk.reply-refuse.not-yet-even-alone-i-don-t-trust-my-voice-tonight-and-opponent-deserves-better-t"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "plea",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.alright-i-ll-call-opponent-and-i-ll-keep-it-short",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Alright. I'll call {opponent}, and I'll keep it short.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-plea.we-won-t-push-but-opponent-will-hear-something-tonight-from-you-or-from-the-tele",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-refuse.no-if-the-television-gets-there-first-then-it-does-i-ll-call-opponent-in-the-mor",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "No. If the television gets there first, then it does. I'll call {opponent} in the morning.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-plea.we-won-t-push-but-opponent-will-hear-something-tonight-from-you-or-from-the-tele",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.alright-i-ll-call-opponent-tonight-and-tomorrow-i-ll-go-to-best-place-and-ask-th",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Alright. I'll call {opponent} tonight, and tomorrow I'll go to {best-place} and ask them myself.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-plea.ask-them-tomorrow-tonight-the-call-is-what-people-in-best-place-and-everywhere-e",
+          "requiresFacts": ["opponent", "best-place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-refuse.then-best-place-gets-my-first-call-not-opponent-they-earned-an-answer-from-me-be",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "Then {best-place} gets my first call, not {opponent}. They earned an answer from me before anyone else.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-plea.ask-them-tomorrow-tonight-the-call-is-what-people-in-best-place-and-everywhere-e",
+          "requiresFacts": ["opponent", "best-place"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.best-place-will-still-be-there-tomorrow-and-opponent-won-t-wait-that-long-whoeve",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "{best-place} will still be there tomorrow, and {opponent} won't wait that long. Whoever you call first tells people what you thought mattered.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent", "best-place"],
+          "after": "scene-talk.reply-refuse.if-it-was-best-place-i-want-to-know-why-before-i-say-anything-people-there-told"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent", "best-place"],
+          "after": "scene-talk.reply-refuse.then-best-place-gets-my-first-call-not-opponent-they-earned-an-answer-from-me-be"
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.fine-opponent-first-then-best-place",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fine. {opponent} first, then {best-place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-press.best-place-will-still-be-there-tomorrow-and-opponent-won-t-wait-that-long-whoeve",
+          "requiresFacts": ["opponent", "best-place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-refuse.no-best-place-first-opponent-can-wait-until-i-know-what-i-m-conceding",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "No. {best-place} first. {opponent} can wait until I know what I'm conceding.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-press.best-place-will-still-be-there-tomorrow-and-opponent-won-t-wait-that-long-whoeve",
+          "requiresFacts": ["opponent", "best-place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-b34-the-concession-call",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.alright-i-ll-call-opponent-and-say-i-m-waiting-on-the-state-s-count-and-that-i-l",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Alright. I'll call {opponent} and say I'm waiting on the state's count, and that I'll say more when it's done.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-press.nobody-s-blaming-you-for-waiting-just-tell-opponent-that-s-what-you-re-doing-so",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.i-m-not-calling-opponent-while-the-state-is-counting-anything-i-say-now-is-one-m",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "I'm not calling {opponent} while the state is counting. Anything I say now is one more thing to take back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-press.nobody-s-blaming-you-for-waiting-just-tell-opponent-that-s-what-you-re-doing-so",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-press.then-i-ll-tell-opponent-you-re-waiting-but-a-message-from-me-isn-t-a-call-from-y",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Then I'll tell {opponent} you're waiting. But a message from me isn't a call from you, and people will notice.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent"],
+          "after": "scene-talk.reply-refuse.then-i-ll-wait-for-the-recount-if-i-call-opponent-now-i-can-t-take-it-back"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["opponent"],
+          "after": "scene-talk.reply-refuse.i-m-not-calling-opponent-while-the-state-is-counting-anything-i-say-now-is-one-m"
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-agree.fine-a-short-call-to-opponent-and-i-ll-say-i-m-waiting-on-the-state",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fine. A short call to {opponent}, and I'll say I'm waiting on the state.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-press.then-i-ll-tell-opponent-you-re-waiting-but-a-message-from-me-isn-t-a-call-from-y",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-refuse.no-message-either-i-ll-talk-to-opponent-when-the-state-is-done-counting",
+      "move": "reply-refuse",
+      "kind": "spoken",
+      "text": "No message either. I'll talk to {opponent} when the state is done counting.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "refuse",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.follow-press.then-i-ll-tell-opponent-you-re-waiting-but-a-message-from-me-isn-t-a-call-from-y",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "refuse",
+        "key": "loss"
+      },
+      "elements": ["pattern-b32-the-long-count", "concession-night-situation"]
+    },
+    {
+      "key": "scene-talk.state-ask.you-won-by-lead-votes-what-do-you-say-to-the-people-who-voted-the-other-way",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "You won by {lead} votes. What do you say to the people who voted the other way?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "requiresFacts": ["lead"],
+          "onlyWhen": ["won"],
+          "excludesFacts": [
+            "lead-one",
+            "tied-lot",
+            "tied-vote",
+            "recount-offered",
+            "recount-automatic"
+          ]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-answer.that-i-heard-them-at-the-door-in-place-and-i-ll-earn-their-vote-next-time-i-won",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "That I heard them at the door in {place}, and I'll earn their vote next time. I won't pretend they weren't there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.you-won-by-lead-votes-what-do-you-say-to-the-people-who-voted-the-other-way",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-m-going-to-thank-the-volunteers-first-then-i-ll-say-the-votes-i-didn-t-get-in",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm going to thank the volunteers first. Then I'll say the votes I didn't get in {place} matter as much as the ones I did.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.you-won-by-lead-votes-what-do-you-say-to-the-people-who-voted-the-other-way",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-ask.is-lead-votes-enough-that-nobody-will-argue-with-it",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Is {lead} votes enough that nobody will argue with it?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.you-won-by-lead-votes-what-do-you-say-to-the-people-who-voted-the-other-way",
+          "requiresFacts": ["lead"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-boast.lead-votes-tells-place-what-it-wants-i-ll-say-it-s-a-mandate",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "{lead} votes tells {place} what it wants. I'll say it's a mandate.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.you-won-by-lead-votes-what-do-you-say-to-the-people-who-voted-the-other-way",
+          "requiresFacts": ["lead", "place"]
+        }
+      ],
+      "bearing": "proud",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "boast",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-accept.good-people-in-place-remember-who-said-that-on-the-night-and-it-s-more-than-most",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Good. People in {place} remember who said that on the night, and it's more than most winners give them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.that-i-heard-them-at-the-door-in-place-and-i-ll-earn-their-vote-next-time-i-won",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-the-right-order-for-place-the-room-will-hear-the-volunteers-first-and-the",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's the right order for {place}. The room will hear the volunteers first and the other side second.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-m-going-to-thank-the-volunteers-first-then-i-ll-say-the-votes-i-didn-t-get-in",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-answer.it-s-enough-that-nobody-in-place-has-a-reason-to-argue-say-it-plainly-and-let-th",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It's enough that nobody in {place} has a reason to argue. Say it plainly and let the count do the rest.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.is-lead-votes-enough-that-nobody-will-argue-with-it",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-warn.a-win-by-lead-votes-is-a-win-not-a-mandate-the-people-who-lost-tonight-are-still",
+      "move": "follow-warn",
+      "kind": "spoken",
+      "text": "A win by {lead} votes is a win, not a mandate. The people who lost tonight are still your constituents.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-boast.lead-votes-tells-place-what-it-wants-i-ll-say-it-s-a-mandate",
+          "requiresFacts": ["lead"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "warn",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-answer.then-i-ll-say-it-plainly-to-place-and-i-won-t-say-more-than-the-count-does",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Then I'll say it plainly to {place}, and I won't say more than the count does.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.it-s-enough-that-nobody-in-place-has-a-reason-to-argue-say-it-plainly-and-let-th",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-m-telling-the-room-every-vote-in-place-counted-and-that-i-ll-work-for-the",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'm telling the room every vote in {place} counted, and that I'll work for the ones who didn't give me theirs.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.it-s-enough-that-nobody-in-place-has-a-reason-to-argue-say-it-plainly-and-let-th",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-apologize.you-re-right-i-ll-thank-place-and-leave-that-word-out",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "You're right. I'll thank {place} and leave that word out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-warn.a-win-by-lead-votes-is-a-win-not-a-mandate-the-people-who-lost-tonight-are-still",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "contrite",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "apologize",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.state-ask.you-won-the-race-for-office-by-one-vote-do-you-say-that-to-the-room",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "You won the race for {office} by one vote. Do you say that to the room?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "requiresFacts": ["lead-one", "office"],
+          "onlyWhen": ["won"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-answer.i-ll-say-it-everyone-in-place-who-stayed-home-tonight-should-know-what-one-vote",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "I'll say it. Everyone in {place} who stayed home tonight should know what one vote did.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.you-won-the-race-for-office-by-one-vote-do-you-say-that-to-the-room",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-m-going-to-tell-place-it-was-one-vote-and-that-it-could-have-gone-the-other-wa",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm going to tell {place} it was one vote, and that it could have gone the other way. Nobody gets to call that a mandate.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.you-won-the-race-for-office-by-one-vote-do-you-say-that-to-the-room",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.can-opponent-still-ask-for-a-recount-on-one-vote",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Can {opponent} still ask for a recount on one vote?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.you-won-the-race-for-office-by-one-vote-do-you-say-that-to-the-room",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-boast.a-win-is-a-win-even-by-one-vote-i-ll-tell-place-we-did-it",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "A win is a win, even by one vote. I'll tell {place} we did it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.you-won-the-race-for-office-by-one-vote-do-you-say-that-to-the-room",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "proud",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "boast",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.they-ll-remember-it-a-story-like-that-gets-told-in-place-for-years",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "They'll remember it. A story like that gets told in {place} for years.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.i-ll-say-it-everyone-in-place-who-stayed-home-tonight-should-know-what-one-vote",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-honest-and-it-ll-land-in-place-nobody-in-that-room-will-mistake-you-for-a",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's honest, and it'll land in {place}. Nobody in that room will mistake you for a winner who doesn't know it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-m-going-to-tell-place-it-was-one-vote-and-that-it-could-have-gone-the-other-wa",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.opponent-can-ask-don-t-promise-anything-tonight-that-you-d-have-to-take-back",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "{opponent} can ask. Don't promise anything tonight that you'd have to take back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.can-opponent-still-ask-for-a-recount-on-one-vote",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-warn.say-it-softly-opponent-s-people-will-hear-a-gloat-and-the-count-isn-t-certified",
+      "move": "follow-warn",
+      "kind": "spoken",
+      "text": "Say it softly. {opponent}'s people will hear a gloat, and the count isn't certified.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-boast.a-win-is-a-win-even-by-one-vote-i-ll-tell-place-we-did-it",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "warn",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-answer.then-i-ll-tell-place-i-won-on-the-count-we-have-and-that-the-count-has-the-last",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Then I'll tell {place} I won on the count we have, and that the count has the last word.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.opponent-can-ask-don-t-promise-anything-tonight-that-you-d-have-to-take-back",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-ll-tell-the-room-in-place-it-s-close-enough-that-every-one-of-them-can-sa",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'll tell the room in {place} it's close enough that every one of them can say they mattered.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.opponent-can-ask-don-t-promise-anything-tonight-that-you-d-have-to-take-back",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-apologize.you-re-right-i-ll-thank-place-and-say-the-count-has-the-last-word",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "You're right. I'll thank {place} and say the count has the last word.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-warn.say-it-softly-opponent-s-people-will-hear-a-gloat-and-the-count-isn-t-certified",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "contrite",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "apologize",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.state-ask.opponent-can-still-ask-for-a-recount-what-do-you-tell-the-room-tonight",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "{opponent} can still ask for a recount. What do you tell the room tonight?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "requiresFacts": ["opponent", "recount-offered"],
+          "onlyWhen": ["won"],
+          "excludesFacts": ["lead-one", "tied-lot"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-answer.that-we-won-and-that-we-ll-be-ready-if-opponent-asks-i-won-t-say-it-s-over-until",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "That we won, and that we'll be ready if {opponent} asks. I won't say it's over until it is.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.opponent-can-still-ask-for-a-recount-what-do-you-tell-the-room-tonight",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-m-going-to-thank-the-volunteers-and-say-i-ll-respect-whatever-the-count-for-of",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm going to thank the volunteers and say I'll respect whatever the count for {office} says once it's certified.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.opponent-can-still-ask-for-a-recount-what-do-you-tell-the-room-tonight",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.does-a-recount-change-what-i-can-say-about-office-tonight",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Does a recount change what I can say about {office} tonight?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.opponent-can-still-ask-for-a-recount-what-do-you-tell-the-room-tonight",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-boast.it-s-over-opponent-can-ask-all-they-want-and-the-answer-will-be-the-same",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "It's over. {opponent} can ask all they want, and the answer will be the same.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.opponent-can-still-ask-for-a-recount-what-do-you-tell-the-room-tonight",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "proud",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "boast",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.good-that-leaves-opponent-a-way-to-ask-without-anyone-saying-you-were-hiding-fro",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Good. That leaves {opponent} a way to ask without anyone saying you were hiding from it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.that-we-won-and-that-we-ll-be-ready-if-opponent-asks-i-won-t-say-it-s-over-until",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-the-right-line-for-office-it-s-gracious-and-it-doesn-t-claim-more-than-yo",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's the right line for {office}. It's gracious, and it doesn't claim more than you have.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-m-going-to-thank-the-volunteers-and-say-i-ll-respect-whatever-the-count-for-of",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.you-can-say-you-won-on-the-count-you-have-just-say-a-recount-is-opponent-s-right",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "You can say you won on the count you have. Just say a recount is {opponent}'s right, so nobody says you were hiding from it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.does-a-recount-change-what-i-can-say-about-office-tonight",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-warn.careful-if-the-recount-changes-anything-for-office-that-line-is-the-one-they-ll",
+      "move": "follow-warn",
+      "kind": "spoken",
+      "text": "Careful. If the recount changes anything for {office}, that line is the one they'll play.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-boast.it-s-over-opponent-can-ask-all-they-want-and-the-answer-will-be-the-same",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "warn",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-answer.then-i-ll-say-i-won-and-that-a-recount-is-opponent-s-right",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Then I'll say I won, and that a recount is {opponent}'s right.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.you-can-say-you-won-on-the-count-you-have-just-say-a-recount-is-opponent-s-right",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-ll-thank-the-volunteers-and-leave-the-count-for-office-to-the-clerk",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'll thank the volunteers and leave the count for {office} to the clerk.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.you-can-say-you-won-on-the-count-you-have-just-say-a-recount-is-opponent-s-right",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-apologize.fair-enough-i-ll-say-we-won-office-and-leave-the-rest-for-the-count",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "Fair enough. I'll say we won {office} and leave the rest for the count.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-warn.careful-if-the-recount-changes-anything-for-office-that-line-is-the-one-they-ll",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "contrite",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "apologize",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.state-ask.nobody-finished-ahead-in-the-race-for-office-and-it-came-down-to-a-drawing-how-d",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "Nobody finished ahead in the race for {office}, and it came down to a drawing. How do you say you won?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "requiresFacts": ["tied-lot", "office"],
+          "onlyWhen": ["won"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-answer.i-say-it-was-luck-and-i-ll-work-for-place-like-i-won-it-by-a-hundred-votes",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "I say it was luck, and I'll work for {place} like I won it by a hundred votes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.nobody-finished-ahead-in-the-race-for-office-and-it-came-down-to-a-drawing-how-d",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ll-tell-place-the-law-settled-it-and-that-both-of-us-have-people-who-deserve-a",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'll tell {place} the law settled it, and that both of us have people who deserve a better answer than a drawing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.nobody-finished-ahead-in-the-race-for-office-and-it-came-down-to-a-drawing-how-d",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-do-i-say-to-opponent-s-people-they-lost-on-a-drawing",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What do I say to {opponent}'s people? They lost on a drawing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.nobody-finished-ahead-in-the-race-for-office-and-it-came-down-to-a-drawing-how-d",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-boast.the-law-says-office-is-mine-and-i-ll-say-i-won",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "The law says {office} is mine, and I'll say I won.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.nobody-finished-ahead-in-the-race-for-office-and-it-came-down-to-a-drawing-how-d",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "proud",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "boast",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-a-line-place-will-believe-it-s-honest-and-it-s-modest-about-it",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's a line {place} will believe. It's honest, and it's modest about it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.i-say-it-was-luck-and-i-ll-work-for-place-like-i-won-it-by-a-hundred-votes",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-fair-to-both-sides-in-place-and-it-ll-sound-that-way-in-the-room",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair to both sides in {place}, and it'll sound that way in the room.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-ll-tell-place-the-law-settled-it-and-that-both-of-us-have-people-who-deserve-a",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-answer.say-you-know-how-it-feels-then-ask-place-to-give-you-the-first-year-before-decid",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Say you know how it feels. Then ask {place} to give you the first year before deciding anything.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.what-do-i-say-to-opponent-s-people-they-lost-on-a-drawing",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-warn.you-won-office-by-a-drawing-if-you-gloat-half-the-room-will-say-the-law-won-it-n",
+      "move": "follow-warn",
+      "kind": "spoken",
+      "text": "You won {office} by a drawing. If you gloat, half the room will say the law won it, not you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-boast.the-law-says-office-is-mine-and-i-ll-say-i-won",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "warn",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-answer.then-i-ll-say-it-to-their-faces-in-place-and-i-ll-ask-for-the-year",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Then I'll say it to their faces in {place}, and I'll ask for the year.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.say-you-know-how-it-feels-then-ask-place-to-give-you-the-first-year-before-decid",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-ll-tell-place-i-know-it-could-have-gone-either-way-and-i-ll-earn-it",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'll tell {place} I know it could have gone either way, and I'll earn it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.say-you-know-how-it-feels-then-ask-place-to-give-you-the-first-year-before-decid",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-apologize.you-re-right-i-ll-tell-place-the-law-settled-it-and-leave-the-gloating-out",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "You're right. I'll tell {place} the law settled it and leave the gloating out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-warn.you-won-office-by-a-drawing-if-you-gloat-half-the-room-will-say-the-law-won-it-n",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "contrite",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "apologize",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.state-ask.best-place-gave-you-your-biggest-share-tonight-are-you-going-there-first",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "{best-place} gave you your biggest share tonight. Are you going there first?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "requiresFacts": ["best-place"],
+          "onlyWhen": ["won"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-answer.i-ll-go-to-best-place-first-and-thank-them-in-person-then-i-ll-go-to-every-place",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "I'll go to {best-place} first and thank them in person. Then I'll go to every place that didn't vote for me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.best-place-gave-you-your-biggest-share-tonight-are-you-going-there-first",
+          "requiresFacts": ["best-place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-m-going-to-tell-the-room-best-place-showed-up-for-me-and-that-i-ll-show-up-for",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm going to tell the room {best-place} showed up for me, and that I'll show up for everyone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.best-place-gave-you-your-biggest-share-tonight-are-you-going-there-first",
+          "requiresFacts": ["best-place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-ask.was-best-place-where-the-volunteers-were-thickest",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Was {best-place} where the volunteers were thickest?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.best-place-gave-you-your-biggest-share-tonight-are-you-going-there-first",
+          "requiresFacts": ["best-place"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-boast.best-place-knew-who-was-fighting-for-them-i-ll-say-that",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "{best-place} knew who was fighting for them. I'll say that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.best-place-gave-you-your-biggest-share-tonight-are-you-going-there-first",
+          "requiresFacts": ["best-place"]
+        }
+      ],
+      "bearing": "proud",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "boast",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-accept.good-they-ll-hold-you-to-best-place-first-and-so-will-the-others",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Good. They'll hold you to {best-place} first, and so will the others.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.i-ll-go-to-best-place-first-and-thank-them-in-person-then-i-ll-go-to-every-place",
+          "requiresFacts": ["best-place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-what-they-want-to-hear-in-best-place-and-it-works-for-the-rest-of-the-roo",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's what they want to hear in {best-place}, and it works for the rest of the room too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-m-going-to-tell-the-room-best-place-showed-up-for-me-and-that-i-ll-show-up-for",
+          "requiresFacts": ["best-place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-can-t-say-about-the-volunteers-best-place-is-where-the-count-went-your-way-by",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I can't say about the volunteers. {best-place} is where the count went your way by the most.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.was-best-place-where-the-volunteers-were-thickest",
+          "requiresFacts": ["best-place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-warn.careful-the-rest-of-place-is-listening-too",
+      "move": "follow-warn",
+      "kind": "spoken",
+      "text": "Careful. The rest of {place} is listening too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-boast.best-place-knew-who-was-fighting-for-them-i-ll-say-that",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "warn",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-answer.then-i-ll-thank-best-place-for-the-vote-whoever-worked-it",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Then I'll thank {best-place} for the vote, whoever worked it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-can-t-say-about-the-volunteers-best-place-is-where-the-count-went-your-way-by",
+          "requiresFacts": ["best-place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-ll-say-it-plainly-the-places-in-place-that-backed-me-came-out-and-the-oth",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'll say it plainly: the places in {place} that backed me came out, and the others will get my time too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-can-t-say-about-the-volunteers-best-place-is-where-the-count-went-your-way-by",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-apologize.you-re-right-i-ll-thank-best-place-and-leave-the-score-out-of-it",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "You're right. I'll thank {best-place} and leave the score out of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-warn.careful-the-rest-of-place-is-listening-too",
+          "requiresFacts": ["best-place"]
+        }
+      ],
+      "bearing": "contrite",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "apologize",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.state-ask.the-poll-you-bought-had-the-race-for-office-closer-than-it-came-out-what-do-you",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "The poll you bought had the race for {office} closer than it came out. What do you want the room to hear?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "requiresFacts": ["poll-wider", "office"],
+          "onlyWhen": ["won"],
+          "excludesFacts": ["lead-one", "tied-lot"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-answer.that-the-people-in-place-who-stayed-with-us-all-the-way-are-why-it-came-out-wide",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "That the people in {place} who stayed with us all the way are why it came out wider than anyone said.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.the-poll-you-bought-had-the-race-for-office-closer-than-it-came-out-what-do-you",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ll-tell-place-the-poll-got-it-wrong-and-i-m-glad-it-did-i-won-t-take-that-for",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'll tell {place} the poll got it wrong, and I'm glad it did. I won't take that for granted next time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.the-poll-you-bought-had-the-race-for-office-closer-than-it-came-out-what-do-you",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-ask.do-i-mention-the-poll-to-place-or-does-that-sound-like-gloating",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Do I mention the poll to {place}, or does that sound like gloating?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.the-poll-you-bought-had-the-race-for-office-closer-than-it-came-out-what-do-you",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-boast.we-beat-our-own-poll-i-ll-tell-place-nobody-counts-us-out-anymore",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "We beat our own poll. I'll tell {place} nobody counts us out anymore.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.the-poll-you-bought-had-the-race-for-office-closer-than-it-came-out-what-do-you",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "proud",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "boast",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-puts-the-credit-where-it-belongs-in-place-the-volunteers-will-hear-that",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That puts the credit where it belongs in {place}. The volunteers will hear that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.that-the-people-in-place-who-stayed-with-us-all-the-way-are-why-it-came-out-wide",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-a-humble-line-for-place-and-it-ll-sound-like-one",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's a humble line for {place}, and it'll sound like one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-ll-tell-place-the-poll-got-it-wrong-and-i-m-glad-it-did-i-won-t-take-that-for",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-answer.leave-the-poll-out-of-the-speech-talk-about-the-people-in-place-who-voted-and-le",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Leave the poll out of the speech. Talk about the people in {place} who voted, and let the count speak for the rest.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.do-i-mention-the-poll-to-place-or-does-that-sound-like-gloating",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-in-place-they-we",
+      "move": "follow-warn",
+      "kind": "spoken",
+      "text": "Keep the poll out of it. Saying you beat it tells the other side in {place} they were wrong to believe it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-boast.we-beat-our-own-poll-i-ll-tell-place-nobody-counts-us-out-anymore",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "warn",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-answer.then-i-ll-leave-the-poll-out-and-talk-about-the-people-in-place-who-showed-up",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Then I'll leave the poll out and talk about the people in {place} who showed up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.leave-the-poll-out-of-the-speech-talk-about-the-people-in-place-who-voted-and-le",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-ll-thank-the-volunteers-and-let-the-count-for-office-say-the-rest",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'll thank the volunteers and let the count for {office} say the rest.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.leave-the-poll-out-of-the-speech-talk-about-the-people-in-place-who-voted-and-le",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-apologize.you-re-right-i-ll-say-what-the-voters-in-place-did-and-leave-the-poll-out",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "You're right. I'll say what the voters in {place} did and leave the poll out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-in-place-they-we",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "contrite",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "apologize",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.state-ask.before-you-go-out-the-family-wants-to-know-if-you-ll-say-their-names-when-you-th",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "Before you go out, the family wants to know if you'll say their names when you thank {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "requiresFacts": ["kin", "place"],
+          "onlyWhen": ["won"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-answer.i-ll-say-every-one-of-you-you-gave-up-the-most-for-office",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "I'll say every one of you. You gave up the most for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.before-you-go-out-the-family-wants-to-know-if-you-ll-say-their-names-when-you-th",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-m-going-to-say-your-names-and-then-i-m-going-to-say-there-s-work-in-place-i-ca",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm going to say your names, and then I'm going to say there's work in {place} I can't do without you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.before-you-go-out-the-family-wants-to-know-if-you-ll-say-their-names-when-you-th",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-ask.do-you-want-me-to-say-them-in-front-of-place-or-would-you-rather-it-was-just-us",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Do you want me to say them in front of {place}, or would you rather it was just us tonight?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.before-you-go-out-the-family-wants-to-know-if-you-ll-say-their-names-when-you-th",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-boast.i-did-this-for-all-of-you-and-i-want-all-of-place-to-know-it",
+      "move": "reply-boast",
+      "kind": "spoken",
+      "text": "I did this for all of you, and I want all of {place} to know it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "boast",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.state-ask.before-you-go-out-the-family-wants-to-know-if-you-ll-say-their-names-when-you-th",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "proud",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "boast",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-accept.good-we-d-rather-hear-it-in-front-of-place-than-in-the-car-afterward",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Good. We'd rather hear it in front of {place} than in the car afterward.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.i-ll-say-every-one-of-you-you-gave-up-the-most-for-office",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-enough-for-us-go-on-and-thank-place-like-you-mean-it",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's enough for us. Go on, and thank {place} like you mean it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-m-going-to-say-your-names-and-then-i-m-going-to-say-there-s-work-in-place-i-ca",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-answer.say-them-we-d-rather-hear-it-in-front-of-place-than-in-the-car-afterward",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Say them. We'd rather hear it in front of {place} than in the car afterward.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.do-you-want-me-to-say-them-in-front-of-place-or-would-you-rather-it-was-just-us",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.follow-warn.keep-it-about-all-of-place-not-just-us-there-are-people-on-both-sides-listening",
+      "move": "follow-warn",
+      "kind": "spoken",
+      "text": "Keep it about all of {place}, not just us. There are people on both sides listening.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-boast.i-did-this-for-all-of-you-and-i-want-all-of-place-to-know-it",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "warn",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-answer.then-i-ll-say-them-first-before-i-thank-anyone-else-in-place",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Then I'll say them first, before I thank anyone else in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.say-them-we-d-rather-hear-it-in-front-of-place-than-in-the-car-afterward",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-ll-say-your-names-and-thank-you-for-it-and-then-i-ll-thank-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'll say your names and thank you for it, and then I'll thank {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.say-them-we-d-rather-hear-it-in-front-of-place-than-in-the-car-afterward",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
+    },
+    {
+      "key": "scene-talk.reply-apologize.you-re-right-i-ll-thank-you-at-home-and-place-from-the-stage",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "You're right. I'll thank you at home and {place} from the stage.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-warn.keep-it-about-all-of-place-not-just-us-there-are-people-on-both-sides-listening",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "contrite",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "apologize",
+        "key": "honor"
+      },
+      "elements": ["victory-night-situation"]
     }
   ]
 }
