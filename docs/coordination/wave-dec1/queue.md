@@ -29,7 +29,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 
 ## Reader
 
-- **R1. The President's addresses on the calendar.** The owner, Dec 2: "I thought it was a presidential address, not a State of the Union... What is the timeline here?" In the Story lead's export (`docs/story/playable/scenes.json` on `story-lead/playable-export`):
+- `done #11324` **R1. The President's addresses on the calendar.** The owner, Dec 2: "I thought it was a presidential address, not a State of the Union... What is the timeline here?" In the Story lead's export (`docs/story/playable/scenes.json` on `story-lead/playable-export`):
   - Cherokee Ridge's first address to Congress plays May 16, 2025.
   - Tumalo has none in 2025, but has a "Fellow citizens" address on Jan. 9, 2026 and a State of the Union on March 2, 2026.
   - The calendar is `src/core2/office-day-federal-calendar.ts` (`jointAddress`) and `src/core2/office-day-federal-president.ts`.
@@ -45,7 +45,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 
 - `done` **C1. Close the hearing count by the law rows.** Trace the majority's short agenda (you found two questions where it wants the law changed) to the law rows in force at each of the five seeds. Build nothing unless the trace finds an engine fault.
   - **Done when:** the table is posted on #10703 ("Congress: C1 posted").
-- **C2. Other members' bills carry co-sponsors** (stopgap `SG-LEGISLATURE-cosponsors-player-bills`). Members sign on to the bills they agree with, by the one rule every member uses, so the chair's names-on-the-bill term reads something. Remove the stopgap row.
+- `up #11326` **C2. Other members' bills carry co-sponsors** (stopgap `SG-LEGISLATURE-cosponsors-player-bills`). Members sign on to the bills they agree with, by the one rule every member uses, so the chair's names-on-the-bill term reads something. Remove the stopgap row.
   - **Done when:** at three drawn seeds, members' bills carry co-sponsors; the committee rows show the term nonzero where co-sponsors exist; a test fails on main; post before and after on hearings and acts.
 - CTO's to fold: #11315 (count script), when Actions is back.
 
@@ -65,7 +65,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - **Done when:** main is merged into #11309 and you've posted "Speed: SP2 up as #11309".
 - `can't build (19:34 UTC: no run under 120 s, and town results moved)` **SP3. The scaled turn** (your 18:33 finding: cutting turns changed every state and federal winner and some town races). Keep every turn for the races outside the circle, but run them at a lower cadence and weight each turn's effect by the days it stands for. That's the one engine doing less often what it already does, not a new system. Elections' queue is empty, so the change in `src/core2/modules/campaigns.ts` (`campaignWork`, the cadence lines) is yours; post "Speed: for Elections" with the diff before you build.
   - **Done when:** at seed 79cd2d683232789e and two drawn seeds, the calibration checks hold (the re-election totals and their paired ablation, from the governing-measurement skill), the town and county races are unchanged, and the year-4 time is posted against base. If it doesn't reach the bar, post "can't build" with the numbers.
-- **SP4. The kept news engagement drifts** (your 18:33 UTC note): a news group's engagement differed from a fresh sum by about 6% at a drawn place on main. #11309 keeps that value, so find why it drifts and fix it at the cause.
+- `on (speed/news-engagement-drift)` **SP4. The kept news engagement drifts** (your 18:33 UTC note): a news group's engagement differed from a fresh sum by about 6% at a drawn place on main. #11309 keeps that value, so find why it drifts and fix it at the cause.
   - **Done when:** at three drawn seeds, every group's kept engagement equals a fresh sum after 10 and 40 days; a test fails on main.
 - **SP5. Year 4 outside campaign work.** Profile year 4 at seed 79cd2d683232789e with campaign work set aside, and post the ten biggest costs, each with its file and line. Fix the ones that cut time without changing a result, proven with the records proof.
   - **Done when:** the profile is posted, and each fix is up with before and after on the same replay. If nothing can be cut, post that with the numbers.
@@ -97,7 +97,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 
 - `done #11286` **SL1. #11286** conflicts with main since #11285 merged. Merge main in.
 - `done` **SL2. #11229** is red on `unit`, and **#11296** is red on `guards`. Fix both, or post that the red is main's, with the test name.
-- **SL3. The bridge between boxes** (owner, Dec 2, on the inaugural: a jump from the storms to optimism is "a jarring transition"). The planner says how each point follows from the one before, and one address holds one stand per question (box 2 against more foreign aid, box 7 for it, failed).
+- `up #11327` **SL3. The bridge between boxes** (owner, Dec 2, on the inaugural: a jump from the storms to optimism is "a jarring transition"). The planner says how each point follows from the one before, and one address holds one stand per question (box 2 against more foreign aid, box 7 for it, failed).
   - **Done when:** a played inaugural at three drawn places has no point without its bridge, and no question said both ways; a test fails on main. Story Speeches waits on this.
 - `done` **SL4. Today's readings, back through the advisor:** the ten cards (#11304), the address notes (`docs/coordination/wave-dec1/notes/2026-12-02-scene-player-addresses.md`) and the four line grades. Post what changed ("Story lead: SL4 posted").
 - **SL5. The fourth export head**, with the forced kinds, the concession call included. Post it ("Story lead: SL5 posted").
@@ -122,7 +122,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 
 ### Story Campaign
 
-- **SC1. #11187** (the town hall) is red on `repository` and `validate`. Merge main in and fix what's yours.
+- `up #11187` **SC1. #11187** (the town hall) is red on `repository` and `validate`. Merge main in and fix what's yours.
 - **SC2. Merge main into your open beats PRs** so their checks run fresh once Actions is back.
 - **SC3. The endorsement glossary row** (Story Filing's read of #11290 on #10377, after it merged). "A candidate asks someone, or a group answers on its own, and the answer is yes or no, and either is kept" is the game's record talking. Say what the word means first, a public backing, and claim no effect a record doesn't show. Put the new row up for grading.
 
