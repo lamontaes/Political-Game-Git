@@ -4724,6 +4724,286 @@
       "date": "2026-11-18"
     },
     {
+      "key": "conversation.address-point-answer-agree.i-d-like-to-see-decider-to-name",
+      "move": "address-point-answer-agree",
+      "kind": "spoken",
+      "text": "I'd like to see {decider} {to}, {name}.",
+      "uses": [
+        {
+          "move": "address-point-answer-agree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["stand-decided", "wants-it", "decider", "to"],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "bearing": "hopeful",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-agree.somebody-finally-said-it-out-loud-name",
+      "move": "address-point-answer-agree",
+      "kind": "spoken",
+      "text": "Somebody finally said it out loud, {name}.",
+      "uses": [
+        {
+          "move": "address-point-answer-agree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["stand-decided", "wants-it", "president-for"]
+        }
+      ],
+      "bearing": "warm",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-agree.to-against-never-made-sense-to-me-name",
+      "move": "address-point-answer-agree",
+      "kind": "spoken",
+      "text": "To {against} never made sense to me, {name}.",
+      "uses": [
+        {
+          "move": "address-point-answer-agree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["stand-decided", "wants-it", "against"],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "bearing": "calm",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-agree.you-re-not-alone-on-it-name-i-d-to-too",
+      "move": "address-point-answer-agree",
+      "kind": "spoken",
+      "text": "You're not alone on it, {name}. I'd {to} too.",
+      "uses": [
+        {
+          "move": "address-point-answer-agree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["stand-decided", "wants-it", "to"],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "bearing": "warm",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-agree.i-d-against-too-name",
+      "move": "address-point-answer-agree",
+      "kind": "spoken",
+      "text": "I'd {against} too, {name}.",
+      "uses": [
+        {
+          "move": "address-point-answer-agree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["stand-decided", "wants-not", "against"]
+        }
+      ],
+      "bearing": "calm",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-agree.name-you-re-right-we-should-against",
+      "move": "address-point-answer-agree",
+      "kind": "spoken",
+      "text": "{name}, you're right. We should {against}.",
+      "uses": [
+        {
+          "move": "address-point-answer-agree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["stand-decided", "wants-not", "against"]
+        }
+      ],
+      "bearing": "braced",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-agree.not-everything-needs-doing-name-i-d-leave-it",
+      "move": "address-point-answer-agree",
+      "kind": "spoken",
+      "text": "Not everything needs doing, {name}. I'd leave it.",
+      "uses": [
+        {
+          "move": "address-point-answer-agree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["stand-decided", "wants-not"]
+        }
+      ],
+      "bearing": "calm",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-agree.prices-in-place-tell-me-the-same-thing-name",
+      "move": "address-point-answer-agree",
+      "kind": "spoken",
+      "text": "Prices in {place} tell me the same thing, {name}.",
+      "uses": [
+        {
+          "move": "address-point-answer-agree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["stand-decided", "why-money", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-agree.you-d-know-name-you-see-it-at-employer-daily",
+      "move": "address-point-answer-agree",
+      "kind": "spoken",
+      "text": "You'd know, {name}. You see it at {employer} daily.",
+      "uses": [
+        {
+          "move": "address-point-answer-agree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["stand-decided", "why-work", "employer"]
+        }
+      ],
+      "bearing": "calm",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-agree.i-haven-t-decided-either-name-it-depends-on-decider",
+      "move": "address-point-answer-agree",
+      "kind": "spoken",
+      "text": "I haven't decided either, {name}. It depends on {decider}.",
+      "uses": [
+        {
+          "move": "address-point-answer-agree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["stand-unsure", "decider"],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "bearing": "calm",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-agree.i-can-t-tell-yet-name-i-d-want-to-see-place-first",
+      "move": "address-point-answer-agree",
+      "kind": "spoken",
+      "text": "I can't tell yet, {name}. I'd want to see {place} first.",
+      "uses": [
+        {
+          "move": "address-point-answer-agree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["stand-unsure", "place"]
+        }
+      ],
+      "bearing": "guarded",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-agree.neither-of-us-has-to-decide-tonight-name",
+      "move": "address-point-answer-agree",
+      "kind": "spoken",
+      "text": "Neither of us has to decide tonight, {name}.",
+      "uses": [
+        {
+          "move": "address-point-answer-agree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "agree",
+          "requiresFacts": ["stand-unsure"]
+        }
+      ],
+      "bearing": "warm",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
       "key": "conversation.address-point-answer-disagree.i-think-president-has-that-wrong",
       "move": "address-point-answer-disagree",
       "kind": "spoken",
@@ -4876,6 +5156,193 @@
       "date": "2026-11-18"
     },
     {
+      "key": "conversation.address-point-answer-disagree.i-see-it-the-other-way-name-i-d-against",
+      "move": "address-point-answer-disagree",
+      "kind": "spoken",
+      "text": "I see it the other way, {name}. I'd {against}.",
+      "uses": [
+        {
+          "move": "address-point-answer-disagree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "disagree",
+          "requiresFacts": ["stand-decided", "wants-it", "against"]
+        }
+      ],
+      "bearing": "braced",
+      "elements": [
+        "parents-split-on-party-argue-at-supper",
+        "agreed-to-disagree-until-the-visit-blew-up"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-disagree.i-wouldn-t-to-name-not-yet",
+      "move": "address-point-answer-disagree",
+      "kind": "spoken",
+      "text": "I wouldn't {to}, {name}. Not yet.",
+      "uses": [
+        {
+          "move": "address-point-answer-disagree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "disagree",
+          "requiresFacts": ["stand-decided", "wants-it", "to"],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "bearing": "guarded",
+      "elements": [
+        "parents-split-on-party-argue-at-supper",
+        "agreed-to-disagree-until-the-visit-blew-up"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-disagree.i-don-t-think-decider-should-to-name",
+      "move": "address-point-answer-disagree",
+      "kind": "spoken",
+      "text": "I don't think {decider} should {to}, {name}.",
+      "uses": [
+        {
+          "move": "address-point-answer-disagree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "disagree",
+          "requiresFacts": ["stand-decided", "wants-it", "decider", "to"],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "bearing": "braced",
+      "elements": [
+        "parents-split-on-party-argue-at-supper",
+        "agreed-to-disagree-until-the-visit-blew-up"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-disagree.i-d-want-decider-to-to-name",
+      "move": "address-point-answer-disagree",
+      "kind": "spoken",
+      "text": "I'd want {decider} to {to}, {name}.",
+      "uses": [
+        {
+          "move": "address-point-answer-disagree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "disagree",
+          "requiresFacts": ["stand-decided", "wants-not", "decider", "to"],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "bearing": "calm",
+      "elements": [
+        "parents-split-on-party-argue-at-supper",
+        "agreed-to-disagree-until-the-visit-blew-up"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-disagree.i-d-say-yes-to-it-name-maybe-for-other-reasons",
+      "move": "address-point-answer-disagree",
+      "kind": "spoken",
+      "text": "I'd say yes to it, {name}. Maybe for other reasons.",
+      "uses": [
+        {
+          "move": "address-point-answer-disagree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "disagree",
+          "requiresFacts": ["stand-decided", "wants-not"]
+        }
+      ],
+      "bearing": "calm",
+      "elements": [
+        "parents-split-on-party-argue-at-supper",
+        "agreed-to-disagree-until-the-visit-blew-up"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-disagree.your-job-at-employer-shapes-how-you-see-it-name",
+      "move": "address-point-answer-disagree",
+      "kind": "spoken",
+      "text": "Your job at {employer} shapes how you see it, {name}.",
+      "uses": [
+        {
+          "move": "address-point-answer-disagree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "disagree",
+          "requiresFacts": ["stand-decided", "why-work", "employer"]
+        }
+      ],
+      "bearing": "braced",
+      "elements": [
+        "parents-split-on-party-argue-at-supper",
+        "agreed-to-disagree-until-the-visit-blew-up"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-disagree.place-isn-t-the-only-town-that-counts-name",
+      "move": "address-point-answer-disagree",
+      "kind": "spoken",
+      "text": "{place} isn't the only town that counts, {name}.",
+      "uses": [
+        {
+          "move": "address-point-answer-disagree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "disagree",
+          "requiresFacts": ["stand-decided", "why-money", "place"]
+        }
+      ],
+      "bearing": "braced",
+      "elements": [
+        "parents-split-on-party-argue-at-supper",
+        "agreed-to-disagree-until-the-visit-blew-up"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-disagree.it-isn-t-simple-name-i-still-lean-the-other-way",
+      "move": "address-point-answer-disagree",
+      "kind": "spoken",
+      "text": "It isn't simple, {name}. I still lean the other way.",
+      "uses": [
+        {
+          "move": "address-point-answer-disagree",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "disagree",
+          "requiresFacts": ["stand-unsure"]
+        }
+      ],
+      "bearing": "calm",
+      "elements": [
+        "parents-split-on-party-argue-at-supper",
+        "agreed-to-disagree-until-the-visit-blew-up"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
       "key": "conversation.address-point-answer-here.what-does-that-do-for-place",
       "move": "address-point-answer-here",
       "kind": "spoken",
@@ -4966,6 +5433,66 @@
       "origin": "authored",
       "author": "Story lead (Fable)",
       "date": "2026-11-18"
+    },
+    {
+      "key": "conversation.address-point-answer-here.how-does-state-handle-it-today",
+      "move": "address-point-answer-here",
+      "kind": "spoken",
+      "text": "How does {state} handle it today?",
+      "uses": [
+        {
+          "move": "address-point-answer-here",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "here",
+          "requiresFacts": ["state"]
+        }
+      ],
+      "bearing": "curious",
+      "elements": ["old-friend-calls-after-a-public-address"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-here.did-state-ever-try-it-name",
+      "move": "address-point-answer-here",
+      "kind": "spoken",
+      "text": "Did {state} ever try it, {name}?",
+      "uses": [
+        {
+          "move": "address-point-answer-here",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "here",
+          "requiresFacts": ["state"]
+        }
+      ],
+      "bearing": "curious",
+      "elements": ["old-friend-calls-after-a-public-address"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-here.does-state-already-do-any-of-that",
+      "move": "address-point-answer-here",
+      "kind": "spoken",
+      "text": "Does {state} already do any of that?",
+      "uses": [
+        {
+          "move": "address-point-answer-here",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "here",
+          "requiresFacts": ["state"]
+        }
+      ],
+      "bearing": "calm",
+      "elements": ["old-friend-calls-after-a-public-address"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
     },
     {
       "key": "conversation.address-point-back-agree.good-then-it-s-not-just-me-you",
@@ -5088,6 +5615,223 @@
       "date": "2026-11-18"
     },
     {
+      "key": "conversation.address-point-back-agree.say-so-if-anyone-asks-you",
+      "move": "address-point-back-agree",
+      "kind": "spoken",
+      "text": "Say so if anyone asks you.",
+      "uses": [
+        {
+          "move": "address-point-back-agree",
+          "subject": "address-point-back",
+          "role": "closer",
+          "stages": ["agree"],
+          "requiresFacts": ["policy-point"]
+        }
+      ],
+      "piece": {
+        "of": "address-point-back",
+        "part": "closer"
+      },
+      "bearing": "warm",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-back-agree.don-t-keep-it-to-yourself",
+      "move": "address-point-back-agree",
+      "kind": "spoken",
+      "text": "Don't keep it to yourself.",
+      "uses": [
+        {
+          "move": "address-point-back-agree",
+          "subject": "address-point-back",
+          "role": "closer",
+          "stages": ["agree"],
+          "requiresFacts": ["policy-point"]
+        }
+      ],
+      "piece": {
+        "of": "address-point-back",
+        "part": "closer"
+      },
+      "bearing": "warm",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-back-agree.i-ll-be-watching-what-decider-does-with-it",
+      "move": "address-point-back-agree",
+      "kind": "spoken",
+      "text": "I'll be watching what {decider} does with it.",
+      "uses": [
+        {
+          "move": "address-point-back-agree",
+          "subject": "address-point-back",
+          "role": "closer",
+          "stages": ["agree"],
+          "requiresFacts": ["policy-point", "decider"],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "piece": {
+        "of": "address-point-back",
+        "part": "closer"
+      },
+      "bearing": "calm",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-back-agree.remember-who-said-it-first",
+      "move": "address-point-back-agree",
+      "kind": "spoken",
+      "text": "Remember who said it first.",
+      "uses": [
+        {
+          "move": "address-point-back-agree",
+          "subject": "address-point-back",
+          "role": "closer",
+          "stages": ["agree"],
+          "requiresFacts": ["policy-point"]
+        }
+      ],
+      "piece": {
+        "of": "address-point-back",
+        "part": "closer"
+      },
+      "bearing": "glad",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-back-agree.it-s-what-i-see-at-employer",
+      "move": "address-point-back-agree",
+      "kind": "spoken",
+      "text": "It's what I see at {employer}.",
+      "uses": [
+        {
+          "move": "address-point-back-agree",
+          "subject": "address-point-back",
+          "role": "reason",
+          "stages": ["agree"],
+          "requiresFacts": ["policy-point", "why-work", "employer"]
+        }
+      ],
+      "piece": {
+        "of": "address-point-back",
+        "part": "reason"
+      },
+      "bearing": "calm",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-back-agree.money-in-place-is-why-i-think-so",
+      "move": "address-point-back-agree",
+      "kind": "spoken",
+      "text": "Money in {place} is why I think so.",
+      "uses": [
+        {
+          "move": "address-point-back-agree",
+          "subject": "address-point-back",
+          "role": "reason",
+          "stages": ["agree"],
+          "requiresFacts": ["policy-point", "why-money", "place"]
+        }
+      ],
+      "piece": {
+        "of": "address-point-back",
+        "part": "reason"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-back-agree.jobs-in-place-are-why",
+      "move": "address-point-back-agree",
+      "kind": "spoken",
+      "text": "Jobs in {place} are why.",
+      "uses": [
+        {
+          "move": "address-point-back-agree",
+          "subject": "address-point-back",
+          "role": "reason",
+          "stages": ["agree"],
+          "requiresFacts": ["policy-point", "why-town-jobs", "place"]
+        }
+      ],
+      "piece": {
+        "of": "address-point-back",
+        "part": "reason"
+      },
+      "bearing": "calm",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-back-agree.rent-in-place-is-why",
+      "move": "address-point-back-agree",
+      "kind": "spoken",
+      "text": "Rent in {place} is why.",
+      "uses": [
+        {
+          "move": "address-point-back-agree",
+          "subject": "address-point-back",
+          "role": "reason",
+          "stages": ["agree"],
+          "requiresFacts": ["policy-point", "why-town-rent", "place"]
+        }
+      ],
+      "piece": {
+        "of": "address-point-back",
+        "part": "reason"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "someone-finds-another-person-who-shares-their-view",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
       "key": "conversation.address-point-back-disagree.then-we-heard-president-object-differently",
       "move": "address-point-back-disagree",
       "kind": "spoken",
@@ -5182,6 +5926,170 @@
       "origin": "authored",
       "author": "Story lead (Fable)",
       "date": "2026-11-18"
+    },
+    {
+      "key": "conversation.address-point-back-disagree.ask-me-again-after-decider-votes",
+      "move": "address-point-back-disagree",
+      "kind": "spoken",
+      "text": "Ask me again after {decider} votes.",
+      "uses": [
+        {
+          "move": "address-point-back-disagree",
+          "subject": "address-point-back",
+          "role": "closer",
+          "stages": ["disagree"],
+          "requiresFacts": ["policy-point", "decider"],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "piece": {
+        "of": "address-point-back",
+        "part": "closer"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "parents-split-on-party-argue-at-supper",
+        "agreed-to-disagree-until-the-visit-blew-up"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-back-disagree.i-d-still-rather-argue-it-with-you-than-nobody",
+      "move": "address-point-back-disagree",
+      "kind": "spoken",
+      "text": "I'd still rather argue it with you than nobody.",
+      "uses": [
+        {
+          "move": "address-point-back-disagree",
+          "subject": "address-point-back",
+          "role": "closer",
+          "stages": ["disagree"],
+          "requiresFacts": ["policy-point"]
+        }
+      ],
+      "piece": {
+        "of": "address-point-back",
+        "part": "closer"
+      },
+      "bearing": "warm",
+      "elements": [
+        "parents-split-on-party-argue-at-supper",
+        "agreed-to-disagree-until-the-visit-blew-up"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-back-disagree.you-may-change-my-mind-not-tonight",
+      "move": "address-point-back-disagree",
+      "kind": "spoken",
+      "text": "You may change my mind. Not tonight.",
+      "uses": [
+        {
+          "move": "address-point-back-disagree",
+          "subject": "address-point-back",
+          "role": "closer",
+          "stages": ["disagree"],
+          "requiresFacts": ["policy-point"]
+        }
+      ],
+      "piece": {
+        "of": "address-point-back",
+        "part": "closer"
+      },
+      "bearing": "calm",
+      "elements": [
+        "parents-split-on-party-argue-at-supper",
+        "agreed-to-disagree-until-the-visit-blew-up"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-back-disagree.maybe-decider-settles-it-for-us",
+      "move": "address-point-back-disagree",
+      "kind": "spoken",
+      "text": "Maybe {decider} settles it for us.",
+      "uses": [
+        {
+          "move": "address-point-back-disagree",
+          "subject": "address-point-back",
+          "role": "closer",
+          "stages": ["disagree"],
+          "requiresFacts": ["policy-point", "decider"],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "piece": {
+        "of": "address-point-back",
+        "part": "closer"
+      },
+      "bearing": "calm",
+      "elements": [
+        "parents-split-on-party-argue-at-supper",
+        "agreed-to-disagree-until-the-visit-blew-up"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-back-disagree.work-at-employer-is-why-i-see-it-this-way",
+      "move": "address-point-back-disagree",
+      "kind": "spoken",
+      "text": "Work at {employer} is why I see it this way.",
+      "uses": [
+        {
+          "move": "address-point-back-disagree",
+          "subject": "address-point-back",
+          "role": "reason",
+          "stages": ["disagree"],
+          "requiresFacts": ["policy-point", "why-work", "employer"]
+        }
+      ],
+      "piece": {
+        "of": "address-point-back",
+        "part": "reason"
+      },
+      "bearing": "calm",
+      "elements": [
+        "parents-split-on-party-argue-at-supper",
+        "agreed-to-disagree-until-the-visit-blew-up"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-back-disagree.money-in-place-is-why-i-see-it-this-way",
+      "move": "address-point-back-disagree",
+      "kind": "spoken",
+      "text": "Money in {place} is why I see it this way.",
+      "uses": [
+        {
+          "move": "address-point-back-disagree",
+          "subject": "address-point-back",
+          "role": "reason",
+          "stages": ["disagree"],
+          "requiresFacts": ["policy-point", "why-money", "place"]
+        }
+      ],
+      "piece": {
+        "of": "address-point-back",
+        "part": "reason"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "parents-split-on-party-argue-at-supper",
+        "agreed-to-disagree-until-the-visit-blew-up"
+      ],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
     },
     {
       "key": "conversation.address-point-back-here.around-here-town-figure",
@@ -37133,6 +38041,86 @@
       "author": "the talk at home writer",
       "date": "2026-11-24",
       "bearing": "calm"
+    },
+    {
+      "key": "conversation.address-point-answer-instead.so-what-would-you-do-instead-name",
+      "move": "address-point-answer-instead",
+      "kind": "spoken",
+      "text": "So what would you do instead, {name}?",
+      "uses": [
+        {
+          "move": "address-point-answer-instead",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "instead",
+          "requiresFacts": ["stand-decided"]
+        }
+      ],
+      "bearing": "curious",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-instead.what-would-you-want-decider-to-do-instead",
+      "move": "address-point-answer-instead",
+      "kind": "spoken",
+      "text": "What would you want {decider} to do instead?",
+      "uses": [
+        {
+          "move": "address-point-answer-instead",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "instead",
+          "requiresFacts": ["stand-decided", "decider"]
+        }
+      ],
+      "bearing": "curious",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-instead.if-not-that-then-what-name",
+      "move": "address-point-answer-instead",
+      "kind": "spoken",
+      "text": "If not that, then what, {name}?",
+      "uses": [
+        {
+          "move": "address-point-answer-instead",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "instead",
+          "requiresFacts": ["stand-decided"]
+        }
+      ],
+      "bearing": "calm",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "conversation.address-point-answer-instead.where-would-you-start-in-place-name",
+      "move": "address-point-answer-instead",
+      "kind": "spoken",
+      "text": "Where would you start in {place}, {name}?",
+      "uses": [
+        {
+          "move": "address-point-answer-instead",
+          "subject": "address-point",
+          "role": "answer",
+          "choice": "instead",
+          "requiresFacts": ["stand-decided", "place"]
+        }
+      ],
+      "bearing": "curious",
+      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02"
     }
   ]
 }
