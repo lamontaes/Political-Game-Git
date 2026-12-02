@@ -115370,6 +115370,1262 @@
         "a-text-asking-if-you-want-to-talk",
         "a-sibling-calls-with-a-spare-hotel-night"
       ]
+    },
+    {
+      "key": "scene-talk.follow-accept.housemate-arrives-chores-together-works-for-me-i-ll-take-the-dishes-until-i-know-the-house",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Chores together works for me. I'll take the dishes until I know the house.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "bargain"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-bargain.housemate-arrives-chores-i-can-do-could-the-room-have-a-lock-though-i-d-feel-better",
+      "move": "follow-bargain",
+      "kind": "spoken",
+      "text": "Chores I can do. Could the room have a lock, though? I'd feel better.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "bargain",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "bargain"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.housemate-arrives-i-understand-i-ll-find-somewhere-else-in-place-and-not-trouble-you",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I understand. I'll find somewhere else in {place} and not trouble you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "decline"
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-plea.housemate-arrives-please-i-ll-sleep-on-the-floor-and-be-gone-by-the-end-of-the-week",
+      "move": "follow-plea",
+      "kind": "spoken",
+      "text": "Please. I'll sleep on the floor and be gone by the end of the week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "plea",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "decline"
+        }
+      ],
+      "bearing": "anxious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "plea",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.housemate-arrives-one-thing-i-d-like-to-pay-my-share-from-the-first-week-even-if-it-s-small-so-i-m",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "One thing: I'd like to pay my share from the first week, even if it's small, so I'm not a guest in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "offer",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.housemate-arrives-tell-me-the-house-rules-now-so-i-m-not-learning-them-by-breaking-them-in-place",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Tell me the house rules now, so I'm not learning them by breaking them in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "offer",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.housemate-arrives-pay-what-you-can-we-ll-sort-the-rest-once-you-re-settled",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Pay what you can. We'll sort the rest once you're settled.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.continue-condition.housemate-arrives-one-thing-i-d-like-to-pay-my-share-from-the-first-week-even-if-it-s-small-so-i-m",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.housemate-arrives-the-rules-are-short-say-if-you-ll-be-late-and-don-t-take-the-last-of-the-coffee",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "The rules are short: say if you'll be late, and don't take the last of the coffee.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.continue-condition.housemate-arrives-tell-me-the-house-rules-now-so-i-m-not-learning-them-by-breaking-them-in-place",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.housemate-arrives-half-of-a-share-until-you-find-work-and-we-ll-look-again-then",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "Half of a share until you find work, and we'll look again then.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.continue-condition.housemate-arrives-one-thing-i-d-like-to-pay-my-share-from-the-first-week-even-if-it-s-small-so-i-m",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.housemate-arrives-what-would-be-a-fair-share-do-you-think-for-a-room-here",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would be a fair share, do you think, for a room here?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.continue-condition.housemate-arrives-one-thing-i-d-like-to-pay-my-share-from-the-first-week-even-if-it-s-small-so-i-m",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.housemate-arrives-no-rent-this-month-keep-it-for-finding-your-feet",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "No rent this month. Keep it for finding your feet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.continue-condition.housemate-arrives-one-thing-i-d-like-to-pay-my-share-from-the-first-week-even-if-it-s-small-so-i-m",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.housemate-arrives-thank-you-i-ll-write-it-down-so-neither-of-us-forgets",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'll write it down so neither of us forgets.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "agree",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.housemate-arrives-that-s-fair-half-then-and-i-ll-tell-you-when-work-turns-up",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair. Half, then, and I'll tell you when work turns up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.reply-bargain.housemate-arrives-half-of-a-share-until-you-find-work-and-we-ll-look-again-then",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.housemate-arrives-whatever-you-d-charge-a-stranger-less-a-third-i-m-not-looking-for-a-favor",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Whatever you'd charge a stranger less a third. I'm not looking for a favor.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.reply-ask.housemate-arrives-what-would-be-a-fair-share-do-you-think-for-a-room-here",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.housemate-arrives-if-you-re-sure-thank-you-i-won-t-forget-it-and-i-ll-pay-it-back",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "If you're sure, thank you. I won't forget it, and I'll pay it back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.housemate-arrives-are-you-sure-i-don-t-want-it-to-turn-into-a-debt-i-can-t-name",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Are you sure? I don't want it to turn into a debt I can't name.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.housemate-arrives-i-m-worried-i-ll-be-underfoot-i-m-used-to-my-own-routine-and-yours-is-already-he",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'm worried I'll be underfoot. I'm used to my own routine, and yours is already here in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "offer",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.housemate-arrives-you-won-t-be-the-house-is-louder-than-you-think-and-there-s-room-for-one-more-ro",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "You won't be. The house is louder than you think, and there's room for one more routine.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.continue-worry.housemate-arrives-i-m-worried-i-ll-be-underfoot-i-m-used-to-my-own-routine-and-yours-is-already-he",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.housemate-arrives-tell-me-when-i-m-in-your-way-and-i-ll-move-i-mean-that-in-place-or-anywhere",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "Tell me when I'm in your way and I'll move. I mean that, in {place} or anywhere.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.continue-worry.housemate-arrives-i-m-worried-i-ll-be-underfoot-i-m-used-to-my-own-routine-and-yours-is-already-he",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.housemate-arrives-i-felt-the-same-when-i-moved-in-it-took-me-about-a-month-to-stop-apologizing",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I felt the same when I moved in. It took me about a month to stop apologizing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.continue-worry.housemate-arrives-i-m-worried-i-ll-be-underfoot-i-m-used-to-my-own-routine-and-yours-is-already-he",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.housemate-arrives-you-ll-be-fine-nobody-here-keeps-a-schedule-that-tight-in-place-or-out-of-it",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You'll be fine. Nobody here keeps a schedule that tight, in {place} or out of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.continue-worry.housemate-arrives-i-m-worried-i-ll-be-underfoot-i-m-used-to-my-own-routine-and-yours-is-already-he",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.housemate-arrives-that-helps-thank-you-i-ll-try-to-take-up-less-space",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That helps. Thank you. I'll try to take up less space.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "comfort",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.housemate-arrives-thank-you-that-means-i-can-stop-watching-myself-so-closely",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That means I can stop watching myself so closely.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.housemate-arrives-a-month-what-finally-made-you-stop-apologizing",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "A month? What finally made you stop apologizing?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.housemate-arrives-then-it-passes-i-ll-keep-that-in-mind-in-place-and-out-of-it",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then it passes. I'll keep that in mind, in {place} and out of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.housemate-arrives-you-don-t-know-my-habits-yet-i-d-hate-for-you-to-find-them-out-the-hard-way",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "You don't know my habits yet. I'd hate for you to find them out the hard way.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "disagree",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.housemate-arrives-maybe-i-should-cook-one-night-a-week-it-s-the-easiest-way-i-know-to-earn-my-plac",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe I should cook one night a week. It's the easiest way I know to earn my place in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "offer",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.housemate-arrives-one-night-a-week-is-generous-pick-the-night-and-i-ll-keep-the-kitchen-free",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "One night a week is generous. Pick the night, and I'll keep the kitchen free.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.continue-suggest.housemate-arrives-maybe-i-should-cook-one-night-a-week-it-s-the-easiest-way-i-know-to-earn-my-plac",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.housemate-arrives-what-would-you-cook-i-d-like-to-know-what-to-expect-on-your-night",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would you cook? I'd like to know what to expect on your night.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.continue-suggest.housemate-arrives-maybe-i-should-cook-one-night-a-week-it-s-the-easiest-way-i-know-to-earn-my-plac",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.housemate-arrives-you-don-t-have-to-earn-anything-cook-if-you-like-it-not-because-you-owe-me",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "You don't have to earn anything. Cook if you like it, not because you owe me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.continue-suggest.housemate-arrives-maybe-i-should-cook-one-night-a-week-it-s-the-easiest-way-i-know-to-earn-my-plac",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.housemate-arrives-thank-you-thursday-then-i-ll-start-simple-and-we-ll-see-how-place-likes-it",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. Thursday, then. I'll start simple, and we'll see how {place} likes it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "agree",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.housemate-arrives-beans-and-rice-mostly-and-something-green-if-the-market-in-place-has-it",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Beans and rice, mostly, and something green if the market in {place} has it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.reply-ask.housemate-arrives-what-would-you-cook-i-d-like-to-know-what-to-expect-on-your-night",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.housemate-arrives-if-you-say-so-i-ll-cook-when-i-want-to-and-i-won-t-call-it-paying",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "If you say so. I'll cook when I want to, and I won't call it paying.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.housemate-arrives-are-you-sure-it-would-make-me-feel-less-like-a-guest",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Are you sure? It would make me feel less like a guest.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.housemate-arrives-i-ve-moved-a-lot-and-this-is-the-first-time-anyone-s-said-take-the-room-without",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "I've moved a lot, and this is the first time anyone's said take the room without making me explain, here in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "offer",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.housemate-arrives-why-do-people-make-you-explain",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Why do people make you explain?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.continue-story.housemate-arrives-i-ve-moved-a-lot-and-this-is-the-first-time-anyone-s-said-take-the-room-without",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.housemate-arrives-nobody-asked-me-to-explain-either-when-i-needed-a-room-it-stays-with-you",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Nobody asked me to explain either, when I needed a room. It stays with you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.continue-story.housemate-arrives-i-ve-moved-a-lot-and-this-is-the-first-time-anyone-s-said-take-the-room-without",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.housemate-arrives-thank-you-for-telling-me-you-don-t-have-to-explain-anything-to-me",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me. You don't have to explain anything to me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.continue-story.housemate-arrives-i-ve-moved-a-lot-and-this-is-the-first-time-anyone-s-said-take-the-room-without",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.housemate-arrives-because-a-room-costs-money-and-a-person-who-needs-one-looks-like-a-risk-i-unders",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Because a room costs money and a person who needs one looks like a risk. I understand it, but it wears on you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "scene-talk.reply-ask.housemate-arrives-why-do-people-make-you-explain",
+          "beat": "story"
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.housemate-arrives-did-someone-take-you-in-then-i-d-like-to-know-who-if-you-want-to-say",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Did someone take you in, then? I'd like to know who, if you want to say.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.housemate-arrives-then-you-know-that-s-why-i-ll-try-not-to-waste-it-in-place-or-wherever-i-end-up",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then you know. That's why I'll try not to waste it, in {place} or wherever I end up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.housemate-arrives-i-won-t-forget-it-i-ll-tell-you-the-rest-when-i-m-unpacked",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I won't forget it. I'll tell you the rest when I'm unpacked.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "housemate-arrives",
+          "key": "arrival",
+          "after": "thank",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-sibling-calls-with-a-spare-hotel-night",
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
     }
   ]
 }
