@@ -928,6 +928,8 @@ export function bindMoment(
 ): BoundMoment {
   const found: SceneBinding[] = [];
   let coverage: CoverageRow | undefined;
+  // Only the causes on the moment's own strings are tried (strings.ts), in
+  // the library's order: type by type, cause by cause.
   for (const { type, cause } of causesOnMoment(
     cardsByString(library),
     moment,
