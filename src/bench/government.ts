@@ -51,7 +51,6 @@ import {
   petitionNeededHere,
   resultOf,
 } from "../core2/modules/voting";
-import { platformForContest } from "../core2/modules/candidacy";
 import {
   PARTIES_MODULE_ID,
   partiesHere,
@@ -794,7 +793,9 @@ export function announceForOffice(
   return announceCandidacy(api, {
     personId,
     contestId,
-    platform: platformForContest(api, personId, party, contest),
+    // Announcing sets no stands: the player's platform is their own to set
+    // (the Platform page, `setPlatformStand`).
+    platform: [],
     party,
   });
 }
@@ -814,20 +815,13 @@ export function fileForOffice(
       (controls.localRaces.refusal as Record<string, string>)[bar] ??
         controls.localRaces.refusal["not-your-office"],
     );
-  // Nothing handed in: the filing carries the filer's own stands, read from
-  // their views on the questions this seat takes up (the same read a
-  // simulated candidate's filing makes), and none for a question they have no
-  // view on.
-  const contest = contestOf(api, contestId) as unknown as
-    ContestRow | undefined;
+  // Stands handed in are the filing's; none handed in, the announced filing's
+  // own stay and a first filing starts with none. The player's platform is
+  // their own to set (the Platform page), never read off their views here.
   return fileCandidacy(api, {
     personId,
     contestId,
-    platform:
-      choices.platform ??
-      (contest
-        ? platformForContest(api, personId, choices.party ?? null, contest)
-        : []),
+    ...(choices.platform?.length ? { platform: choices.platform } : {}),
     party: choices.party ?? null,
   });
 }
