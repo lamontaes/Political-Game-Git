@@ -104051,10 +104051,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.he-said-he-did-nothing-for-three-days-and-then-he-wrote-down-every-conversation",
+      "key": "scene-talk.follow-answer.a-man-who-lost-a-race-told-me-he-did-nothing-for-three-days-and-then-he-wrote-do",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "He said he did nothing for three days, and then he wrote down every conversation he'd had about {office}, and kept the list.",
+      "text": "A man who lost a race told me he did nothing for three days, and then he wrote down every conversation he'd had about {office}, and kept the list.",
       "uses": [
         {
           "subject": "scene",
