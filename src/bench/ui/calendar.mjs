@@ -130,8 +130,11 @@ export function calendarScreen({
   // The chosen day on its plate: weekday, the date large, how far off it is, each thing on
   // it with its icon, and the jump to it.
   const drawDay = () => {
+    // The player's own lines first, then the ones with a File for it, then the rest.
     const day = (byDate.get(selected) ?? []).toSorted(
-      (a, b) => Number(b.own) - Number(a.own),
+      (a, b) =>
+        Number(b.own) - Number(a.own) ||
+        Number(Boolean(b.file)) - Number(Boolean(a.file)),
     );
     const weekday = new Date(`${selected}T12:00:00`).toLocaleDateString(
       "en-US",
@@ -187,7 +190,7 @@ export function calendarScreen({
           rows: Math.max(4, Math.min(9, Math.floor((viewHeight() - 400) / 52))),
           columns: 1,
           rowHeight: 44,
-          gap: 12,
+          gap: 8,
           growRows: true,
           wholeRows: true,
           className: "calendar-day-list",
