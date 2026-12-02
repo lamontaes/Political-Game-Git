@@ -17,6 +17,7 @@
  * cause carries the row's label.
  */
 import type { CardFields } from "./card-facts";
+import { lawRowById } from "../core2/modules/laws-reads";
 import { receives, SITUATION_LIBRARY, type ReceiveRule } from "./scheduling";
 import { cardsByString, rowsOnRecord, type StringIndex } from "./strings";
 import {
@@ -281,7 +282,7 @@ function lawReachesPlace(
   if (!lawId || !LAW_RECORD_KINDS.has(record.kind)) return true;
   if (!core.modules.has(LAWS_MODULE_ID)) return true;
   const api = coreAPI(core as CoreState);
-  const law = api.moduleState(LAWS_MODULE_ID).table("laws").get(lawId) as
+  const law = lawRowById(api, lawId) as unknown as
     { jurisdiction?: string } | undefined;
   return !law?.jurisdiction || reachesTown(api, law.jurisdiction);
 }

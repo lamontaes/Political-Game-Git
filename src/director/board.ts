@@ -17,9 +17,15 @@
 import { stableHash } from "../core2/kernel/ids";
 import { lastMetOnRow } from "../core2/closeness";
 import { coreAPI } from "../core2/state";
-import { ELECTIONS_MODULE_ID } from "../core2/modules/elections";
+import {
+  ELECTIONS_MODULE_ID,
+  filingsOfPerson,
+} from "../core2/modules/elections";
+import { contestOf } from "../core2/elections-reads";
+import { lawRowById } from "../core2/modules/laws-reads";
+import { billById } from "../core2/modules/bodies-reads";
 import { LAWS_MODULE_ID } from "../core2/modules/laws";
-import { LEGISLATURE_MODULE_ID } from "../core2/modules/legislature";
+import { LEGISLATURE_MODULE_ID, votesOn } from "../core2/modules/legislature";
 import { OFFICE_DAY_MODULE_ID, stopsOf } from "../core2/modules/office-day";
 import { addDays, makeIsoDate } from "../core2/kernel/dates";
 import { P } from "../core2/parameters";
@@ -591,16 +597,10 @@ export interface BoardOfferInput {
 function filedAhead(core: Readonly<CoreState>, personId: PersonId): boolean {
   const api = coreAPI(core as CoreState);
   if (!api.state.modules.has(ELECTIONS_MODULE_ID)) return false;
-  const elections = api.moduleState(ELECTIONS_MODULE_ID);
-  return (
-    elections.table("filings").query("byPerson", [personId]) as unknown as {
-      contestId: string;
-      status?: string;
-    }[]
-  ).some((filing) => {
+  // Through the elections engine's own reads, never its tables.
+  return filingsOfPerson(api, personId).some((filing) => {
     if (filing.status === "withdrawn") return false;
-    const contest = elections.table("contests").get(filing.contestId) as
-      { electionDate?: string } | undefined;
+    const contest = contestOf(api, filing.contestId);
     return !contest?.electionDate || contest.electionDate >= core.date;
   });
 }
@@ -650,17 +650,17 @@ function lawPassedBy(
   )
     return false;
   const api = coreAPI(core as CoreState);
-  const law = api.moduleState(LAWS_MODULE_ID).table("laws").get(lawId) as
+  // Through the laws' and the bills' own reads, never their tables.
+  const law = lawRowById(api, lawId) as unknown as
     { terms?: { enactedByBill?: string } } | undefined;
   const billId = law?.terms?.enactedByBill;
   if (!billId) return false;
-  const legislature = api.moduleState(LEGISLATURE_MODULE_ID);
-  const bill = legislature.table("bills").get(billId) as
+  const bill = billById(api, billId) as unknown as
     { sponsorId?: string } | undefined;
   if (bill?.sponsorId === personId) return true;
-  const vote = legislature.table("votes").get(`vote:${billId}:${personId}`) as
-    { vote?: string } | undefined;
-  return vote?.vote === "yes";
+  return votesOn(api, billId).some(
+    (row) => row.memberId === personId && row.vote === "yes",
+  );
 }
 
 /**
