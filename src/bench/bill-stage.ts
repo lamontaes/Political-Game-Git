@@ -13,6 +13,7 @@ import {
   billJurisdiction,
   billOf,
   billReach,
+  billSession,
   bodyOf,
   holdOverride,
   overridePending,
@@ -580,7 +581,7 @@ export function followedBills(core: CoreState, asId?: string) {
         // The body that has the bill: two bodies number their own ordinances alike.
         body: bodyNameOf(api, bill.bodyOfficeId),
         ...(sameLabel.get(labelOf(bill))! > 1
-          ? { session: Number(bill.introduced.slice(0, 4)) }
+          ? { session: billSession(api, bill) }
           : {}),
         title: billPaper(core, bill.id).title,
         sponsor: stage.sponsor,
