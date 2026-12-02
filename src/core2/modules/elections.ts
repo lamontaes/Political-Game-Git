@@ -1229,28 +1229,34 @@ export function localResidencePlaces(
 }
 
 /**
- * The contests of a body's at-large seats held on one contest's day, in
- * seat order: the same office, the same election day, seats without a
- * district, no special election and no primary. One contest alone where the
- * seat isn't at large or is up by itself.
+ * The contests of a body's seats elected together on one contest's day, in
+ * seat order: the same office, the same election day, the same district (none
+ * at all for an at-large seat; a multi-member district's members share it), no
+ * special election and no primary. One contest alone where the seat is up by
+ * itself.
  */
 export function atLargeGroup(
   api: CoreAPI,
   contest: ContestRow,
 ): readonly ContestRow[] {
-  const atLarge = (row: ContestRow) =>
-    !row.special &&
-    !row.primaryDate &&
-    !(seatById(api, row.seatId) as { district?: string | null } | undefined)
-      ?.district;
-  if (!atLarge(contest)) return [contest];
+  const districtOf = (row: ContestRow) =>
+    (seatById(api, row.seatId) as { district?: string | null } | undefined)
+      ?.district ?? null;
+  const together = (row: ContestRow) => !row.special && !row.primaryDate;
+  if (!together(contest)) return [contest];
+  const district = districtOf(contest);
   const group = (
     api
       .moduleState(ELECTIONS_MODULE_ID)
       .table("contests")
       .query("byOffice", [contest.officeId]) as unknown as ContestRow[]
   )
-    .filter((row) => row.electionDate === contest.electionDate && atLarge(row))
+    .filter(
+      (row) =>
+        row.electionDate === contest.electionDate &&
+        together(row) &&
+        districtOf(row) === district,
+    )
     .sort((a, b) => a.seatId.localeCompare(b.seatId, "en", { numeric: true }));
   return group.length > 1 ? group : [contest];
 }
