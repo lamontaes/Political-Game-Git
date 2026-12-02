@@ -95,6 +95,10 @@ const OFFICE_DAY = "core2-office-day-v1";
 const MEETING_HOLD = "office-day.meeting";
 /** The days played at home before the road starts (`--road`). */
 const ROAD_DAYS = 3;
+/** The days between doors outings while the petition can be filled. */
+const CANVASS_EVERY_DAYS = 7;
+/** The day after filing opens, when that day's asks to run are written. */
+const DAY_AFTER_OPENING = 1;
 /** The most days one jump goes toward the election, so each night is read before the next. */
 const NIGHTS_EVERY_DAYS = 30;
 /** The days after election day the road waits for the night's returns. */
@@ -657,7 +661,17 @@ export async function playLife(
       ).catch(() => null);
     };
     /** Runs the calendar to a date, playing every stop and scene on the way. */
-    const runTo = async (target: string, nights = false) => {
+    /** The player's own filing for the race, once filed. */
+    const myFiling = async (): Promise<string | undefined> =>
+      (
+        ((await racesNow()).find((row) => row.contestId === race.contestId)
+          ?.filers ?? []) as Json[]
+      ).find((filer) => filer.personId === me && !filer.announced)?.filingId;
+    const runTo = async (
+      target: string,
+      nights = false,
+      canvassUntil?: string,
+    ) => {
       for (let jump = 0; jump < MOST_JUMPS && date() < target; jump += 1) {
         // A stop left open (by the counter, a night or a scene's reply) is
         // played first: the clock moves only from a choice or a finished day.
@@ -671,9 +685,25 @@ export async function playLife(
         // Toward the election the road goes a month at a time: the night
         // route answers for the newest election only, so a primary's night
         // is read before the general's day hides it.
-        const step = nights
-          ? [target, addDays(makeIsoDate(date()), NIGHTS_EVERY_DAYS)].sort()[0]!
-          : target;
+        // While the petition can still be filled, the road goes out on doors
+        // once a week, as a player gathers names (owner, Nov 14: a doors
+        // outing is how signatures come in).
+        const canvassing = !!canvassUntil && date() < canvassUntil;
+        if (canvassing) {
+          const filingId = await myFiling();
+          if (filingId)
+            await ask(
+              "POST",
+              `/api/campaign/day?${new URLSearchParams({ filingId, kind: "canvass" })}`,
+            ).catch(() => null);
+        }
+        const step = [
+          target,
+          ...(nights ? [addDays(makeIsoDate(date()), NIGHTS_EVERY_DAYS)] : []),
+          ...(canvassing
+            ? [addDays(makeIsoDate(date()), CANVASS_EVERY_DAYS)]
+            : []),
+        ].sort()[0]!;
         const body = await ask(
           "POST",
           `/api/advance?${new URLSearchParams({ mode: "calendar", date: step })}`,
@@ -685,6 +715,10 @@ export async function playLife(
       return true;
     };
     if (!(await runTo(String(race.filingOpens ?? date())))) return out;
+    // The day filing opens is played through before the counter, so the
+    // asks to run that day writes come first.
+    if (!(await runTo(addDays(makeIsoDate(date()), DAY_AFTER_OPENING))))
+      return out;
     if (!(await filed())) {
       reach("counter");
       const filedWith = String(race.filedWith ?? "");
@@ -756,7 +790,14 @@ export async function playLife(
     }
     out.wayIn = askedBy ?? "counter";
     if (await filed()) reach("filed");
-    if (!(await runTo(String(race.electionDate), true))) return out;
+    if (
+      !(await runTo(
+        String(race.electionDate),
+        true,
+        String(race.filingDeadline ?? ""),
+      ))
+    )
+      return out;
     reach("election-day");
     // Out after a primary, or withdrawn: no night of this race is the player's.
     if (!(await filed())) {
