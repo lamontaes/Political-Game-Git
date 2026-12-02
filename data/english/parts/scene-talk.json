@@ -102033,7 +102033,7 @@
   "key": "scene-talk.reply-tell.i-ve-talked-to-the-press-about-for-months-ask-me-what-you-like",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I've talked to the press about {office} for months. Ask me what you like.",
+  "text": "I'm ready for questions about {office}. Ask me what you like.",
   "uses": [
     {
       "subject": "scene",
@@ -102130,7 +102130,7 @@
   "key": "scene-talk.reply-agree.i-ll-bring-my-campaign-manager-to-sit-in-on-the-interview",
   "move": "reply-agree",
   "kind": "spoken",
-  "text": "I'll bring my campaign manager to sit in on the {outlet} interview.",
+  "text": "I'll have someone from my campaign sit in on the {outlet} interview.",
   "uses": [
     {
       "subject": "scene",
@@ -102258,7 +102258,7 @@
   "key": "scene-talk.continue-story.i-covered-the-last-race-for-and-the-candidate-who-answered-plainly-won-that-s-wh",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "I covered the last race for {office}, and the candidate who answered plainly won. That's why {outlet} does these.",
+  "text": "Candidates who answer plainly give voters something to go on. That's why {outlet} does these for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -102291,7 +102291,7 @@
   "key": "scene-talk.reply-tell.i-watched-that-race-for-too-the-plain-answers-won-it",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I watched that race for {office} too. The plain answers won it.",
+  "text": "Plain answers give voters something to go on for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -102519,7 +102519,7 @@
   "key": "scene-talk.continue-counter.then-would-you-do-something-shorter-three-questions-by-phone-about-and-you-can-s",
   "move": "continue-counter",
   "kind": "spoken",
-  "text": "Then would you do something shorter? Three questions by phone about {office}, and you can stop any time.",
+  "text": "Then would you do something shorter? A few questions by phone about {office}, and you can stop any time.",
   "uses": [
     {
       "subject": "scene",
@@ -102551,7 +102551,7 @@
   "key": "scene-talk.reply-agree.three-questions-by-phone-i-ll-do-that-for",
   "move": "reply-agree",
   "kind": "spoken",
-  "text": "Three questions, by phone. I'll do that for {outlet}.",
+  "text": "A few questions, by phone. I'll do that for {outlet}.",
   "uses": [
     {
       "subject": "scene",
@@ -102904,7 +102904,7 @@
   "key": "scene-talk.continue-story.someone-turned-down-for-the-race-once-and-we-printed-that-they-told-us-later-the",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "Someone turned {outlet} down for the {office} race once, and we printed that. They told us later they wished they'd talked.",
+  "text": "When a candidate for {office} turns {outlet} down, we say so. Voters notice, and so do the candidates later.",
   "uses": [
     {
       "subject": "scene",
@@ -102937,7 +102937,7 @@
   "key": "scene-talk.reply-tell.i-ve-turned-down-reporters-before-i-don-t-regret-it-for",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I've turned down reporters before. I don't regret it for {office}.",
+  "text": "I understand that. It's still my answer on {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -103677,7 +103677,7 @@
   "key": "scene-talk.continue-story.has-hosted-the-debate-for-for-years-the-year-one-candidate-stayed-home-the-empty",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "{outlet} has hosted the debate for {office} for years. The year one candidate stayed home, the empty podium got more attention than the answers.",
+  "text": "An empty podium gets more attention than the answers do, and {outlet} would rather that not happen at the {office} debate.",
   "uses": [
     {
       "subject": "scene",
@@ -103710,7 +103710,7 @@
   "key": "scene-talk.reply-tell.i-remember-that-debate-for-the-empty-podium-was-all-anyone-talked-about",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I remember that debate for {office}. The empty podium was all anyone talked about.",
+  "text": "I understand. An empty podium would say something about {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -103938,7 +103938,7 @@
   "key": "scene-talk.continue-counter.then-what-about-a-shorter-format-for-three-questions-no-rebuttals-no-crowd",
   "move": "continue-counter",
   "kind": "spoken",
-  "text": "Then what about a shorter format for {office}: three questions, no rebuttals, no crowd?",
+  "text": "Then what about a shorter format for {office}, with fewer questions and no rebuttals?",
   "uses": [
     {
       "subject": "scene",
@@ -103970,7 +103970,7 @@
   "key": "scene-talk.reply-agree.three-questions-with-no-crowd-i-ll-do-that-for",
   "move": "reply-agree",
   "kind": "spoken",
-  "text": "Three questions with no crowd. I'll do that for {outlet}.",
+  "text": "A shorter format with fewer questions. I'll do that for {outlet}.",
   "uses": [
     {
       "subject": "scene",
@@ -104002,7 +104002,7 @@
   "key": "scene-talk.follow-thank.thank-you-will-send-the-rules-for-today",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. {outlet} will send the rules for {office} today.",
+  "text": "Thank you. {outlet} will send the rules for {office} soon.",
   "uses": [
     {
       "subject": "scene",
@@ -104035,7 +104035,7 @@
   "key": "scene-talk.reply-bargain.i-ll-do-three-questions-if-every-candidate-does-the-same-for",
   "move": "reply-bargain",
   "kind": "spoken",
-  "text": "I'll do three questions if every candidate does the same for {office}.",
+  "text": "I'll do the short format if every candidate does the same for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -104195,7 +104195,7 @@
   "key": "scene-talk.reply-agree.my-campaign-manager-can-speak-for-me-on-i-ll-let-them-know",
   "move": "reply-agree",
   "kind": "spoken",
-  "text": "My campaign manager can speak for me on {office}. I'll let them know.",
+  "text": "Someone from my campaign can speak for me on {office}. I'll let them know.",
   "uses": [
     {
       "subject": "scene",
@@ -104323,7 +104323,7 @@
   "key": "scene-talk.continue-story.a-candidate-once-told-they-wouldn-t-debate-for-and-then-showed-up-the-day-before",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "A candidate once told {outlet} they wouldn't debate for {office}, and then showed up the day before. We kept their podium, and they used it.",
+  "text": "Some candidates change their mind late, and {outlet} keeps a podium ready for them at the {office} debate.",
   "uses": [
     {
       "subject": "scene",
@@ -104356,7 +104356,7 @@
   "key": "scene-talk.reply-tell.i-ve-changed-my-mind-at-the-last-minute-before-i-m-not-there-yet-on",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I've changed my mind at the last minute before. I'm not there yet on {office}.",
+  "text": "I might change my mind late. I'm not there yet on {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -105093,7 +105093,7 @@
   "key": "scene-talk.continue-story.i-got-into-this-after-a-long-wait-at-a-bus-stop-bench-that-never-got-fixed-that",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "I got into this after a long wait at a bus stop bench that never got fixed. That's why I'm here for {office}.",
+  "text": "People come to a campaign because something in their life never got fixed. That's why I'm here for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -105125,7 +105125,7 @@
   "key": "scene-talk.reply-tell.mine-was-a-pothole-in-front-of-my-house-it-s-why-i-m-running-for",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "Mine was a pothole in front of my house. It's why I'm running for {office}.",
+  "text": "Something never got fixed for me too. It's why I'm running for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -105157,7 +105157,7 @@
   "key": "scene-talk.follow-comfort.a-pothole-will-do-it-thank-you-for-running-for",
   "move": "follow-comfort",
   "kind": "spoken",
-  "text": "A pothole will do it. Thank you for running for {office}.",
+  "text": "That will do it. Thank you for running for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -105637,7 +105637,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-go-this-week-for",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll go this week for {office}.",
+  "text": "Thank you. I'll go and ask for {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -105733,7 +105733,7 @@
   "key": "scene-talk.continue-story.another-candidate-turned-me-down-once-for-i-went-home-and-wrote-them-a-letter-in",
   "move": "continue-story",
   "kind": "spoken",
-  "text": "Another candidate turned me down once for {office}. I went home and wrote them a letter instead.",
+  "text": "Volunteers get turned down sometimes, and some write a letter instead of giving up on {office}.",
   "uses": [
     {
       "subject": "scene",
@@ -105765,7 +105765,7 @@
   "key": "scene-talk.reply-tell.i-turned-down-a-volunteer-once-and-i-still-think-about-it-that-s-why-i-m-slow-to",
   "move": "reply-tell",
   "kind": "spoken",
-  "text": "I turned down a volunteer once, and I still think about it. That's why I'm slow to say yes on {office}.",
+  "text": "I'm slow to say yes to volunteers on {office}. It's nothing personal.",
   "uses": [
     {
       "subject": "scene",
