@@ -101871,7 +101871,7 @@
   "key": "scene-talk.follow-thank.thank-you-that-means-more-than-you-know-in",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. That means more than you know in {place}.",
+  "text": "That means a lot. That means more than you know in {place}.",
   "uses": [
     {
       "subject": "scene",
@@ -102097,7 +102097,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-send-the-date-for-today",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll send you the details for {office} today.",
+  "text": "I'm glad to hear it. I'll send you the details for {office} today.",
   "uses": [
     {
       "subject": "scene",
@@ -102615,7 +102615,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-go-there-this-week-for",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll look for them this week for {office}.",
+  "text": "That's kind of you. I'll look for them this week for {office}.",
   "uses": [
     {
       "subject": "scene",
