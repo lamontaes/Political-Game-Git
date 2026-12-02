@@ -102542,10 +102542,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.alright-thank-you-for-not-letting-me-spiral-over-given",
+      "key": "scene-talk.reply-thank.thank-you-for-not-letting-me-spiral-over-given",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Alright. Thank you for not letting me spiral over {given}.",
+      "text": "Thank you for not letting me spiral over {given}.",
       "uses": [
         {
           "subject": "scene",
@@ -102871,10 +102871,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.you-talked-to-plenty-of-people-margin-is-the-count-and-it-isn-t-one-thing-you-di",
+      "key": "scene-talk.follow-comfort.you-talked-to-plenty-of-people-margin-is-spread-over-everyone-who-voted-and-it-i",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "You talked to plenty of people. {margin} is the count, and it isn't one thing you did or didn't do.",
+      "text": "You talked to plenty of people. {margin} is spread over everyone who voted, and it isn't one thing you did or didn't do.",
       "uses": [
         {
           "subject": "scene",
@@ -102931,10 +102931,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-ask.do-you-mean-that-about-office-or-is-it-the-loss-talking-i-d-rather-you-told-me-w",
+      "key": "scene-talk.follow-ask.you-said-you-ll-be-here-more-now-do-you-mean-that-after-office-or-is-it-the-loss",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "Do you mean that about {office}, or is it the loss talking? I'd rather you told me what you want it to look like.",
+      "text": "You said you'll be here more now. Do you mean that after {office}, or is it the loss talking? I'd rather you told me what you want it to look like.",
       "uses": [
         {
           "subject": "scene",
@@ -103003,7 +103003,7 @@
           "role": "asked",
           "purpose": "family-loss",
           "key": "loss",
-          "after": "scene-talk.follow-comfort.you-talked-to-plenty-of-people-margin-is-the-count-and-it-isn-t-one-thing-you-di",
+          "after": "scene-talk.follow-comfort.you-talked-to-plenty-of-people-margin-is-spread-over-everyone-who-voted-and-it-i",
           "requiresFacts": ["office"]
         }
       ],
@@ -103033,7 +103033,7 @@
           "role": "asked",
           "purpose": "family-loss",
           "key": "loss",
-          "after": "scene-talk.follow-comfort.you-talked-to-plenty-of-people-margin-is-the-count-and-it-isn-t-one-thing-you-di",
+          "after": "scene-talk.follow-comfort.you-talked-to-plenty-of-people-margin-is-spread-over-everyone-who-voted-and-it-i",
           "requiresFacts": ["opponent"]
         }
       ],
@@ -103063,7 +103063,7 @@
           "role": "asked",
           "purpose": "family-loss",
           "key": "loss",
-          "after": "scene-talk.follow-comfort.you-talked-to-plenty-of-people-margin-is-the-count-and-it-isn-t-one-thing-you-di",
+          "after": "scene-talk.follow-comfort.you-talked-to-plenty-of-people-margin-is-spread-over-everyone-who-voted-and-it-i",
           "requiresFacts": ["office"]
         }
       ],
@@ -103153,7 +103153,7 @@
           "role": "asked",
           "purpose": "family-loss",
           "key": "loss",
-          "after": "scene-talk.follow-ask.do-you-mean-that-about-office-or-is-it-the-loss-talking-i-d-rather-you-told-me-w",
+          "after": "scene-talk.follow-ask.you-said-you-ll-be-here-more-now-do-you-mean-that-after-office-or-is-it-the-loss",
           "requiresFacts": ["office"]
         }
       ],
@@ -103183,7 +103183,7 @@
           "role": "asked",
           "purpose": "family-loss",
           "key": "loss",
-          "after": "scene-talk.follow-ask.do-you-mean-that-about-office-or-is-it-the-loss-talking-i-d-rather-you-told-me-w",
+          "after": "scene-talk.follow-ask.you-said-you-ll-be-here-more-now-do-you-mean-that-after-office-or-is-it-the-loss",
           "requiresFacts": ["office"]
         }
       ],
@@ -104424,10 +104424,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.alright-then-tell-me-when-you-can-i-ll-wait-and-i-won-t-push-on-office",
+      "key": "scene-talk.follow-accept.then-tell-me-when-you-can-i-ll-wait-and-i-won-t-push-on-office",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. Then tell me when you can. I'll wait, and I won't push on {office}.",
+      "text": "Then tell me when you can. I'll wait, and I won't push on {office}.",
       "uses": [
         {
           "subject": "scene",
