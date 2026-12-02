@@ -5,7 +5,7 @@
   "kinds": {
     "inaugural": {
       "surface": "dialogue",
-      "bridges": ["theme", "second"],
+      "bridges": ["theme", "second", "third"],
       "budgets": {
         "*": 3,
         "theme-name": 1,
@@ -74,6 +74,34 @@
         {
           "name": "second",
           "point": 1,
+          "when": ["about"],
+          "camera": "country",
+          "shapes": [
+            "anchor-then-stand",
+            "contrast-stand-reason",
+            "creed-then-pledge",
+            "today-then-stand",
+            "contrast-then-stand",
+            "question-then-answer",
+            "stand-with-reason"
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
+        },
+        {
+          "name": "third",
+          "point": 2,
           "when": ["about"],
           "camera": "country",
           "shapes": [
@@ -194,7 +222,7 @@
     },
     "state-of-the-union": {
       "surface": "dialogue",
-      "bridges": ["theme", "second"],
+      "bridges": ["theme", "second", "third"],
       "budgets": {
         "*": 3,
         "theme-name": 1,
@@ -263,6 +291,34 @@
         {
           "name": "second",
           "point": 1,
+          "when": ["about"],
+          "camera": "country",
+          "shapes": [
+            "anchor-then-stand",
+            "contrast-stand-reason",
+            "creed-then-pledge",
+            "today-then-stand",
+            "contrast-then-stand",
+            "question-then-answer",
+            "stand-with-reason"
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
+        },
+        {
+          "name": "third",
+          "point": 2,
           "when": ["about"],
           "camera": "country",
           "shapes": [
@@ -389,7 +445,7 @@
     },
     "state-of-the-state": {
       "surface": "dialogue",
-      "bridges": ["theme", "second"],
+      "bridges": ["theme", "second", "third"],
       "budgets": {
         "*": 3,
         "theme-name": 1,
@@ -459,6 +515,34 @@
         {
           "name": "second",
           "point": 1,
+          "when": ["about"],
+          "camera": "country",
+          "shapes": [
+            "anchor-then-stand",
+            "contrast-stand-reason",
+            "creed-then-pledge",
+            "today-then-stand",
+            "contrast-then-stand",
+            "question-then-answer",
+            "stand-with-reason"
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
+        },
+        {
+          "name": "third",
+          "point": 2,
           "when": ["about"],
           "camera": "country",
           "shapes": [
@@ -750,7 +834,7 @@
     },
     "town-address": {
       "surface": "dialogue",
-      "bridges": ["theme", "second"],
+      "bridges": ["theme", "second", "third"],
       "budgets": {
         "*": 3,
         "theme-name": 1,
@@ -818,6 +902,33 @@
         {
           "name": "second",
           "point": 1,
+          "when": ["about"],
+          "camera": "country",
+          "shapes": [
+            "anchor-then-stand",
+            "creed-then-pledge",
+            "today-then-stand",
+            "contrast-then-stand",
+            "question-then-answer",
+            "stand-with-reason"
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
+        },
+        {
+          "name": "third",
+          "point": 2,
           "when": ["about"],
           "camera": "country",
           "shapes": [
@@ -937,7 +1048,7 @@
     },
     "campaign-speech": {
       "surface": "dialogue",
-      "bridges": ["theme", "second"],
+      "bridges": ["theme", "second", "third"],
       "budgets": {
         "*": 3,
         "theme-name": 1,
@@ -1001,6 +1112,33 @@
         {
           "name": "second",
           "point": 1,
+          "when": ["about"],
+          "camera": "country",
+          "shapes": [
+            "anchor-then-stand",
+            "creed-then-pledge",
+            "today-then-stand",
+            "contrast-then-stand",
+            "question-then-answer",
+            "stand-with-reason"
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
+        },
+        {
+          "name": "third",
+          "point": 2,
           "when": ["about"],
           "camera": "country",
           "shapes": [
