@@ -4824,6 +4824,165 @@
       "author": "the local and campaign speeches writer",
       "date": "2026-11-25",
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
+    },
+    {
+      "key": "outline-local.send-off.cl-if-you-want-to-talk-about-about-my-door-is-open-and-so-is-the-next-mee",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "If you want to talk about {about}, my door is open, and so is the next meeting of {body-name}.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about", "body-name"]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about", "body-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["state-of-the-city-situation"]
+    },
+    {
+      "key": "outline-local.send-off.cl-i-ll-bring-about-back-before-body-name-when-the-budget-comes-up",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "I'll bring {about} back before {body-name} when the budget comes up.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about", "body-name"]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about", "body-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-persistent"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["state-of-the-city-situation"]
+    },
+    {
+      "key": "outline-local.send-off.cl-think-about-about-before-the-next-meeting-and-bring-me-what-you-think",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Think about {about} before the next meeting, and bring me what you think.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-friendly"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["state-of-the-city-situation"]
+    },
+    {
+      "key": "outline-local.send-off.cl-i-ve-said-where-i-stand-on-about-tell-me-where-you-stand",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "I've said where I stand on {about}. Tell me where you stand.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": ["personality-v1:facet-humble", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["state-of-the-city-situation"]
+    },
+    {
+      "key": "outline-local.send-off.cl-whatever-else-happens-this-year-you-ll-hear-about-about-from-me-before",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Whatever else happens this year, you'll hear about {about} from me before you hear it from anyone else.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": ["personality-v1:facet-duty-bound", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["state-of-the-city-situation"]
+    },
+    {
+      "key": "outline-local.send-off.cl-on-about-i-d-rather-be-argued-with-than-agreed-with-by-people-who-have",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "On {about}, I'd rather be argued with than agreed with by people who haven't thought it through.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-argumentative"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["state-of-the-city-situation"]
     }
   ]
 }

@@ -6095,6 +6095,269 @@
       "author": "the stand-and-close writer",
       "date": "2026-11-24",
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
+    },
+    {
+      "key": "outline-theme.send-off.cl-i-ll-keep-working-on-about-until-it-s-done-or-until-i-ve-told-you-plai",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "I'll keep working on {about} until it's done, or until I've told you plainly why it can't be.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-persistent",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.send-off.cl-whatever-happens-on-about-you-will-hear-it-from-me-first",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Whatever happens on {about}, you will hear it from me first.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": ["personality-v1:facet-duty-bound", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.send-off.cl-come-back-to-me-on-about-and-i-ll-tell-you-where-it-stands",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Come back to me on {about}, and I'll tell you where it stands.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.send-off.cl-whatever-else-we-argue-about-let-us-argue-about-about-honestly",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Whatever else we argue about, let us argue about {about} honestly.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": ["personality-v1:facet-fair-minded", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.send-off.cl-on-about-i-ve-said-what-i-think-now-i-want-to-hear-what-you-think",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "On {about}, I've said what I think. Now I want to hear what you think.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": ["personality-v1:facet-humble", "personality-v1:facet-friendly"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.send-off.cl-think-about-about-this-week-and-tell-someone-you-trust-what-you-decide",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Think about {about} this week, and tell someone you trust what you decide.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-nurturing"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.send-off.cl-there-is-a-lot-left-to-do-and-about-is-the-part-i-would-not-want-to-le",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "There is a lot left to do, and {about} is the part I would not want to leave to someone else.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-ambitious",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.send-off.cl-if-i-m-wrong-about-about-i-expect-to-hear-it-and-i-expect-to-listen",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "If I'm wrong about {about}, I expect to hear it, and I expect to listen.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-humble",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
     }
   ]
 }
