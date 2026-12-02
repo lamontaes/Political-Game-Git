@@ -14,7 +14,17 @@
       "no-figure-in-talk"
     ]
   },
-  "waiting": {},
+  "waiting": {
+    "scene-talk.follow-thank.care-visit-then-it-s-settled-i-ll-leave-the-telling-of-relative-to-you-and-i-ll-rest": [
+      "no-thats-settled"
+    ],
+    "scene-talk.follow-thank.homecoming-then-that-s-settled-for-tonight-i-m-glad-we-got-that-far-with-child-asleep-down": [
+      "no-thats-settled"
+    ],
+    "scene-talk.follow-thank.move-in-ask-then-it-s-settled-between-us-i-ll-go-and-tell-asked-has-family": [
+      "no-thats-settled"
+    ]
+  },
   "sample": {
     "scene-talk.close-accept.all-right-i-won-t-call-about-position-again": [
       "alright-in-dialogue"

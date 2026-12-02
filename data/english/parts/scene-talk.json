@@ -91948,7 +91948,87 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "condition",
+          "after": "scene-talk.continue-condition.homecoming-before-i-come-in-i-want-to-be-the-one-who-tells-child-not-you-and-not-anyone-els",
+          "beat": "condition"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.continue-condition.homecoming-before-we-go-any-further-i-d-like-to-be-the-one-who-tells-child-can-you-give-me",
+          "beat": "condition"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.continue-condition.homecoming-one-condition-and-it-s-small-don-t-let-child-hear-about-this-from-anyone-but-us",
+          "beat": "condition"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.continue-condition.homecoming-after-away-i-need-one-thing-from-you-don-t-make-me-earn-this-room-twice",
+          "beat": "condition"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.continue-condition.homecoming-stay-but-tell-me-where-you-go-when-you-go-out-i-can-t-wait-up-again-in-place-lik",
+          "beat": "condition"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.continue-condition.homecoming-you-can-come-back-but-not-on-the-old-terms-i-need-to-hear-you-ll-be-here-for-chi",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.homecoming-i-can-t-give-you-a-date-for-that-yet-ask-me-when-place-is-quiet-and-i-ve-seen-yo",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't give you a date for that yet. Ask me when {place} is quiet and I've seen you settle.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "scene-talk.continue-condition.homecoming-i-ll-pay-my-way-once-i-m-working-i-only-need-you-to-give-me-the-time-to-find-som",
           "beat": "condition"
         }
       ],
@@ -96053,9 +96133,26 @@
           "role": "asked",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.continue-suggest.move-in-ask-maybe-we-take-it-a-month-at-a-time-and-see-how-it-feels-in-place",
+          "after": "scene-talk.continue-suggest.move-in-ask-maybe-i-start-by-staying-the-weekends-in-place-and-the-rest-comes-by-degrees",
           "beat": "suggest"
-        },
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
+    },
+    {
+      "key": "scene-talk.reply-decline.move-in-ask-i-d-rather-not-count-in-months-it-makes-living-in-place-sound-like-a-trial",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not count in months. It makes living in {place} sound like a trial.",
+      "uses": [
         {
           "subject": "scene",
           "step": "reply",
@@ -96063,7 +96160,7 @@
           "role": "asked",
           "purpose": "move-in-ask",
           "key": "favor-asked",
-          "after": "scene-talk.continue-suggest.move-in-ask-maybe-i-start-by-staying-the-weekends-in-place-and-the-rest-comes-by-degrees",
+          "after": "scene-talk.continue-suggest.move-in-ask-maybe-we-take-it-a-month-at-a-time-and-see-how-it-feels-in-place",
           "beat": "suggest"
         }
       ],
@@ -102617,7 +102714,24 @@
           "key": "arrival",
           "after": "scene-talk.follow-answer.homecoming-that-i-m-home-that-i-m-sorry-for-the-time-i-lost-with-child-and-that-i-m-staying",
           "beat": "suggest"
-        },
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "arrival"
+      },
+      "elements": ["a-text-asking-if-you-want-to-talk"]
+    },
+    {
+      "key": "scene-talk.reply-agree.homecoming-that-s-somewhere-to-start-we-ll-ask-around-place-together",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's somewhere to start. We'll ask around {place} together.",
+      "uses": [
         {
           "subject": "scene",
           "step": "reply",
@@ -105122,7 +105236,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-agree.homecoming-that-works-for-me-we-ll-go-that-way-a-day-at-a-time-here-in-place",
+          "after": "scene-talk.reply-agree.homecoming-that-s-somewhere-to-start-we-ll-ask-around-place-together",
           "beat": "suggest",
           "requiresFacts": ["child"]
         },
