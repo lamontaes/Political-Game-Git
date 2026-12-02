@@ -13,7 +13,8 @@ import {
   deskBill,
 } from "./strips.mjs";
 import { moneyWords, dateWords } from "../../english/plain-words.mjs";
-import { speechCard, debateCard } from "./campaign-acts.mjs";
+import { speechCard, debateCard, platformCard } from "./campaign-acts.mjs";
+import { pager } from "./pager.mjs";
 
 export async function campaignParts(ctx) {
   const v = await ctx.api(`/api/campaign?id=${encodeURIComponent(ctx.me.id)}`);
@@ -22,6 +23,7 @@ export async function campaignParts(ctx) {
     filing,
     contest,
     campaign,
+    stands,
     pollSample,
     pollPrice,
     petition,
@@ -29,6 +31,7 @@ export async function campaignParts(ctx) {
     standing,
     debates,
     team,
+    log,
     pictures,
     runningMate,
   } of v.campaigns) {
@@ -346,6 +349,16 @@ export async function campaignParts(ctx) {
           ],
         }),
       },
+      // The player's own platform (owner, Dec 1): each question the seat takes up, for or
+      // against, set here and nowhere else; pressing the side already taken takes it off.
+      {
+        group: T.groupSpeak,
+        title: T.platform,
+        picture: pictures?.speech,
+        load: async () => ({
+          nodes: [platformCard({ ctx, filing, campaign, stands })],
+        }),
+      },
       // A debate the outlet invited the candidates to: one position (or a pass) on each question it asks.
       ...(debates ?? []).map((debate) => ({
         group: T.groupSpeak,
@@ -476,6 +489,55 @@ export async function campaignParts(ctx) {
                   ...team.volunteers.map((p) =>
                     ctx.row(p.name, labelsC.volunteer),
                   ),
+                ),
+              ]
+            : []),
+          // The log: each day's acts and what they did, from the campaign's records.
+          ...(log?.length
+            ? [
+                stripSection(
+                  5,
+                  ctx.controls.campaignLog.title,
+                  pager({
+                    items: log.map((entry) => ({
+                      label: dateWords(entry.date),
+                      value: [
+                        ctx.controls.campaignLog.acts[entry.act] ?? "",
+                        (entry.yes === undefined
+                          ? ctx.controls.campaignLog.reached
+                          : ctx.controls.campaignLog.asked
+                        ).replace("{n}", entry.reached),
+                        entry.yes === undefined
+                          ? ""
+                          : ctx.controls.campaignLog.yes.replace(
+                              "{n}",
+                              entry.yes,
+                            ),
+                        entry.warmer
+                          ? ctx.controls.campaignLog.warmer.replace(
+                              "{n}",
+                              entry.warmer,
+                            )
+                          : "",
+                        entry.cooler
+                          ? ctx.controls.campaignLog.cooler.replace(
+                              "{n}",
+                              entry.cooler,
+                            )
+                          : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" \u00b7 "),
+                    })),
+                    render: (entry) => dotRows([entry]),
+                    rows: 5,
+                    columns: 1,
+                    rowHeight: 32,
+                    gap: 4,
+                    growRows: true,
+                    wholeRows: true,
+                    className: "campaign-log",
+                  }),
                 ),
               ]
             : []),

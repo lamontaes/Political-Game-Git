@@ -3699,7 +3699,11 @@ export function replyInScene(
       : undefined;
   const answer = reached?.lines.find((row) => row.role === "asker");
   const filingId = scene.cause.facts.filingId;
+  // A reply said inside a beat answers the beat (a worry, a condition), not
+  // the ask: what the ask's own reply does to the world is left to it.
+  const toAsk = !line.beat;
   const enlists =
+    toAsk &&
     !!stakeKind &&
     !!filingId &&
     line.move === "request" &&
@@ -3713,7 +3717,7 @@ export function replyInScene(
     (row) => row.key === "stake-worked" || row.key === "stake-gave",
   );
   const backing =
-    lossPart && line.move === "promise" && answer
+    toAsk && lossPart && line.move === "promise" && answer
       ? rulesFile.familyStakes.behindMoves.includes(answer.move)
         ? "behind"
         : rulesFile.familyStakes.doubtMoves.includes(answer.move)
@@ -3759,7 +3763,10 @@ export function replyInScene(
       typeKey: scene.typeKey,
       causeId: scene.cause.id,
       ...(scene.variant ? { variant: scene.variant.variant } : {}),
-      move: theirs ?? line.move,
+      // A reply inside a beat keeps its move apart (`beatMove`), so no
+      // engine that answers the ask by the reply's move (a candidacy, an
+      // offer, an endorsement) reads a turned-down condition as a no.
+      ...(toAsk ? { move: theirs ?? line.move } : { beatMove: line.move }),
       ...(theirs ? { asked: line.move } : {}),
       line: line.text,
       ...(stakeKind ? { stake: stakeKind } : {}),
@@ -3914,7 +3921,7 @@ export function replyInScene(
       undefined,
       { cause: `scene-ending:${ending!.keeps}`, sourceId: id },
     );
-  if (stakeKind && line.move === "deflect")
+  if (toAsk && stakeKind && line.move === "deflect")
     coreAPI(core).relationship(
       scene.askedId,
       scene.askerId,
