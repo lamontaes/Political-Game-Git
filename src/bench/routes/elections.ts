@@ -79,8 +79,9 @@ export const electionsRoutes: readonly Route[] = [
                 date,
               ),
               // The card shows election morning, not the midnight the
-              // clock stopped at to ask.
-              at: { date, minuteOfDay: state.player.dayStartMinute() },
+              // clock stopped at to ask; the clock moves to the same moment
+              // when the morning is over (`settleMorning`).
+              at: state.player.morningOn(date),
             }
           : null,
       );
@@ -92,7 +93,11 @@ export const electionsRoutes: readonly Route[] = [
     match: ({ request, url }) =>
       request.method === "POST" && url.pathname === "/api/election-day/done",
     run: async ({ send }) => {
-      if (state.player) state.player.candidateMorning = undefined;
+      if (state.player) {
+        const date = state.player.candidateMorning;
+        state.player.candidateMorning = undefined;
+        if (date) state.player.settleMorning(date);
+      }
       send(200, { ok: true });
       return;
     },

@@ -23,6 +23,8 @@
 /tests/src/core2/gov-rules/place-population.ts @lamontaes
 /src/core2/group-quarters-types.ts @lamontaes
 /tests/src/core2/group-quarters-types.ts @lamontaes
+/src/core2/household-shape.ts @lamontaes
+/tests/src/core2/household-shape.ts @lamontaes
 /src/core2/gov-rules/names-data.ts @lamontaes
 /tests/src/core2/gov-rules/names-data.ts @lamontaes
 /src/core2/gov-rules/given-name-cohorts.ts @lamontaes
@@ -184,6 +186,7 @@
 /tests/src/core2/modules/candidacy-constants.ts @lamontaes
 /tests/src/core2/at-large-choices.test.ts @lamontaes
 /tests/src/core2/at-large-race.test.ts @lamontaes
+/tests/src/core2/multi-member-district.test.ts @lamontaes
 /tests/src/core2/ballot-dead-candidate.test.ts @lamontaes
 /tests/src/core2/ballot-measures.test.ts @lamontaes
 /tests/src/core2/ballot-order.test.ts @lamontaes
@@ -212,6 +215,7 @@
 /tests/src/core2/door-pledge.test.ts @lamontaes
 /tests/src/core2/election-chief.test.ts @lamontaes
 /tests/src/core2/election-fields.test.ts @lamontaes
+/tests/src/core2/election-morning-clock.test.ts @lamontaes
 /tests/src/core2/election-notice.test.ts @lamontaes
 /tests/src/core2/election-ties-race-size.test.ts @lamontaes
 /tests/src/core2/election-ties.test.ts @lamontaes
@@ -332,7 +336,10 @@
 /tests/src/core2/committee-routing-played.test.ts @lamontaes
 /tests/src/core2/committee-seated-by-leadership.test.ts @lamontaes
 /tests/src/core2/congress-budget-line-bill.test.ts @lamontaes
+/tests/src/core2/congress-budget-roll-record.test.ts @lamontaes
+/tests/src/core2/congress-committees.test.ts @lamontaes
 /tests/src/core2/congress-federal-routes.test.ts @lamontaes
+/tests/src/core2/congress-senate-floor-trade.test.ts @lamontaes
 /tests/src/core2/congress-wage-question.test.ts @lamontaes
 /tests/src/core2/consolidated-county-local-body.test.ts @lamontaes
 /tests/src/core2/county-board-chair.test.ts @lamontaes
@@ -1311,7 +1318,9 @@
 /tests/src/core2/history-mattered.test.ts @lamontaes
 /tests/src/core2/life-kinds-told.test.ts @lamontaes
 /tests/src/core2/life-record-elsewhere.test.ts @lamontaes
+/tests/src/core2/moved-in-children-order.test.ts @lamontaes
 /tests/src/core2/past.test.ts @lamontaes
+/tests/src/core2/pre-start-kind-index.test.ts @lamontaes
 /tests/src/core2/pre-start-people.test.ts @lamontaes
 /tests/src/core2/pre-start.test.ts @lamontaes
 /tests/src/core2/shared-history-past.test.ts @lamontaes
