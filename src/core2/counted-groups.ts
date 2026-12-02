@@ -154,6 +154,8 @@ export interface CountedHousehold {
   saving?: number;
   /** The day it moved into its place. */
   since?: IsoDate;
+  /** The shape the town drew it in (see HouseholdInput.shape). */
+  shape?: HouseholdInput["shape"];
   /** Its sampled county workers' employers (see HouseholdInput.employment). */
   employment?: HouseholdInput["employment"];
   /** The district it lives in, where its place has districts. */
@@ -844,6 +846,7 @@ export class CountedStore {
         ? { weight: facts.weight }
         : {}),
       ...(record.household.since ? { since: record.household.since } : {}),
+      ...(record.household.shape ? { shape: record.household.shape } : {}),
       ...(record.household.employment
         ? { employment: record.household.employment }
         : {}),
@@ -892,6 +895,7 @@ class HouseholdView implements ResidentHouseholdRecord {
       source: this.h.source,
       ...(this.h.quarters ? { quarters: this.h.quarters } : {}),
       ...(this.h.since ? { since: this.h.since } : {}),
+      ...(this.h.shape ? { shape: this.h.shape } : {}),
       ...(this.h.employment ? { employment: this.h.employment } : {}),
     };
   }
