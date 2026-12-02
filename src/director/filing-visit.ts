@@ -511,7 +511,7 @@ function recordReply(
     facts: {
       typeKey: FILING_CLERK.key,
       causeId: contestId,
-      move: line.move,
+      ...(line.beat ? { beatMove: line.move } : { move: line.move }),
       line: line.text,
       ...(filingId ? { filingId } : {}),
       ...(ending ? { ending: ending.id, keeps: ending.keeps } : {}),
