@@ -37234,7 +37234,7 @@
       "key": "conversation.interview-question-answer-plain.push-i-ve-thought-hard-about-and-i-m-for-it",
       "move": "interview-question-answer-plain",
       "kind": "spoken",
-      "text": "I've weighed {about}, and the people it helps decide it.",
+      "text": "I've weighed {about}, and I come down on the side of the people it would help.",
       "uses": [
         {
           "move": "interview-question-answer-plain",
@@ -37306,7 +37306,7 @@
       "key": "conversation.interview-question-answer-plain.push-no-i-m-against-and-i-ll-say-why",
       "move": "interview-question-answer-plain",
       "kind": "spoken",
-      "text": "I'm against {about}. The promise outruns what it delivers.",
+      "text": "I'm against {about}. I don't think it would do what it promises.",
       "uses": [
         {
           "move": "interview-question-answer-plain",
@@ -37378,7 +37378,7 @@
       "key": "conversation.interview-question-answer-plain.push-i-oppose-because-the-cost-is-too-high",
       "move": "interview-question-answer-plain",
       "kind": "spoken",
-      "text": "No on {about}. I'd rather say so than disappoint people.",
+      "text": "No on {about}. I'd rather say so than promise what I can't deliver.",
       "uses": [
         {
           "move": "interview-question-answer-plain",
