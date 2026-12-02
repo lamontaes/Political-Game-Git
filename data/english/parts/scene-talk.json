@@ -147519,10 +147519,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-counter.job-offer-what-if-i-held-position-open-until-deadline-and-you-told-me-what-would-change-yo",
+      "key": "scene-talk.continue-counter.job-offer-what-if-i-held-the-job-open-until-deadline-and-you-told-me-what-would-change-you",
       "move": "continue-counter",
       "kind": "spoken",
-      "text": "What if I held {position} open until {deadline}, and you told me what would change your answer?",
+      "text": "What if I held the job open until {deadline}, and you told me what would change your answer?",
       "uses": [
         {
           "subject": "scene",
@@ -147592,7 +147592,7 @@
           "role": "asked",
           "purpose": "job-offer",
           "key": "favor-asked",
-          "after": "scene-talk.continue-counter.job-offer-what-if-i-held-position-open-until-deadline-and-you-told-me-what-would-change-yo",
+          "after": "scene-talk.continue-counter.job-offer-what-if-i-held-the-job-open-until-deadline-and-you-told-me-what-would-change-you",
           "beat": "counter"
         }
       ],
@@ -147662,7 +147662,7 @@
           "role": "asked",
           "purpose": "job-offer",
           "key": "favor-asked",
-          "after": "scene-talk.continue-counter.job-offer-what-if-i-held-position-open-until-deadline-and-you-told-me-what-would-change-yo",
+          "after": "scene-talk.continue-counter.job-offer-what-if-i-held-the-job-open-until-deadline-and-you-told-me-what-would-change-you",
           "beat": "counter"
         }
       ],
