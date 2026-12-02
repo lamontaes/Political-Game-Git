@@ -101752,10 +101752,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-tell.then-i-m-telling-the-room-every-vote-counted-and-that-i-ll-work-for-the-ones-who",
+      "key": "scene-talk.reply-tell.then-i-m-telling-the-room-every-vote-counted-and-that-office-will-have-my-work-w",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Then I'm telling the room every vote counted, and that I'll work for the ones who didn't give me theirs.",
+      "text": "Then I'm telling the room every vote counted, and that {office} will have my work, whoever gave me theirs.",
       "uses": [
         {
           "subject": "scene",
@@ -101764,7 +101764,8 @@
           "role": "asked",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.follow-answer.it-s-enough-that-nobody-has-a-reason-to-argue-say-it-plainly-and-let-the-count-f"
+          "after": "scene-talk.follow-answer.it-s-enough-that-nobody-has-a-reason-to-argue-say-it-plainly-and-let-the-count-f",
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "warm",
@@ -101844,7 +101845,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-tell.then-i-m-telling-the-room-every-vote-counted-and-that-i-ll-work-for-the-ones-who",
+          "after": "scene-talk.reply-tell.then-i-m-telling-the-room-every-vote-counted-and-that-office-will-have-my-work-w",
           "requiresFacts": ["office"]
         }
       ],
@@ -101859,10 +101860,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.they-ll-remember-it-a-story-like-that-gets-told-for-years",
+      "key": "scene-talk.follow-accept.they-ll-remember-it-a-story-like-that-gets-told-for-years-and-office-will-be-in",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "They'll remember it. A story like that gets told for years.",
+      "text": "They'll remember it. A story like that gets told for years, and {office} will be in it.",
       "uses": [
         {
           "subject": "scene",
@@ -101871,7 +101872,8 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-answer.i-ll-say-it-everyone-in-place-who-stayed-home-today-should-know-what-one-vote-di"
+          "after": "scene-talk.reply-answer.i-ll-say-it-everyone-in-place-who-stayed-home-today-should-know-what-one-vote-di",
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "warm",
@@ -101948,10 +101950,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.then-i-ll-tell-the-room-it-s-close-enough-that-every-one-of-them-can-say-they-ma",
+      "key": "scene-talk.reply-tell.then-i-ll-tell-the-room-office-was-close-enough-that-every-one-of-them-can-say-t",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Then I'll tell the room it's close enough that every one of them can say they mattered.",
+      "text": "Then I'll tell the room {office} was close enough that every one of them can say they mattered.",
       "uses": [
         {
           "subject": "scene",
@@ -101960,7 +101962,8 @@
           "role": "asked",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.follow-answer.opponent-can-ask-don-t-promise-anything-today-that-you-d-have-to-take-back"
+          "after": "scene-talk.follow-answer.opponent-can-ask-don-t-promise-anything-today-that-you-d-have-to-take-back",
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "warm",
@@ -102049,7 +102052,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-tell.then-i-ll-tell-the-room-it-s-close-enough-that-every-one-of-them-can-say-they-ma",
+          "after": "scene-talk.reply-tell.then-i-ll-tell-the-room-office-was-close-enough-that-every-one-of-them-can-say-t",
           "requiresFacts": ["office"]
         }
       ],
@@ -102208,10 +102211,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-answer.then-i-ll-say-it-to-their-faces-and-i-ll-ask-for-the-year",
+      "key": "scene-talk.reply-answer.then-i-ll-say-it-to-their-faces-and-i-ll-ask-for-the-year-in-office",
       "move": "reply-answer",
       "kind": "spoken",
-      "text": "Then I'll say it to their faces, and I'll ask for the year.",
+      "text": "Then I'll say it to their faces, and I'll ask for the year in {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -102220,7 +102223,8 @@
           "role": "asked",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.follow-answer.say-you-know-how-it-feels-then-ask-them-to-give-you-the-first-year-in-office-bef"
+          "after": "scene-talk.follow-answer.say-you-know-how-it-feels-then-ask-them-to-give-you-the-first-year-in-office-bef",
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "steady",
@@ -102300,7 +102304,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-answer.then-i-ll-say-it-to-their-faces-and-i-ll-ask-for-the-year",
+          "after": "scene-talk.reply-answer.then-i-ll-say-it-to-their-faces-and-i-ll-ask-for-the-year-in-office",
           "requiresFacts": ["office"]
         }
       ],
