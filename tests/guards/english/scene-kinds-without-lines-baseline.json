@@ -1,0 +1,17 @@
+{
+  "about": "Scene kinds (situation types with a purpose) that can fire and have no lines in the bank, as of Dec 2, 2026. Used only when MODE is \"shrinking\" in tests/guards/english/scene-kinds-have-lines.test.ts: a kind not listed here that is empty fails, and a listed kind that now has lines fails until it is removed, so the list only shrinks. Unused while MODE is \"strict\".",
+  "kinds": [
+    "prison-visit",
+    "advice",
+    "accusation",
+    "warning",
+    "appointment",
+    "recall",
+    "constituent-stop",
+    "family-loss",
+    "lobby-remembers",
+    "floor-debate",
+    "hearing-witness",
+    "swearing-in"
+  ]
+}
