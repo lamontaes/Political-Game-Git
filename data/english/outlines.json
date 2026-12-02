@@ -1631,5 +1631,28 @@
       "spread": "14 to 45",
       "note": "How many days back a relative's letter (family.contact) is still this evening's news for the entry."
     }
+  },
+  "pointFacts": {
+    "note": "The facts that belong to one point of a text (its stand): a section said on a further point (`point`) leaves the text's own out before its point's facts are laid over them, so a line gated on the first point's stance, law or question never plays on the second (Story Speeches, Dec 2: 2,035 of 34,339 second-point sentences played a line gated on the stance the second point does not hold).",
+    "names": [
+      "about",
+      "about-one",
+      "belief",
+      "belief-after",
+      "belief-sentence",
+      "kind-policy",
+      "law-in-force",
+      "law-not-in-force",
+      "law-name",
+      "measure",
+      "other-side",
+      "side",
+      "stance-for",
+      "stance-against",
+      "to",
+      "turn-from",
+      "turn-to"
+    ],
+    "prefixes": ["today", "policy:"]
   }
 }

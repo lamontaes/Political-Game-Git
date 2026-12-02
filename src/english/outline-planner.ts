@@ -638,6 +638,25 @@ function joinClauses(saying: ToldSentence[], required: boolean[]): boolean {
   return !(pending && pendingRequired);
 }
 
+const POINT_FACTS = (
+  outlineData as unknown as {
+    pointFacts: { names: readonly string[]; prefixes: readonly string[] };
+  }
+).pointFacts;
+
+/** The text's facts without those of its own point (outlines.json `pointFacts`), for a section said on another point. */
+function withoutPointFacts(
+  facts: Readonly<Record<string, GroundedEnglishFact | undefined>>,
+): Record<string, GroundedEnglishFact | undefined> {
+  return Object.fromEntries(
+    Object.entries(facts).filter(
+      ([key]) =>
+        !POINT_FACTS.names.includes(key) &&
+        !POINT_FACTS.prefixes.some((prefix) => key.startsWith(prefix)),
+    ),
+  );
+}
+
 /** One telling; `full` says every optional section and move that fits. */
 function tellOnce(input: TellingInput, full: boolean): Told | null {
   const row = outlineRow(input.kind);
@@ -659,7 +678,7 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
     const point = section.point ? input.points?.[section.point - 1] : undefined;
     const own = point ? withPolicyFacts(point) : undefined;
     if (section.point && !own) continue;
-    const here = own ? { ...facts, ...own } : facts;
+    const here = own ? { ...withoutPointFacts(facts), ...own } : facts;
     const knownHere: TellingInput = own ? { ...known, facts: here } : known;
     if (!holds(here, section.when)) {
       if (section.required) return null;

@@ -44,6 +44,18 @@ const PIECES = [
     after: ["stand"],
   },
   {
+    key: "paragraph-test.against",
+    move: "turn",
+    text: "I'll keep standing against it in {place}.",
+    uses: use(["stance-against", "place"]),
+  },
+  {
+    key: "paragraph-test.for",
+    move: "turn",
+    text: "I'll stand for it in {place}.",
+    uses: use(["stance-for", "place"]),
+  },
+  {
     key: "paragraph-test.pledge",
     move: "pledge",
     text: "I'll sign the first bill that does it.",
@@ -77,6 +89,7 @@ vi.mock("../../../data/english/outlines.json", async (original) => {
               least: { value: 3 },
             },
             { name: "loose", shapes: ["lead-alone"] },
+            { name: "second", point: 1, shapes: ["turn-alone"] },
           ],
         },
       },
@@ -84,6 +97,7 @@ vi.mock("../../../data/english/outlines.json", async (original) => {
         ...data.default.shapes,
         "context-then-stand": { moves: ["context", "stand"] },
         "lead-alone": { moves: ["lead", "missing?"] },
+        "turn-alone": { moves: ["turn"] },
       },
     },
   };
@@ -160,6 +174,27 @@ describe("the planner's paragraph step", () => {
             ),
           }),
         ).toBe(row.text);
+  });
+});
+
+describe("a further point", () => {
+  it("says its own stance, never one the first point held", () => {
+    const text = tell({
+      kind: KIND,
+      facts: {
+        ...facts,
+        "stance-against": { text: "yes", sourceRecordIds: ["test:first"] },
+      },
+      points: [
+        { "stance-for": { text: "yes", sourceRecordIds: ["test:second"] } },
+      ],
+      momentKey: "point",
+      worldSeed: "paragraph-test",
+      sourceRecordIds: ["test:text"],
+      knower: "person:paragraph-test" as never,
+    })!;
+    const second = text.sentences.filter((row) => row.section === "second");
+    expect(second.map((row) => row.piece)).toEqual(["paragraph-test.for"]);
   });
 });
 
