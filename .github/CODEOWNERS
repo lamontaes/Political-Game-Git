@@ -1311,6 +1311,7 @@
 /tests/src/core2/history-mattered.test.ts @lamontaes
 /tests/src/core2/life-kinds-told.test.ts @lamontaes
 /tests/src/core2/life-record-elsewhere.test.ts @lamontaes
+/tests/src/core2/moved-in-children-order.test.ts @lamontaes
 /tests/src/core2/past.test.ts @lamontaes
 /tests/src/core2/pre-start-people.test.ts @lamontaes
 /tests/src/core2/pre-start.test.ts @lamontaes
