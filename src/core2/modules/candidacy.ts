@@ -2244,7 +2244,10 @@ function askForGroupCandidates(
     if (onlyGroupId && group.id !== onlyGroupId) continue;
     for (const person of members) {
       const recordId = `${GROUP_ASKED_EVENT}:${contest.id}:${group.id}:${person.id}`;
-      if (api.state.eventIds.has(recordId)) continue;
+      // One ask a day: a member of two groups the holder crossed is asked by
+      // the first, as a party asks one member a day.
+      if (api.state.eventIds.has(recordId) || askedToday(api).has(person.id))
+        continue;
       writeGroupAsk(
         api,
         contest,
