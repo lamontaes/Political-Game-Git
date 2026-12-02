@@ -892,6 +892,9 @@ function renderPacket(value) {
   packet = value ?? packet;
   const open = packet?.kind === "stop";
   $("hour").disabled = $("day").disabled = $("week").disabled = busy || open;
+  // A press while a press is still running does nothing (`act` takes one at a time), so
+  // the button says so instead of looking pressable and ignoring the click.
+  $("continue").disabled = busy;
   show("continue", packet?.kind === "stop");
   if (packet) {
     clockAt = packet.at;
@@ -992,6 +995,13 @@ async function act(path) {
       // (or, with no ballot here, go on with the day).
       await electionMorning(result.pollingPlace);
       busy = false;
+      // A Continue already spent the stop that brought the day here, so sending it again
+      // is refused as stale (every election morning reached by Continue, the second
+      // request of the recorded replays): take back what the server holds instead.
+      if (path.startsWith("/api/resume")) {
+        if (!(await resyncOpenStop())) await refresh();
+        return;
+      }
       return act(path);
     }
     await refresh();
