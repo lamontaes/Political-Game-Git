@@ -1843,7 +1843,9 @@ export function composeSceneTalk(
       "pieceKey" in worded &&
       [worded.pieceKey, ...(worded.pieceKeys ?? [])].some((key) =>
         saysAttributively(
-          options.parts?.find((row) => row.key === key)?.text ?? pieceText(key),
+          (
+            options as { parts?: readonly { key: string; text: string }[] }
+          ).parts?.find((row) => row.key === key)?.text ?? pieceText(key),
           known,
           full,
         ),
