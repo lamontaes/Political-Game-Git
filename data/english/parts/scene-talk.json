@@ -130219,6 +130219,1211 @@
         "a-text-asking-if-you-want-to-talk",
         "a-brother-sends-a-gift-each-christmas-and-gets-no-reply"
       ]
+    },
+    {
+      "key": "scene-talk.continue-condition.diploma-home-take-a-week-to-enjoy-school-short-being-behind-you-before-you-decide-anything-an",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Take a week to enjoy {school-short} being behind you before you decide anything, and then let's talk.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "promise",
+          "beat": "condition",
+          "requiresFacts": ["school-short"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "answer",
+          "beat": "condition",
+          "requiresFacts": ["school-short"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "apologize",
+          "beat": "condition",
+          "requiresFacts": ["school-short"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.diploma-home-i-m-proud-but-i-d-like-to-know-what-comes-after-school-short-before-the-party-s",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "I'm proud, but I'd like to know what comes after {school-short} before the party's over.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "promise",
+          "beat": "condition",
+          "requiresFacts": ["school-short"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "answer",
+          "beat": "condition",
+          "requiresFacts": ["school-short"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "apologize",
+          "beat": "condition",
+          "requiresFacts": ["school-short"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.diploma-home-a-week-sounds-right-i-ll-hold-off-and-then-we-ll-sit-down",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "A week sounds right. I'll hold off, and then we'll sit down.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.continue-condition.diploma-home-take-a-week-to-enjoy-school-short-being-behind-you-before-you-decide-anything-an",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.diploma-home-fair-i-ll-tell-you-what-i-m-thinking-before-the-week-is-out",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fair. I'll tell you what I'm thinking before the week is out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.continue-condition.diploma-home-i-m-proud-but-i-d-like-to-know-what-comes-after-school-short-before-the-party-s",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.diploma-home-a-few-days-maybe-i-d-rather-not-let-it-drift-too-long",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "A few days, maybe. I'd rather not let it drift too long.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.continue-condition.diploma-home-take-a-week-to-enjoy-school-short-being-behind-you-before-you-decide-anything-an",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.diploma-home-what-would-you-want-to-hear-from-me-about-what-comes-next",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would you want to hear from me about what comes next?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.continue-condition.diploma-home-i-m-proud-but-i-d-like-to-know-what-comes-after-school-short-before-the-party-s",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.diploma-home-i-m-not-ready-to-talk-about-it-yet-give-me-a-little-longer",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'm not ready to talk about it yet. Give me a little longer.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.continue-condition.diploma-home-take-a-week-to-enjoy-school-short-being-behind-you-before-you-decide-anything-an",
+          "beat": "condition"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.continue-condition.diploma-home-i-m-proud-but-i-d-like-to-know-what-comes-after-school-short-before-the-party-s",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.diploma-home-good-thank-you-that-s-all-i-ask",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. That's all I ask.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "agree",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.diploma-home-a-few-days-is-fine-i-ll-wait-until-you-re-ready",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "A few days is fine. I'll wait until you're ready.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.reply-bargain.diploma-home-a-few-days-maybe-i-d-rather-not-let-it-drift-too-long",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.diploma-home-just-that-you-ve-thought-about-it-a-plan-can-be-small-to-start",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Just that you've thought about it. A plan can be small to start.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.reply-ask.diploma-home-what-would-you-want-to-hear-from-me-about-what-comes-next",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.diploma-home-alright-take-the-time-the-offer-to-talk-stays",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. Take the time. The offer to talk stays.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.diploma-home-don-t-let-it-be-too-long-though-the-first-weeks-matter",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Don't let it be too long, though. The first weeks matter.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.diploma-home-i-m-proud-of-you-and-i-m-also-afraid-that-after-school-short-the-days-will-feel",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'm proud of you, and I'm also afraid that after {school-short} the days will feel empty.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "promise",
+          "beat": "worry",
+          "requiresFacts": ["school-short"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "answer",
+          "beat": "worry",
+          "requiresFacts": ["school-short"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "apologize",
+          "beat": "worry",
+          "requiresFacts": ["school-short"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.diploma-home-they-might-i-d-rather-you-know-that-than-pretend-so-tell-me-when-they-do",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "They might. I'd rather you know that than pretend, so tell me when they do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.continue-worry.diploma-home-i-m-proud-of-you-and-i-m-also-afraid-that-after-school-short-the-days-will-feel",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.diploma-home-i-ll-keep-busy-and-i-ll-tell-you-if-it-gets-heavy",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll keep busy, and I'll tell you if it gets heavy.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.continue-worry.diploma-home-i-m-proud-of-you-and-i-m-also-afraid-that-after-school-short-the-days-will-feel",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.diploma-home-i-ve-been-thinking-about-that-too-it-s-quiet-already",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I've been thinking about that too. It's quiet already.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.continue-worry.diploma-home-i-m-proud-of-you-and-i-m-also-afraid-that-after-school-short-the-days-will-feel",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.diploma-home-i-won-t-let-them-be-empty-i-already-have-things-in-mind",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I won't let them be empty. I already have things in mind.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.continue-worry.diploma-home-i-m-proud-of-you-and-i-m-also-afraid-that-after-school-short-the-days-will-feel",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.diploma-home-thank-you-i-ll-be-here-when-they-do",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'll be here when they do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "comfort",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.diploma-home-thank-you-that-s-the-answer-i-was-hoping-for",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's the answer I was hoping for.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.diploma-home-then-we-both-see-it-let-s-fill-them-together",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we both see it. Let's fill them together.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.diploma-home-good-i-m-glad-you-have-things-in-mind",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Good. I'm glad you have things in mind.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "disagree",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.diploma-home-maybe-we-sit-down-this-week-and-list-what-you-could-do-after-school-short-big-an",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe we sit down this week and list what you could do after {school-short}, big and small.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "promise",
+          "beat": "suggest",
+          "requiresFacts": ["school-short"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "answer",
+          "beat": "suggest",
+          "requiresFacts": ["school-short"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "apologize",
+          "beat": "suggest",
+          "requiresFacts": ["school-short"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.diploma-home-a-list-would-help-i-ll-bring-what-i-ve-been-thinking-about",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "A list would help. I'll bring what I've been thinking about.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.continue-suggest.diploma-home-maybe-we-sit-down-this-week-and-list-what-you-could-do-after-school-short-big-an",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.diploma-home-where-should-we-start-the-big-things-or-the-small-ones",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Where should we start, the big things or the small ones?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.continue-suggest.diploma-home-maybe-we-sit-down-this-week-and-list-what-you-could-do-after-school-short-big-an",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.diploma-home-i-d-rather-figure-it-out-on-my-own-first-i-ll-show-you-after",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather figure it out on my own first. I'll show you after.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.continue-suggest.diploma-home-maybe-we-sit-down-this-week-and-list-what-you-could-do-after-school-short-big-an",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.diploma-home-good-thank-you-i-ll-find-a-quiet-evening",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. I'll find a quiet evening.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "agree",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.diploma-home-the-small-ones-first-they-re-easier-and-they-get-you-moving",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The small ones first. They're easier, and they get you moving.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.reply-ask.diploma-home-where-should-we-start-the-big-things-or-the-small-ones",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.diploma-home-alright-on-your-own-first-i-ll-be-here-after",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. On your own first. I'll be here after.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.diploma-home-don-t-wait-until-it-s-all-figured-out-though-show-me-early",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Don't wait until it's all figured out, though. Show me early.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.diploma-home-the-days-after-school-short-are-strange-for-everyone-people-say-they-didn-t-know",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "The days after {school-short} are strange for everyone. People say they didn't know what to do with themselves for a while.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "promise",
+          "beat": "story",
+          "requiresFacts": ["school-short"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "answer",
+          "beat": "story",
+          "requiresFacts": ["school-short"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "apologize",
+          "beat": "story",
+          "requiresFacts": ["school-short"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.diploma-home-what-did-they-do-when-the-quiet-came",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What did they do when the quiet came?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.continue-story.diploma-home-the-days-after-school-short-are-strange-for-everyone-people-say-they-didn-t-know",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.diploma-home-i-m-starting-to-feel-that-already-it-s-good-to-know-it-s-normal",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm starting to feel that already. It's good to know it's normal.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.continue-story.diploma-home-the-days-after-school-short-are-strange-for-everyone-people-say-they-didn-t-know",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.diploma-home-thank-you-for-telling-me-it-makes-me-feel-less-alone-with-it",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me. It makes me feel less alone with it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.continue-story.diploma-home-the-days-after-school-short-are-strange-for-everyone-people-say-they-didn-t-know",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.diploma-home-mostly-they-found-one-small-thing-to-do-each-day-and-it-grew-from-there",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Mostly they found one small thing to do each day, and it grew from there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "scene-talk.reply-ask.diploma-home-what-did-they-do-when-the-quiet-came",
+          "beat": "story"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.diploma-home-then-you-re-doing-fine-just-keep-the-days-a-little-full",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then you're doing fine. Just keep the days a little full.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.diploma-home-i-ll-check-in-and-i-won-t-make-it-feel-like-a-test",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll check in, and I won't make it feel like a test.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "diploma-home",
+          "key": "diploma",
+          "after": "thank",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "diploma"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "family-grief-sets-the-clock-on-a-run"
+      ]
     }
   ]
 }
