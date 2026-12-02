@@ -117,7 +117,7 @@ import {
   settleObligation,
   type BillRow,
 } from "./legislature";
-import { promisesOf, recordAppeal, votesCast } from "./record";
+import { promisesOf, recordAppeal, votesCastCountOf } from "./record";
 import { withholdingOnPay } from "./budgets";
 import {
   areasAnswered,
@@ -6102,7 +6102,7 @@ function attackTarget(
   for (const row of raceCampaigns(api, campaign.contestId)) {
     if (row.candidateId === campaign.candidateId) continue;
     const items =
-      votesCast(api.state as CoreState, row.candidateId).length +
+      votesCastCountOf(api, row.candidateId) +
       promisesOf(api, row.candidateId).length;
     if (items > 0 && (!best || items > best.items)) best = { row, items };
   }
