@@ -26,7 +26,8 @@ import {
  * any level in the jurisdiction. Whoever decides to run files with the place's filing office,
  * on a platform from their own views.
  */
-import { votesCast } from "./record";
+import { voteCountOf, votesCast } from "./record";
+import { registerDerivedCache } from "../snapshot";
 import { leanOf } from "./legislature";
 import { viewOn } from "./views";
 import { bookkeeping } from "../bookkeeping";
@@ -414,7 +415,7 @@ function recordGapOf(
 ): number {
   const zero = api.parameter("zero");
   if (!contest.incumbentId || contest.incumbentId === person.id) return zero;
-  const votes = votesCast(api.state as CoreState, contest.incumbentId);
+  const votes = incumbentVotes(api, contest.incumbentId);
   if (!votes.length) return zero;
   const lean = leanOf(api, person.id, counted ? person : undefined);
   return Math.min(
@@ -424,12 +425,51 @@ function recordGapOf(
         sum +
         Math.max(
           zero,
-          -viewOn(api, person.id, vote.stance.question, lean) *
-            Math.sign(vote.stance.position),
+          -viewOn(api, person.id, vote.question, lean) * vote.sign,
         ),
       zero,
     ) / votes.length,
   );
+}
+
+/**
+ * An incumbent's votes as the gap reads them (the question and the side), read
+ * once for the day and kept while their count on the record stays the same: every
+ * resident weighing the seat reads the same votes, and a vote's stance never
+ * changes once it is cast.
+ */
+const incumbentVoteReads = new WeakMap<
+  object,
+  Map<
+    string,
+    {
+      date: string;
+      count: number;
+      votes: readonly { question: string; sign: number }[];
+    }
+  >
+>();
+registerDerivedCache(incumbentVoteReads);
+
+function incumbentVotes(
+  api: CoreAPI,
+  incumbentId: string,
+): readonly { question: string; sign: number }[] {
+  const count = voteCountOf(api, incumbentId);
+  let held = incumbentVoteReads.get(api.state);
+  if (!held) {
+    held = new Map();
+    incumbentVoteReads.set(api.state, held);
+  }
+  const kept = held.get(incumbentId);
+  if (kept && kept.date === api.state.date && kept.count === count)
+    return kept.votes;
+  const votes = votesCast(api.state as CoreState, incumbentId).map((vote) => ({
+    question: vote.stance.question,
+    sign: Math.sign(vote.stance.position),
+  }));
+  held.set(incumbentId, { date: api.state.date, count, votes });
+  return votes;
 }
 
 /**
