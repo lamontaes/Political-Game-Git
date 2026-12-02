@@ -1823,15 +1823,18 @@ $("continue").addEventListener("click", () => {
 let lying = false;
 /** Who you are talking to: their name on the box, and their bust lit on the strip above it. */
 async function setWho(personId, name, apart = false) {
+  // The same speaker on the next part keeps their bust: no blink on a Continue.
+  const same = Boolean(personId) && personId === talkPersonId && !apart;
   talkPersonId = personId;
   talkApart = apart;
   $("talk-name").textContent = name ?? "";
-  talkFace = undefined;
+  if (!same) talkFace = undefined;
   show("talk-who", Boolean(name));
   drawTalkStrip();
   // Someone in the room is already on the strip; anyone else stands there by their card's face.
   if (!personId || apart || here.people.some((p) => p.personId === personId))
     return;
+  if (same && talkFace) return;
   const c = await api(
     `/api/known?${new URLSearchParams({ id: me.id, other: personId })}`,
   ).catch(() => undefined);
@@ -2439,18 +2442,11 @@ async function showStory(momentId) {
         setBackdrop(beat.backdrop);
         drawHere(beat);
       }
-      // A speaker heard on a broadcast is named, never drawn in the room
-      // (the narrator said how it was heard); one on the montage or in the
-      // room stands on the strip. A cutaway (America, the state, home) shows
-      // its own people and the speaker only on the set, never on the strip
-      // as well (CTO, Nov 19 and Nov 24: "in a cutaway she belongs only in
-      // the corner").
-      setWho(
-        (beat ? beat.inRoom : story.speech.inRoom)
-          ? story.speech.speakerId
-          : null,
-        story.names[story.speech.speakerId],
-      );
+      // The speaker is always on the talk box (owner's Dec 1 sitting, C4: the
+      // President has no bust on the box during the address). A cutaway
+      // (America, the state, home) shows its own people in the corner, and the
+      // speaker is on the box by the face their card gives, as on the set.
+      setWho(story.speech.speakerId, story.names[story.speech.speakerId]);
       talkControls({ silent: false, leave: false });
       // Heard on a broadcast: the station over the line with its small icon
       // (owner, Oct 14: "a small card in the conversation text style with a
