@@ -92600,29 +92600,6 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-tell-running.office-have-you-thought-about-it-a-while-or-did-it-come-on-you-fast",
-      "move": "state-tell-running",
-      "kind": "spoken",
-      "text": "{office}. Have you thought about it a while, or did it come on you fast?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "tell-running",
-          "role": "asker",
-          "purpose": "filing-clerk",
-          "key": "routine",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": { "move": "tell-running", "key": "routine" },
-      "bearing": "curious",
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
       "key": "scene-talk.state-tell-race.i-have-filed-so-far-on-the-list-so-far-and-opponent-was-first-when",
       "move": "state-tell-race",
       "kind": "spoken",
