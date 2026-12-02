@@ -193,15 +193,21 @@ export function stagedPollingVisit(
     .map((row) => pollingContest(core, api, row));
   if (!contests.length) return null;
   const household = core.households.get(core.people.get(personId)!.householdId);
+  const polls = pollingPlaceFields(api, personId, date);
   return {
     record: kept,
     situationKey: DATA.situationKey,
     place: DATA.place,
     contests,
+    // A housemate who works that polling place is at work there, not a
+    // companion to walk in with: the voting engine's roster decides who works.
     withIds: (household?.memberIds ?? []).filter(
-      (id) => id !== personId && mayVoteOn(api, id, date),
+      (id) =>
+        id !== personId &&
+        mayVoteOn(api, id, date) &&
+        !polls.pollWorkerIds.includes(id),
     ),
-    ...pollingPlaceFields(api, personId, date),
+    ...polls,
   };
 }
 
