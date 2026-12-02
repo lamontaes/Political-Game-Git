@@ -194,9 +194,29 @@ function play(
       (controls.campaignOutings as Record<string, string>)[choice.outing],
       `${choice.outing}: ${where}`,
     ).toBeTruthy();
+  // The hall an event or a forum rents is priced on its card before it is booked (P49, P73a): the
+  // price the day's choice holds, whatever the campaign holds in cash.
+  for (const choice of view.outings) {
+    const hall = (choice as { hallMinor?: number }).hallMinor;
+    if (choice.outing === "event" || choice.outing === "forum")
+      expect(hall, `${choice.outing} shows its hall: ${where}`).toBeGreaterThan(
+        0,
+      );
+    else expect(hall, `${choice.outing}: ${where}`).toBeUndefined();
+  }
   expect(view.outings.find((c) => c.outing === "doors")!.available, where).toBe(
     true,
   );
+  // Each outing is a button on the campaign board (one click, owner Dec 1, P47 and P51): one that
+  // is out of reach today carries the reason the board words on hover.
+  for (const choice of view.outings)
+    if (!choice.available)
+      expect(
+        (controls.campaignUnavailable as Record<string, string>)[
+          choice.why?.key ?? ""
+        ],
+        `${choice.outing} is out of reach and says why: ${where}`,
+      ).toBeTruthy();
   expect(
     () =>
       campaignDay(core, "someone-else", { filingId: filing.id, kind: "rest" }),
