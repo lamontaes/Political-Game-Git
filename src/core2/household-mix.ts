@@ -1,7 +1,7 @@
 import { corePlaceByJurisdictionId } from "./place-lookup";
 import mixData from "./data/household-mix.json" with { type: "json" };
 import type { EntityId } from "./kernel/brands";
-import type { HouseholdShape } from "./types";
+import type { HouseholdShape } from "./household-shape";
 
 /** Where the counts came from, and how many geographies the survey gave and withheld. */
 export const HOUSEHOLD_MIX_META = mixData.meta;
