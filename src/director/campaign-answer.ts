@@ -6,9 +6,11 @@
  * (words-campaign-asks-spoken-by-trait). The answer itself is the ask's own
  * recorded answer; this only words it.
  */
+import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import type { CoreState, PersonId } from "../core2/types";
 import { wordSceneMove } from "../english/scene-talk-words";
 import { tieSide } from "./relation-facts";
+import { spoken } from "./words";
 
 export type CampaignAsk = "volunteer" | "endorse";
 
@@ -25,14 +27,32 @@ export function campaignAnswer(
   const speaker = core.people.get(input.speakerId);
   if (!speaker) return null;
   const side = tieSide(core, input.speakerId, input.playerId);
-  const facts = side
-    ? {
-        [`tie-${side.side}`]: {
-          text: speaker.givenName,
-          sourceRecordIds: [side.tieId],
-        },
-      }
-    : {};
+  const player = core.people.get(input.playerId);
+  const town = corePlaceByJurisdictionId(speaker.placeId as never);
+  // The speaker talks to the player by first name and from their own town,
+  // the same two facts every other scene carries, so an answer can say why
+  // in more than three words (the insert guard asks a longer line for one).
+  const facts = {
+    ...(player
+      ? {
+          first: {
+            text: player.givenName,
+            sourceRecordIds: [input.playerId],
+          },
+        }
+      : {}),
+    ...(town
+      ? { place: { text: spoken(town), sourceRecordIds: [speaker.placeId] } }
+      : {}),
+    ...(side
+      ? {
+          [`tie-${side.side}`]: {
+            text: speaker.givenName,
+            sourceRecordIds: [side.tieId],
+          },
+        }
+      : {}),
+  };
   const line = wordSceneMove({
     move: {
       step: "reply",
