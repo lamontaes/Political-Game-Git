@@ -19,6 +19,13 @@ const idsOf = (text: string) =>
   [...text.matchAll(/^### (\S+)$/gm)].map((m) => m[1]!);
 
 describe("words:review", () => {
+  it("reads a line judged only alone, with no line before it (Story Filing, Dec 2: review.ts crashed on it)", () => {
+    const alone = entriesOf({
+      lines: [{ line: "The papers go in by Friday.", alone: { id: "solo" } }],
+    });
+    expect(alone.map((row) => row.id)).toEqual(["solo"]);
+  });
+
   it("plants two that pass and one that fails in every batch, the key kept apart", () => {
     const { files, key } = plantedBatches(rule, entries);
     expect(files.size).toBe(1);

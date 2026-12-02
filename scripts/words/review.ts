@@ -403,7 +403,8 @@ export function entriesOf(sheet: {
   lines?: {
     line: string;
     alone?: { id: string };
-    after: { id: string; line: string }[];
+    /** The lines it was judged after; a line judged only alone has none. */
+    after?: { id: string; line: string }[];
   }[];
   paths?: {
     id: string;
@@ -433,7 +434,7 @@ export function entriesOf(sheet: {
         id: row.alone.id,
         text: `A: (nothing; B opens)\nB: ${quote(row.line)}`,
       });
-    for (const before of row.after)
+    for (const before of row.after ?? [])
       entries.push({
         id: before.id,
         text: `A: ${quote(before.line)}\nB: ${quote(row.line)}`,
