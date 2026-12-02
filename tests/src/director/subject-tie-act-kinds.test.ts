@@ -13,11 +13,11 @@ import { piecesInput } from "../../support/core-pieces-fixture";
 import { createLifeCore } from "../../../src/core2/life";
 import type { PersonId } from "../../../src/core2/types";
 import type { Story } from "../../../src/core2/modules/news";
+import type * as PastHistory from "../../../src/core2/past-history";
 
 const asked: { scope: unknown; ask: Record<string, unknown> }[] = [];
-vi.mock("../../../src/core2/past-history", async (original) => {
-  const real =
-    await original<typeof import("../../../src/core2/past-history")>();
+vi.mock("../../../src/core2/past-history", async (importOriginal) => {
+  const real = await importOriginal<typeof PastHistory>();
   return {
     ...real,
     historyOf: (
