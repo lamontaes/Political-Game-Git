@@ -631,13 +631,20 @@ const NEWS_HISTORY: HistorySource = {
     if (!ask.kinds || !core.modules.has(NEWS_MODULE_ID)) return [];
     if ("person" in scope || "household" in scope || "employer" in scope)
       return [];
-    return (
-      moduleState(core, NEWS_MODULE_ID)
-        .table("stories")
-        .rows() as unknown as StoryRecord[]
-    )
-      .filter((row) => ask.kinds!.includes(row.kind))
-      .map((row) => storyHistory(core, row));
+    const table = moduleState(core, NEWS_MODULE_ID).table("stories");
+    // A read of one source (`from`) keeps the table's own order, so it walks
+    // the table; every other read is sorted by the one history reader, so it
+    // takes each asked kind from the table's by-kind index and skips the rest.
+    const rows = (
+      ask.from
+        ? (table.rows() as unknown as StoryRecord[]).filter((row) =>
+            ask.kinds!.includes(row.kind),
+          )
+        : [...new Set(ask.kinds)].flatMap(
+            (kind) => table.query("byKind", [kind]) as unknown as StoryRecord[],
+          )
+    ) as StoryRecord[];
+    return rows.map((row) => storyHistory(core, row));
   },
   row(core, id) {
     if (!core.modules.has(NEWS_MODULE_ID)) return undefined;
@@ -925,7 +932,7 @@ export function createNewsModule(tellable: Tellable = recentList): CoreModule {
     state: {
       schemaVersion: 1,
       tables: {
-        stories: {},
+        stories: { indexes: { byKind: { fields: ["kind"] } } },
         deliveries: { indexes: { byDate: { fields: ["date"] } } },
         heard: { indexes: { byPerson: { fields: ["personId"] } } },
         // The first story that reached someone in a place with a measure.

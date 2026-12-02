@@ -72,6 +72,15 @@ describe("announcing records the way and who heard", () => {
     );
     const api = coreAPI(core);
     const playerId = core.playerId!;
+    // The public record the announcement emits: facts are strings, so the way is
+    // said as written and the people told as a comma list.
+    let announced: Record<string, string> | undefined;
+    const emit = api.emit.bind(api);
+    api.emit = (event) => {
+      if (event.kind === "candidate-announced")
+        announced = event.facts as Record<string, string>;
+      return emit(event);
+    };
     const result = announceForOffice(core, playerId, race.contestId, {
       way: "quiet-word",
       toldIds: [told, playerId, "person_nobody_here"],
@@ -82,6 +91,9 @@ describe("announcing records the way and who heard", () => {
     // The record: the way, and who was told (never the candidate, never a stranger).
     expect(filing.announcedWay, where).toBe("quiet-word");
     expect(filing.toldIds, where).toEqual([told]);
+
+    expect(announced?.way, where).toBe("quiet-word");
+    expect(announced?.toldIds, where).toBe(told);
 
     // The person told knows it, with the announcement as their source.
     const fact = api.knows(told, `candidate:${playerId}`);
