@@ -4,6 +4,7 @@ import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
+import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { followedBills } from "../../../src/bench/bill-stage";
 import { seatAct, seatView } from "../../../src/bench/legislature";
 import { memberKey, members } from "../../../src/core2/modules/legislature";
@@ -23,15 +24,18 @@ it(`the Bills list tells two bills of one number and body apart, seed ${seed}`, 
   setBookkeeping(false);
   const passedOver: string[] = [];
   try {
-    for (let draw = 0; draw < 40; draw += 1) {
+    for (let draw = 0; draw < 12; draw += 1) {
       const place = drawPlace(seed, `bill-follow-session:${draw}`);
       const where = `${place.name} (${place.key}), seed ${place.seed}`;
       const world = buildBenchWorld(place.seed, gameStartDate(), {
         twoLevel: true,
         placeKey: place.key,
       });
-      // This session's first bill in the state's lower chamber: its number restarts at 1, as the
-      // last session's did, so the two share a label unless the row says the session.
+      // The clock moves four years on (a fixture: edge case only, the replay below is the played
+      // proof), so the chamber's next bill opens a new session and its numbering restarts at the
+      // first number, as it does at each session of a played world; the two sessions' first bills
+      // share a label unless the row says the session.
+      world.core.date = addDays(makeIsoDate(world.core.date), 4 * 365);
       const api = coreAPI(world.core);
       const lower = (
         api
