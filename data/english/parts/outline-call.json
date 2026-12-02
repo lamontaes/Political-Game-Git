@@ -12475,6 +12475,394 @@
       "author": "the call-and-charge writer",
       "date": "2026-11-24",
       "after": ["stand", "stand-reason", "acknowledge", "pledge"]
+    },
+    {
+      "key": "outline-call.bridge.w5-inaugural-generic-1",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "That is one part of what I owe {nation}, and I do not intend to stop there.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge",
+        "answer",
+        "value",
+        "acknowledge",
+        "long-view",
+        "today",
+        "creed",
+        "run",
+        "run-meaning",
+        "disaster",
+        "disaster-meaning",
+        "disaster-help",
+        "history",
+        "history-meaning",
+        "people-meaning",
+        "hope-turn",
+        "families-turn"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["point-opens-calling-back"]
+    },
+    {
+      "key": "outline-call.bridge.w5-inaugural-generic-2",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "What I have said so far is only part of it. The people of {nation} asked for more than that.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge",
+        "answer",
+        "value",
+        "acknowledge",
+        "long-view",
+        "today",
+        "creed",
+        "run",
+        "run-meaning",
+        "disaster",
+        "disaster-meaning",
+        "disaster-help",
+        "history",
+        "history-meaning",
+        "people-meaning",
+        "hope-turn",
+        "families-turn"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["point-opens-calling-back"]
+    },
+    {
+      "key": "outline-call.bridge.w5-inaugural-generic-3",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "I know that is a great deal to ask of {nation}, so I will take the next thing one step at a time.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge",
+        "answer",
+        "value",
+        "acknowledge",
+        "long-view",
+        "today",
+        "creed",
+        "run",
+        "run-meaning",
+        "disaster",
+        "disaster-meaning",
+        "disaster-help",
+        "history",
+        "history-meaning",
+        "people-meaning",
+        "hope-turn",
+        "families-turn"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["point-opens-calling-back"]
+    },
+    {
+      "key": "outline-call.bridge.w5-inaugural-generic-4",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "That settles one worry. {nation} has others, and I mean to answer them too.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge",
+        "answer",
+        "value",
+        "acknowledge",
+        "long-view",
+        "today",
+        "creed",
+        "run",
+        "run-meaning",
+        "disaster",
+        "disaster-meaning",
+        "disaster-help",
+        "history",
+        "history-meaning",
+        "people-meaning",
+        "hope-turn",
+        "families-turn"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["point-opens-calling-back"]
+    },
+    {
+      "key": "outline-call.bridge.w5-inaugural-generic-5",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "Then let me say what I make of the rest, because {nation} is owed that as well.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge",
+        "answer",
+        "value",
+        "acknowledge",
+        "long-view",
+        "today",
+        "creed",
+        "run",
+        "run-meaning",
+        "disaster",
+        "disaster-meaning",
+        "disaster-help",
+        "history",
+        "history-meaning",
+        "people-meaning",
+        "hope-turn",
+        "families-turn"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["point-opens-calling-back"]
+    },
+    {
+      "key": "outline-call.bridge.w5-inaugural-generic-6",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "Having said that, I want to put it in the terms people in {nation} use at their own tables.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge",
+        "answer",
+        "value",
+        "acknowledge",
+        "long-view",
+        "today",
+        "creed",
+        "run",
+        "run-meaning",
+        "disaster",
+        "disaster-meaning",
+        "disaster-help",
+        "history",
+        "history-meaning",
+        "people-meaning",
+        "hope-turn",
+        "families-turn"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["point-opens-calling-back"]
+    },
+    {
+      "key": "outline-call.bridge.w5-inaugural-toward-1",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "With that in front of us, I want to turn to {theme-short}.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["theme-short"],
+          "excludesFacts": []
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge",
+        "answer",
+        "value",
+        "acknowledge",
+        "long-view",
+        "today",
+        "creed",
+        "run",
+        "run-meaning",
+        "disaster",
+        "disaster-meaning",
+        "disaster-help",
+        "history",
+        "history-meaning"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["point-opens-calling-back"]
+    },
+    {
+      "key": "outline-call.bridge.w5-inaugural-toward-2",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "Against all of that, here is where I stand on {theme-short}.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["theme-short"],
+          "excludesFacts": []
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge",
+        "answer",
+        "value",
+        "acknowledge",
+        "long-view",
+        "today",
+        "creed",
+        "run",
+        "run-meaning",
+        "disaster",
+        "disaster-meaning",
+        "disaster-help",
+        "history",
+        "history-meaning"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["point-opens-calling-back"]
+    },
+    {
+      "key": "outline-call.bridge.w5-inaugural-toward-3",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "That is why I take {theme-short} as seriously as I do.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["theme-short"],
+          "excludesFacts": []
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge",
+        "answer",
+        "value",
+        "acknowledge",
+        "long-view",
+        "today",
+        "creed",
+        "run",
+        "run-meaning",
+        "disaster",
+        "disaster-meaning",
+        "disaster-help",
+        "history",
+        "history-meaning"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["point-opens-calling-back"]
+    },
+    {
+      "key": "outline-call.bridge.w5-inaugural-toward-4",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "Which brings me to {theme-short}, a question people keep putting to me.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["theme-short"],
+          "excludesFacts": []
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge",
+        "answer",
+        "value",
+        "acknowledge",
+        "long-view",
+        "today",
+        "creed",
+        "run",
+        "run-meaning",
+        "disaster",
+        "disaster-meaning",
+        "disaster-help",
+        "history",
+        "history-meaning"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["point-opens-calling-back"]
     }
   ]
 }
