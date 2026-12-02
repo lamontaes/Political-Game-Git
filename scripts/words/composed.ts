@@ -95,6 +95,8 @@ const OFFICE_DAY = "core2-office-day-v1";
 const MEETING_HOLD = "office-day.meeting";
 /** The days played at home before the road starts (`--road`). */
 const ROAD_DAYS = 3;
+/** How much of a refusal's message a stuck step keeps. */
+const ERROR_WORDS = 160;
 /** The days between doors outings while the petition can be filled. */
 const CANVASS_EVERY_DAYS = 7;
 /** The day after filing opens, when that day's asks to run are written. */
@@ -704,10 +706,22 @@ export async function playLife(
             ? [addDays(makeIsoDate(date()), CANVASS_EVERY_DAYS)]
             : []),
         ].sort()[0]!;
+        let refused = "";
         const body = await ask(
           "POST",
           `/api/advance?${new URLSearchParams({ mode: "calendar", date: step })}`,
-        ).catch(() => ask("POST", "/api/advance?mode=day"));
+        )
+          .catch(() => ask("POST", "/api/advance?mode=day"))
+          .catch((error: unknown) => {
+            refused = String(error).slice(0, ERROR_WORDS);
+            return null;
+          });
+        // The clock refused to move (a choice or a stop the road cannot
+        // answer): the life ends here, saved, with the refusal named.
+        if (refused) {
+          reach(`stuck: ${refused}`);
+          return false;
+        }
         if (body) await drive(body);
         await toasts();
         if (nights) await watchEarlierNight();
