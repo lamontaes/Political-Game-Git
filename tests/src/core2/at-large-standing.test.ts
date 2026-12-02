@@ -46,13 +46,20 @@ it(`an at-large race's standing names every candidate of the group (seed ${seed}
       .filter((c) => ["city", "township", "county"].includes(c.level))
       .sort((a, b) => a.electionDate.localeCompare(b.electionDate))
       .map((c) => atLargeGroup(api, c))
-      .find((g) => g.length > 1);
+      .find(
+        (g) =>
+          g.length > 1 &&
+          addDays(makeIsoDate(g[0]!.filingDeadline), 1) >= core.date,
+      );
     if (!group) {
-      tried.push(`${where}: no local at-large race of two seats`);
+      tried.push(
+        `${where}: no local at-large race of two seats with its filing still ahead`,
+      );
       continue;
     }
     // The day after the group's filing closes, whoever stands has filed.
-    advanceCore(core, addDays(makeIsoDate(group[0]!.filingDeadline), 1));
+    const closed = addDays(makeIsoDate(group[0]!.filingDeadline), 1);
+    if (closed > core.date) advanceCore(core, closed);
     const standing = (id: string) =>
       new Set(contestStanding(api, id, "nobody").map((who) => who.candidateId));
     const filers = (id: string) =>
