@@ -189,7 +189,6 @@
     "school": "School",
     "history": "History",
     "knows": "Knows",
-    "noColleagues": "Knows no one in office yet",
     "tieWords": {
       "coworker": "Works with",
       "contact": "Knows",
@@ -473,7 +472,6 @@
     "leave": "Leave",
     "version": "Version",
     "fullScreen": "Full screen",
-    "fullScreenUnavailable": "Full screen is unavailable.",
     "devMode": "Dev mode",
     "quitToTitle": "Quit to title",
     "colorBlind": "Color-blind colors",
@@ -844,7 +842,6 @@
     "seat": "seat",
     "yourMembers": "Your members",
     "leaders": "Leaders",
-    "notChosenHere": "Not chosen by this place's voters",
     "votes": "Votes",
     "yes": "Yes",
     "no": "No",
@@ -854,7 +851,6 @@
     "adopted": "Adopted",
     "elected": "Elected",
     "takesOffice": "Takes office",
-    "searchIssues": "Search issues",
     "issueFilter": {
       "level": "Level",
       "force": "In force",
