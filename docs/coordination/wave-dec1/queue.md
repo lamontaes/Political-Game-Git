@@ -23,7 +23,8 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 
 - **E1. A win's news names the count and the other side.** Story Night's road read (#10703, 17:50 UTC): a win's story plays only the bare fallback, "Ella Sharpe takes Council member." The winner record the press desk reads has no `contested`, `atLarge`, `seat` or `winners` fact, so none of the 32 election-result pieces in the news bank can play. A one-vote win (121 to 120 in Demopolis, AL, five of six seats) reads like a landslide, and the returns line names only the top finisher before "You take it."
   - Add the facts where the result is recorded (the one history), not in the press desk.
-  - **Done when:** a played win at a drawn seed (`npm run words:composed -- --road`) prints a story with the count and the other side; a race with several seats names its winners; a test fails on main and passes on your branch.
+  - **Worse, found since** (Story Night, #10703, 18:56 and 18:58 UTC): a winner's story can say the winner "came up short". Wallace SD (unopposed, "You won.") printed "Devon Yoder came up short in the race for Council member." Night's lead, not yet run: the road's story may come from `src/core2/past-news.ts`, which writes `election-result` with only `contestId`, `winnerId` and `winnerVotes`, or its `read.happened` is empty, so `day` is null. `printed-words.ts` `electionResult` sets the facts, so find which path the road's story takes. Ask Story Night for the `lives4` seeds.
+  - **Done when:** a played win at a drawn seed (`npm run words:composed -- --road`) prints a story with the count and the other side, and never says a winner came up short; a race with several seats names its winners; a test fails on main and passes on your branch.
 - CTO's to fold: #11307 (primary pairs), when Actions is back.
 
 ## Reader
