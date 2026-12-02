@@ -249,13 +249,6 @@
       ],
       "why": "The candidate has just accepted a refusal (\"Fair enough. Thanks for hearing me out on the race for {offi...\"), and \"I signed for {rival} too. I'd rather see both of you on...\" reverses it to a signature with no new argument made in between."
     },
-    "09gqvx7wrqe": {
-      "keys": [
-        "scene-talk.follow-press.then-you-know-what-i-d-do-on-a-signature-only-gets-me-the-chance-to-do-it",
-        "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for"
-      ],
-      "why": "\"I signed for {rival} too. I'd rather see both of you on...\" talks about having signed for {rival} and does not engage with what \"Then you know what I'd do on {about}. A signature only gets ...\" says."
-    },
     "09gs2z1cwqy": {
       "keys": [
         "scene-talk.follow-press.signing-for-me-takes-nothing-from-it-only-keeps-the-ballot-open-for",
@@ -830,13 +823,6 @@
       ],
       "why": "The candidate has just thanked them for signing (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), so \"Hand me the pen. I'd like to see your name on the ballo...\" has the resident agree to sign a second time."
     },
-    "0tr1f8x0nxb": {
-      "keys": [
-        "scene-talk.follow-press.then-you-know-what-i-d-do-on-a-signature-only-gets-me-the-chance-to-do-it",
-        "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign"
-      ],
-      "why": "\"What I care about most is {about}. If you'll talk about...\" leans on {about} and the candidate's stance on it, which \"Then you know what I'd do on {about}. A signature only gets ...\" never raised or contradicts."
-    },
     "0tsg6z5x29g": {
       "keys": [
         "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
@@ -976,13 +962,6 @@
         "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
       ],
       "why": "The candidate has just accepted a refusal (\"Fair enough. I'll be on the ballot, or I won't, and either w...\"), and \"You came back. Okay, I'll sign for {office}....\" reverses it to a signature with no new argument made in between."
-    },
-    "0zu3zgja4ya": {
-      "keys": [
-        "scene-talk.follow-press.then-you-know-what-i-d-do-on-a-signature-only-gets-me-the-chance-to-do-it",
-        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
-      ],
-      "why": "\"You came back to {place}. Okay, I'll sign....\" presumes an earlier visit or an earlier refusal, but \"Then you know what I'd do on {about}. A signature only gets ...\" has the candidate meeting or pressing the resident in this same conversation."
     },
     "0zubtrfq7p0": {
       "keys": [
@@ -1235,13 +1214,6 @@
         "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
       ],
       "why": "\"You came back to {place}. Okay, I'll sign....\" presumes an earlier visit or an earlier refusal, but \"Signing is a way to have a say in {office} before {vote-day}...\" has the candidate meeting or pressing the resident in this same conversation."
-    },
-    "1ac2exswixm": {
-      "keys": [
-        "scene-talk.follow-press.then-you-know-what-i-d-do-on-a-signature-only-gets-me-the-chance-to-do-it",
-        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
-      ],
-      "why": "\"Alright, I'll sign. You came back to {place}, and that ...\" presumes an earlier visit or an earlier refusal, but \"Then you know what I'd do on {about}. A signature only gets ...\" has the candidate meeting or pressing the resident in this same conversation."
     },
     "1ajmhujk07c": {
       "keys": [
@@ -1705,12 +1677,12 @@
       ],
       "why": "After a thank-you for a signature (\"Thank you. I'll keep my word on {about}....\"), \"You've been by before. I'm still not signing for {offic...\" declines to sign, which contradicts the signature the candidate just thanked them for."
     },
-    "1rzbfk4rwv4": {
+    "1s4uhed32ua": {
       "keys": [
         "scene-talk.follow-press.then-you-know-what-i-d-do-on-a-signature-only-gets-me-the-chance-to-do-it",
-        "scene-talk.reply-agree.you-came-back-okay-i-ll-sign-for-office"
+        "scene-talk.reply-agree.you-came-back-to-place-okay-i-ll-sign"
       ],
-      "why": "\"You came back. Okay, I'll sign for {office}....\" presumes an earlier visit or an earlier refusal, but \"Then you know what I'd do on {about}. A signature only gets ...\" has the candidate meeting or pressing the resident in this same conversation."
+      "why": "presumes an earlier visit or refusal that this scene has not had; barred."
     },
     "1sotj62hga5": {
       "keys": [
@@ -1929,13 +1901,6 @@
       ],
       "why": "After a thank-you for a signature (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), \"Not today, thanks. I don't know enough about the race b...\" declines to sign, which contradicts the signature the candidate just thanked them for."
     },
-    "23i69ia27n6": {
-      "keys": [
-        "scene-talk.follow-press.then-you-know-what-i-d-do-on-a-signature-only-gets-me-the-chance-to-do-it",
-        "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
-      ],
-      "why": "The candidate says 'Then you know what I'd do on {about}', so asking him to tell what he'd do repeats a question he just answered."
-    },
     "23scuww12j7": {
       "keys": [
         "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
@@ -2146,6 +2111,13 @@
       ],
       "why": "\"Alright, I'll sign. You came back to {place}, and that ...\" presumes an earlier visit or an earlier refusal, but \"Signing is a way to have a say in {office} before {vote-day}...\" has the candidate meeting or pressing the resident in this same conversation."
     },
+    "2a6joxzt1e5": {
+      "keys": [
+        "scene-talk.follow-press.then-you-know-what-i-d-do-on-a-signature-only-gets-me-the-chance-to-do-it",
+        "scene-talk.reply-agree.alright-i-ll-sign-you-came-back-to-place-and-that-counts-for-something"
+      ],
+      "why": "presumes an earlier visit or refusal that this scene has not had; barred."
+    },
     "2a6zkcsiyfd": {
       "keys": [
         "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-before-vote-day",
@@ -2350,5 +2322,5 @@
       "why": "Signing again does not follow: the candidate says the signature 'helps me get on the ballot in {place}', so it is already given."
     }
   },
-  "yesHash": "0aeb26j6uu1"
+  "yesHash": "1ax684ykaar"
 }
