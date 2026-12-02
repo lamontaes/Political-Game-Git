@@ -4,7 +4,7 @@
 // game, Start a life, the whole-character Random, then a female and a male look drawn by
 // the creator's own Random: the panel's top is at or below 0 and its bottom,
 // with Begin my life, at or above the window's edge, and nothing inside it
-// scrolls but the long town list under its search box. Run:
+// scrolls (the town list is a short plate of at most six rows, so not even it). Run:
 //   BENCH_BROWSER=/opt/pw-browsers/chromium node tests/src/bench/creator-fits.browser.mjs [shots dir]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -28,15 +28,21 @@ try {
     await page.locator(`[data-gender=${gender}]`).click();
     await page.locator("#cr-given").fill("Test");
     await page.locator("#cr-family").fill("Person");
+    // The town plate open with its most rows: it must fit and not scroll too.
+    await page.locator("#cr-town-search").fill("Mar");
+    await page.locator("#cr-towns button").first().waitFor();
     await page.waitForTimeout(1200);
+    const plateRows = await page.locator("#cr-towns button").count();
+    assert.ok(
+      plateRows >= 1 && plateRows <= 6,
+      `${gender}: the town plate shows ${plateRows} rows`,
+    );
     const fit = await page.evaluate(() => {
       const box = (id) => document.getElementById(id).getBoundingClientRect();
       const panel = box("cr-screen");
-      // The town list under its search box is a long list, the one box the
-      // kit lets scroll; nothing else in the panel may.
+      // Nothing in the panel scrolls, the town plate included.
       const scrolls = [...document.querySelectorAll("#cr-screen *")].filter(
         (e) =>
-          e.id !== "cr-towns" &&
           e.scrollHeight > e.clientHeight + 1 &&
           /auto|scroll/.test(getComputedStyle(e).overflowY),
       ).length;

@@ -153,6 +153,18 @@ The owner's process ruling (Dec 1): each topic's session does "every reach-in re
 
 **Files it owns:** `src/bench/government.ts`, `src/bench/calendar.ts`, `src/director/polling-place.ts`, `src/core2/modules/elections.ts`, `src/core2/modules/candidacy.ts`, `src/core2/modules/campaigns.ts`, `src/core2/campaign-day.ts`, `src/bench/election-night.ts` (not its words), and the Elections, Campaign, Calendar and election-day parts of `src/bench/play.mjs`, `play.css` and `src/bench/data/controls.json`. In `src/bench/government-bodies.ts` it owns only the `LOCAL_LEVELS` lines; Reader owns `recentVotesOf`.
 
+**Queue to completion** (CTO, Dec 1, 10:55 p.m.; the owner: "IT NEEDS TO WORK TO COMPLETION. ALL OF THEM"). Work down this list without waiting. Post "Elections: complete" only when every item is built, every PR is merged or handed to the CTO green, and nothing of yours is open.
+
+- **Done and merged:** items 1 to 7 (who-can-run, the at-large ballot, filing you can't miss, the hover reason, the Platform page, the board log, the ask lists).
+- **Next:**
+  1. Multi-member districts as one race with block voting (CTO answer A, 03:51 UTC). Post what moves in every state.
+  2. **The filing done-when.** When Story Filing's clerk lines (#11173) land, or merged locally before then: Renee files for council and is on the ballot, and Peter files for mayor. Fix any engine failure.
+  3. **The signature count and the requirement**, shown on the campaign board and at the counter (S38; `filing.ts` notes the clerk never says the count).
+  4. **The hall's cost shown before you book a forum** (P49, P73a).
+  5. **Announcing records the way and who heard it** (owner, Nov 17: "Elections records the way and who heard"). Story Filing writes the scenes.
+  6. **One click, not two, for each trail action** (P47, P51: "Go out on the trail").
+  7. Every other Elections or Campaign stop in `notes/review.md` nobody holds.
+
 ## 4. Reader (Ultra): screens that disagree
 
 **Job skill:** `.claude/skills/gap-trace/SKILL.md` (gotchas go here).
@@ -178,6 +190,15 @@ The owner's process ruling (Dec 1): each topic's session does "every reach-in re
 - Each that's by design goes "CTO?", saying what it does and why.
 
 **Files it owns:** `recentVotesOf` in `src/bench/government-bodies.ts`, `src/bench/printed-words.ts` (which record it reads, not its words), and the creator's home and birthplace wiring. `src/core2/past-history.ts` is read by every screen: change it only with a test, and post "Reader: for all" first. `journal.ts` is Story's.
+
+**Queue to completion** (CTO, Dec 1, 10:55 p.m.; the owner: "IT NEEDS TO WORK TO COMPLETION. ALL OF THEM"). Work down this list without waiting. Post "Reader: complete" only when every item is built, every PR is merged or handed to the CTO green, and nothing of yours is open.
+
+- **Done and merged:** stops 1, 2, 3, 4, 5, 7, 8 and S47.
+- **Next:**
+  1. **S27:** confirm in a fresh replay that the board and the door scene agree.
+  2. **S54:** your location stays at the polling place a week later.
+  3. **S52/G12:** a debate was held and the player was never told.
+  4. **The screens the Dec 1 audit never read:** Bills, Budgets, Parties, Issues, Metrics, You, Guide and the creator (`notes/review.md`, the screen audit's last row). For each, find where its information comes from and any rule it keeps its own copy of. Post the table, then fix each wrong source or rule copy the way stops 1 to 8 were fixed: trace first, test that fails on the old code, same replay before and after.
 
 ## 5. Screens (Ultra): the look, wave 2
 
@@ -211,6 +232,19 @@ The owner's process ruling (Dec 1): each topic's session does "every reach-in re
 
 **Files it owns:** the creator, rail, talk corner, Travel, News and panel parts of `src/bench/play.mjs`, `play.css`, `play.html` and `controls.json`. Elections owns the Elections, Campaign and Calendar parts. In a part you don't own, post first.
 
+**Queue to completion** (CTO, Dec 1, 10:55 p.m.; the owner: "IT NEEDS TO WORK TO COMPLETION. ALL OF THEM"). Work down this list without waiting. Post "Screens: complete" only when every item is built, every PR is merged or handed to the CTO green, and nothing of yours is open.
+
+- **Done and merged:** the creator is in #11193 (open), the rail (#11197), the talk corner is in #11198 (open), and Travel (#11201).
+- **Next:**
+  1. **#11193:** fix its own reds (both package builds, `unit (1)`, the conflict).
+  2. **#11198:** fix its `guards` red.
+  3. **Item 5, News:** one look, the pop-up off the date card, tabs that don't wrap. Build on #11208's `editionDate`.
+  4. **Item 6:** no screen scrolls as a page, Politics reopens where you left it, and stop 6 (a toast a stage took down doesn't come back).
+  5. **Main's ui-look pager reds:** `div.candidate-pager` (Radisson NY), `div.members-pager.pager` (Malaga NM), `div.pager.roster-pages` (Milton MA). They fail on every PR. Fixing them turns ui-look green for everyone.
+  6. **Item 7:** Elections' hover reason (#11180, merged) on every disabled button on your screens.
+  7. **The glossary:** the missing terms (P62, P95: pro tem, endorsement). Their words go "for Story".
+  8. **Busts pasted on furniture and the jarring drop-in** (P53, S16, S30).
+
 ## 6. Speed (Ultra): Continue and the screens
 
 **Job skill:** `.claude/skills/speed-work/SKILL.md` (gotchas go here).
@@ -239,6 +273,16 @@ The owner saw these in the Mac app. The bench in the cloud serves the same handl
 
 **Files it owns:** measurement under `scripts/`. A fix goes in the file the profile names; if another session owns it, post "Speed: for <owner>" first.
 
+**Queue to completion** (CTO, Dec 1, 10:55 p.m.; the owner: "IT NEEDS TO WORK TO COMPLETION. ALL OF THEM"). Work down this list without waiting. Post "Speed: complete" only when every item is built, every PR is merged or handed to the CTO green, and nothing of yours is open.
+
+- **Done and merged:** the scene read (#11203), the pre-start history index (#11202) and `act()`/`busy` (#11206).
+- **Next:**
+  1. **Run the timing table again** on main with all three merged, both replays, server and browser. Post it beside the first.
+  2. **The news-kind index** (`speed/news-kind-index`, posted 03:19 UTC).
+  3. **Cause 4, the long sims:** a Marietta day's `runModuleCalendar`, the news desk's `countedNewsGroups`, coverage `onDay`, `weighContest`, and the world build's `preStartHistory`. Cut each with the records proof, before and after.
+  4. **Government > Federal and the body pages,** timed and fixed if slow. He saw Politics take 3 to 10 seconds.
+  5. **Re-time** until every cause in your table is fixed or posted as one that can't be cut without changing what the simulation decides.
+
 ## 7. Congress (Ultra): is Congress legislating
 
 **Job skill:** `.claude/skills/governing-measurement/SKILL.md` (gotchas go here); also `gap-trace`.
@@ -259,3 +303,11 @@ The owner saw these in the Mac app. The bench in the cloud serves the same handl
 **Done when:** the table is posted, S59 and S37 are traced, and either the fix is in a PR or the post says Congress legislates, naming the acts.
 
 **Files it owns:** measurement under `scripts/`, and `src/core2/modules/world-legislating.ts` for a fix.
+
+**Queue to completion** (CTO, Dec 1, 10:55 p.m.; the owner: "IT NEEDS TO WORK TO COMPLETION. ALL OF THEM"). Work down this list without waiting. Post "Congress: complete" only when every item is built, every PR is merged or handed to the CTO green, and nothing of yours is open.
+
+- **Done and merged:** committee seating and routing, the Senate floor trade (#11178) and the Senate budget roll (#11204).
+- **Next:**
+  1. **The 12-question cap.** List the federal questions with no reader, and add readers (each law's real effects, through the engines that exist) for the most common ones. Post the filings and acts at your same seeds, before and after. No count gets set.
+  2. **Run the year count again** at three drawn places and both saves' worlds, after item 1. Post where each policy bill stops.
+  3. **Trace each stage** that still stops every bill, and fix it when the engine is wrong.

@@ -9,6 +9,11 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { drawPlace } from "../../../scripts/core2-year/place.ts";
+import {
+  birthYearsOffered,
+  chooseTown,
+  setBirthday,
+} from "../../support/creator.mjs";
 import { finishTalk } from "../../support/start-life.mjs";
 import { devModeOn, devRunUntilMayFile } from "../../support/dev-setup.mjs";
 // The run is pinned: BENCH_SEED names the seed the places are drawn from, and
@@ -134,32 +139,23 @@ try {
     await page.locator('[data-testid="gender-male"]').click();
     await page.locator("#cr-given").fill("Test");
     await page.locator("#cr-family").fill("Voter");
-    await page.locator("#cr-month").selectOption({ index: 1 });
-    await page.locator("#cr-day").selectOption({ index: 1 });
-    await page.waitForFunction(
-      () => document.getElementById("cr-year").options.length > 1,
-    );
-    const years = await page.locator("#cr-year option").allInnerTexts();
-    const grown =
-      years.find((y) => Number(y) <= 1996) ?? years[years.length - 1];
-    await page.locator("#cr-year").selectOption({ label: grown });
-    await page.locator("#cr-states .item").first().waitFor();
+    await setBirthday(page, { month: 1, day: 1 });
+    const offered = await birthYearsOffered(page);
+    const grownUp = offered.filter((y) => y <= 1996);
+    const grown = grownUp.length ? Math.max(...grownUp) : Math.min(...offered);
+    await setBirthday(page, { year: grown });
     const drawn = drawPlace(runSeed, `polling-${attempt}`);
     console.log("Drawn place:", drawn.key, drawn.name, drawn.state);
-    // The states page; the search brings the drawn one onto the first page.
-    const stateName = await page
-      .locator(`[data-testid="state-${drawn.state}"]`)
-      .evaluate((b) => b.textContent);
-    await page.locator("#cr-state-search").fill(stateName);
-    await page.locator(`[data-testid="state-${drawn.state}"]`).click();
-    await page.locator("#cr-towns .item").first().waitFor();
-    const townName = drawn.name.split(",")[0];
-    await page.locator("#cr-town-search").fill(townName);
-    const townItems = page.locator("#cr-towns .item", {
-      has: page.locator("span", { hasText: townName }),
+    // The town is typed with its state; the key picks the drawn town among the matches.
+    const states = await (
+      await page.request.get(`${BASE}/api/creator/states`)
+    ).json();
+    const stateName = states.find((row) => row.key === drawn.state).name;
+    await chooseTown(page, {
+      town: drawn.name.split(",")[0],
+      state: stateName,
+      key: drawn.key,
     });
-    await townItems.first().waitFor();
-    await townItems.first().click();
     const made = page.waitForResponse(
       (r) => new URL(r.url()).pathname === "/api/newlife",
       { timeout: 600000 },
