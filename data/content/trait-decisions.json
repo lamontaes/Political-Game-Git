@@ -735,6 +735,30 @@
         {
           "id": "react",
           "actKinds": ["speak-out"]
+        },
+        {
+          "id": "condition",
+          "actKinds": ["self-interest", "engage"]
+        },
+        {
+          "id": "worry",
+          "actKinds": ["play-safe", "speak-out"]
+        },
+        {
+          "id": "suggest",
+          "actKinds": ["help-others", "engage"]
+        },
+        {
+          "id": "story",
+          "actKinds": ["speak-out", "trust"]
+        },
+        {
+          "id": "reason",
+          "actKinds": ["speak-out", "play-safe"]
+        },
+        {
+          "id": "counter",
+          "actKinds": ["engage", "self-interest"]
         }
       ]
     },

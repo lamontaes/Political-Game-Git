@@ -16,6 +16,9 @@ import { snapshotExplicitControlV1 } from "../core2/player-control-state-v1";
 import { coreAPI } from "../core2/state";
 import {
   allContests,
+  filingOfficeFor,
+  LOCAL_LEVELS,
+  playerFilingBar,
   standing,
   type ContestRow,
   type FilingRow,
@@ -30,7 +33,7 @@ import { freshSince, storiesHeard } from "../core2/modules/news";
 
 const ELECTIONS = "core2-elections-v1";
 // Engineering window for the calendar screen, not a model value.
-const WINDOW_DAYS = 400;
+export const CALENDAR_WINDOW_DAYS = 400;
 
 export interface CalendarItem {
   date: string;
@@ -52,6 +55,12 @@ export interface CalendarItem {
     /** Once marked: the plan in the English engine's words, one wording per meeting. */
     plan: string | null;
   };
+  /**
+   * A race the player may file for today, on its filing deadline's line: the contest and the office
+   * that takes the filing, from the elections engine's one bar (`playerFilingBar`). The screen's
+   * File for it opens that counter.
+   */
+  file?: { contestId: string; filedWith: string };
 }
 
 /** A meeting's hour as people say it: "7 p.m.", "6:30 p.m.", from its record's start minute. */
@@ -60,9 +69,6 @@ const spokenHour = (minuteOfDay: number) => {
   const minute = minuteOfDay % 60;
   return `${hour % 12 || 12}${minute ? `:${String(minute).padStart(2, "0")}` : ""} ${hour < 12 ? "a.m." : "p.m."}`;
 };
-
-/** The levels of the town's own governments. */
-const LOCAL_LEVELS: readonly string[] = ["city", "township", "county"];
 
 const ICON_KINDS = [
   "filing-opens",
@@ -82,7 +88,7 @@ export function calendarItems(
 ): CalendarItem[] {
   const api = coreAPI(core);
   const from = core.date,
-    through = addDays(makeIsoDate(core.date), WINDOW_DAYS);
+    through = addDays(makeIsoDate(core.date), CALENDAR_WINDOW_DAYS);
   const inWindow = (date: string | null | undefined): date is string =>
     !!date && date >= from && date <= through;
   const items: CalendarItem[] = [];
@@ -137,6 +143,14 @@ export function calendarItems(
         office: group.office,
         count: group.ids.length,
       });
+      // The player's own calendar only: the engine answers the filing bar for the player alone.
+      const fileable =
+        group.kind === "filing-deadline" && personId === core.playerId
+          ? group.ids.find((id) => playerFilingBar(api, id) === null)
+          : undefined;
+      const filedWith = fileable
+        ? filingOfficeFor(api, fileable)?.filedWith
+        : undefined;
       if (line)
         items.push({
           date: group.date,
@@ -144,6 +158,9 @@ export function calendarItems(
           line,
           own: group.own,
           recordIds: group.ids,
+          ...(fileable && filedWith
+            ? { file: { contestId: fileable, filedWith } }
+            : {}),
         });
     }
   }
@@ -216,7 +233,7 @@ export function calendarItems(
   for (const { office } of townSeats(api)) {
     // The town's and county's own councils and boards, not the state's offices
     // that happen to cover the town.
-    if (bodies.has(office.id) || !LOCAL_LEVELS.includes(office.level)) continue;
+    if (bodies.has(office.id) || !LOCAL_LEVELS.has(office.level)) continue;
     // A seat belongs to a body that meets when the legislature's records name one
     // (a council, a township board, a county board: the kind names differ by place).
     const body = bodyOf(api, office.id);
