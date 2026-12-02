@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { startLife } from "../../support/start-life.mjs";
 import { devModeOn } from "../../support/dev-setup.mjs";
+import { choose } from "../../support/choice.mjs";
 
 const shots = process.argv[2];
 const browser = await chromium.launch({
@@ -32,9 +33,7 @@ try {
   const view = page.locator(".dev-opening");
   for (const subject of ["town", "person", "household", "business", "office"]) {
     await view.waitFor();
-    await page
-      .locator('[data-testid="dev-opening-subject"]')
-      .selectOption(subject);
+    await choose(page.locator('[data-testid="dev-opening-subject"]'), subject);
     await page.waitForFunction(
       (s) =>
         document.querySelectorAll(".dev-opening-row").length > 0 &&
