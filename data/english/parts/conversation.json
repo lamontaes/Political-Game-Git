@@ -37133,6 +37133,1564 @@
       "author": "the talk at home writer",
       "date": "2026-11-24",
       "bearing": "calm"
+    },
+    {
+      "key": "conversation.interview-take-plain-reply-take.a-clear-yes-on-i-ll-print-it-as-you-said-it-and-readers-can-judge",
+      "move": "interview-take-plain-reply-take",
+      "kind": "spoken",
+      "text": "A clear yes on {about}. I'll print it as you said it, and readers can judge.",
+      "uses": [
+        {
+          "move": "interview-take-plain-reply-take",
+          "subject": "interview-take-plain",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-for"],
+          "excludesFacts": ["rival-against"]
+        },
+        {
+          "move": "interview-take-lie-reply-take",
+          "subject": "interview-take-lie",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-for"],
+          "excludesFacts": ["rival-against"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-plain-reply-take.so-you-re-for-voters-on-the-other-side-will-want-to-know-why",
+      "move": "interview-take-plain-reply-take",
+      "kind": "spoken",
+      "text": "So you're for {about}. Voters on the other side will want to know why.",
+      "uses": [
+        {
+          "move": "interview-take-plain-reply-take",
+          "subject": "interview-take-plain",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-for"],
+          "excludesFacts": ["rival-against"]
+        },
+        {
+          "move": "interview-take-lie-reply-take",
+          "subject": "interview-take-lie",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-for"],
+          "excludesFacts": ["rival-against"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-plain-reply-take.on-that-s-a-plain-answer-i-ll-hold-you-to-it-in-the-next-interview",
+      "move": "interview-take-plain-reply-take",
+      "kind": "spoken",
+      "text": "On {about}, that's a plain answer. I'll hold you to it in the next interview.",
+      "uses": [
+        {
+          "move": "interview-take-plain-reply-take",
+          "subject": "interview-take-plain",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-for"],
+          "excludesFacts": ["rival-against"]
+        },
+        {
+          "move": "interview-take-lie-reply-take",
+          "subject": "interview-take-lie",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-for"],
+          "excludesFacts": ["rival-against"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-plain-reply-take.you-back-the-hard-part-is-what-you-d-give-up-to-get-it",
+      "move": "interview-take-plain-reply-take",
+      "kind": "spoken",
+      "text": "You back {about}. The hard part is what you'd give up to get it.",
+      "uses": [
+        {
+          "move": "interview-take-plain-reply-take",
+          "subject": "interview-take-plain",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-for"],
+          "excludesFacts": ["rival-against"]
+        },
+        {
+          "move": "interview-take-lie-reply-take",
+          "subject": "interview-take-lie",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-for"],
+          "excludesFacts": ["rival-against"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-plain-reply-take.noted-yes-on-i-ll-ask-your-opponents-the-same-question",
+      "move": "interview-take-plain-reply-take",
+      "kind": "spoken",
+      "text": "Noted: yes on {about}. I'll ask your opponents the same question.",
+      "uses": [
+        {
+          "move": "interview-take-plain-reply-take",
+          "subject": "interview-take-plain",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-for"],
+          "excludesFacts": ["rival-against"]
+        },
+        {
+          "move": "interview-take-lie-reply-take",
+          "subject": "interview-take-lie",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-for"],
+          "excludesFacts": ["rival-against"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-plain-reply-take.that-s-your-position-on-expect-people-to-quote-it-back-to-you",
+      "move": "interview-take-plain-reply-take",
+      "kind": "spoken",
+      "text": "That's your position on {about}. Expect people to quote it back to you.",
+      "uses": [
+        {
+          "move": "interview-take-plain-reply-take",
+          "subject": "interview-take-plain",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-for"],
+          "excludesFacts": ["rival-against"]
+        },
+        {
+          "move": "interview-take-lie-reply-take",
+          "subject": "interview-take-lie",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-for"],
+          "excludesFacts": ["rival-against"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-plain-reply-take.yes-on-with-no-hedging-readers-tend-to-remember-a-clear-answer",
+      "move": "interview-take-plain-reply-take",
+      "kind": "spoken",
+      "text": "Yes on {about}, with no hedging. Readers tend to remember a clear answer.",
+      "uses": [
+        {
+          "move": "interview-take-plain-reply-take",
+          "subject": "interview-take-plain",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-for"],
+          "excludesFacts": ["rival-against"]
+        },
+        {
+          "move": "interview-take-lie-reply-take",
+          "subject": "interview-take-lie",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-for"],
+          "excludesFacts": ["rival-against"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-plain-reply-take.you-re-on-record-for-now-i-ll-check-it-against-what-you-do",
+      "move": "interview-take-plain-reply-take",
+      "kind": "spoken",
+      "text": "You're on record for {about} now. I'll check it against what you do.",
+      "uses": [
+        {
+          "move": "interview-take-plain-reply-take",
+          "subject": "interview-take-plain",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-for"],
+          "excludesFacts": ["rival-against"]
+        },
+        {
+          "move": "interview-take-lie-reply-take",
+          "subject": "interview-take-lie",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-for"],
+          "excludesFacts": ["rival-against"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-plain-reply-take.a-clear-no-on-i-ll-print-it-as-you-said-it-and-readers-can-judge",
+      "move": "interview-take-plain-reply-take",
+      "kind": "spoken",
+      "text": "A clear no on {about}. I'll print it as you said it, and readers can judge.",
+      "uses": [
+        {
+          "move": "interview-take-plain-reply-take",
+          "subject": "interview-take-plain",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-against"],
+          "excludesFacts": ["rival-against"]
+        },
+        {
+          "move": "interview-take-lie-reply-take",
+          "subject": "interview-take-lie",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-against"],
+          "excludesFacts": ["rival-against"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-plain-reply-take.so-you-re-against-voters-who-want-it-will-ask-what-you-d-do-instead",
+      "move": "interview-take-plain-reply-take",
+      "kind": "spoken",
+      "text": "So you're against {about}. Voters who want it will ask what you'd do instead.",
+      "uses": [
+        {
+          "move": "interview-take-plain-reply-take",
+          "subject": "interview-take-plain",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-against"],
+          "excludesFacts": ["rival-against"]
+        },
+        {
+          "move": "interview-take-lie-reply-take",
+          "subject": "interview-take-lie",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-against"],
+          "excludesFacts": ["rival-against"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-plain-reply-take.on-that-s-a-plain-no-i-ll-hold-you-to-it-in-the-next-interview",
+      "move": "interview-take-plain-reply-take",
+      "kind": "spoken",
+      "text": "On {about}, that's a plain no. I'll hold you to it in the next interview.",
+      "uses": [
+        {
+          "move": "interview-take-plain-reply-take",
+          "subject": "interview-take-plain",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-against"],
+          "excludesFacts": ["rival-against"]
+        },
+        {
+          "move": "interview-take-lie-reply-take",
+          "subject": "interview-take-lie",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-against"],
+          "excludesFacts": ["rival-against"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-plain-reply-take.you-oppose-the-hard-part-is-what-you-d-say-to-the-people-who-need-it",
+      "move": "interview-take-plain-reply-take",
+      "kind": "spoken",
+      "text": "You oppose {about}. The hard part is what you'd say to the people who need it.",
+      "uses": [
+        {
+          "move": "interview-take-plain-reply-take",
+          "subject": "interview-take-plain",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-against"],
+          "excludesFacts": ["rival-against"]
+        },
+        {
+          "move": "interview-take-lie-reply-take",
+          "subject": "interview-take-lie",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-against"],
+          "excludesFacts": ["rival-against"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-plain-reply-take.noted-no-on-i-ll-ask-your-opponents-the-same-question",
+      "move": "interview-take-plain-reply-take",
+      "kind": "spoken",
+      "text": "Noted: no on {about}. I'll ask your opponents the same question.",
+      "uses": [
+        {
+          "move": "interview-take-plain-reply-take",
+          "subject": "interview-take-plain",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-against"],
+          "excludesFacts": ["rival-against"]
+        },
+        {
+          "move": "interview-take-lie-reply-take",
+          "subject": "interview-take-lie",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-against"],
+          "excludesFacts": ["rival-against"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-plain-reply-take.that-s-where-you-stand-on-expect-people-to-quote-it-back-to-you",
+      "move": "interview-take-plain-reply-take",
+      "kind": "spoken",
+      "text": "That's where you stand on {about}. Expect people to quote it back to you.",
+      "uses": [
+        {
+          "move": "interview-take-plain-reply-take",
+          "subject": "interview-take-plain",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-against"],
+          "excludesFacts": ["rival-against"]
+        },
+        {
+          "move": "interview-take-lie-reply-take",
+          "subject": "interview-take-lie",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-against"],
+          "excludesFacts": ["rival-against"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-plain-reply-take.no-on-with-no-hedging-readers-tend-to-remember-a-clear-answer",
+      "move": "interview-take-plain-reply-take",
+      "kind": "spoken",
+      "text": "No on {about}, with no hedging. Readers tend to remember a clear answer.",
+      "uses": [
+        {
+          "move": "interview-take-plain-reply-take",
+          "subject": "interview-take-plain",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-against"],
+          "excludesFacts": ["rival-against"]
+        },
+        {
+          "move": "interview-take-lie-reply-take",
+          "subject": "interview-take-lie",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-against"],
+          "excludesFacts": ["rival-against"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-plain-reply-take.you-re-on-record-against-now-i-ll-check-it-against-what-you-do",
+      "move": "interview-take-plain-reply-take",
+      "kind": "spoken",
+      "text": "You're on record against {about} now. I'll check it against what you do.",
+      "uses": [
+        {
+          "move": "interview-take-plain-reply-take",
+          "subject": "interview-take-plain",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-against"],
+          "excludesFacts": ["rival-against"]
+        },
+        {
+          "move": "interview-take-lie-reply-take",
+          "subject": "interview-take-lie",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-against"],
+          "excludesFacts": ["rival-against"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-further-reply-take.your-vote-on-matches-your-answer-today-that-s-consistency-readers-can-check",
+      "move": "interview-take-further-reply-take",
+      "kind": "spoken",
+      "text": "Your vote on {about} matches your answer today. That's consistency readers can check.",
+      "uses": [
+        {
+          "move": "interview-take-further-reply-take",
+          "subject": "interview-take-further",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["vote-same"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-further-reply-take.same-vote-same-answer-on-i-ll-note-that-you-haven-t-moved",
+      "move": "interview-take-further-reply-take",
+      "kind": "spoken",
+      "text": "Same vote, same answer on {about}. I'll note that you haven't moved.",
+      "uses": [
+        {
+          "move": "interview-take-further-reply-take",
+          "subject": "interview-take-further",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["vote-same"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-further-reply-take.you-voted-that-way-on-and-you-d-do-it-again-readers-like-to-see-that",
+      "move": "interview-take-further-reply-take",
+      "kind": "spoken",
+      "text": "You voted that way on {about} and you'd do it again. Readers like to see that.",
+      "uses": [
+        {
+          "move": "interview-take-further-reply-take",
+          "subject": "interview-take-further",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["vote-same"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-further-reply-take.nothing-has-changed-for-you-on-i-ll-say-so-in-the-story",
+      "move": "interview-take-further-reply-take",
+      "kind": "spoken",
+      "text": "Nothing has changed for you on {about}. I'll say so in the story.",
+      "uses": [
+        {
+          "move": "interview-take-further-reply-take",
+          "subject": "interview-take-further",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["vote-same"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-further-reply-take.your-record-and-your-answer-agree-on-and-i-ll-put-them-side-by-side",
+      "move": "interview-take-further-reply-take",
+      "kind": "spoken",
+      "text": "Your record and your answer agree on {about}, and I'll put them side by side.",
+      "uses": [
+        {
+          "move": "interview-take-further-reply-take",
+          "subject": "interview-take-further",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["vote-same"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-further-reply-take.you-ve-held-that-line-on-before-voters-will-weigh-how-long-you-ve-held-it",
+      "move": "interview-take-further-reply-take",
+      "kind": "spoken",
+      "text": "You've held that line on {about} before. Voters will weigh how long you've held it.",
+      "uses": [
+        {
+          "move": "interview-take-further-reply-take",
+          "subject": "interview-take-further",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["vote-same"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-further-reply-take.your-vote-on-went-the-other-way-before-i-m-going-to-ask-what-changed-in-print",
+      "move": "interview-take-further-reply-take",
+      "kind": "spoken",
+      "text": "Your vote on {about} went the other way before. I'm going to ask what changed, in print.",
+      "uses": [
+        {
+          "move": "interview-take-further-reply-take",
+          "subject": "interview-take-further",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["vote-changed"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-further-reply-take.you-ve-moved-on-since-your-vote-readers-will-want-to-hear-why",
+      "move": "interview-take-further-reply-take",
+      "kind": "spoken",
+      "text": "You've moved on {about} since your vote. Readers will want to hear why.",
+      "uses": [
+        {
+          "move": "interview-take-further-reply-take",
+          "subject": "interview-take-further",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["vote-changed"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-further-reply-take.that-s-a-different-answer-from-your-vote-on-i-ll-lay-both-out-for-readers",
+      "move": "interview-take-further-reply-take",
+      "kind": "spoken",
+      "text": "That's a different answer from your vote on {about}. I'll lay both out for readers.",
+      "uses": [
+        {
+          "move": "interview-take-further-reply-take",
+          "subject": "interview-take-further",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["vote-changed"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-further-reply-take.you-voted-differently-on-once-people-change-their-minds-but-they-ll-ask-when",
+      "move": "interview-take-further-reply-take",
+      "kind": "spoken",
+      "text": "You voted differently on {about} once. People change their minds, but they'll ask when.",
+      "uses": [
+        {
+          "move": "interview-take-further-reply-take",
+          "subject": "interview-take-further",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["vote-changed"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-further-reply-take.your-vote-and-your-answer-on-don-t-match-i-ll-let-readers-decide-what-it-means",
+      "move": "interview-take-further-reply-take",
+      "kind": "spoken",
+      "text": "Your vote and your answer on {about} don't match. I'll let readers decide what it means.",
+      "uses": [
+        {
+          "move": "interview-take-further-reply-take",
+          "subject": "interview-take-further",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["vote-changed"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-further-reply-take.on-you-ve-changed-your-position-i-ll-ask-what-made-you-do-it",
+      "move": "interview-take-further-reply-take",
+      "kind": "spoken",
+      "text": "On {about}, you've changed your position. I'll ask what made you do it.",
+      "uses": [
+        {
+          "move": "interview-take-further-reply-take",
+          "subject": "interview-take-further",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["vote-changed"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-turn-reply-take.you-and-split-on-i-ll-put-your-answer-in-front-of-them",
+      "move": "interview-take-turn-reply-take",
+      "kind": "spoken",
+      "text": "You and {rival} split on {about}. I'll put your answer in front of them.",
+      "uses": [
+        {
+          "move": "interview-take-turn-reply-take",
+          "subject": "interview-take-turn",
+          "role": "reply",
+          "choice": "take"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-turn-reply-take.sees-differently-i-ll-ask-them-to-answer-what-you-just-said",
+      "move": "interview-take-turn-reply-take",
+      "kind": "spoken",
+      "text": "{rival} sees {about} differently. I'll ask them to answer what you just said.",
+      "uses": [
+        {
+          "move": "interview-take-turn-reply-take",
+          "subject": "interview-take-turn",
+          "role": "reply",
+          "choice": "take"
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-turn-reply-take.that-sets-you-against-on-voters-will-compare-the-two-answers",
+      "move": "interview-take-turn-reply-take",
+      "kind": "spoken",
+      "text": "That sets you against {rival} on {about}. Voters will compare the two answers.",
+      "uses": [
+        {
+          "move": "interview-take-turn-reply-take",
+          "subject": "interview-take-turn",
+          "role": "reply",
+          "choice": "take"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-turn-reply-take.you-ve-drawn-a-line-with-on-i-ll-ask-where-they-draw-theirs",
+      "move": "interview-take-turn-reply-take",
+      "kind": "spoken",
+      "text": "You've drawn a line with {rival} on {about}. I'll ask where they draw theirs.",
+      "uses": [
+        {
+          "move": "interview-take-turn-reply-take",
+          "subject": "interview-take-turn",
+          "role": "reply",
+          "choice": "take"
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-turn-reply-take.so-is-where-you-and-part-ways-that-s-worth-a-paragraph",
+      "move": "interview-take-turn-reply-take",
+      "kind": "spoken",
+      "text": "So {about} is where you and {rival} part ways. That's worth a paragraph.",
+      "uses": [
+        {
+          "move": "interview-take-turn-reply-take",
+          "subject": "interview-take-turn",
+          "role": "reply",
+          "choice": "take"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-turn-reply-take.gets-the-same-question-on-i-ll-print-both-answers-next-to-each-other",
+      "move": "interview-take-turn-reply-take",
+      "kind": "spoken",
+      "text": "{rival} gets the same question on {about}. I'll print both answers next to each other.",
+      "uses": [
+        {
+          "move": "interview-take-turn-reply-take",
+          "subject": "interview-take-turn",
+          "role": "reply",
+          "choice": "take"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-brief-reply-take.that-s-short-but-i-ll-take-it-your-record-on-will-fill-in-the-rest",
+      "move": "interview-take-brief-reply-take",
+      "kind": "spoken",
+      "text": "That's short, but I'll take it. Your record on {about} will fill in the rest.",
+      "uses": [
+        {
+          "move": "interview-take-brief-reply-take",
+          "subject": "interview-take-brief",
+          "role": "reply",
+          "choice": "take"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-brief-reply-take.a-brief-answer-on-readers-will-fill-in-what-you-left-out",
+      "move": "interview-take-brief-reply-take",
+      "kind": "spoken",
+      "text": "A brief answer on {about}. Readers will fill in what you left out.",
+      "uses": [
+        {
+          "move": "interview-take-brief-reply-take",
+          "subject": "interview-take-brief",
+          "role": "reply",
+          "choice": "take"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-brief-reply-take.is-that-all-on-i-can-only-print-what-you-give-me",
+      "move": "interview-take-brief-reply-take",
+      "kind": "spoken",
+      "text": "Is that all on {about}? I can only print what you give me.",
+      "uses": [
+        {
+          "move": "interview-take-brief-reply-take",
+          "subject": "interview-take-brief",
+          "role": "reply",
+          "choice": "take"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-brief-reply-take.short-answers-on-leave-room-for-other-people-s-versions-think-about-that",
+      "move": "interview-take-brief-reply-take",
+      "kind": "spoken",
+      "text": "Short answers on {about} leave room for other people's versions. Think about that.",
+      "uses": [
+        {
+          "move": "interview-take-brief-reply-take",
+          "subject": "interview-take-brief",
+          "role": "reply",
+          "choice": "take"
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-brief-reply-take.i-ll-print-that-as-is-on-a-longer-answer-would-have-helped-you",
+      "move": "interview-take-brief-reply-take",
+      "kind": "spoken",
+      "text": "I'll print that as is. On {about}, a longer answer would have helped you.",
+      "uses": [
+        {
+          "move": "interview-take-brief-reply-take",
+          "subject": "interview-take-brief",
+          "role": "reply",
+          "choice": "take"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-brief-reply-take.that-s-the-whole-answer-on-then-the-record-will-have-to-speak-for-you",
+      "move": "interview-take-brief-reply-take",
+      "kind": "spoken",
+      "text": "That's the whole answer on {about}? Then the record will have to speak for you.",
+      "uses": [
+        {
+          "move": "interview-take-brief-reply-take",
+          "subject": "interview-take-brief",
+          "role": "reply",
+          "choice": "take"
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-declined-reply-take.you-passed-on-i-ll-note-that-you-declined-and-readers-will-notice",
+      "move": "interview-take-declined-reply-take",
+      "kind": "spoken",
+      "text": "You passed on {about}. I'll note that you declined, and readers will notice.",
+      "uses": [
+        {
+          "move": "interview-take-declined-reply-take",
+          "subject": "interview-take-declined",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-none"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-declined-reply-take.no-answer-on-that-s-allowed-but-i-ll-report-that-i-asked",
+      "move": "interview-take-declined-reply-take",
+      "kind": "spoken",
+      "text": "No answer on {about}. That's allowed, but I'll report that I asked.",
+      "uses": [
+        {
+          "move": "interview-take-declined-reply-take",
+          "subject": "interview-take-declined",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-none"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-declined-reply-take.you-d-rather-not-say-on-i-ll-tell-readers-where-the-question-went",
+      "move": "interview-take-declined-reply-take",
+      "kind": "spoken",
+      "text": "You'd rather not say on {about}. I'll tell readers where the question went.",
+      "uses": [
+        {
+          "move": "interview-take-declined-reply-take",
+          "subject": "interview-take-declined",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-none"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-declined-reply-take.skipping-is-a-choice-and-voters-will-read-it-as-one",
+      "move": "interview-take-declined-reply-take",
+      "kind": "spoken",
+      "text": "Skipping {about} is a choice, and voters will read it as one.",
+      "uses": [
+        {
+          "move": "interview-take-declined-reply-take",
+          "subject": "interview-take-declined",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-none"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-declined-reply-take.i-asked-about-and-got-silence-i-ll-print-the-question-and-leave-a-space",
+      "move": "interview-take-declined-reply-take",
+      "kind": "spoken",
+      "text": "I asked about {about} and got silence. I'll print the question and leave a space.",
+      "uses": [
+        {
+          "move": "interview-take-declined-reply-take",
+          "subject": "interview-take-declined",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-none"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-take-declined-reply-take.declining-leaves-your-opponents-free-to-answer-it-for-you",
+      "move": "interview-take-declined-reply-take",
+      "kind": "spoken",
+      "text": "Declining {about} leaves your opponents free to answer it for you.",
+      "uses": [
+        {
+          "move": "interview-take-declined-reply-take",
+          "subject": "interview-take-declined",
+          "role": "reply",
+          "choice": "take",
+          "requiresFacts": ["said-none"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "react"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-question-ask.voters-keep-asking-me-about-where-do-you-stand",
+      "move": "interview-question-ask",
+      "kind": "spoken",
+      "text": "Voters keep asking me about {about}. Where do you stand?",
+      "uses": [
+        {
+          "move": "interview-question-ask",
+          "subject": "interview-question",
+          "role": "ask",
+          "choice": "ask",
+          "stages": ["first"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"]
+    },
+    {
+      "key": "conversation.interview-question-ask.i-ll-open-with-give-me-an-answer-you-d-print",
+      "move": "interview-question-ask",
+      "kind": "spoken",
+      "text": "I'll open with {about}. Give me an answer you'd print.",
+      "uses": [
+        {
+          "move": "interview-question-ask",
+          "subject": "interview-question",
+          "role": "ask",
+          "choice": "ask",
+          "stages": ["first"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"]
+    },
+    {
+      "key": "conversation.interview-question-ask.to-begin-what-would-you-say-to-a-neighbor",
+      "move": "interview-question-ask",
+      "kind": "spoken",
+      "text": "To begin, {about}. What would you say to a neighbor?",
+      "uses": [
+        {
+          "move": "interview-question-ask",
+          "subject": "interview-question",
+          "role": "ask",
+          "choice": "ask",
+          "stages": ["first"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"]
+    },
+    {
+      "key": "conversation.interview-question-ask.next-is-people-feel-strongly-where-do-you-land",
+      "move": "interview-question-ask",
+      "kind": "spoken",
+      "text": "Next is {about}. People feel strongly. Where do you land?",
+      "uses": [
+        {
+          "move": "interview-question-ask",
+          "subject": "interview-question",
+          "role": "ask",
+          "choice": "ask",
+          "stages": ["next"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"]
+    },
+    {
+      "key": "conversation.interview-question-ask.on-to-be-as-specific-as-you-can",
+      "move": "interview-question-ask",
+      "kind": "spoken",
+      "text": "On to {about}. Be as specific as you can.",
+      "uses": [
+        {
+          "move": "interview-question-ask",
+          "subject": "interview-question",
+          "role": "ask",
+          "choice": "ask",
+          "stages": ["next"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"]
+    },
+    {
+      "key": "conversation.interview-question-ask.another-one-voters-raise-what-would-you-do",
+      "move": "interview-question-ask",
+      "kind": "spoken",
+      "text": "Another one voters raise: {about}. What would you do?",
+      "uses": [
+        {
+          "move": "interview-question-ask",
+          "subject": "interview-question",
+          "role": "ask",
+          "choice": "ask",
+          "stages": ["next"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"]
+    },
+    {
+      "key": "conversation.interview-question-ask.one-more-a-hard-one-where-do-you-stand",
+      "move": "interview-question-ask",
+      "kind": "spoken",
+      "text": "One more, a hard one: {about}. Where do you stand?",
+      "uses": [
+        {
+          "move": "interview-question-ask",
+          "subject": "interview-question",
+          "role": "ask",
+          "choice": "ask",
+          "stages": ["last"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"]
+    },
+    {
+      "key": "conversation.interview-question-ask.last-question-what-should-readers-remember-about-your-answer",
+      "move": "interview-question-ask",
+      "kind": "spoken",
+      "text": "Last question: {about}. What should readers remember about your answer?",
+      "uses": [
+        {
+          "move": "interview-question-ask",
+          "subject": "interview-question",
+          "role": "ask",
+          "choice": "ask",
+          "stages": ["last"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"]
+    },
+    {
+      "key": "conversation.interview-question-ask.one-question-today-where-do-you-come-down",
+      "move": "interview-question-ask",
+      "kind": "spoken",
+      "text": "One question today: {about}. Where do you come down?",
+      "uses": [
+        {
+          "move": "interview-question-ask",
+          "subject": "interview-question",
+          "role": "ask",
+          "choice": "ask",
+          "stages": ["only"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"]
+    },
+    {
+      "key": "conversation.interview-question-ask.just-one-for-now-what-s-your-answer-and-why",
+      "move": "interview-question-ask",
+      "kind": "spoken",
+      "text": "Just one for now: {about}. What's your answer, and why?",
+      "uses": [
+        {
+          "move": "interview-question-ask",
+          "subject": "interview-question",
+          "role": "ask",
+          "choice": "ask",
+          "stages": ["only"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"]
     }
   ]
 }
