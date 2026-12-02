@@ -4910,13 +4910,15 @@
           "subject": "town-address",
           "role": "creed",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "theme-name"]
+          "requiresFacts": ["belief-sentence", "theme-name"],
+          "excludesFacts": ["theme-short-plural"]
         },
         {
           "subject": "campaign-speech",
           "role": "creed",
           "tie": "stand",
-          "requiresFacts": ["belief-sentence", "theme-name"]
+          "requiresFacts": ["belief-sentence", "theme-name"],
+          "excludesFacts": ["theme-short-plural"]
         }
       ],
       "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
@@ -4926,16 +4928,16 @@
       "elements": ["state-of-the-city-situation"]
     },
     {
-      "key": "outline-local.creed.at-the-doors-the-same-thing-comes-up-again-and-again",
+      "key": "outline-local.creed.ask-around-and-you-ll-hear-it",
       "move": "creed",
       "kind": "spoken",
-      "text": "At the doors, the same thing comes up again and again: {belief}.",
+      "text": "Ask around {realm-name} and you'll hear it: {belief}.",
       "uses": [
         {
           "subject": "campaign-speech",
           "role": "creed",
           "tie": "stand",
-          "requiresFacts": ["belief"]
+          "requiresFacts": ["belief", "realm-name"]
         }
       ],
       "lean": [
@@ -4948,10 +4950,10 @@
       "elements": ["stump-own-record-as-evidence"]
     },
     {
-      "key": "outline-local.creed.i-came-to-this-job-believing-and-a-year-in-it-hasn-t-talked-me-out-of-",
+      "key": "outline-local.creed.i-came-to-this-job-believing-and-nothing-i-ve-seen-in-it-has-talked-me",
       "move": "creed",
       "kind": "spoken",
-      "text": "I came to this job believing {belief}, and a year in it hasn't talked me out of it.",
+      "text": "I came to this job believing {belief}, and nothing I've seen in it has talked me out of it.",
       "uses": [
         {
           "subject": "town-address",
@@ -5157,32 +5159,22 @@
       "elements": ["state-of-the-city-situation"]
     },
     {
-      "key": "outline-local.stand-reason.i-m-for-it-i-want-to-and",
+      "key": "outline-local.stand-reason.i-want-to-the-reason-is-simple",
       "move": "stand-reason",
       "kind": "spoken",
-      "text": "I'm for it. I want to {to}, and {belief-sentence}",
+      "text": "I want to {to}. The reason is simple: {belief}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "stand-reason",
           "tie": "stand",
-          "requiresFacts": [
-            "belief-sentence",
-            "to",
-            "stance-for",
-            "law-not-in-force"
-          ]
+          "requiresFacts": ["belief", "to", "stance-for", "law-not-in-force"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand-reason",
           "tie": "stand",
-          "requiresFacts": [
-            "belief-sentence",
-            "to",
-            "stance-for",
-            "law-not-in-force"
-          ]
+          "requiresFacts": ["belief", "to", "stance-for", "law-not-in-force"]
         }
       ],
       "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
@@ -5382,72 +5374,6 @@
       "elements": ["state-of-the-city-situation"]
     },
     {
-      "key": "outline-local.stand-reason.stays-as-far-as-i-m-concerned-and-here-s-why",
-      "move": "stand-reason",
-      "kind": "spoken",
-      "text": "{law-name} stays, as far as I'm concerned, and here's why: {belief}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": ["belief", "law-name", "law-in-force", "stance-for"]
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": ["belief", "law-name", "law-in-force", "stance-for"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-practical",
-        "personality-v1:facet-sincere"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
-      "key": "outline-local.stand-reason.i-d-undo-and-the-reason-is-plain",
-      "move": "stand-reason",
-      "kind": "spoken",
-      "text": "I'd undo {law-name}, and the reason is plain: {belief}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": [
-            "belief",
-            "law-name",
-            "law-in-force",
-            "stance-against"
-          ]
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": [
-            "belief",
-            "law-name",
-            "law-in-force",
-            "stance-against"
-          ]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-assertive",
-        "personality-v1:facet-argumentative"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
       "key": "outline-local.pledge.give-me-and-i-ll",
       "move": "pledge",
       "kind": "spoken",
@@ -5519,80 +5445,6 @@
       "elements": ["state-of-the-city-situation"]
     },
     {
-      "key": "outline-local.pledge.i-ll-defend-at-every-meeting-and-i-ll-say-why-each-time",
-      "move": "pledge",
-      "kind": "spoken",
-      "text": "I'll defend {law-name} at every meeting, and I'll say why each time.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "law-in-force", "stance-for"]
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "law-in-force", "stance-for"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-persistent"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
-      "key": "outline-local.pledge.if-comes-up-for-a-vote-while-i-m-here-i-ll-vote-to-repeal-it",
-      "move": "pledge",
-      "kind": "spoken",
-      "text": "If {law-name} comes up for a vote while I'm here, I'll vote to repeal it.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": ["law-name", "law-in-force", "stance-against"]
-        }
-      ],
-      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-blunt"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
-      "key": "outline-local.pledge.as-i-d-put-on-the-agenda-in-my-first-month-so-we-can-vote-on-it",
-      "move": "pledge",
-      "kind": "spoken",
-      "text": "As {office-title}, I'd put {law-name} on the agenda in my first month, so we can vote on it.",
-      "uses": [
-        {
-          "subject": "campaign-speech",
-          "role": "pledge",
-          "tie": "stand",
-          "requiresFacts": [
-            "law-name",
-            "law-in-force",
-            "stance-against",
-            "office-title"
-          ]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-practical",
-        "personality-v1:facet-ambitious"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
       "key": "outline-local.report.we-took-in-more-than-we-spent-this-year-and-i-d-rather-put-that-room-t",
       "move": "report",
       "kind": "spoken",
@@ -5646,7 +5498,8 @@
           "subject": "town-address",
           "role": "report",
           "tie": "record",
-          "requiresFacts": ["condition-budget-worse", "theme-name"]
+          "requiresFacts": ["condition-budget-worse", "theme-name"],
+          "excludesFacts": ["theme-short-plural"]
         }
       ],
       "lean": [
@@ -5668,7 +5521,8 @@
           "subject": "town-address",
           "role": "report",
           "tie": "record",
-          "requiresFacts": ["condition-budget-better", "theme-name"]
+          "requiresFacts": ["condition-budget-better", "theme-name"],
+          "excludesFacts": ["theme-short-plural"]
         }
       ],
       "lean": [
@@ -5681,38 +5535,17 @@
       "elements": ["mayor-tours-the-departments"]
     },
     {
-      "key": "outline-local.report.i-spent-the-year-in-the-departments-and-came-up-in-every-one-of-them",
+      "key": "outline-local.report.with-left-in-my-term-is-what-i-d-put-first-in-front-of",
       "move": "report",
       "kind": "spoken",
-      "text": "I spent the year in the departments, and {theme-name} came up in every one of them.",
+      "text": "With {term-left} left in my term, {theme-name} is what I'd put first in front of {body-name}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "report",
           "tie": "record",
-          "requiresFacts": ["theme-name"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-work-centered",
-        "personality-v1:facet-studious"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
-    },
-    {
-      "key": "outline-local.report.i-told-that-was-the-job-and-with-left-i-mean-to-stay-at-it",
-      "move": "report",
-      "kind": "spoken",
-      "text": "I told {body-name} that {theme-name} was the job, and with {term-left} left, I mean to stay at it.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["body-name", "theme-name", "term-left"]
+          "requiresFacts": ["body-name", "theme-name", "term-left"],
+          "excludesFacts": ["theme-short-plural"]
         }
       ],
       "lean": [
@@ -5734,13 +5567,15 @@
           "subject": "town-address",
           "role": "value",
           "tie": "stand",
-          "requiresFacts": ["theme-short"]
+          "requiresFacts": ["theme-short"],
+          "excludesFacts": ["theme-short-plural"]
         },
         {
           "subject": "campaign-speech",
           "role": "value",
           "tie": "stand",
-          "requiresFacts": ["theme-short"]
+          "requiresFacts": ["theme-short"],
+          "excludesFacts": ["theme-short-plural"]
         }
       ],
       "after": ["pledge", "stand", "stand-reason", "answer"],
@@ -5783,13 +5618,15 @@
           "subject": "town-address",
           "role": "value",
           "tie": "stand",
-          "requiresFacts": ["theme-short"]
+          "requiresFacts": ["theme-short"],
+          "excludesFacts": ["theme-short-plural"]
         },
         {
           "subject": "campaign-speech",
           "role": "value",
           "tie": "stand",
-          "requiresFacts": ["theme-short"]
+          "requiresFacts": ["theme-short"],
+          "excludesFacts": ["theme-short-plural"]
         }
       ],
       "after": ["pledge", "stand", "stand-reason", "answer"],
@@ -5829,7 +5666,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["neighbors-fear-being-the-next-house"]
     },
     {
       "key": "outline-local.stand.police-for-the-officers-we-have-in-are-covering-more-than-they-should-i",
@@ -5858,7 +5695,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["neighbors-fear-being-the-next-house"]
     },
     {
       "key": "outline-local.stand.police-for-good-officers-leave-a-department-that-pays-less-than-the-nex",
@@ -5887,7 +5724,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["neighbors-fear-being-the-next-house"]
     },
     {
       "key": "outline-local.stand.police-for-i-d-rather-fund-the-patrol-cars-and-the-training-now-than-ex",
@@ -5913,7 +5750,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["neighbors-fear-being-the-next-house"]
     },
     {
       "key": "outline-local.stand.police-against-before-i-add-a-dollar-to-the-police-budget-in-i-want-to-see-",
@@ -5950,7 +5787,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "outline-local.stand.police-against-more-money-for-the-police-isn-t-the-same-as-safer-streets-in",
@@ -5984,7 +5821,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "outline-local.stand.police-against-a-bigger-police-budget-in-has-to-come-out-of-something-else-",
@@ -6021,7 +5858,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "outline-local.stand.police-against-i-d-hold-the-police-budget-in-where-it-is-and-spend-the-diff",
@@ -6058,7 +5895,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["stump-own-record-as-evidence"]
     },
     {
       "key": "outline-local.stand.schools-for-a-class-with-too-many-kids-means-a-teacher-who-can-t-get-to-",
@@ -6087,7 +5924,9 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": [
+        "candidate-talks-schools-through-the-teacher-who-cannot-afford-to-stay"
+      ]
     },
     {
       "key": "outline-local.stand.schools-for-a-school-that-can-t-fix-its-roof-or-replace-its-books-is-tel",
@@ -6116,7 +5955,9 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": [
+        "candidate-talks-schools-through-the-teacher-who-cannot-afford-to-stay"
+      ]
     },
     {
       "key": "outline-local.stand.schools-for-teachers-go-where-the-pay-is-better-i-d-raise-the-schools-bu",
@@ -6145,7 +5986,9 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": [
+        "candidate-talks-schools-through-the-teacher-who-cannot-afford-to-stay"
+      ]
     },
     {
       "key": "outline-local.stand.schools-for-what-a-child-learns-here-decides-who-has-a-generation-from-n",
@@ -6171,13 +6014,15 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
+      "elements": [
+        "candidate-talks-schools-through-the-teacher-who-cannot-afford-to-stay"
+      ]
     },
     {
-      "key": "outline-local.stand.schools-against-i-m-not-for-a-bigger-school-budget-in-until-we-can-show-wher",
+      "key": "outline-local.stand.schools-against-i-m-not-for-a-bigger-school-budget-in-until-the-classrooms-c",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'm not for a bigger school budget in {realm-name} until we can show where the last increase went.",
+      "text": "I'm not for a bigger school budget in {realm-name} until the classrooms can show me what they'd do with it.",
       "uses": [
         {
           "subject": "town-address",
@@ -6208,7 +6053,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["students-and-staff-plead-for-programs-at-the-microphone"]
     },
     {
       "key": "outline-local.stand.schools-against-extra-money-doesn-t-mean-extra-learning-i-d-want-to-see-it-r",
@@ -6242,7 +6087,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["students-and-staff-plead-for-programs-at-the-microphone"]
     },
     {
       "key": "outline-local.stand.schools-against-every-dollar-added-to-the-schools-budget-has-to-come-from-so",
@@ -6279,7 +6124,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
+      "elements": ["students-and-staff-plead-for-programs-at-the-microphone"]
     },
     {
       "key": "outline-local.stand.schools-against-a-bigger-school-budget-is-a-bigger-bill-for-everyone-in-i-d-",
@@ -6313,7 +6158,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["students-and-staff-plead-for-programs-at-the-microphone"]
     },
     {
       "key": "outline-local.stand.highways-for-a-road-that-gets-patched-every-spring-comes-apart-every-wint",
@@ -6350,7 +6195,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["two-neighborhoods-same-bad-mileage"]
     },
     {
       "key": "outline-local.stand.highways-for-a-road-nobody-trusts-costs-more-than-a-road-we-fix-ruined-ti",
@@ -6387,7 +6232,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["two-neighborhoods-same-bad-mileage"]
     },
     {
       "key": "outline-local.stand.highways-for-the-roads-in-carry-everyone-to-work-and-every-delivery-to-th",
@@ -6424,7 +6269,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["two-neighborhoods-same-bad-mileage"]
     },
     {
       "key": "outline-local.stand.highways-for-i-d-put-more-into-the-roads-because-it-s-the-one-thing-every",
@@ -6458,7 +6303,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
+      "elements": ["two-neighborhoods-same-bad-mileage"]
     },
     {
       "key": "outline-local.stand.highways-against-i-m-against-a-bigger-road-budget-in-until-we-fix-what-we-alr",
@@ -6495,7 +6340,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["end-of-the-paver-run"]
     },
     {
       "key": "outline-local.stand.highways-against-more-road-money-in-usually-means-more-road-to-maintain-i-d-r",
@@ -6532,7 +6377,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["end-of-the-paver-run"]
     },
     {
       "key": "outline-local.stand.highways-against-a-bigger-road-budget-sounds-good-until-you-see-what-it-leave",
@@ -6566,7 +6411,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
+      "elements": ["end-of-the-paver-run"]
     },
     {
       "key": "outline-local.stand.parks-for-the-parks-are-where-kids-in-spend-the-summer-i-d-put-the-mon",
@@ -6595,7 +6440,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["closure-sign-points-downhill"]
     },
     {
       "key": "outline-local.stand.parks-for-a-town-that-wants-people-to-stay-gives-them-somewhere-to-be-",
@@ -6621,7 +6466,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["closure-sign-points-downhill"]
     },
     {
       "key": "outline-local.stand.parks-for-the-trails-and-the-ball-fields-in-cost-less-to-keep-up-than-",
@@ -6650,7 +6495,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["closure-sign-points-downhill"]
     },
     {
       "key": "outline-local.stand.parks-against-i-d-hold-the-parks-budget-in-where-it-is-the-roads-and-the-w",
@@ -6684,7 +6529,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["find-the-parks-money-on-the-capital-page"]
     },
     {
       "key": "outline-local.stand.parks-against-parks-are-good-to-have-but-i-won-t-add-to-that-budget-in-whi",
@@ -6721,7 +6566,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["find-the-parks-money-on-the-capital-page"]
     },
     {
       "key": "outline-local.stand.parks-against-i-m-against-adding-to-the-parks-budget-in-until-we-know-what",
@@ -6758,7 +6603,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
+      "elements": ["find-the-parks-money-on-the-capital-page"]
     },
     {
       "key": "outline-local.stand.housing-for-people-who-work-in-should-be-able-to-live-here-i-d-put-more-",
@@ -6787,7 +6632,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["candidate-talks-rent-as-a-neighbor-pushed-out"]
     },
     {
       "key": "outline-local.stand.housing-for-when-rent-takes-more-of-every-paycheck-people-leave-i-m-for-",
@@ -6816,7 +6661,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["candidate-talks-rent-as-a-neighbor-pushed-out"]
     },
     {
       "key": "outline-local.stand.housing-for-every-family-that-gets-pushed-out-of-takes-a-customer-from-t",
@@ -6845,7 +6690,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
+      "elements": ["candidate-talks-rent-as-a-neighbor-pushed-out"]
     },
     {
       "key": "outline-local.stand.housing-against-i-m-against-spending-more-on-housing-in-unless-it-gets-homes",
@@ -6879,7 +6724,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["speaker-says-landlords-will-pass-tax-to-renters"]
     },
     {
       "key": "outline-local.stand.housing-against-money-for-housing-without-a-place-to-build-is-money-that-sit",
@@ -6916,7 +6761,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["speaker-says-landlords-will-pass-tax-to-renters"]
     },
     {
       "key": "outline-local.stand.housing-against-i-m-not-going-to-promise-housing-money-can-t-back-up-i-d-hol",
@@ -6950,7 +6795,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
+      "elements": ["speaker-says-landlords-will-pass-tax-to-renters"]
     },
     {
       "key": "outline-local.stand.welfareAndMedicaid-for-a-neighbor-in-who-loses-a-job-shouldn-t-lose-a-month-of-help",
@@ -7206,13 +7051,13 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["dam-capacity-before-rain"]
     },
     {
-      "key": "outline-local.stand.naturalResources-for-it-s-cheaper-to-look-after-a-creek-in-today-than-to-clean-it",
+      "key": "outline-local.stand.naturalResources-for-it-costs-less-to-protect-a-creek-in-now-than-to-repair-it-la",
       "move": "stand",
       "kind": "spoken",
-      "text": "It's cheaper to look after a creek in {realm-name} today than to clean it up later. I'm for more money on land and water.",
+      "text": "It costs less to protect a creek in {realm-name} now than to repair it later. I'm for more money on land and water.",
       "uses": [
         {
           "subject": "town-address",
@@ -7243,13 +7088,13 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["dam-capacity-before-rain"]
     },
     {
-      "key": "outline-local.stand.naturalResources-against-i-m-against-spending-more-on-land-and-water-in-until-we-know",
+      "key": "outline-local.stand.naturalResources-against-i-m-against-spending-more-on-land-and-water-in-until-we-ve-c",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'm against spending more on land and water in {realm-name} until we know what the last round of money bought.",
+      "text": "I'm against spending more on land and water in {realm-name} until we've counted what the town already protects.",
       "uses": [
         {
           "subject": "town-address",
@@ -7280,7 +7125,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["old-channel-on-one-bank"]
     },
     {
       "key": "outline-local.stand.naturalResources-against-land-and-water-matter-but-i-d-keep-the-budget-flat-in-and-le",
@@ -7317,7 +7162,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
+      "elements": ["old-channel-on-one-bank"]
     },
     {
       "key": "outline-local.stand.corrections-for-a-jail-that-s-crowded-and-short-of-staff-isn-t-safe-for-anyo",
@@ -7354,7 +7199,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["county-jail-in-floodplain"]
     },
     {
       "key": "outline-local.stand.corrections-for-the-jail-in-has-to-be-run-well-whether-anyone-is-watching-or",
@@ -7391,7 +7236,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["county-jail-in-floodplain"]
     },
     {
       "key": "outline-local.stand.corrections-against-i-d-rather-spend-money-keeping-people-out-of-the-jail-in-tha",
@@ -7428,7 +7273,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["county-jail-in-floodplain"]
     },
     {
       "key": "outline-local.stand.corrections-against-i-m-not-for-adding-to-the-corrections-budget-in-until-we-kno",
@@ -7465,7 +7310,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["county-jail-in-floodplain"]
     },
     {
       "key": "outline-local.stand.fire-for-when-the-call-comes-in-the-engine-has-to-be-ready-and-the-cr",
@@ -7494,7 +7339,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["fire-station-generator-changes-the-construction-order"]
     },
     {
       "key": "outline-local.stand.fire-for-a-fire-truck-that-won-t-start-is-worse-than-no-truck-i-m-for",
@@ -7520,7 +7365,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["fire-station-generator-changes-the-construction-order"]
     },
     {
       "key": "outline-local.stand.fire-against-i-d-hold-the-fire-budget-in-where-it-is-the-department-we-ha",
@@ -7557,10 +7402,10 @@
       "elements": ["mayor-tours-the-departments"]
     },
     {
-      "key": "outline-local.stand.fire-against-i-m-against-adding-to-the-fire-budget-in-until-we-know-what-",
+      "key": "outline-local.stand.fire-against-a-bigger-fire-budget-in-should-wait-until-we-ve-looked-at-ho",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'm against adding to the fire budget in {realm-name} until we know what the last increase bought.",
+      "text": "A bigger fire budget in {realm-name} should wait until we've looked at how many calls the department answers and how fast.",
       "uses": [
         {
           "subject": "town-address",
@@ -7591,7 +7436,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["mayor-tours-the-departments"]
     },
     {
       "key": "outline-local.stand.healthAndHospitals-for-when-someone-in-gets-sick-care-shouldn-t-depend-on-whether-t",
@@ -7628,7 +7473,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["health-workers-leave-too"]
     },
     {
       "key": "outline-local.stand.healthAndHospitals-for-a-clinic-that-stays-open-saves-more-than-an-emergency-room-v",
@@ -7665,7 +7510,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["health-workers-leave-too"]
     },
     {
       "key": "outline-local.stand.healthAndHospitals-against-i-m-against-adding-to-the-health-budget-in-until-we-know-wha",
@@ -7702,7 +7547,7 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
+      "elements": ["hospital-lease-still-needs-renovation-money"]
     },
     {
       "key": "outline-local.stand.healthAndHospitals-against-health-care-matters-but-i-d-keep-the-budget-where-it-is-in-u",
@@ -7736,7 +7581,308 @@
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
+      "elements": ["hospital-lease-still-needs-renovation-money"]
+    },
+    {
+      "key": "outline-local.stand.administration-for-permits-and-records-in-shouldn-t-wait-on-an-office-that-s-sh",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Permits and records in {realm-name} shouldn't wait on an office that's short a clerk. I'd put more into running government.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:budget:administration",
+            "realm-name",
+            "stance-for"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:budget:administration",
+            "realm-name",
+            "stance-for"
+          ]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["lawmaker-says-the-budget-matters-more-than-the-speech"]
+    },
+    {
+      "key": "outline-local.stand.administration-for-people-call-city-hall-when-something-has-gone-wrong-i-d-fund",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "People call City Hall when something has gone wrong. I'd fund the offices in {realm-name} that have to answer them.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:budget:administration",
+            "realm-name",
+            "stance-for"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:budget:administration",
+            "realm-name",
+            "stance-for"
+          ]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sensitive",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["lawmaker-says-the-budget-matters-more-than-the-speech"]
+    },
+    {
+      "key": "outline-local.stand.administration-for-running-government-well-isn-t-glamorous-but-a-town-that-can-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Running government well isn't glamorous, but a town that can't process a permit can't do anything else. I'm for the bigger budget in {realm-name}.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:budget:administration",
+            "realm-name",
+            "stance-for"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:budget:administration",
+            "realm-name",
+            "stance-for"
+          ]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-analytical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["lawmaker-says-the-budget-matters-more-than-the-speech"]
+    },
+    {
+      "key": "outline-local.stand.administration-for-i-d-rather-pay-for-the-staff-to-do-the-job-in-than-keep-payi",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'd rather pay for the staff to do the job in {realm-name} than keep paying for the delays.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:budget:administration",
+            "realm-name",
+            "stance-for"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:budget:administration",
+            "realm-name",
+            "stance-for"
+          ]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-meticulous"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["lawmaker-says-the-budget-matters-more-than-the-speech"]
+    },
+    {
+      "key": "outline-local.stand.administration-against-money-spent-on-running-government-in-is-money-not-spent-on-p",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Money spent on running government in {realm-name} is money not spent on people. I'd keep that line where it is.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:budget:administration",
+            "realm-name",
+            "stance-against"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:budget:administration",
+            "realm-name",
+            "stance-against"
+          ]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-blunt",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "finance-officer-explains-mandated-costs-and-the-reserve-floor"
+      ]
+    },
+    {
+      "key": "outline-local.stand.administration-against-i-m-against-adding-to-the-cost-of-government-in-until-the-of",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'm against adding to the cost of government in {realm-name} until the offices we have show what they'd do with more.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:budget:administration",
+            "realm-name",
+            "stance-against"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:budget:administration",
+            "realm-name",
+            "stance-against"
+          ]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-meticulous"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "finance-officer-explains-mandated-costs-and-the-reserve-floor"
+      ]
+    },
+    {
+      "key": "outline-local.stand.administration-against-before-i-ask-to-pay-for-more-administration-i-d-want-every-o",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Before I ask {realm-name} to pay for more administration, I'd want every office to tell us what it could stop doing.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:budget:administration",
+            "realm-name",
+            "stance-against"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:budget:administration",
+            "realm-name",
+            "stance-against"
+          ]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "finance-officer-explains-mandated-costs-and-the-reserve-floor"
+      ]
+    },
+    {
+      "key": "outline-local.stand.administration-against-i-d-hold-the-cost-of-running-government-flat-in-and-put-ever",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'd hold the cost of running government flat in {realm-name} and put every new dollar toward what people can see.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:budget:administration",
+            "realm-name",
+            "stance-against"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:budget:administration",
+            "realm-name",
+            "stance-against"
+          ]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-guarded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "finance-officer-explains-mandated-costs-and-the-reserve-floor"
+      ]
     },
     {
       "key": "outline-local.value.judge-me-by-if-it-s-better-a-year-from-now-i-did-my-job",
@@ -7832,13 +7978,15 @@
           "subject": "town-address",
           "role": "value",
           "tie": "stand",
-          "requiresFacts": ["theme-short"]
+          "requiresFacts": ["theme-short"],
+          "excludesFacts": ["theme-short-plural"]
         },
         {
           "subject": "campaign-speech",
           "role": "value",
           "tie": "stand",
-          "requiresFacts": ["theme-short"]
+          "requiresFacts": ["theme-short"],
+          "excludesFacts": ["theme-short-plural"]
         }
       ],
       "after": ["pledge", "stand", "stand-reason", "answer"],
@@ -7901,10 +8049,10 @@
       "elements": ["stump-own-record-as-evidence"]
     },
     {
-      "key": "outline-local.value.ask-me-about-at-any-door-in-this-town-and-you-ll-get-the-same-answer",
+      "key": "outline-local.value.ask-me-about-wherever-you-see-me-and-you-ll-get-the-same-answer",
       "move": "value",
       "kind": "spoken",
-      "text": "Ask me about {theme-short} at any door in this town, and you'll get the same answer.",
+      "text": "Ask me about {theme-short} wherever you see me, and you'll get the same answer.",
       "uses": [
         {
           "subject": "campaign-speech",
@@ -7924,10 +8072,10 @@
       "elements": ["stump-own-record-as-evidence"]
     },
     {
-      "key": "outline-local.value.that-s-and-i-ll-say-it-the-same-way-at-every-meeting",
+      "key": "outline-local.value.i-ll-say-the-same-thing-about-at-every-meeting-whoever-s-in-the-room",
       "move": "value",
       "kind": "spoken",
-      "text": "That's {theme-short}, and I'll say it the same way at every meeting.",
+      "text": "I'll say the same thing about {theme-short} at every meeting, whoever's in the room.",
       "uses": [
         {
           "subject": "town-address",
