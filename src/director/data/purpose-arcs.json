@@ -2688,6 +2688,43 @@
         }
       ]
     },
+    "successor-asks": {
+      "state": "request",
+      "replies": ["ask", "agree", "decline"],
+      "follow": {
+        "ask": ["answer"],
+        "agree": ["thank"],
+        "decline": ["press", "accept"]
+      },
+      "again": {
+        "answer": ["agree", "decline"],
+        "press": ["agree", "decline"]
+      },
+      "endings": [
+        {
+          "id": "running",
+          "label": "You'll run",
+          "keeps": "promise",
+          "when": {
+            "reply": ["agree"]
+          }
+        },
+        {
+          "id": "not-this-time",
+          "label": "Not this time",
+          "keeps": "none",
+          "when": {
+            "reply": ["decline"]
+          }
+        },
+        {
+          "id": "left-there",
+          "label": "Left it there",
+          "keeps": "none",
+          "when": {}
+        }
+      ]
+    },
     "ask-signature": {
       "state": "request",
       "asks": {
@@ -4219,7 +4256,8 @@
         "housemate-arrives": "low",
         "diploma-home": "low",
         "celebration-ask": "low",
-        "group-asks": "high"
+        "group-asks": "high",
+        "successor-asks": "high"
       }
     }
   },
