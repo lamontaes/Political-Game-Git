@@ -118089,6 +118089,2523 @@
         "a-year-of-short-withholding-comes-due-at-once",
         "home-equity-is-the-savings-and-the-race-uses-it-up"
       ]
+    },
+    {
+      "key": "scene-talk.continue-condition.new-baby-i-ll-take-kid-for-the-afternoon-but-i-want-you-to-actually-sleep-no-tidying-no-c",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "I'll take {kid} for the afternoon, but I want you to actually sleep. No tidying, no checking your phone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "request",
+          "beat": "condition",
+          "requiresFacts": ["kid"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "tell",
+          "beat": "condition",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.new-baby-one-thing-tell-me-how-kid-likes-to-be-held-so-i-don-t-undo-what-you-ve-worked-ou",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "One thing: tell me how {kid} likes to be held, so I don't undo what you've worked out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "request",
+          "beat": "condition",
+          "requiresFacts": ["kid"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "tell",
+          "beat": "condition",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.new-baby-deal-i-ll-sleep-and-i-won-t-touch-the-dishes",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Deal. I'll sleep, and I won't touch the dishes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-condition.new-baby-i-ll-take-kid-for-the-afternoon-but-i-want-you-to-actually-sleep-no-tidying-no-c",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.new-baby-chest-up-and-a-little-sway-kid-hates-being-flat-so-i-ll-show-you",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Chest-up and a little sway. {kid} hates being flat, so I'll show you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-condition.new-baby-one-thing-tell-me-how-kid-likes-to-be-held-so-i-don-t-undo-what-you-ve-worked-ou",
+          "beat": "condition",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.new-baby-i-ll-sleep-for-two-hours-and-then-i-ll-come-find-you-both",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll sleep for two hours, and then I'll come find you both.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-condition.new-baby-i-ll-take-kid-for-the-afternoon-but-i-want-you-to-actually-sleep-no-tidying-no-c",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.new-baby-what-if-kid-won-t-settle-for-you-do-i-wake-up",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What if {kid} won't settle for you? Do I wake up?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-condition.new-baby-i-ll-take-kid-for-the-afternoon-but-i-want-you-to-actually-sleep-no-tidying-no-c",
+          "beat": "condition",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.new-baby-i-can-t-promise-not-to-check-i-ll-listen-for-kid-from-the-next-room",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise not to check. I'll listen for {kid} from the next room.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-condition.new-baby-i-ll-take-kid-for-the-afternoon-but-i-want-you-to-actually-sleep-no-tidying-no-c",
+          "beat": "condition",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.new-baby-good-thank-you-go-to-bed-and-leave-kid-to-me",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. Go to bed and leave {kid} to me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.new-baby-two-hours-is-a-lot-to-ask-of-yourself-i-ll-take-it-and-i-ll-text-if-i-need-you",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Two hours is a lot to ask of yourself. I'll take it, and I'll text if I need you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.reply-bargain.new-baby-i-ll-sleep-for-two-hours-and-then-i-ll-come-find-you-both",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.new-baby-only-if-kid-is-truly-unhappy-i-raised-my-own-i-know-the-difference",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Only if {kid} is truly unhappy. I raised my own. I know the difference.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.new-baby-what-if-kid-won-t-settle-for-you-do-i-wake-up",
+          "beat": "condition",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.new-baby-then-listen-i-ll-hold-kid-close-to-the-door-so-the-sound-carries",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then listen. I'll hold {kid} close to the door so the sound carries.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "decline",
+          "beat": "condition",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.new-baby-try-to-rest-anyway-listening-is-not-the-same-as-sleeping",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Try to rest anyway. Listening is not the same as sleeping.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.new-baby-i-m-worried-you-re-running-on-nothing-are-you-eating-is-anyone-feeding-you-while",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'm worried you're running on nothing. Are you eating? Is anyone feeding you while {kid} keeps you up?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "request",
+          "beat": "worry",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.new-baby-is-it-only-the-eating-and-sleeping-and-staring-that-s-what-scares-people-not-kno",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "Is it only the eating and sleeping and staring? That's what scares people, not knowing if it's right for {kid}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "tell",
+          "beat": "worry",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.new-baby-i-m-eating-the-neighbors-keep-bringing-food-and-it-s-enough-for-kid-and-me",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I'm eating. The neighbors keep bringing food, and it's enough for {kid} and me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-worry.new-baby-i-m-worried-you-re-running-on-nothing-are-you-eating-is-anyone-feeding-you-while",
+          "beat": "worry",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.new-baby-some-days-i-forget-lunch-that-s-why-your-dinner-would-help",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Some days I forget lunch. That's why your dinner would help.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-worry.new-baby-i-m-worried-you-re-running-on-nothing-are-you-eating-is-anyone-feeding-you-while",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.new-baby-it-s-right-kid-is-fine-i-just-needed-to-say-the-boring-part-out-loud",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "It's right. {kid} is fine. I just needed to say the boring part out loud.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-worry.new-baby-is-it-only-the-eating-and-sleeping-and-staring-that-s-what-scares-people-not-kno",
+          "beat": "worry",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.new-baby-you-don-t-have-to-worry-about-that-kid-is-thriving-and-so-am-i",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You don't have to worry about that. {kid} is thriving, and so am I.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-worry.new-baby-i-m-worried-you-re-running-on-nothing-are-you-eating-is-anyone-feeding-you-while",
+          "beat": "worry",
+          "requiresFacts": ["kid"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-worry.new-baby-is-it-only-the-eating-and-sleeping-and-staring-that-s-what-scares-people-not-kno",
+          "beat": "worry",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.new-baby-that-s-a-relief-to-hear-thank-you-for-telling-me-straight",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's a relief to hear. Thank you for telling me straight.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "comfort",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.new-baby-then-i-ll-bring-lunch-too-a-baby-is-a-lot-of-work-and-nobody-counts-your-meals",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then I'll bring lunch too. A baby is a lot of work, and nobody counts your meals.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.new-baby-that-s-what-everyone-says-and-then-they-fall-asleep-standing-at-the-stove",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "That's what everyone says, and then they fall asleep standing at the stove.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "disagree",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.new-baby-maybe-i-should-come-every-few-days-for-a-while-so-you-have-something-to-count-on",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe I should come every few days for a while, so you have something to count on besides {kid}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "request",
+          "beat": "suggest",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.new-baby-maybe-write-down-what-kid-does-each-day-it-helps-later-when-the-days-blur",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe write down what {kid} does each day. It helps later, when the days blur.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "tell",
+          "beat": "suggest",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.new-baby-every-few-days-would-help-tuesdays-and-fridays-if-you-can",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Every few days would help. Tuesdays and Fridays, if you can.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-suggest.new-baby-maybe-i-should-come-every-few-days-for-a-while-so-you-have-something-to-count-on",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.new-baby-i-ll-start-a-notebook-tonight-i-won-t-remember-tomorrow-otherwise",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll start a notebook tonight. I won't remember tomorrow otherwise.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-suggest.new-baby-maybe-write-down-what-kid-does-each-day-it-helps-later-when-the-days-blur",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.new-baby-what-should-i-write-down-i-don-t-know-what-matters",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What should I write down? I don't know what matters.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-suggest.new-baby-maybe-write-down-what-kid-does-each-day-it-helps-later-when-the-days-blur",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.new-baby-i-d-rather-you-didn-t-plan-around-us-come-when-you-re-free-and-i-ll-be-glad",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather you didn't plan around us. Come when you're free, and I'll be glad.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-suggest.new-baby-maybe-i-should-come-every-few-days-for-a-while-so-you-have-something-to-count-on",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.new-baby-good-thank-you-something-regular-is-the-thing-i-d-have-asked-for",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. Something regular is the thing I'd have asked for.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "agree",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.new-baby-feeds-sleeps-anything-new-a-line-a-day-you-ll-be-glad-you-did-when-kid-is-two",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Feeds, sleeps, anything new. A line a day. You'll be glad you did when {kid} is two.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.new-baby-what-should-i-write-down-i-don-t-know-what-matters",
+          "beat": "suggest",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.new-baby-fair-enough-i-ll-come-when-i-can-and-i-won-t-announce-it",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair enough. I'll come when I can, and I won't announce it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.new-baby-don-t-say-that-to-be-polite-tell-me-honestly-if-you-d-rather-i-stayed-away",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Don't say that to be polite. Tell me honestly if you'd rather I stayed away.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.new-baby-when-my-first-one-was-born-a-neighbor-left-a-pot-of-soup-on-the-step-and-never-k",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "When my first one was born, a neighbor left a pot of soup on the step and never knocked. I've never forgotten it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "request",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.new-baby-the-first-month-with-my-own-i-cried-in-the-car-outside-the-house-for-ten-minutes",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "The first month with my own, I cried in the car outside the house for ten minutes before I could go in.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.new-baby-a-pot-of-soup-who-was-it-do-you-remember",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "A pot of soup? Who was it, do you remember?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-story.new-baby-when-my-first-one-was-born-a-neighbor-left-a-pot-of-soup-on-the-step-and-never-k",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.new-baby-i-d-cry-in-the-car-too-i-ve-done-it-the-first-week-with-kid",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'd cry in the car too. I've done it, the first week with {kid}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-story.new-baby-the-first-month-with-my-own-i-cried-in-the-car-outside-the-house-for-ten-minutes",
+          "beat": "story",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.new-baby-thank-you-for-telling-me-it-makes-me-feel-less-alone-with-kid",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me. It makes me feel less alone with {kid}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-story.new-baby-when-my-first-one-was-born-a-neighbor-left-a-pot-of-soup-on-the-step-and-never-k",
+          "beat": "story",
+          "requiresFacts": ["kid"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.continue-story.new-baby-the-first-month-with-my-own-i-cried-in-the-car-outside-the-house-for-ten-minutes",
+          "beat": "story",
+          "requiresFacts": ["kid"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.new-baby-i-never-found-out-and-i-like-that-it-was-somebody-who-wanted-nothing-back",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I never found out, and I like that. It was somebody who wanted nothing back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.new-baby-a-pot-of-soup-who-was-it-do-you-remember",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.new-baby-then-you-re-not-the-only-one-that-s-the-whole-secret-honestly",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then you're not the only one. That's the whole secret, honestly.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.new-baby-i-ll-be-the-soup-on-your-step-if-you-ll-let-me-i-promise",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll be the soup on your step, if you'll let me. I promise.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "new-baby",
+          "key": "honor",
+          "after": "thank",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "honor"
+      },
+      "elements": [
+        "a-fussing-baby-is-not-proof-a-new-parent-is-doing-it-wrong",
+        "new-parents-describe-the-first-weeks-as-feeding-sleeping-and-exhaustion"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.breakup-tell-whatever-else-happens-i-want-us-to-tell-child-the-same-words-so-neither-of-us-sa",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Whatever else happens, I want us to tell {child} the same words, so neither of us says a different story.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "accept",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "apologize",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.breakup-tell-after-together-i-d-like-us-to-agree-how-we-handle-the-house-before-anyone-else-h",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "After {together}, I'd like us to agree how we handle the house before anyone else has an opinion.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "accept",
+          "beat": "condition",
+          "requiresFacts": ["together"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "apologize",
+          "beat": "condition",
+          "requiresFacts": ["together"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.breakup-tell-the-same-words-yes-let-s-write-them-down-so-neither-of-us-drifts",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "The same words, yes. Let's write them down so neither of us drifts.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.breakup-tell-whatever-else-happens-i-want-us-to-tell-child-the-same-words-so-neither-of-us-sa",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.breakup-tell-the-house-first-then-i-d-rather-settle-it-ourselves-than-through-other-people",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "The house first, then. I'd rather settle it ourselves than through other people.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.breakup-tell-after-together-i-d-like-us-to-agree-how-we-handle-the-house-before-anyone-else-h",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.breakup-tell-the-same-words-for-child-but-i-d-like-to-say-the-last-line-myself",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "The same words for {child}, but I'd like to say the last line myself.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.breakup-tell-whatever-else-happens-i-want-us-to-tell-child-the-same-words-so-neither-of-us-sa",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.breakup-tell-what-words-do-you-want-to-use-i-d-like-to-hear-them-first",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What words do you want to use? I'd like to hear them first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.breakup-tell-whatever-else-happens-i-want-us-to-tell-child-the-same-words-so-neither-of-us-sa",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.breakup-tell-i-can-t-promise-the-same-words-i-ll-say-what-s-true-and-you-ll-say-what-s-true",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise the same words. I'll say what's true, and you'll say what's true.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.breakup-tell-whatever-else-happens-i-want-us-to-tell-child-the-same-words-so-neither-of-us-sa",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.breakup-tell-thank-you-that-s-more-than-i-expected-from-tonight",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's more than I expected from tonight.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "agree",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.breakup-tell-you-say-the-last-line-i-ll-make-sure-the-rest-is-gentle-for-child",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "You say the last line. I'll make sure the rest is gentle for {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.reply-bargain.breakup-tell-the-same-words-for-child-but-i-d-like-to-say-the-last-line-myself",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.breakup-tell-that-it-s-between-the-two-of-us-that-it-isn-t-child-s-fault-and-that-we-both-lov",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "That it's between the two of us, that it isn't {child}'s fault, and that we both love {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "ask",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.breakup-tell-alright-then-be-gentle-in-your-own-words-and-i-ll-be-gentle-in-mine",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. Then be gentle in your own words, and I'll be gentle in mine.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.breakup-tell-please-not-two-stories-child-will-compare-them",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Please, not two stories. {child} will compare them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "decline",
+          "beat": "condition",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.breakup-tell-i-m-afraid-child-will-think-it-s-something-child-did-children-do-that",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'm afraid {child} will think it's something {child} did. Children do that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "accept",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.breakup-tell-i-m-afraid-of-the-first-morning-the-one-after-together-when-the-house-is-quiet-a",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'm afraid of the first morning, the one after {together}, when the house is quiet and nobody has the words.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "apologize",
+          "beat": "worry",
+          "requiresFacts": ["together"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.breakup-tell-we-ll-tell-child-it-isn-t-their-doing-and-we-ll-say-it-more-than-once",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "We'll tell {child} it isn't their doing, and we'll say it more than once.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.breakup-tell-i-m-afraid-child-will-think-it-s-something-child-did-children-do-that",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.breakup-tell-i-ll-be-here-that-first-morning-neither-of-us-has-to-find-the-words-alone",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I'll be here that first morning. Neither of us has to find the words alone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.breakup-tell-i-m-afraid-of-the-first-morning-the-one-after-together-when-the-house-is-quiet-a",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.breakup-tell-i-ll-say-it-every-time-child-asks-however-many-times-it-takes",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll say it every time {child} asks, however many times it takes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.breakup-tell-i-m-afraid-child-will-think-it-s-something-child-did-children-do-that",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.breakup-tell-i-m-afraid-of-that-morning-too-i-ve-been-dreading-it-all-week",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm afraid of that morning too. I've been dreading it all week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.breakup-tell-i-m-afraid-of-the-first-morning-the-one-after-together-when-the-house-is-quiet-a",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.breakup-tell-it-isn-t-something-child-did-and-i-won-t-let-child-believe-it-was",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "It isn't something {child} did, and I won't let {child} believe it was.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.breakup-tell-i-m-afraid-child-will-think-it-s-something-child-did-children-do-that",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.breakup-tell-thank-you-that-helps-me-breathe-a-little",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That helps me breathe a little.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "comfort",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.breakup-tell-thank-you-i-ll-hold-you-to-that-for-child",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'll hold you to that, for {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "promise",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.breakup-tell-then-we-re-both-dreading-it-at-least-that-s-honest",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we're both dreading it. At least that's honest.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.breakup-tell-trying-isn-t-always-enough-i-just-want-it-to-be-enough-for-child",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Trying isn't always enough. I just want it to be enough for {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "disagree",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.breakup-tell-maybe-child-spends-the-weekend-with-my-sister-so-we-can-both-cry-without-anyone",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe {child} spends the weekend with my sister, so we can both cry without anyone watching.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "accept",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.breakup-tell-maybe-we-don-t-decide-anything-for-a-month-let-together-settle-before-we-divide",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe we don't decide anything for a month. Let {together} settle before we divide it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "apologize",
+          "beat": "suggest",
+          "requiresFacts": ["together"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.breakup-tell-the-weekend-away-would-help-i-d-rather-child-not-see-me-like-this",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "The weekend away would help. I'd rather {child} not see me like this.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.breakup-tell-maybe-child-spends-the-weekend-with-my-sister-so-we-can-both-cry-without-anyone",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.breakup-tell-a-month-without-deciding-is-wise-i-ll-hold-off-on-every-question",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "A month without deciding is wise. I'll hold off on every question.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.breakup-tell-maybe-we-don-t-decide-anything-for-a-month-let-together-settle-before-we-divide",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.breakup-tell-who-ll-tell-child-why-they-re-going-to-your-sister-s",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who'll tell {child} why they're going to your sister's?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.breakup-tell-maybe-child-spends-the-weekend-with-my-sister-so-we-can-both-cry-without-anyone",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.breakup-tell-i-want-child-here-with-us-even-if-it-s-hard-to-watch",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I want {child} here with us, even if it's hard to watch.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.breakup-tell-maybe-child-spends-the-weekend-with-my-sister-so-we-can-both-cry-without-anyone",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.breakup-tell-thank-you-we-ll-both-be-better-for-a-quiet-weekend",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. We'll both be better for a quiet weekend.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "agree",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.breakup-tell-i-will-something-simple-that-we-re-having-a-hard-weekend-and-we-love-child",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I will. Something simple, that we're having a hard weekend and we love {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.breakup-tell-who-ll-tell-child-why-they-re-going-to-your-sister-s",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.breakup-tell-alright-child-stays-and-we-ll-keep-it-together-in-front-of-child",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. {child} stays, and we'll keep it together in front of {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.breakup-tell-are-you-sure-children-see-more-than-we-think-when-we-re-falling-apart",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Are you sure? Children see more than we think when we're falling apart.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.breakup-tell-the-first-night-we-met-i-thought-it-would-last-forever-i-still-think-that-was-tr",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "The first night we met, I thought it would last forever. I still think that was true for a while.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "accept",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.breakup-tell-i-kept-a-note-from-our-first-year-in-my-wallet-i-read-it-the-week-i-decided-to-t",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "I kept a note from our first year in my wallet. I read it the week I decided to tell you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "apologize",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.breakup-tell-what-did-the-note-say",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What did the note say?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-story.breakup-tell-i-kept-a-note-from-our-first-year-in-my-wallet-i-read-it-the-week-i-decided-to-t",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.breakup-tell-i-thought-so-too-it-was-true-for-a-while",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I thought so too. It was true for a while.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-story.breakup-tell-the-first-night-we-met-i-thought-it-would-last-forever-i-still-think-that-was-tr",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.breakup-tell-thank-you-for-saying-that-it-helps-me-remember-it-the-right-way-after-together",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for saying that. It helps me remember it the right way, after {together}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-story.breakup-tell-the-first-night-we-met-i-thought-it-would-last-forever-i-still-think-that-was-tr",
+          "beat": "story",
+          "requiresFacts": ["together"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.continue-story.breakup-tell-i-kept-a-note-from-our-first-year-in-my-wallet-i-read-it-the-week-i-decided-to-t",
+          "beat": "story",
+          "requiresFacts": ["together"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.breakup-tell-nothing-grand-a-grocery-list-in-your-handwriting-with-a-heart-at-the-bottom-i-ke",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Nothing grand. A grocery list in your handwriting, with a heart at the bottom. I kept it anyway.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.breakup-tell-what-did-the-note-say",
+          "beat": "story"
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.breakup-tell-then-we-both-had-it-that-s-something-to-carry-even-now",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we both had it. That's something to carry, even now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.breakup-tell-i-ll-tell-child-the-good-parts-too-someday-i-promise",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll tell {child} the good parts too, someday. I promise.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "breakup-tell",
+          "key": "loss",
+          "after": "thank",
+          "beat": "story",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
     }
   ]
 }
