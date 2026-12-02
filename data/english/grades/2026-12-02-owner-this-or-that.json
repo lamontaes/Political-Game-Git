@@ -1,6 +1,6 @@
 {
   "batch": "2026-12-02-owner-this-or-that",
-  "note": "The owner's this-or-that cards on the Scene Player, Dec 2, 2026, about 10:50 a.m. (data version 2 of the page), verbatim in OWNER-DECISIONS.md. Q6 and Q8 are left out: he could not judge them without the scene around them, so they are not failures (CTO, 16:00 UTC). Parts are the bank pieces that said each line, found in the export's second head (780d832d) and the scratch tree's banks; a line from the record (a belief, a law's name) has no piece of its own. The rule no-announced-reason in data/english/line-rules.json is from Q9 and Q10.",
+  "note": "The owner's this-or-that cards on the Scene Player, Dec 2, 2026, about 10:50 a.m. (data version 2 of the page), verbatim in OWNER-DECISIONS.md. Q6 and Q8 are left out: he could not judge them without the scene around them, so they are not failures (CTO, 16:00 UTC). Parts are the bank pieces that said each line, found in the export's second head (780d832d) and the scratch tree's banks; a line from the record (a belief, a law's name) has no piece of its own. The rule no-announced-reason in data/english/line-rules.json is from Q9 and Q10. Reread with the advisor (Story lead, SL4): three grades with no fault in his words no longer name a piece, and his pass on the inaugural's \"best chapters\" sentence is added.",
   "grades": [
     {
       "i": 0,
@@ -87,10 +87,8 @@
       "grade": "bad",
       "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
       "line": "Neighbors and friends from across Kanawha County, welcome. Nothing took more of my time this year than the budget.",
-      "note": "Q7: \"First sentence, fine.\" His way: \"This year as mayor, I spent my time on 3 main things... and most importantly, the budget.\" A concept for the opening, not a line to paste (CTO).",
-      "parts": [
-        "outline-local.report.nothing-took-more-of-my-time-this-year-than"
-      ]
+      "note": "Q7: \"First sentence, fine.\" His way: \"This year as mayor, I spent my time on 3 main things... and most importantly, the budget.\" A concept for the opening, not a line to paste (CTO). No fault named in the line: the card asked for his own way, and his version is a concept (the Story lead's reread with the advisor, Dec 2).",
+      "parts": []
     },
     {
       "i": 9,
@@ -107,21 +105,16 @@
       "grade": "bad",
       "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
       "line": "You cannot talk about America this year without talking about the disaster first. Here's the question in front of us: do we raise the federal minimum wage? I say no, and here's why: the states can set a wage that fits what living there costs.",
-      "note": "Q9: \"Disaster and the minimum wage? I'm confused... I say no, and here's why. No, I hate that... The states can set a wage that fits what living there costs. No, I don't like that.\" The rule no-announced-reason; an address doesn't jump topics in one box (Story Speeches).",
-      "parts": [
-        "outline-call.bridge.you-cannot-talk-about-nation-this-year-without-talking-about",
-        "outline-theme.answer.inaugural-i-say-no-and-here-s-why"
-      ]
+      "note": "Q9: \"Disaster and the minimum wage? I'm confused... I say no, and here's why. No, I hate that... The states can set a wage that fits what living there costs. No, I don't like that.\" The rule no-announced-reason; an address doesn't jump topics in one box (Story Speeches). Graded against the \"here's why\" piece only: \"the disaster\" was his confusion at the topic jump, not a fault of the bridge line (CTO, f2ea90fd).",
+      "parts": ["outline-theme.answer.inaugural-i-say-no-and-here-s-why"]
     },
     {
       "i": 11,
       "grade": "bad",
       "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
       "line": "In Spring City, Kaitlyn Lloyd earns the least of anyone in town, and still gets up and goes to work. I want to raise the federal minimum wage, because a full day's work ought to pay enough to live on.",
-      "note": "Q10, he clicked the other line (B).",
-      "parts": [
-        "outline-call.anchor.in-anchortown-anchorname-earns-the-least-of-anyone-in-town"
-      ]
+      "note": "Q10, he clicked the other line (B). He picked the other line; no fault named in this one, so no piece carries the grade.",
+      "parts": []
     },
     {
       "i": 12,
@@ -140,6 +133,19 @@
       "line": "I disagree, and here's why: the states can set a wage that fits what living there costs.",
       "note": "Q10: \"Saying, I disagree and here's why. I hate that. That keeps popping up... The states can set a living wage. That's just another statement.\" The rule no-announced-reason.",
       "parts": ["outline-theme.stand.inaugural-i-disagree-and-here-s-why"]
+    },
+    {
+      "i": 14,
+      "grade": "good",
+      "by": "owner (spoken, Dec 2, 2026, playing the President's inaugural on the Scene Player, A2v1 box 3), recorded in docs/coordination/wave-dec1/notes/2026-12-02-scene-player-addresses.md",
+      "line": "The best chapters of America were written by people who started before they were sure.",
+      "note": "A2v1 box 3: \"Okay, I kind of like that, except that gives courage. It seems a little dangling.\" The pass is the first sentence; \"That gives courage\" is the dangling part.",
+      "parts": [],
+      "pendingPart": {
+        "key": "outline-theme.history.s3-n-hopeful-the-best-chapters-of-nation-were-written-by-people-who-s",
+        "pr": 11227,
+        "why": "The piece is in open PR #11227, not yet on main; it moves to parts when #11227 merges."
+      }
     }
   ]
 }

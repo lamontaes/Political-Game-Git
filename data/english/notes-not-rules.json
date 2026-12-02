@@ -501,9 +501,9 @@
     },
     {
       "file": "2026-12-02-owner-this-or-that.json",
-      "key": "outline-local.report.nothing-took-more-of-my-time-this-year-than",
+      "key": "line:8",
       "date": "2026-12-02",
-      "note": "Q7: \"First sentence, fine.\" His way: \"This year as mayor, I spent my time on 3 main things... and most importantly, the budget.\" A concept for the opening, not a line to paste (CTO).",
+      "note": "Q7: \"First sentence, fine.\" His way: \"This year as mayor, I spent my time on 3 main things... and most importantly, the budget.\" A concept for the opening, not a line to paste (CTO). No fault named in the line: the card asked for his own way, and his version is a concept (the Story lead's reread with the advisor, Dec 2).",
       "reason": "His own version is a concept for a mayor's opening (name what the year went to, end on the most important), for Story Speeches; not a line to paste."
     },
     {
@@ -515,16 +515,16 @@
     },
     {
       "file": "2026-12-02-owner-this-or-that.json",
-      "key": "outline-call.bridge.you-cannot-talk-about-nation-this-year-without-talking-about",
+      "key": "outline-theme.answer.inaugural-i-say-no-and-here-s-why",
       "date": "2026-12-02",
-      "note": "Q9: \"Disaster and the minimum wage? I'm confused... I say no, and here's why. No, I hate that... The states can set a wage that fits what living there costs. No, I don't like that.\" The rule no-announced-reason; an address doesn't jump topics in one box (Story Speeches).",
+      "note": "Q9: \"Disaster and the minimum wage? I'm confused... I say no, and here's why. No, I hate that... The states can set a wage that fits what living there costs. No, I don't like that.\" The rule no-announced-reason; an address doesn't jump topics in one box (Story Speeches). Graded against the \"here's why\" piece only: \"the disaster\" was his confusion at the topic jump, not a fault of the bridge line (CTO, f2ea90fd).",
       "reason": "The \"here's why\" turn is the rule no-announced-reason; the topic jump in one box and \"living there\" go to Story Speeches as notes."
     },
     {
       "file": "2026-12-02-owner-this-or-that.json",
-      "key": "outline-call.anchor.in-anchortown-anchorname-earns-the-least-of-anyone-in-town",
+      "key": "line:11",
       "date": "2026-12-02",
-      "note": "Q10, he clicked the other line (B).",
+      "note": "Q10, he clicked the other line (B). He picked the other line; no fault named in this one, so no piece carries the grade.",
       "reason": "The line he did not pick against a better one; no fault named beyond the choice."
     },
     {
@@ -540,6 +540,13 @@
       "date": "2026-12-02",
       "note": "Q10: \"Saying, I disagree and here's why. I hate that. That keeps popping up... The states can set a living wage. That's just another statement.\" The rule no-announced-reason.",
       "reason": "The \"here's why\" turn is the rule no-announced-reason; \"just another statement\" is a single-line note."
+    },
+    {
+      "file": "2026-12-02-owner-this-or-that.json",
+      "key": "outline-theme.history.s3-n-hopeful-the-best-chapters-of-nation-were-written-by-people-who-s",
+      "date": "2026-12-02",
+      "note": "A2v1 box 3: \"Okay, I kind of like that, except that gives courage. It seems a little dangling.\" The pass is the first sentence; \"That gives courage\" is the dangling part.",
+      "reason": "A pass on a plain, image-bearing sentence; the dangling follow-on is Story Speeches' to rewrite (SS2)."
     }
   ]
 }
