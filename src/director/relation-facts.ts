@@ -50,6 +50,12 @@ export interface RelationFacts {
     helpedBefore: string[];
     /** The asked person's answer to the asker then was a refusal. */
     refusedBefore: string[];
+    /**
+     * What an earlier scene's last beat left (a condition, a worry, a
+     * suggestion...: purpose-arcs.json `beats.leaves`), by what it left and
+     * whether the asked took it up then: the reply records that say so.
+     */
+    left: Record<string, { taken: string[]; turnedDown: string[] }>;
   };
 }
 
@@ -69,6 +75,7 @@ function passedBetween(
     askedBefore: [],
     helpedBefore: [],
     refusedBefore: [],
+    left: {},
   };
   // The two people's earlier replies to each other, from their history.
   for (const reply of historyOf(
@@ -87,6 +94,14 @@ function passedBetween(
       (first === askedId && second === askerId)
     ))
       continue;
+    // What the last beat of a scene left is read from its record; a reply
+    // said inside a beat answers the beat, not the ask.
+    const leaves = event.facts?.leaves;
+    if (typeof leaves === "string") {
+      const row = (passed.left[leaves] ??= { taken: [], turnedDown: [] });
+      (event.facts?.beatTaken === "yes" ? row.taken : row.turnedDown).push(id);
+    }
+    if (event.facts?.inBeat !== undefined) continue;
     const playerAsked = event.facts?.asked !== undefined;
     const recordAsker = playerAsked ? first : second;
     if (recordAsker !== askerId) continue;
