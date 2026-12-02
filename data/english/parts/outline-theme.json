@@ -6103,12 +6103,6 @@
       "text": "Here's where we are. {today}",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "today",
           "tie": "stand",
@@ -6137,12 +6131,6 @@
       "text": "I'll say it as plainly as I can: {today-clause}",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today-clause"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "today",
           "tie": "stand",
@@ -6168,12 +6156,6 @@
       "text": "Look at what's true right now: {today-clause}",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today-clause"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "today",
           "tie": "stand",
@@ -6196,17 +6178,11 @@
       "elements": ["diagnosis-before-acts"]
     },
     {
-      "key": "outline-theme.today.nat-most-of-us-already-know-how-this-stands",
+      "key": "outline-theme.today.nat-most-of-us-already-know-the-facts",
       "move": "today",
       "kind": "spoken",
-      "text": "Most of us already know how this stands. {today}",
+      "text": "Most of us already know the facts. {today}",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "today",
@@ -6230,17 +6206,11 @@
       "elements": ["diagnosis-before-acts"]
     },
     {
-      "key": "outline-theme.today.nat-ask-anyone-who-deals-with-it-every-day-and-they-ll-tell-you",
+      "key": "outline-theme.today.nat-plenty-of-people-already-know-this-from-their-own-lives",
       "move": "today",
       "kind": "spoken",
-      "text": "Ask anyone who deals with it every day, and they'll tell you {today-clause}",
+      "text": "Plenty of people already know this from their own lives: {today-clause}",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today-clause"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "today",
@@ -6270,12 +6240,6 @@
       "text": "I'm not going to dress it up: {today-clause}",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today-clause"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "today",
           "tie": "stand",
@@ -6301,12 +6265,6 @@
       "text": "The facts are not complicated. {today}",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "today",
           "tie": "stand",
@@ -6326,51 +6284,11 @@
       "elements": ["diagnosis-before-acts"]
     },
     {
-      "key": "outline-theme.today.nat-on",
-      "move": "today",
-      "kind": "spoken",
-      "text": "On {theme-name}, {today-clause}",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today-clause", "theme-name"]
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today-clause", "theme-name"]
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today-clause", "theme-name"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-work-centered"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["diagnosis-before-acts"]
-    },
-    {
       "key": "outline-theme.contrast.nat-some-would-and-they-mean-well",
       "move": "contrast",
       "kind": "spoken",
       "text": "Some would {other-side}, and they mean well.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "contrast",
-          "tie": "stand",
-          "requiresFacts": ["other-side"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "contrast",
@@ -6394,17 +6312,11 @@
       "elements": ["inaugural-point-opens-on-a-contrast"]
     },
     {
-      "key": "outline-theme.contrast.nat-i-ve-heard-the-argument-from-people-who-would-and-i-respect-it",
+      "key": "outline-theme.contrast.nat-i-ve-heard-the-argument-from-people-who-would-and-it-deserves-an-answe",
       "move": "contrast",
       "kind": "spoken",
-      "text": "I've heard the argument from people who would {other-side}, and I respect it.",
+      "text": "I've heard the argument from people who would {other-side}, and it deserves an answer.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "contrast",
-          "tie": "stand",
-          "requiresFacts": ["other-side"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "contrast",
@@ -6431,12 +6343,6 @@
       "text": "Others would {other-side}, and I understand the pull.",
       "uses": [
         {
-          "subject": "inaugural",
-          "role": "contrast",
-          "tie": "stand",
-          "requiresFacts": ["other-side"]
-        },
-        {
           "subject": "state-of-the-union",
           "role": "contrast",
           "tie": "stand",
@@ -6459,17 +6365,11 @@
       "elements": ["inaugural-point-opens-on-a-contrast"]
     },
     {
-      "key": "outline-theme.contrast.nat-the-other-side-wants-to-i-ve-listened-to-the-whole-case",
+      "key": "outline-theme.contrast.nat-the-other-side-wants-to-and-i-ve-listened-to-the-whole-case",
       "move": "contrast",
       "kind": "spoken",
-      "text": "The other side wants to {other-side}. I've listened to the whole case.",
+      "text": "The other side wants to {other-side}, and I've listened to the whole case.",
       "uses": [
-        {
-          "subject": "inaugural",
-          "role": "contrast",
-          "tie": "stand",
-          "requiresFacts": ["other-side"]
-        },
         {
           "subject": "state-of-the-union",
           "role": "contrast",

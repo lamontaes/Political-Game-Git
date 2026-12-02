@@ -12556,10 +12556,10 @@
       "elements": ["sots-opens-with-a-claim-about-the-state"]
     },
     {
-      "key": "outline-call.report.state-o-added-work-this-year-and-the-had-a-hand-in-it",
+      "key": "outline-call.report.state-o-added-work-this-year-and-the-and-i-have-a-stake-in-keeping-it-that-way",
       "move": "report",
       "kind": "spoken",
-      "text": "{realm-name} added work this year, and the {body-word} had a hand in it.",
+      "text": "{realm-name} added work this year, and the {body-word} and I have a stake in keeping it that way.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -12720,10 +12720,10 @@
       "elements": ["sots-opens-with-a-claim-about-the-state"]
     },
     {
-      "key": "outline-call.report.state-o-after-of-rising-pay-people-across-are-making-plans-again",
+      "key": "outline-call.report.state-o-pay-has-been-rising-across-for-and-families-are-putting-that-money-to-",
       "move": "report",
       "kind": "spoken",
-      "text": "After {run-span} of rising pay, people across {nation} are making plans again.",
+      "text": "Pay has been rising across {nation} for {run-span}, and families are putting that money to work.",
       "uses": [
         {
           "subject": "state-of-the-union",
@@ -12742,10 +12742,10 @@
       "elements": ["opens-on-the-occasion"]
     },
     {
-      "key": "outline-call.report.state-o-more-americans-have-a-job-after-of-hiring-and-that-s-not-an-accident",
+      "key": "outline-call.report.state-o-more-americans-have-a-job-after-of-hiring-and-each-one-is-a-family-doi",
       "move": "report",
       "kind": "spoken",
-      "text": "More Americans have a job after {run-span} of hiring, and that's not an accident.",
+      "text": "More Americans have a job after {run-span} of hiring, and each one is a family doing better.",
       "uses": [
         {
           "subject": "state-of-the-union",
@@ -12783,10 +12783,10 @@
       "elements": ["opens-on-the-occasion"]
     },
     {
-      "key": "outline-call.report.state-o-for-the-price-of-getting-by-has-gone-up-faster-than-people-could-keep-",
+      "key": "outline-call.report.state-o-for-the-cost-of-getting-by-has-climbed-and-families-across-have-felt-e",
       "move": "report",
       "kind": "spoken",
-      "text": "For {run-span} the price of getting by has gone up faster than people could keep pace, and {nation} has noticed.",
+      "text": "For {run-span} the cost of getting by has climbed, and families across {nation} have felt every bit of it.",
       "uses": [
         {
           "subject": "state-of-the-union",
@@ -12807,10 +12807,10 @@
       "elements": ["opens-on-the-occasion"]
     },
     {
-      "key": "outline-call.report.state-o-has-spent-the-year-recovering-from-and-no-one-in-this-room-should-say-",
+      "key": "outline-call.report.state-o-has-spent-the-year-recovering-from-the-and-no-one-in-this-room-should-",
       "move": "report",
       "kind": "spoken",
-      "text": "{nation} has spent the year recovering from {the-disaster}, and no one in this room should say it's over.",
+      "text": "{nation} has spent the year recovering from the {the-disaster}, and no one in this room should say it's over.",
       "uses": [
         {
           "subject": "state-of-the-union",
@@ -12829,10 +12829,10 @@
       "elements": ["opens-on-the-occasion"]
     },
     {
-      "key": "outline-call.report.state-o-tonight-is-still-counting-what-took-and-i-came-to-say-we-aren-t-done-c",
+      "key": "outline-call.report.state-o-tonight-is-still-counting-what-the-took-and-i-came-to-say-we-aren-t-do",
       "move": "report",
       "kind": "spoken",
-      "text": "Tonight {nation} is still counting what {the-disaster} took, and I came to say we aren't done counting.",
+      "text": "Tonight {nation} is still counting what the {the-disaster} took, and I came to say we aren't done counting.",
       "uses": [
         {
           "subject": "state-of-the-union",
