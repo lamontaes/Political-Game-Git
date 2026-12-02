@@ -1715,7 +1715,6 @@ input[type="range"]::-moz-range-thumb {
 .choice-list,
 #sheet-body,
 #person-facts,
-#news-reader-body,
 #ballot-races,
 .pick-list {
   scrollbar-width: thin;
@@ -1724,7 +1723,6 @@ input[type="range"]::-moz-range-thumb {
 .choice-list::-webkit-scrollbar,
 #sheet-body::-webkit-scrollbar,
 #person-facts::-webkit-scrollbar,
-#news-reader-body::-webkit-scrollbar,
 #ballot-races::-webkit-scrollbar,
 .pick-list::-webkit-scrollbar {
   width: 6px;
@@ -1732,7 +1730,6 @@ input[type="range"]::-moz-range-thumb {
 .choice-list::-webkit-scrollbar-thumb,
 #sheet-body::-webkit-scrollbar-thumb,
 #person-facts::-webkit-scrollbar-thumb,
-#news-reader-body::-webkit-scrollbar-thumb,
 #ballot-races::-webkit-scrollbar-thumb,
 .pick-list::-webkit-scrollbar-thumb {
   background: rgba(214, 189, 132, 0.55);
@@ -2666,63 +2663,7 @@ body:not(.dev) .dev-only {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
 }
-#news-reader {
-  inset: var(--gutter) var(--gutter) var(--gutter) calc(var(--gutter) + 300px);
-  z-index: 7;
-  display: grid;
-  grid-template-columns: 1fr 280px;
-  gap: 28px;
-  padding: 26px 30px;
-  overflow: hidden;
-}
-#news-reader {
-  grid-template-rows: minmax(0, 1fr);
-}
-.news-reader-main {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-#news-reader-body {
-  flex: 1;
-  min-height: 0;
-  position: relative;
-  overflow-y: auto;
-}
-#news-reader .heading {
-  margin: 0 0 12px;
-  font: 600 var(--t-h1)/1.15 var(--speech);
-}
-#news-reader .paper-masthead {
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 10px;
-  margin-bottom: 18px;
-}
-#news-reader .paper-masthead h2 {
-  margin: 0 0 6px;
-}
-#news-reader.paper {
-  padding: 26px 30px;
-}
-#news-reader-body .prose {
-  font: var(--t-h3)/1.5 var(--speech);
-}
-#news-reader-more {
-  border-left: 1px solid rgba(214, 189, 132, 0.4);
-  padding-left: 18px;
-}
-#news-reader .quote {
-  font-style: italic;
-  margin: 6px 0 0;
-}
-#news-reader .acts {
-  text-align: right;
-  margin-bottom: 12px;
-}
-#news-reader-more .prose {
-  margin: 0;
-  padding: 10px 0;
-}
+
 /* The scenes the player lets stop the day (Options). */
 .scene-filter {
   display: grid;
@@ -2736,12 +2677,6 @@ body:not(.dev) .dev-only {
   align-items: center;
   font: 400 var(--t-label) var(--ui);
   color: var(--text-2);
-}
-@media (max-width: 900px) {
-  #news-reader {
-    inset: var(--gutter);
-    grid-template-columns: 1fr;
-  }
 }
 
 /* ---- Polling place (director/scenes-and-filters, owner Oct 14, 2026) ----
@@ -2911,10 +2846,6 @@ body:not(.dev) .dev-only {
   gap: 6px;
 }
 
-/* Outlet layouts use the approved outer frame and record-fed stories. */
-#sheet-body:has(.paper) {
-  max-width: none;
-}
 /* The record screen (ui/screen.mjs): every screen of one person's or one place's records. */
 .record-title {
   font: 600 var(--t-h1) var(--name);
@@ -3332,20 +3263,6 @@ details.entry[open] {
 #game.sheet-open #filing-note {
   visibility: hidden;
 }
-@media (max-width: 1100px) {
-  #sheet-body .lead .story-headline {
-    font-size: var(--t-h2);
-  }
-  .story-lede {
-    font-size: var(--t-read);
-  }
-  .paper {
-    padding: 0;
-  }
-  .paper-masthead h2 {
-    font-size: var(--t-h1);
-  }
-}
 
 /* A pictured card: the room, its name, who is there, why it is listed. */
 .entry-go {
@@ -3600,141 +3517,7 @@ details.entry[open] {
   justify-content: flex-start;
 }
 
-/* ---- News is the paper (owner, Oct 28, point 25; the paper's looks,
-   news3.png; art/newspaper-mockups). The sheet is the page: cream or white
-   stock, ink, the paper's type and columns, no panel chrome. ---- */
-:root {
-  --paper-cream: #f3ecdb;
-  --paper-white: #fbfaf6;
-  --paper-ink: #1f1b14;
-  --paper-rule: rgba(31, 27, 20, 0.38);
-  --paper-red: #b3202a;
-  --paper-blue: #1d4a7a;
-}
-/* The masthead names the paper: the sheet's own title is not shown, the close
-   X sits in the corner in ink. */
-.paper {
-  font: var(--t-read)/1.45 var(--speech);
-  color: var(--paper-ink);
-}
-.paper-masthead {
-  text-align: center;
-  margin: 0;
-}
-/* The engraved masthead (art/newspaper-mockups): the paper's name in ink, set
-   in the plate; the kit's engraveMasthead sizes the strip and the plate. */
-.paper-masthead .engraved,
-#news-reader .paper-masthead h2.engraved {
-  position: relative;
-  width: min(100%, 760px);
-  margin: 0 auto;
-  background: center / 100% 100% no-repeat;
-  color: var(--c-2b241b);
-  font: 700 var(--t-fluid-18-38-0022) / 1 var(--name);
-  letter-spacing: 0.04em;
-}
-.paper-masthead .engraved .plate,
-#news-reader .paper-masthead h2.engraved .plate {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-.paper-dateline {
-  display: flex;
-  justify-content: space-between;
-  margin: 6px 0 16px;
-  padding: 5px 0;
-  border-top: 1px solid var(--paper-ink);
-  border-bottom: 3px double var(--paper-ink);
-  font: var(--t-label)/1.2 var(--ui);
-  letter-spacing: 0.05em;
-}
-/* The paper's page arrows, at the end of the dateline (ui/newspaper.mjs). */
-.paper-stories {
-  display: grid;
-  grid-template-columns: 1.7fr 1fr;
-  gap: 0 28px;
-}
-.paper-stories:has(.paper-side) {
-  grid-template-columns: 1.7fr 1fr 0.8fr;
-}
-.paper-side {
-  grid-row: 1 / span 2;
-  grid-column: 3;
-  padding-left: 20px;
-  border-left: 1px solid var(--paper-rule);
-}
-.paper-story.side + .paper-story.side {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--paper-rule);
-}
-/* A brief is a headline and a line, never opened (owner, Oct 29 and Nov 1:
-   "I click on it, nothing happens"): set small and plain, in the paper's sans,
-   so nothing on it looks like the headlines that open. */
-#sheet-body .side-headline {
-  margin: 0 0 4px;
-  color: var(--paper-ink);
-  font: 600 var(--t-label)/1.35 var(--ui);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: default;
-}
-.paper-column {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-left: 24px;
-  border-left: 1px solid var(--paper-rule);
-}
-.paper-story.second + .paper-story {
-  padding-top: 12px;
-  border-top: 1px solid var(--paper-rule);
-}
-.paper-briefs {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px 28px;
-  margin-top: 18px;
-  padding-top: 12px;
-  border-top: 3px double var(--paper-ink);
-}
-#sheet-body .story-headline {
-  display: block;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  background: none;
-  border: 0;
-  box-shadow: none;
-  color: var(--paper-ink);
-  font: 700 var(--t-h3)/1.15 var(--speech);
-  text-align: left;
-  text-shadow: none;
-}
-#sheet-body .story-headline::after {
-  display: none;
-}
-#sheet-body .story-headline:hover:not(:disabled) {
-  background: none;
-  color: var(--paper-red);
-}
-#sheet-body .lead .story-headline {
-  font-size: var(--t-name);
-  letter-spacing: -0.01em;
-}
-/* A front page that would run past the paper's foot sets its lead smaller
-   (ui/newspaper.mjs, the page never scrolls). */
-#sheet-body .paper.tight .lead .story-headline {
-  font-size: var(--t-h1);
-}
-.story-lede {
-  margin: 8px 0 12px;
-  font: italic var(--t-h3)/1.35 var(--speech);
-}
+/* A story's picture, in the News menu's page. */
 .story-image {
   display: block;
   width: 100%;
@@ -3743,139 +3526,7 @@ details.entry[open] {
   object-position: center 20%;
   margin: 6px 0 12px;
 }
-.story-body {
-  columns: 2 240px;
-  column-gap: 24px;
-  column-rule: 1px solid var(--paper-rule);
-}
-.story-text {
-  margin: 0 0 10px;
-  font: var(--t-read)/1.5 var(--speech);
-}
-.story-body .story-text {
-  break-inside: avoid;
-}
-.story-body .story-text.drop-cap::first-letter {
-  float: left;
-  margin: 4px 6px 0 0;
-  font: 700 var(--t-name)/0.8 var(--speech);
-}
-#sheet-body .paper-story.second .story-headline {
-  font-size: var(--t-h3);
-}
-.paper-story.second .story-lede {
-  margin: 6px 0 0;
-  font: var(--t-ui)/1.4 var(--speech);
-}
-#sheet-body .paper-story.brief .story-headline {
-  font-size: var(--t-read);
-}
-/* A modern daily: white stock, the name on a blue bar, sans type. */
-.paper-modern {
-  font-family: var(--ui);
-}
-.paper-modern .paper-masthead {
-  padding: 14px 20px;
-  background: var(--paper-blue);
-  text-align: left;
-}
-.paper-modern .paper-dateline {
-  margin-top: 0;
-  border-top: 0;
-  border-bottom: 1px solid var(--paper-rule);
-}
-.paper-modern .paper-stories {
-  grid-template-columns: 1.5fr 1fr;
-}
-#sheet-body .paper-modern .story-headline {
-  font-family: var(--ui);
-  letter-spacing: -0.02em;
-}
-.paper-modern .story-lede {
-  font: var(--t-h3)/1.4 var(--ui);
-  color: var(--c-3a3a3a);
-}
-.paper-modern .story-text {
-  font-family: var(--ui);
-}
-.paper-modern .paper-column {
-  border-left: 0;
-  border-top: 3px solid var(--paper-blue);
-  padding: 10px 0 0;
-}
-.paper-modern .paper-briefs {
-  border-top: 3px solid var(--paper-blue);
-}
-/* A tabloid: white stock, the name on a red banner, the
-   lead headline in capitals, the briefs under red rules. */
-.paper-tabloid {
-  font-family: var(--ui);
-}
-.paper-tabloid .paper-masthead {
-  padding: 10px 20px;
-  background: var(--paper-red);
-}
-.paper-tabloid .paper-dateline {
-  justify-content: flex-end;
-  margin-top: 0;
-  border-top: 0;
-  border-bottom: 0;
-}
-.paper-tabloid .paper-stories {
-  grid-template-columns: 2fr 1fr;
-}
-#sheet-body .paper-tabloid .lead .story-headline {
-  font: 900 var(--t-name)/1 var(--ui);
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-}
-#sheet-body .paper-tabloid .story-headline {
-  font-family: var(--ui);
-}
-.paper-tabloid .paper-column {
-  border-left: 0;
-  padding-left: 0;
-}
-.paper-tabloid .paper-briefs {
-  border-top: 0;
-}
-.paper-tabloid .paper-briefs .paper-story,
-.paper-tabloid .paper-column .paper-story {
-  border-top: 4px solid var(--paper-red);
-  padding-top: 8px;
-}
-.paper-tabloid .story-lede,
-.paper-tabloid .story-text {
-  font-family: var(--ui);
-}
-/* A small-town weekly: the engraved courthouse masthead, two even columns. */
-.paper-weekly .paper-stories {
-  grid-template-columns: 1fr 1fr;
-}
-#sheet-body .paper-weekly .lead .story-headline {
-  font-size: var(--t-h1);
-}
-/* The first evening's paper (the reader over the scene) is the same page. */
-#news-reader {
-  background: var(--paper-cream);
-  color: var(--paper-ink);
-  text-shadow: none;
-  border-color: var(--c-d8ccae);
-  border-image: none;
-}
-#news-reader::before,
-#news-reader::after {
-  display: none;
-}
-#news-reader .paper-masthead {
-  border-bottom: 3px double var(--paper-ink);
-}
-#news-reader-more {
-  border-left: 1px solid var(--paper-rule);
-}
-#news-reader .heading {
-  font: 700 var(--t-h1)/1.15 var(--speech);
-}
+
 /* The parties' colors, by the party's name on the record. */
 .party-democratic {
   --party: var(--party-democratic);
@@ -4716,19 +4367,6 @@ select.release-pick {
 
 /* A short window gives the budgets ring less room. */
 @media (max-height: 780px) {
-}
-/* The news paper is read inside its own box: the menu itself never scrolls as a page. */
-#sheet-body:has(.paper) {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-#sheet-body > .paper {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(31, 27, 20, 0.45) transparent;
 }
 
 /* A short window gives each record section less padding. */
@@ -5665,6 +5303,21 @@ select.release-pick {
 }
 .news-board {
   width: 100%;
+}
+/* The papers' tabs stay on one row however many a place has (owner, Dec 1, S24: "Nation" alone on a
+   second line): they give up padding first and then shrink to fit, the full name on hover. */
+.news-board .tab-rail {
+  flex-wrap: nowrap;
+  width: 100%;
+}
+#sheet-body .news-board .tab {
+  flex: 0 1 auto;
+  /* Short names (call letters) are cut last; the long ones give way first. */
+  min-width: 4.5em;
+  padding-inline: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .news-masthead {
   display: flex;

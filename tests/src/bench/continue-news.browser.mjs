@@ -15,13 +15,11 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 page.setDefaultTimeout(60000);
 page.on("pageerror", (e) => console.log("PAGE ERROR", e.message));
-/** The reader's sentences that give a rate, as the player sees them. */
+/** The opened story's sentences that give a rate, as the player sees them in the News menu. */
 const readRates = async () => {
-  await page.locator("#news-surface").click();
-  await page.locator("#news-reader:not([hidden])").waitFor();
-  const lines = await page
-    .locator("#news-reader .prose, #news-reader .speech")
-    .allInnerTexts();
+  await page.locator("#news-surface-open").click();
+  await page.locator(".news-board .news-story.lead").waitFor();
+  const lines = await page.locator(".news-page .news-text p").allInnerTexts();
   return lines.filter((text) => /unemployment/i.test(text) && /\d/.test(text));
 };
 try {

@@ -90,12 +90,6 @@ import { travelScreen } from "./ui/travel-screen.mjs";
 import { meetingItem } from "./ui/meeting-item.mjs";
 
 import { prose, heading, labeled, smallText } from "./ui/text.mjs";
-import {
-  editionDate,
-  engraveMasthead,
-  readerBody,
-  readerMore,
-} from "./ui/newspaper.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
 import {
   stripScreen,
@@ -162,6 +156,8 @@ let newsFor = null;
 let newsSeen = new Set();
 // The tab on screen while News stays open: a redraw keeps it (closed or left, it clears).
 let newsShowing = null;
+// The story the news toast opens the News menu on: read once by the News screen, then cleared.
+let newsOpening = null;
 // The game's date is the server's clock: a packet's `at` or the card's (the card is re-read after
 // every change the server made, a dev panel's run of days included, which returns no packet); me.date
 // is only the day the screen loaded (P15, C10: the News kept the opening day).
@@ -571,53 +567,19 @@ function showNewsSurface(news) {
     "aria-label",
     controls.opening?.closeNews ?? "",
   );
+  // Open takes the player to the News menu, on that story (one news look).
   $("news-surface-open").onclick = () => {
     hideNewsToast();
-    openNewsReader(news);
+    newsOpening = story;
+    void openSheet("news");
   };
   $("news-surface-close").onclick = hideNewsToast;
   showToast($("news-surface"));
 }
-function openNewsReader(news) {
-  const [lead, ...rest] = news.stories;
-  // The story opens as the paper's front page: its masthead and layout.
-  const outlet = news.outlet ?? {
-    name: controls.news.desk,
-    layout: "broadsheet",
-  };
-  $("news-reader-masthead").textContent = outlet.name ?? controls.news.desk;
-  engraveMasthead($("news-reader-masthead"), outlet);
-  $("news-reader-date").textContent = dateWords(
-    editionDate(news.stories, today()),
-    {
-      weekday: true,
-    },
-  );
-  $("news-reader").className = `panel paper paper-${
-    ["broadsheet", "modern", "tabloid", "weekly"].includes(outlet.layout)
-      ? outlet.layout
-      : "broadsheet"
-  }`;
-  $("news-reader-headline").textContent = storyHeadline(lead);
-  $("news-reader-body").replaceChildren(
-    ...readerBody({
-      lead,
-      address: news.address,
-      photo: storyPhoto(lead),
-      none: controls.news.noStoryText,
-    }),
-  );
-  $("news-reader-more").replaceChildren(...readerMore(rest.map(storyHeadline)));
-  show("news-reader", true);
-}
-$("news-reader-close").addEventListener("click", () =>
-  show("news-reader", false),
-);
-
 // Escape closes the top thing that is open and restores focus; only when nothing is open does it
 // open Options (owner, Sept 20: "Escape dismisses the top applicable transient context and
-// restores focus; when none is open, it opens the session menu"). In order: a person's card, the
-// news reader, a term's card, the open menu. A talk or a scene is not one of them.
+// restores focus; when none is open, it opens the session menu"). In order: a person's card, a
+// term's card, the open menu. A talk or a scene is not one of them.
 /**
  * Closes every card Escape would close, at once. A scene or a stop that comes due while one is
  * open (a menu opened while the day ran) is drawn under it, and the held clock looked like a
@@ -626,7 +588,6 @@ $("news-reader-close").addEventListener("click", () =>
  */
 function closeCards() {
   if (!$("person").hidden) closePerson();
-  show("news-reader", false);
   show("tip", false);
   // Options is the pause the player asked for with Escape, not a card left
   // open while the day ran: it stays up, and the scene waits under it.
@@ -636,10 +597,6 @@ document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   if (!$("person").hidden) {
     closePerson();
-    return;
-  }
-  if (!$("news-reader").hidden) {
-    show("news-reader", false);
     return;
   }
   if (!$("tip").hidden) {
@@ -3726,6 +3683,17 @@ const sheets = {
       for (const story of ordered.get(key)?.stories ?? [])
         newsSeen.add(story.id);
     };
+    // The toast's Open: that story's paper, and the story itself, shown first.
+    let openStoryId;
+    if (newsOpening) {
+      const outlet = newsOpening.outlet;
+      const key = outlet?.id ?? outlet?.name ?? "news";
+      if (ordered.has(key)) {
+        newsShowing = key;
+        openStoryId = newsOpening.id;
+      }
+      newsOpening = null;
+    }
     const opening =
       newsShowing && ordered.has(newsShowing)
         ? newsShowing
@@ -3739,6 +3707,7 @@ const sheets = {
       newsBoard({
         outlets: ordered,
         chosenKey: opening,
+        chosenStoryId: openStoryId,
         followsAny: follows.any,
         followed: new Map(follows.outlets.map((o) => [o.id, o.follows])),
         onFollow: async (key, on) => {
