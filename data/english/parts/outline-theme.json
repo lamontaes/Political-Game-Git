@@ -6573,10 +6573,10 @@
       "elements": ["sots-opens-with-a-claim-about-the-state"]
     },
     {
-      "key": "outline-theme.stand.sots-legalize-cannabis-sales-for-prohibition-hasn-t-kept-cannabis-out-of-it-only-sends-the-mo",
+      "key": "outline-theme.stand.sots-legalize-cannabis-sales-for-i-believe-prohibition-hasn-t-kept-cannabis-out-of-and-all-it",
       "move": "stand",
       "kind": "spoken",
-      "text": "Prohibition hasn't kept cannabis out of {realm-name}. It only sends the money to people who pay no taxes.",
+      "text": "I believe prohibition hasn't kept cannabis out of {realm-name}, and all it does is send the money to people who pay no taxes.",
       "uses": [
         {
           "subject": "state-of-the-state",
