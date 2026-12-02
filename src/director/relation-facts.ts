@@ -50,6 +50,12 @@ export interface RelationFacts {
     helpedBefore: string[];
     /** The asked person's answer to the asker then was a refusal. */
     refusedBefore: string[];
+    /**
+     * What an earlier scene's last beat left (a condition, a worry, a
+     * suggestion...: purpose-arcs.json `beats.leaves`), by what it left and
+     * whether the asked took it up then: the reply records that say so.
+     */
+    left: Record<string, { taken: string[]; turnedDown: string[] }>;
   };
 }
 
@@ -69,6 +75,7 @@ function passedBetween(
     askedBefore: [],
     helpedBefore: [],
     refusedBefore: [],
+    left: {},
   };
   // The two people's earlier replies to each other, from their history.
   for (const reply of historyOf(
@@ -100,6 +107,11 @@ function passedBetween(
     if (move && PASSED.helped.includes(move) && kept)
       passed.helpedBefore.push(id);
     if (move && PASSED.refused.includes(move)) passed.refusedBefore.push(id);
+    const leaves = event.facts?.leaves;
+    if (typeof leaves === "string") {
+      const row = (passed.left[leaves] ??= { taken: [], turnedDown: [] });
+      (event.facts?.beatTaken === "yes" ? row.taken : row.turnedDown).push(id);
+    }
   }
   return passed;
 }

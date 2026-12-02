@@ -1848,6 +1848,21 @@ function composeBinding(
       text: asker.givenName,
       sourceRecordIds: passed.refusedBefore,
     };
+  // What an earlier scene's last beat left between them (purpose-arcs.json
+  // `beats.leaves`): `left-condition` where the asked took up the condition
+  // then, `turned-down-condition` where they did not, and so on.
+  for (const [leaves, row] of Object.entries(passed.left)) {
+    if (row.taken.length)
+      facts[`left-${leaves}`] = {
+        text: asker.givenName,
+        sourceRecordIds: row.taken,
+      };
+    if (row.turnedDown.length)
+      facts[`turned-down-${leaves}`] = {
+        text: asker.givenName,
+        sourceRecordIds: row.turnedDown,
+      };
+  }
   // A committee trade coming due on the floor (legislature.ts
   // recordPromises): the member promised their vote, and the lines about a
   // promised vote need it.
@@ -3746,6 +3761,17 @@ export function replyInScene(
       ...(enlists && filingId ? { enlisted: filingId } : {}),
       ...(backing ? { backing } : {}),
       ...(ending ? { ending: ending.id, keeps: ending.keeps } : {}),
+      // What the last beat of the scene left (purpose-arcs.json `beats`):
+      // a condition, a worry, a suggestion, a reason, a counter-offer or a
+      // story, and whether the player took it up; the relation reader gives
+      // it to the next scene between the two (relation-facts.ts).
+      ...(ending?.beat
+        ? {
+            beat: ending.beat.move,
+            leaves: ending.beat.leaves,
+            beatTaken: ending.beat.taken ? "yes" : "no",
+          }
+        : {}),
       // A promise a record can settle: its kind and its tie, from the
       // ending's row in src/director/data/promise-endings.json (promises.ts). stopgapId:
       // SG-WORDS-favor-promise-keeps-unread (endings with no row yet)
