@@ -6,13 +6,14 @@
 // games), and a household member shows the same face on People as in the talk
 // box. Run against the bench (npm run bench):
 //   BENCH_BROWSER=/opt/pw-browsers/chromium node tests/src/bench/one-face.browser.mjs [shots dir]
-// STATE and TOWN name a place to search in the creator (the audit's repro:
-// STATE="New Hampshire" TOWN=Blodgett); without them a state and town are drawn.
+// STATE and TOWN name a place to type in the creator (the audit's repro:
+// STATE="New Hampshire" TOWN=Blodgett); without them a town is drawn.
 // SEED replays a life's seed (the new-life request's own `seed`), so a drawn
 // place a run names can be played again; NEWLIFE replays a whole new-life
 // request's query (seed, place, person, settings), as a run printed it.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { chooseAnyTown, chooseTown } from "../../support/creator.mjs";
 import { playOpening } from "../../support/start-life.mjs";
 
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
@@ -56,25 +57,12 @@ try {
   await page.locator("#cr-given").fill("Test");
   await page.locator("#cr-family").fill("Person");
   await page.waitForFunction(() => document.getElementById("cr-given").value);
-  if (process.env.STATE)
-    await page.locator("#cr-state-search").fill(process.env.STATE);
-  const states = page.locator("#cr-states button");
-  await states
-    .nth(
-      process.env.STATE
-        ? 0
-        : Math.floor(Math.random() * (await states.count())),
-    )
-    .click();
   if (process.env.TOWN)
-    await page.locator("#cr-town-search").fill(process.env.TOWN);
-  await page.waitForTimeout(500);
-  const towns = page.locator("#cr-towns button");
-  await towns
-    .nth(
-      process.env.TOWN ? 0 : Math.floor(Math.random() * (await towns.count())),
-    )
-    .click();
+    await chooseTown(page, {
+      town: process.env.TOWN,
+      state: process.env.STATE,
+    });
+  else await chooseAnyTown(page);
   await page.locator("#cr-screen:not([hidden])").waitFor();
   const life = page.waitForResponse(
     (r) => new URL(r.url()).pathname === "/api/newlife",

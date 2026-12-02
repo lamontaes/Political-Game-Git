@@ -1304,6 +1304,7 @@
         "tests/src/core2/life-record-elsewhere.test.ts",
         "tests/src/core2/moved-in-children-order.test.ts",
         "tests/src/core2/past.test.ts",
+        "tests/src/core2/pre-start-kind-index.test.ts",
         "tests/src/core2/pre-start-people.test.ts",
         "tests/src/core2/pre-start.test.ts",
         "tests/src/core2/shared-history-past.test.ts",

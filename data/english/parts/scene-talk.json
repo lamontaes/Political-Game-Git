@@ -97663,6 +97663,3056 @@
       "elements": ["victory-night-situation"]
     },
     {
+      "key": "scene-talk.continue-worry.while-we-wait-for-opponent-to-pick-up-i-ll-say-it-i-m-worried-about-you-you-ve-b",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "While we wait for {opponent} to pick up, I'll say it: I'm worried about you. You've been running for {office} for months, and tomorrow there's nothing on the calendar.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "agree",
+          "beat": "worry",
+          "requiresFacts": ["opponent", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "worry",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.i-ll-be-fine-i-knew-what-i-was-risking-when-i-filed-for-office-and-i-d-do-it-aga",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I'll be fine. I knew what I was risking when I filed for {office}, and I'd do it again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.while-we-wait-for-opponent-to-pick-up-i-ll-say-it-i-m-worried-about-you-you-ve-b",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-what-i-needed-to-hear-make-the-call-to-opponent-and-then-we-ll-go-home",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's what I needed to hear. Make the call to {opponent}, and then we'll go home.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-comfort.i-ll-be-fine-i-knew-what-i-was-risking-when-i-filed-for-office-and-i-d-do-it-aga",
+          "beat": "worry",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-take-a-few-days-off-and-i-won-t-disappear-on-you-i-ll-call-you-this-weekend",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll take a few days off, and I won't disappear on you. I'll call you this weekend, and we'll talk about {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.while-we-wait-for-opponent-to-pick-up-i-ll-say-it-i-m-worried-about-you-you-ve-b",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-a-few-days-off-from-office-is-the-right-amount-i-ll-hold-you-to-the-call",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. A few days off from {office} is the right amount. I'll hold you to the call.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-take-a-few-days-off-and-i-won-t-disappear-on-you-i-ll-call-you-this-weekend",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-keep-thinking-about-the-people-in-place-who-stood-in-line-to-vote-for-me-that",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I keep thinking about the people in {place} who stood in line to vote for me. That's what I'm holding onto.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.while-we-wait-for-opponent-to-pick-up-i-ll-say-it-i-m-worried-about-you-you-ve-b",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.they-ll-hold-onto-it-too-whatever-opponent-says-those-people-voted-for-you",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "They'll hold onto it too. Whatever {opponent} says, those people voted for you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-tell.i-keep-thinking-about-the-people-in-place-who-stood-in-line-to-vote-for-me-that",
+          "beat": "worry",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.the-call-to-opponent-is-the-easy-part-honestly-what-worries-me-is-the-quiet-afte",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "The call to {opponent} is the easy part, honestly. What worries me is the quiet after it, when everyone who worked on {office} goes back to their lives.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "agree",
+          "beat": "worry",
+          "requiresFacts": ["opponent", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "worry",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.they-will-and-that-s-fine-they-gave-months-of-their-lives-to-place-and-i-m-going",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "They will, and that's fine. They gave months of their lives to {place}, and I'm going to thank every one of them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.the-call-to-opponent-is-the-easy-part-honestly-what-worries-me-is-the-quiet-afte",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-the-right-way-to-end-it-make-the-call-to-opponent-and-then-start-with-the",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's the right way to end it. Make the call to {opponent}, and then start with the ones who stayed latest.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-comfort.they-will-and-that-s-fine-they-gave-months-of-their-lives-to-place-and-i-m-going",
+          "beat": "worry",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-thank-them-one-at-a-time-over-the-next-week-in-person-nobody-on-the-campaig",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll thank them one at a time over the next week, in person. Nobody on the campaign for {office} will hear it second-hand.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.the-call-to-opponent-is-the-easy-part-honestly-what-worries-me-is-the-quiet-afte",
+          "beat": "worry",
+          "requiresFacts": ["place", "office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-a-week-of-thank-yous-is-how-people-in-place-remember-how-a-campaign-ended",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. A week of thank-yous is how people in {place} remember how a campaign ended.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-thank-them-one-at-a-time-over-the-next-week-in-person-nobody-on-the-campaig",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-m-afraid-of-that-quiet-too-i-ve-never-gone-a-week-in-place-without-a-meeting-t",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm afraid of that quiet too. I've never gone a week in {place} without a meeting to run to.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.the-call-to-opponent-is-the-easy-part-honestly-what-worries-me-is-the-quiet-afte",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.it-s-allowed-to-be-quiet-nobody-in-place-will-blame-you-for-taking-the-week",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "It's allowed to be quiet. Nobody in {place} will blame you for taking the week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-tell.i-m-afraid-of-that-quiet-too-i-ve-never-gone-a-week-in-place-without-a-meeting-t",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.when-you-ve-called-opponent-write-them-a-note-too-a-handwritten-one-gets-kept-an",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "When you've called {opponent}, write them a note too. A handwritten one gets kept, and they'll remember who sent it when they take {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "agree",
+          "beat": "suggest",
+          "requiresFacts": ["opponent", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "worry>suggest",
+          "requiresFacts": ["opponent", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "condition>suggest",
+          "requiresFacts": ["opponent", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "story>suggest",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-write-opponent-by-hand-and-i-ll-mean-it-even-if-it-takes-me-all-week",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll write {opponent} by hand and I'll mean it, even if it takes me all week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.when-you-ve-called-opponent-write-them-a-note-too-a-handwritten-one-gets-kept-an",
+          "beat": "suggest",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-opponent-will-keep-it-people-do-when-it-comes-from-the-one-who-lost",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. {opponent} will keep it. People do, when it comes from the one who lost.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-agree.i-ll-write-opponent-by-hand-and-i-ll-mean-it-even-if-it-takes-me-all-week",
+          "beat": "suggest",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-do-i-say-in-a-note-to-someone-who-just-beat-me-for-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What do I say in a note to someone who just beat me for {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.when-you-ve-called-opponent-write-them-a-note-too-a-handwritten-one-gets-kept-an",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.thank-them-for-the-race-and-wish-them-luck-with-office-keep-it-short-and-leave-t",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Thank them for the race and wish them luck with {office}. Keep it short, and leave the count out of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.what-do-i-say-in-a-note-to-someone-who-just-beat-me-for-office",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-write-opponent-a-note-yet-ask-me-again-in-a-month-and-i-will",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't write {opponent} a note yet. Ask me again in a month, and I will.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.when-you-ve-called-opponent-write-them-a-note-too-a-handwritten-one-gets-kept-an",
+          "beat": "suggest",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.fair-a-month-from-now-opponent-will-still-be-glad-to-get-it",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair. A month from now, {opponent} will still be glad to get it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-decline.i-can-t-write-opponent-a-note-yet-ask-me-again-in-a-month-and-i-will",
+          "beat": "suggest",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.if-the-party-in-place-reaches-out-after-this-take-the-meeting-whatever-you-decid",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "If the party in {place} reaches out after this, take the meeting, whatever you decide about running again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "agree",
+          "beat": "suggest",
+          "requiresFacts": ["place"],
+          "onlyWhen": ["lost"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "worry>suggest",
+          "requiresFacts": ["place"],
+          "onlyWhen": ["lost"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "condition>suggest",
+          "requiresFacts": ["place"],
+          "onlyWhen": ["lost"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "story>suggest",
+          "requiresFacts": ["place"],
+          "onlyWhen": ["lost"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-take-the-meeting-a-loss-in-place-doesn-t-have-to-be-the-end-of-it",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll take the meeting. A loss in {place} doesn't have to be the end of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.if-the-party-in-place-reaches-out-after-this-take-the-meeting-whatever-you-decid",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-people-who-lose-well-get-called-and-you-re-about-to-lose-well-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. People who lose well get called, and you're about to lose well in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-agree.i-ll-take-the-meeting-a-loss-in-place-doesn-t-have-to-be-the-end-of-it",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.why-would-they-want-to-talk-to-me-i-just-lost-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Why would they want to talk to me? I just lost {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.if-the-party-in-place-reaches-out-after-this-take-the-meeting-whatever-you-decid",
+          "beat": "suggest",
+          "requiresFacts": ["place", "office"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.because-you-ran-and-parties-remember-who-ran-the-people-you-met-in-place-on-this",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Because you ran, and parties remember who ran. The people you met in {place} on this race are the ones who call when the next seat opens.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.why-would-they-want-to-talk-to-me-i-just-lost-office",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.not-yet-i-can-t-think-about-the-next-race-in-place-on-the-night-i-lose-this-one",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Not yet. I can't think about the next race in {place} on the night I lose this one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.if-the-party-in-place-reaches-out-after-this-take-the-meeting-whatever-you-decid",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-fair-the-offer-will-keep-and-so-will-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair. The offer will keep, and so will {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-decline.not-yet-i-can-t-think-about-the-next-race-in-place-on-the-night-i-lose-this-one",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.somebody-told-me-once-that-the-people-you-meet-on-a-campaign-you-lose-are-the-on",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "Somebody told me once that the people you meet on a campaign you lose are the ones who call when the next seat opens. You met a lot of people in {place} this year.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "agree",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.who-told-you-that-about-place-i-d-like-to-know-if-it-was-true-for-them",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who told you that about {place}? I'd like to know if it was true for them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-story.somebody-told-me-once-that-the-people-you-meet-on-a-campaign-you-lose-are-the-on",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.a-man-who-ran-four-times-before-he-won-once-he-said-the-calls-started-the-week-a",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A man who ran four times before he won once. He said the calls started the week after the first loss, and none of them were about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.who-told-you-that-about-place-i-d-like-to-know-if-it-was-true-for-them",
+          "beat": "story",
+          "requiresFacts": ["place", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-did-meet-a-lot-of-people-in-place-some-of-them-i-d-call-first-win-or-lose",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I did meet a lot of people in {place}. Some of them I'd call first, win or lose.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-story.somebody-told-me-once-that-the-people-you-meet-on-a-campaign-you-lose-are-the-on",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.then-start-there-the-people-in-place-you-d-call-first-are-the-ones-who-ll-pick-u",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then start there. The people in {place} you'd call first are the ones who'll pick up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-tell.i-did-meet-a-lot-of-people-in-place-some-of-them-i-d-call-first-win-or-lose",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "pattern-a35-the-loss-that-makes-friends",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.half-of-that-room-ran-against-you-or-backed-opponent-i-keep-thinking-about-the-f",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "Half of that room ran against you or backed {opponent}. I keep thinking about the first meeting of {office}, when they're all at the table.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "answer",
+          "beat": "worry",
+          "requiresFacts": ["opponent", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "tell",
+          "beat": "worry",
+          "requiresFacts": ["opponent", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "worry",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.they-ll-be-at-the-table-and-so-will-i-i-won-t-treat-the-people-in-place-who-vote",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "They'll be at the table, and so will I. I won't treat the people in {place} who voted the other way as the enemy.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-worry.half-of-that-room-ran-against-you-or-backed-opponent-i-keep-thinking-about-the-f",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.say-it-exactly-like-that-at-the-table-and-they-ll-hear-it-people-remember-who-di",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Say it exactly like that at the table, and they'll hear it. People remember who didn't gloat, {opponent} included.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-comfort.they-ll-be-at-the-table-and-so-will-i-i-won-t-treat-the-people-in-place-who-vote",
+          "beat": "worry",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-sit-down-with-opponent-within-the-first-month-before-i-take-a-single-vote-o",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll sit down with {opponent} within the first month, before I take a single vote on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-worry.half-of-that-room-ran-against-you-or-backed-opponent-i-keep-thinking-about-the-f",
+          "beat": "worry",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-that-one-meeting-will-cost-you-an-hour-and-buy-you-a-year-with-opponent",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. That one meeting will cost you an hour and buy you a year with {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-promise.i-ll-sit-down-with-opponent-within-the-first-month-before-i-take-a-single-vote-o",
+          "beat": "worry",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-know-i-m-more-nervous-about-that-table-than-about-today-everyone-in-place-who",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I know. I'm more nervous about that table than about today. Everyone in {place} who lost is going to be in that room.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-worry.half-of-that-room-ran-against-you-or-backed-opponent-i-keep-thinking-about-the-f",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.everybody-who-s-about-to-sit-on-office-is-nervous-about-it-the-ones-who-say-so-o",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Everybody who's about to sit on {office} is nervous about it. The ones who say so out loud do better.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-know-i-m-more-nervous-about-that-table-than-about-today-everyone-in-place-who",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.you-won-office-now-the-people-in-place-who-voted-for-you-are-going-to-expect-eve",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "You won {office}. Now the people in {place} who voted for you are going to expect everything at once. That worries me more than the count did.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "answer",
+          "beat": "worry",
+          "requiresFacts": ["office", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "tell",
+          "beat": "worry",
+          "requiresFacts": ["office", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "worry",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-one-resident-story-as-the-center",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.they-ll-expect-a-lot-and-some-of-it-i-can-t-give-them-i-ll-say-so-and-i-ll-start",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "They'll expect a lot, and some of it I can't give them. I'll say so, and I'll start with what I can do for {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-worry.you-won-office-now-the-people-in-place-who-voted-for-you-are-going-to-expect-eve",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-one-resident-story-as-the-center",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-the-honest-answer-and-it-s-rarer-than-you-d-think-in-office-start-with-wh",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's the honest answer, and it's rarer than you'd think in {office}. Start with what you can finish.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-comfort.they-ll-expect-a-lot-and-some-of-it-i-can-t-give-them-i-ll-say-so-and-i-ll-start",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-one-resident-story-as-the-center",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-tell-place-in-plain-words-what-i-can-do-in-the-first-year-and-what-i-can-t",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll tell {place} in plain words what I can do in the first year and what I can't. No one will have to guess.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-worry.you-won-office-now-the-people-in-place-who-voted-for-you-are-going-to-expect-eve",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-one-resident-story-as-the-center",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-a-promise-that-small-is-the-kind-you-can-be-held-to-for-office-and-that-s-w",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. A promise that small is the kind you can be held to for {office}, and that's what people want.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-promise.i-ll-tell-place-in-plain-words-what-i-can-do-in-the-first-year-and-what-i-can-t",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-one-resident-story-as-the-center",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-m-scared-of-letting-place-down-i-d-rather-say-so-than-pretend-i-m-not",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm scared of letting {place} down. I'd rather say so than pretend I'm not.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-worry.you-won-office-now-the-people-in-place-who-voted-for-you-are-going-to-expect-eve",
+          "beat": "worry",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-one-resident-story-as-the-center",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.that-s-what-a-good-winner-of-office-sounds-like-say-it-to-them-in-the-speech",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "That's what a good winner of {office} sounds like. Say it to them in the speech.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-m-scared-of-letting-place-down-i-d-rather-say-so-than-pretend-i-m-not",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-one-resident-story-as-the-center",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.call-opponent-before-the-papers-do-it-for-you-it-costs-one-minute-and-it-buys-yo",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Call {opponent} before the papers do it for you. It costs one minute, and it buys you a year of being the one who called.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "answer",
+          "beat": "suggest",
+          "requiresFacts": ["opponent"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "tell",
+          "beat": "suggest",
+          "requiresFacts": ["opponent"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "worry>suggest",
+          "requiresFacts": ["opponent"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "condition>suggest",
+          "requiresFacts": ["opponent"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "story>suggest",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-call-opponent-as-soon-as-i-step-off-the-stage-it-s-the-right-thing-to-do",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll call {opponent} as soon as I step off the stage. It's the right thing to do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-suggest.call-opponent-before-the-papers-do-it-for-you-it-costs-one-minute-and-it-buys-yo",
+          "beat": "suggest",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-say-thank-you-for-the-race-and-ask-about-office-people-will-hear-it-from-bo",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Say thank you for the race, and ask about {office}. People will hear it from both of you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.i-ll-call-opponent-as-soon-as-i-step-off-the-stage-it-s-the-right-thing-to-do",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-do-i-say-to-opponent-i-don-t-want-to-sound-like-i-m-gloating",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What do I say to {opponent}? I don't want to sound like I'm gloating.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-suggest.call-opponent-before-the-papers-do-it-for-you-it-costs-one-minute-and-it-buys-yo",
+          "beat": "suggest",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.thank-opponent-for-running-say-it-was-a-hard-race-and-leave-the-count-out-of-it",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Thank {opponent} for running, say it was a hard race, and leave the count out of it. They know it already.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.what-do-i-say-to-opponent-i-don-t-want-to-sound-like-i-m-gloating",
+          "beat": "suggest",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.not-yet-opponent-should-have-the-night-to-take-it-in-before-i-call",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Not yet. {opponent} should have the night to take it in before I call.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-suggest.call-opponent-before-the-papers-do-it-for-you-it-costs-one-minute-and-it-buys-yo",
+          "beat": "suggest",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.fair-enough-tomorrow-works-too-as-long-as-opponent-doesn-t-hear-it-from-someone",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair enough. Tomorrow works too, as long as {opponent} doesn't hear it from someone else first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-decline.not-yet-opponent-should-have-the-night-to-take-it-in-before-i-call",
+          "beat": "suggest",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.before-you-leave-the-room-find-the-person-who-stayed-latest-on-the-campaign-for",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Before you leave the room, find the person who stayed latest on the campaign for {office} and thank them where everyone can see.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "answer",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "tell",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "worry>suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "condition>suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "story>suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-one-resident-story-as-the-center",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-do-that-they-gave-more-to-place-than-i-did",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll do that. They gave more to {place} than I did.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-suggest.before-you-leave-the-room-find-the-person-who-stayed-latest-on-the-campaign-for",
+          "beat": "suggest",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-one-resident-story-as-the-center",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-people-who-see-it-will-work-harder-for-you-next-time-for-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. People who see it will work harder for you next time for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.i-ll-do-that-they-gave-more-to-place-than-i-did",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-one-resident-story-as-the-center",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.how-will-i-know-who-stayed-latest-on-office-i-never-counted",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How will I know who stayed latest on {office}? I never counted.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-suggest.before-you-leave-the-room-find-the-person-who-stayed-latest-on-the-campaign-for",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-one-resident-story-as-the-center",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.ask-the-room-about-office-someone-will-point-and-that-someone-is-usually-right",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Ask the room about {office}. Someone will point, and that someone is usually right.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.how-will-i-know-who-stayed-latest-on-office-i-never-counted",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-one-resident-story-as-the-center",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-thank-them-in-private-a-public-thank-you-for-office-sounds-like-a-per",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather thank them in private. A public thank-you for {office} sounds like a performance.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-suggest.before-you-leave-the-room-find-the-person-who-stayed-latest-on-the-campaign-for",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-one-resident-story-as-the-center",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-yours-to-decide-a-private-word-counts-too-as-long-as-they-hear-it-from-yo",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's yours to decide. A private word counts too, as long as they hear it from you and not from the room around {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-decline.i-d-rather-thank-them-in-private-a-public-thank-you-for-office-sounds-like-a-per",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-one-resident-story-as-the-center",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.i-ll-run-the-story-the-way-you-said-it-with-one-condition-call-opponent-before-i",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "I'll run the story the way you said it, with one condition. Call {opponent} before it posts, so it's not the first they hear of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "answer",
+          "beat": "condition",
+          "requiresFacts": ["opponent", "outlet"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "tell",
+          "beat": "condition",
+          "requiresFacts": ["opponent", "outlet"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "condition",
+          "requiresFacts": ["opponent", "outlet"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-fair-i-ll-call-opponent-before-it-runs",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's fair. I'll call {opponent} before it runs.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-condition.i-ll-run-the-story-the-way-you-said-it-with-one-condition-call-opponent-before-i",
+          "beat": "condition",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-that-s-how-it-should-go-with-opponent",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. That's how it should go with {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.that-s-fair-i-ll-call-opponent-before-it-runs",
+          "beat": "condition",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-if-opponent-won-t-pick-up",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What if {opponent} won't pick up?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-condition.i-ll-run-the-story-the-way-you-said-it-with-one-condition-call-opponent-before-i",
+          "beat": "condition",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.then-leave-opponent-a-message-and-tell-me-a-message-counts-and-i-ll-say-that-you",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Then leave {opponent} a message and tell me. A message counts, and I'll say that you tried.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.what-if-opponent-won-t-pick-up",
+          "beat": "condition",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-promise-that-i-ll-have-a-lot-of-people-to-call-today-and-opponent-won-t",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise that. I'll have a lot of people to call today, and {opponent} won't be the first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-condition.i-ll-run-the-story-the-way-you-said-it-with-one-condition-call-opponent-before-i",
+          "beat": "condition",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-i-ll-run-it-as-it-is-but-opponent-deserves-to-hear-it-from-you-first",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then I'll run it as it is. But {opponent} deserves to hear it from you first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-decline.i-can-t-promise-that-i-ll-have-a-lot-of-people-to-call-today-and-opponent-won-t",
+          "beat": "condition",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-call-opponent-if-you-hold-the-story-an-hour-after-i-do-so-they-have-the-cha",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll call {opponent} if you hold the story an hour after I do, so they have the chance to say something first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-condition.i-ll-run-the-story-the-way-you-said-it-with-one-condition-call-opponent-before-i",
+          "beat": "condition",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.an-hour-is-fair-i-ll-hold-it-until-you-ve-talked-to-opponent",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "An hour is fair. I'll hold it until you've talked to {opponent}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-bargain.i-ll-call-opponent-if-you-hold-the-story-an-hour-after-i-do-so-they-have-the-cha",
+          "beat": "condition",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.the-winners-people-in-place-remember-are-the-ones-who-walked-over-to-the-other-s",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "The winners people in {place} remember are the ones who walked over to the other side's room afterward. Nobody makes a speech about it. They just go.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "answer",
+          "beat": "story",
+          "requiresFacts": ["opponent", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "tell",
+          "beat": "story",
+          "requiresFacts": ["opponent", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "story",
+          "requiresFacts": ["opponent", "place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.who-goes-with-me-i-don-t-want-to-walk-into-opponent-s-room-alone",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who goes with me? I don't want to walk into {opponent}'s room alone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-story.the-winners-people-in-place-remember-are-the-ones-who-walked-over-to-the-other-s",
+          "beat": "story",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-will-and-anyone-from-the-campaign-for-office-you-want-a-room-takes-a-handshake",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I will, and anyone from the campaign for {office} you want. A room takes a handshake better when a few people come along.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.who-goes-with-me-i-don-t-want-to-walk-into-opponent-s-room-alone",
+          "beat": "story",
+          "requiresFacts": ["place", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ll-go-i-thought-about-it-during-the-count-and-i-want-opponent-s-people-to-see",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'll go. I thought about it during the count, and I want {opponent}'s people to see my face.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-story.the-winners-people-in-place-remember-are-the-ones-who-walked-over-to-the-other-s",
+          "beat": "story",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.that-s-what-they-ll-remember-about-office-nobody-forgets-who-showed-up",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "That's what they'll remember about {office}. Nobody forgets who showed up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-ll-go-i-thought-about-it-during-the-count-and-i-want-opponent-s-people-to-see",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "honor"
+      },
+      "elements": [
+        "both-camps-fill-the-same-room-on-election-night",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.someone-told-me-the-best-part-of-winning-office-is-the-ride-home-when-nobody-has",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "Someone told me the best part of winning {office} is the ride home, when nobody has anything left to say. Whatever you say in there, plan to be on that ride.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "answer",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "tell",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-family-gets-a-short-story-or-joke",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.who-told-you-that-i-d-like-to-hear-what-else-they-said-about-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who told you that? I'd like to hear what else they said about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-story.someone-told-me-the-best-part-of-winning-office-is-the-ride-home-when-nobody-has",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-family-gets-a-short-story-or-joke",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.a-woman-who-had-served-on-boards-for-twenty-years-she-said-the-speeches-were-for",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A woman who had served on boards for twenty years. She said the speeches were forgotten by Friday, and the ride home never was, even for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.who-told-you-that-i-d-like-to-hear-what-else-they-said-about-office",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-family-gets-a-short-story-or-joke",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ll-be-on-it-i-told-place-i-d-come-home-and-i-mean-to",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'll be on it. I told {place} I'd come home, and I mean to.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.continue-story.someone-told-me-the-best-part-of-winning-office-is-the-ride-home-when-nobody-has",
+          "beat": "story",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-family-gets-a-short-story-or-joke",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.then-say-that-in-the-speech-too-short-and-go-the-room-will-understand-about-offi",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then say that in the speech too, short, and go. The room will understand about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-ll-be-on-it-i-told-place-i-d-come-home-and-i-mean-to",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-family-gets-a-short-story-or-joke",
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.i-ll-keep-the-room-quiet-while-you-call-opponent-but-i-need-one-thing-tell-the-p",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "I'll keep the room quiet while you call {opponent}, but I need one thing. Tell the people who worked your race yourself before you leave. Whoever worked on {office} with you shouldn't hear it from a screen.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["opponent", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "beat": "condition",
+          "requiresFacts": ["opponent", "office"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-tell-them-myself-before-i-leave-the-building-they-put-in-the-work-for-place",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll tell them myself before I leave the building. They put in the work for {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.i-ll-keep-the-room-quiet-while-you-call-opponent-but-i-need-one-thing-tell-the-p",
+          "beat": "condition",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-that-s-the-right-order-for-opponent-and-for-them",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. That's the right order for {opponent}, and for them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-agree.i-ll-tell-them-myself-before-i-leave-the-building-they-put-in-the-work-for-place",
+          "beat": "condition",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-tell-them-tomorrow-in-person-one-table-at-a-time-if-you-keep-the-screen-off",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll tell them tomorrow, in person, one table at a time, if you keep the screen off until then. Nobody needs it before that for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.i-ll-keep-the-room-quiet-while-you-call-opponent-but-i-need-one-thing-tell-the-p",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.the-screen-stays-off-tomorrow-then-and-don-t-let-it-slip-past-the-room-before-yo",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "The screen stays off. Tomorrow, then, and don't let it slip past the room before you do, {office} or not.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-bargain.i-ll-tell-them-tomorrow-in-person-one-table-at-a-time-if-you-keep-the-screen-off",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-if-some-of-them-have-already-gone-home-from-office-do-i-call-them-one-by-on",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What if some of them have already gone home from {office}? Do I call them one by one?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.i-ll-keep-the-room-quiet-while-you-call-opponent-but-i-need-one-thing-tell-the-p",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.then-call-the-ones-who-matter-most-and-send-word-through-the-rest-nobody-from-of",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Then call the ones who matter most, and send word through the rest. Nobody from {office} will care how it reached them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.what-if-some-of-them-have-already-gone-home-from-office-do-i-call-them-one-by-on",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-face-them-yet-tell-them-i-ll-thank-every-one-of-them-in-place-this-week",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't face them yet. Tell them I'll thank every one of them in {place} this week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.i-ll-keep-the-room-quiet-while-you-call-opponent-but-i-need-one-thing-tell-the-p",
+          "beat": "condition",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-ll-tell-them-but-they-ll-want-your-voice-not-mine-before-office-moves-on",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'll tell them. But they'll want your voice, not mine, before {office} moves on.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-decline.i-can-t-face-them-yet-tell-them-i-ll-thank-every-one-of-them-in-place-this-week",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
+    },
+    {
       "key": "scene-talk.continue-condition.homecoming-before-i-come-in-i-want-to-be-the-one-who-tells-child-not-you-and-not-anyone-els",
       "move": "continue-condition",
       "kind": "spoken",
@@ -99184,10 +102234,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-comfort.homecoming-i-won-t-wish-that-i-said-yes-knowing-what-away-meant",
+      "key": "scene-talk.reply-comfort.homecoming-i-won-t-wish-that-i-said-yes-knowing-what-those-away-meant",
       "move": "reply-comfort",
       "kind": "spoken",
-      "text": "I won't wish that. I said yes knowing what {away} meant.",
+      "text": "I won't wish that. I said yes knowing what those {away} meant.",
       "uses": [
         {
           "subject": "scene",
@@ -99763,10 +102813,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-confront.homecoming-it-isn-t-only-fear-away-happened-a-week-doesn-t-change-that",
+      "key": "scene-talk.follow-confront.homecoming-it-isn-t-only-fear-those-away-happened-a-week-doesn-t-change-that",
       "move": "follow-confront",
       "kind": "spoken",
-      "text": "It isn't only fear. {away} happened. A week doesn't change that.",
+      "text": "It isn't only fear. Those {away} happened. A week doesn't change that.",
       "uses": [
         {
           "subject": "scene",
@@ -100695,10 +103745,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-story.homecoming-every-night-in-away-i-counted-the-steps-from-the-door-to-this-room-i-got-them-wr",
+      "key": "scene-talk.continue-story.homecoming-every-night-of-those-away-i-counted-the-steps-from-the-door-to-this-room-i-got-t",
       "move": "continue-story",
       "kind": "spoken",
-      "text": "Every night in {away} I counted the steps from the door to this room. I got them wrong.",
+      "text": "Every night of those {away} I counted the steps from the door to this room. I got them wrong.",
       "uses": [
         {
           "subject": "scene",
@@ -100849,10 +103899,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.homecoming-which-night-in-away-was-the-worst",
+      "key": "scene-talk.reply-ask.homecoming-which-night-of-those-away-was-the-worst",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Which night in {away} was the worst?",
+      "text": "Which night of those {away} was the worst?",
       "uses": [
         {
           "subject": "scene",
@@ -100861,7 +103911,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-story.homecoming-every-night-in-away-i-counted-the-steps-from-the-door-to-this-room-i-got-them-wr",
+          "after": "scene-talk.continue-story.homecoming-every-night-of-those-away-i-counted-the-steps-from-the-door-to-this-room-i-got-t",
           "beat": "story",
           "requiresFacts": ["away"]
         },
@@ -100891,10 +103941,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.homecoming-what-did-you-do-with-the-nights-all-through-away",
+      "key": "scene-talk.reply-ask.homecoming-what-did-you-do-with-the-nights-all-through-those-away",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What did you do with the nights, all through {away}?",
+      "text": "What did you do with the nights, all through those {away}?",
       "uses": [
         {
           "subject": "scene",
@@ -100903,7 +103953,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-story.homecoming-every-night-in-away-i-counted-the-steps-from-the-door-to-this-room-i-got-them-wr",
+          "after": "scene-talk.continue-story.homecoming-every-night-of-those-away-i-counted-the-steps-from-the-door-to-this-room-i-got-t",
           "beat": "story",
           "requiresFacts": ["away"]
         },
@@ -101045,7 +104095,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-story.homecoming-every-night-in-away-i-counted-the-steps-from-the-door-to-this-room-i-got-them-wr",
+          "after": "scene-talk.continue-story.homecoming-every-night-of-those-away-i-counted-the-steps-from-the-door-to-this-room-i-got-t",
           "beat": "story"
         }
       ],
@@ -101183,10 +104233,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.homecoming-thank-you-for-telling-me-about-away-i-didn-t-know-that",
+      "key": "scene-talk.reply-thank.homecoming-thank-you-for-telling-me-about-those-away-i-didn-t-know-that",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me about {away}. I didn't know that.",
+      "text": "Thank you for telling me about those {away}. I didn't know that.",
       "uses": [
         {
           "subject": "scene",
@@ -101195,7 +104245,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-story.homecoming-every-night-in-away-i-counted-the-steps-from-the-door-to-this-room-i-got-them-wr",
+          "after": "scene-talk.continue-story.homecoming-every-night-of-those-away-i-counted-the-steps-from-the-door-to-this-room-i-got-t",
           "beat": "story",
           "requiresFacts": ["away"]
         },
@@ -101275,10 +104325,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.homecoming-the-first-one-and-then-the-long-middle-of-away-the-middle-was-the-worst",
+      "key": "scene-talk.follow-answer.homecoming-the-first-one-and-then-the-long-middle-of-those-away-the-middle-was-the-worst",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "The first one, and then the long middle of {away}. The middle was the worst.",
+      "text": "The first one, and then the long middle of those {away}. The middle was the worst.",
       "uses": [
         {
           "subject": "scene",
@@ -101287,7 +104337,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-ask.homecoming-which-night-in-away-was-the-worst",
+          "after": "scene-talk.reply-ask.homecoming-which-night-of-those-away-was-the-worst",
           "beat": "story",
           "requiresFacts": ["away"]
         }
@@ -101306,10 +104356,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-in-my-head-in-away-that-i-never-said-i-ll-tell-you-some-if-you-wan",
+      "key": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-in-my-head-through-those-away-that-i-never-said-i-ll-tell-you-some",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I wrote a lot in my head in {away} that I never said. I'll tell you some if you want.",
+      "text": "I wrote a lot in my head through those {away} that I never said. I'll tell you some if you want.",
       "uses": [
         {
           "subject": "scene",
@@ -101318,7 +104368,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-ask.homecoming-what-did-you-do-with-the-nights-all-through-away",
+          "after": "scene-talk.reply-ask.homecoming-what-did-you-do-with-the-nights-all-through-those-away",
           "beat": "story",
           "requiresFacts": ["away"]
         }
@@ -102335,10 +105385,10 @@
       "elements": ["a-sibling-calls-with-a-spare-hotel-night"]
     },
     {
-      "key": "scene-talk.follow-comfort.move-in-ask-then-we-re-both-nervous-and-we-re-both-here-that-s-a-good-start-for-place",
+      "key": "scene-talk.follow-comfort.move-in-ask-that-makes-two-of-us-nervous-and-we-re-both-here-that-s-a-good-start-for-place",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then we're both nervous, and we're both here. That's a good start for {place}.",
+      "text": "That makes two of us, nervous, and we're both here. That's a good start for {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -103881,10 +106931,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.care-visit-thank-you-i-ll-hold-on-to-that",
+      "key": "scene-talk.follow-thank.care-visit-i-appreciate-that-i-ll-hold-on-to-it",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. I'll hold on to that.",
+      "text": "I appreciate that. I'll hold on to it.",
       "uses": [
         {
           "subject": "scene",
@@ -104736,10 +107786,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-promise.care-visit-i-ll-tell-you-the-rest-when-i-can-i-promise",
+      "key": "scene-talk.follow-promise.care-visit-you-ll-get-the-rest-when-i-can-i-promise",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "I'll tell you the rest when I can, I promise.",
+      "text": "You'll get the rest when I can, I promise.",
       "uses": [
         {
           "subject": "scene",
@@ -107236,10 +110286,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.proposal-ask-thank-you-that-s-what-i-ll-hold-on-to",
+      "key": "scene-talk.follow-thank.proposal-ask-i-appreciate-it-that-s-what-i-ll-hold-on-to",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. That's what I'll hold on to.",
+      "text": "I appreciate it. That's what I'll hold on to.",
       "uses": [
         {
           "subject": "scene",
@@ -107840,10 +110890,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-promise.proposal-ask-i-ll-tell-you-every-version-one-day-i-promise",
+      "key": "scene-talk.follow-promise.proposal-ask-ask-me-again-and-i-ll-tell-you-every-version-one-day-i-promise",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "I'll tell you every version one day. I promise.",
+      "text": "Ask me again and I'll tell you every version one day. I promise.",
       "uses": [
         {
           "subject": "scene",
@@ -109279,7 +112329,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.follow-answer.homecoming-the-first-one-and-then-the-long-middle-of-away-the-middle-was-the-worst",
+          "after": "scene-talk.follow-answer.homecoming-the-first-one-and-then-the-long-middle-of-those-away-the-middle-was-the-worst",
           "beat": "story"
         },
         {
@@ -109289,7 +112339,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-in-my-head-in-away-that-i-never-said-i-ll-tell-you-some-if-you-wan",
+          "after": "scene-talk.follow-answer.homecoming-i-wrote-a-lot-in-my-head-through-those-away-that-i-never-said-i-ll-tell-you-some",
           "beat": "story"
         },
         {
@@ -111809,10 +114859,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-i-m-glad-you-asked-and-i-m-glad-i-could-say-it-to-you-after-away",
+      "key": "scene-talk.follow-thank.homecoming-i-m-glad-you-asked-and-i-m-glad-i-could-say-it-to-you-after-those-away",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "I'm glad you asked, and I'm glad I could say it to you after {away}.",
+      "text": "I'm glad you asked, and I'm glad I could say it to you after those {away}.",
       "uses": [
         {
           "subject": "scene",
@@ -112543,10 +115593,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.gathering-ask-thank-you-that-s-all-i-wanted-and-it-s-more-than-they-ve-had-in-a-while",
+      "key": "scene-talk.follow-thank.gathering-ask-thank-you-truly-that-s-all-i-wanted-and-it-s-more-than-they-ve-had-in-a-while",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. That's all I wanted, and it's more than they've had in a while.",
+      "text": "Thank you, truly. That's all I wanted, and it's more than they've had in a while.",
       "uses": [
         {
           "subject": "scene",
@@ -114571,10 +117621,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-condition.homecoming-you-kept-the-condition-i-put-on-this-last-time-all-through-away-i-haven-t-forgot",
+      "key": "scene-talk.continue-condition.homecoming-you-kept-the-word-you-gave-me-last-time-all-through-those-away-i-haven-t-forgott",
       "move": "continue-condition",
       "kind": "spoken",
-      "text": "You kept the condition I put on this last time, all through {away}. I haven't forgotten that, and I don't take it for granted.",
+      "text": "You kept the word you gave me last time, all through those {away}. I haven't forgotten that, and I don't take it for granted.",
       "uses": [
         {
           "subject": "scene",
@@ -114602,10 +117652,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-condition.homecoming-last-time-i-asked-you-for-something-and-you-said-no-i-m-asking-again-because-chi",
+      "key": "scene-talk.continue-condition.homecoming-last-time-i-asked-something-of-you-and-you-said-no-i-m-asking-something-else-now",
       "move": "continue-condition",
       "kind": "spoken",
-      "text": "Last time I asked you for something and you said no. I'm asking again, because {child} is the reason I came back.",
+      "text": "Last time I asked something of you and you said no. I'm asking something else now, because {child} is the reason I came back.",
       "uses": [
         {
           "subject": "scene",
@@ -114633,10 +117683,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-worry.homecoming-i-m-still-thinking-about-what-i-told-you-last-time-that-i-was-afraid-child-had-s",
+      "key": "scene-talk.continue-worry.homecoming-i-told-you-last-time-what-worried-me-and-you-listened-now-it-s-child-i-m-afraid",
       "move": "continue-worry",
       "kind": "spoken",
-      "text": "I'm still thinking about what I told you last time, that I was afraid {child} had stopped waiting.",
+      "text": "I told you last time what worried me, and you listened. Now it's {child}: I'm afraid {child} has stopped waiting.",
       "uses": [
         {
           "subject": "scene",
@@ -114664,10 +117714,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-suggest.homecoming-i-know-you-turned-down-my-idea-last-time-i-ll-say-it-a-different-way-let-child-s",
+      "key": "scene-talk.continue-suggest.homecoming-i-know-you-didn-t-take-my-suggestion-last-time-here-s-another-let-child-set-the",
       "move": "continue-suggest",
       "kind": "spoken",
-      "text": "I know you turned down my idea last time. I'll say it a different way: let {child} set the pace.",
+      "text": "I know you didn't take my suggestion last time. Here's another: let {child} set the pace.",
       "uses": [
         {
           "subject": "scene",
@@ -114695,10 +117745,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-suggest.homecoming-you-took-my-suggestion-last-time-and-it-helped-i-d-like-us-to-do-the-same-with-c",
+      "key": "scene-talk.continue-suggest.homecoming-you-took-my-suggestion-last-time-and-i-haven-t-forgotten-it-here-s-one-for-child",
       "move": "continue-suggest",
       "kind": "spoken",
-      "text": "You took my suggestion last time and it helped. I'd like us to do the same with {child}, a day at a time.",
+      "text": "You took my suggestion last time, and I haven't forgotten it. Here's one for {child}: a day at a time.",
       "uses": [
         {
           "subject": "scene",
@@ -114726,10 +117776,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-story.homecoming-you-re-family-so-i-ll-tell-you-the-part-i-told-nobody-in-away-i-wasn-t-sure-i-d",
+      "key": "scene-talk.continue-story.homecoming-you-re-family-so-i-ll-tell-you-the-part-i-told-nobody-in-all-those-away-i-wasn-t",
       "move": "continue-story",
       "kind": "spoken",
-      "text": "You're family, so I'll tell you the part I told nobody in {away}: I wasn't sure I'd come back at all.",
+      "text": "You're family, so I'll tell you the part I told nobody in all those {away}: I wasn't sure I'd come back at all.",
       "uses": [
         {
           "subject": "scene",
@@ -114769,7 +117819,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-you-kept-the-condition-i-put-on-this-last-time-all-through-away-i-haven-t-forgot",
+          "after": "scene-talk.continue-condition.homecoming-you-kept-the-word-you-gave-me-last-time-all-through-those-away-i-haven-t-forgott",
           "beat": "condition"
         }
       ],
@@ -114787,10 +117837,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.homecoming-what-changed-that-you-re-asking-again",
+      "key": "scene-talk.reply-ask.homecoming-what-are-you-asking-this-time",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What changed, that you're asking again?",
+      "text": "What are you asking this time?",
       "uses": [
         {
           "subject": "scene",
@@ -114799,7 +117849,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-last-time-i-asked-you-for-something-and-you-said-no-i-m-asking-again-because-chi",
+          "after": "scene-talk.continue-condition.homecoming-last-time-i-asked-something-of-you-and-you-said-no-i-m-asking-something-else-now",
           "beat": "condition"
         }
       ],
@@ -114829,7 +117879,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-last-time-i-asked-you-for-something-and-you-said-no-i-m-asking-again-because-chi",
+          "after": "scene-talk.continue-condition.homecoming-last-time-i-asked-something-of-you-and-you-said-no-i-m-asking-something-else-now",
           "beat": "condition",
           "requiresFacts": ["child"]
         }
@@ -114860,7 +117910,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-last-time-i-asked-you-for-something-and-you-said-no-i-m-asking-again-because-chi",
+          "after": "scene-talk.continue-condition.homecoming-last-time-i-asked-something-of-you-and-you-said-no-i-m-asking-something-else-now",
           "beat": "condition"
         }
       ],
@@ -114890,7 +117940,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-m-still-thinking-about-what-i-told-you-last-time-that-i-was-afraid-child-had-s",
+          "after": "scene-talk.continue-worry.homecoming-i-told-you-last-time-what-worried-me-and-you-listened-now-it-s-child-i-m-afraid",
           "beat": "worry",
           "requiresFacts": ["child"]
         }
@@ -114921,7 +117971,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-m-still-thinking-about-what-i-told-you-last-time-that-i-was-afraid-child-had-s",
+          "after": "scene-talk.continue-worry.homecoming-i-told-you-last-time-what-worried-me-and-you-listened-now-it-s-child-i-m-afraid",
           "beat": "worry",
           "requiresFacts": ["child"]
         }
@@ -114952,7 +118002,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-suggest.homecoming-i-know-you-turned-down-my-idea-last-time-i-ll-say-it-a-different-way-let-child-s",
+          "after": "scene-talk.continue-suggest.homecoming-i-know-you-didn-t-take-my-suggestion-last-time-here-s-another-let-child-set-the",
           "beat": "suggest",
           "requiresFacts": ["child"]
         }
@@ -114983,7 +118033,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-suggest.homecoming-i-know-you-turned-down-my-idea-last-time-i-ll-say-it-a-different-way-let-child-s",
+          "after": "scene-talk.continue-suggest.homecoming-i-know-you-didn-t-take-my-suggestion-last-time-here-s-another-let-child-set-the",
           "beat": "suggest",
           "requiresFacts": ["child"]
         }
@@ -115002,10 +118052,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-it-did-help-we-ll-do-it-the-same-way-a-day-at-a-time-for-child",
+      "key": "scene-talk.reply-agree.homecoming-i-m-glad-i-did-a-day-at-a-time-then-for-child",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "It did help. We'll do it the same way, a day at a time, for {child}.",
+      "text": "I'm glad I did. A day at a time, then, for {child}.",
       "uses": [
         {
           "subject": "scene",
@@ -115014,7 +118064,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-suggest.homecoming-you-took-my-suggestion-last-time-and-it-helped-i-d-like-us-to-do-the-same-with-c",
+          "after": "scene-talk.continue-suggest.homecoming-you-took-my-suggestion-last-time-and-i-haven-t-forgotten-it-here-s-one-for-child",
           "beat": "suggest",
           "requiresFacts": ["child"]
         }
@@ -115045,7 +118095,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-story.homecoming-you-re-family-so-i-ll-tell-you-the-part-i-told-nobody-in-away-i-wasn-t-sure-i-d",
+          "after": "scene-talk.continue-story.homecoming-you-re-family-so-i-ll-tell-you-the-part-i-told-nobody-in-all-those-away-i-wasn-t",
           "beat": "story"
         }
       ],
@@ -115075,7 +118125,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-story.homecoming-you-re-family-so-i-ll-tell-you-the-part-i-told-nobody-in-away-i-wasn-t-sure-i-d",
+          "after": "scene-talk.continue-story.homecoming-you-re-family-so-i-ll-tell-you-the-part-i-told-nobody-in-all-those-away-i-wasn-t",
           "beat": "story"
         }
       ],
@@ -115310,10 +118360,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.homecoming-i-d-been-away-so-long-that-coming-back-felt-like-a-lie-away-makes-you-think-nobo",
+      "key": "scene-talk.follow-answer.homecoming-i-d-been-away-so-long-that-coming-back-felt-like-a-lie-a-stretch-like-away-makes",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I'd been away so long that coming back felt like a lie. {away} makes you think nobody keeps your chair.",
+      "text": "I'd been away so long that coming back felt like a lie. A stretch like {away} makes you think nobody keeps your chair.",
       "uses": [
         {
           "subject": "scene",
@@ -115341,10 +118391,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.homecoming-then-we-kept-each-other-s-chairs-without-knowing-that-s-something-after-away",
+      "key": "scene-talk.follow-comfort.homecoming-then-we-kept-each-other-s-chairs-without-knowing-that-s-something-after-those-aw",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then we kept each other's chairs without knowing. That's something, after {away}.",
+      "text": "Then we kept each other's chairs without knowing. That's something, after those {away}.",
       "uses": [
         {
           "subject": "scene",
@@ -115698,10 +118748,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.housemate-arrives-thank-you-i-ll-write-it-down-so-neither-of-us-forgets",
+      "key": "scene-talk.follow-thank.housemate-arrives-thanks-i-ll-write-it-down-so-neither-of-us-forgets",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. I'll write it down so neither of us forgets.",
+      "text": "Thanks. I'll write it down so neither of us forgets.",
       "uses": [
         {
           "subject": "scene",
@@ -115818,10 +118868,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.housemate-arrives-are-you-sure-i-don-t-want-it-to-turn-into-a-debt-i-can-t-name",
+      "key": "scene-talk.follow-press.housemate-arrives-is-that-what-you-want-i-don-t-want-it-to-turn-into-a-debt-i-can-t-name",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Are you sure? I don't want it to turn into a debt I can't name.",
+      "text": "Is that what you want? I don't want it to turn into a debt I can't name.",
       "uses": [
         {
           "subject": "scene",
@@ -115938,10 +118988,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.housemate-arrives-i-felt-the-same-when-i-moved-in-it-took-me-about-a-month-to-stop-apologizing",
+      "key": "scene-talk.reply-tell.housemate-arrives-people-feel-that-way-coming-into-a-new-house-it-tends-to-pass-in-about-a-month",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I felt the same when I moved in. It took me about a month to stop apologizing.",
+      "text": "People feel that way coming into a new house. It tends to pass in about a month.",
       "uses": [
         {
           "subject": "scene",
@@ -116058,10 +119108,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-ask.housemate-arrives-a-month-what-finally-made-you-stop-apologizing",
+      "key": "scene-talk.follow-ask.housemate-arrives-a-month-what-makes-it-stop",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "A month? What finally made you stop apologizing?",
+      "text": "A month? What makes it stop?",
       "uses": [
         {
           "subject": "scene",
@@ -116358,10 +119408,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.housemate-arrives-are-you-sure-it-would-make-me-feel-less-like-a-guest",
+      "key": "scene-talk.follow-press.housemate-arrives-think-it-over-first-it-would-make-me-feel-less-like-a-guest",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Are you sure? It would make me feel less like a guest.",
+      "text": "Think it over first? It would make me feel less like a guest.",
       "uses": [
         {
           "subject": "scene",
@@ -116448,10 +119498,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.housemate-arrives-nobody-asked-me-to-explain-either-when-i-needed-a-room-it-stays-with-you",
+      "key": "scene-talk.reply-tell.housemate-arrives-plenty-of-people-have-needed-a-room-and-hated-explaining-why-it-stays-with-you",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Nobody asked me to explain either, when I needed a room. It stays with you.",
+      "text": "Plenty of people have needed a room and hated explaining why. It stays with you.",
       "uses": [
         {
           "subject": "scene",
@@ -117327,10 +120377,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.owed-apology-then-we-re-both-watching-the-mail-we-ll-watch-it-together",
+      "key": "scene-talk.follow-comfort.owed-apology-so-we-re-both-watching-the-mail-we-ll-watch-it-together",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then we're both watching the mail. We'll watch it together.",
+      "text": "So we're both watching the mail. We'll watch it together.",
       "uses": [
         {
           "subject": "scene",
@@ -117599,10 +120649,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.owed-apology-good-thank-you-that-takes-a-worry-off-both-of-us",
+      "key": "scene-talk.follow-thank.owed-apology-better-already-thank-you-that-takes-a-worry-off-both-of-us",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. That takes a worry off both of us.",
+      "text": "Better already. Thank you. That takes a worry off both of us.",
       "uses": [
         {
           "subject": "scene",
@@ -118061,10 +121111,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-promise.owed-apology-i-ll-tell-you-the-rest-when-it-doesn-t-hurt-as-much-i-promise",
+      "key": "scene-talk.follow-promise.owed-apology-i-ll-give-you-the-rest-when-it-doesn-t-hurt-as-much-i-promise",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "I'll tell you the rest when it doesn't hurt as much. I promise.",
+      "text": "I'll give you the rest when it doesn't hurt as much. I promise.",
       "uses": [
         {
           "subject": "scene",
@@ -118328,10 +121378,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.new-baby-good-thank-you-go-to-bed-and-leave-kid-to-me",
+      "key": "scene-talk.follow-thank.new-baby-i-m-glad-thank-you-go-to-bed-and-leave-kid-to-me",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. Go to bed and leave {kid} to me.",
+      "text": "I'm glad. Thank you. Go to bed and leave {kid} to me.",
       "uses": [
         {
           "subject": "scene",
@@ -118389,10 +121439,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.new-baby-only-if-kid-is-truly-unhappy-i-raised-my-own-i-know-the-difference",
+      "key": "scene-talk.follow-answer.new-baby-only-if-kid-is-truly-unhappy-i-know-the-difference",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Only if {kid} is truly unhappy. I raised my own. I know the difference.",
+      "text": "Only if {kid} is truly unhappy. I know the difference.",
       "uses": [
         {
           "subject": "scene",
@@ -118543,10 +121593,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-comfort.new-baby-i-m-eating-the-neighbors-keep-bringing-food-and-it-s-enough-for-kid-and-me",
+      "key": "scene-talk.reply-comfort.new-baby-i-m-eating-people-have-been-good-about-it-and-there-s-enough-for-kid-and-me",
       "move": "reply-comfort",
       "kind": "spoken",
-      "text": "I'm eating. The neighbors keep bringing food, and it's enough for {kid} and me.",
+      "text": "I'm eating. People have been good about it, and there's enough for {kid} and me.",
       "uses": [
         {
           "subject": "scene",
@@ -118949,10 +121999,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.new-baby-good-thank-you-something-regular-is-the-thing-i-d-have-asked-for",
+      "key": "scene-talk.follow-thank.new-baby-that-s-kind-thank-you-something-regular-is-the-thing-i-d-have-asked-for",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Thank you. Something regular is the thing I'd have asked for.",
+      "text": "That's kind, thank you. Something regular is the thing I'd have asked for.",
       "uses": [
         {
           "subject": "scene",
@@ -119070,10 +122120,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-story.new-baby-when-my-first-one-was-born-a-neighbor-left-a-pot-of-soup-on-the-step-and-never-k",
+      "key": "scene-talk.continue-story.new-baby-someone-once-left-a-pot-of-soup-on-my-step-and-never-knocked-i-d-do-the-same-for",
       "move": "continue-story",
       "kind": "spoken",
-      "text": "When my first one was born, a neighbor left a pot of soup on the step and never knocked. I'd do the same for {kid}.",
+      "text": "Someone once left a pot of soup on my step and never knocked. I'd do the same for {kid}.",
       "uses": [
         {
           "subject": "scene",
@@ -119101,10 +122151,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-story.new-baby-the-first-month-with-my-own-i-cried-in-the-car-outside-the-house-for-ten-minutes",
+      "key": "scene-talk.continue-story.new-baby-i-once-cried-in-the-car-outside-a-house-for-ten-minutes-before-i-could-go-in-i-t",
       "move": "continue-story",
       "kind": "spoken",
-      "text": "The first month with my own, I cried in the car outside the house for ten minutes. I thought of that when I saw {kid}.",
+      "text": "I once cried in the car outside a house for ten minutes before I could go in. I thought of that when I saw {kid}.",
       "uses": [
         {
           "subject": "scene",
@@ -119144,7 +122194,7 @@
           "role": "asked",
           "purpose": "new-baby",
           "key": "honor",
-          "after": "scene-talk.continue-story.new-baby-when-my-first-one-was-born-a-neighbor-left-a-pot-of-soup-on-the-step-and-never-k",
+          "after": "scene-talk.continue-story.new-baby-someone-once-left-a-pot-of-soup-on-my-step-and-never-knocked-i-d-do-the-same-for",
           "beat": "story"
         }
       ],
@@ -119174,7 +122224,7 @@
           "role": "asked",
           "purpose": "new-baby",
           "key": "honor",
-          "after": "scene-talk.continue-story.new-baby-the-first-month-with-my-own-i-cried-in-the-car-outside-the-house-for-ten-minutes",
+          "after": "scene-talk.continue-story.new-baby-i-once-cried-in-the-car-outside-a-house-for-ten-minutes-before-i-could-go-in-i-t",
           "beat": "story",
           "requiresFacts": ["kid"]
         }
@@ -119205,7 +122255,7 @@
           "role": "asked",
           "purpose": "new-baby",
           "key": "honor",
-          "after": "scene-talk.continue-story.new-baby-when-my-first-one-was-born-a-neighbor-left-a-pot-of-soup-on-the-step-and-never-k",
+          "after": "scene-talk.continue-story.new-baby-someone-once-left-a-pot-of-soup-on-my-step-and-never-knocked-i-d-do-the-same-for",
           "beat": "story",
           "requiresFacts": ["kid"]
         },
@@ -119216,7 +122266,7 @@
           "role": "asked",
           "purpose": "new-baby",
           "key": "honor",
-          "after": "scene-talk.continue-story.new-baby-the-first-month-with-my-own-i-cried-in-the-car-outside-the-house-for-ten-minutes",
+          "after": "scene-talk.continue-story.new-baby-i-once-cried-in-the-car-outside-a-house-for-ten-minutes-before-i-could-go-in-i-t",
           "beat": "story",
           "requiresFacts": ["kid"]
         }
@@ -119560,10 +122610,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.breakup-tell-thank-you-that-s-more-than-i-expected-from-tonight",
+      "key": "scene-talk.follow-thank.breakup-tell-thanks-that-s-more-than-i-expected-from-tonight",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. That's more than I expected from tonight.",
+      "text": "Thanks. That's more than I expected from tonight.",
       "uses": [
         {
           "subject": "scene",
@@ -120050,10 +123100,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-suggest.breakup-tell-maybe-child-spends-the-weekend-with-my-sister-so-we-can-both-cry-without-anyone",
+      "key": "scene-talk.continue-suggest.breakup-tell-maybe-child-spends-the-weekend-somewhere-safe-so-we-can-both-cry-without-anyone",
       "move": "continue-suggest",
       "kind": "spoken",
-      "text": "Maybe {child} spends the weekend with my sister, so we can both cry without anyone watching.",
+      "text": "Maybe {child} spends the weekend somewhere safe, so we can both cry without anyone watching.",
       "uses": [
         {
           "subject": "scene",
@@ -120124,7 +123174,7 @@
           "role": "asked",
           "purpose": "breakup-tell",
           "key": "loss",
-          "after": "scene-talk.continue-suggest.breakup-tell-maybe-child-spends-the-weekend-with-my-sister-so-we-can-both-cry-without-anyone",
+          "after": "scene-talk.continue-suggest.breakup-tell-maybe-child-spends-the-weekend-somewhere-safe-so-we-can-both-cry-without-anyone",
           "beat": "suggest",
           "requiresFacts": ["child"]
         }
@@ -120173,10 +123223,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.breakup-tell-who-ll-tell-child-why-they-re-going-to-your-sister-s",
+      "key": "scene-talk.reply-ask.breakup-tell-who-ll-tell-child-why-they-re-going-away-for-the-weekend",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Who'll tell {child} why they're going to your sister's?",
+      "text": "Who'll tell {child} why they're going away for the weekend?",
       "uses": [
         {
           "subject": "scene",
@@ -120185,7 +123235,7 @@
           "role": "asked",
           "purpose": "breakup-tell",
           "key": "loss",
-          "after": "scene-talk.continue-suggest.breakup-tell-maybe-child-spends-the-weekend-with-my-sister-so-we-can-both-cry-without-anyone",
+          "after": "scene-talk.continue-suggest.breakup-tell-maybe-child-spends-the-weekend-somewhere-safe-so-we-can-both-cry-without-anyone",
           "beat": "suggest",
           "requiresFacts": ["child"]
         }
@@ -120216,7 +123266,7 @@
           "role": "asked",
           "purpose": "breakup-tell",
           "key": "loss",
-          "after": "scene-talk.continue-suggest.breakup-tell-maybe-child-spends-the-weekend-with-my-sister-so-we-can-both-cry-without-anyone",
+          "after": "scene-talk.continue-suggest.breakup-tell-maybe-child-spends-the-weekend-somewhere-safe-so-we-can-both-cry-without-anyone",
           "beat": "suggest",
           "requiresFacts": ["child"]
         }
@@ -120277,7 +123327,7 @@
           "role": "asker",
           "purpose": "breakup-tell",
           "key": "loss",
-          "after": "scene-talk.reply-ask.breakup-tell-who-ll-tell-child-why-they-re-going-to-your-sister-s",
+          "after": "scene-talk.reply-ask.breakup-tell-who-ll-tell-child-why-they-re-going-away-for-the-weekend",
           "beat": "suggest",
           "requiresFacts": ["child"]
         }
@@ -120327,10 +123377,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.breakup-tell-are-you-sure-children-see-more-than-we-think-when-we-re-falling-apart",
+      "key": "scene-talk.follow-press.breakup-tell-are-you-certain-children-see-more-than-we-think-when-we-re-falling-apart",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Are you sure? Children see more than we think when we're falling apart.",
+      "text": "Are you certain? Children see more than we think when we're falling apart.",
       "uses": [
         {
           "subject": "scene",
