@@ -245,6 +245,8 @@ export interface ToldSentence {
   readonly camera: string | null;
   readonly facts: readonly string[];
   readonly sourceRecordIds: readonly EntityId[];
+  /** A slot said by other words than its fact's (a spent slot's short form), so a record re-says it as told. */
+  readonly said?: Readonly<Record<string, string>>;
 }
 
 export interface Told {
@@ -502,6 +504,8 @@ function wordMove(
   ids: readonly EntityId[];
   /** What each of the piece's slots said, as the budgets count it. */
   said: readonly string[];
+  /** The slots said by other words than their facts' (a short form). */
+  shortened: Readonly<Record<string, string>>;
 } | null {
   // A slot whose budget is spent is said short where it has a short form.
   const said = shortWhereSpent(input.kind, input.facts, spent);
@@ -596,6 +600,13 @@ function wordMove(
     facts: result.usedFactKeys,
     ids: result.sourceRecordIds,
     said: [...new Set(slotsOf(part.text).map((slot) => saidOf(said, slot)))],
+    shortened: Object.fromEntries(
+      slotsOf(part.text).flatMap((slot) =>
+        said[slot] && said[slot] !== input.facts[slot]
+          ? [[slot, said[slot]!.text]]
+          : [],
+      ),
+    ),
   };
 }
 
@@ -661,6 +672,9 @@ function joinClauses(saying: ToldSentence[], required: boolean[]): boolean {
           text: joinPieces([pending.text, sentence.text]),
           pieces: [...pending.pieces, ...sentence.pieces],
           facts: [...new Set([...pending.facts, ...sentence.facts])],
+          ...(pending.said || sentence.said
+            ? { said: { ...pending.said, ...sentence.said } }
+            : {}),
           sourceRecordIds: [
             ...new Set([
               ...pending.sourceRecordIds,
@@ -806,6 +820,9 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
           camera: section.camera ?? null,
           facts: worded.facts,
           sourceRecordIds: worded.ids,
+          ...(Object.keys(worded.shortened).length
+            ? { said: worded.shortened }
+            : {}),
         });
         required.push(!optional);
         saidFacts[`said-${move}`] = {
@@ -897,6 +914,9 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
             camera: section.camera ?? null,
             facts: bridge.facts,
             sourceRecordIds: bridge.ids,
+            ...(Object.keys(bridge.shortened).length
+              ? { said: bridge.shortened }
+              : {}),
           },
           ...told,
         ];

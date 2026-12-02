@@ -14,6 +14,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 
 const KIND = "paragraph-test";
+const SHORT_KIND = "short-test";
 const use = (requiresFacts: string[] = []) => [
   { subject: KIND, role: "test", requiresFacts },
 ];
@@ -60,6 +61,12 @@ const PIECES = [
     text: "I'll sign the first bill that does it.",
     uses: use(),
   },
+  ...["first", "again", "third"].map((move) => ({
+    key: `short-test.${move}`,
+    move: `short-${move}`,
+    text: `We owe {nation} a ${move} look at the budget.`,
+    uses: [{ subject: SHORT_KIND, role: "test", requiresFacts: ["nation"] }],
+  })),
 ];
 
 vi.mock("../../../data/english/parts/outline.json", async (original) => {
@@ -91,12 +98,23 @@ vi.mock("../../../data/english/outlines.json", async (original) => {
             { name: "second", point: 1, shapes: ["turn-alone"] },
           ],
         },
+        [SHORT_KIND]: {
+          surface: "dialogue",
+          budgets: { nation: 1 },
+          sections: ["first", "again", "third"].map((move) => ({
+            name: move,
+            shapes: [`short-${move}`],
+          })),
+        },
       },
       shapes: {
         ...data.default.shapes,
         "context-then-stand": { moves: ["context", "stand"] },
         "lead-alone": { moves: ["lead", "missing?"] },
         "turn-alone": { moves: ["turn"] },
+        "short-first": { moves: ["short-first"] },
+        "short-again": { moves: ["short-again"] },
+        "short-third": { moves: ["short-third"] },
       },
     },
   };
@@ -201,6 +219,25 @@ describe("a further point", () => {
   });
 });
 
+describe("a slot whose budget is spent", () => {
+  it("is said by its short form, which has a budget of its own, instead of skipping the piece", () => {
+    const text = tell({
+      kind: SHORT_KIND,
+      facts: {
+        nation: { text: "America", sourceRecordIds: ["test:nation"] },
+      },
+      momentKey: "short",
+      worldSeed: "paragraph-test",
+      sourceRecordIds: ["test:text"],
+      knower: "person:paragraph-test" as never,
+    })!;
+    expect(text.sentences.map((row) => row.text)).toEqual([
+      "We owe America a first look at the budget.",
+      "We owe the country a again look at the budget.",
+    ]);
+  });
+});
+
 describe("addresses as recorded", () => {
   // Every sentence an address tells from the recorded inputs comes back from
   // its pieces in the same words (the record's `sentenceText`).
@@ -238,7 +275,10 @@ describe("addresses as recorded", () => {
           const back = sentenceText({
             pieces: sentence.pieces,
             values: Object.fromEntries(
-              sentence.facts.map((name) => [name, here[name]?.text ?? ""]),
+              sentence.facts.map((name) => [
+                name,
+                sentence.said?.[name] ?? here[name]?.text ?? "",
+              ]),
             ),
           });
           if (back !== sentence.text)
