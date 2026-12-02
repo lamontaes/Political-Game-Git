@@ -103392,10 +103392,10 @@
       "elements": ["spouse-lists-reasons-then-jokes-you-might-lose"]
     },
     {
-      "key": "scene-talk.reply-agree.proposal-ask-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-we-re-doing-this",
+      "key": "scene-talk.reply-agree.proposal-ask-i-d-have-loved-to-see-that-one-thank-you-for-telling-me-and-for-saying-yes-to-th",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me that. I'm glad I asked, and glad we're doing this.",
+      "text": "I'd have loved to see that one. Thank you for telling me, and for saying yes to this.",
       "uses": [
         {
           "subject": "scene",
@@ -105630,7 +105630,7 @@
           "role": "asker",
           "purpose": "proposal-ask",
           "key": "favor-asked",
-          "after": "scene-talk.reply-agree.proposal-ask-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-we-re-doing-this",
+          "after": "scene-talk.reply-agree.proposal-ask-i-d-have-loved-to-see-that-one-thank-you-for-telling-me-and-for-saying-yes-to-th",
           "beat": "story",
           "requiresFacts": ["child"]
         }
