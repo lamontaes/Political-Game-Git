@@ -98559,10 +98559,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-thank-you-that-s-all-i-wanted-from-this-first-day",
+      "key": "scene-talk.follow-thank.homecoming-thank-you-place-feels-a-little-smaller-already-with-that-said",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. That's all I wanted from this first day.",
+      "text": "Thank you. {place} feels a little smaller already, with that said.",
       "uses": [
         {
           "subject": "scene",
@@ -114571,10 +114571,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-condition.homecoming-you-kept-the-condition-i-put-on-this-last-time-i-haven-t-forgotten-that-and-i-do",
+      "key": "scene-talk.continue-condition.homecoming-you-kept-the-condition-i-put-on-this-last-time-all-through-away-i-haven-t-forgot",
       "move": "continue-condition",
       "kind": "spoken",
-      "text": "You kept the condition I put on this last time. I haven't forgotten that, and I don't take it for granted.",
+      "text": "You kept the condition I put on this last time, all through {away}. I haven't forgotten that, and I don't take it for granted.",
       "uses": [
         {
           "subject": "scene",
@@ -114585,7 +114585,7 @@
           "key": "arrival",
           "after": "agree",
           "beat": "condition",
-          "requiresFacts": ["left-condition"]
+          "requiresFacts": ["left-condition", "away"]
         }
       ],
       "bearing": "tender",
@@ -114769,7 +114769,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-you-kept-the-condition-i-put-on-this-last-time-i-haven-t-forgotten-that-and-i-do",
+          "after": "scene-talk.continue-condition.homecoming-you-kept-the-condition-i-put-on-this-last-time-all-through-away-i-haven-t-forgot",
           "beat": "condition"
         }
       ],
