@@ -91898,10 +91898,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-ask.how-though-i-d-like-to-know-what-we-re-doing-about-given-before-the-next-bill-co",
+      "key": "scene-talk.follow-ask.how-though-i-d-like-to-know-how-we-re-handling-given-before-the-next-bill-comes",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "How, though? I'd like to know what we're doing about {given} before the next bill comes.",
+      "text": "How, though? I'd like to know how we're handling {given} before the next bill comes.",
       "uses": [
         {
           "subject": "scene",
@@ -92120,7 +92120,7 @@
           "role": "asked",
           "purpose": "family-loss",
           "key": "loss",
-          "after": "scene-talk.follow-ask.how-though-i-d-like-to-know-what-we-re-doing-about-given-before-the-next-bill-co",
+          "after": "scene-talk.follow-ask.how-though-i-d-like-to-know-how-we-re-handling-given-before-the-next-bill-comes",
           "requiresFacts": ["office"]
         }
       ],
@@ -92150,7 +92150,7 @@
           "role": "asked",
           "purpose": "family-loss",
           "key": "loss",
-          "after": "scene-talk.follow-ask.how-though-i-d-like-to-know-what-we-re-doing-about-given-before-the-next-bill-co",
+          "after": "scene-talk.follow-ask.how-though-i-d-like-to-know-how-we-re-handling-given-before-the-next-bill-comes",
           "requiresFacts": ["given"]
         }
       ],
