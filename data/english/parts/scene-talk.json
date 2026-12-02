@@ -101644,10 +101644,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-condition.i-ll-help-with-one-condition-give-me-a-real-job-in-the-race-for-office-not-just",
+      "key": "scene-talk.continue-condition.now-that-i-m-in-i-d-like-one-thing-a-real-job-in-the-race-for-office-not-just-a",
       "move": "continue-condition",
       "kind": "spoken",
-      "text": "I'll help, with one condition. Give me a real job in the race for {office}, not just a spot on a list.",
+      "text": "Now that I'm in, I'd like one thing: a real job in the race for {office}, not just a spot on a list.",
       "uses": [
         {
           "subject": "scene",
@@ -101697,7 +101697,7 @@
           "role": "asked",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.continue-condition.i-ll-help-with-one-condition-give-me-a-real-job-in-the-race-for-office-not-just",
+          "after": "scene-talk.continue-condition.now-that-i-m-in-i-d-like-one-thing-a-real-job-in-the-race-for-office-not-just-a",
           "beat": "condition",
           "requiresFacts": ["office"]
         }
@@ -101759,7 +101759,7 @@
           "role": "asked",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.continue-condition.i-ll-help-with-one-condition-give-me-a-real-job-in-the-race-for-office-not-just",
+          "after": "scene-talk.continue-condition.now-that-i-m-in-i-d-like-one-thing-a-real-job-in-the-race-for-office-not-just-a",
           "beat": "condition",
           "requiresFacts": ["office"]
         }
@@ -101821,7 +101821,7 @@
           "role": "asked",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.continue-condition.i-ll-help-with-one-condition-give-me-a-real-job-in-the-race-for-office-not-just",
+          "after": "scene-talk.continue-condition.now-that-i-m-in-i-d-like-one-thing-a-real-job-in-the-race-for-office-not-just-a",
           "beat": "condition",
           "requiresFacts": ["office"]
         }
@@ -101883,7 +101883,7 @@
           "role": "asked",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.continue-condition.i-ll-help-with-one-condition-give-me-a-real-job-in-the-race-for-office-not-just",
+          "after": "scene-talk.continue-condition.now-that-i-m-in-i-d-like-one-thing-a-real-job-in-the-race-for-office-not-just-a",
           "beat": "condition",
           "requiresFacts": ["office"]
         }
@@ -101933,10 +101933,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-condition.i-ll-help-on-one-condition-tell-me-straight-when-i-m-not-helping-the-race-for-of",
+      "key": "scene-talk.continue-condition.now-that-i-m-in-tell-me-straight-when-i-m-not-helping-the-race-for-office-i-d-ra",
       "move": "continue-condition",
       "kind": "spoken",
-      "text": "I'll help on one condition: tell me straight when I'm not helping the race for {office}. I'd rather hear it than be kept around to be polite.",
+      "text": "Now that I'm in, tell me straight when I'm not helping the race for {office}. I'd rather hear it than be kept around to be polite.",
       "uses": [
         {
           "subject": "scene",
@@ -101986,7 +101986,7 @@
           "role": "asked",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.continue-condition.i-ll-help-on-one-condition-tell-me-straight-when-i-m-not-helping-the-race-for-of",
+          "after": "scene-talk.continue-condition.now-that-i-m-in-tell-me-straight-when-i-m-not-helping-the-race-for-office-i-d-ra",
           "beat": "condition",
           "requiresFacts": ["office"]
         }
@@ -102048,7 +102048,7 @@
           "role": "asked",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.continue-condition.i-ll-help-on-one-condition-tell-me-straight-when-i-m-not-helping-the-race-for-of",
+          "after": "scene-talk.continue-condition.now-that-i-m-in-tell-me-straight-when-i-m-not-helping-the-race-for-office-i-d-ra",
           "beat": "condition",
           "requiresFacts": ["office"]
         }
@@ -102110,7 +102110,7 @@
           "role": "asked",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.continue-condition.i-ll-help-on-one-condition-tell-me-straight-when-i-m-not-helping-the-race-for-of",
+          "after": "scene-talk.continue-condition.now-that-i-m-in-tell-me-straight-when-i-m-not-helping-the-race-for-office-i-d-ra",
           "beat": "condition",
           "requiresFacts": ["office"]
         }
@@ -102129,10 +102129,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.when-it-stops-being-worth-my-evenings-in-place-i-d-tell-you-before-that-though",
+      "key": "scene-talk.follow-answer.in-private-please-hearing-it-in-front-of-the-others-on-office-would-be-hard-for",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "When it stops being worth my evenings in {place}. I'd tell you before that, though.",
+      "text": "In private, please. Hearing it in front of the others on {office} would be hard for me.",
       "uses": [
         {
           "subject": "scene",
@@ -102143,7 +102143,7 @@
           "key": "favor-asked",
           "after": "scene-talk.reply-ask.i-ll-tell-you-straight-how-do-you-want-to-hear-it-in-private-or-in-front-of-the",
           "beat": "condition",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "calm",
@@ -102172,7 +102172,7 @@
           "role": "asked",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.continue-condition.i-ll-help-on-one-condition-tell-me-straight-when-i-m-not-helping-the-race-for-of",
+          "after": "scene-talk.continue-condition.now-that-i-m-in-tell-me-straight-when-i-m-not-helping-the-race-for-office-i-d-ra",
           "beat": "condition",
           "requiresFacts": ["place"]
         }
@@ -102356,10 +102356,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.thank-you-knowing-someone-on-office-is-checking-in-is-half-of-it",
+      "key": "scene-talk.follow-thank.thank-you-it-helps-to-know-someone-on-office-is-checking-in",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. Knowing someone on {office} is checking in is half of it.",
+      "text": "Thank you. It helps to know someone on {office} is checking in.",
       "uses": [
         {
           "subject": "scene",
@@ -102449,10 +102449,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-disagree.you-d-embarrass-me-less-than-you-think-the-only-way-to-embarrass-anyone-in-place",
+      "key": "scene-talk.reply-disagree.you-won-t-embarrass-me-everyone-in-place-starts-out-not-knowing-how",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "You'd embarrass me less than you think. The only way to embarrass anyone in {place} is to stand still.",
+      "text": "You won't embarrass me. Everyone in {place} starts out not knowing how.",
       "uses": [
         {
           "subject": "scene",
@@ -102492,7 +102492,7 @@
           "role": "asker",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.reply-disagree.you-d-embarrass-me-less-than-you-think-the-only-way-to-embarrass-anyone-in-place",
+          "after": "scene-talk.reply-disagree.you-won-t-embarrass-me-everyone-in-place-starts-out-not-knowing-how",
           "beat": "worry",
           "requiresFacts": ["place"]
         }
@@ -103047,10 +103047,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-suggest.give-me-a-short-script-for-office-if-i-say-the-same-three-things-at-every-door-i",
+      "key": "scene-talk.continue-suggest.keep-the-script-short-for-office-if-i-say-the-same-three-things-at-every-door-i",
       "move": "continue-suggest",
       "kind": "spoken",
-      "text": "Give me a short script for {office}. If I say the same three things at every door, I'll sound like someone you meant to send.",
+      "text": "Keep the script short for {office}. If I say the same three things at every door, I'll sound like someone you meant to send.",
       "uses": [
         {
           "subject": "scene",
@@ -103120,7 +103120,7 @@
           "role": "asked",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.continue-suggest.give-me-a-short-script-for-office-if-i-say-the-same-three-things-at-every-door-i",
+          "after": "scene-talk.continue-suggest.keep-the-script-short-for-office-if-i-say-the-same-three-things-at-every-door-i",
           "beat": "suggest",
           "requiresFacts": ["office"]
         }
@@ -103182,7 +103182,7 @@
           "role": "asked",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.continue-suggest.give-me-a-short-script-for-office-if-i-say-the-same-three-things-at-every-door-i",
+          "after": "scene-talk.continue-suggest.keep-the-script-short-for-office-if-i-say-the-same-three-things-at-every-door-i",
           "beat": "suggest",
           "requiresFacts": ["place"]
         }
@@ -103232,10 +103232,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.i-d-rather-you-say-it-in-your-own-words-a-script-in-place-sounds-like-one",
+      "key": "scene-talk.reply-decline.i-d-rather-you-say-it-in-your-own-words-a-script-sounds-like-a-script-to-people",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather you say it in your own words. A script in {place} sounds like one.",
+      "text": "I'd rather you say it in your own words. A script sounds like a script to people in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -103244,7 +103244,7 @@
           "role": "asked",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.continue-suggest.give-me-a-short-script-for-office-if-i-say-the-same-three-things-at-every-door-i",
+          "after": "scene-talk.continue-suggest.keep-the-script-short-for-office-if-i-say-the-same-three-things-at-every-door-i",
           "beat": "suggest",
           "requiresFacts": ["place"]
         }
@@ -103275,7 +103275,7 @@
           "role": "asker",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.reply-decline.i-d-rather-you-say-it-in-your-own-words-a-script-in-place-sounds-like-one",
+          "after": "scene-talk.reply-decline.i-d-rather-you-say-it-in-your-own-words-a-script-sounds-like-a-script-to-people",
           "beat": "suggest",
           "requiresFacts": ["office"]
         }
@@ -104776,10 +104776,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-suggest.then-let-me-suggest-this-ask-the-people-in-place-who-already-help-with-other-thi",
+      "key": "scene-talk.continue-suggest.ask-the-people-in-place-who-already-help-with-other-things-and-see-if-any-of-the",
       "move": "continue-suggest",
       "kind": "spoken",
-      "text": "Then let me suggest this. Ask the people in {place} who already help with other things, and see if any of them can give an evening.",
+      "text": "Ask the people in {place} who already help with other things, and see if any of them can give an evening.",
       "uses": [
         {
           "subject": "scene",
@@ -104849,7 +104849,7 @@
           "role": "asked",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.continue-suggest.then-let-me-suggest-this-ask-the-people-in-place-who-already-help-with-other-thi",
+          "after": "scene-talk.continue-suggest.ask-the-people-in-place-who-already-help-with-other-things-and-see-if-any-of-the",
           "beat": "suggest",
           "requiresFacts": ["place"]
         }
@@ -104911,7 +104911,7 @@
           "role": "asked",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.continue-suggest.then-let-me-suggest-this-ask-the-people-in-place-who-already-help-with-other-thi",
+          "after": "scene-talk.continue-suggest.ask-the-people-in-place-who-already-help-with-other-things-and-see-if-any-of-the",
           "beat": "suggest",
           "requiresFacts": ["place"]
         }
@@ -104973,7 +104973,7 @@
           "role": "asked",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.continue-suggest.then-let-me-suggest-this-ask-the-people-in-place-who-already-help-with-other-thi",
+          "after": "scene-talk.continue-suggest.ask-the-people-in-place-who-already-help-with-other-things-and-see-if-any-of-the",
           "beat": "suggest",
           "requiresFacts": ["place"]
         }
@@ -104992,10 +104992,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-a-good-reason-i-ll-leave-office-alone-with-them",
+      "key": "scene-talk.follow-accept.that-s-a-good-reason-i-won-t-pull-people-in-place-from-their-own-work",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "That's a good reason. I'll leave {office} alone with them.",
+      "text": "That's a good reason. I won't pull people in {place} from their own work.",
       "uses": [
         {
           "subject": "scene",
@@ -105006,7 +105006,7 @@
           "key": "favor-asked",
           "after": "scene-talk.reply-decline.i-d-rather-not-pull-people-in-place-from-their-own-work-they-d-feel-pushed-and-i",
           "beat": "suggest",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "calm",
@@ -105239,10 +105239,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.fair-enough-your-head-is-your-own-and-so-is-office",
+      "key": "scene-talk.follow-accept.fair-enough-keep-the-list-in-your-head-then-and-i-ll-ask-again-about-office",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Fair enough. Your head is your own, and so is {office}.",
+      "text": "Fair enough. Keep the list in your head, then, and I'll ask again about {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -105466,10 +105466,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-promise.you-re-welcome-i-hope-i-m-in-place-long-enough-to-use-it",
+      "key": "scene-talk.follow-promise.you-re-welcome-i-hope-i-get-the-chance-to-try-it-in-place",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "You're welcome. I hope I'm in {place} long enough to use it.",
+      "text": "You're welcome. I hope I get the chance to try it in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -105569,10 +105569,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.i-d-be-the-one-who-stays-after-and-puts-the-chairs-away-at-office-events-nobody",
+      "key": "scene-talk.follow-answer.i-d-be-the-one-who-stays-after-and-puts-the-chairs-away-at-the-events-for-office",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I'd be the one who stays after and puts the chairs away at {office} events. Nobody asks, and nobody remembers.",
+      "text": "I'd be the one who stays after and puts the chairs away at the events for {office}. Nobody asks, and nobody remembers.",
       "uses": [
         {
           "subject": "scene",
@@ -105662,10 +105662,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-hear-it-and-i-m-keeping-office-in-mind",
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-remember-that-when-i-ask-people-in-place-for-help",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. I hear it, and I'm keeping {office} in mind.",
+      "text": "Thank you for telling me. I'll remember that when I ask people in {place} for help.",
       "uses": [
         {
           "subject": "scene",
@@ -105676,7 +105676,7 @@
           "key": "favor-asked",
           "after": "scene-talk.continue-story.people-always-say-you-can-t-tell-who-ll-show-up-when-it-counts-the-quiet-ones-tu",
           "beat": "story",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
@@ -105705,7 +105705,7 @@
           "role": "asker",
           "purpose": "offer-help",
           "key": "favor-asked",
-          "after": "scene-talk.reply-thank.thank-you-for-telling-me-i-hear-it-and-i-m-keeping-office-in-mind",
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-remember-that-when-i-ask-people-in-place-for-help",
           "beat": "story",
           "requiresFacts": ["place"]
         }
