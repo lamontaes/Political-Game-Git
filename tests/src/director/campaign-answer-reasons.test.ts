@@ -4,9 +4,9 @@ import { campaignAnswer } from "../../../src/director/campaign-answer";
 
 // The owner, Dec 1: "the 3-word answers and the nothing and the no". A person's
 // yes or no to the player's volunteer or endorse ask is worded through the one
-// scene word maker. The speaker now talks to the player by first name and from
-// their own town (the same two facts every scene sets), so an answer can say
-// why in more than three words: a line of four or more words must carry a slot
+// scene word maker. The speaker now answers from their own
+// town (the fact every scene sets), so an answer can say why in more than
+// three words: a line of four or more words must carry a slot
 // (tests/guards/english/line-inserts.test.ts).
 describe("a person's answer to a campaign ask", () => {
   const speakers = adults.filter((row) => row.id !== player.id).slice(0, 40);
@@ -33,11 +33,7 @@ describe("a person's answer to a campaign ask", () => {
     }
   });
 
-  it("says the player's first name in some answers and gives some a reason of more than three words", () => {
-    const named = answers.filter(({ said }) =>
-      said!.text.includes(player.givenName),
-    );
-    expect(named.length).toBeGreaterThan(0);
+  it("gives some answers a reason of more than three words", () => {
     const reasoned = answers.filter(
       ({ said }) => said!.text.split(/\s+/).length > 6,
     );

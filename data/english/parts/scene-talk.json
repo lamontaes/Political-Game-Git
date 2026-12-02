@@ -91150,10 +91150,10 @@
       "bearing": "braced"
     },
     {
-      "key": "scene-talk.reply-agree.i-ll-show-up-i-d-rather-help-someone-who-came-and-asked-than-read-about-them",
+      "key": "scene-talk.reply-agree.i-ll-show-up-i-d-rather-help-someone-who-came-and-asked-than-read-about-a-candid",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'll show up, {first}. I'd rather help someone who came and asked than read about them.",
+      "text": "I'll show up. I'd rather help someone who came and asked than read about a candidate in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -91179,10 +91179,10 @@
       "bearing": "warm"
     },
     {
-      "key": "scene-talk.reply-agree.put-me-down-doesn-t-get-visited-enough",
+      "key": "scene-talk.reply-agree.put-me-down-doesn-t-get-visited-enough-and-i-ll-do-some-of-the-visiting",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Put me down, {first}. {place} doesn't get visited enough.",
+      "text": "Put me down. {place} doesn't get visited enough, and I'll do some of the visiting.",
       "uses": [
         {
           "subject": "scene",
@@ -91208,10 +91208,10 @@
       "bearing": "firm"
     },
     {
-      "key": "scene-talk.reply-agree.i-can-give-you-weekends-i-don-t-have-much-but-i-ll-give-that",
+      "key": "scene-talk.reply-agree.i-can-give-you-weekends-i-don-t-have-much-but-i-ll-give-that-to-the-race-in",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I can give you weekends, {first}. I don't have much, but I'll give that.",
+      "text": "I can give you weekends. I don't have much, but I'll give that to the race in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -91237,10 +91237,10 @@
       "bearing": "guarded"
     },
     {
-      "key": "scene-talk.reply-agree.count-me-in-i-want-to-see-how-a-campaign-works-from-the-inside",
+      "key": "scene-talk.reply-agree.count-me-in-i-want-to-see-how-a-campaign-works-from-the-inside-here-in",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Count me in, {first}. I want to see how a campaign works from the inside.",
+      "text": "Count me in. I want to see how a campaign works from the inside, here in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -91266,10 +91266,10 @@
       "bearing": "curious"
     },
     {
-      "key": "scene-talk.reply-agree.i-ll-help-but-tell-me-what-you-re-asking-people-about-before-i-knock-on-a-single",
+      "key": "scene-talk.reply-agree.i-ll-help-but-tell-me-what-you-re-asking-people-in-about-before-i-go-out-to-meet",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'll help, {first}, but tell me what you're asking people about before I knock on a single door.",
+      "text": "I'll help, but tell me what you're asking people in {place} about before I go out to meet a single one.",
       "uses": [
         {
           "subject": "scene",
@@ -91298,7 +91298,7 @@
       "key": "scene-talk.reply-agree.yes-i-know-a-lot-of-people-in-and-i-ll-tell-them-why-you-re-running",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Yes. I know a lot of people in {place}, {first}, and I'll tell them why you're running.",
+      "text": "Yes. I know a lot of people in {place}, and I'll tell them why you're running.",
       "uses": [
         {
           "subject": "scene",
@@ -91324,10 +91324,10 @@
       "bearing": "glad"
     },
     {
-      "key": "scene-talk.reply-agree.of-course-a-friend-asks-i-show-up-tell-me-when-and-where",
+      "key": "scene-talk.reply-agree.of-course-a-friend-asks-i-show-up-tell-me-when-and-where-in",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Of course, {first}. A friend asks, I show up. Tell me when and where.",
+      "text": "Of course. A friend asks, I show up. Tell me when and where in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -91353,10 +91353,10 @@
       "bearing": "warm"
     },
     {
-      "key": "scene-talk.reply-agree.you-didn-t-have-to-ask-twice-put-me-on-the-list-for-doors-and-phones",
+      "key": "scene-talk.reply-agree.you-didn-t-have-to-ask-twice-put-me-on-the-list-for-the-phones-and-the-streets-o",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "You didn't have to ask twice, {first}. Put me on the list for doors and phones.",
+      "text": "You didn't have to ask twice. Put me on the list for the phones and the streets of {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -91382,10 +91382,10 @@
       "bearing": "warm"
     },
     {
-      "key": "scene-talk.reply-agree.i-ll-do-it-i-d-just-like-the-easy-streets-first",
+      "key": "scene-talk.reply-agree.i-ll-do-it-i-d-just-like-the-easy-streets-of-first",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'll do it, {first}. I'd just like the easy streets first.",
+      "text": "I'll do it. I'd just like the easy streets of {place} first.",
       "uses": [
         {
           "subject": "scene",
@@ -91414,7 +91414,7 @@
       "key": "scene-talk.reply-agree.yes-i-believe-in-you-and-should-hear-it-from-someone-who-knows-you",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Yes, {first}. I believe in you, and {place} should hear it from someone who knows you.",
+      "text": "Yes. I believe in you, and {place} should hear it from someone who knows you.",
       "uses": [
         {
           "subject": "scene",
@@ -91440,10 +91440,10 @@
       "bearing": "warm"
     },
     {
-      "key": "scene-talk.reply-agree.i-m-in-don-t-tell-anyone-i-m-good-at-this-or-they-ll-give-me-the-hard-doors",
+      "key": "scene-talk.reply-agree.i-m-in-don-t-tell-anyone-in-i-m-good-at-this-or-they-ll-hand-me-the-hard-streets",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'm in. Don't tell anyone I'm good at this, {first}, or they'll give me the hard doors.",
+      "text": "I'm in. Don't tell anyone in {place} I'm good at this, or they'll hand me the hard streets.",
       "uses": [
         {
           "subject": "scene",
@@ -91472,7 +91472,7 @@
       "key": "scene-talk.reply-agree.whatever-you-need-i-ll-bring-a-friend-or-two-from",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Whatever you need, {first}. I'll bring a friend or two from {place}.",
+      "text": "Whatever you need. I'll bring a friend or two from {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -91501,7 +91501,7 @@
       "key": "scene-talk.reply-agree.i-ll-help-this-once-we-disagree-on-plenty-but-needs-more-people-involved",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'll help, {first}, this once. We disagree on plenty, but {place} needs more people involved.",
+      "text": "I'll help, this once. We disagree on plenty, but {place} needs more people involved.",
       "uses": [
         {
           "subject": "scene",
@@ -91527,10 +91527,10 @@
       "bearing": "guarded"
     },
     {
-      "key": "scene-talk.reply-agree.fine-don-t-read-it-as-a-vote-read-it-as-someone-who-wants-the-race-to-be-decent",
+      "key": "scene-talk.reply-agree.fine-don-t-read-it-as-a-vote-read-it-as-someone-who-wants-the-race-in-to-be-dece",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Fine, {first}. Don't read it as a vote. Read it as someone who wants the race to be decent.",
+      "text": "Fine. Don't read it as a vote. Read it as someone who wants the race in {place} to be decent.",
       "uses": [
         {
           "subject": "scene",
@@ -91556,10 +91556,10 @@
       "bearing": "guarded"
     },
     {
-      "key": "scene-talk.reply-agree.i-ll-walk-a-route-for-you-we-ll-argue-about-everything-else-later",
+      "key": "scene-talk.reply-agree.i-ll-walk-a-route-for-you-we-ll-argue-about-everything-else-later-out-loud-in",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'll walk a route for you, {first}. We'll argue about everything else later.",
+      "text": "I'll walk a route for you. We'll argue about everything else later, out loud, in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -91588,7 +91588,7 @@
       "key": "scene-talk.reply-agree.i-ll-do-it-for-one-reason-is-better-when-a-race-is-fought-face-to-face",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'll do it for one reason, {first}: {place} is better when a race is fought face to face.",
+      "text": "I'll do it for one reason: {place} is better when a race is fought face to face.",
       "uses": [
         {
           "subject": "scene",
@@ -91614,10 +91614,10 @@
       "bearing": "firm"
     },
     {
-      "key": "scene-talk.reply-agree.put-me-down-and-don-t-make-it-awkward-we-ll-disagree-out-loud-later",
+      "key": "scene-talk.reply-agree.put-me-down-and-don-t-make-it-awkward-will-hear-us-disagree-soon-enough",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Put me down, {first}, and don't make it awkward. We'll disagree out loud later.",
+      "text": "Put me down, and don't make it awkward. {place} will hear us disagree soon enough.",
       "uses": [
         {
           "subject": "scene",
@@ -91643,10 +91643,10 @@
       "bearing": "braced"
     },
     {
-      "key": "scene-talk.reply-agree.i-m-not-doing-it-for-you-i-m-doing-it-because-i-d-want-someone-to-do-the-same-fo",
+      "key": "scene-talk.reply-agree.i-m-not-doing-it-for-you-i-m-doing-it-because-i-d-want-someone-in-to-do-the-same",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'm not doing it for you, {first}. I'm doing it because I'd want someone to do the same for me.",
+      "text": "I'm not doing it for you. I'm doing it because I'd want someone in {place} to do the same for me.",
       "uses": [
         {
           "subject": "scene",
@@ -91672,10 +91672,10 @@
       "bearing": "guarded"
     },
     {
-      "key": "scene-talk.reply-decline.i-can-t-i-d-say-yes-if-i-could-keep-the-hours-and-i-can-t-promise-them",
+      "key": "scene-talk.reply-decline.i-can-t-i-d-say-yes-if-i-could-keep-the-hours-and-i-can-t-promise-them-this-seas",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I can't, {first}. I'd say yes if I could keep the hours, and I can't promise them.",
+      "text": "I can't. I'd say yes if I could keep the hours, and I can't promise them this season in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -91701,10 +91701,10 @@
       "bearing": "solemn"
     },
     {
-      "key": "scene-talk.reply-decline.not-this-time-i-don-t-give-my-time-to-a-campaign-i-haven-t-read-up-on-yet",
+      "key": "scene-talk.reply-decline.not-this-time-i-don-t-give-my-time-to-a-campaign-i-haven-t-read-up-on-yet-even-o",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "Not this time, {first}. I don't give my time to a campaign I haven't read up on yet.",
+      "text": "Not this time. I don't give my time to a campaign I haven't read up on yet, even one in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -91730,10 +91730,10 @@
       "bearing": "calm"
     },
     {
-      "key": "scene-talk.reply-decline.i-m-not-a-door-to-door-person-i-d-do-you-more-harm-than-good",
+      "key": "scene-talk.reply-decline.i-m-not-a-door-to-door-person-i-d-do-you-more-harm-than-good-with-the-neighbors",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'm not a door-to-door person, {first}. I'd do you more harm than good.",
+      "text": "I'm not a door-to-door person. I'd do you more harm than good with the neighbors in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -91759,10 +91759,10 @@
       "bearing": "anxious"
     },
     {
-      "key": "scene-talk.reply-decline.i-d-rather-stay-out-of-every-race-this-year-so-please-don-t-take-it-as-a-no-to-y",
+      "key": "scene-talk.reply-decline.i-d-rather-stay-out-of-every-race-in-this-year-so-please-don-t-take-it-as-a-no-t",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather stay out of every race this year, {first}, so please don't take it as a no to you.",
+      "text": "I'd rather stay out of every race in {place} this year, so please don't take it as a no to you.",
       "uses": [
         {
           "subject": "scene",
@@ -91788,10 +91788,10 @@
       "bearing": "guarded"
     },
     {
-      "key": "scene-talk.reply-decline.i-keep-my-weekends-for-family-if-that-changes-i-ll-find-you",
+      "key": "scene-talk.reply-decline.i-keep-my-weekends-for-family-if-that-changes-i-ll-find-you-in",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I keep my weekends for family, {first}. If that changes, I'll find you.",
+      "text": "I keep my weekends for family. If that changes, I'll find you in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -91817,10 +91817,10 @@
       "bearing": "firm"
     },
     {
-      "key": "scene-talk.reply-decline.ask-me-closer-to-the-election-i-ll-know-more-about-the-race-by-then",
+      "key": "scene-talk.reply-decline.ask-me-closer-to-the-election-i-ll-know-more-about-the-race-in-by-then",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "Ask me closer to the election, {first}. I'll know more about the race by then.",
+      "text": "Ask me closer to the election. I'll know more about the race in {place} by then.",
       "uses": [
         {
           "subject": "scene",
@@ -91846,10 +91846,10 @@
       "bearing": "calm"
     },
     {
-      "key": "scene-talk.reply-decline.i-wish-i-could-i-d-be-no-good-to-you-stretched-this-thin-and-you-deserve-better",
+      "key": "scene-talk.reply-decline.i-wish-i-could-i-d-be-no-good-to-you-stretched-this-thin-and-the-race-in-needs-s",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I wish I could, {first}. I'd be no good to you stretched this thin, and you deserve better.",
+      "text": "I wish I could. I'd be no good to you stretched this thin, and the race in {place} needs someone who isn't.",
       "uses": [
         {
           "subject": "scene",
@@ -91875,10 +91875,10 @@
       "bearing": "warm"
     },
     {
-      "key": "scene-talk.reply-decline.you-know-i-d-say-yes-if-i-could-i-can-t-give-it-the-hours-it-needs-and-i-won-t-g",
+      "key": "scene-talk.reply-decline.you-know-i-d-say-yes-if-i-could-i-can-t-give-the-race-in-the-hours-it-needs-and",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "You know I'd say yes if I could, {first}. I can't give it the hours it needs, and I won't give it half.",
+      "text": "You know I'd say yes if I could. I can't give the race in {place} the hours it needs, and I won't give it half.",
       "uses": [
         {
           "subject": "scene",
@@ -91904,10 +91904,10 @@
       "bearing": "warm"
     },
     {
-      "key": "scene-talk.reply-decline.not-right-now-ask-me-again-when-the-week-s-easier-and-i-ll-say-yes",
+      "key": "scene-talk.reply-decline.not-right-now-ask-me-again-when-the-week-s-easier-and-i-ll-say-yes-here-in",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "Not right now, {first}. Ask me again when the week's easier and I'll say yes.",
+      "text": "Not right now. Ask me again when the week's easier and I'll say yes, here in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -91936,7 +91936,7 @@
       "key": "scene-talk.reply-decline.you-need-someone-who-shows-up-that-isn-t-me-this-month-and-i-d-rather-say-it-tha",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "You need someone who shows up, {first}. That isn't me this month, and I'd rather say it than let you down.",
+      "text": "You need someone who shows up. That isn't me this month, and I'd rather say it than let {place} see me flake.",
       "uses": [
         {
           "subject": "scene",
@@ -91962,10 +91962,10 @@
       "bearing": "warm"
     },
     {
-      "key": "scene-talk.reply-decline.i-can-give-you-a-phone-call-and-a-vote-just-not-my-evenings",
+      "key": "scene-talk.reply-decline.i-can-give-you-a-phone-call-and-a-vote-just-not-my-evenings-in",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I can give you a phone call and a vote, {first}, just not my evenings.",
+      "text": "I can give you a phone call and a vote, just not my evenings in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -91994,7 +91994,7 @@
       "key": "scene-talk.reply-decline.i-m-sorry-it-isn-t-you-or-i-ve-run-out-of-room-for-anything-else-this-month",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'm sorry, {first}. It isn't you or {place}. I've run out of room for anything else this month.",
+      "text": "I'm sorry. It isn't you or {place}. I've run out of room for anything else this month.",
       "uses": [
         {
           "subject": "scene",
@@ -92020,10 +92020,10 @@
       "bearing": "solemn"
     },
     {
-      "key": "scene-talk.reply-decline.no-you-ll-have-to-find-your-volunteers-among-people-who-agree-with-you",
+      "key": "scene-talk.reply-decline.no-you-ll-have-to-find-your-volunteers-in-among-people-who-agree-with-you",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "No, {first}. You'll have to find your volunteers among people who agree with you.",
+      "text": "No. You'll have to find your volunteers in {place} among people who agree with you.",
       "uses": [
         {
           "subject": "scene",
@@ -92052,7 +92052,7 @@
       "key": "scene-talk.reply-decline.i-won-t-i-d-be-handing-out-your-pamphlets-and-arguing-with-them-in-the-same-brea",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I won't, {first}. I'd be handing out your pamphlets and arguing with them in the same breath.",
+      "text": "I won't. I'd be handing out your pamphlets and arguing with them in the same breath, in front of {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -92078,10 +92078,10 @@
       "bearing": "braced"
     },
     {
-      "key": "scene-talk.reply-decline.ask-someone-else-i-m-not-going-to-knock-on-doors-for-a-platform-i-d-vote-against",
+      "key": "scene-talk.reply-decline.ask-someone-else-i-m-not-going-to-knock-on-doors-in-for-a-platform-i-d-vote-agai",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "Ask someone else, {first}. I'm not going to knock on doors for a platform I'd vote against.",
+      "text": "Ask someone else. I'm not going to knock on doors in {place} for a platform I'd vote against.",
       "uses": [
         {
           "subject": "scene",
@@ -92110,7 +92110,7 @@
       "key": "scene-talk.reply-decline.no-will-hear-from-me-on-this-race-but-not-on-your-side-of-it",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "No. {place} will hear from me on this race, {first}, but not on your side of it.",
+      "text": "No. {place} will hear from me on this race, but not on your side of it.",
       "uses": [
         {
           "subject": "scene",
@@ -92136,10 +92136,10 @@
       "bearing": "firm"
     },
     {
-      "key": "scene-talk.reply-decline.that-s-not-going-to-happen-i-ll-see-you-at-the-debate-instead",
+      "key": "scene-talk.reply-decline.that-s-not-going-to-happen-i-ll-see-you-at-the-debate-in-instead",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "That's not going to happen, {first}. I'll see you at the debate instead.",
+      "text": "That's not going to happen. I'll see you at the debate in {place} instead.",
       "uses": [
         {
           "subject": "scene",
@@ -92165,10 +92165,10 @@
       "bearing": "braced"
     },
     {
-      "key": "scene-talk.reply-decline.you-know-my-answer-i-don-t-help-people-i-plan-to-argue-with-in-public",
+      "key": "scene-talk.reply-decline.you-know-my-answer-i-don-t-help-people-i-plan-to-argue-with-in-public-in",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "You know my answer, {first}. I don't help people I plan to argue with in public.",
+      "text": "You know my answer. I don't help people I plan to argue with in public in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -92197,7 +92197,7 @@
       "key": "scene-talk.reply-agree.you-have-my-endorsement-i-ve-listened-to-enough-candidates-in-and-you-answered",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "You have my endorsement, {first}. I've listened to enough candidates in {place}, and you answered.",
+      "text": "You have my endorsement. I've listened to enough candidates in {place}, and you answered.",
       "uses": [
         {
           "subject": "scene",
@@ -92226,7 +92226,7 @@
       "key": "scene-talk.reply-agree.use-my-name-people-in-should-hear-it-from-someone-who-tells-them-straight",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Use my name, {first}. People in {place} should hear it from someone who tells them straight.",
+      "text": "Use my name. People in {place} should hear it from someone who tells them straight.",
       "uses": [
         {
           "subject": "scene",
@@ -92252,10 +92252,10 @@
       "bearing": "warm"
     },
     {
-      "key": "scene-talk.reply-agree.i-ll-back-you-you-asked-instead-of-assuming-and-that-counts-for-something",
+      "key": "scene-talk.reply-agree.i-ll-back-you-you-asked-instead-of-assuming-and-that-counts-for-something-in",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'll back you, {first}. You asked instead of assuming, and that counts for something.",
+      "text": "I'll back you. You asked instead of assuming, and that counts for something in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -92284,7 +92284,7 @@
       "key": "scene-talk.reply-agree.yes-say-so-could-use-a-candidate-who-listens-and-i-think-you-do",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Yes, say so. {place} could use a candidate who listens, {first}, and I think you do.",
+      "text": "Yes, say so. {place} could use a candidate who listens, and I think you do.",
       "uses": [
         {
           "subject": "scene",
@@ -92310,10 +92310,10 @@
       "bearing": "guarded"
     },
     {
-      "key": "scene-talk.reply-agree.i-ll-put-my-name-beside-yours-and-i-ll-tell-anyone-who-asks-why",
+      "key": "scene-talk.reply-agree.i-ll-put-my-name-beside-yours-and-i-ll-tell-anyone-in-who-asks-why",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'll put my name beside yours, {first}, and I'll tell anyone who asks why.",
+      "text": "I'll put my name beside yours, and I'll tell anyone in {place} who asks why.",
       "uses": [
         {
           "subject": "scene",
@@ -92339,10 +92339,10 @@
       "bearing": "firm"
     },
     {
-      "key": "scene-talk.reply-agree.go-ahead-and-list-me-i-d-rather-be-on-record-for-you-than-watch-from-the-side",
+      "key": "scene-talk.reply-agree.go-ahead-and-list-me-i-d-rather-be-on-record-for-you-in-than-watch-from-the-side",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Go ahead and list me, {first}. I'd rather be on record for you than watch from the side.",
+      "text": "Go ahead and list me. I'd rather be on record for you in {place} than watch from the side.",
       "uses": [
         {
           "subject": "scene",
@@ -92371,7 +92371,7 @@
       "key": "scene-talk.reply-agree.proudly-i-ve-watched-you-work-and-i-d-tell-anyone-in-the-same",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Proudly, {first}. I've watched you work, and I'd tell anyone in {place} the same.",
+      "text": "Proudly. I've watched you work, and I'd tell anyone in {place} the same.",
       "uses": [
         {
           "subject": "scene",
@@ -92397,10 +92397,10 @@
       "bearing": "warm"
     },
     {
-      "key": "scene-talk.reply-agree.you-ve-got-it-i-ll-tell-people-at-the-table-why-i-m-for-you",
+      "key": "scene-talk.reply-agree.you-ve-got-it-i-ll-tell-people-at-the-table-in-why-i-m-for-you",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "You've got it, {first}. I'll tell people at the table why I'm for you.",
+      "text": "You've got it. I'll tell people at the table in {place} why I'm for you.",
       "uses": [
         {
           "subject": "scene",
@@ -92426,10 +92426,10 @@
       "bearing": "warm"
     },
     {
-      "key": "scene-talk.reply-agree.use-my-name-any-way-that-helps-i-d-put-it-on-a-sign-if-you-asked",
+      "key": "scene-talk.reply-agree.use-my-name-any-way-that-helps-in-i-d-put-it-on-a-sign-if-you-asked",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Use my name any way that helps, {first}. I'd put it on a sign if you asked.",
+      "text": "Use my name any way that helps in {place}. I'd put it on a sign if you asked.",
       "uses": [
         {
           "subject": "scene",
@@ -92455,10 +92455,10 @@
       "bearing": "glad"
     },
     {
-      "key": "scene-talk.reply-agree.of-course-i-d-be-insulted-if-you-hadn-t-asked",
+      "key": "scene-talk.reply-agree.of-course-i-d-be-insulted-if-you-hadn-t-asked-and-so-would-half-of",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Of course. I'd be insulted if you hadn't asked, {first}.",
+      "text": "Of course. I'd be insulted if you hadn't asked, and so would half of {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -92487,7 +92487,7 @@
       "key": "scene-talk.reply-agree.i-m-with-you-and-i-ll-say-it-where-it-counts-in",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'm with you, {first}, and I'll say it where it counts in {place}.",
+      "text": "I'm with you, and I'll say it where it counts in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -92513,10 +92513,10 @@
       "bearing": "calm"
     },
     {
-      "key": "scene-talk.reply-agree.you-ve-earned-it-don-t-make-me-regret-saying-so",
+      "key": "scene-talk.reply-agree.you-ve-earned-it-don-t-make-or-me-regret-saying-so",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "You've earned it, {first}. Don't make me regret saying so.",
+      "text": "You've earned it. Don't make {place} or me regret saying so.",
       "uses": [
         {
           "subject": "scene",
@@ -92545,7 +92545,7 @@
       "key": "scene-talk.reply-agree.fine-i-disagree-with-you-on-a-lot-but-you-ve-been-straight-with-and-i-ll-say-so",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Fine, {first}. I disagree with you on a lot, but you've been straight with {place}, and I'll say so.",
+      "text": "Fine. I disagree with you on a lot, but you've been straight with {place}, and I'll say so.",
       "uses": [
         {
           "subject": "scene",
@@ -92571,10 +92571,10 @@
       "bearing": "guarded"
     },
     {
-      "key": "scene-talk.reply-agree.use-it-i-d-rather-be-a-surprise-on-your-list-than-a-footnote-on-someone-else-s",
+      "key": "scene-talk.reply-agree.use-it-i-d-rather-be-a-surprise-on-your-list-in-than-a-footnote-on-someone-else",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Use it, {first}. I'd rather be a surprise on your list than a footnote on someone else's.",
+      "text": "Use it. I'd rather be a surprise on your list in {place} than a footnote on someone else's.",
       "uses": [
         {
           "subject": "scene",
@@ -92600,10 +92600,10 @@
       "bearing": "guarded"
     },
     {
-      "key": "scene-talk.reply-agree.make-it-count-i-don-t-give-this-to-people-i-agree-with-so-it-s-worth-more",
+      "key": "scene-talk.reply-agree.make-it-count-i-don-t-give-this-to-people-i-agree-with-so-it-s-worth-more-in",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Make it count, {first}. I don't give this to people I agree with, so it's worth more.",
+      "text": "Make it count. I don't give this to people I agree with, so it's worth more in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -92629,10 +92629,10 @@
       "bearing": "braced"
     },
     {
-      "key": "scene-talk.reply-agree.i-ll-put-my-name-down-just-don-t-expect-me-to-say-it-twice",
+      "key": "scene-talk.reply-agree.i-ll-put-my-name-down-just-don-t-expect-me-to-say-it-twice-in",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'll put my name down, {first}. Just don't expect me to say it twice.",
+      "text": "I'll put my name down. Just don't expect me to say it twice in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -92661,7 +92661,7 @@
       "key": "scene-talk.reply-agree.yes-say-so-people-in-should-know-that-even-rivals-can-agree-on-someone-s-charact",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Yes, say so. People in {place} should know that even rivals can agree on someone's character, {first}.",
+      "text": "Yes, say so. People in {place} should know that even rivals can agree on someone's character.",
       "uses": [
         {
           "subject": "scene",
@@ -92687,10 +92687,10 @@
       "bearing": "guarded"
     },
     {
-      "key": "scene-talk.reply-agree.you-have-it-for-the-reason-you-d-least-expect-you-ve-never-lied-to-me",
+      "key": "scene-talk.reply-agree.you-have-it-for-the-reason-you-d-least-expect-you-ve-never-lied-to-me-and-should",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "You have it, {first}, for the reason you'd least expect: you've never lied to me.",
+      "text": "You have it, for the reason you'd least expect: you've never lied to me, and {place} should know that.",
       "uses": [
         {
           "subject": "scene",
@@ -92716,10 +92716,10 @@
       "bearing": "guarded"
     },
     {
-      "key": "scene-talk.reply-decline.i-m-staying-out-of-this-one-i-tell-every-candidate-who-asks-the-same-thing",
+      "key": "scene-talk.reply-decline.i-m-staying-out-of-this-one-i-tell-every-candidate-who-asks-in-the-same-thing",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'm staying out of this one, {first}. I tell every candidate who asks the same thing.",
+      "text": "I'm staying out of this one. I tell every candidate who asks in {place} the same thing.",
       "uses": [
         {
           "subject": "scene",
@@ -92745,10 +92745,10 @@
       "bearing": "guarded"
     },
     {
-      "key": "scene-talk.reply-decline.i-don-t-endorse-it-isn-t-about-you-i-like-to-vote-without-a-name-on-the-record",
+      "key": "scene-talk.reply-decline.i-don-t-endorse-it-isn-t-about-you-i-like-to-vote-in-without-a-name-on-the-recor",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I don't endorse, {first}. It isn't about you. I like to vote without a name on the record.",
+      "text": "I don't endorse. It isn't about you. I like to vote in {place} without a name on the record.",
       "uses": [
         {
           "subject": "scene",
@@ -92774,10 +92774,10 @@
       "bearing": "calm"
     },
     {
-      "key": "scene-talk.reply-decline.not-this-time-i-haven-t-heard-enough-from-you-yet-to-put-my-name-behind-it",
+      "key": "scene-talk.reply-decline.not-this-time-i-haven-t-heard-enough-from-you-yet-to-put-my-name-behind-it-in",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "Not this time, {first}. I haven't heard enough from you yet to put my name behind it.",
+      "text": "Not this time. I haven't heard enough from you yet to put my name behind it in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -92806,7 +92806,7 @@
       "key": "scene-talk.reply-decline.keep-me-out-of-it-i-d-rather-judge-you-without-my-name-in-the-way",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "Keep me out of it, {first}. I'd rather {place} judge you without my name in the way.",
+      "text": "Keep me out of it. I'd rather {place} judge you without my name in the way.",
       "uses": [
         {
           "subject": "scene",
@@ -92832,10 +92832,10 @@
       "bearing": "braced"
     },
     {
-      "key": "scene-talk.reply-decline.i-need-to-see-how-you-handle-the-race-first-ask-me-again-in-a-few-weeks",
+      "key": "scene-talk.reply-decline.i-need-to-see-how-you-handle-the-race-in-first-ask-me-again-in-a-few-weeks",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I need to see how you handle the race first, {first}. Ask me again in a few weeks.",
+      "text": "I need to see how you handle the race in {place} first. Ask me again in a few weeks.",
       "uses": [
         {
           "subject": "scene",
@@ -92861,10 +92861,10 @@
       "bearing": "calm"
     },
     {
-      "key": "scene-talk.reply-decline.i-ll-vote-for-who-i-think-is-best-and-leave-the-endorsing-to-people-who-do-it-fo",
+      "key": "scene-talk.reply-decline.i-ll-vote-for-who-i-think-is-best-in-and-leave-the-endorsing-to-people-who-do-it",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'll vote for who I think is best, {first}, and leave the endorsing to people who do it for a living.",
+      "text": "I'll vote for who I think is best in {place} and leave the endorsing to people who do it for a living.",
       "uses": [
         {
           "subject": "scene",
@@ -92893,7 +92893,7 @@
       "key": "scene-talk.reply-decline.i-can-t-and-it-s-hard-to-say-to-you-my-name-on-a-race-changes-how-people-in-see",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I can't, {first}, and it's hard to say to you. My name on a race changes how people in {place} see me.",
+      "text": "I can't, and it's hard to say to you. My name on a race changes how people in {place} see me.",
       "uses": [
         {
           "subject": "scene",
@@ -92919,10 +92919,10 @@
       "bearing": "warm"
     },
     {
-      "key": "scene-talk.reply-decline.not-yet-you-know-i-m-for-you-in-private-i-m-just-not-ready-to-say-it-in-public",
+      "key": "scene-talk.reply-decline.not-yet-you-know-i-m-for-you-in-private-i-m-just-not-ready-to-say-it-in-public-i",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "Not yet, {first}. You know I'm for you in private. I'm just not ready to say it in public.",
+      "text": "Not yet. You know I'm for you in private. I'm just not ready to say it in public in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -92951,7 +92951,7 @@
       "key": "scene-talk.reply-decline.sorry-a-friend-s-name-on-a-list-isn-t-worth-much-unless-i-mean-it-and-i-haven-t",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "Sorry, {first}. A friend's name on a list isn't worth much unless I mean it, and I haven't made up my mind.",
+      "text": "Sorry. A friend's name on a list isn't worth much unless I mean it, and I haven't made up my mind about {place}'s race.",
       "uses": [
         {
           "subject": "scene",
@@ -92977,10 +92977,10 @@
       "bearing": "warm"
     },
     {
-      "key": "scene-talk.reply-decline.ask-me-after-the-next-forum-i-want-to-hear-you-answer-the-hard-ones-before-i-sta",
+      "key": "scene-talk.reply-decline.ask-me-after-the-next-forum-in-i-want-to-hear-you-answer-the-hard-ones-before-i",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "Ask me after the next forum, {first}. I want to hear you answer the hard ones before I stand behind you.",
+      "text": "Ask me after the next forum in {place}. I want to hear you answer the hard ones before I stand behind you.",
       "uses": [
         {
           "subject": "scene",
@@ -93006,10 +93006,10 @@
       "bearing": "calm"
     },
     {
-      "key": "scene-talk.reply-decline.you-know-how-i-feel-about-you-i-don-t-put-my-name-on-any-race-and-i-m-not-starti",
+      "key": "scene-talk.reply-decline.you-know-how-i-feel-about-you-i-don-t-put-my-name-on-any-race-in-and-i-m-not-sta",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "You know how I feel about you, {first}. I don't put my name on any race, and I'm not starting now.",
+      "text": "You know how I feel about you. I don't put my name on any race in {place}, and I'm not starting now.",
       "uses": [
         {
           "subject": "scene",
@@ -93035,10 +93035,10 @@
       "bearing": "warm"
     },
     {
-      "key": "scene-talk.reply-decline.give-me-until-i-ve-seen-the-other-candidate-i-d-hate-to-say-yes-and-then-wish-i",
+      "key": "scene-talk.reply-decline.give-me-until-i-ve-seen-the-other-candidate-in-i-d-hate-to-say-yes-and-then-wish",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "Give me until I've seen the other candidate, {first}. I'd hate to say yes and then wish I'd waited.",
+      "text": "Give me until I've seen the other candidate in {place}. I'd hate to say yes and then wish I'd waited.",
       "uses": [
         {
           "subject": "scene",
@@ -93067,7 +93067,7 @@
       "key": "scene-talk.reply-decline.no-i-m-not-going-to-hand-you-my-name-to-use-in",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "No, {first}. I'm not going to hand you my name to use in {place}.",
+      "text": "No. I'm not going to hand you my name to use in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -93093,10 +93093,10 @@
       "bearing": "braced"
     },
     {
-      "key": "scene-talk.reply-decline.not-a-chance-you-d-put-it-on-a-flyer-and-i-d-have-to-explain-it-for-a-year",
+      "key": "scene-talk.reply-decline.not-a-chance-you-d-put-it-on-a-flyer-in-and-i-d-have-to-explain-it-for-a-year",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "Not a chance, {first}. You'd put it on a flyer and I'd have to explain it for a year.",
+      "text": "Not a chance. You'd put it on a flyer in {place} and I'd have to explain it for a year.",
       "uses": [
         {
           "subject": "scene",
@@ -93122,10 +93122,10 @@
       "bearing": "braced"
     },
     {
-      "key": "scene-talk.reply-decline.ask-someone-who-agrees-with-you-my-name-wouldn-t-fit-on-your-side-of-the-paper",
+      "key": "scene-talk.reply-decline.ask-someone-who-agrees-with-you-my-name-wouldn-t-fit-on-your-side-of-the-paper-i",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "Ask someone who agrees with you, {first}. My name wouldn't fit on your side of the paper.",
+      "text": "Ask someone who agrees with you. My name wouldn't fit on your side of the paper in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -93151,10 +93151,10 @@
       "bearing": "guarded"
     },
     {
-      "key": "scene-talk.reply-decline.no-we-re-on-opposite-sides-of-this-race-and-i-d-like-it-to-stay-clear",
+      "key": "scene-talk.reply-decline.no-we-re-on-opposite-sides-of-this-race-in-and-i-d-like-it-to-stay-clear",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "No. We're on opposite sides of this race, {first}, and I'd like it to stay clear.",
+      "text": "No. We're on opposite sides of this race in {place}, and I'd like it to stay clear.",
       "uses": [
         {
           "subject": "scene",
@@ -93183,7 +93183,7 @@
       "key": "scene-talk.reply-decline.i-won-t-and-i-won-t-pretend-otherwise-i-want-to-know-where-i-stand",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I won't, {first}, and I won't pretend otherwise. I want {place} to know where I stand.",
+      "text": "I won't, and I won't pretend otherwise. I want {place} to know where I stand.",
       "uses": [
         {
           "subject": "scene",
@@ -93209,10 +93209,10 @@
       "bearing": "firm"
     },
     {
-      "key": "scene-talk.reply-decline.don-t-take-this-personally-but-i-won-t-help-you-win-something-i-m-hoping-you-los",
+      "key": "scene-talk.reply-decline.don-t-take-this-personally-but-i-won-t-help-you-win-something-in-that-i-m-hoping",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "Don't take this personally, {first}, but I won't help you win something I'm hoping you lose.",
+      "text": "Don't take this personally, but I won't help you win something in {place} that I'm hoping you lose.",
       "uses": [
         {
           "subject": "scene",
