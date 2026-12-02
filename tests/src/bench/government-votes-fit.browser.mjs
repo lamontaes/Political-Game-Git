@@ -1,7 +1,7 @@
 /* global process, console, document, URL */
 // Politics → Government never cuts a line at the panel's foot (MENU-LOOK, "Menus never scroll as
 // a page"): a body with many recent votes beside what is coming up shows the votes that fit,
-// whole, and the rest scroll inside their own box, so the last line under them is never cut at
+// whole, and the rest are not drawn (no scrolling box, no arrows), so the last line under them is never cut at
 // the panel's foot. BENCH_SEEDS (comma list) replays worlds; the default draws one place.
 // Run against a fresh bench: node tests/src/bench/government-votes-fit.browser.mjs
 import assert from "node:assert/strict";

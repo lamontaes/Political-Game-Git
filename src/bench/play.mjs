@@ -4769,22 +4769,25 @@ const sheets = {
         })),
         labels.nothingComing,
       );
-    // A body's recent votes beside what is coming up: the rows that fit the panel, whole, and the
-    // rest a scroll inside the box (the panel itself never scrolls).
-    const fitVotes = (allowance, list) =>
-      allowance
-        ? pager({
-            items: [...list.children],
-            render: (node) => node,
-            rows: allowance,
-            columns: 1,
-            rowHeight: 1,
-            gap: 0,
-            growRows: true,
-            wholeRows: true,
-            className: "vote-rows votes-pager",
-          })
-        : list;
+    // A body's recent votes beside what is coming up: the newest rows that fit the room left, whole.
+    // The rest are not drawn: no scrolling box and no arrows (owner, Nov 8 and Dec 1).
+    const fitVotes = (allowance, list) => {
+      if (!allowance) return list;
+      const trim = (tries = 0) => {
+        // A list built before its screen is on the page waits for its place.
+        if (!list.isConnected) {
+          if (tries < 60) requestAnimationFrame(() => trim(tries + 1));
+          return;
+        }
+        while (
+          list.children.length > 1 &&
+          list.getBoundingClientRect().height > allowance
+        )
+          list.lastElementChild.remove();
+      };
+      requestAnimationFrame(() => trim());
+      return list;
+    };
     const voteList = (votes, allowance = 0) =>
       votes.length
         ? [
