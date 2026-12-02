@@ -74,17 +74,32 @@ it("the player's own win names the count and the other side, and the winners of 
         const family = core.people.get(pid as EntityId)!.familyName;
         const said = `${where}: ${mine.recordId} told as ${family}'s: ${text}`;
         expect(text, said).toContain(family);
-        // No sentence that names this winner says they lost. A story may
-        // say another candidate "came in third", so each sentence is read on
-        // its own (Wellesley, Massachusetts: "Sampson came in third").
+        // No sentence tells this winner's race as a loss. A story may say
+        // another candidate "came in third" or "lost the race to" the winner,
+        // so each sentence is read on its own: it passes only when a candidate
+        // the count did not seat is named before the winner is (Wellesley,
+        // Massachusetts: "Sampson came in third"). A sentence naming nobody
+        // fails too.
+        const losers = Object.keys(totals)
+          .filter((other) => !seated.includes(other))
+          .map((other) => core.people.get(other as EntityId)?.familyName)
+          .filter((name): name is string => Boolean(name));
         const toldAsLoss = text
           .split(/(?<=[.!?])\s+|\s\|\s/)
-          .filter((sentence) => sentence.includes(family))
           .filter((sentence) =>
             /came up short|lost the race|came in (?:second|third)/i.test(
               sentence,
             ),
-          );
+          )
+          .filter((sentence) => {
+            const at = (name: string) => sentence.indexOf(name);
+            const first = losers
+              .map(at)
+              .filter((i) => i >= 0)
+              .sort((x, y) => x - y)[0];
+            const mineAt = at(family);
+            return first === undefined || (mineAt >= 0 && mineAt < first);
+          });
         expect(toldAsLoss, `${said} (a winner never came up short)`).toEqual(
           [],
         );
