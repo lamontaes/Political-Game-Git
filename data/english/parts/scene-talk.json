@@ -101642,6 +101642,1798 @@
         "a-winner-waits-by-the-phone-for-a-concession",
         "concession-night-situation"
       ]
+    },
+    {
+      "key": "scene-talk.continue-condition.one-thing-i-d-like-to-hear-where-you-land-on-from-you-before-the-vote-not-from-t",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "One thing: I'd like to hear where you land on {bill} from you, before the vote, not from the newspaper.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "after": "agree",
+          "beat": "condition",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "earnest"
+    },
+    {
+      "key": "scene-talk.reply-agree.you-ll-hear-it-from-me-first-i-ll-call-before-the-vote-on",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You'll hear it from me first. I'll call before the vote on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.continue-condition.one-thing-i-d-like-to-hear-where-you-land-on-from-you-before-the-vote-not-from-t",
+          "beat": "condition",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-thank.then-we-understand-each-other-on-thank-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then we understand each other on {bill}. Thank you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-agree.you-ll-hear-it-from-me-first-i-ll-call-before-the-vote-on",
+          "beat": "condition",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-call-if-you-ll-tell-me-what-the-people-affected-by-are-saying",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll call if you'll tell me what the people affected by {bill} are saying.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "after": "scene-talk.continue-condition.one-thing-i-d-like-to-hear-where-you-land-on-from-you-before-the-vote-not-from-t",
+          "beat": "condition",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-accept.deal-i-ll-tell-you-everything-i-hear-about",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Deal. I'll tell you everything I hear about {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-bargain.i-ll-call-if-you-ll-tell-me-what-the-people-affected-by-are-saying",
+          "beat": "condition",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.continue-worry.i-ll-be-honest-i-worry-will-die-in-committee-before-anyone-looks-at-it",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I worry {bill} will die in committee before anyone looks at it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "after": "agree",
+          "beat": "worry",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "earnest"
+    },
+    {
+      "key": "scene-talk.reply-comfort.it-won-t-die-quietly-i-ll-ask-the-chair-about-this-week",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "It won't die quietly. I'll ask the chair about {bill} this week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "after": "scene-talk.continue-worry.i-ll-be-honest-i-worry-will-die-in-committee-before-anyone-looks-at-it",
+          "beat": "worry",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-all-i-can-ask-on-thank-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's all I can ask on {bill}. Thank you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-comfort.it-won-t-die-quietly-i-ll-ask-the-chair-about-this-week",
+          "beat": "worry",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-keep-an-eye-on-through-every-committee",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll keep an eye on {bill} through every committee.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "after": "scene-talk.continue-worry.i-ll-be-honest-i-worry-will-die-in-committee-before-anyone-looks-at-it",
+          "beat": "worry",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.then-i-ll-stop-worrying-about-thank-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then I'll stop worrying about {bill}. Thank you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-promise.i-ll-keep-an-eye-on-through-every-committee",
+          "beat": "worry",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ve-seen-bills-like-stall-before-i-know-how-to-push",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Bills like {bill} can stall. I know how to push.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "after": "scene-talk.continue-worry.i-ll-be-honest-i-worry-will-die-in-committee-before-anyone-looks-at-it",
+          "beat": "worry",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-comfort.then-is-in-better-hands-than-i-feared",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then {bill} is in better hands than I feared.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "after": "scene-talk.reply-tell.i-ve-seen-bills-like-stall-before-i-know-how-to-push",
+          "beat": "worry",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.continue-suggest.would-you-meet-a-few-people-who-d-be-affected-by-it-helps-to-hear-from-them-dire",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Would you meet a few people who'd be affected by {bill}? It helps to hear from them directly.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "after": "agree",
+          "beat": "suggest",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.reply-agree.set-it-up-i-ll-meet-them-about-next-week",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Set it up. I'll meet them about {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.continue-suggest.would-you-meet-a-few-people-who-d-be-affected-by-it-helps-to-hear-from-them-dire",
+          "beat": "suggest",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-they-ll-tell-you-what-means-to-them",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Much appreciated. They'll tell you what {bill} means to them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-agree.set-it-up-i-ll-meet-them-about-next-week",
+          "beat": "suggest",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-promise-a-meeting-before-the-vote-on-but-send-me-their-letters",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise a meeting before the vote on {bill}, but send me their letters.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.continue-suggest.would-you-meet-a-few-people-who-d-be-affected-by-it-helps-to-hear-from-them-dire",
+          "beat": "suggest",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-fair-i-ll-send-the-letters-about-to-your-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair. I'll send the letters about {bill} to your office.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-decline.i-can-t-promise-a-meeting-before-the-vote-on-but-send-me-their-letters",
+          "beat": "suggest",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.continue-story.i-came-to-this-after-i-watched-what-happened-when-nobody-looked-at-a-problem-lik",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "Problems like the one behind {bill} get worse when nobody looks at them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "after": "agree",
+          "beat": "story",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "wistful"
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ve-watched-that-happen-too-it-s-why-i-take-calls-on",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "That happens. It's why I take calls on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "after": "scene-talk.continue-story.i-came-to-this-after-i-watched-what-happened-when-nobody-looked-at-a-problem-lik",
+          "beat": "story",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-comfort.then-you-understand-why-matters-to-me",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then you understand why {bill} matters to me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "after": "scene-talk.reply-tell.i-ve-watched-that-happen-too-it-s-why-i-take-calls-on",
+          "beat": "story",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-ll-remember-it-when-comes-up",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Good to know. I'll remember it when {bill} comes up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "after": "scene-talk.continue-story.i-came-to-this-after-i-watched-what-happened-when-nobody-looked-at-a-problem-lik",
+          "beat": "story",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-promise.that-s-all-i-want-i-ll-be-watching-with-you",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "That's all I want. I'll be watching {bill} with you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-that-i-ll-remember-it-when-comes-up",
+          "beat": "story",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.continue-condition.good-one-thing-i-d-like-to-hear-where-you-land-on-from-you-before-the-vote-not-f",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Good. One thing: I'd like to hear where you land on {bill} from you, before the vote, not from the newspaper.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "after": "offer",
+          "beat": "condition",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "earnest"
+    },
+    {
+      "key": "scene-talk.reply-agree.you-ll-hear-it-from-me-i-ll-call-you-before-the-vote-on",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You'll hear it from me. I'll call you before the vote on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.continue-condition.good-one-thing-i-d-like-to-hear-where-you-land-on-from-you-before-the-vote-not-f",
+          "beat": "condition",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-thank.good-we-understand-each-other-on",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. We understand each other on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-agree.you-ll-hear-it-from-me-i-ll-call-you-before-the-vote-on",
+          "beat": "condition",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-make-that-call-if-you-ll-tell-me-what-people-affected-by-are-saying",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll make that call if you'll tell me what people affected by {bill} are saying.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "after": "scene-talk.continue-condition.good-one-thing-i-d-like-to-hear-where-you-land-on-from-you-before-the-vote-not-f",
+          "beat": "condition",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-accept.agreed-i-ll-pass-along-everything-i-hear-on",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Agreed. I'll pass along everything I hear on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-bargain.i-ll-make-that-call-if-you-ll-tell-me-what-people-affected-by-are-saying",
+          "beat": "condition",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.continue-worry.good-i-ll-be-honest-i-worry-will-die-in-committee-before-anyone-looks-at-it",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "Okay. I worry {bill} will die in committee before anyone looks at it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "after": "offer",
+          "beat": "worry",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "earnest"
+    },
+    {
+      "key": "scene-talk.reply-comfort.it-won-t-die-without-a-fight-i-ll-ask-the-chair-about-this-week",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "It won't die without a fight. I'll ask the chair about {bill} this week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "after": "scene-talk.continue-worry.good-i-ll-be-honest-i-worry-will-die-in-committee-before-anyone-looks-at-it",
+          "beat": "worry",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-all-i-could-ask-on-i-appreciate-it",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's all I could ask on {bill}. I appreciate it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-comfort.it-won-t-die-without-a-fight-i-ll-ask-the-chair-about-this-week",
+          "beat": "worry",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-follow-through-every-committee-and-i-ll-tell-you-where-it-stands",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll follow {bill} through every committee, and I'll tell you where it stands.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "after": "scene-talk.continue-worry.good-i-ll-be-honest-i-worry-will-die-in-committee-before-anyone-looks-at-it",
+          "beat": "worry",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.then-i-can-stop-worrying-about-thanks",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then I can stop worrying about {bill}. Thanks.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-promise.i-ll-follow-through-every-committee-and-i-ll-tell-you-where-it-stands",
+          "beat": "worry",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ve-watched-bills-like-stall-and-i-know-who-to-call",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Bills like {bill} can stall, and I know who to call.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "after": "scene-talk.continue-worry.good-i-ll-be-honest-i-worry-will-die-in-committee-before-anyone-looks-at-it",
+          "beat": "worry",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-comfort.so-is-in-better-hands-than-i-feared",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "So {bill} is in better hands than I feared.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "after": "scene-talk.reply-tell.i-ve-watched-bills-like-stall-and-i-know-who-to-call",
+          "beat": "worry",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.continue-suggest.good-would-you-meet-a-few-people-who-d-be-affected-by-it-helps-to-hear-from-them",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Fine. Would you meet a few people who'd be affected by {bill}? It helps to hear from them directly.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "after": "offer",
+          "beat": "suggest",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.reply-agree.set-it-up-for-next-week-i-ll-hear-them-out-on",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Set it up. I'll hear them out on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.continue-suggest.good-would-you-meet-a-few-people-who-d-be-affected-by-it-helps-to-hear-from-them",
+          "beat": "suggest",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-thank.thanks-they-ll-tell-you-what-means-to-them",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thanks. They'll tell you what {bill} means to them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-agree.set-it-up-for-next-week-i-ll-hear-them-out-on",
+          "beat": "suggest",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-promise-a-meeting-on-but-their-letters-will-reach-me",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise a meeting on {bill}, but their letters will reach me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.continue-suggest.good-would-you-meet-a-few-people-who-d-be-affected-by-it-helps-to-hear-from-them",
+          "beat": "suggest",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.follow-accept.fair-enough-i-ll-send-letters-on-to-your-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair enough. I'll send letters on {bill} to your office.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-decline.i-can-t-promise-a-meeting-on-but-their-letters-will-reach-me",
+          "beat": "suggest",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.continue-story.good-i-came-to-this-after-i-watched-what-happened-when-nobody-looked-at-a-proble",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "Right. I came to this after I watched what happened when nobody looked at a problem like the one behind {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "after": "offer",
+          "beat": "story",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "wistful"
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ve-watched-that-happen-as-well-it-s-why-i-answer-calls-about",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "That happens a lot. It's why I answer calls about {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "after": "scene-talk.continue-story.good-i-came-to-this-after-i-watched-what-happened-when-nobody-looked-at-a-proble",
+          "beat": "story",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-comfort.so-you-understand-why-matters-to-me",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "So you understand why {bill} matters to me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "after": "scene-talk.reply-tell.i-ve-watched-that-happen-as-well-it-s-why-i-answer-calls-about",
+          "beat": "story",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-keep-it-in-mind-when-comes-up",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I appreciate you telling me. I'll keep it in mind when {bill} comes up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "after": "scene-talk.continue-story.good-i-came-to-this-after-i-watched-what-happened-when-nobody-looked-at-a-proble",
+          "beat": "story",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-promise.that-s-all-i-ask-i-ll-watch-with-you",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "That's all I ask. I'll watch {bill} with you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-keep-it-in-mind-when-comes-up",
+          "beat": "story",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.continue-reason.may-i-say-why-this-matters-to-me-i-m-asking-you-to-hear-what-does-to-people-like",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "May I say why this matters to me? I'm asking you to hear what {bill} does to people like me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "after": "decline",
+          "beat": "reason",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "earnest"
+    },
+    {
+      "key": "scene-talk.reply-accept.thanks-for-telling-me-why-i-ll-still-decide-on-what-i-learn",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "Thanks for telling me why. I'll still decide {bill} on what I learn.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "after": "scene-talk.continue-reason.may-i-say-why-this-matters-to-me-i-m-asking-you-to-hear-what-does-to-people-like",
+          "beat": "reason",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-promise.then-keep-learning-i-ll-bring-you-what-i-know-about",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Then keep learning. I'll bring you what I know about {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "after": "scene-talk.reply-accept.thanks-for-telling-me-why-i-ll-still-decide-on-what-i-learn",
+          "beat": "reason",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.continue-counter.then-would-you-let-me-send-you-what-i-know-about-just-read-it",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "Then would you let me send you what I know about {bill}? Just read it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "after": "decline",
+          "beat": "counter",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.reply-agree.send-it-i-ll-read-what-you-have-on",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Send it. I'll read what you have on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.continue-counter.then-would-you-let-me-send-you-what-i-know-about-just-read-it",
+          "beat": "counter",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-i-ll-keep-it-short-on",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That helps. I'll keep it short on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-agree.send-it-i-ll-read-what-you-have-on",
+          "beat": "counter",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-read-it-if-you-keep-it-to-two-pages-on",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll read it if you keep it to two pages on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "after": "scene-talk.continue-counter.then-would-you-let-me-send-you-what-i-know-about-just-read-it",
+          "beat": "counter",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-accept.two-pages-i-can-do-that-on",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Two pages. I can do that on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-bargain.i-ll-read-it-if-you-keep-it-to-two-pages-on",
+          "beat": "counter",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-decline.no-i-don-t-take-material-on-before-i-ve-heard-from-everyone",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "No. I don't take material on {bill} before I've heard from everyone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.continue-counter.then-would-you-let-me-send-you-what-i-know-about-just-read-it",
+          "beat": "counter",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.follow-accept.understood-i-won-t-send-anything-on",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Understood. I won't send anything on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-decline.no-i-don-t-take-material-on-before-i-ve-heard-from-everyone",
+          "beat": "counter",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.continue-suggest.then-who-should-i-talk-to-about-you-or-your-staff",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Then who should I talk to about {bill}? You, or your staff?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.reply-agree.start-with-my-staff-on-they-ll-tell-you-where-it-stands",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Start with my staff on {bill}. They'll tell you where it stands.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.continue-suggest.then-who-should-i-talk-to-about-you-or-your-staff",
+          "beat": "suggest",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-i-ll-call-them-about-today",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I appreciate it. I'll call them about {bill} today.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "scene-talk.reply-agree.start-with-my-staff-on-they-ll-tell-you-where-it-stands",
+          "beat": "suggest",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-m-not-the-one-to-say-the-committee-s-schedule-on-is-public",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'm not the one to say. The committee's schedule on {bill} is public.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.continue-suggest.then-who-should-i-talk-to-about-you-or-your-staff",
+          "beat": "suggest",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.follow-accept.fair-enough-i-ll-read-the-schedule-on",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair enough. I'll read the schedule on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-decline.i-m-not-the-one-to-say-the-committee-s-schedule-on-is-public",
+          "beat": "suggest",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.continue-story.i-wrote-a-check-to-a-candidate-once-and-never-heard-a-word-about-the-bill-i-care",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "Donors often give and never hear a word back about a bill like {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "after": "decline",
+          "beat": "story",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "wistful"
+    },
+    {
+      "key": "scene-talk.reply-tell.that-shouldn-t-happen-i-m-glad-you-re-telling-me-about-now",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "That shouldn't happen. I'm glad you're telling me about {bill} now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "after": "scene-talk.continue-story.i-wrote-a-check-to-a-candidate-once-and-never-heard-a-word-about-the-bill-i-care",
+          "beat": "story",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-comfort.thank-you-for-saying-so-it-matters-to-me-on",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Thank you for saying so. It matters to me on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "after": "scene-talk.reply-tell.that-shouldn-t-happen-i-m-glad-you-re-telling-me-about-now",
+          "beat": "story",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-keep-the-line-open-on",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thanks for telling me. I'll stay in touch on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "after": "scene-talk.continue-story.i-wrote-a-check-to-a-candidate-once-and-never-heard-a-word-about-the-bill-i-care",
+          "beat": "story",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-promise.that-s-all-i-ask-i-ll-call-again-on",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "That's enough for me. I'll call again on {bill}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-keep-the-line-open-on",
+          "beat": "story",
+          "requiresFacts": ["donor-bill"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
+      "elements": ["every-candidate-is-asked-the-same-questions"],
+      "bearing": "hopeful"
     }
   ]
 }
