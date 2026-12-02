@@ -213,6 +213,7 @@
 /tests/src/core2/contest-positions.test.ts @lamontaes
 /tests/src/core2/council-method.test.ts @lamontaes
 /tests/src/core2/county-race-county-votes.test.ts @lamontaes
+/tests/src/core2/century-county-electorate.test.ts @lamontaes
 /tests/src/core2/county-seat-residency.test.ts @lamontaes
 /tests/src/core2/debate-questions-local-first.test.ts @lamontaes
 /tests/src/core2/donor-meeting.test.ts @lamontaes
