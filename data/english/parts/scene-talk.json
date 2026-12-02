@@ -93179,10 +93179,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-filing-deadline.filing-for-office-closes-on-deadline-and-today-isn-t-inside-the-window-i-can-t-t",
+      "key": "scene-talk.state-rule-filing-deadline.filing-for-seat-closes-on-deadline-and-today-isn-t-inside-the-window-i-can-t-tak",
       "move": "state-rule-filing-deadline",
       "kind": "spoken",
-      "text": "Filing for {office} closes on {deadline}, and today isn't inside the window. I can't take your papers.",
+      "text": "Filing for {seat} closes on {deadline}, and today isn't inside the window. I can't take your papers.",
       "uses": [
         {
           "subject": "scene",
@@ -93191,7 +93191,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "deadline"]
+          "requiresFacts": ["seat", "deadline"]
         }
       ],
       "origin": "authored",
@@ -93202,10 +93202,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-filing-deadline.i-wish-i-could-but-the-window-for-office-runs-to-deadline-and-today-is-outside-i",
+      "key": "scene-talk.state-rule-filing-deadline.i-wish-i-could-but-the-window-for-seat-runs-to-deadline-and-today-is-outside-it",
       "move": "state-rule-filing-deadline",
       "kind": "spoken",
-      "text": "I wish I could, but the window for {office} runs to {deadline}, and today is outside it.",
+      "text": "I wish I could, but the window for {seat} runs to {deadline}, and today is outside it.",
       "uses": [
         {
           "subject": "scene",
@@ -93214,7 +93214,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "deadline"]
+          "requiresFacts": ["seat", "deadline"]
         }
       ],
       "origin": "authored",
@@ -93225,10 +93225,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-filing-deadline.the-dates-for-office-are-set-papers-up-to-deadline-today-isn-t-one-of-them-so-i",
+      "key": "scene-talk.state-rule-filing-deadline.the-dates-for-seat-are-set-papers-up-to-deadline-today-isn-t-one-of-them-so-i-ca",
       "move": "state-rule-filing-deadline",
       "kind": "spoken",
-      "text": "The dates for {office} are set: papers up to {deadline}. Today isn't one of them, so I can't file you.",
+      "text": "The dates for {seat} are set: papers up to {deadline}. Today isn't one of them, so I can't file you.",
       "uses": [
         {
           "subject": "scene",
@@ -93237,7 +93237,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "deadline"]
+          "requiresFacts": ["seat", "deadline"]
         }
       ],
       "origin": "authored",
@@ -93248,10 +93248,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-already-filed.you-re-already-on-the-list-for-office-i-take-one-filing-per-person-for-a-race",
+      "key": "scene-talk.state-rule-already-filed.you-re-already-on-the-list-for-seat-i-take-one-filing-per-person-for-a-race",
       "move": "state-rule-already-filed",
       "kind": "spoken",
-      "text": "You're already on the list for {office}. I take one filing per person for a race.",
+      "text": "You're already on the list for {seat}. I take one filing per person for a race.",
       "uses": [
         {
           "subject": "scene",
@@ -93260,7 +93260,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -93271,10 +93271,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-already-filed.your-name-is-in-for-office-it-only-goes-in-once-so-there-s-nothing-for-me-to-tak",
+      "key": "scene-talk.state-rule-already-filed.your-name-is-in-for-seat-it-only-goes-in-once-so-there-s-nothing-for-me-to-take",
       "move": "state-rule-already-filed",
       "kind": "spoken",
-      "text": "Your name is in for {office}. It only goes in once, so there's nothing for me to take.",
+      "text": "Your name is in for {seat}. It only goes in once, so there's nothing for me to take.",
       "uses": [
         {
           "subject": "scene",
@@ -93283,7 +93283,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -93294,10 +93294,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-already-filed.good-news-actually-you-already-filed-for-office-you-don-t-need-to-do-it-twice",
+      "key": "scene-talk.state-rule-already-filed.good-news-actually-you-already-filed-for-seat-you-don-t-need-to-do-it-twice",
       "move": "state-rule-already-filed",
       "kind": "spoken",
-      "text": "Good news, actually: you already filed for {office}. You don't need to do it twice.",
+      "text": "Good news, actually: you already filed for {seat}. You don't need to do it twice.",
       "uses": [
         {
           "subject": "scene",
@@ -93306,7 +93306,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -93317,10 +93317,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-minimum-age.office-needs-you-to-be-at-least-required-you-re-actual-so-i-can-t-take-it",
+      "key": "scene-talk.state-rule-minimum-age.seat-needs-you-to-be-at-least-required-you-re-actual-so-i-can-t-take-it",
       "move": "state-rule-minimum-age",
       "kind": "spoken",
-      "text": "{office} needs you to be at least {required}. You're {actual}, so I can't take it.",
+      "text": "{seat} needs you to be at least {required}. You're {actual}, so I can't take it.",
       "uses": [
         {
           "subject": "scene",
@@ -93329,7 +93329,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "required", "actual"]
+          "requiresFacts": ["seat", "required", "actual"]
         }
       ],
       "origin": "authored",
@@ -93340,10 +93340,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-minimum-age.the-age-for-office-is-required-and-up-and-my-records-have-you-at-actual",
+      "key": "scene-talk.state-rule-minimum-age.the-age-for-seat-is-required-and-up-and-my-records-have-you-at-actual",
       "move": "state-rule-minimum-age",
       "kind": "spoken",
-      "text": "The age for {office} is {required} and up, and my records have you at {actual}.",
+      "text": "The age for {seat} is {required} and up, and my records have you at {actual}.",
       "uses": [
         {
           "subject": "scene",
@@ -93352,7 +93352,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "required", "actual"]
+          "requiresFacts": ["seat", "required", "actual"]
         }
       ],
       "origin": "authored",
@@ -93363,10 +93363,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-minimum-age.you-have-to-be-required-to-file-for-office-you-re-actual-that-s-all-it-comes-dow",
+      "key": "scene-talk.state-rule-minimum-age.you-have-to-be-required-to-file-for-seat-you-re-actual-that-s-all-it-comes-down",
       "move": "state-rule-minimum-age",
       "kind": "spoken",
-      "text": "You have to be {required} to file for {office}. You're {actual}. That's all it comes down to.",
+      "text": "You have to be {required} to file for {seat}. You're {actual}. That's all it comes down to.",
       "uses": [
         {
           "subject": "scene",
@@ -93375,7 +93375,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "required", "actual"]
+          "requiresFacts": ["seat", "required", "actual"]
         }
       ],
       "origin": "authored",
@@ -93386,10 +93386,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-minimum-age.i-m-sorry-office-takes-someone-who-s-required-and-you-re-actual-i-can-t-change-t",
+      "key": "scene-talk.state-rule-minimum-age.i-m-sorry-seat-takes-someone-who-s-required-and-you-re-actual-i-can-t-change-tha",
       "move": "state-rule-minimum-age",
       "kind": "spoken",
-      "text": "I'm sorry. {office} takes someone who's {required}, and you're {actual}. I can't change that on this end.",
+      "text": "I'm sorry. {seat} takes someone who's {required}, and you're {actual}. I can't change that on this end.",
       "uses": [
         {
           "subject": "scene",
@@ -93398,7 +93398,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "required", "actual"]
+          "requiresFacts": ["seat", "required", "actual"]
         }
       ],
       "origin": "authored",
@@ -93409,10 +93409,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-residency.you-have-to-live-in-required-to-file-for-office-and-my-records-have-you-somewher",
+      "key": "scene-talk.state-rule-residency.you-have-to-live-in-required-to-file-for-seat-and-my-records-have-you-somewhere",
       "move": "state-rule-residency",
       "kind": "spoken",
-      "text": "You have to live in {required} to file for {office}, and my records have you somewhere else. I can't take it.",
+      "text": "You have to live in {required} to file for {seat}, and my records have you somewhere else. I can't take it.",
       "uses": [
         {
           "subject": "scene",
@@ -93421,7 +93421,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "required", "no-actual"]
+          "requiresFacts": ["seat", "required", "no-actual"]
         }
       ],
       "origin": "authored",
@@ -93432,10 +93432,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-residency.to-file-for-office-you-have-to-live-in-required-the-records-put-you-outside-it",
+      "key": "scene-talk.state-rule-residency.to-file-for-seat-you-have-to-live-in-required-the-records-put-you-outside-it",
       "move": "state-rule-residency",
       "kind": "spoken",
-      "text": "To file for {office}, you have to live in {required}. The records put you outside it.",
+      "text": "To file for {seat}, you have to live in {required}. The records put you outside it.",
       "uses": [
         {
           "subject": "scene",
@@ -93444,7 +93444,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "required", "no-actual"]
+          "requiresFacts": ["seat", "required", "no-actual"]
         }
       ],
       "origin": "authored",
@@ -93458,7 +93458,7 @@
       "key": "scene-talk.state-rule-residency.it-s-a-residency-rule-required-you-re-not-on-the-books-there-so-i-can-t-file-you",
       "move": "state-rule-residency",
       "kind": "spoken",
-      "text": "It's a residency rule: {required}. You're not on the books there, so I can't file you for {office}.",
+      "text": "It's a residency rule: {required}. You're not on the books there, so I can't file you for {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -93467,7 +93467,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "required", "no-actual"]
+          "requiresFacts": ["seat", "required", "no-actual"]
         }
       ],
       "origin": "authored",
@@ -93481,7 +93481,7 @@
       "key": "scene-talk.state-rule-district-residency.that-seat-is-for-district-required-and-you-live-in-district-actual-i-can-t-take",
       "move": "state-rule-district-residency",
       "kind": "spoken",
-      "text": "That seat is for district {required}, and you live in district {actual}. I can't take {office} from you.",
+      "text": "That seat is for district {required}, and you live in district {actual}. I can't take {seat} from you.",
       "uses": [
         {
           "subject": "scene",
@@ -93490,7 +93490,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "required", "actual"]
+          "requiresFacts": ["seat", "required", "actual"]
         }
       ],
       "origin": "authored",
@@ -93501,10 +93501,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-district-residency.office-is-for-district-required-the-address-i-have-for-you-is-in-district-actual",
+      "key": "scene-talk.state-rule-district-residency.seat-is-for-district-required-the-address-i-have-for-you-is-in-district-actual",
       "move": "state-rule-district-residency",
       "kind": "spoken",
-      "text": "{office} is for district {required}. The address I have for you is in district {actual}.",
+      "text": "{seat} is for district {required}. The address I have for you is in district {actual}.",
       "uses": [
         {
           "subject": "scene",
@@ -93513,7 +93513,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "required", "actual"]
+          "requiresFacts": ["seat", "required", "actual"]
         }
       ],
       "origin": "authored",
@@ -93524,10 +93524,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-party-member.to-file-for-office-under-that-label-you-d-have-to-be-a-required-and-that-isn-t-w",
+      "key": "scene-talk.state-rule-party-member.to-file-for-seat-under-that-label-you-d-have-to-be-a-required-and-that-isn-t-wha",
       "move": "state-rule-party-member",
       "kind": "spoken",
-      "text": "To file for {office} under that label, you'd have to be a {required}, and that isn't what I have for you.",
+      "text": "To file for {seat} under that label, you'd have to be a {required}, and that isn't what I have for you.",
       "uses": [
         {
           "subject": "scene",
@@ -93536,7 +93536,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "required"]
+          "requiresFacts": ["seat", "required"]
         }
       ],
       "origin": "authored",
@@ -93547,10 +93547,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-party-member.office-under-a-party-takes-a-required-i-can-t-take-it-until-the-party-s-records",
+      "key": "scene-talk.state-rule-party-member.seat-under-a-party-takes-a-required-i-can-t-take-it-until-the-party-s-records-sa",
       "move": "state-rule-party-member",
       "kind": "spoken",
-      "text": "{office} under a party takes a {required}. I can't take it until the party's records say you are.",
+      "text": "{seat} under a party takes a {required}. I can't take it until the party's records say you are.",
       "uses": [
         {
           "subject": "scene",
@@ -93559,7 +93559,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "required"]
+          "requiresFacts": ["seat", "required"]
         }
       ],
       "origin": "authored",
@@ -93573,7 +93573,7 @@
       "key": "scene-talk.state-rule-party-member.under-that-party-the-rule-is-that-you-have-to-be-a-required-i-don-t-have-you-as",
       "move": "state-rule-party-member",
       "kind": "spoken",
-      "text": "Under that party, the rule is that you have to be a {required}. I don't have you as one, so I can't take {office} yet.",
+      "text": "Under that party, the rule is that you have to be a {required}. I don't have you as one, so I can't take {seat} yet.",
       "uses": [
         {
           "subject": "scene",
@@ -93582,7 +93582,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "required"]
+          "requiresFacts": ["seat", "required"]
         }
       ],
       "origin": "authored",
@@ -93593,10 +93593,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-one-seat-per-body.you-already-sit-on-body-and-nobody-holds-two-seats-on-one-body-i-can-t-take-offi",
+      "key": "scene-talk.state-rule-one-seat-per-body.you-already-sit-on-body-and-nobody-holds-two-seats-on-one-body-i-can-t-take-seat",
       "move": "state-rule-one-seat-per-body",
       "kind": "spoken",
-      "text": "You already sit on {body}, and nobody holds two seats on one body. I can't take {office}.",
+      "text": "You already sit on {body}, and nobody holds two seats on one body. I can't take {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -93605,7 +93605,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "body"]
+          "requiresFacts": ["seat", "body"]
         }
       ],
       "origin": "authored",
@@ -93616,10 +93616,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-rule-one-seat-per-body.body-can-t-have-you-in-two-seats-and-you-re-in-one-now-that-rules-out-office",
+      "key": "scene-talk.state-rule-one-seat-per-body.body-can-t-have-you-in-two-seats-and-you-re-in-one-now-that-rules-out-seat",
       "move": "state-rule-one-seat-per-body",
       "kind": "spoken",
-      "text": "{body} can't have you in two seats, and you're in one now. That rules out {office}.",
+      "text": "{body} can't have you in two seats, and you're in one now. That rules out {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -93628,7 +93628,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "body"]
+          "requiresFacts": ["seat", "body"]
         }
       ],
       "origin": "authored",
@@ -93642,7 +93642,7 @@
       "key": "scene-talk.state-rule-one-seat-per-body.nobody-holds-two-seats-on-one-body-and-you-already-hold-one-i-can-t-take-your-pa",
       "move": "state-rule-one-seat-per-body",
       "kind": "spoken",
-      "text": "Nobody holds two seats on one body, and you already hold one. I can't take your papers for {office}.",
+      "text": "Nobody holds two seats on one body, and you already hold one. I can't take your papers for {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -93651,7 +93651,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -93665,7 +93665,7 @@
       "key": "scene-talk.state-rule-term-limit.you-ve-served-all-the-years-the-law-allows-in-this-office-i-can-t-take-a-filing",
       "move": "state-rule-term-limit",
       "kind": "spoken",
-      "text": "You've served all the years the law allows in this office. I can't take a filing for {office} from you.",
+      "text": "You've served all the years the law allows in this office. I can't take a filing for {seat} from you.",
       "uses": [
         {
           "subject": "scene",
@@ -93674,7 +93674,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -93688,7 +93688,7 @@
       "key": "scene-talk.state-rule-term-limit.there-s-a-term-limit-on-this-office-and-your-years-are-used-up-i-can-t-file-you",
       "move": "state-rule-term-limit",
       "kind": "spoken",
-      "text": "There's a term limit on this office, and your years are used up. I can't file you for {office}.",
+      "text": "There's a term limit on this office, and your years are used up. I can't file you for {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -93697,7 +93697,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -93708,10 +93708,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-accept-terms.i-understand-i-won-t-file-for-office-today",
+      "key": "scene-talk.state-accept-terms.i-understand-i-won-t-file-for-seat-today",
       "move": "state-accept-terms",
       "kind": "spoken",
-      "text": "I understand. I won't file for {office} today.",
+      "text": "I understand. I won't file for {seat} today.",
       "uses": [
         {
           "subject": "scene",
@@ -93720,7 +93720,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -93731,10 +93731,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-accept-terms.alright-thanks-for-telling-me-about-office",
+      "key": "scene-talk.state-accept-terms.alright-thanks-for-telling-me-about-seat",
       "move": "state-accept-terms",
       "kind": "spoken",
-      "text": "Alright. Thanks for telling me about {office}.",
+      "text": "Alright. Thanks for telling me about {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -93743,7 +93743,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -93754,10 +93754,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-accept-terms.i-see-i-ll-find-out-what-i-can-do-about-office",
+      "key": "scene-talk.state-accept-terms.i-see-i-ll-find-out-what-i-can-do-about-seat",
       "move": "state-accept-terms",
       "kind": "spoken",
-      "text": "I see. I'll find out what I can do about {office}.",
+      "text": "I see. I'll find out what I can do about {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -93766,7 +93766,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -93777,10 +93777,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-accept-terms.that-s-not-what-i-hoped-to-hear-about-office-but-i-understand",
+      "key": "scene-talk.state-accept-terms.that-s-not-what-i-hoped-to-hear-about-seat-but-i-understand",
       "move": "state-accept-terms",
       "kind": "spoken",
-      "text": "That's not what I hoped to hear about {office}, but I understand.",
+      "text": "That's not what I hoped to hear about {seat}, but I understand.",
       "uses": [
         {
           "subject": "scene",
@@ -93789,7 +93789,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -93822,10 +93822,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-accept-terms.i-didn-t-know-that-about-office-thank-you",
+      "key": "scene-talk.state-accept-terms.i-didn-t-know-that-about-seat-thank-you",
       "move": "state-accept-terms",
       "kind": "spoken",
-      "text": "I didn't know that about {office}. Thank you.",
+      "text": "I didn't know that about {seat}. Thank you.",
       "uses": [
         {
           "subject": "scene",
@@ -93834,7 +93834,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -93845,10 +93845,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.yes-file-me-for-office",
+      "key": "scene-talk.reply-agree.yes-file-me-for-seat",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Yes. File me for {office}.",
+      "text": "Yes. File me for {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -93857,7 +93857,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -93868,10 +93868,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.i-m-ready-take-my-papers-for-office",
+      "key": "scene-talk.reply-agree.i-m-ready-take-my-papers-for-seat",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'm ready. Take my papers for {office}.",
+      "text": "I'm ready. Take my papers for {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -93880,7 +93880,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -93891,10 +93891,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.i-ve-thought-it-over-and-i-m-filing-for-office",
+      "key": "scene-talk.reply-agree.i-ve-thought-it-over-and-i-m-filing-for-seat",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I've thought it over, and I'm filing for {office}.",
+      "text": "I've thought it over, and I'm filing for {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -93903,7 +93903,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -93914,10 +93914,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.let-s-do-it-i-d-rather-file-for-office-before-deadline-gets-close",
+      "key": "scene-talk.reply-agree.let-s-do-it-i-d-rather-file-for-seat-before-deadline-gets-close",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Let's do it. I'd rather file for {office} before {deadline} gets close.",
+      "text": "Let's do it. I'd rather file for {seat} before {deadline} gets close.",
       "uses": [
         {
           "subject": "scene",
@@ -93926,7 +93926,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "deadline"]
+          "requiresFacts": ["seat", "deadline"]
         }
       ],
       "origin": "authored",
@@ -93937,10 +93937,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.file-it-general-is-the-general-for-office-and-i-want-my-name-on-that-ballot",
+      "key": "scene-talk.reply-agree.file-it-general-is-the-general-for-seat-and-i-want-my-name-on-that-ballot",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "File it. {general} is the general for {office}, and I want my name on that ballot.",
+      "text": "File it. {general} is the general for {seat}, and I want my name on that ballot.",
       "uses": [
         {
           "subject": "scene",
@@ -93949,7 +93949,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "general"]
+          "requiresFacts": ["seat", "general"]
         }
       ],
       "origin": "authored",
@@ -93960,10 +93960,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.i-ll-file-for-office-term-years-is-a-long-time-and-i-know-what-i-m-taking-on",
+      "key": "scene-talk.reply-agree.i-ll-file-for-seat-term-years-is-a-long-time-and-i-know-what-i-m-taking-on",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'll file for {office}. {term} years is a long time, and I know what I'm taking on.",
+      "text": "I'll file for {seat}. {term} years is a long time, and I know what I'm taking on.",
       "uses": [
         {
           "subject": "scene",
@@ -93972,7 +93972,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "term"]
+          "requiresFacts": ["seat", "term"]
         }
       ],
       "origin": "authored",
@@ -93983,10 +93983,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.i-know-opponent-is-already-in-i-m-filing-for-office-anyway",
+      "key": "scene-talk.reply-agree.i-know-opponent-is-already-in-i-m-filing-for-seat-anyway",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I know {opponent} is already in. I'm filing for {office} anyway.",
+      "text": "I know {opponent} is already in. I'm filing for {seat} anyway.",
       "uses": [
         {
           "subject": "scene",
@@ -93995,7 +93995,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "opponent"]
+          "requiresFacts": ["seat", "opponent"]
         }
       ],
       "origin": "authored",
@@ -94006,10 +94006,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.nobody-s-in-for-office-yet-let-s-get-my-name-on-the-list-first",
+      "key": "scene-talk.reply-agree.nobody-s-in-for-seat-yet-let-s-get-my-name-on-the-list-first",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Nobody's in for {office} yet. Let's get my name on the list first.",
+      "text": "Nobody's in for {seat} yet. Let's get my name on the list first.",
       "uses": [
         {
           "subject": "scene",
@@ -94018,7 +94018,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "none-filed"]
+          "requiresFacts": ["seat", "none-filed"]
         }
       ],
       "origin": "authored",
@@ -94029,10 +94029,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.i-m-sure-go-ahead-and-take-my-papers-for-office",
+      "key": "scene-talk.reply-agree.i-m-sure-go-ahead-and-take-my-papers-for-seat",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'm sure. Go ahead and take my papers for {office}.",
+      "text": "I'm sure. Go ahead and take my papers for {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -94041,7 +94041,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94052,10 +94052,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.go-ahead-i-want-office-and-i-m-not-going-to-wait-for-someone-else-to-want-it",
+      "key": "scene-talk.reply-agree.go-ahead-i-want-seat-and-i-m-not-going-to-wait-for-someone-else-to-want-it",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Go ahead. I want {office}, and I'm not going to wait for someone else to want it.",
+      "text": "Go ahead. I want {seat}, and I'm not going to wait for someone else to want it.",
       "uses": [
         {
           "subject": "scene",
@@ -94064,7 +94064,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94075,10 +94075,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.filed-so-far-is-a-crowd-but-i-m-filing-for-office-anyway",
+      "key": "scene-talk.reply-agree.filed-so-far-is-a-crowd-but-i-m-filing-for-seat-anyway",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "{filed-so-far} is a crowd, but I'm filing for {office} anyway.",
+      "text": "{filed-so-far} is a crowd, but I'm filing for {seat} anyway.",
       "uses": [
         {
           "subject": "scene",
@@ -94087,7 +94087,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office", "filed-so-far"]
+          "requiresFacts": ["seat", "filed-so-far"]
         }
       ],
       "origin": "authored",
@@ -94098,10 +94098,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.alright-that-settles-it-file-me-for-office-before-deadline",
+      "key": "scene-talk.reply-agree.alright-that-settles-it-file-me-for-seat-before-deadline",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Alright, that settles it. File me for {office} before {deadline}.",
+      "text": "Alright, that settles it. File me for {seat} before {deadline}.",
       "uses": [
         {
           "subject": "scene",
@@ -94111,7 +94111,7 @@
           "purpose": "filing-clerk",
           "key": "routine",
           "after": "answer",
-          "requiresFacts": ["office", "deadline"]
+          "requiresFacts": ["seat", "deadline"]
         }
       ],
       "origin": "authored",
@@ -94122,10 +94122,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.that-s-what-i-needed-to-know-take-my-papers-for-office-and-general-is-the-date-i",
+      "key": "scene-talk.reply-agree.that-s-what-i-needed-to-know-take-my-papers-for-seat-and-general-is-the-date-i-l",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "That's what I needed to know. Take my papers for {office}, and {general} is the date I'll be working toward.",
+      "text": "That's what I needed to know. Take my papers for {seat}, and {general} is the date I'll be working toward.",
       "uses": [
         {
           "subject": "scene",
@@ -94135,7 +94135,7 @@
           "purpose": "filing-clerk",
           "key": "routine",
           "after": "answer",
-          "requiresFacts": ["office", "general"]
+          "requiresFacts": ["seat", "general"]
         }
       ],
       "origin": "authored",
@@ -94146,10 +94146,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.good-then-i-m-filing-for-office-now-and-term-years-is-a-fair-price",
+      "key": "scene-talk.reply-agree.good-then-i-m-filing-for-seat-now-and-term-years-is-a-fair-price",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Good. Then I'm filing for {office} now, and {term} years is a fair price.",
+      "text": "Good. Then I'm filing for {seat} now, and {term} years is a fair price.",
       "uses": [
         {
           "subject": "scene",
@@ -94159,7 +94159,7 @@
           "purpose": "filing-clerk",
           "key": "routine",
           "after": "answer",
-          "requiresFacts": ["office", "term"]
+          "requiresFacts": ["seat", "term"]
         }
       ],
       "origin": "authored",
@@ -94170,10 +94170,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.fair-enough-let-s-get-office-filed-before-deadline-gets-any-closer",
+      "key": "scene-talk.reply-agree.fair-enough-let-s-get-seat-filed-before-deadline-gets-any-closer",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Fair enough. Let's get {office} filed before {deadline} gets any closer.",
+      "text": "Fair enough. Let's get {seat} filed before {deadline} gets any closer.",
       "uses": [
         {
           "subject": "scene",
@@ -94183,7 +94183,7 @@
           "purpose": "filing-clerk",
           "key": "routine",
           "after": "answer",
-          "requiresFacts": ["office", "deadline"]
+          "requiresFacts": ["seat", "deadline"]
         }
       ],
       "origin": "authored",
@@ -94217,10 +94217,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.okay-office-and-i-m-in-for-the-whole-run-to-general",
+      "key": "scene-talk.reply-agree.okay-seat-and-i-m-in-for-the-whole-run-to-general",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Okay. {office}, and I'm in for the whole run to {general}.",
+      "text": "Okay. {seat}, and I'm in for the whole run to {general}.",
       "uses": [
         {
           "subject": "scene",
@@ -94230,7 +94230,7 @@
           "purpose": "filing-clerk",
           "key": "routine",
           "after": "answer",
-          "requiresFacts": ["office", "general"]
+          "requiresFacts": ["seat", "general"]
         }
       ],
       "origin": "authored",
@@ -94241,10 +94241,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-ask.who-else-has-filed-for-office",
+      "key": "scene-talk.reply-ask.who-else-has-filed-for-seat",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Who else has filed for {office}?",
+      "text": "Who else has filed for {seat}?",
       "uses": [
         {
           "subject": "scene",
@@ -94253,7 +94253,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94264,10 +94264,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-ask.when-is-the-vote-for-office-and-when-do-the-papers-have-to-be-in",
+      "key": "scene-talk.reply-ask.when-is-the-vote-for-seat-and-when-do-the-papers-have-to-be-in",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "When is the vote for {office}, and when do the papers have to be in?",
+      "text": "When is the vote for {seat}, and when do the papers have to be in?",
       "uses": [
         {
           "subject": "scene",
@@ -94276,7 +94276,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94287,10 +94287,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-ask.how-long-would-i-be-in-office-if-i-won",
+      "key": "scene-talk.reply-ask.how-long-would-i-be-in-seat-if-i-won",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "How long would I be in {office} if I won?",
+      "text": "How long would I be in {seat} if I won?",
       "uses": [
         {
           "subject": "scene",
@@ -94299,7 +94299,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94310,10 +94310,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-office",
+      "key": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-seat",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What happens once you've taken my papers for {office}?",
+      "text": "What happens once you've taken my papers for {seat}?",
       "uses": [
         {
           "subject": "scene",
@@ -94322,7 +94322,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94333,10 +94333,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-office",
+      "key": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-seat",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Is there anything that would keep me off the ballot for {office}?",
+      "text": "Is there anything that would keep me off the ballot for {seat}?",
       "uses": [
         {
           "subject": "scene",
@@ -94345,7 +94345,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94356,10 +94356,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-ask.is-anyone-in-the-race-for-office-i-should-know-about",
+      "key": "scene-talk.reply-ask.is-anyone-in-the-race-for-seat-i-should-know-about",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Is anyone in the race for {office} I should know about?",
+      "text": "Is anyone in the race for {seat} I should know about?",
       "uses": [
         {
           "subject": "scene",
@@ -94368,7 +94368,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94391,7 +94391,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.who-else-has-filed-for-office",
+          "after": "scene-talk.reply-ask.who-else-has-filed-for-seat",
           "requiresFacts": ["filed-so-far", "opponent", "when"]
         }
       ],
@@ -94415,7 +94415,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.who-else-has-filed-for-office",
+          "after": "scene-talk.reply-ask.who-else-has-filed-for-seat",
           "requiresFacts": ["filed-so-far", "opponent", "when"]
         }
       ],
@@ -94439,7 +94439,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.who-else-has-filed-for-office",
+          "after": "scene-talk.reply-ask.who-else-has-filed-for-seat",
           "requiresFacts": ["filed-so-far", "opponent"]
         }
       ],
@@ -94451,10 +94451,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.nobody-yet-whoever-files-first-sets-the-top-of-my-list-for-office-and-that-could",
+      "key": "scene-talk.follow-answer.nobody-yet-whoever-files-first-sets-the-top-of-my-list-for-seat-and-that-could-b",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Nobody yet. Whoever files first sets the top of my list for {office}, and that could be you.",
+      "text": "Nobody yet. Whoever files first sets the top of my list for {seat}, and that could be you.",
       "uses": [
         {
           "subject": "scene",
@@ -94463,8 +94463,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.who-else-has-filed-for-office",
-          "requiresFacts": ["none-filed", "office"]
+          "after": "scene-talk.reply-ask.who-else-has-filed-for-seat",
+          "requiresFacts": ["none-filed", "seat"]
         }
       ],
       "origin": "authored",
@@ -94475,10 +94475,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.the-list-for-office-is-public-once-i-log-your-papers-so-you-ll-see-for-yourself",
+      "key": "scene-talk.follow-answer.the-list-for-seat-is-public-once-i-log-your-papers-so-you-ll-see-for-yourself-th",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "The list for {office} is public once I log your papers, so you'll see for yourself then.",
+      "text": "The list for {seat} is public once I log your papers, so you'll see for yourself then.",
       "uses": [
         {
           "subject": "scene",
@@ -94487,8 +94487,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.who-else-has-filed-for-office",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-ask.who-else-has-filed-for-seat",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94511,7 +94511,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.is-anyone-in-the-race-for-office-i-should-know-about",
+          "after": "scene-talk.reply-ask.is-anyone-in-the-race-for-seat-i-should-know-about",
           "requiresFacts": ["filed-so-far", "opponent"]
         }
       ],
@@ -94535,7 +94535,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.is-anyone-in-the-race-for-office-i-should-know-about",
+          "after": "scene-talk.reply-ask.is-anyone-in-the-race-for-seat-i-should-know-about",
           "requiresFacts": ["filed-so-far", "opponent", "when"]
         }
       ],
@@ -94547,10 +94547,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.nobody-for-office-so-far-it-s-quiet-on-that-side-of-my-book",
+      "key": "scene-talk.follow-answer.nobody-for-seat-so-far-it-s-quiet-on-that-side-of-my-book",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Nobody for {office} so far. It's quiet on that side of my book.",
+      "text": "Nobody for {seat} so far. It's quiet on that side of my book.",
       "uses": [
         {
           "subject": "scene",
@@ -94559,8 +94559,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.is-anyone-in-the-race-for-office-i-should-know-about",
-          "requiresFacts": ["none-filed", "office"]
+          "after": "scene-talk.reply-ask.is-anyone-in-the-race-for-seat-i-should-know-about",
+          "requiresFacts": ["none-filed", "seat"]
         }
       ],
       "origin": "authored",
@@ -94571,10 +94571,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.whoever-has-filed-for-office-is-on-a-list-i-keep-and-i-give-it-to-anyone-who-ask",
+      "key": "scene-talk.follow-answer.whoever-has-filed-for-seat-is-on-a-list-i-keep-and-i-give-it-to-anyone-who-asks",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Whoever has filed for {office} is on a list I keep, and I give it to anyone who asks once your papers are in.",
+      "text": "Whoever has filed for {seat} is on a list I keep, and I give it to anyone who asks once your papers are in.",
       "uses": [
         {
           "subject": "scene",
@@ -94583,8 +94583,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.is-anyone-in-the-race-for-office-i-should-know-about",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-ask.is-anyone-in-the-race-for-seat-i-should-know-about",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94607,7 +94607,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.when-is-the-vote-for-office-and-when-do-the-papers-have-to-be-in",
+          "after": "scene-talk.reply-ask.when-is-the-vote-for-seat-and-when-do-the-papers-have-to-be-in",
           "requiresFacts": ["deadline", "primary", "general"]
         }
       ],
@@ -94631,7 +94631,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.when-is-the-vote-for-office-and-when-do-the-papers-have-to-be-in",
+          "after": "scene-talk.reply-ask.when-is-the-vote-for-seat-and-when-do-the-papers-have-to-be-in",
           "requiresFacts": ["deadline", "general", "no-primary"]
         }
       ],
@@ -94655,7 +94655,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.when-is-the-vote-for-office-and-when-do-the-papers-have-to-be-in",
+          "after": "scene-talk.reply-ask.when-is-the-vote-for-seat-and-when-do-the-papers-have-to-be-in",
           "requiresFacts": ["deadline", "primary", "general"]
         }
       ],
@@ -94679,7 +94679,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.when-is-the-vote-for-office-and-when-do-the-papers-have-to-be-in",
+          "after": "scene-talk.reply-ask.when-is-the-vote-for-seat-and-when-do-the-papers-have-to-be-in",
           "requiresFacts": ["deadline"]
         }
       ],
@@ -94703,7 +94703,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.how-long-would-i-be-in-office-if-i-won",
+          "after": "scene-talk.reply-ask.how-long-would-i-be-in-seat-if-i-won",
           "requiresFacts": ["term"]
         }
       ],
@@ -94727,7 +94727,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.how-long-would-i-be-in-office-if-i-won",
+          "after": "scene-talk.reply-ask.how-long-would-i-be-in-seat-if-i-won",
           "requiresFacts": ["term", "body"]
         }
       ],
@@ -94751,7 +94751,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.how-long-would-i-be-in-office-if-i-won",
+          "after": "scene-talk.reply-ask.how-long-would-i-be-in-seat-if-i-won",
           "requiresFacts": ["term"]
         }
       ],
@@ -94775,7 +94775,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.how-long-would-i-be-in-office-if-i-won",
+          "after": "scene-talk.reply-ask.how-long-would-i-be-in-seat-if-i-won",
           "requiresFacts": ["term"]
         }
       ],
@@ -94787,10 +94787,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.once-i-log-it-your-name-is-on-the-list-for-office-whatever-the-filing-calls-for",
+      "key": "scene-talk.follow-answer.once-i-log-it-your-name-is-on-the-list-for-seat-whatever-the-filing-calls-for-af",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Once I log it, your name is on the list for {office}. Whatever the filing calls for after that, I'll go over with you.",
+      "text": "Once I log it, your name is on the list for {seat}. Whatever the filing calls for after that, I'll go over with you.",
       "uses": [
         {
           "subject": "scene",
@@ -94799,8 +94799,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-office",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-seat",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94811,10 +94811,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.i-log-it-i-stamp-your-copy-and-you-re-a-candidate-for-office-the-weeks-after-tha",
+      "key": "scene-talk.follow-answer.i-log-it-i-stamp-your-copy-and-you-re-a-candidate-for-seat-the-weeks-after-that",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I log it, I stamp your copy, and you're a candidate for {office}. The weeks after that are the campaign.",
+      "text": "I log it, I stamp your copy, and you're a candidate for {seat}. The weeks after that are the campaign.",
       "uses": [
         {
           "subject": "scene",
@@ -94823,8 +94823,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-office",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-seat",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94835,10 +94835,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.then-it-s-a-race-your-name-goes-on-the-list-for-office-and-every-day-after-that",
+      "key": "scene-talk.follow-answer.then-it-s-a-race-your-name-goes-on-the-list-for-seat-and-every-day-after-that-co",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Then it's a race. Your name goes on the list for {office}, and every day after that counts toward {general}.",
+      "text": "Then it's a race. Your name goes on the list for {seat}, and every day after that counts toward {general}.",
       "uses": [
         {
           "subject": "scene",
@@ -94847,8 +94847,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-office",
-          "requiresFacts": ["office", "general"]
+          "after": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-seat",
+          "requiresFacts": ["seat", "general"]
         }
       ],
       "origin": "authored",
@@ -94862,7 +94862,7 @@
       "key": "scene-talk.follow-answer.i-check-the-age-and-where-you-live-first-if-those-hold-your-name-goes-in-the-boo",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I check the age and where you live first. If those hold, your name goes in the book for {office}.",
+      "text": "I check the age and where you live first. If those hold, your name goes in the book for {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -94871,8 +94871,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-office",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-seat",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94883,10 +94883,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.the-ones-i-check-are-your-age-where-you-live-and-whether-you-ve-filed-for-office",
+      "key": "scene-talk.follow-answer.the-ones-i-check-are-your-age-where-you-live-and-whether-you-ve-filed-for-seat-a",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "The ones I check are your age, where you live, and whether you've filed for {office} already. If those hold, I can take it.",
+      "text": "The ones I check are your age, where you live, and whether you've filed for {seat} already. If those hold, I can take it.",
       "uses": [
         {
           "subject": "scene",
@@ -94895,8 +94895,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-office",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-seat",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94907,10 +94907,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.age-residency-and-one-filing-per-person-per-race-if-you-pass-all-three-for-offic",
+      "key": "scene-talk.follow-answer.age-residency-and-one-filing-per-person-per-race-if-you-pass-all-three-for-seat",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Age, residency, and one filing per person per race. If you pass all three for {office}, there's nothing in my way.",
+      "text": "Age, residency, and one filing per person per race. If you pass all three for {seat}, there's nothing in my way.",
       "uses": [
         {
           "subject": "scene",
@@ -94919,8 +94919,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-office",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-seat",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94931,10 +94931,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.for-office-it-comes-down-to-whether-you-re-old-enough-whether-you-live-in-the-ri",
+      "key": "scene-talk.follow-answer.for-seat-it-comes-down-to-whether-you-re-old-enough-whether-you-live-in-the-righ",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "For {office}, it comes down to whether you're old enough, whether you live in the right place, and whether you've filed before. I check them while you're standing here.",
+      "text": "For {seat}, it comes down to whether you're old enough, whether you live in the right place, and whether you've filed before. I check them while you're standing here.",
       "uses": [
         {
           "subject": "scene",
@@ -94943,8 +94943,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-office",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-seat",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94955,10 +94955,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.nothing-i-d-hold-against-you-today-if-a-rule-stops-a-filing-for-office-i-tell-yo",
+      "key": "scene-talk.follow-answer.nothing-i-d-hold-against-you-today-if-a-rule-stops-a-filing-for-seat-i-tell-you",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Nothing I'd hold against you today. If a rule stops a filing for {office}, I tell you which one, in person, before I take anything.",
+      "text": "Nothing I'd hold against you today. If a rule stops a filing for {seat}, I tell you which one, in person, before I take anything.",
       "uses": [
         {
           "subject": "scene",
@@ -94967,8 +94967,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-office",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-seat",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -94979,10 +94979,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.i-can-tell-you-what-the-records-say-about-office-and-the-rest-is-yours-to-find-o",
+      "key": "scene-talk.follow-answer.i-can-tell-you-what-the-records-say-about-seat-and-the-rest-is-yours-to-find-out",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I can tell you what the records say about {office}, and the rest is yours to find out.",
+      "text": "I can tell you what the records say about {seat}, and the rest is yours to find out.",
       "uses": [
         {
           "subject": "scene",
@@ -94992,7 +94992,7 @@
           "purpose": "filing-clerk",
           "key": "routine",
           "after": "ask",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95003,10 +95003,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.that-s-one-i-can-answer-once-your-papers-are-in-for-office",
+      "key": "scene-talk.follow-answer.that-s-one-i-can-answer-once-your-papers-are-in-for-seat",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "That's one I can answer once your papers are in for {office}.",
+      "text": "That's one I can answer once your papers are in for {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -95016,7 +95016,7 @@
           "purpose": "filing-clerk",
           "key": "routine",
           "after": "ask",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95027,10 +95027,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-confront.is-office-even-worth-running-for",
+      "key": "scene-talk.reply-confront.is-seat-even-worth-running-for",
       "move": "reply-confront",
       "kind": "spoken",
-      "text": "Is {office} even worth running for?",
+      "text": "Is {seat} even worth running for?",
       "uses": [
         {
           "subject": "scene",
@@ -95039,7 +95039,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95050,10 +95050,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-confront.why-does-filing-for-office-have-to-be-done-this-way",
+      "key": "scene-talk.reply-confront.why-does-filing-for-seat-have-to-be-done-this-way",
       "move": "reply-confront",
       "kind": "spoken",
-      "text": "Why does filing for {office} have to be done this way?",
+      "text": "Why does filing for {seat} have to be done this way?",
       "uses": [
         {
           "subject": "scene",
@@ -95062,7 +95062,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95073,10 +95073,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-confront.do-you-think-i-can-win-office",
+      "key": "scene-talk.reply-confront.do-you-think-i-can-win-seat",
       "move": "reply-confront",
       "kind": "spoken",
-      "text": "Do you think I can win {office}?",
+      "text": "Do you think I can win {seat}?",
       "uses": [
         {
           "subject": "scene",
@@ -95085,7 +95085,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95096,10 +95096,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-confront.can-t-you-just-take-the-papers-for-office-without-all-the-questions",
+      "key": "scene-talk.reply-confront.can-t-you-just-take-the-papers-for-seat-without-all-the-questions",
       "move": "reply-confront",
       "kind": "spoken",
-      "text": "Can't you just take the papers for {office} without all the questions?",
+      "text": "Can't you just take the papers for {seat} without all the questions?",
       "uses": [
         {
           "subject": "scene",
@@ -95108,7 +95108,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95119,10 +95119,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-confront.do-you-tell-everyone-who-files-for-office-the-same-thing",
+      "key": "scene-talk.reply-confront.do-you-tell-everyone-who-files-for-seat-the-same-thing",
       "move": "reply-confront",
       "kind": "spoken",
-      "text": "Do you tell everyone who files for {office} the same thing?",
+      "text": "Do you tell everyone who files for {seat} the same thing?",
       "uses": [
         {
           "subject": "scene",
@@ -95131,7 +95131,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95154,7 +95154,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-confront.is-office-even-worth-running-for",
+          "after": "scene-talk.reply-confront.is-seat-even-worth-running-for",
           "requiresFacts": ["term"]
         }
       ],
@@ -95166,10 +95166,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.i-see-the-ones-who-file-for-office-not-the-ones-who-win-if-you-want-it-the-filin",
+      "key": "scene-talk.follow-answer.i-see-the-ones-who-file-for-seat-not-the-ones-who-win-if-you-want-it-the-filing",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I see the ones who file for {office}, not the ones who win. If you want it, the filing's the easy part.",
+      "text": "I see the ones who file for {seat}, not the ones who win. If you want it, the filing's the easy part.",
       "uses": [
         {
           "subject": "scene",
@@ -95178,8 +95178,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-confront.is-office-even-worth-running-for",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-confront.is-seat-even-worth-running-for",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95202,7 +95202,7 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-confront.is-office-even-worth-running-for",
+          "after": "scene-talk.reply-confront.is-seat-even-worth-running-for",
           "requiresFacts": ["filed-so-far"]
         }
       ],
@@ -95214,10 +95214,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.because-it-s-the-same-for-everyone-who-files-for-office-same-forms-and-dates-and",
+      "key": "scene-talk.follow-answer.because-it-s-the-same-for-everyone-who-files-for-seat-same-forms-and-dates-and-n",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Because it's the same for everyone who files for {office}. Same forms and dates, and nobody's papers get treated differently.",
+      "text": "Because it's the same for everyone who files for {seat}. Same forms and dates, and nobody's papers get treated differently.",
       "uses": [
         {
           "subject": "scene",
@@ -95226,8 +95226,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-confront.why-does-filing-for-office-have-to-be-done-this-way",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-confront.why-does-filing-for-seat-have-to-be-done-this-way",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95238,10 +95238,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.because-the-dates-and-the-rules-for-office-are-the-place-s-not-mine-i-just-keep",
+      "key": "scene-talk.follow-answer.because-the-dates-and-the-rules-for-seat-are-the-place-s-not-mine-i-just-keep-th",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Because the dates and the rules for {office} are the place's, not mine. I just keep them the same for every candidate.",
+      "text": "Because the dates and the rules for {seat} are the place's, not mine. I just keep them the same for every candidate.",
       "uses": [
         {
           "subject": "scene",
@@ -95250,8 +95250,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-confront.why-does-filing-for-office-have-to-be-done-this-way",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-confront.why-does-filing-for-seat-have-to-be-done-this-way",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95262,10 +95262,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.it-s-not-mine-to-call-and-i-d-be-guessing-i-can-tell-you-the-papers-for-office-a",
+      "key": "scene-talk.follow-answer.it-s-not-mine-to-call-and-i-d-be-guessing-i-can-tell-you-the-papers-for-seat-are",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "It's not mine to call, and I'd be guessing. I can tell you the papers for {office} are the same ones everybody files, so it starts level.",
+      "text": "It's not mine to call, and I'd be guessing. I can tell you the papers for {seat} are the same ones everybody files, so it starts level.",
       "uses": [
         {
           "subject": "scene",
@@ -95274,8 +95274,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-confront.do-you-think-i-can-win-office",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-confront.do-you-think-i-can-win-seat",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95286,10 +95286,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.i-ve-seen-people-file-for-office-on-a-hunch-and-others-who-spent-a-year-deciding",
+      "key": "scene-talk.follow-answer.i-ve-seen-people-file-for-seat-on-a-hunch-and-others-who-spent-a-year-deciding-w",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I've seen people file for {office} on a hunch and others who spent a year deciding. What happens after, I can't say.",
+      "text": "I've seen people file for {seat} on a hunch and others who spent a year deciding. What happens after, I can't say.",
       "uses": [
         {
           "subject": "scene",
@@ -95298,8 +95298,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-confront.do-you-think-i-can-win-office",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-confront.do-you-think-i-can-win-seat",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95310,10 +95310,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.i-could-and-then-you-d-find-out-in-a-week-that-something-s-wrong-with-your-offic",
+      "key": "scene-talk.follow-answer.i-could-and-then-you-d-find-out-in-a-week-that-something-s-wrong-with-your-seat",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I could, and then you'd find out in a week that something's wrong with your {office} papers. I'd rather catch it with you standing here.",
+      "text": "I could, and then you'd find out in a week that something's wrong with your {seat} papers. I'd rather catch it with you standing here.",
       "uses": [
         {
           "subject": "scene",
@@ -95322,8 +95322,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-confront.can-t-you-just-take-the-papers-for-office-without-all-the-questions",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-confront.can-t-you-just-take-the-papers-for-seat-without-all-the-questions",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95334,10 +95334,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.the-questions-are-how-i-make-sure-your-papers-for-office-hold-up-when-the-dates",
+      "key": "scene-talk.follow-answer.the-questions-are-how-i-make-sure-your-papers-for-seat-hold-up-when-the-dates-co",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "The questions are how I make sure your papers for {office} hold up when the dates come around.",
+      "text": "The questions are how I make sure your papers for {seat} hold up when the dates come around.",
       "uses": [
         {
           "subject": "scene",
@@ -95346,8 +95346,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-confront.can-t-you-just-take-the-papers-for-office-without-all-the-questions",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-confront.can-t-you-just-take-the-papers-for-seat-without-all-the-questions",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95358,10 +95358,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.i-do-it-s-the-same-speech-to-everyone-who-files-for-office-because-the-rules-are",
+      "key": "scene-talk.follow-answer.i-do-it-s-the-same-speech-to-everyone-who-files-for-seat-because-the-rules-are-t",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I do. It's the same speech to everyone who files for {office}, because the rules are the same for everyone.",
+      "text": "I do. It's the same speech to everyone who files for {seat}, because the rules are the same for everyone.",
       "uses": [
         {
           "subject": "scene",
@@ -95370,8 +95370,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-confront.do-you-tell-everyone-who-files-for-office-the-same-thing",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-confront.do-you-tell-everyone-who-files-for-seat-the-same-thing",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95382,10 +95382,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.everyone-who-files-for-office-same-forms-same-dates-same-questions-that-s-how-it",
+      "key": "scene-talk.follow-answer.everyone-who-files-for-seat-same-forms-same-dates-same-questions-that-s-how-it-s",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Everyone who files for {office}. Same forms, same dates, same questions. That's how it's supposed to work.",
+      "text": "Everyone who files for {seat}. Same forms, same dates, same questions. That's how it's supposed to work.",
       "uses": [
         {
           "subject": "scene",
@@ -95394,8 +95394,8 @@
           "role": "asker",
           "purpose": "filing-clerk",
           "key": "routine",
-          "after": "scene-talk.reply-confront.do-you-tell-everyone-who-files-for-office-the-same-thing",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-confront.do-you-tell-everyone-who-files-for-seat-the-same-thing",
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95406,10 +95406,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.i-can-tell-you-what-the-records-say-about-office-and-the-rest-is-yours-to-decide",
+      "key": "scene-talk.follow-answer.i-can-tell-you-what-the-records-say-about-seat-and-the-rest-is-yours-to-decide",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I can tell you what the records say about {office}, and the rest is yours to decide.",
+      "text": "I can tell you what the records say about {seat}, and the rest is yours to decide.",
       "uses": [
         {
           "subject": "scene",
@@ -95419,7 +95419,7 @@
           "purpose": "filing-clerk",
           "key": "routine",
           "after": "confront",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95430,10 +95430,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-accept.done-your-name-is-in-for-office",
+      "key": "scene-talk.follow-accept.done-your-name-is-in-for-seat",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Done. Your name is in for {office}.",
+      "text": "Done. Your name is in for {seat}.",
       "uses": [
         {
           "subject": "scene",
@@ -95443,7 +95443,7 @@
           "purpose": "filing-clerk",
           "key": "routine",
           "after": "agree",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95454,10 +95454,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-accept.i-have-it-you-re-filed-for-office-and-general-is-the-date-to-keep-in-mind",
+      "key": "scene-talk.follow-accept.i-have-it-you-re-filed-for-seat-and-general-is-the-date-to-keep-in-mind",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "I have it. You're filed for {office}, and {general} is the date to keep in mind.",
+      "text": "I have it. You're filed for {seat}, and {general} is the date to keep in mind.",
       "uses": [
         {
           "subject": "scene",
@@ -95467,7 +95467,7 @@
           "purpose": "filing-clerk",
           "key": "routine",
           "after": "agree",
-          "requiresFacts": ["office", "general"]
+          "requiresFacts": ["seat", "general"]
         }
       ],
       "origin": "authored",
@@ -95478,10 +95478,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-in-your-name-is-on-the-list-for-office-along-with-filed",
+      "key": "scene-talk.follow-accept.that-s-in-your-name-is-on-the-list-for-seat-along-with-filed",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "That's in. Your name is on the list for {office}, along with {filed}.",
+      "text": "That's in. Your name is on the list for {seat}, along with {filed}.",
       "uses": [
         {
           "subject": "scene",
@@ -95491,7 +95491,7 @@
           "purpose": "filing-clerk",
           "key": "routine",
           "after": "agree",
-          "requiresFacts": ["office", "filed"]
+          "requiresFacts": ["seat", "filed"]
         }
       ],
       "origin": "authored",
@@ -95502,10 +95502,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-accept.yours-is-the-first-name-on-the-list-for-office-that-counts-for-something",
+      "key": "scene-talk.follow-accept.yours-is-the-first-name-on-the-list-for-seat-that-counts-for-something",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Yours is the first name on the list for {office}. That counts for something.",
+      "text": "Yours is the first name on the list for {seat}. That counts for something.",
       "uses": [
         {
           "subject": "scene",
@@ -95515,7 +95515,7 @@
           "purpose": "filing-clerk",
           "key": "routine",
           "after": "agree",
-          "requiresFacts": ["office", "none-filed"]
+          "requiresFacts": ["seat", "none-filed"]
         }
       ],
       "origin": "authored",
@@ -95526,10 +95526,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-accept.alright-office-is-yours-to-run-for-the-primary-is-primary",
+      "key": "scene-talk.follow-accept.alright-seat-is-yours-to-run-for-the-primary-is-primary",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. {office} is yours to run for. The primary is {primary}.",
+      "text": "Alright. {seat} is yours to run for. The primary is {primary}.",
       "uses": [
         {
           "subject": "scene",
@@ -95539,7 +95539,7 @@
           "purpose": "filing-clerk",
           "key": "routine",
           "after": "agree",
-          "requiresFacts": ["office", "primary"]
+          "requiresFacts": ["seat", "primary"]
         }
       ],
       "origin": "authored",
@@ -95550,10 +95550,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-accept.papers-are-in-you-re-a-candidate-for-office-as-of-today",
+      "key": "scene-talk.follow-accept.papers-are-in-you-re-a-candidate-for-seat-as-of-today",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Papers are in. You're a candidate for {office} as of today.",
+      "text": "Papers are in. You're a candidate for {seat} as of today.",
       "uses": [
         {
           "subject": "scene",
@@ -95563,7 +95563,7 @@
           "purpose": "filing-clerk",
           "key": "routine",
           "after": "agree",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95574,10 +95574,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-accept.then-it-s-on-the-record-office-filed-today",
+      "key": "scene-talk.follow-accept.then-it-s-on-the-record-seat-filed-today",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Then it's on the record. {office}, filed today.",
+      "text": "Then it's on the record. {seat}, filed today.",
       "uses": [
         {
           "subject": "scene",
@@ -95587,7 +95587,7 @@
           "purpose": "filing-clerk",
           "key": "routine",
           "after": "agree",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["seat"]
         }
       ],
       "origin": "authored",
@@ -95896,10 +95896,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.yes-i-ve-run-before-and-i-know-what-office-is-going-to-take",
+      "key": "scene-talk.reply-agree.yes-i-ve-run-before-and-i-know-what-a-race-in-place-takes",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Yes. I've run before, and I know what {office} is going to take.",
+      "text": "Yes. I've run before, and I know what a race in {place} takes.",
       "uses": [
         {
           "subject": "scene",
@@ -95908,7 +95908,7 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["office", "first-filing"]
+          "requiresFacts": ["first-filing", "office", "place"]
         }
       ],
       "origin": "authored",
@@ -95919,10 +95919,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.i-have-so-i-ll-skip-the-lesson-office-is-a-race-i-understand",
+      "key": "scene-talk.reply-agree.i-have-so-i-ll-skip-the-lesson-a-race-in-place-is-one-i-understand",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I have, so I'll skip the lesson. {office} is a race I understand.",
+      "text": "I have, so I'll skip the lesson. A race in {place} is one I understand.",
       "uses": [
         {
           "subject": "scene",
@@ -95931,7 +95931,7 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["office", "first-filing"]
+          "requiresFacts": ["first-filing", "office", "place"]
         }
       ],
       "origin": "authored",
@@ -95942,10 +95942,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.yes-i-ve-done-this-before-i-know-what-a-run-for-office-asks-of-a-person",
+      "key": "scene-talk.reply-agree.yes-i-have-i-know-what-a-run-in-place-asks-of-a-person",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Yes, I've done this before. I know what a run for {office} asks of a person.",
+      "text": "Yes, I have. I know what a run in {place} asks of a person.",
       "uses": [
         {
           "subject": "scene",
@@ -95954,7 +95954,7 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["office", "first-filing"]
+          "requiresFacts": ["first-filing", "office", "place"]
         }
       ],
       "origin": "authored",
@@ -95965,10 +95965,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-ask.no-i-haven-t-run-a-campaign-before-can-you-walk-me-through-what-office-will-take",
+      "key": "scene-talk.reply-ask.no-i-haven-t-run-a-campaign-before-can-you-walk-me-through-what-a-race-in-place",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "No, I haven't run a campaign before. Can you walk me through what {office} will take?",
+      "text": "No, I haven't run a campaign before. Can you walk me through what a race in {place} takes?",
       "uses": [
         {
           "subject": "scene",
@@ -95977,7 +95977,7 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["office", "first-filing"]
+          "requiresFacts": ["first-filing", "office", "place"]
         }
       ],
       "origin": "authored",
@@ -95988,10 +95988,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-ask.no-this-is-my-first-campaign-for-office-where-do-i-even-start",
+      "key": "scene-talk.reply-ask.no-this-is-my-first-campaign-in-place-where-do-i-even-start",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "No. This is my first campaign for {office}. Where do I even start?",
+      "text": "No. This is my first campaign in {place}. Where do I even start?",
       "uses": [
         {
           "subject": "scene",
@@ -96000,7 +96000,7 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["office", "first-filing"]
+          "requiresFacts": ["first-filing", "office", "place"]
         }
       ],
       "origin": "authored",
@@ -96011,10 +96011,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-ask.not-really-i-ve-never-run-for-office-or-anything-like-it-what-should-i-know",
+      "key": "scene-talk.reply-ask.not-really-i-ve-never-run-for-anything-in-place-what-should-i-know",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Not really. I've never run for {office} or anything like it. What should I know?",
+      "text": "Not really. I've never run for anything in {place}. What should I know?",
       "uses": [
         {
           "subject": "scene",
@@ -96023,7 +96023,7 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["office", "first-filing"]
+          "requiresFacts": ["first-filing", "office", "place"]
         }
       ],
       "origin": "authored",
@@ -96034,10 +96034,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-ask.no-and-i-d-rather-hear-it-from-you-now-than-find-it-out-the-hard-way-on-office",
+      "key": "scene-talk.reply-ask.no-and-i-d-rather-hear-it-from-you-now-than-find-it-out-the-hard-way-in-place",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "No, and I'd rather hear it from you now than find it out the hard way on {office}.",
+      "text": "No, and I'd rather hear it from you now than find it out the hard way in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -96046,7 +96046,7 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["office", "first-filing"]
+          "requiresFacts": ["first-filing", "office", "place"]
         }
       ],
       "origin": "authored",
@@ -96060,7 +96060,7 @@
       "key": "scene-talk.follow-answer.most-of-it-is-doors-and-money-doors-because-every-name-on-your-petition-is-a-nei",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Most of it is doors and money. Doors, because every name on your petition is a neighbor who opened one. Money, because the {outlet} sells ad time and signs and gas cost something too. And the {outlet} sends a reporter to the race for {office}, so know why you're in it.",
+      "text": "Most of it is doors and money. Doors, because every name on your petition is a neighbor who opened one. Money, because the {outlet} sells ad time and signs and gas cost something too. And the {outlet} sends a reporter to the race, so know why you're in it.",
       "uses": [
         {
           "subject": "scene",
@@ -96084,7 +96084,7 @@
       "key": "scene-talk.follow-answer.two-things-carry-a-campaign-doors-and-money-you-knock-until-people-know-your-nam",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Two things carry a campaign: doors and money. You knock until people know your name, and you pay for what you can't knock on, like ad time in the {outlet}. The {outlet} will also cover the race for {office}, and what they print is what most voters see.",
+      "text": "Two things carry a campaign: doors and money. You knock until people know your name, and you pay for what you can't knock on, like ad time in the {outlet}. The {outlet} will also cover the race, and what they print is what most voters see.",
       "uses": [
         {
           "subject": "scene",
@@ -96108,7 +96108,7 @@
       "key": "scene-talk.follow-answer.think-of-three-things-doors-which-is-where-your-signatures-come-from-and-money-w",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Think of three things: doors, which is where your signatures come from, and money, which buys ads in the {outlet} and everything else. Then there are the reporters at the {outlet}, who cover {office} whether you call them or not.",
+      "text": "Think of three things: doors, which is where your signatures come from, and money, which buys ads in the {outlet} and everything else. Then there are the reporters at the {outlet}, who cover the race whether you call them or not.",
       "uses": [
         {
           "subject": "scene",
@@ -96132,7 +96132,7 @@
       "key": "scene-talk.follow-answer.mostly-it-s-doors-and-money-doors-because-every-name-on-your-petition-is-a-neigh",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Mostly it's doors and money. Doors, because every name on your petition is a neighbor who opened one. Money, because ads, signs and gas for {office} cost something, and nobody hands it over. Start by knocking on doors in {place}.",
+      "text": "Mostly it's doors and money. Doors, because every name on your petition is a neighbor who opened one. Money, because ads, signs and gas cost something, and nobody hands it over. Start by knocking on doors in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -96157,7 +96157,7 @@
       "key": "scene-talk.follow-answer.a-campaign-comes-down-to-doors-and-money-you-knock-until-people-know-your-name-i",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "A campaign comes down to doors and money. You knock until people know your name in {place}, and you raise what it costs to reach the ones you can't knock on. {office} won't run itself.",
+      "text": "A campaign comes down to doors and money. You knock until people know your name in {place}, and you raise what it costs to reach the ones you can't knock on. A race won't run itself.",
       "uses": [
         {
           "subject": "scene",
@@ -96182,7 +96182,7 @@
       "key": "scene-talk.follow-answer.doors-and-money-doors-are-where-your-signatures-come-from-and-money-is-what-pays",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Doors and money. Doors are where your signatures come from, and money is what pays for the rest of the run for {office}. Start with the neighbors in {place}.",
+      "text": "Doors and money. Doors are where your signatures come from, and money is what pays for the rest of the run. Start with the neighbors in {place}.",
       "uses": [
         {
           "subject": "scene",
