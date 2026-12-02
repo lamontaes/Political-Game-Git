@@ -93,12 +93,6 @@ import { travelScreen } from "./ui/travel-screen.mjs";
 import { meetingItem } from "./ui/meeting-item.mjs";
 
 import { prose, heading, labeled, smallText } from "./ui/text.mjs";
-import {
-  editionDate,
-  engraveMasthead,
-  readerBody,
-  readerMore,
-} from "./ui/newspaper.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
 import {
   stripScreen,
@@ -165,6 +159,8 @@ let newsFor = null;
 let newsSeen = new Set();
 // The tab on screen while News stays open: a redraw keeps it (closed or left, it clears).
 let newsShowing = null;
+// The story the news toast opens the News menu on: read once by the News screen, then cleared.
+let newsOpening = null;
 // The game's date is the server's clock: a packet's `at` or the card's (the card is re-read after
 // every change the server made, a dev panel's run of days included, which returns no packet); me.date
 // is only the day the screen loaded (P15, C10: the News kept the opening day).
@@ -574,53 +570,19 @@ function showNewsSurface(news) {
     "aria-label",
     controls.opening?.closeNews ?? "",
   );
+  // Open takes the player to the News menu, on that story (one news look).
   $("news-surface-open").onclick = () => {
     hideNewsToast();
-    openNewsReader(news);
+    newsOpening = story;
+    void openSheet("news");
   };
   $("news-surface-close").onclick = hideNewsToast;
   showToast($("news-surface"));
 }
-function openNewsReader(news) {
-  const [lead, ...rest] = news.stories;
-  // The story opens as the paper's front page: its masthead and layout.
-  const outlet = news.outlet ?? {
-    name: controls.news.desk,
-    layout: "broadsheet",
-  };
-  $("news-reader-masthead").textContent = outlet.name ?? controls.news.desk;
-  engraveMasthead($("news-reader-masthead"), outlet);
-  $("news-reader-date").textContent = dateWords(
-    editionDate(news.stories, today()),
-    {
-      weekday: true,
-    },
-  );
-  $("news-reader").className = `panel paper paper-${
-    ["broadsheet", "modern", "tabloid", "weekly"].includes(outlet.layout)
-      ? outlet.layout
-      : "broadsheet"
-  }`;
-  $("news-reader-headline").textContent = storyHeadline(lead);
-  $("news-reader-body").replaceChildren(
-    ...readerBody({
-      lead,
-      address: news.address,
-      photo: storyPhoto(lead),
-      none: controls.news.noStoryText,
-    }),
-  );
-  $("news-reader-more").replaceChildren(...readerMore(rest.map(storyHeadline)));
-  show("news-reader", true);
-}
-$("news-reader-close").addEventListener("click", () =>
-  show("news-reader", false),
-);
-
 // Escape closes the top thing that is open and restores focus; only when nothing is open does it
 // open Options (owner, Sept 20: "Escape dismisses the top applicable transient context and
-// restores focus; when none is open, it opens the session menu"). In order: a person's card, the
-// news reader, a term's card, the open menu. A talk or a scene is not one of them.
+// restores focus; when none is open, it opens the session menu"). In order: a person's card, a
+// term's card, the open menu. A talk or a scene is not one of them.
 /**
  * Closes every card Escape would close, at once. A scene or a stop that comes due while one is
  * open (a menu opened while the day ran) is drawn under it, and the held clock looked like a
@@ -629,7 +591,6 @@ $("news-reader-close").addEventListener("click", () =>
  */
 function closeCards() {
   if (!$("person").hidden) closePerson();
-  show("news-reader", false);
   show("tip", false);
   // Options is the pause the player asked for with Escape, not a card left
   // open while the day ran: it stays up, and the scene waits under it.
@@ -639,10 +600,6 @@ document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   if (!$("person").hidden) {
     closePerson();
-    return;
-  }
-  if (!$("news-reader").hidden) {
-    show("news-reader", false);
     return;
   }
   if (!$("tip").hidden) {
@@ -1823,15 +1780,18 @@ $("continue").addEventListener("click", () => {
 let lying = false;
 /** Who you are talking to: their name on the box, and their bust lit on the strip above it. */
 async function setWho(personId, name, apart = false) {
+  // The same speaker on the next part keeps their bust: no blink on a Continue.
+  const same = Boolean(personId) && personId === talkPersonId && !apart;
   talkPersonId = personId;
   talkApart = apart;
   $("talk-name").textContent = name ?? "";
-  talkFace = undefined;
+  if (!same) talkFace = undefined;
   show("talk-who", Boolean(name));
   drawTalkStrip();
   // Someone in the room is already on the strip; anyone else stands there by their card's face.
   if (!personId || apart || here.people.some((p) => p.personId === personId))
     return;
+  if (same && talkFace) return;
   const c = await api(
     `/api/known?${new URLSearchParams({ id: me.id, other: personId })}`,
   ).catch(() => undefined);
@@ -2439,18 +2399,11 @@ async function showStory(momentId) {
         setBackdrop(beat.backdrop);
         drawHere(beat);
       }
-      // A speaker heard on a broadcast is named, never drawn in the room
-      // (the narrator said how it was heard); one on the montage or in the
-      // room stands on the strip. A cutaway (America, the state, home) shows
-      // its own people and the speaker only on the set, never on the strip
-      // as well (CTO, Nov 19 and Nov 24: "in a cutaway she belongs only in
-      // the corner").
-      setWho(
-        (beat ? beat.inRoom : story.speech.inRoom)
-          ? story.speech.speakerId
-          : null,
-        story.names[story.speech.speakerId],
-      );
+      // The speaker is always on the talk box (owner's Dec 1 sitting, C4: the
+      // President has no bust on the box during the address). A cutaway
+      // (America, the state, home) shows its own people in the corner, and the
+      // speaker is on the box by the face their card gives, as on the set.
+      setWho(story.speech.speakerId, story.names[story.speech.speakerId]);
       talkControls({ silent: false, leave: false });
       // Heard on a broadcast: the station over the line with its small icon
       // (owner, Oct 14: "a small card in the conversation text style with a
@@ -3733,6 +3686,17 @@ const sheets = {
       for (const story of ordered.get(key)?.stories ?? [])
         newsSeen.add(story.id);
     };
+    // The toast's Open: that story's paper, and the story itself, shown first.
+    let openStoryId;
+    if (newsOpening) {
+      const outlet = newsOpening.outlet;
+      const key = outlet?.id ?? outlet?.name ?? "news";
+      if (ordered.has(key)) {
+        newsShowing = key;
+        openStoryId = newsOpening.id;
+      }
+      newsOpening = null;
+    }
     const opening =
       newsShowing && ordered.has(newsShowing)
         ? newsShowing
@@ -3746,6 +3710,7 @@ const sheets = {
       newsBoard({
         outlets: ordered,
         chosenKey: opening,
+        chosenStoryId: openStoryId,
         followsAny: follows.any,
         followed: new Map(follows.outlets.map((o) => [o.id, o.follows])),
         onFollow: async (key, on) => {
@@ -4693,8 +4658,10 @@ const sheets = {
           .map((item) => ({
             key: item.id,
             label: item.title,
-            // The number and the body that has the bill: two bodies number alike.
-            aside: [item.number, item.body].filter(Boolean).join(" · "),
+            // The number, the body that has the bill and, where one body numbers two sessions alike, the year.
+            aside: [item.number, item.body, item.session]
+              .filter(Boolean)
+              .join(" · "),
           })),
       })),
       render: (entry, show) => void openBillPaper(entry.key, show, () => {}),
