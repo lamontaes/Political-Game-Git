@@ -16,18 +16,12 @@ import { snapshotExplicitControlV1 } from "../core2/player-control-state-v1";
 import { coreAPI } from "../core2/state";
 import {
   allContests,
-<<<<<<< HEAD
   atLargeGroup,
   filingOf,
   filingOfficeFor,
   LOCAL_LEVELS,
   playerFilingBar,
   playerRaceReachable,
-=======
-  filingOfficeFor,
-  LOCAL_LEVELS,
-  playerFilingBar,
->>>>>>> origin/main
   standing,
   type ContestRow,
   type FilingRow,
