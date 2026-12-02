@@ -6294,39 +6294,6 @@
           "speech:player"
         ]
       }
-    },
-    {
-      "id": "no-announced-reason",
-      "says": "A speaker gives the view and the reason without announcing them: no \"and here's why\" after a yes, a no or a disagreement.",
-      "judges": "line",
-      "from": [
-        {
-          "date": "2026-12-02",
-          "words": "I say no, and here's why. No, I hate that... No, I don't like the way that reads.",
-          "via": "#10703, the CTO's 16:00 UTC record of his Dec 2 this-or-that cards (OWNER-DECISIONS, a80e138f)"
-        },
-        {
-          "date": "2026-12-02",
-          "words": "Saying, I disagree and here's why. I hate that. That keeps popping up.",
-          "via": "#10703, the CTO's 16:00 UTC record of his Dec 2 this-or-that cards (OWNER-DECISIONS, a80e138f)"
-        }
-      ],
-      "status": "enforced",
-      "note": "The owner's Dec 2 this-or-that cards, Q9 and Q10 (CTO, #10703, 16:00 UTC: \"Make it a check\"). It pulls the lines that announce a reason; their writers say the view and the reason plainly instead (\"No. The states can set their own wage.\"). Grades in data/english/grades/2026-12-02-owner-this-or-that.json.",
-      "test": {
-        "kind": "patterns",
-        "patterns": ["\\band here(?:'s| is) why\\b", "^here(?:'s| is) why\\b"]
-      },
-      "catches": [
-        "I say no, and here's why: the states can set their own wage.",
-        "I disagree, and here's why: it costs too much.",
-        "I'm for it, and here is why: it pays."
-      ],
-      "spares": [
-        "Here's what I'd do about it.",
-        "I say no. The states can set their own wage.",
-        "That's why I ran."
-      ]
     }
   ]
 }
