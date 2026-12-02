@@ -56,7 +56,20 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
         },
         {
           "name": "second",
@@ -71,7 +84,20 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
         },
         {
           "name": "call",
@@ -219,7 +245,20 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
         },
         {
           "name": "second",
@@ -234,7 +273,20 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
         },
         {
           "name": "call",
@@ -389,7 +441,20 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
         },
         {
           "name": "second",
@@ -404,7 +469,20 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
         },
         {
           "name": "call",
@@ -722,7 +800,20 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
         },
         {
           "name": "second",
@@ -736,7 +827,20 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
         },
         {
           "name": "call",
@@ -879,7 +983,20 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
         },
         {
           "name": "second",
@@ -893,7 +1010,20 @@
             "contrast-then-stand",
             "question-then-answer",
             "stand-with-reason"
-          ]
+          ],
+          "develop": [
+            "stand-reason",
+            "pledge",
+            "value",
+            "long-view",
+            "acknowledge"
+          ],
+          "least": {
+            "value": 3,
+            "tag": "TUNABLE",
+            "spread": [3, 5],
+            "checkedAgainst": "The owner's Desk Q4 (Dec 1): each of an address's 2 or 3 points is a paragraph that names it, says why it matters, gives a story and says what the speaker will do; a point of one or two sentences reads as a stat line."
+          }
         },
         {
           "name": "call",

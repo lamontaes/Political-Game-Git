@@ -552,7 +552,7 @@ export function composeConversationLine(request: {
       ],
       wording: {
         bank: `outline:${outline}`,
-        parts: told.sentences.map((row) => row.piece),
+        parts: told.sentences.flatMap((row) => row.pieces),
         stage: request.stage,
         facts: [...new Set(told.sentences.flatMap((row) => row.facts))],
       },

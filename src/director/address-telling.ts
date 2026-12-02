@@ -241,7 +241,7 @@ function asOpening(
         ? [...new Set([...row.sourceRecordIds, `question:${question}`])]
         : row.sourceRecordIds,
     facts: row.facts,
-    pieces: [row.piece],
+    pieces: row.pieces,
     values: {
       ...Object.fromEntries(
         row.facts.map((key) => [key, facts[key]?.text ?? ""]),
