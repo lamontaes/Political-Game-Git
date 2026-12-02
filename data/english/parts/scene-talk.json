@@ -116626,6 +116626,1449 @@
         "a-sibling-calls-with-a-spare-hotel-night",
         "family-agreement-decides-whether-politics-can-be-spoken"
       ]
+    },
+    {
+      "key": "scene-talk.continue-condition.owed-apology-i-ll-take-the-apology-but-i-need-to-see-payment-made-on-time-next-month-with-my",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "I'll take the apology, but I need to see {payment} made on time next month, with my own eyes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "apologize",
+          "beat": "condition",
+          "requiresFacts": ["payment"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.owed-apology-i-ll-hear-the-reason-i-still-need-us-to-look-at-payment-together-before-the-next",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "I'll hear the reason. I still need us to look at {payment} together before the next one comes due.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "tell",
+          "beat": "condition",
+          "requiresFacts": ["payment"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.owed-apology-that-s-fair-next-month-i-ll-show-you-payment-paid-the-day-it-s-due",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's fair. Next month I'll show you {payment} paid, the day it's due.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-condition.owed-apology-i-ll-take-the-apology-but-i-need-to-see-payment-made-on-time-next-month-with-my",
+          "beat": "condition",
+          "requiresFacts": ["payment"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.owed-apology-together-yes-we-ll-sit-down-with-the-statement-before-it-s-due",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Together, yes. We'll sit down with the statement before it's due.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-condition.owed-apology-i-ll-hear-the-reason-i-still-need-us-to-look-at-payment-together-before-the-next",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.owed-apology-i-ll-show-you-the-receipt-but-i-d-rather-you-trust-me-than-watch-me",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll show you the receipt, but I'd rather you trust me than watch me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-condition.owed-apology-i-ll-take-the-apology-but-i-need-to-see-payment-made-on-time-next-month-with-my",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.owed-apology-what-would-it-take-for-you-to-stop-worrying-about-payment",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would it take for you to stop worrying about {payment}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-condition.owed-apology-i-ll-take-the-apology-but-i-need-to-see-payment-made-on-time-next-month-with-my",
+          "beat": "condition",
+          "requiresFacts": ["payment"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-condition.owed-apology-i-ll-hear-the-reason-i-still-need-us-to-look-at-payment-together-before-the-next",
+          "beat": "condition",
+          "requiresFacts": ["payment"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.owed-apology-i-can-t-have-you-checking-on-me-i-ll-pay-it-and-you-ll-have-to-believe-that",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't have you checking on me. I'll pay it, and you'll have to believe that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-condition.owed-apology-i-ll-take-the-apology-but-i-need-to-see-payment-made-on-time-next-month-with-my",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.owed-apology-thank-you-that-s-all-i-need-and-it-s-more-than-i-had-a-week-ago",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's all I need, and it's more than I had a week ago.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "agree",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.owed-apology-i-d-like-to-trust-you-show-me-the-receipt-this-once-and-then-i-ll-stop-asking",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'd like to trust you. Show me the receipt this once, and then I'll stop asking.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.reply-bargain.owed-apology-i-ll-show-you-the-receipt-but-i-d-rather-you-trust-me-than-watch-me",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.owed-apology-seeing-it-paid-twice-in-a-row-after-that-i-ll-stop-watching-the-date",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Seeing it paid twice in a row. After that I'll stop watching the date.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.owed-apology-what-would-it-take-for-you-to-stop-worrying-about-payment",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.owed-apology-alright-i-ll-believe-it-until-it-gives-me-a-reason-not-to",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. I'll believe it until it gives me a reason not to.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "decline",
+          "beat": "condition"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.owed-apology-i-want-to-believe-it-but-payment-slipping-once-means-i-can-t-just-take-your-word",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I want to believe it. But {payment} slipping once means I can't just take your word.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "decline",
+          "beat": "condition",
+          "requiresFacts": ["payment"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.owed-apology-i-m-afraid-it-will-happen-again-every-time-the-mail-comes-i-ll-wonder-about-paym",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'm afraid it will happen again. Every time the mail comes I'll wonder about {payment}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "apologize",
+          "beat": "worry",
+          "requiresFacts": ["payment"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.owed-apology-i-believe-you-i-m-just-afraid-the-thing-that-got-in-the-way-of-payment-is-still",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I believe you. I'm just afraid the thing that got in the way of {payment} is still there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "tell",
+          "beat": "worry",
+          "requiresFacts": ["payment"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.owed-apology-i-ll-make-sure-it-doesn-t-you-won-t-have-to-wonder-about-payment-again",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I'll make sure it doesn't. You won't have to wonder about {payment} again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-worry.owed-apology-i-m-afraid-it-will-happen-again-every-time-the-mail-comes-i-ll-wonder-about-paym",
+          "beat": "worry",
+          "requiresFacts": ["payment"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.owed-apology-it-s-handled-the-thing-that-got-in-the-way-is-behind-us",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "It's handled. The thing that got in the way is behind us.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-worry.owed-apology-i-believe-you-i-m-just-afraid-the-thing-that-got-in-the-way-of-payment-is-still",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.owed-apology-if-anything-gets-in-the-way-you-ll-hear-it-from-me-first-before-the-due-date",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "If anything gets in the way, you'll hear it from me first, before the due date.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-worry.owed-apology-i-m-afraid-it-will-happen-again-every-time-the-mail-comes-i-ll-wonder-about-paym",
+          "beat": "worry"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-worry.owed-apology-i-believe-you-i-m-just-afraid-the-thing-that-got-in-the-way-of-payment-is-still",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.owed-apology-i-wonder-about-it-too-every-time-the-mail-comes-i-haven-t-stopped",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I wonder about it too, every time the mail comes. I haven't stopped.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-worry.owed-apology-i-m-afraid-it-will-happen-again-every-time-the-mail-comes-i-ll-wonder-about-paym",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.owed-apology-you-can-t-live-waiting-for-it-to-go-wrong-i-ll-handle-it-and-you-let-go",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "You can't live waiting for it to go wrong. I'll handle it, and you let go.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-worry.owed-apology-i-m-afraid-it-will-happen-again-every-time-the-mail-comes-i-ll-wonder-about-paym",
+          "beat": "worry"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-worry.owed-apology-i-believe-you-i-m-just-afraid-the-thing-that-got-in-the-way-of-payment-is-still",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.owed-apology-i-needed-to-hear-it-said-thank-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I needed to hear it said. Thank you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "comfort",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.owed-apology-thank-you-telling-me-first-is-all-i-m-asking",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. Telling me first is all I'm asking.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.owed-apology-before-the-due-date-every-time-i-ll-hold-you-to-that",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Before the due date, every time? I'll hold you to that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.owed-apology-then-we-re-both-watching-the-mail-we-ll-watch-it-together",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we're both watching the mail. We'll watch it together.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.owed-apology-what-do-you-do-when-you-wonder-because-i-just-lie-awake",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What do you do when you wonder? Because I just lie awake.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "tell",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.owed-apology-it-isn-t-that-simple-i-can-t-let-go-of-something-that-s-cost-us-before",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "It isn't that simple. I can't let go of something that's cost us before.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "disagree",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.owed-apology-maybe-we-set-payment-up-to-pay-itself-so-it-doesn-t-depend-on-either-of-us-remem",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe we set {payment} up to pay itself, so it doesn't depend on either of us remembering.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "apologize",
+          "beat": "suggest",
+          "requiresFacts": ["payment"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.owed-apology-maybe-we-put-the-date-on-the-calendar-where-we-both-see-it-so-payment-isn-t-just",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Maybe we put the date on the calendar where we both see it, so {payment} isn't just yours to carry.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "tell",
+          "beat": "suggest",
+          "requiresFacts": ["payment"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.owed-apology-setting-it-to-pay-itself-is-smart-i-ll-do-it-this-week",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Setting it to pay itself is smart. I'll do it this week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-suggest.owed-apology-maybe-we-set-payment-up-to-pay-itself-so-it-doesn-t-depend-on-either-of-us-remem",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.owed-apology-the-calendar-then-we-ll-both-see-it-and-it-won-t-be-mine-alone",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "The calendar, then. We'll both see it, and it won't be mine alone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-suggest.owed-apology-maybe-we-put-the-date-on-the-calendar-where-we-both-see-it-so-payment-isn-t-just",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.owed-apology-what-if-the-account-runs-short-the-day-it-pays-itself",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What if the account runs short the day it pays itself?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-suggest.owed-apology-maybe-we-set-payment-up-to-pay-itself-so-it-doesn-t-depend-on-either-of-us-remem",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.owed-apology-i-d-rather-keep-paying-it-by-hand-i-want-to-know-it-went-through",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather keep paying it by hand. I want to know it went through.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-suggest.owed-apology-maybe-we-set-payment-up-to-pay-itself-so-it-doesn-t-depend-on-either-of-us-remem",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.owed-apology-good-thank-you-that-takes-a-worry-off-both-of-us",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Thank you. That takes a worry off both of us.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "agree",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.owed-apology-then-we-keep-a-month-s-worth-aside-for-that-that-s-the-part-we-d-have-to-build",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Then we keep a month's worth aside for that. That's the part we'd have to build.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.owed-apology-what-if-the-account-runs-short-the-day-it-pays-itself",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.owed-apology-if-you-check-it-each-time-that-s-fine-just-tell-me-when-it-s-done",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "If you check it each time, that's fine. Just tell me when it's done.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.owed-apology-by-hand-is-how-it-got-missed-can-you-at-least-set-a-reminder",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "By hand is how it got missed. Can you at least set a reminder?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "decline",
+          "beat": "suggest"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.owed-apology-the-night-i-saw-the-notice-about-payment-i-sat-in-the-car-for-an-hour-before-i-c",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "The night I saw the notice about {payment}, I sat in the car for an hour before I came in.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "apologize",
+          "beat": "story",
+          "requiresFacts": ["payment"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.owed-apology-when-i-heard-what-had-happened-with-payment-i-didn-t-know-whether-to-be-angry-or",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "When I heard what had happened with {payment}, I didn't know whether to be angry or scared.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "tell",
+          "beat": "story",
+          "requiresFacts": ["payment"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.owed-apology-an-hour-in-the-car-what-were-you-thinking-about",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "An hour in the car? What were you thinking about?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-story.owed-apology-the-night-i-saw-the-notice-about-payment-i-sat-in-the-car-for-an-hour-before-i-c",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.owed-apology-which-one-was-it-in-the-end-angry-or-scared",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Which one was it, in the end, angry or scared?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-story.owed-apology-when-i-heard-what-had-happened-with-payment-i-didn-t-know-whether-to-be-angry-or",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.owed-apology-i-sat-in-the-dark-for-a-while-that-night-too-i-couldn-t-say-it-out-loud",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I sat in the dark for a while that night too. I couldn't say it out loud.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-story.owed-apology-the-night-i-saw-the-notice-about-payment-i-sat-in-the-car-for-an-hour-before-i-c",
+          "beat": "story"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-story.owed-apology-when-i-heard-what-had-happened-with-payment-i-didn-t-know-whether-to-be-angry-or",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.owed-apology-thank-you-for-telling-me-i-didn-t-know-it-hit-you-like-that",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me. I didn't know it hit you like that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-story.owed-apology-the-night-i-saw-the-notice-about-payment-i-sat-in-the-car-for-an-hour-before-i-c",
+          "beat": "story"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.continue-story.owed-apology-when-i-heard-what-had-happened-with-payment-i-didn-t-know-whether-to-be-angry-or",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.owed-apology-how-i-d-say-it-to-you-without-it-turning-into-a-fight-i-didn-t-find-a-way",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "How I'd say it to you without it turning into a fight. I didn't find a way.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.owed-apology-an-hour-in-the-car-what-were-you-thinking-about",
+          "beat": "story"
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.owed-apology-scared-mostly-angry-was-easier-to-say-so-that-s-the-one-you-heard-first",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Scared, mostly. Angry was easier to say, so that's the one you heard first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.owed-apology-which-one-was-it-in-the-end-angry-or-scared",
+          "beat": "story"
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.owed-apology-did-you-you-never-said-that-what-was-it-you-couldn-t-say",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Did you? You never said that. What was it you couldn't say?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.owed-apology-then-we-were-both-sitting-in-the-dark-i-m-glad-we-re-not-anymore",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we were both sitting in the dark. I'm glad we're not anymore.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "tell",
+          "beat": "story"
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.owed-apology-i-ll-tell-you-the-rest-when-it-doesn-t-hurt-as-much-i-promise",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll tell you the rest when it doesn't hurt as much. I promise.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "owed-apology",
+          "key": "routine",
+          "after": "thank",
+          "beat": "story"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "elements": [
+        "a-year-of-short-withholding-comes-due-at-once",
+        "home-equity-is-the-savings-and-the-race-uses-it-up"
+      ]
     }
   ]
 }
