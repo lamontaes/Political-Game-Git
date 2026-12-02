@@ -32,7 +32,7 @@
     "src/english/grounded-english.ts": 2
   },
   "dataHeldLines": {
-    "src/bench/data/controls.json": 612,
+    "src/bench/data/controls.json": 611,
     "src/bench/data/whole-figures.json": 3,
     "src/director/data/local-address.json": 1
   }
