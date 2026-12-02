@@ -5,10 +5,10 @@ area: play
 kind: bug
 priority: 2
 size: S
-status: open
+status: merged
 standard: 2
 claimed-by:
-pr:
+pr: #11253
 after:
 blocked-on:
 lead: play-first
@@ -18,6 +18,7 @@ root: none
 source: "Playtester P3, Nov 13, 2026 (crew line #8928, comment 6844698994)"
 checked:
 claimed-at:
+merged-at: 2026-12-02T06:23:04.892Z
 ---
 
 **What.** On the campaign trail, pressing Give a speech, then each opener, point and closing, closes the speech card and shows Knock on doors selected; nothing says the speech moved on. A player who does not click the Give a speech tile again after every step thinks the button is dead. Under Speak a stray ': 0 / 1' shows where the tile was. Seen: the campaign trail's speech card after each choice.
