@@ -218,6 +218,7 @@
     "storiesPerIssue": {
       "value": 1,
       "tag": "TUNABLE",
+      "role": "level",
       "source": "Stories and briefs one issue of a local outlet holds: a week's space over this is the issues a week its newsroom fills, between one and one a day (Pew 2019 study of local news: local outlets run about 0.6 civic stories a day across their staff; with the briefs column an issue holds about one item of the town's own record). A staff with room for fewer stories than days sits less often.",
       "spread": [1, 3]
     },
