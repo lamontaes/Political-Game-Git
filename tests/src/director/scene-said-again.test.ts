@@ -126,4 +126,66 @@ describe("an office said once in a scene", () => {
     expect(after).toContain(`Good. I'll tell the ${office} committee tonight.`);
     expect(after.filter((text) => text.includes("the the "))).toEqual([]);
   });
+
+  it("counts only what was said on the path: a reply that names it first shortens what follows it, and an option not picked does not", () => {
+    const parts: BankPart[] = [
+      part(
+        "narrate-2",
+        "narrate",
+        "narrate",
+        "narrator" as never,
+        "{name} stops by after supper.",
+      ),
+      part(
+        "state-2",
+        "state",
+        "request",
+        "asker",
+        "Will you file this year, {first}?",
+      ),
+      part("agree-2", "reply", "agree", "asked", "Yes, I will.", "request"),
+      part(
+        "decline-2",
+        "reply",
+        "decline",
+        "asked",
+        "Not for {office}.",
+        "request",
+      ),
+      part(
+        "thank-2",
+        "follow",
+        "thank",
+        "asker",
+        "Then {office} has a candidate.",
+        "agree",
+      ),
+      part(
+        "accept-2",
+        "follow",
+        "accept",
+        "asker",
+        "Then {office} waits.",
+        "decline",
+      ),
+    ];
+    const result = composeSceneTalk(
+      core,
+      director,
+      { askerId, askedId },
+      type,
+      facts,
+      {},
+      { ...HELD, parts },
+    );
+    if (result.kind !== "composed") throw new Error(result.reason);
+    const office = facts.office!.text;
+    const answer = (move: string) =>
+      result.talk.tree.replies.find((row) => row.line.move === move)!.next!
+        .lines[0]!.text;
+    // Nothing on the yes path named it: the decline offered beside it was not said.
+    expect(answer("agree")).toBe(`Then ${office} has a candidate.`);
+    // The no named it first: the answer to it says it short.
+    expect(answer("decline")).toBe("Then the seat waits.");
+  });
 });

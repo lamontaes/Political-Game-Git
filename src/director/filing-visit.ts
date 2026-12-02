@@ -19,11 +19,14 @@ import { applyCoreEvent } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import {
   composeSceneTalk,
+  saysAttributively,
+  shortAfterSaid,
   type PurposeType,
   type TreeNode,
 } from "./scene-talk";
 import { spoken, spokenDate, spokenWhen, stateInSentence } from "./words";
 import {
+  pieceText,
   wordSceneMove,
   type Fact,
   type SceneTalkStep,
@@ -672,28 +675,46 @@ function visitLine(
 ): { text: string; sourceRecordIds: readonly string[] } | null {
   const speakerId =
     speaker === "clerk" ? (visit.clerkId ?? visit.playerId) : visit.playerId;
-  const worded = wordSceneMove({
-    move: {
-      step,
-      move,
-      role:
-        step === "narrate"
-          ? "narrator"
-          : speaker === "clerk"
-            ? "asker"
-            : "asked",
-      purpose: "filing-clerk",
-      key: "routine",
-      ...(after ? { after } : {}),
-    },
+  // An office or seat said in full at the counter is said short after
+  // (scene-talk.ts shortAfterSaid), unless the piece names something longer
+  // with it ("the {seat} race").
+  const short = shortAfterSaid(
     facts,
-    seed: core.seed,
-    speakerId,
-    traits:
-      step === "narrate" ? {} : (core.people.get(speakerId)?.traits ?? {}),
-    momentKey,
-    said,
-  });
+    visit.lines.map((line) => line.text),
+  );
+  const wordWith = (known: Readonly<Record<string, Fact>>) =>
+    wordSceneMove({
+      move: {
+        step,
+        move,
+        role:
+          step === "narrate"
+            ? "narrator"
+            : speaker === "clerk"
+              ? "asker"
+              : "asked",
+        purpose: "filing-clerk",
+        key: "routine",
+        ...(after ? { after } : {}),
+      },
+      facts: known,
+      seed: core.seed,
+      speakerId,
+      traits:
+        step === "narrate" ? {} : (core.people.get(speakerId)?.traits ?? {}),
+      momentKey,
+      said,
+    });
+  let worded = wordWith(short);
+  if (
+    short !== facts &&
+    worded &&
+    "pieceKey" in worded &&
+    [worded.pieceKey, ...(worded.pieceKeys ?? [])].some((key) =>
+      saysAttributively(pieceText(key), short, facts),
+    )
+  )
+    worded = wordWith(facts);
   if (!worded || !("text" in worded)) return null;
   said.add(worded.pieceKey);
   return {

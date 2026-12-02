@@ -274,6 +274,28 @@
   "slotAgain": {
     "about": "Once a line in a scene has said an office or a seat in full, every later line of that scene says it short (the CTO, Dec 2, on Story Home's grade of the clerk's lines: \"county commissioner in District 1\" three times in four lines; the owner, Nov 12: \"saying the full name every time. There needs to be pronouns and titles\"). By the slot the line fills; words only, the scene composer reads them (src/director/scene-talk.ts).",
     "office": "the seat",
-    "seat": "the seat"
+    "seat": "the seat",
+    "nounsAfter": [
+      "debate",
+      "debates",
+      "race",
+      "races",
+      "campaign",
+      "campaigns",
+      "committee",
+      "seat",
+      "election",
+      "elections",
+      "primary",
+      "ballot",
+      "filing",
+      "office",
+      "forum",
+      "candidate",
+      "candidates",
+      "job",
+      "post",
+      "vote"
+    ]
   }
 }

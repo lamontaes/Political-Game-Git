@@ -1801,7 +1801,7 @@ export function composeSceneTalk(
   };
   // What each line said on a path, by its piece: an office said once is said
   // short after (said-as.json slotAgain).
-  const textOfPiece = new Map<string, string>();
+  const textOfPiece = new Map<string, Set<string>>();
   const render = (
     use: FitUse,
     speakerId: PersonId,
@@ -1810,9 +1810,12 @@ export function composeSceneTalk(
     said: ReadonlySet<string>,
     onlyTagged = false,
     given: typeof facts = facts,
+    // The lines said on the path, where `said` also holds options offered
+    // and not picked: only what was said counts as an office said in full.
+    spoken: ReadonlySet<string> = said,
   ): SceneTalkLine | null => {
     const full = given === facts ? heard(said) : given;
-    const known = saidAgain(full, said, textOfPiece);
+    const known = saidAgain(full, spoken, textOfPiece);
     // The English engine picks and words the piece; the director only says
     // which move this is, who says it and what it answers.
     // A talk does not close two branches on the same words while another close
@@ -1874,7 +1877,11 @@ export function composeSceneTalk(
       unusedGap = worded.unused;
       return null;
     }
-    textOfPiece.set(worded.pieceKey, worded.text);
+    // Every wording a piece was said in is kept: a short one said on another
+    // branch never hides the full one.
+    let texts = textOfPiece.get(worded.pieceKey);
+    if (!texts) textOfPiece.set(worded.pieceKey, (texts = new Set()));
+    texts.add(worded.text);
     // A reaction is told, not said ("Ryan Wagner grumbles something and
     // heads for the door"): the narrator speaks it.
     const role = use.move === "react" ? "narrator" : use.role;
@@ -3079,6 +3086,7 @@ export function composeSceneTalk(
         seen,
         tagged,
         heard(path.said),
+        path.said,
       );
     const offered = replyStep({
       candidates: fresh,
@@ -3374,18 +3382,26 @@ export function composeSceneTalk(
 }
 
 /** The short form of a slot once a scene has said it in full (data/english/said-as.json `slotAgain`). */
+const SLOT_AGAIN_ROW = (
+  saidAsFile as unknown as {
+    slotAgain: Record<string, string | readonly string[]>;
+  }
+).slotAgain;
 const SLOT_AGAIN = Object.fromEntries(
-  Object.entries(
-    (saidAsFile as unknown as { slotAgain: Record<string, string> }).slotAgain,
-  ).filter(([slot]) => slot !== "about"),
+  Object.entries(SLOT_AGAIN_ROW).filter(
+    (row): row is [string, string] =>
+      row[0] !== "about" && typeof row[1] === "string",
+  ),
 );
+/** The nouns a slot names something longer with ("the {office} debate"): the slot keeps its full words before them. */
+const NOUNS_AFTER = (SLOT_AGAIN_ROW.nounsAfter ?? []) as readonly string[];
 
 /**
  * Whether a piece says a slot that is said short here as part of a longer
  * name: an article right before it ("the {office} debate") or a word right
  * after it ("{office} race").
  */
-function saysAttributively(
+export function saysAttributively(
   template: string | undefined,
   known: Readonly<Record<string, Fact>>,
   full: Readonly<Record<string, Fact>>,
@@ -3395,7 +3411,7 @@ function saysAttributively(
     (slot) =>
       known[slot] !== full[slot] &&
       new RegExp(
-        `\\b(?:[Tt]he|[Aa]n?)\\s+\\{${slot}\\}|\\{${slot}\\}\\s+[a-z]`,
+        `\\b(?:[Tt]he|[Aa]n?)\\s+\\{${slot}\\}|\\{${slot}\\}\\s+(?:${NOUNS_AFTER.join("|")})\\b`,
       ).test(template),
   );
 }
@@ -3409,16 +3425,29 @@ function saysAttributively(
 function saidAgain(
   facts: Readonly<Record<string, Fact>>,
   said: ReadonlySet<string>,
-  textOfPiece: ReadonlyMap<string, string>,
+  textOfPiece: ReadonlyMap<string, ReadonlySet<string>>,
+): Readonly<Record<string, Fact>> {
+  return shortAfterSaid(
+    facts,
+    [...said].flatMap((piece) => [...(textOfPiece.get(piece) ?? [])]),
+  );
+}
+
+/**
+ * The facts with each office or seat slot whose full words are already in one
+ * of the texts said (`said-as.json` slotAgain) said short instead, the
+ * records it cites the same. The one rule the scene composer and the filing
+ * counter's own lines both read.
+ */
+export function shortAfterSaid(
+  facts: Readonly<Record<string, Fact>>,
+  texts: readonly string[],
 ): Readonly<Record<string, Fact>> {
   let out: Record<string, Fact> | null = null;
   for (const [slot, again] of Object.entries(SLOT_AGAIN)) {
     const fact = facts[slot];
     if (!fact?.text || fact.text === again) continue;
-    const before = [...said].some((piece) =>
-      textOfPiece.get(piece)?.includes(fact.text),
-    );
-    if (!before) continue;
+    if (!texts.some((text) => text.includes(fact.text))) continue;
     out ??= { ...facts };
     out[slot] = { ...fact, text: again };
   }
