@@ -28,6 +28,7 @@ import { repealFor } from "./legislature";
 import { LAW_SERIES } from "../core2/laws-in-force";
 import {
   announceCandidacy,
+  type AnnounceWay,
   atLargeGroup,
   campaigning,
   checkEligibility,
@@ -788,6 +789,8 @@ export function announceForOffice(
   core: CoreState,
   personId: string,
   contestId: string,
+  /** The way the announcement was made and who was told, where a scene staged one (`ANNOUNCE_WAYS`). */
+  how: { way?: AnnounceWay; toldIds?: readonly string[] } = {},
 ) {
   const api = coreAPI(core);
   const bar = playerFilingBar(api, contestId, undefined, true);
@@ -810,6 +813,8 @@ export function announceForOffice(
     // (the Platform page, `setPlatformStand`).
     platform: [],
     party,
+    ...(how.way ? { way: how.way } : {}),
+    ...(how.toldIds ? { toldIds: how.toldIds } : {}),
   });
 }
 
