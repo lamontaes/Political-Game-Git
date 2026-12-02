@@ -188,4 +188,82 @@ describe("an office said once in a scene", () => {
     // The no named it first: the answer to it says it short.
     expect(answer("decline")).toBe("Then the seat waits.");
   });
+
+  it("says the town once and then 'the town', and the opponent once and then their surname", () => {
+    const parts: BankPart[] = [
+      part(
+        "narrate-3",
+        "narrate",
+        "narrate",
+        "narrator" as never,
+        "{name} stops by after supper.",
+      ),
+      part(
+        "state-3",
+        "state",
+        "request",
+        "asker",
+        "People in {place} want to beat {opponent}. Will you run?",
+      ),
+      part(
+        "agree-3",
+        "reply",
+        "agree",
+        "asked",
+        "For {place}, yes. I can beat {opponent}.",
+        "request",
+      ),
+      part(
+        "decline-3",
+        "reply",
+        "decline",
+        "asked",
+        "Not this year.",
+        "request",
+      ),
+      part(
+        "thank-3",
+        "follow",
+        "thank",
+        "asker",
+        "Then {place} has a race, and {opponent} has a fight.",
+        "agree",
+      ),
+      part(
+        "accept-3",
+        "follow",
+        "accept",
+        "asker",
+        "Then {opponent} walks in.",
+        "decline",
+      ),
+    ];
+    const withOpponent = {
+      ...facts,
+      place: { text: "Millbrook", sourceRecordIds: ["test:place"] },
+      opponent: {
+        text: "Dana Lee, a member of the council",
+        bare: "Dana Lee",
+        sourceRecordIds: ["test:opponent"],
+      },
+    };
+    const result = composeSceneTalk(
+      core,
+      director,
+      { askerId, askedId },
+      type,
+      withOpponent,
+      {},
+      { ...HELD, parts },
+    );
+    if (result.kind !== "composed") throw new Error(result.reason);
+    expect(result.talk.state.text).toContain("Millbrook");
+    expect(result.talk.state.text).toContain(
+      "Dana Lee, a member of the council",
+    );
+    const all = lines(result.talk.tree);
+    expect(all).toContain("For the town, yes. I can beat Lee.");
+    expect(all).toContain("Then the town has a race, and Lee has a fight.");
+    expect(all).toContain("Then Lee walks in.");
+  });
 });

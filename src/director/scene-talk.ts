@@ -3446,10 +3446,19 @@ export function shortAfterSaid(
   let out: Record<string, Fact> | null = null;
   for (const [slot, again] of Object.entries(SLOT_AGAIN)) {
     const fact = facts[slot];
-    if (!fact?.text || fact.text === again) continue;
-    if (!texts.some((text) => text.includes(fact.text))) continue;
+    if (!fact?.text) continue;
+    // A person's short form is their surname: the last word of their name,
+    // without the appositive that says what they are.
+    const name = fact.bare ?? fact.text.split(",")[0]!.trim();
+    const short = again.replace("{surname}", name.split(/\s+/).at(-1)!);
+    if (fact.text === short) continue;
+    const said = (text: string) =>
+      text.includes(fact.text) || (!!fact.bare && text.includes(fact.bare));
+    if (!texts.some(said)) continue;
     out ??= { ...facts };
-    out[slot] = { ...fact, text: again };
+    const { bare, ...rest } = fact;
+    void bare;
+    out[slot] = { ...rest, text: short };
   }
   return out ?? facts;
 }
