@@ -10,6 +10,7 @@ import type { CalibrationTable } from "./calibration";
 import {
   renderGroundedEnglish,
   type EnglishSurface,
+  type GroundedEnglishFact,
   type GroundedEnglishPacket,
 } from "./grounded-english";
 
@@ -18,6 +19,8 @@ export interface Fact {
   sourceRecordIds: readonly string[];
   /** The value without what a name's first mention adds (grounded-english.ts `bare`). */
   bare?: string;
+  /** The phrases a slot said again drops where they end a sentence (grounded-english.ts `tails`). */
+  tails?: GroundedEnglishFact["tails"];
 }
 export interface Variant {
   key: string;
