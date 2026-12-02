@@ -1263,9 +1263,20 @@ export function composeJournal(
         !(placeName(person.placeId)?.text ?? "").endsWith(from)
       )
         facts["moved-from"] = { text: from, sourceRecordIds: [move.id] };
+      // Who came is what the move's own record says (the moves engine names
+      // the children at home that day, in its people or its `childIds`), not
+      // every child born before it: a grown child living elsewhere stayed.
+      const cameWith = new Set<string>([
+        ...(move?.personIds ?? []),
+        ...String(move?.facts.childIds ?? "")
+          .split(" ")
+          .filter(Boolean),
+      ]);
       const children = made.flatMap((entry) => {
         const child =
-          entry.kind === "family:child" && entry.date < moment.date
+          entry.kind === "family:child" &&
+          entry.date < moment.date &&
+          cameWith.has(String(entry.facts?.otherPersonId))
             ? core.people.get(entry.facts?.otherPersonId as PersonId)
             : undefined;
         const relation = child ? kin.get(child.id) : undefined;

@@ -348,6 +348,12 @@ export function useFit(
   if (u.outcome && u.outcome !== use.outcome) return -one;
   // A beat's lines play inside that beat only, and the rest only outside beats.
   if (!beatFits(u.beat, use.beat)) return -one;
+  // A beat's opening line written to follow the ask's own yes or no (its
+  // `after`) opens that beat only at the top of the scene: inside another
+  // beat the same reply answers that beat, not the ask, so a nested opening
+  // is written for its chain or with no `after`.
+  if (u.step === "continue" && u.beat && u.after && u.beat !== use.beat)
+    return -one;
   if (u.requiresFacts?.some((name) => !facts[name])) return -one;
   if (u.onlyWhen?.some((name) => !facts[name])) return -one;
   if (u.excludesFacts?.some((name) => facts[name])) return -one;
