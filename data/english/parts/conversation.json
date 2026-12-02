@@ -4724,10 +4724,10 @@
       "date": "2026-11-18"
     },
     {
-      "key": "conversation.address-point-answer-agree.i-d-like-to-see-decider-to-name",
+      "key": "conversation.address-point-answer-agree.i-d-like-to-see-decider-to",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "I'd like to see {decider} {to}, {name}.",
+      "text": "I'd like to see {decider} {to}.",
       "uses": [
         {
           "move": "address-point-answer-agree",
@@ -4748,17 +4748,22 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-agree.somebody-finally-said-it-out-loud-name",
+      "key": "conversation.address-point-answer-agree.somebody-finally-said-it-out-loud-on-said",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "Somebody finally said it out loud, {name}.",
+      "text": "Somebody finally said it out loud on {said}.",
       "uses": [
         {
           "move": "address-point-answer-agree",
           "subject": "address-point",
           "role": "answer",
           "choice": "agree",
-          "requiresFacts": ["stand-decided", "wants-it", "president-for"]
+          "requiresFacts": [
+            "stand-decided",
+            "wants-it",
+            "president-for",
+            "said"
+          ]
         }
       ],
       "bearing": "warm",
@@ -4771,10 +4776,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-agree.to-against-never-made-sense-to-me-name",
+      "key": "conversation.address-point-answer-agree.to-against-never-made-sense-to-me",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "To {against} never made sense to me, {name}.",
+      "text": "To {against} never made sense to me.",
       "uses": [
         {
           "move": "address-point-answer-agree",
@@ -4795,10 +4800,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-agree.you-re-not-alone-on-it-name-i-d-to-too",
+      "key": "conversation.address-point-answer-agree.you-re-not-alone-on-it-i-d-to-too",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "You're not alone on it, {name}. I'd {to} too.",
+      "text": "You're not alone on it. I'd {to} too.",
       "uses": [
         {
           "move": "address-point-answer-agree",
@@ -4819,17 +4824,18 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-agree.i-d-against-too-name",
+      "key": "conversation.address-point-answer-agree.i-d-against-too",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "I'd {against} too, {name}.",
+      "text": "I'd {against} too.",
       "uses": [
         {
           "move": "address-point-answer-agree",
           "subject": "address-point",
           "role": "answer",
           "choice": "agree",
-          "requiresFacts": ["stand-decided", "wants-not", "against"]
+          "requiresFacts": ["stand-decided", "wants-not", "against"],
+          "excludesFacts": ["law-in-force"]
         }
       ],
       "bearing": "calm",
@@ -4842,17 +4848,18 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-agree.name-you-re-right-we-should-against",
+      "key": "conversation.address-point-answer-agree.you-re-right-we-should-against",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "{name}, you're right. We should {against}.",
+      "text": "You're right. We should {against}.",
       "uses": [
         {
           "move": "address-point-answer-agree",
           "subject": "address-point",
           "role": "answer",
           "choice": "agree",
-          "requiresFacts": ["stand-decided", "wants-not", "against"]
+          "requiresFacts": ["stand-decided", "wants-not", "against"],
+          "excludesFacts": ["law-in-force"]
         }
       ],
       "bearing": "braced",
@@ -4865,17 +4872,17 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-agree.not-everything-needs-doing-name-i-d-leave-it",
+      "key": "conversation.address-point-answer-agree.i-d-leave-said-alone",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "Not everything needs doing, {name}. I'd leave it.",
+      "text": "I'd leave {said} alone.",
       "uses": [
         {
           "move": "address-point-answer-agree",
           "subject": "address-point",
           "role": "answer",
           "choice": "agree",
-          "requiresFacts": ["stand-decided", "wants-not"]
+          "requiresFacts": ["stand-decided", "wants-not", "said"]
         }
       ],
       "bearing": "calm",
@@ -4934,10 +4941,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-agree.i-haven-t-decided-either-name-it-depends-on-decider",
+      "key": "conversation.address-point-answer-agree.i-haven-t-decided-either-it-depends-on-decider",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "I haven't decided either, {name}. It depends on {decider}.",
+      "text": "I haven't decided either. It depends on {decider}.",
       "uses": [
         {
           "move": "address-point-answer-agree",
@@ -4958,10 +4965,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-agree.i-can-t-tell-yet-name-i-d-want-to-see-place-first",
+      "key": "conversation.address-point-answer-agree.i-can-t-tell-yet-i-d-want-to-see-place-first",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "I can't tell yet, {name}. I'd want to see {place} first.",
+      "text": "I can't tell yet. I'd want to see {place} first.",
       "uses": [
         {
           "move": "address-point-answer-agree",
@@ -4981,17 +4988,17 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-agree.neither-of-us-has-to-decide-tonight-name",
+      "key": "conversation.address-point-answer-agree.neither-of-us-has-to-settle-said-tonight",
       "move": "address-point-answer-agree",
       "kind": "spoken",
-      "text": "Neither of us has to decide tonight, {name}.",
+      "text": "Neither of us has to settle {said} tonight.",
       "uses": [
         {
           "move": "address-point-answer-agree",
           "subject": "address-point",
           "role": "answer",
           "choice": "agree",
-          "requiresFacts": ["stand-unsure"]
+          "requiresFacts": ["stand-unsure", "said"]
         }
       ],
       "bearing": "warm",
@@ -5156,17 +5163,18 @@
       "date": "2026-11-18"
     },
     {
-      "key": "conversation.address-point-answer-disagree.i-see-it-the-other-way-name-i-d-against",
+      "key": "conversation.address-point-answer-disagree.i-see-it-the-other-way-i-d-against",
       "move": "address-point-answer-disagree",
       "kind": "spoken",
-      "text": "I see it the other way, {name}. I'd {against}.",
+      "text": "I see it the other way. I'd {against}.",
       "uses": [
         {
           "move": "address-point-answer-disagree",
           "subject": "address-point",
           "role": "answer",
           "choice": "disagree",
-          "requiresFacts": ["stand-decided", "wants-it", "against"]
+          "requiresFacts": ["stand-decided", "wants-it", "against"],
+          "excludesFacts": ["law-in-force"]
         }
       ],
       "bearing": "braced",
@@ -5179,10 +5187,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-disagree.i-wouldn-t-to-name-not-yet",
+      "key": "conversation.address-point-answer-disagree.i-wouldn-t-to-not-yet",
       "move": "address-point-answer-disagree",
       "kind": "spoken",
-      "text": "I wouldn't {to}, {name}. Not yet.",
+      "text": "I wouldn't {to}. Not yet.",
       "uses": [
         {
           "move": "address-point-answer-disagree",
@@ -5203,10 +5211,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-disagree.i-don-t-think-decider-should-to-name",
+      "key": "conversation.address-point-answer-disagree.i-don-t-think-decider-should-to",
       "move": "address-point-answer-disagree",
       "kind": "spoken",
-      "text": "I don't think {decider} should {to}, {name}.",
+      "text": "I don't think {decider} should {to}.",
       "uses": [
         {
           "move": "address-point-answer-disagree",
@@ -5227,10 +5235,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-disagree.i-d-want-decider-to-to-name",
+      "key": "conversation.address-point-answer-disagree.i-d-want-decider-to-to",
       "move": "address-point-answer-disagree",
       "kind": "spoken",
-      "text": "I'd want {decider} to {to}, {name}.",
+      "text": "I'd want {decider} to {to}.",
       "uses": [
         {
           "move": "address-point-answer-disagree",
@@ -5251,17 +5259,17 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-disagree.i-d-say-yes-to-it-name-maybe-for-other-reasons",
+      "key": "conversation.address-point-answer-disagree.i-d-say-yes-to-said-maybe-for-other-reasons",
       "move": "address-point-answer-disagree",
       "kind": "spoken",
-      "text": "I'd say yes to it, {name}. Maybe for other reasons.",
+      "text": "I'd say yes to {said}. Maybe for other reasons.",
       "uses": [
         {
           "move": "address-point-answer-disagree",
           "subject": "address-point",
           "role": "answer",
           "choice": "disagree",
-          "requiresFacts": ["stand-decided", "wants-not"]
+          "requiresFacts": ["stand-decided", "wants-not", "said"]
         }
       ],
       "bearing": "calm",
@@ -5274,10 +5282,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-disagree.your-job-at-employer-shapes-how-you-see-it-name",
+      "key": "conversation.address-point-answer-disagree.your-job-at-employer-shapes-how-you-see-it",
       "move": "address-point-answer-disagree",
       "kind": "spoken",
-      "text": "Your job at {employer} shapes how you see it, {name}.",
+      "text": "Your job at {employer} shapes how you see it.",
       "uses": [
         {
           "move": "address-point-answer-disagree",
@@ -5297,10 +5305,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-disagree.place-isn-t-the-only-town-that-counts-name",
+      "key": "conversation.address-point-answer-disagree.place-isn-t-the-only-town-that-counts",
       "move": "address-point-answer-disagree",
       "kind": "spoken",
-      "text": "{place} isn't the only town that counts, {name}.",
+      "text": "{place} isn't the only town that counts.",
       "uses": [
         {
           "move": "address-point-answer-disagree",
@@ -5320,17 +5328,17 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-disagree.it-isn-t-simple-name-i-still-lean-the-other-way",
+      "key": "conversation.address-point-answer-disagree.on-said-it-isn-t-simple-and-i-lean-the-other-way",
       "move": "address-point-answer-disagree",
       "kind": "spoken",
-      "text": "It isn't simple, {name}. I still lean the other way.",
+      "text": "On {said}, it isn't simple, and I lean the other way.",
       "uses": [
         {
           "move": "address-point-answer-disagree",
           "subject": "address-point",
           "role": "answer",
           "choice": "disagree",
-          "requiresFacts": ["stand-unsure"]
+          "requiresFacts": ["stand-unsure", "said"]
         }
       ],
       "bearing": "calm",
@@ -5455,10 +5463,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-here.did-state-ever-try-it-name",
+      "key": "conversation.address-point-answer-here.did-state-ever-try-it",
       "move": "address-point-answer-here",
       "kind": "spoken",
-      "text": "Did {state} ever try it, {name}?",
+      "text": "Did {state} ever try it?",
       "uses": [
         {
           "move": "address-point-answer-here",
@@ -5669,18 +5677,17 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-back-agree.i-ll-be-watching-what-decider-does-with-it",
+      "key": "conversation.address-point-back-agree.i-ll-be-watching-what-happens-with-it",
       "move": "address-point-back-agree",
       "kind": "spoken",
-      "text": "I'll be watching what {decider} does with it.",
+      "text": "I'll be watching what happens with it.",
       "uses": [
         {
           "move": "address-point-back-agree",
           "subject": "address-point-back",
           "role": "closer",
           "stages": ["agree"],
-          "requiresFacts": ["policy-point", "decider"],
-          "excludesFacts": ["law-in-force"]
+          "requiresFacts": ["policy-point"]
         }
       ],
       "piece": {
@@ -5715,33 +5722,6 @@
         "part": "closer"
       },
       "bearing": "glad",
-      "elements": [
-        "someone-finds-another-person-who-shares-their-view",
-        "family-agreement-decides-whether-politics-can-be-spoken"
-      ],
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02"
-    },
-    {
-      "key": "conversation.address-point-back-agree.it-s-what-i-see-at-employer",
-      "move": "address-point-back-agree",
-      "kind": "spoken",
-      "text": "It's what I see at {employer}.",
-      "uses": [
-        {
-          "move": "address-point-back-agree",
-          "subject": "address-point-back",
-          "role": "reason",
-          "stages": ["agree"],
-          "requiresFacts": ["policy-point", "why-work", "employer"]
-        }
-      ],
-      "piece": {
-        "of": "address-point-back",
-        "part": "reason"
-      },
-      "bearing": "calm",
       "elements": [
         "someone-finds-another-person-who-shares-their-view",
         "family-agreement-decides-whether-politics-can-be-spoken"
@@ -5928,17 +5908,17 @@
       "date": "2026-11-18"
     },
     {
-      "key": "conversation.address-point-back-disagree.ask-me-again-after-decider-votes",
+      "key": "conversation.address-point-back-disagree.ask-me-again-after-the-vote",
       "move": "address-point-back-disagree",
       "kind": "spoken",
-      "text": "Ask me again after {decider} votes.",
+      "text": "Ask me again after the vote.",
       "uses": [
         {
           "move": "address-point-back-disagree",
           "subject": "address-point-back",
           "role": "closer",
           "stages": ["disagree"],
-          "requiresFacts": ["policy-point", "decider"],
+          "requiresFacts": ["policy-point"],
           "excludesFacts": ["law-in-force"]
         }
       ],
@@ -6010,17 +5990,17 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-back-disagree.maybe-decider-settles-it-for-us",
+      "key": "conversation.address-point-back-disagree.maybe-the-vote-settles-it-for-us",
       "move": "address-point-back-disagree",
       "kind": "spoken",
-      "text": "Maybe {decider} settles it for us.",
+      "text": "Maybe the vote settles it for us.",
       "uses": [
         {
           "move": "address-point-back-disagree",
           "subject": "address-point-back",
           "role": "closer",
           "stages": ["disagree"],
-          "requiresFacts": ["policy-point", "decider"],
+          "requiresFacts": ["policy-point"],
           "excludesFacts": ["law-in-force"]
         }
       ],
@@ -6056,33 +6036,6 @@
         "part": "reason"
       },
       "bearing": "calm",
-      "elements": [
-        "parents-split-on-party-argue-at-supper",
-        "agreed-to-disagree-until-the-visit-blew-up"
-      ],
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02"
-    },
-    {
-      "key": "conversation.address-point-back-disagree.money-in-place-is-why-i-see-it-this-way",
-      "move": "address-point-back-disagree",
-      "kind": "spoken",
-      "text": "Money in {place} is why I see it this way.",
-      "uses": [
-        {
-          "move": "address-point-back-disagree",
-          "subject": "address-point-back",
-          "role": "reason",
-          "stages": ["disagree"],
-          "requiresFacts": ["policy-point", "why-money", "place"]
-        }
-      ],
-      "piece": {
-        "of": "address-point-back",
-        "part": "reason"
-      },
-      "bearing": "guarded",
       "elements": [
         "parents-split-on-party-argue-at-supper",
         "agreed-to-disagree-until-the-visit-blew-up"
@@ -37634,10 +37587,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-answer-agree.about-matters-more-than-people-admit",
+      "key": "conversation.own-view-answer-agree.on-about-people-don-t-admit-how-much-it-matters",
       "move": "own-view-answer-agree",
       "kind": "spoken",
-      "text": "{about} matters more than people admit.",
+      "text": "On {about}, people don't admit how much it matters.",
       "uses": [
         {
           "move": "own-view-answer-agree",
@@ -37886,10 +37839,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-answer-disagree.about-is-worth-a-try",
+      "key": "conversation.own-view-answer-disagree.on-about-i-d-say-it-s-worth-a-try",
       "move": "own-view-answer-disagree",
       "kind": "spoken",
-      "text": "{about} is worth a try.",
+      "text": "On {about}, I'd say it's worth a try.",
       "uses": [
         {
           "move": "own-view-answer-disagree",
@@ -37964,10 +37917,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-answer-why.when-did-about-start-to-matter-to-you",
+      "key": "conversation.own-view-answer-why.why-about-of-all-things",
       "move": "own-view-answer-why",
       "kind": "spoken",
-      "text": "When did {about} start to matter to you?",
+      "text": "Why {about}, of all things?",
       "uses": [
         {
           "move": "own-view-answer-why",
@@ -37984,10 +37937,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-answer-why.what-would-change-your-mind-on-about",
+      "key": "conversation.own-view-answer-why.what-s-behind-about-for-you",
       "move": "own-view-answer-why",
       "kind": "spoken",
-      "text": "What would change your mind on {about}?",
+      "text": "What's behind {about} for you?",
       "uses": [
         {
           "move": "own-view-answer-why",
@@ -38483,17 +38436,17 @@
       "bearing": "calm"
     },
     {
-      "key": "conversation.address-point-answer-instead.so-what-would-you-do-instead-name",
+      "key": "conversation.address-point-answer-instead.what-would-you-do-about-said-instead",
       "move": "address-point-answer-instead",
       "kind": "spoken",
-      "text": "So what would you do instead, {name}?",
+      "text": "What would you do about {said} instead?",
       "uses": [
         {
           "move": "address-point-answer-instead",
           "subject": "address-point",
           "role": "answer",
           "choice": "instead",
-          "requiresFacts": ["stand-decided"]
+          "requiresFacts": ["stand-decided", "stand-against", "said"]
         }
       ],
       "bearing": "curious",
@@ -38513,7 +38466,7 @@
           "subject": "address-point",
           "role": "answer",
           "choice": "instead",
-          "requiresFacts": ["stand-decided", "decider"]
+          "requiresFacts": ["stand-decided", "stand-against", "decider"]
         }
       ],
       "bearing": "curious",
@@ -38523,17 +38476,18 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-instead.if-not-that-then-what-name",
+      "key": "conversation.address-point-answer-instead.if-we-don-t-to-then-what",
       "move": "address-point-answer-instead",
       "kind": "spoken",
-      "text": "If not that, then what, {name}?",
+      "text": "If we don't {to}, then what?",
       "uses": [
         {
           "move": "address-point-answer-instead",
           "subject": "address-point",
           "role": "answer",
           "choice": "instead",
-          "requiresFacts": ["stand-decided"]
+          "requiresFacts": ["stand-decided", "stand-against", "to"],
+          "excludesFacts": ["law-in-force"]
         }
       ],
       "bearing": "calm",
@@ -38543,66 +38497,20 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.address-point-answer-instead.what-would-fix-it-name",
+      "key": "conversation.address-point-answer-instead.what-would-you-fix-first-in-place",
       "move": "address-point-answer-instead",
       "kind": "spoken",
-      "text": "What would fix it, {name}?",
+      "text": "What would you fix first in {place}?",
       "uses": [
         {
           "move": "address-point-answer-instead",
           "subject": "address-point",
           "role": "answer",
           "choice": "instead",
-          "requiresFacts": ["stand-decided"]
+          "requiresFacts": ["stand-decided", "stand-against", "place"]
         }
       ],
       "bearing": "curious",
-      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02"
-    },
-    {
-      "key": "conversation.own-view-back-closer.that-s-what-place-looks-like-to-me",
-      "move": "own-view-back-closer",
-      "kind": "spoken",
-      "text": "That's what {place} looks like to me.",
-      "uses": [
-        {
-          "move": "own-view-back-closer",
-          "subject": "own-view-back",
-          "role": "closer",
-          "requiresFacts": ["why-money", "place"]
-        }
-      ],
-      "piece": {
-        "of": "own-view-back",
-        "part": "closer"
-      },
-      "bearing": "calm",
-      "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02"
-    },
-    {
-      "key": "conversation.own-view-back-closer.you-d-see-it-too-at-employer",
-      "move": "own-view-back-closer",
-      "kind": "spoken",
-      "text": "You'd see it too at {employer}.",
-      "uses": [
-        {
-          "move": "own-view-back-closer",
-          "subject": "own-view-back",
-          "role": "closer",
-          "requiresFacts": ["employer"]
-        }
-      ],
-      "piece": {
-        "of": "own-view-back",
-        "part": "closer"
-      },
-      "bearing": "calm",
       "elements": ["a-parent-asks-your-view-to-know-you-not-to-win"],
       "origin": "authored",
       "author": "Story Home",
@@ -38632,10 +38540,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-take-closer.glad-about-came-up-tonight",
+      "key": "conversation.own-view-take-closer.glad-we-got-to-about-tonight",
       "move": "own-view-take-closer",
       "kind": "spoken",
-      "text": "Glad {about} came up tonight.",
+      "text": "Glad we got to {about} tonight.",
       "uses": [
         {
           "move": "own-view-take-closer",
@@ -38656,10 +38564,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-take-closer.we-should-say-about-together-sometime",
+      "key": "conversation.own-view-take-closer.we-should-talk-about-about-again-sometime",
       "move": "own-view-take-closer",
       "kind": "spoken",
-      "text": "We should say {about} together sometime.",
+      "text": "We should talk about {about} again sometime.",
       "uses": [
         {
           "move": "own-view-take-closer",
@@ -38704,10 +38612,10 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-take-closer.about-won-t-change-how-i-see-you",
+      "key": "conversation.own-view-take-closer.our-different-views-on-about-won-t-change-how-i-see-you",
       "move": "own-view-take-closer",
       "kind": "spoken",
-      "text": "{about} won't change how I see you.",
+      "text": "Our different views on {about} won't change how I see you.",
       "uses": [
         {
           "move": "own-view-take-closer",
