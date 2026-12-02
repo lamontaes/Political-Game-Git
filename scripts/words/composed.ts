@@ -850,12 +850,15 @@ export async function playLife(
       }
       const counter: Json = { said: [], offered: [] };
       const screens: ComposedScreen[] = [];
+      // Each screen of the counter's talk and the choice taken, for the page.
+      const steps: { lines: Json[]; choices: Json[]; picked: number }[] = [];
       let visit = (view?.visit ?? view) as Json | null;
       let shown = 0;
       const record = () => {
         const lines = ((visit?.lines ?? []) as Json[]).slice(shown);
         shown = (visit?.lines ?? []).length;
         const choices = (visit?.choices ?? []) as Json[];
+        steps.push({ lines, choices, picked: -1 });
         counter.said.push(...lines.map((line) => String(line.text)));
         counter.offered.push(choices.map((choice) => String(choice.text)));
         screens.push({
@@ -877,6 +880,7 @@ export async function playLife(
           choices.find((row) => row.action?.kind === "file") ??
           choices.find((row) => row.action?.kind === "say");
         if (!choice) break;
+        steps.at(-1)!.picked = choices.indexOf(choice);
         const filing = choice.action?.kind === "file";
         visit = await ask(
           "POST",
@@ -888,6 +892,55 @@ export async function playLife(
         }
       }
       await ask("POST", "/api/filing/leave").catch(() => null);
+      // The counter as a scene for the page: the path played, each choice
+      // offered a branch, the ones not taken ending there (the clerk's talk
+      // is a visit, not a composed tree; Story Home, Dec 2: its lines never
+      // reached the export).
+      const spoken = steps.filter((step) => step.lines.length);
+      if (spoken.length) {
+        let tree: Json | null = null;
+        for (const step of [...spoken].reverse())
+          tree = {
+            lines: step.lines.map((line) => ({
+              text: String(line.text),
+              role: line.speakerId === me ? "asked" : "asker",
+              speakerId: line.speakerId ?? null,
+              parts: line.parts ?? (line.key ? [line.key] : []),
+            })),
+            replies: step.choices.map((choice, at) => ({
+              line: { text: String(choice.text), move: "say", role: "asked" },
+              next: at === step.picked ? tree : null,
+            })),
+          };
+        const clerkIds = [
+          ...new Set(
+            spoken
+              .flatMap((step) => step.lines.map((line) => line.speakerId))
+              .filter((id) => id && id !== me)
+              .map(String),
+          ),
+        ];
+        scenes.push({
+          momentId: `filing-counter:${date()}`,
+          typeKey: "filing-counter",
+          purpose: "filing-counter",
+          date: date(),
+          path: spoken.map((step) => step.picked),
+          lines: spoken.flatMap((step) => step.lines),
+          record: null,
+          tree,
+          ...(clerkIds[0] ? { askerId: clerkIds[0] } : {}),
+          opening: [],
+          narration: [],
+          stage: {
+            cast: clerkIds.map((id) => ({
+              id,
+              role: roleWord(core, me, id) ?? null,
+              bust: faceOf(core, id, "")?.bust ?? null,
+            })),
+          },
+        });
+      }
       if (screens.some((screen) => screen.lines.length))
         texts.push({
           id: `scene:${date()}:${texts.length}`,
