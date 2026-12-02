@@ -5053,28 +5053,6 @@
       "elements": ["state-of-the-city-situation"]
     },
     {
-      "key": "outline-local.today.has-seen-it-up-close",
-      "move": "today",
-      "kind": "spoken",
-      "text": "{body-name} has seen it up close: {today-clause}",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "today",
-          "tie": "stand",
-          "requiresFacts": ["today-clause", "body-name"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-work-centered"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
-    },
-    {
       "key": "outline-local.today.look-at-in-and-what-you-find-is-this",
       "move": "today",
       "kind": "spoken",
@@ -5140,13 +5118,15 @@
           "subject": "town-address",
           "role": "stand-reason",
           "tie": "stand",
-          "requiresFacts": ["belief", "to", "stance-for", "law-not-in-force"]
+          "requiresFacts": ["belief", "to", "stance-for", "law-not-in-force"],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand-reason",
           "tie": "stand",
-          "requiresFacts": ["belief", "to", "stance-for", "law-not-in-force"]
+          "requiresFacts": ["belief", "to", "stance-for", "law-not-in-force"],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "lean": [
@@ -5168,13 +5148,15 @@
           "subject": "town-address",
           "role": "stand-reason",
           "tie": "stand",
-          "requiresFacts": ["belief", "to", "stance-for", "law-not-in-force"]
+          "requiresFacts": ["belief", "to", "stance-for", "law-not-in-force"],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand-reason",
           "tie": "stand",
-          "requiresFacts": ["belief", "to", "stance-for", "law-not-in-force"]
+          "requiresFacts": ["belief", "to", "stance-for", "law-not-in-force"],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
@@ -5222,7 +5204,8 @@
             "policy:budget:parks",
             "policy:budget:police",
             "policy:budget:schools",
-            "policy:budget:welfareAndMedicaid"
+            "policy:budget:welfareAndMedicaid",
+            "stance-for"
           ]
         },
         {
@@ -5258,7 +5241,8 @@
             "policy:budget:parks",
             "policy:budget:police",
             "policy:budget:schools",
-            "policy:budget:welfareAndMedicaid"
+            "policy:budget:welfareAndMedicaid",
+            "stance-for"
           ]
         }
       ],
@@ -5307,7 +5291,8 @@
             "policy:budget:parks",
             "policy:budget:police",
             "policy:budget:schools",
-            "policy:budget:welfareAndMedicaid"
+            "policy:budget:welfareAndMedicaid",
+            "stance-for"
           ]
         }
       ],
@@ -5360,7 +5345,8 @@
             "policy:budget:parks",
             "policy:budget:police",
             "policy:budget:schools",
-            "policy:budget:welfareAndMedicaid"
+            "policy:budget:welfareAndMedicaid",
+            "stance-for"
           ]
         }
       ],
@@ -5383,7 +5369,13 @@
           "subject": "town-address",
           "role": "pledge",
           "tie": "stand",
-          "requiresFacts": ["to", "term-left", "stance-for", "law-not-in-force"]
+          "requiresFacts": [
+            "to",
+            "term-left",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "lean": [
@@ -5405,7 +5397,13 @@
           "subject": "town-address",
           "role": "pledge",
           "tie": "stand",
-          "requiresFacts": ["to", "body-name", "stance-for", "law-not-in-force"]
+          "requiresFacts": [
+            "to",
+            "body-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "lean": [
@@ -5432,7 +5430,8 @@
             "office-title",
             "stance-for",
             "law-not-in-force"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "lean": [
@@ -5609,24 +5608,22 @@
       "elements": ["stump-own-record-as-evidence"]
     },
     {
-      "key": "outline-local.value.is-where-i-d-rather-be-judged-than-anywhere-else",
+      "key": "outline-local.value.i-d-rather-be-judged-on-than-on-anything-else-i-do",
       "move": "value",
       "kind": "spoken",
-      "text": "{theme-short} is where I'd rather be judged than anywhere else.",
+      "text": "I'd rather be judged on {theme-short} than on anything else I do.",
       "uses": [
         {
           "subject": "town-address",
           "role": "value",
           "tie": "stand",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": ["theme-short-plural"]
+          "requiresFacts": ["theme-short"]
         },
         {
           "subject": "campaign-speech",
           "role": "value",
           "tie": "stand",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": ["theme-short-plural"]
+          "requiresFacts": ["theme-short"]
         }
       ],
       "after": ["pledge", "stand", "stand-reason", "answer"],
@@ -5649,13 +5646,15 @@
           "subject": "town-address",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:police", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:police", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:police", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:police", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -5678,13 +5677,15 @@
           "subject": "town-address",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:police", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:police", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:police", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:police", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -5698,22 +5699,24 @@
       "elements": ["neighbors-fear-being-the-next-house"]
     },
     {
-      "key": "outline-local.stand.police-for-good-officers-leave-a-department-that-pays-less-than-the-nex",
+      "key": "outline-local.stand.police-for-good-officers-leave-a-department-that-pays-less-than-the-one",
       "move": "stand",
       "kind": "spoken",
-      "text": "Good officers leave a department that pays less than the next town over. I'd raise the police budget and keep them in {realm-name}.",
+      "text": "Good officers leave a department that pays less than the one next door. I'd raise the police budget and keep them in {realm-name}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:police", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:police", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:police", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:police", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -5736,13 +5739,15 @@
           "subject": "town-address",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:police", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:police", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:police", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:police", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -5766,7 +5771,8 @@
             "policy:budget:police",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -5776,7 +5782,8 @@
             "policy:budget:police",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -5803,7 +5810,8 @@
             "policy:budget:police",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -5813,7 +5821,8 @@
             "policy:budget:police",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -5837,7 +5846,8 @@
             "policy:budget:police",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -5847,7 +5857,8 @@
             "policy:budget:police",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -5874,7 +5885,8 @@
             "policy:budget:police",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -5884,7 +5896,8 @@
             "policy:budget:police",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -5907,13 +5920,23 @@
           "subject": "town-address",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:schools", "realm-name", "stance-for"]
+          "requiresFacts": [
+            "policy:budget:schools",
+            "realm-name",
+            "stance-for"
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:schools", "realm-name", "stance-for"]
+          "requiresFacts": [
+            "policy:budget:schools",
+            "realm-name",
+            "stance-for"
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -5938,13 +5961,23 @@
           "subject": "town-address",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:schools", "realm-name", "stance-for"]
+          "requiresFacts": [
+            "policy:budget:schools",
+            "realm-name",
+            "stance-for"
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:schools", "realm-name", "stance-for"]
+          "requiresFacts": [
+            "policy:budget:schools",
+            "realm-name",
+            "stance-for"
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -5969,13 +6002,23 @@
           "subject": "town-address",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:schools", "realm-name", "stance-for"]
+          "requiresFacts": [
+            "policy:budget:schools",
+            "realm-name",
+            "stance-for"
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:schools", "realm-name", "stance-for"]
+          "requiresFacts": [
+            "policy:budget:schools",
+            "realm-name",
+            "stance-for"
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6000,13 +6043,23 @@
           "subject": "town-address",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:schools", "realm-name", "stance-for"]
+          "requiresFacts": [
+            "policy:budget:schools",
+            "realm-name",
+            "stance-for"
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:schools", "realm-name", "stance-for"]
+          "requiresFacts": [
+            "policy:budget:schools",
+            "realm-name",
+            "stance-for"
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6032,7 +6085,8 @@
             "policy:budget:schools",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -6042,7 +6096,8 @@
             "policy:budget:schools",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6069,7 +6124,8 @@
             "policy:budget:schools",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -6079,7 +6135,8 @@
             "policy:budget:schools",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6103,7 +6160,8 @@
             "policy:budget:schools",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -6113,7 +6171,8 @@
             "policy:budget:schools",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6140,7 +6199,8 @@
             "policy:budget:schools",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -6150,7 +6210,8 @@
             "policy:budget:schools",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6174,7 +6235,8 @@
             "policy:budget:highways",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -6184,7 +6246,8 @@
             "policy:budget:highways",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6211,7 +6274,8 @@
             "policy:budget:highways",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -6221,7 +6285,8 @@
             "policy:budget:highways",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6248,7 +6313,8 @@
             "policy:budget:highways",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -6258,7 +6324,8 @@
             "policy:budget:highways",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6285,7 +6352,8 @@
             "policy:budget:highways",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -6295,7 +6363,8 @@
             "policy:budget:highways",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6319,7 +6388,8 @@
             "policy:budget:highways",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -6329,7 +6399,8 @@
             "policy:budget:highways",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6356,7 +6427,8 @@
             "policy:budget:highways",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -6366,7 +6438,8 @@
             "policy:budget:highways",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6393,7 +6466,8 @@
             "policy:budget:highways",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -6403,7 +6477,8 @@
             "policy:budget:highways",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6423,13 +6498,15 @@
           "subject": "town-address",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:parks", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:parks", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:parks", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:parks", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6443,22 +6520,24 @@
       "elements": ["closure-sign-points-downhill"]
     },
     {
-      "key": "outline-local.stand.parks-for-a-town-that-wants-people-to-stay-gives-them-somewhere-to-be-",
+      "key": "outline-local.stand.parks-for-a-place-that-wants-people-to-stay-gives-them-somewhere-to-be",
       "move": "stand",
       "kind": "spoken",
-      "text": "A town that wants people to stay gives them somewhere to be. I'm for spending more on parks in {realm-name}.",
+      "text": "A place that wants people to stay gives them somewhere to be. I'm for spending more on parks in {realm-name}.",
       "uses": [
         {
           "subject": "town-address",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:parks", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:parks", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:parks", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:parks", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6478,13 +6557,15 @@
           "subject": "town-address",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:parks", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:parks", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:parks", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:parks", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6511,7 +6592,8 @@
             "policy:budget:parks",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -6521,7 +6603,8 @@
             "policy:budget:parks",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6545,7 +6628,8 @@
             "policy:budget:parks",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -6555,7 +6639,8 @@
             "policy:budget:parks",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6582,7 +6667,8 @@
             "policy:budget:parks",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -6592,7 +6678,8 @@
             "policy:budget:parks",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6615,13 +6702,23 @@
           "subject": "town-address",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:housing", "realm-name", "stance-for"]
+          "requiresFacts": [
+            "policy:budget:housing",
+            "realm-name",
+            "stance-for"
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:housing", "realm-name", "stance-for"]
+          "requiresFacts": [
+            "policy:budget:housing",
+            "realm-name",
+            "stance-for"
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6644,13 +6741,23 @@
           "subject": "town-address",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:housing", "realm-name", "stance-for"]
+          "requiresFacts": [
+            "policy:budget:housing",
+            "realm-name",
+            "stance-for"
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:housing", "realm-name", "stance-for"]
+          "requiresFacts": [
+            "policy:budget:housing",
+            "realm-name",
+            "stance-for"
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6673,13 +6780,23 @@
           "subject": "town-address",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:housing", "realm-name", "stance-for"]
+          "requiresFacts": [
+            "policy:budget:housing",
+            "realm-name",
+            "stance-for"
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:housing", "realm-name", "stance-for"]
+          "requiresFacts": [
+            "policy:budget:housing",
+            "realm-name",
+            "stance-for"
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6706,7 +6823,8 @@
             "policy:budget:housing",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -6716,7 +6834,8 @@
             "policy:budget:housing",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6740,7 +6859,8 @@
             "policy:budget:housing",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -6750,7 +6870,8 @@
             "policy:budget:housing",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6777,7 +6898,8 @@
             "policy:budget:housing",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -6787,7 +6909,8 @@
             "policy:budget:housing",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6811,7 +6934,8 @@
             "policy:budget:welfareAndMedicaid",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -6821,7 +6945,8 @@
             "policy:budget:welfareAndMedicaid",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6848,7 +6973,8 @@
             "policy:budget:welfareAndMedicaid",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -6858,7 +6984,8 @@
             "policy:budget:welfareAndMedicaid",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6885,7 +7012,8 @@
             "policy:budget:welfareAndMedicaid",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -6895,7 +7023,8 @@
             "policy:budget:welfareAndMedicaid",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6922,7 +7051,8 @@
             "policy:budget:welfareAndMedicaid",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -6932,7 +7062,8 @@
             "policy:budget:welfareAndMedicaid",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6956,7 +7087,8 @@
             "policy:budget:welfareAndMedicaid",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -6966,7 +7098,8 @@
             "policy:budget:welfareAndMedicaid",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -6993,7 +7126,8 @@
             "policy:budget:welfareAndMedicaid",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -7003,7 +7137,8 @@
             "policy:budget:welfareAndMedicaid",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7030,7 +7165,8 @@
             "policy:budget:naturalResources",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -7040,7 +7176,8 @@
             "policy:budget:naturalResources",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7067,7 +7204,8 @@
             "policy:budget:naturalResources",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -7077,7 +7215,8 @@
             "policy:budget:naturalResources",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7094,7 +7233,7 @@
       "key": "outline-local.stand.naturalResources-against-i-m-against-spending-more-on-land-and-water-in-until-we-ve-c",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'm against spending more on land and water in {realm-name} until we've counted what the town already protects.",
+      "text": "I'm against spending more on land and water in {realm-name} until we've counted what {realm-name} already protects.",
       "uses": [
         {
           "subject": "town-address",
@@ -7104,7 +7243,8 @@
             "policy:budget:naturalResources",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -7114,7 +7254,8 @@
             "policy:budget:naturalResources",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7141,7 +7282,8 @@
             "policy:budget:naturalResources",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -7151,7 +7293,8 @@
             "policy:budget:naturalResources",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7178,7 +7321,8 @@
             "policy:budget:corrections",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -7188,7 +7332,8 @@
             "policy:budget:corrections",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7215,7 +7360,8 @@
             "policy:budget:corrections",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -7225,7 +7371,8 @@
             "policy:budget:corrections",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7252,7 +7399,8 @@
             "policy:budget:corrections",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -7262,7 +7410,8 @@
             "policy:budget:corrections",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7289,7 +7438,8 @@
             "policy:budget:corrections",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -7299,7 +7449,8 @@
             "policy:budget:corrections",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7322,13 +7473,15 @@
           "subject": "town-address",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:fire", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:fire", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:fire", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:fire", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7351,13 +7504,15 @@
           "subject": "town-address",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:fire", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:fire", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
           "role": "stand",
           "tie": "stand",
-          "requiresFacts": ["policy:budget:fire", "realm-name", "stance-for"]
+          "requiresFacts": ["policy:budget:fire", "realm-name", "stance-for"],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7381,7 +7536,8 @@
             "policy:budget:fire",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -7391,7 +7547,8 @@
             "policy:budget:fire",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7415,7 +7572,8 @@
             "policy:budget:fire",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -7425,7 +7583,8 @@
             "policy:budget:fire",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7452,7 +7611,8 @@
             "policy:budget:healthAndHospitals",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -7462,7 +7622,8 @@
             "policy:budget:healthAndHospitals",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7489,7 +7650,8 @@
             "policy:budget:healthAndHospitals",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -7499,7 +7661,8 @@
             "policy:budget:healthAndHospitals",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7526,7 +7689,8 @@
             "policy:budget:healthAndHospitals",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -7536,7 +7700,8 @@
             "policy:budget:healthAndHospitals",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7563,7 +7728,8 @@
             "policy:budget:healthAndHospitals",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -7573,7 +7739,8 @@
             "policy:budget:healthAndHospitals",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7597,7 +7764,8 @@
             "policy:budget:administration",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -7607,7 +7775,8 @@
             "policy:budget:administration",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7621,10 +7790,10 @@
       "elements": ["lawmaker-says-the-budget-matters-more-than-the-speech"]
     },
     {
-      "key": "outline-local.stand.administration-for-people-call-city-hall-when-something-has-gone-wrong-i-d-fund",
+      "key": "outline-local.stand.administration-for-people-call-the-government-s-offices-when-something-has-gone",
       "move": "stand",
       "kind": "spoken",
-      "text": "People call City Hall when something has gone wrong. I'd fund the offices in {realm-name} that have to answer them.",
+      "text": "People call the government's offices when something has gone wrong. I'd fund the offices in {realm-name} that have to answer them.",
       "uses": [
         {
           "subject": "town-address",
@@ -7634,7 +7803,8 @@
             "policy:budget:administration",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -7644,7 +7814,8 @@
             "policy:budget:administration",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7658,10 +7829,10 @@
       "elements": ["lawmaker-says-the-budget-matters-more-than-the-speech"]
     },
     {
-      "key": "outline-local.stand.administration-for-running-government-well-isn-t-glamorous-but-a-town-that-can-",
+      "key": "outline-local.stand.administration-for-running-government-well-isn-t-glamorous-but-a-government-tha",
       "move": "stand",
       "kind": "spoken",
-      "text": "Running government well isn't glamorous, but a town that can't process a permit can't do anything else. I'm for the bigger budget in {realm-name}.",
+      "text": "Running government well isn't glamorous, but a government that can't process a permit can't do anything else. I'm for the bigger budget in {realm-name}.",
       "uses": [
         {
           "subject": "town-address",
@@ -7671,7 +7842,8 @@
             "policy:budget:administration",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -7681,7 +7853,8 @@
             "policy:budget:administration",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7705,7 +7878,8 @@
             "policy:budget:administration",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         },
         {
           "subject": "campaign-speech",
@@ -7715,7 +7889,8 @@
             "policy:budget:administration",
             "realm-name",
             "stance-for"
-          ]
+          ],
+          "excludesFacts": ["stance-against"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7742,7 +7917,8 @@
             "policy:budget:administration",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -7752,7 +7928,8 @@
             "policy:budget:administration",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7781,7 +7958,8 @@
             "policy:budget:administration",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -7791,7 +7969,8 @@
             "policy:budget:administration",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7820,7 +7999,8 @@
             "policy:budget:administration",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -7830,7 +8010,8 @@
             "policy:budget:administration",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
@@ -7859,7 +8040,8 @@
             "policy:budget:administration",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         },
         {
           "subject": "campaign-speech",
@@ -7869,7 +8051,8 @@
             "policy:budget:administration",
             "realm-name",
             "stance-against"
-          ]
+          ],
+          "excludesFacts": ["stance-for"]
         }
       ],
       "after": ["today", "contrast"],
