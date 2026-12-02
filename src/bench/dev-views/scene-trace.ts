@@ -20,6 +20,7 @@ import { lineByKey, linesForPurpose } from "../../english/line-register";
 import { applyCoreEvent } from "../../core2/state";
 import { addDays, makeIsoDate } from "../../core2/kernel/dates";
 import { SITUATION_LIBRARY } from "../../director/scheduling";
+import { DEV_FORCED_FACT } from "../../director/board";
 import type { PersonId } from "../../core2/types";
 import type { PurposeType } from "../../director/scene-talk";
 import type { DevView } from "../dev-views";
@@ -253,7 +254,9 @@ const view: DevView = {
           personIds: [playerId],
           witnessIds: [],
           placeId: player.placeId,
-          facts: { ...way.facts },
+          // Marked as forced, so its scene stops the day and plays (board.ts
+          // `devForced`): a forced scene closed as a journal line is not seen.
+          facts: { ...way.facts, [DEV_FORCED_FACT]: "yes" },
           source: {
             tag: "ESTIMATED",
             citation: `Dev mode forced ${typeKey}`,

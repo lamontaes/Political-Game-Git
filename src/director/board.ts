@@ -53,6 +53,8 @@ const one = P.one;
 
 /** A tie that grew: the friend's ask (situation-types.json). */
 const FRIENDS_TYPE = "becoming-friends";
+/** The fact a record dev mode forced carries (dev-views/scene-trace.ts), so its scene stops the day. */
+export const DEV_FORCED_FACT = "dev-forced";
 
 /**
  * The first gate a card or a candidate failed, in the order they are read:
@@ -493,13 +495,20 @@ export function scheduleMoment(
         !switchedOff(row) &&
         library.types.find((type) => type.key === row.typeKey)?.stopsDay,
     );
+  // A cause dev mode forced for the person stops the day, so its scene is
+  // seen as played (owner, Nov 14: every effect can be triggered in dev mode
+  // and its effect seen); the record says it was forced.
+  const devForced =
+    ownRecord &&
+    core.durableLog.get(moment.causeId)?.facts?.[DEV_FORCED_FACT] === "yes";
   const stops =
     bindings.length > zero &&
     !away &&
     (moment.impact >= options.interruptImpact ||
       familyNews ||
       tieMet ||
-      stopsDay) &&
+      stopsDay ||
+      devForced) &&
     !waits;
   if (!found.length)
     coverage ??= {
