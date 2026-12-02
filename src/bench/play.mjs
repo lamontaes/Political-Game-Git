@@ -3560,8 +3560,9 @@ const sheets = {
       calendarScreen({
         date,
         items,
-        labels,
+        labels: { ...labels, fileForIt: controls.localRaces.fileForIt },
         held: packet?.kind === "stop",
+        onFile: ({ contestId, filedWith }) => openFiling(filedWith, contestId),
         onAdvance: (day) => {
           closeSheet();
           act(`/api/advance?mode=calendar&date=${day}`);
@@ -5759,6 +5760,12 @@ function fitPagersNow(root, waits = 30) {
         break;
       }
       growIntoRoom(box);
+      // The pager cuts itself back to whole rows when its grid settles, after this fit: it asks
+      // for the room again then.
+      if (!box.dataset.grows) {
+        box.dataset.grows = "";
+        box.addEventListener("pagerfit", () => growIntoRoom(box));
+      }
     }
     // The News list is a capped list, not a pager: it takes the room the same way.
     for (const list of root.querySelectorAll(".news-list")) growIntoRoom(list);

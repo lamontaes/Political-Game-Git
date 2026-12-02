@@ -1280,8 +1280,11 @@ interface PlayerOfficeRow {
 const PLAYER_OFFICES =
   playerOffices.playerOffices as readonly PlayerOfficeRow[];
 
-/** The levels of a home's own local governments: its city, its town or township, its county. */
-const LOCAL_LEVELS: ReadonlySet<string> = new Set([
+/**
+ * The levels of a home's own local governments: its city, its town or township, its county. The one
+ * set: the screens that name the town's own government read it from here (owner, Dec 1).
+ */
+export const LOCAL_LEVELS: ReadonlySet<string> = new Set([
   "city",
   "township",
   "county",
@@ -1541,6 +1544,22 @@ export function seatIsAnotherDistrict(
   if (!office || !seat?.district || !LOCAL_LEVELS.has(office.level ?? ""))
     return false;
   return seat.district !== homeDistrict(api, contest.officeId, office);
+}
+
+/**
+ * Whether a race is one the player could run in at any level: an office their list names
+ * (`playerMayFileForKind`), a seat that covers their home, and of a local body's seats only their own
+ * district's. The dates are no part of it (a window not yet open still lists the race, `playerFilingBar`).
+ * The one rule the Elections page and the Calendar read for who can run, state and federal races
+ * included (owner, Dec 1, S55: the Elections page kept its own local-only set and never listed them).
+ */
+export function playerRaceReachable(api: CoreAPI, contestId: string): boolean {
+  const bar = playerFilingBar(api, contestId);
+  return (
+    bar !== "not-your-office" &&
+    bar !== "not-your-town" &&
+    !seatIsAnotherDistrict(api, contestId)
+  );
 }
 
 /**

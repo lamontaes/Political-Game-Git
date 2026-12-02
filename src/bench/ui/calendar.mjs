@@ -68,6 +68,7 @@ export function calendarScreen({
   labels,
   onAdvance,
   onAttend,
+  onFile,
   held = false,
 }) {
   // The kinds the player has hidden stay hidden, and the key lists the kinds
@@ -155,21 +156,32 @@ export function calendarScreen({
               "div",
               { className: `calendar-entry${item.own ? " own" : ""}` },
               icon(item),
-              item.attend && onAttend
+              item.file && onFile
                 ? el(
                     "div",
                     { className: "what" },
                     el("span", { textContent: item.line }),
-                    // Once marked, the plan in the record's words.
-                    item.attend.plan
-                      ? el("span", {
-                          className: "attend-plan",
-                          textContent: item.attend.plan,
-                        })
-                      : "",
-                    attendButton(item),
+                    button(
+                      labels.fileForIt,
+                      () => onFile(item.file),
+                      "action small file-for-it",
+                    ),
                   )
-                : el("span", { className: "what", textContent: item.line }),
+                : item.attend && onAttend
+                  ? el(
+                      "div",
+                      { className: "what" },
+                      el("span", { textContent: item.line }),
+                      // Once marked, the plan in the record's words.
+                      item.attend.plan
+                        ? el("span", {
+                            className: "attend-plan",
+                            textContent: item.attend.plan,
+                          })
+                        : "",
+                      attendButton(item),
+                    )
+                  : el("span", { className: "what", textContent: item.line }),
             ),
             groupOf(item.kind),
           ),
