@@ -266,7 +266,7 @@
           "name": "greeting",
           "required": true,
           "camera": "salutation",
-          "shapes": ["greeting"]
+          "shapes": ["greeting-congress"]
         },
         {
           "name": "occasion",
@@ -1422,6 +1422,9 @@
     }
   },
   "shapes": {
+    "greeting-congress": {
+      "moves": ["greeting-congress"]
+    },
     "greeting": {
       "moves": ["greeting"]
     },

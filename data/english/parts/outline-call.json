@@ -12475,6 +12475,121 @@
       "author": "the call-and-charge writer",
       "date": "2026-11-24",
       "after": ["stand", "stand-reason", "acknowledge", "pledge"]
+    },
+    {
+      "key": "outline-call.greeting-congress.sotu-members-chambers-vp",
+      "move": "greeting-congress",
+      "kind": "spoken",
+      "text": "{the-vice-president}, members of the House and the Senate, and my fellow citizens.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["the-vice-president"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-polite"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
+    },
+    {
+      "key": "outline-call.greeting-congress.sotu-congress-vp-everywhere",
+      "move": "greeting-congress",
+      "kind": "spoken",
+      "text": "{the-vice-president}, members of Congress, and fellow citizens everywhere.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["the-vice-president"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-polite"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
+    },
+    {
+      "key": "outline-call.greeting-congress.sotu-congress-vp-tonight",
+      "move": "greeting-congress",
+      "kind": "spoken",
+      "text": "Members of Congress, {the-vice-president}, and all of you listening tonight.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["the-vice-president", "evening"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-polite"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
+    },
+    {
+      "key": "outline-call.greeting-congress.sotu-both-chambers-nation",
+      "move": "greeting-congress",
+      "kind": "spoken",
+      "text": "{the-vice-president}, members of both chambers, and the people of {nation}.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["the-vice-president", "nation"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-polite"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
+    },
+    {
+      "key": "outline-call.greeting-congress.sotu-congress-nation",
+      "move": "greeting-congress",
+      "kind": "spoken",
+      "text": "Members of Congress, and the people of {nation}.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-polite"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
     }
   ]
 }
