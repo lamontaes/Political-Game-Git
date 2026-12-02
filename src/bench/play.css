@@ -5578,10 +5578,14 @@ details.entry[open] {
   min-width: 0;
   overflow-wrap: break-word;
 }
+/* An aside sits beside its name while both fit and drops under it when they do not; one longer than
+   the row wraps inside it and is never cut at the list's edge or scrolls the list sideways (Reader,
+   Dec 2: "The list column clips long body names"; a federal bill's "H.R. 2 · United States House of
+   Representatives" under its title). */
 .pick span {
   font: var(--pick-aside-font);
   color: var(--muted);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 /* A list whose rows all break alike (Elections): the aside always sits on its own
    line under the name, so one row never carries it beside the name and the next
@@ -5593,12 +5597,6 @@ details.entry[open] {
   align-items: flex-start;
   justify-content: flex-start;
   gap: 2px;
-}
-/* An aside under its name wraps inside the row: a long body name is never cut at the list's edge
-   (Reader, Dec 2: "The list column clips long body names"). */
-.pick-list[data-stacked] .pick span {
-  white-space: normal;
-  overflow-wrap: anywhere;
 }
 #sheet-body .pick-list .pick:hover,
 #sheet-body .pick-list .pick:focus-visible {

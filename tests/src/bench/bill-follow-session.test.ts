@@ -87,11 +87,14 @@ it(`the Bills list tells two bills of one number and body apart, seed ${seed}`, 
           `${where}: ${group.length} bills read alike in the list: ${shown.join(" | ")} (${group.map((row) => row.id).join(", ")})`,
         ).toBe(group.length);
         for (const row of group) {
-          const year = /:(\d{4})-\d{2}-\d{2}:/.exec(row.id)?.[1];
+          // A session opens in the year a bill was introduced or the year before (a biennial
+          // block opened in the odd year), read from the bill's own id.
+          const year = Number(/:(\d{4})-\d{2}-\d{2}:/.exec(row.id)?.[1]);
+          const session = (row as { session?: number }).session;
           expect(
-            String((row as { session?: number }).session),
-            `${where}: ${row.id} names its session`,
-          ).toBe(year);
+            session !== undefined && year - session >= 0 && year - session <= 1,
+            `${where}: ${row.id} names a session of ${session}`,
+          ).toBe(true);
         }
       }
       return;
