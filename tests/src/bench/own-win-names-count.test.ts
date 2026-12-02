@@ -51,8 +51,9 @@ it("the player's own win names the count and the other side, and the winners of 
       const totals = JSON.parse(f.totals ?? "{}") as Record<string, number>;
       const field = Object.keys(totals).length;
       const seats = Number(f.seats ?? 1);
-      // Nobody ran against them: no count to name.
-      if (field <= seats) continue;
+      // Nobody ran against them: no count to name, but a win never reads as
+      // a loss ("came up short in the race", Wallace, South Dakota).
+      const unopposed = field <= seats;
       // Every person the count seated is told their own result: the story
       // names them, the other side, and for a race with several seats who
       // else took a seat.
@@ -71,9 +72,18 @@ it("the player's own win names the count and the other side, and the winners of 
         ).not.toBeNull();
         const text = wordsOf(own!);
         const family = core.people.get(pid as EntityId)!.familyName;
-        const rival = mine.rival!;
         const said = `${where}: ${mine.recordId} told as ${family}'s: ${text}`;
         expect(text, said).toContain(family);
+        expect(text, `${said} (a winner never came up short)`).not.toMatch(
+          /came up short|lost the race|came in (?:second|third)/i,
+        );
+        if (unopposed) {
+          expect(text, `${said} (no one ran against them)`).toMatch(
+            /no opponents?|no opposition|only names?|no one ran|nobody ran/i,
+          );
+          continue;
+        }
+        const rival = mine.rival!;
         if (seats === 1) {
           const fmt = (n: number) => n.toLocaleString("en-US");
           expect(text, `${said} (count)`).toMatch(
