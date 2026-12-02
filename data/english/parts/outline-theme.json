@@ -6268,40 +6268,6 @@
       "elements": ["sots-opens-with-a-claim-about-the-state"]
     },
     {
-      "key": "outline-theme.hope.s2-on-about-there-is-more-going-right-than-wrong-and-i-d-like-u",
-      "move": "hope",
-      "kind": "spoken",
-      "text": "On {about}, there is more going right than wrong, and I'd like us to build on that.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "hope",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "hope",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "hope",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-friendly",
-        "personality-v1:facet-charming"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["sots-opens-with-a-claim-about-the-state"]
-    },
-    {
       "key": "outline-theme.families.s2-to-every-family-waiting-on-an-answer-about-about-you-re-who-",
       "move": "families",
       "kind": "spoken",
@@ -6474,38 +6440,6 @@
       "move": "history-meaning",
       "kind": "spoken",
       "text": "Hard years pass.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "history-meaning",
-          "tie": "frame",
-          "requiresFacts": []
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "history-meaning",
-          "tie": "frame",
-          "requiresFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "history-meaning",
-          "tie": "frame",
-          "requiresFacts": []
-        }
-      ],
-      "after": ["history"],
-      "lean": ["personality-v1:facet-calm", "personality-v1:facet-sincere"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["diagnosis-before-acts"]
-    },
-    {
-      "key": "outline-theme.history-meaning.s2-that-gives-courage",
-      "move": "history-meaning",
-      "kind": "spoken",
-      "text": "That gives courage.",
       "uses": [
         {
           "subject": "inaugural",
@@ -6931,41 +6865,6 @@
       "author": "Story Speeches",
       "date": "2026-12-02",
       "elements": ["sots-opens-with-a-claim-about-the-state"]
-    },
-    {
-      "key": "outline-theme.families-turn.s2-that-s-the-test",
-      "move": "families-turn",
-      "kind": "spoken",
-      "text": "That's the test.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "families-turn",
-          "tie": "frame",
-          "requiresFacts": []
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "families-turn",
-          "tie": "frame",
-          "requiresFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "families-turn",
-          "tie": "frame",
-          "requiresFacts": []
-        }
-      ],
-      "after": ["families"],
-      "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-persistent"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["opens-on-the-occasion"]
     },
     {
       "key": "outline-theme.families-turn.s2-that-s-my-job",

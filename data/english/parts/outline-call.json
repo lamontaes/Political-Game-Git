@@ -12592,25 +12592,6 @@
       "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
     },
     {
-      "key": "outline-call.call.w5-inaugural-challenge-1",
-      "move": "call",
-      "kind": "spoken",
-      "text": "I challenge every one of you to pay it forward this year: spend your money on your own street, and help the neighbor who carries more than you do.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "record",
-          "requiresFacts": ["nation"],
-          "excludesFacts": []
-        }
-      ],
-      "elements": ["ask-of-listeners-comes-last"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02"
-    },
-    {
       "key": "outline-call.call.w5-inaugural-challenge-2",
       "move": "call",
       "kind": "spoken",
@@ -12634,25 +12615,6 @@
       "move": "call",
       "kind": "spoken",
       "text": "Invest in your neighbors. Hire the person down the road, buy from the family that has served your town for years, and share what you have.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "call",
-          "tie": "record",
-          "requiresFacts": ["nation"],
-          "excludesFacts": []
-        }
-      ],
-      "elements": ["ask-of-listeners-comes-last"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02"
-    },
-    {
-      "key": "outline-call.call.w5-inaugural-challenge-4",
-      "move": "call",
-      "kind": "spoken",
-      "text": "Every generation of {nation} has been asked for something, and ours is being asked now. Give an hour, a skill, a vote, and pass the torch lit.",
       "uses": [
         {
           "subject": "inaugural",

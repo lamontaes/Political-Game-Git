@@ -4966,34 +4966,6 @@
       "elements": ["stump-own-record-as-evidence"]
     },
     {
-      "key": "outline-local.hope.s2-on-about-there-is-more-going-right-than-wrong-and-i-d-like-u",
-      "move": "hope",
-      "kind": "spoken",
-      "text": "On {about}, there is more going right than wrong, and I'd like us to build on that.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "hope",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "hope",
-          "tie": "frame",
-          "requiresFacts": ["about"]
-        }
-      ],
-      "lean": [
-        "personality-v1:facet-friendly",
-        "personality-v1:facet-charming"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["stump-own-record-as-evidence"]
-    },
-    {
       "key": "outline-local.families.s2-to-every-family-waiting-on-an-answer-about-about-you-re-who-",
       "move": "families",
       "kind": "spoken",
@@ -5136,32 +5108,6 @@
       "move": "history-meaning",
       "kind": "spoken",
       "text": "Hard years pass.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "history-meaning",
-          "tie": "frame",
-          "requiresFacts": []
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "history-meaning",
-          "tie": "frame",
-          "requiresFacts": []
-        }
-      ],
-      "after": ["history"],
-      "lean": ["personality-v1:facet-calm", "personality-v1:facet-sincere"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["state-of-the-city-situation"]
-    },
-    {
-      "key": "outline-local.history-meaning.s2-that-gives-courage",
-      "move": "history-meaning",
-      "kind": "spoken",
-      "text": "That gives courage.",
       "uses": [
         {
           "subject": "town-address",
@@ -5509,35 +5455,6 @@
       "author": "Story Speeches",
       "date": "2026-12-02",
       "elements": ["stump-own-record-as-evidence"]
-    },
-    {
-      "key": "outline-local.families-turn.s2-that-s-the-test",
-      "move": "families-turn",
-      "kind": "spoken",
-      "text": "That's the test.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "families-turn",
-          "tie": "frame",
-          "requiresFacts": []
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "families-turn",
-          "tie": "frame",
-          "requiresFacts": []
-        }
-      ],
-      "after": ["families"],
-      "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-persistent"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
     },
     {
       "key": "outline-local.families-turn.s2-that-s-my-job",
