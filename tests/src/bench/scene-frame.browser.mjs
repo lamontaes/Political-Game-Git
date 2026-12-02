@@ -121,8 +121,12 @@ try {
       Math.abs(talk.speakerBottom - talk.cardTop) < 40,
       "the speaker is not on the talk box",
     );
-    assert.ok(talk.cornerTop < 80, "the others are not at the top");
-    assert.ok(talk.cornerRightGap < 80, "the others are not at the right");
+    // The others stand in the corner only when there are others: a room of one has nobody left
+    // there once she speaks, and an empty corner has no place to measure.
+    if (talk.quiet.length) {
+      assert.ok(talk.cornerTop < 80, "the others are not at the top");
+      assert.ok(talk.cornerRightGap < 80, "the others are not at the right");
+    } else console.log("The room held only the speaker: no others to place");
     assert.equal(talk.bottomStrip, 0, "an old strip is still drawn");
     if (shots) await page.screenshot({ path: `${shots}/scene-frame-talk.png` });
 
