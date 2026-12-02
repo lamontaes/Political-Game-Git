@@ -14,9 +14,6 @@
     }
   },
   "scroll": {
-    "Creator [front]": {
-      "#cr-states scrolls": 1
-    },
     "politics > Issues [sheet]": {
       "nav.pick-list.roster scrolls": 1,
       "div.pager.roster-pages scrolls": 1
