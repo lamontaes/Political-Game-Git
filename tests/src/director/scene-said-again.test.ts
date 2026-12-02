@@ -266,4 +266,72 @@ describe("an office said once in a scene", () => {
     expect(all).toContain("Then the town has a race, and Lee has a fight.");
     expect(all).toContain("Then Lee walks in.");
   });
+
+  it("says a payment once and then 'it'", () => {
+    const parts: BankPart[] = [
+      part(
+        "narrate-4",
+        "narrate",
+        "narrate",
+        "narrator" as never,
+        "{name} stops by after supper.",
+      ),
+      part(
+        "state-4",
+        "state",
+        "request",
+        "asker",
+        "We have to talk about {payment}. Will you help?",
+      ),
+      part(
+        "agree-4",
+        "reply",
+        "agree",
+        "asked",
+        "I'll settle {payment} with you this week.",
+        "request",
+      ),
+      part(
+        "decline-4",
+        "reply",
+        "decline",
+        "asked",
+        "Not this week.",
+        "request",
+      ),
+      part(
+        "thank-4",
+        "follow",
+        "thank",
+        "asker",
+        "{payment} is behind us.",
+        "agree",
+      ),
+      part(
+        "accept-4",
+        "follow",
+        "accept",
+        "asker",
+        "Then we'll talk about it again.",
+        "decline",
+      ),
+    ];
+    const result = composeSceneTalk(
+      core,
+      director,
+      { askerId, askedId },
+      type,
+      {
+        ...facts,
+        payment: { text: "the March rent", sourceRecordIds: ["test:payment"] },
+      },
+      {},
+      { ...HELD, parts },
+    );
+    if (result.kind !== "composed") throw new Error(result.reason);
+    expect(result.talk.state.text).toContain("the March rent");
+    const all = lines(result.talk.tree);
+    expect(all).toContain("I'll settle it with you this week.");
+    expect(all).toContain("It is behind us.");
+  });
 });
