@@ -263,7 +263,11 @@ export function markBallot(
   contestId: string,
   candidateId: string | null,
 ): PollingVisitRecord {
-  const contest = visit.contests.find((row) => row.id === contestId);
+  // A mark names the race by its first seat or by any seat of it (a save made before at-large
+  // seats were one race marked each seat by its own id).
+  const contest = visit.contests.find(
+    (row) => row.id === contestId || row.seatIds.includes(contestId),
+  );
   if (!contest) throw new Error("That race isn't on this ballot.");
   if (
     candidateId !== null &&

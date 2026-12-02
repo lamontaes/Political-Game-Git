@@ -131,7 +131,16 @@ describe("the ballot's at-large race", () => {
     // Two marks take two places, one candidate is marked once, and a blank closes the rest.
     if (race.candidates.length < 2) return;
     const [a, b] = race.candidates;
-    let record = markBallot(core, director.ledger, visit, race.id, a!.personId);
+    // The first mark names the race by its second seat: a save made before at-large seats were one
+    // race marked each seat by its own contest id, and replays the same way (Renee's save,
+    // life-1796160224962, marks seats 0, 2 and 4 of one council race).
+    let record = markBallot(
+      core,
+      director.ledger,
+      visit,
+      race.seatIds[race.seatIds.length > 1 ? 1 : 0]!,
+      a!.personId,
+    );
     expect(
       Object.values(record.marked).filter((v) => v === a!.personId).length,
       where,
