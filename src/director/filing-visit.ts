@@ -19,6 +19,7 @@ import { applyCoreEvent } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import {
   composeSceneTalk,
+  replyRecordEnding,
   saysAttributively,
   shortAfterSaid,
   type PurposeType,
@@ -481,7 +482,7 @@ function followReply(
   if (next?.end?.close) visit.lines.push(clerkSaid(next.end.close));
   const path = [...visit.picked!.path, index];
   visit.picked = { ...visit.picked!, path };
-  recordReply(core, visit, reply.line, path, next?.end?.ending, filingId);
+  recordReply(core, visit, reply.line, path, next, filingId);
   visit.choices = [];
   if (next && !next.end) offerReplies(visit, next);
   return visit;
@@ -491,11 +492,14 @@ function followReply(
 function recordReply(
   core: Readonly<CoreState>,
   visit: FilingVisit,
-  line: { move: string; text: string },
+  line: { move: string; text: string; beat?: string },
   path: readonly number[],
-  ending?: { id: string; keeps: string },
+  reached: TreeNode | null | undefined,
   filingId?: string,
 ): void {
+  // What the reply's record carries: the purpose's ending where it settled
+  // here, what a beat left where one ends here (scene-talk.ts).
+  const { ending, beat } = replyRecordEnding(reached);
   const contestId = visit.picked!.contestId;
   const player = core.people.get(visit.playerId);
   if (!player || !visit.clerkId) return;
@@ -510,10 +514,18 @@ function recordReply(
     facts: {
       typeKey: FILING_CLERK.key,
       causeId: contestId,
-      move: line.move,
+      ...(line.beat ? { beatMove: line.move } : { move: line.move }),
       line: line.text,
       ...(filingId ? { filingId } : {}),
       ...(ending ? { ending: ending.id, keeps: ending.keeps } : {}),
+      ...(beat
+        ? {
+            beat: beat.move,
+            leaves: beat.leaves,
+            beatTaken: beat.taken ? "yes" : "no",
+          }
+        : {}),
+      ...(line.beat ? { inBeat: line.beat } : {}),
     },
     source: {
       tag: "SOURCED",

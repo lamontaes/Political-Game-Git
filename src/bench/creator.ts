@@ -244,17 +244,106 @@ export function creatorTowns(stateKey: string, query: string, seed: string) {
   return searchCorePlaces(query, Infinity, {
     stateJurisdictionKey: stateKey,
     scope: "locality",
-  }).map((place) => {
-    const population = place.sourceGeoid
-      ? placeReferencePopulation(place.sourceGeoid, seed)
-      : null;
-    const county = apart.get(place.key);
+  }).map((place) => townEntry(place, apart.get(place.key), seed));
+}
+
+/** One town as the creator lists it: name, population, and the county where the name is repeated. */
+function townEntry(
+  place: ReturnType<typeof searchCorePlaces>[number],
+  county: string | undefined,
+  seed: string,
+) {
+  const population = place.sourceGeoid
+    ? placeReferencePopulation(place.sourceGeoid, seed)
+    : null;
+  return {
+    key: place.key,
+    name: place.displayName,
+    population: population ? population.value : parameter("targetPopulation"),
+    ...(population ? {} : { estimated: true }),
+    ...(county ? { county } : {}),
+  };
+}
+
+/** How many places the typed town field offers at once, so the list never needs to scroll. */
+export const PLACE_SUGGESTIONS = 6;
+
+/**
+ * Places matching what the player typed in the creator's one town field,
+ * from every state at once ("Marietta", "Marietta, Ohio" or "Ohio"), the
+ * best few only so the list fits and never scrolls. Each carries its state,
+ * so choosing one fills the state too. A name the state repeats carries its
+ * county, read only for the states the few results touch.
+ */
+export function creatorPlaceSearch(query: string, seed: string) {
+  // "Town, State": the town is searched, then only the states that begin as the rest reads. A town
+  // whose own name holds a comma ("Sinapalo, Rota") is searched whole when the rest names no state.
+  const comma = query.lastIndexOf(",");
+  const rest =
+    comma < 0
+      ? ""
+      : query
+          .slice(comma + 1)
+          .trim()
+          .toLowerCase();
+  const namesState =
+    rest !== "" &&
+    corePlaceStateIdentities().some(
+      (row) =>
+        row.name.toLowerCase().startsWith(rest) ||
+        row.jurisdictionKey.toLowerCase() === `us-${rest}`,
+    );
+  // "Springfield," (the comma typed, the state not yet) still searches the town.
+  const split = comma >= 0 && (namesState || rest === "");
+  const typed = (split ? query.slice(0, comma) : query)
+    .replace(/\s+/g, " ")
+    .trim();
+  const stateText = split ? rest : "";
+  if (typed.length === 0) return [];
+  const states = new Map(
+    corePlaceStateIdentities().map((row) => [row.jurisdictionKey, row]),
+  );
+  const stateOf = (place: { stateJurisdictionKey?: string | null }) =>
+    states.get(place.stateJurisdictionKey ?? "");
+  const found = searchCorePlaces(
+    typed,
+    stateText ? Infinity : PLACE_SUGGESTIONS,
+    {
+      scope: "locality",
+    },
+  )
+    .filter(
+      (place) =>
+        !stateText ||
+        stateOf(place)?.name.toLowerCase().startsWith(stateText) ||
+        place.stateJurisdictionKey?.toLowerCase() === `us-${stateText}`,
+    )
+    .slice(0, PLACE_SUGGESTIONS);
+  // Where the same name shows twice in one state, the county tells them apart.
+  const repeated = new Set(
+    found
+      .filter(
+        (place, at) =>
+          found.findIndex(
+            (other) =>
+              other.displayName === place.displayName &&
+              other.stateJurisdictionKey === place.stateJurisdictionKey,
+          ) !== at,
+      )
+      .map((place) => place.stateJurisdictionKey ?? ""),
+  );
+  return found.map((place) => {
+    const stateKey = place.stateJurisdictionKey ?? "";
+    const county = repeated.has(stateKey)
+      ? stateTownFacts(stateKey).get(place.key)
+      : undefined;
     return {
-      key: place.key,
-      name: place.displayName,
-      population: population ? population.value : parameter("targetPopulation"),
-      ...(population ? {} : { estimated: true }),
-      ...(county ? { county } : {}),
+      ...townEntry(place, county, seed),
+      state: {
+        key: stateKey,
+        name: states.get(stateKey)?.name ?? stateKey,
+        capitol: stateCapitolPicture(stateKey || null),
+      },
     };
   });
 }
