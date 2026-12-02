@@ -587,9 +587,12 @@ function openNewsReader(news) {
   };
   $("news-reader-masthead").textContent = outlet.name ?? controls.news.desk;
   engraveMasthead($("news-reader-masthead"), outlet);
-  $("news-reader-date").textContent = dateWords(editionDate(lead, today()), {
-    weekday: true,
-  });
+  $("news-reader-date").textContent = dateWords(
+    editionDate(news.stories, today()),
+    {
+      weekday: true,
+    },
+  );
   $("news-reader").className = `panel paper paper-${
     ["broadsheet", "modern", "tabloid", "weekly"].includes(outlet.layout)
       ? outlet.layout
