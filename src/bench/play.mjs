@@ -93,12 +93,6 @@ import { travelScreen } from "./ui/travel-screen.mjs";
 import { meetingItem } from "./ui/meeting-item.mjs";
 
 import { prose, heading, labeled, smallText } from "./ui/text.mjs";
-import {
-  editionDate,
-  engraveMasthead,
-  readerBody,
-  readerMore,
-} from "./ui/newspaper.mjs";
 import { show, mountCloseButtons, mountPanelHeads } from "./ui/panel.mjs";
 import {
   stripScreen,
@@ -165,6 +159,8 @@ let newsFor = null;
 let newsSeen = new Set();
 // The tab on screen while News stays open: a redraw keeps it (closed or left, it clears).
 let newsShowing = null;
+// The story the news toast opens the News menu on: read once by the News screen, then cleared.
+let newsOpening = null;
 // The game's date is the server's clock: a packet's `at` or the card's (the card is re-read after
 // every change the server made, a dev panel's run of days included, which returns no packet); me.date
 // is only the day the screen loaded (P15, C10: the News kept the opening day).
@@ -574,53 +570,19 @@ function showNewsSurface(news) {
     "aria-label",
     controls.opening?.closeNews ?? "",
   );
+  // Open takes the player to the News menu, on that story (one news look).
   $("news-surface-open").onclick = () => {
     hideNewsToast();
-    openNewsReader(news);
+    newsOpening = story;
+    void openSheet("news");
   };
   $("news-surface-close").onclick = hideNewsToast;
   showToast($("news-surface"));
 }
-function openNewsReader(news) {
-  const [lead, ...rest] = news.stories;
-  // The story opens as the paper's front page: its masthead and layout.
-  const outlet = news.outlet ?? {
-    name: controls.news.desk,
-    layout: "broadsheet",
-  };
-  $("news-reader-masthead").textContent = outlet.name ?? controls.news.desk;
-  engraveMasthead($("news-reader-masthead"), outlet);
-  $("news-reader-date").textContent = dateWords(
-    editionDate(news.stories, today()),
-    {
-      weekday: true,
-    },
-  );
-  $("news-reader").className = `panel paper paper-${
-    ["broadsheet", "modern", "tabloid", "weekly"].includes(outlet.layout)
-      ? outlet.layout
-      : "broadsheet"
-  }`;
-  $("news-reader-headline").textContent = storyHeadline(lead);
-  $("news-reader-body").replaceChildren(
-    ...readerBody({
-      lead,
-      address: news.address,
-      photo: storyPhoto(lead),
-      none: controls.news.noStoryText,
-    }),
-  );
-  $("news-reader-more").replaceChildren(...readerMore(rest.map(storyHeadline)));
-  show("news-reader", true);
-}
-$("news-reader-close").addEventListener("click", () =>
-  show("news-reader", false),
-);
-
 // Escape closes the top thing that is open and restores focus; only when nothing is open does it
 // open Options (owner, Sept 20: "Escape dismisses the top applicable transient context and
-// restores focus; when none is open, it opens the session menu"). In order: a person's card, the
-// news reader, a term's card, the open menu. A talk or a scene is not one of them.
+// restores focus; when none is open, it opens the session menu"). In order: a person's card, a
+// term's card, the open menu. A talk or a scene is not one of them.
 /**
  * Closes every card Escape would close, at once. A scene or a stop that comes due while one is
  * open (a menu opened while the day ran) is drawn under it, and the held clock looked like a
@@ -629,7 +591,6 @@ $("news-reader-close").addEventListener("click", () =>
  */
 function closeCards() {
   if (!$("person").hidden) closePerson();
-  show("news-reader", false);
   show("tip", false);
   // Options is the pause the player asked for with Escape, not a card left
   // open while the day ran: it stays up, and the scene waits under it.
@@ -639,10 +600,6 @@ document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   if (!$("person").hidden) {
     closePerson();
-    return;
-  }
-  if (!$("news-reader").hidden) {
-    show("news-reader", false);
     return;
   }
   if (!$("tip").hidden) {
@@ -2356,10 +2313,12 @@ function trailView(part) {
   $("sheet-body").replaceChildren(...part.trail);
   $("sheet-body").classList.add("place-view");
 }
-/** Back to the trail after an act that stays on the screen (a poll, an ad, a speech's next step). */
-async function reopenTrail(filingId) {
+/** Back to the trail after an act that stays on the screen (a poll, an ad, a speech's next step), on the act's own card (`title`). */
+async function reopenTrail(filingId, title) {
   await openSheet("travel");
-  const part = (await campaignParts()).find((p) => p.filing.id === filingId);
+  const part = (await campaignParts({ filingId, title })).find(
+    (p) => p.filing.id === filingId,
+  );
   if (part) trailView(part);
 }
 
@@ -2618,6 +2577,11 @@ function closePerson() {
 async function personCardNode(...args) {
   return personCardNodeIn(screenContext, ...args);
 }
+/**
+ * A member card's height in pixels (`#sheet-body .member-card` in play.css): the row a pager of
+ * member cards is cut to, so a card is never taller than its row and the box never scrolls.
+ */
+const MEMBER_CARD_ROW = 68;
 /** The person card's bust column, in pixels: --card-bust in play.css. */
 const PERSON_CARD_BUST = 440;
 /** A card's life story section, marked so the card can set it in its second column. */
@@ -3729,6 +3693,17 @@ const sheets = {
       for (const story of ordered.get(key)?.stories ?? [])
         newsSeen.add(story.id);
     };
+    // The toast's Open: that story's paper, and the story itself, shown first.
+    let openStoryId;
+    if (newsOpening) {
+      const outlet = newsOpening.outlet;
+      const key = outlet?.id ?? outlet?.name ?? "news";
+      if (ordered.has(key)) {
+        newsShowing = key;
+        openStoryId = newsOpening.id;
+      }
+      newsOpening = null;
+    }
     const opening =
       newsShowing && ordered.has(newsShowing)
         ? newsShowing
@@ -3742,6 +3717,7 @@ const sheets = {
       newsBoard({
         outlets: ordered,
         chosenKey: opening,
+        chosenStoryId: openStoryId,
         followsAny: follows.any,
         followed: new Map(follows.outlets.map((o) => [o.id, o.follows])),
         onFollow: async (key, on) => {
@@ -4689,8 +4665,10 @@ const sheets = {
           .map((item) => ({
             key: item.id,
             label: item.title,
-            // The number and the body that has the bill: two bodies number alike.
-            aside: [item.number, item.body].filter(Boolean).join(" · "),
+            // The number, the body that has the bill and, where one body numbers two sessions alike, the year.
+            aside: [item.number, item.body, item.session]
+              .filter(Boolean)
+              .join(" · "),
           })),
       })),
       render: (entry, show) => void openBillPaper(entry.key, show, () => {}),
@@ -4750,7 +4728,13 @@ const sheets = {
     // How many rows of cards fit under the room's picture in this window:
     // the panel never scrolls, so a short window pages sooner.
     const rowsFor = (taken, most) =>
-      Math.max(1, Math.min(most, Math.floor((viewHeight() - taken) / 72)));
+      Math.max(
+        1,
+        Math.min(
+          most,
+          Math.floor((viewHeight() - taken) / (MEMBER_CARD_ROW + 8)),
+        ),
+      );
     const comingWords = (item) =>
       item.kind === "meeting"
         ? labels.regularMeeting
@@ -4881,7 +4865,7 @@ const sheets = {
               render: (node) => node,
               rows: big ? rowsFor(700, 3) : rowsFor(620, 4),
               columns: 2,
-              rowHeight: 64,
+              rowHeight: MEMBER_CARD_ROW,
               gap: 8,
               className: "members-pager",
             }),
@@ -5280,12 +5264,13 @@ const sheets = {
                   Math.min(
                     5,
                     Math.floor(
-                      (viewHeight() - 420 - (facts ? PARTY_FACTS_PX : 0)) / 72,
+                      (viewHeight() - 420 - (facts ? PARTY_FACTS_PX : 0)) /
+                        (MEMBER_CARD_ROW + 8),
                     ),
                   ),
                 ),
                 columns: 2,
-                rowHeight: 64,
+                rowHeight: MEMBER_CARD_ROW,
                 gap: 8,
               })
             : prose(labels.noHolders ?? "", "record-empty"),
