@@ -3420,35 +3420,16 @@
       "elements": ["condition-explained-as-a-consequence"]
     },
     {
-      "key": "outline-news.next.news-address-sp-changing-the-law-on-about-would-take-both-chambers-of-congress-and-the-address-d",
+      "key": "outline-news.next.news-address-sp-changing-the-law-on-about-would-take-both-chambers-of-congress",
       "move": "next",
       "kind": "written",
-      "text": "Changing the law on {about} would take both chambers of Congress, and the address did not say how the president would get there.",
+      "text": "Changing the law on {about} would take both chambers of Congress.",
       "uses": [
         {
           "subject": "news-address",
           "role": "next",
           "tie": "record",
-          "requiresFacts": ["about", "president-against", "law-in-force"]
-        }
-      ],
-      "after": ["lede"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["ends-on-the-next-step"]
-    },
-    {
-      "key": "outline-news.next.news-address-sp-a-bill-to-change-the-law-on-about-would-have-to-clear-both-houses-of-congress-an",
-      "move": "next",
-      "kind": "written",
-      "text": "A bill to change the law on {about} would have to clear both houses of Congress, and the address did not name one.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "next",
-          "tie": "record",
-          "requiresFacts": ["about", "president-against", "law-in-force"]
+          "requiresFacts": ["about"]
         }
       ],
       "after": ["lede"],
@@ -3461,62 +3442,16 @@
       ]
     },
     {
-      "key": "outline-news.next.news-address-sp-nothing-in-surname-s-address-would-change-the-law-as-it-stands-and-the-law-on-ab",
+      "key": "outline-news.next.news-address-sp-any-change-on-about-has-to-clear-both-houses-of-congress-before-it-reaches-the-p",
       "move": "next",
       "kind": "written",
-      "text": "Nothing in {surname}'s address would change the law as it stands, and the law on {about} stands unless Congress acts.",
+      "text": "Any change on {about} has to clear both houses of Congress before it reaches the president.",
       "uses": [
         {
           "subject": "news-address",
           "role": "next",
           "tie": "record",
-          "requiresFacts": [
-            "surname",
-            "about",
-            "president-against",
-            "law-in-force"
-          ],
-          "excludesFacts": ["president-for"]
-        }
-      ],
-      "after": ["lede"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["address-leaves-the-details-for-the-budget-week-after"]
-    },
-    {
-      "key": "outline-news.next.news-address-sp-the-address-named-no-bill-on-about-so-what-comes-next-is-up-to-congress",
-      "move": "next",
-      "kind": "written",
-      "text": "The address named no bill on {about}, so what comes next is up to Congress.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "next",
-          "tie": "record",
-          "requiresFacts": ["about", "president-for"],
-          "excludesFacts": ["law-in-force"]
-        }
-      ],
-      "after": ["lede"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["address-leaves-the-details-for-the-budget-week-after"]
-    },
-    {
-      "key": "outline-news.next.news-address-sp-a-bill-for-about-would-have-to-clear-both-houses-of-congress-and-the-address-did",
-      "move": "next",
-      "kind": "written",
-      "text": "A bill for {about} would have to clear both houses of Congress, and the address did not name one.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "next",
-          "tie": "record",
-          "requiresFacts": ["about", "president-for"],
-          "excludesFacts": ["law-in-force"]
+          "requiresFacts": ["about"]
         }
       ],
       "after": ["lede"],
@@ -3529,17 +3464,38 @@
       ]
     },
     {
-      "key": "outline-news.next.news-address-sp-surname-can-veto-any-bill-on-about-but-without-one-on-the-desk-the-stand-is-a-pr",
+      "key": "outline-news.next.news-address-sp-surname-can-sign-or-veto-a-bill-on-about-but-congress-writes-it-first",
       "move": "next",
       "kind": "written",
-      "text": "{surname} can veto any bill on {about}, but without one on the desk the stand is a promise and nothing more.",
+      "text": "{surname} can sign or veto a bill on {about}, but Congress writes it first.",
       "uses": [
         {
           "subject": "news-address",
           "role": "next",
           "tie": "record",
-          "requiresFacts": ["surname", "about", "president-against"],
-          "excludesFacts": ["law-in-force"]
+          "requiresFacts": ["surname", "about"]
+        }
+      ],
+      "after": ["lede"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "ends-on-the-next-step",
+        "bill-filed-within-days-to-enact-the-address"
+      ]
+    },
+    {
+      "key": "outline-news.next.news-address-sp-what-happens-to-about-now-depends-on-whether-anyone-in-congress-picks-it-up",
+      "move": "next",
+      "kind": "written",
+      "text": "What happens to {about} now depends on whether anyone in Congress picks it up.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "next",
+          "tie": "record",
+          "requiresFacts": ["about"]
         }
       ],
       "after": ["lede"],
@@ -3549,232 +3505,105 @@
       "elements": ["ends-on-the-next-step"]
     },
     {
-      "key": "outline-news.next.news-address-sp-the-address-asked-congress-for-nothing-new-on-about-and-surname-said-no-more-abo",
+      "key": "outline-news.next.news-address-sp-whether-about-ever-comes-up-for-a-vote-is-congress-s-call-not-the-president-s",
       "move": "next",
       "kind": "written",
-      "text": "The address asked Congress for nothing new on {about}, and {surname} said no more about it.",
+      "text": "Whether {about} ever comes up for a vote is Congress's call, not the president's.",
       "uses": [
         {
           "subject": "news-address",
           "role": "next",
           "tie": "record",
-          "requiresFacts": ["surname", "about", "president-for", "law-in-force"]
+          "requiresFacts": ["about"]
         }
       ],
       "after": ["lede"],
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["address-leaves-the-details-for-the-budget-week-after"]
+      "elements": ["ends-on-the-next-step"]
     },
     {
-      "key": "outline-news.voice.news-address-sp-the-address-put-it-this-way-quote",
-      "move": "voice",
+      "key": "outline-news.next.news-address-sp-until-a-bill-on-about-reaches-the-desk-the-stand-is-a-statement-of-where-the-pre",
+      "move": "next",
       "kind": "written",
-      "text": "The address put it this way: “{quote}”",
+      "text": "Until a bill on {about} reaches the desk, the stand is a statement of where the president is.",
       "uses": [
         {
           "subject": "news-address",
-          "role": "voice",
+          "role": "next",
           "tie": "record",
-          "requiresFacts": ["quote"]
+          "requiresFacts": ["about"]
         }
       ],
-      "after": ["lede", "next"],
+      "after": ["lede"],
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["plain-attribution", "paraphrase-then-quote"]
+      "elements": ["ends-on-the-next-step"]
     },
     {
-      "key": "outline-news.voice.news-address-sp-quote-surname-said-and-then-moved-on",
-      "move": "voice",
+      "key": "outline-news.next.news-address-sp-surname-s-stand-does-not-change-about-by-itself-only-congress-can",
+      "move": "next",
       "kind": "written",
-      "text": "“{quote},” {surname} said, and then moved on.",
+      "text": "{surname}'s stand does not change {about} by itself; only Congress can.",
       "uses": [
         {
           "subject": "news-address",
-          "role": "voice",
+          "role": "next",
           "tie": "record",
-          "requiresFacts": ["quote", "surname"]
+          "requiresFacts": ["surname", "about"]
         }
       ],
-      "after": ["lede", "next"],
+      "after": ["lede"],
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["plain-attribution"]
+      "elements": ["ends-on-the-next-step"]
     },
     {
-      "key": "outline-news.voice.news-address-sp-surname-put-the-case-in-one-line-quote",
-      "move": "voice",
+      "key": "outline-news.next.news-address-sp-a-bill-on-about-would-start-in-congress-not-at-the-white-house",
+      "move": "next",
       "kind": "written",
-      "text": "{surname} put the case in one line: “{quote}”",
+      "text": "A bill on {about} would start in Congress, not at the White House.",
       "uses": [
         {
           "subject": "news-address",
-          "role": "voice",
+          "role": "next",
           "tie": "record",
-          "requiresFacts": ["quote", "surname"]
+          "requiresFacts": ["about"]
         }
       ],
-      "after": ["lede", "next"],
+      "after": ["lede"],
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["plain-attribution", "paraphrase-then-quote"]
+      "elements": [
+        "ends-on-the-next-step",
+        "bill-filed-within-days-to-enact-the-address"
+      ]
     },
     {
-      "key": "outline-news.voice.news-address-sp-quote-surname-told-the-crowd",
-      "move": "voice",
+      "key": "outline-news.next.news-address-sp-congress-not-the-president-decides-whether-about-becomes-law",
+      "move": "next",
       "kind": "written",
-      "text": "“{quote},” {surname} told the crowd.",
+      "text": "Congress, not the president, decides whether {about} becomes law.",
       "uses": [
         {
           "subject": "news-address",
-          "role": "voice",
+          "role": "next",
           "tie": "record",
-          "requiresFacts": ["quote", "surname", "inaugural"]
+          "requiresFacts": ["about"]
         }
       ],
-      "after": ["lede", "next"],
+      "after": ["lede"],
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["plain-attribution"]
-    },
-    {
-      "key": "outline-news.voice.news-address-sp-quote-surname-told-congress",
-      "move": "voice",
-      "kind": "written",
-      "text": "“{quote},” {surname} told Congress.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote", "surname", "joint-session"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution"]
-    },
-    {
-      "key": "outline-news.voice.news-address-sp-surname-did-not-hedge-quote",
-      "move": "voice",
-      "kind": "written",
-      "text": "{surname} did not hedge: “{quote}”",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote", "surname"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution", "paraphrase-then-quote"]
-    },
-    {
-      "key": "outline-news.voice.news-address-sp-quote-surname-told-listeners",
-      "move": "voice",
-      "kind": "written",
-      "text": "“{quote},” {surname} told listeners.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote", "surname"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution"]
-    },
-    {
-      "key": "outline-news.voice.news-address-sp-surname-s-answer-in-the-address-was-short-quote",
-      "move": "voice",
-      "kind": "written",
-      "text": "{surname}'s answer, in the address, was short: “{quote}”",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote", "surname"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution", "paraphrase-then-quote"]
-    },
-    {
-      "key": "outline-news.voice.news-address-sp-on-the-stand-itself-surname-was-plain-quote",
-      "move": "voice",
-      "kind": "written",
-      "text": "On the stand itself, {surname} was plain: “{quote}”",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote", "surname"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution", "paraphrase-then-quote"]
-    },
-    {
-      "key": "outline-news.voice.news-address-sp-the-reason-surname-gave-was-this-quote",
-      "move": "voice",
-      "kind": "written",
-      "text": "The reason {surname} gave was this: “{quote}”",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote", "surname"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution", "paraphrase-then-quote"]
-    },
-    {
-      "key": "outline-news.voice.news-address-sp-surname-gave-the-reason-in-a-sentence-quote",
-      "move": "voice",
-      "kind": "written",
-      "text": "{surname} gave the reason in a sentence: “{quote}”",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote", "surname"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution", "paraphrase-then-quote"]
+      "elements": [
+        "ends-on-the-next-step",
+        "bill-filed-within-days-to-enact-the-address"
+      ]
     },
     {
       "key": "outline-news.voice.news-address-sp-in-surname-s-words-quote",
@@ -3796,25 +3625,6 @@
       "elements": ["plain-attribution", "paraphrase-then-quote"]
     },
     {
-      "key": "outline-news.voice.news-address-sp-quote-surname-said-and-left-it-there",
-      "move": "voice",
-      "kind": "written",
-      "text": "“{quote},” {surname} said, and left it there.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote", "surname"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution"]
-    },
-    {
       "key": "outline-news.voice.news-address-sp-here-is-how-surname-put-it-quote",
       "move": "voice",
       "kind": "written",
@@ -3834,29 +3644,67 @@
       "elements": ["plain-attribution", "paraphrase-then-quote"]
     },
     {
-      "key": "outline-news.voice.news-address-sp-quote-said-surname",
+      "key": "outline-news.voice.news-address-sp-the-address-put-it-this-way-quote",
       "move": "voice",
       "kind": "written",
-      "text": "“{quote},” said {surname}.",
+      "text": "The address put it this way: “{quote}”",
       "uses": [
         {
           "subject": "news-address",
           "role": "voice",
           "tie": "record",
-          "requiresFacts": ["quote", "surname"]
+          "requiresFacts": ["quote"]
         }
       ],
       "after": ["lede", "next"],
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["plain-attribution"]
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
     },
     {
-      "key": "outline-news.voice.news-address-sp-surname-gave-one-reason-for-the-stand-quote",
+      "key": "outline-news.voice.news-address-sp-one-line-of-the-address-was-remembered-afterward-quote",
       "move": "voice",
       "kind": "written",
-      "text": "{surname} gave one reason for the stand: “{quote}”",
+      "text": "One line of the address was remembered afterward: “{quote}”",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "voice",
+          "tie": "record",
+          "requiresFacts": ["quote"]
+        }
+      ],
+      "after": ["lede", "next"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
+    },
+    {
+      "key": "outline-news.voice.news-address-sp-among-the-lines-people-could-repeat-afterward-was-this-one-quote",
+      "move": "voice",
+      "kind": "written",
+      "text": "Among the lines people could repeat afterward was this one: “{quote}”",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "voice",
+          "tie": "record",
+          "requiresFacts": ["quote"]
+        }
+      ],
+      "after": ["lede", "next"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
+    },
+    {
+      "key": "outline-news.voice.news-address-sp-a-line-from-the-address-in-surname-s-words-quote",
+      "move": "voice",
+      "kind": "written",
+      "text": "A line from the address, in {surname}'s words: “{quote}”",
       "uses": [
         {
           "subject": "news-address",
@@ -3872,304 +3720,80 @@
       "elements": ["plain-attribution", "paraphrase-then-quote"]
     },
     {
-      "key": "outline-news.voice.news-address-sp-quote-the-president-said",
+      "key": "outline-news.voice.news-address-sp-surname-said-quote",
       "move": "voice",
       "kind": "written",
-      "text": "“{quote},” the president said.",
+      "text": "{surname} said: “{quote}”",
       "uses": [
         {
           "subject": "news-address",
           "role": "voice",
           "tie": "record",
-          "requiresFacts": ["quote", "inaugural"]
+          "requiresFacts": ["quote", "surname"]
         }
       ],
       "after": ["lede", "next"],
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["plain-attribution"]
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
     },
     {
-      "key": "outline-news.voice.news-address-sp-quote-surname-told-members-of-both-houses",
+      "key": "outline-news.voice.news-address-sp-listeners-could-repeat-this-line-afterward-quote",
       "move": "voice",
       "kind": "written",
-      "text": "“{quote},” {surname} told members of both houses.",
+      "text": "Listeners could repeat this line afterward: “{quote}”",
       "uses": [
         {
           "subject": "news-address",
           "role": "voice",
           "tie": "record",
-          "requiresFacts": ["quote", "surname", "joint-session"]
+          "requiresFacts": ["quote"]
         }
       ],
       "after": ["lede", "next"],
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["plain-attribution"]
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
     },
     {
-      "key": "outline-news.voice.news-address-sp-quote-surname-told-the-audience-at-the-capitol",
+      "key": "outline-news.voice.news-address-sp-the-sentence-from-the-address-that-was-remembered-was-surname-s-quote",
       "move": "voice",
       "kind": "written",
-      "text": "“{quote},” {surname} told the audience at the Capitol.",
+      "text": "The sentence from the address that was remembered was {surname}'s: “{quote}”",
       "uses": [
         {
           "subject": "news-address",
           "role": "voice",
           "tie": "record",
-          "requiresFacts": ["quote", "surname", "inaugural"]
+          "requiresFacts": ["quote", "surname"]
         }
       ],
       "after": ["lede", "next"],
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["plain-attribution"]
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
     },
     {
-      "key": "outline-news.next.news-address-sp-what-happens-to-about-now-depends-on-whether-anyone-in-congress-picks-it-up",
-      "move": "next",
+      "key": "outline-news.voice.news-address-sp-surname-also-said-quote",
+      "move": "voice",
       "kind": "written",
-      "text": "What happens to {about} now depends on whether anyone in Congress picks it up.",
+      "text": "{surname} also said: “{quote}”",
       "uses": [
         {
           "subject": "news-address",
-          "role": "next",
+          "role": "voice",
           "tie": "record",
-          "requiresFacts": ["about", "president-for"],
-          "excludesFacts": ["law-in-force"]
+          "requiresFacts": ["quote", "surname"]
         }
       ],
-      "after": ["lede"],
+      "after": ["lede", "next"],
       "origin": "authored",
       "author": "Story Speeches",
       "date": "2026-12-02",
-      "elements": ["ends-on-the-next-step"]
-    },
-    {
-      "key": "outline-news.next.news-address-sp-surname-gave-no-schedule-for-about",
-      "move": "next",
-      "kind": "written",
-      "text": "{surname} gave no schedule for {about}.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "next",
-          "tie": "record",
-          "requiresFacts": ["surname", "about", "president-for"],
-          "excludesFacts": ["law-in-force"]
-        }
-      ],
-      "after": ["lede"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["ends-on-the-next-step"]
-    },
-    {
-      "key": "outline-news.next.news-address-sp-the-address-left-the-details-of-about-to-congress-and-the-budget-that-follows",
-      "move": "next",
-      "kind": "written",
-      "text": "The address left the details of {about} to Congress and the budget that follows.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "next",
-          "tie": "record",
-          "requiresFacts": ["about", "president-for"],
-          "excludesFacts": ["law-in-force"]
-        }
-      ],
-      "after": ["lede"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["address-leaves-the-details-for-the-budget-week-after"]
-    },
-    {
-      "key": "outline-news.next.news-address-sp-congress-has-not-yet-seen-a-proposal-on-about-from-the-new-administration",
-      "move": "next",
-      "kind": "written",
-      "text": "Congress has not yet seen a proposal on {about} from the new administration.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "next",
-          "tie": "record",
-          "requiresFacts": ["about", "president-for"],
-          "excludesFacts": ["law-in-force"]
-        }
-      ],
-      "after": ["lede"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["ends-on-the-next-step"]
-    },
-    {
-      "key": "outline-news.next.news-address-sp-the-address-did-not-say-what-surname-would-do-if-a-bill-on-about-reached-the-des",
-      "move": "next",
-      "kind": "written",
-      "text": "The address did not say what {surname} would do if a bill on {about} reached the desk.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "next",
-          "tie": "record",
-          "requiresFacts": ["surname", "about", "president-against"],
-          "excludesFacts": ["law-in-force"]
-        }
-      ],
-      "after": ["lede"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["ends-on-the-next-step"]
-    },
-    {
-      "key": "outline-news.next.news-address-sp-whether-about-ever-comes-up-for-a-vote-is-congress-s-call-not-the-president-s",
-      "move": "next",
-      "kind": "written",
-      "text": "Whether {about} ever comes up for a vote is Congress's call, not the president's.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "next",
-          "tie": "record",
-          "requiresFacts": ["about", "president-against"],
-          "excludesFacts": ["law-in-force"]
-        }
-      ],
-      "after": ["lede"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["ends-on-the-next-step"]
-    },
-    {
-      "key": "outline-news.next.news-address-sp-until-a-bill-on-about-appears-the-stand-is-all-the-address-offers",
-      "move": "next",
-      "kind": "written",
-      "text": "Until a bill on {about} appears, the stand is all the address offers.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "next",
-          "tie": "record",
-          "requiresFacts": ["about", "president-against"],
-          "excludesFacts": ["law-in-force"]
-        }
-      ],
-      "after": ["lede"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["ends-on-the-next-step"]
-    },
-    {
-      "key": "outline-news.next.news-address-sp-the-address-asked-for-no-change-to-about-and-it-stays-as-it-was",
-      "move": "next",
-      "kind": "written",
-      "text": "The address asked for no change to {about}, and it stays as it was.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "next",
-          "tie": "record",
-          "requiresFacts": ["about", "president-for", "law-in-force"]
-        }
-      ],
-      "after": ["lede"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["address-leaves-the-details-for-the-budget-week-after"]
-    },
-    {
-      "key": "outline-news.next.news-address-sp-that-means-about-stays-in-place-at-least-until-congress-says-otherwise",
-      "move": "next",
-      "kind": "written",
-      "text": "That means {about} stays in place, at least until Congress says otherwise.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "next",
-          "tie": "record",
-          "requiresFacts": ["about", "president-for", "law-in-force"]
-        }
-      ],
-      "after": ["lede"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["ends-on-the-next-step"]
-    },
-    {
-      "key": "outline-news.next.news-address-sp-undoing-about-would-need-a-bill-from-congress-and-the-address-did-not-name-one",
-      "move": "next",
-      "kind": "written",
-      "text": "Undoing {about} would need a bill from Congress, and the address did not name one.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "next",
-          "tie": "record",
-          "requiresFacts": ["about", "president-against", "law-in-force"]
-        }
-      ],
-      "after": ["lede"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": [
-        "ends-on-the-next-step",
-        "bill-filed-within-days-to-enact-the-address"
-      ]
-    },
-    {
-      "key": "outline-news.next.news-address-sp-about-is-the-law-today-and-it-stays-the-law-until-both-houses-vote-to-change-it",
-      "move": "next",
-      "kind": "written",
-      "text": "{about} is the law today, and it stays the law until both houses vote to change it.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "next",
-          "tie": "record",
-          "requiresFacts": ["about", "president-against", "law-in-force"]
-        }
-      ],
-      "after": ["lede"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["ends-on-the-next-step"]
-    },
-    {
-      "key": "outline-news.next.news-address-sp-surname-s-stand-does-not-change-about-by-itself-only-congress-can",
-      "move": "next",
-      "kind": "written",
-      "text": "{surname}'s stand does not change {about} by itself; only Congress can.",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "next",
-          "tie": "record",
-          "requiresFacts": [
-            "surname",
-            "about",
-            "president-against",
-            "law-in-force"
-          ]
-        }
-      ],
-      "after": ["lede"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["ends-on-the-next-step"]
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
     },
     {
       "key": "outline-news.lede.news-address-sp-on-date-name-took-the-oath-and-then-spoke-in-favor-of-about",
@@ -4470,101 +4094,6 @@
       "author": "Story Speeches",
       "date": "2026-12-02",
       "elements": ["lede-names-the-body-that-acted"]
-    },
-    {
-      "key": "outline-news.voice.news-address-sp-surname-summed-up-the-stand-this-way-quote",
-      "move": "voice",
-      "kind": "written",
-      "text": "{surname} summed up the stand this way: “{quote}”",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote", "surname"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution", "paraphrase-then-quote"]
-    },
-    {
-      "key": "outline-news.voice.news-address-sp-the-stand-came-down-to-one-sentence-from-surname-quote",
-      "move": "voice",
-      "kind": "written",
-      "text": "The stand came down to one sentence from {surname}: “{quote}”",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote", "surname"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution", "paraphrase-then-quote"]
-    },
-    {
-      "key": "outline-news.voice.news-address-sp-what-surname-said-about-it-was-brief-quote",
-      "move": "voice",
-      "kind": "written",
-      "text": "What {surname} said about it was brief: “{quote}”",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote", "surname"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution", "paraphrase-then-quote"]
-    },
-    {
-      "key": "outline-news.voice.news-address-sp-the-line-that-carried-the-point-from-surname-quote",
-      "move": "voice",
-      "kind": "written",
-      "text": "The line that carried the point, from {surname}: “{quote}”",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote", "surname"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution", "paraphrase-then-quote"]
-    },
-    {
-      "key": "outline-news.voice.news-address-sp-explaining-the-stand-surname-said-quote",
-      "move": "voice",
-      "kind": "written",
-      "text": "Explaining the stand, {surname} said: “{quote}”",
-      "uses": [
-        {
-          "subject": "news-address",
-          "role": "voice",
-          "tie": "record",
-          "requiresFacts": ["quote", "surname"]
-        }
-      ],
-      "after": ["lede", "next"],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["plain-attribution", "paraphrase-then-quote"]
     }
   ]
 }
