@@ -28,3 +28,17 @@ it("says 'an' before a slot that opens on a vowel sound, and 'a' before one that
     "It is a country worth the work.",
   );
 });
+
+it("says 'an' in an address sentence worded from its pieces, the one the State of the Union said 'a America' in", async () => {
+  const { sentenceText } = await import("../../../src/director/address-render");
+  expect(
+    sentenceText({
+      pieces: [
+        "outline-call.report.w2-i-came-into-a-nation-that-was-already-carrying-a",
+      ],
+      values: { nation: "America" },
+    }),
+  ).toBe(
+    "I came into an America that was already carrying a heavy load, and I say so to explain, not to excuse.",
+  );
+});
