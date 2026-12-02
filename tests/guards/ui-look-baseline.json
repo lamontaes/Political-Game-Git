@@ -17,9 +17,6 @@
     "Creator [front]": {
       "#cr-states scrolls": 1
     },
-    "politics > Elections [sheet]": {
-      "nav.pick-list.roster scrolls": 1
-    },
     "politics > Issues [sheet]": {
       "nav.pick-list.roster scrolls": 1,
       "div.pager.roster-pages scrolls": 1
@@ -27,9 +24,6 @@
     "guide [sheet]": {
       "nav.pick-list.roster scrolls": 1,
       "div.pager.roster-pages scrolls": 1
-    },
-    "Race screen [sheet]": {
-      "nav.pick-list.roster scrolls": 1
     },
     "politics > Parties [sheet]": {
       "div.pager scrolls": 1
