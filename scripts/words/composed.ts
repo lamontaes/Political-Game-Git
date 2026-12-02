@@ -74,6 +74,7 @@ import {
 import { pronounFor } from "../../src/english/move-fit";
 import { beatsAllowed } from "../../src/director/scene-talk";
 import { drawPlace } from "../core2-year/place";
+import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
 import { frameOf } from "../sameness/skeleton";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
@@ -94,6 +95,8 @@ const OFFICE_DAY = "core2-office-day-v1";
 const MEETING_HOLD = "office-day.meeting";
 /** The days played at home before the road starts (`--road`). */
 const ROAD_DAYS = 3;
+/** The most days one jump goes toward the election, so each night is read before the next. */
+const NIGHTS_EVERY_DAYS = 30;
 /** The days after election day the road waits for the night's returns. */
 const NIGHT_DAYS = 3;
 /** Rates are kept per this many texts. */
@@ -665,9 +668,15 @@ export async function playLife(
           reach(`held: ${held}`);
           return false;
         }
+        // Toward the election the road goes a month at a time: the night
+        // route answers for the newest election only, so a primary's night
+        // is read before the general's day hides it.
+        const step = nights
+          ? [target, addDays(makeIsoDate(date()), NIGHTS_EVERY_DAYS)].sort()[0]!
+          : target;
         const body = await ask(
           "POST",
-          `/api/advance?${new URLSearchParams({ mode: "calendar", date: target })}`,
+          `/api/advance?${new URLSearchParams({ mode: "calendar", date: step })}`,
         ).catch(() => ask("POST", "/api/advance?mode=day"));
         if (body) await drive(body);
         await toasts();
@@ -749,6 +758,11 @@ export async function playLife(
     if (await filed()) reach("filed");
     if (!(await runTo(String(race.electionDate), true))) return out;
     reach("election-day");
+    // Out after a primary, or withdrawn: no night of this race is the player's.
+    if (!(await filed())) {
+      reach("off the ballot");
+      return out;
+    }
     for (let day = 0; day < NIGHT_DAYS; day += 1) {
       const night = await ask(
         "GET",
