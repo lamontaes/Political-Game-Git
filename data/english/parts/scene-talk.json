@@ -102095,7 +102095,7 @@
   "key": "scene-talk.follow-thank.thank-you-they-ll-tell-you-what-means-to-them",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. They'll tell you what {bill} means to them.",
+  "text": "Much appreciated. They'll tell you what {bill} means to them.",
   "uses": [
     {
       "subject": "scene",
@@ -103215,7 +103215,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-keep-it-short-on",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll keep it short on {bill}.",
+  "text": "That helps. I'll keep it short on {bill}.",
   "uses": [
     {
       "subject": "scene",
@@ -103439,7 +103439,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-call-them-about-today",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll call them about {bill} today.",
+  "text": "I appreciate it. I'll call them about {bill} today.",
   "uses": [
     {
       "subject": "scene",
