@@ -187,7 +187,7 @@ export function calendarScreen({
         pager({
           items: lines,
           render: (node) => node,
-          rows: Math.max(4, Math.min(9, Math.floor((viewHeight() - 400) / 52))),
+          rows: Math.max(4, Math.min(9, Math.floor((viewHeight() - 620) / 52))),
           columns: 1,
           rowHeight: 44,
           gap: 8,
