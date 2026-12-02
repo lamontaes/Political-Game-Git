@@ -119073,7 +119073,7 @@
       "key": "scene-talk.continue-story.new-baby-when-my-first-one-was-born-a-neighbor-left-a-pot-of-soup-on-the-step-and-never-k",
       "move": "continue-story",
       "kind": "spoken",
-      "text": "When my first one was born, a neighbor left a pot of soup on the step and never knocked. I've never forgotten it.",
+      "text": "When my first one was born, a neighbor left a pot of soup on the step and never knocked. I'd do the same for {kid}.",
       "uses": [
         {
           "subject": "scene",
@@ -119083,7 +119083,8 @@
           "purpose": "new-baby",
           "key": "honor",
           "after": "request",
-          "beat": "story"
+          "beat": "story",
+          "requiresFacts": ["kid"]
         }
       ],
       "bearing": "tender",
@@ -119103,7 +119104,7 @@
       "key": "scene-talk.continue-story.new-baby-the-first-month-with-my-own-i-cried-in-the-car-outside-the-house-for-ten-minutes",
       "move": "continue-story",
       "kind": "spoken",
-      "text": "The first month with my own, I cried in the car outside the house for ten minutes before I could go in.",
+      "text": "The first month with my own, I cried in the car outside the house for ten minutes. I thought of that when I saw {kid}.",
       "uses": [
         {
           "subject": "scene",
@@ -119113,7 +119114,8 @@
           "purpose": "new-baby",
           "key": "honor",
           "after": "tell",
-          "beat": "story"
+          "beat": "story",
+          "requiresFacts": ["kid"]
         }
       ],
       "bearing": "tender",
@@ -120355,10 +120357,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-story.breakup-tell-the-first-night-we-met-i-thought-it-would-last-forever-i-still-think-that-was-tr",
+      "key": "scene-talk.continue-story.breakup-tell-the-first-night-we-met-i-thought-it-would-last-forever-after-together-i-still-th",
       "move": "continue-story",
       "kind": "spoken",
-      "text": "The first night we met, I thought it would last forever. I still think that was true for a while.",
+      "text": "The first night we met, I thought it would last forever. After {together}, I still think that was true for a while.",
       "uses": [
         {
           "subject": "scene",
@@ -120368,7 +120370,8 @@
           "purpose": "breakup-tell",
           "key": "loss",
           "after": "accept",
-          "beat": "story"
+          "beat": "story",
+          "requiresFacts": ["together"]
         }
       ],
       "bearing": "tender",
@@ -120385,10 +120388,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-story.breakup-tell-i-kept-a-note-from-our-first-year-in-my-wallet-i-read-it-the-week-i-decided-to-t",
+      "key": "scene-talk.continue-story.breakup-tell-i-kept-a-note-from-our-first-year-in-my-wallet-through-together-i-read-it-the-we",
       "move": "continue-story",
       "kind": "spoken",
-      "text": "I kept a note from our first year in my wallet. I read it the week I decided to tell you.",
+      "text": "I kept a note from our first year in my wallet through {together}. I read it the week I decided to tell you.",
       "uses": [
         {
           "subject": "scene",
@@ -120398,7 +120401,8 @@
           "purpose": "breakup-tell",
           "key": "loss",
           "after": "apologize",
-          "beat": "story"
+          "beat": "story",
+          "requiresFacts": ["together"]
         }
       ],
       "bearing": "tender",
@@ -120427,7 +120431,7 @@
           "role": "asked",
           "purpose": "breakup-tell",
           "key": "loss",
-          "after": "scene-talk.continue-story.breakup-tell-i-kept-a-note-from-our-first-year-in-my-wallet-i-read-it-the-week-i-decided-to-t",
+          "after": "scene-talk.continue-story.breakup-tell-i-kept-a-note-from-our-first-year-in-my-wallet-through-together-i-read-it-the-we",
           "beat": "story"
         }
       ],
@@ -120457,7 +120461,7 @@
           "role": "asked",
           "purpose": "breakup-tell",
           "key": "loss",
-          "after": "scene-talk.continue-story.breakup-tell-the-first-night-we-met-i-thought-it-would-last-forever-i-still-think-that-was-tr",
+          "after": "scene-talk.continue-story.breakup-tell-the-first-night-we-met-i-thought-it-would-last-forever-after-together-i-still-th",
           "beat": "story"
         }
       ],
@@ -120487,7 +120491,7 @@
           "role": "asked",
           "purpose": "breakup-tell",
           "key": "loss",
-          "after": "scene-talk.continue-story.breakup-tell-the-first-night-we-met-i-thought-it-would-last-forever-i-still-think-that-was-tr",
+          "after": "scene-talk.continue-story.breakup-tell-the-first-night-we-met-i-thought-it-would-last-forever-after-together-i-still-th",
           "beat": "story",
           "requiresFacts": ["together"]
         },
@@ -120498,7 +120502,7 @@
           "role": "asked",
           "purpose": "breakup-tell",
           "key": "loss",
-          "after": "scene-talk.continue-story.breakup-tell-i-kept-a-note-from-our-first-year-in-my-wallet-i-read-it-the-week-i-decided-to-t",
+          "after": "scene-talk.continue-story.breakup-tell-i-kept-a-note-from-our-first-year-in-my-wallet-through-together-i-read-it-the-we",
           "beat": "story",
           "requiresFacts": ["together"]
         }
