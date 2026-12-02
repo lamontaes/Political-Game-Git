@@ -37,6 +37,7 @@
  * reads saved lives and runs the rules without playing.
  */
 import { randomUUID } from "node:crypto";
+import { stableHash } from "../../src/core2/kernel/ids";
 import {
   existsSync,
   mkdirSync,
@@ -106,6 +107,8 @@ const CANVASS_EVERY_DAYS = 7;
 /** The day after filing opens, when that day's asks to run are written. */
 const DAY_AFTER_OPENING = 1;
 /** The most days one jump goes toward the election, so each night is read before the next. */
+/** How long the force pass runs before the life is saved with what it reached (two 60-minute lives saved nothing, Dec 2). */
+const FORCE_MINUTES = 45;
 const NIGHTS_EVERY_DAYS = 30;
 /** The days after election day the road waits for the night's returns. */
 const NIGHT_DAYS = 3;
@@ -976,10 +979,23 @@ export async function playLife(
       () => null,
     );
     const met = new Set(scenes.map((scene) => scene.typeKey));
-    const toForce = ((listed?.types ?? []) as Json[]).filter(
+    const unmet = ((listed?.types ?? []) as Json[]).filter(
       (type) => type.forceable && type.purpose && !met.has(type.key),
     );
+    // Each life starts at its own place in the list, so three lives cover
+    // different kinds when the pass runs out of time.
+    const start = unmet.length
+      ? Number.parseInt(stableHash(draw.seed).slice(0, 8), 16) % unmet.length
+      : 0;
+    const toForce = [...unmet.slice(start), ...unmet.slice(0, start)];
+    const until = Date.now() + FORCE_MINUTES * 60_000;
     for (const [at, type] of toForce.entries()) {
+      if (Date.now() > until) {
+        forced.push(
+          `time: ${toForce.length - at} kinds not reached in ${FORCE_MINUTES} minutes`,
+        );
+        break;
+      }
       // One line a kind, so a long force pass shows how far it has come.
       process.stderr.write(
         `force ${at + 1}/${toForce.length} ${type.key} ${new Date().toISOString().slice(11, 19)}\n`,
