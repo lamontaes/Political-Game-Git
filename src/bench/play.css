@@ -2368,9 +2368,6 @@ body:not(.dev) .dev-only {
   font-size: var(--t-h1);
 }
 .calendar-day-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
   min-height: 96px;
 }
 .calendar-day-list .calendar-entry {

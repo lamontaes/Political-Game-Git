@@ -179,7 +179,19 @@ export function calendarScreen({
       stripSection(
         2,
         `${weekday}, ${dayWords(selected)}`,
-        el("div", { className: "calendar-day-list" }, ...lines),
+        // A day with many things (every office's filing opens on one morning) sits in the one
+        // long-list box, so each line and its File for it stay reachable.
+        pager({
+          items: lines,
+          render: (node) => node,
+          rows: Math.max(4, Math.min(9, Math.floor((viewHeight() - 400) / 52))),
+          columns: 1,
+          rowHeight: 44,
+          gap: 12,
+          growRows: true,
+          wholeRows: true,
+          className: "calendar-day-list",
+        }),
         ...(offersJump({ selected, date, held })
           ? [
               button(
