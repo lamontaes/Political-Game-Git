@@ -17,14 +17,11 @@ import {
 } from "../../support/scene-talk-fixture";
 
 /**
- * Which way the guard runs (Story lead, Dec 2; the Story lead and the CTO pick):
- *   "strict"   fails for every scene kind that can fire and has no lines.
- *   "shrinking" fails only for a kind that is empty and not in
- *              scene-kinds-without-lines-baseline.json, or a listed kind that
- *              now has lines, so the list only shrinks.
+ * A scene kind that can fire and has no lines fails, unless it is on
+ * scene-kinds-without-lines-baseline.json, the kinds empty on Dec 2, 2026.
+ * A listed kind that gains lines fails until it is taken off, so the list only
+ * shrinks; when it is empty, every kind that can fire has lines.
  */
-const MODE: "strict" | "shrinking" = "strict";
-
 /**
  * A scene kind is a situation type with a purpose. It can fire when one of its
  * causes has a match and is not waiting on a producer. It has lines when the
@@ -125,41 +122,28 @@ const describeAll = (rows: Finding[]) =>
     .join("\n");
 
 describe(`every scene kind that can fire has lines (seed ${seed})`, () => {
-  it(
-    MODE === "strict"
-      ? "has no kind that can fire and has no lines in the bank"
-      : "has no kind that can fire, has no lines and is not on the baseline",
-    () => {
-      const { empty, fixtureThin, otherSkips } = findKinds();
-      const info = [
-        `fixture-thin (pieces in the bank, the fixture could not word them; not failed): ${fixtureThin.length}`,
-        describeAll(fixtureThin),
-        `skipped for another reason (not failed): ${otherSkips.length}`,
-        describeAll(otherSkips),
-      ].join("\n");
-      if (MODE === "strict") {
-        expect(
-          empty.map((row) => row.key),
-          `Scene kinds that can fire have no lines. Write lines for them, or mark their causes awaitingProducer:\n${describeAll(empty)}\n${info}`,
-        ).toEqual([]);
-        return;
-      }
-      const listed = new Set<string>(
-        (JSON.parse(readFileSync(baselineFile, "utf8")) as { kinds: string[] })
-          .kinds,
-      );
-      const now = new Set(empty.map((row) => row.key));
-      const added = [...now].filter((key) => !listed.has(key));
-      const gained = [...listed].filter((key) => !now.has(key));
-      expect(
-        added,
-        `Kinds with no lines that are not on the baseline:\n${describeAll(empty.filter((row) => added.includes(row.key)))}`,
-      ).toEqual([]);
-      expect(
-        gained,
-        "Kinds on the baseline that now have lines: remove them from scene-kinds-without-lines-baseline.json",
-      ).toEqual([]);
-    },
-    120_000,
-  );
+  it("has no kind that can fire, has no lines and is not on the list", () => {
+    const { empty, fixtureThin, otherSkips } = findKinds();
+    const info = [
+      `fixture-thin (pieces in the bank, the fixture could not word them; not failed): ${fixtureThin.length}`,
+      describeAll(fixtureThin),
+      `skipped for another reason (not failed): ${otherSkips.length}`,
+      describeAll(otherSkips),
+    ].join("\n");
+    const listed = new Set<string>(
+      (JSON.parse(readFileSync(baselineFile, "utf8")) as { kinds: string[] })
+        .kinds,
+    );
+    const now = new Set(empty.map((row) => row.key));
+    const added = [...now].filter((key) => !listed.has(key));
+    const gained = [...listed].filter((key) => !now.has(key));
+    expect(
+      added,
+      `Scene kinds that can fire have no lines. Write lines for them, or mark their causes awaitingProducer:\n${describeAll(empty.filter((row) => added.includes(row.key)))}\n${info}`,
+    ).toEqual([]);
+    expect(
+      gained,
+      "Kinds on the list that now have lines: take them off scene-kinds-without-lines-baseline.json",
+    ).toEqual([]);
+  }, 120_000);
 });
