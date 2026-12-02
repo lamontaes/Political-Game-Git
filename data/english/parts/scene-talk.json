@@ -102263,7 +102263,7 @@
       "key": "scene-talk.follow-promise.then-i-ll-respect-that-the-offer-to-talk-about-stays-open",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "Then I'll respect that. The offer to talk about {office} stays open.",
+      "text": "Then I'll respect that. I'm still glad to talk about {office} any time.",
       "uses": [
         {
           "subject": "scene",
@@ -102627,7 +102627,7 @@
       "key": "scene-talk.follow-promise.then-i-ll-earn-the-rest-you-ll-hear-from-me-about-again",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "Then I'll earn the rest. You'll hear from me about {office} again.",
+      "text": "Then I'll keep working on it. You'll hear from me about {office} again.",
       "uses": [
         {
           "subject": "scene",
