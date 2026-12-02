@@ -6095,6 +6095,402 @@
       "author": "the stand-and-close writer",
       "date": "2026-11-24",
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
+    },
+    {
+      "key": "outline-theme.today.nat-here-s-where-we-are",
+      "move": "today",
+      "kind": "spoken",
+      "text": "Here's where we are. {today}",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.today.nat-i-ll-say-it-as-plainly-as-i-can",
+      "move": "today",
+      "kind": "spoken",
+      "text": "I'll say it as plainly as I can: {today-clause}",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause"]
+        }
+      ],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.today.nat-look-at-what-s-true-right-now",
+      "move": "today",
+      "kind": "spoken",
+      "text": "Look at what's true right now: {today-clause}",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-studious",
+        "personality-v1:facet-meticulous"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.today.nat-most-of-us-already-know-how-this-stands",
+      "move": "today",
+      "kind": "spoken",
+      "text": "Most of us already know how this stands. {today}",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-informal"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.today.nat-ask-anyone-who-deals-with-it-every-day-and-they-ll-tell-you",
+      "move": "today",
+      "kind": "spoken",
+      "text": "Ask anyone who deals with it every day, and they'll tell you {today-clause}",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-nostalgic",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.today.nat-i-m-not-going-to-dress-it-up",
+      "move": "today",
+      "kind": "spoken",
+      "text": "I'm not going to dress it up: {today-clause}",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause"]
+        }
+      ],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-guarded"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.today.nat-the-facts-are-not-complicated",
+      "move": "today",
+      "kind": "spoken",
+      "text": "The facts are not complicated. {today}",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today"]
+        }
+      ],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.today.nat-on",
+      "move": "today",
+      "kind": "spoken",
+      "text": "On {theme-name}, {today-clause}",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause", "theme-name"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause", "theme-name"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause", "theme-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-work-centered"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.contrast.nat-some-would-and-they-mean-well",
+      "move": "contrast",
+      "kind": "spoken",
+      "text": "Some would {other-side}, and they mean well.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-humble"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-point-opens-on-a-contrast"]
+    },
+    {
+      "key": "outline-theme.contrast.nat-i-ve-heard-the-argument-from-people-who-would-and-i-respect-it",
+      "move": "contrast",
+      "kind": "spoken",
+      "text": "I've heard the argument from people who would {other-side}, and I respect it.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        }
+      ],
+      "lean": ["personality-v1:facet-polite", "personality-v1:facet-mediating"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-point-opens-on-a-contrast"]
+    },
+    {
+      "key": "outline-theme.contrast.nat-others-would-and-i-understand-the-pull",
+      "move": "contrast",
+      "kind": "spoken",
+      "text": "Others would {other-side}, and I understand the pull.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sensitive",
+        "personality-v1:facet-forgiving"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-point-opens-on-a-contrast"]
+    },
+    {
+      "key": "outline-theme.contrast.nat-the-other-side-wants-to-i-ve-listened-to-the-whole-case",
+      "move": "contrast",
+      "kind": "spoken",
+      "text": "The other side wants to {other-side}. I've listened to the whole case.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-competitive"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-point-opens-on-a-contrast"]
     }
   ]
 }
