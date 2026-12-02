@@ -103348,35 +103348,6 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-has-the-household-accounts-out-on-the-table-and-closes-them-as-you-come-in",
-      "move": "narrate-narrate",
-      "kind": "spoken",
-      "text": "{name} has the household accounts out on the table, and closes them as you come in.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "narrate",
-          "move": "narrate",
-          "role": "narrator",
-          "purpose": "family-loss",
-          "key": "loss",
-          "requiresFacts": ["stake-gave", "name"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "narrate",
-        "key": "loss"
-      },
-      "elements": [
-        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
-        "concession-thanks-family-then-staff-then-donors"
-      ]
-    },
-    {
       "key": "scene-talk.narrate-narrate.name-waited-up-and-nobody-has-said-the-number-out-loud-yet",
       "move": "narrate-narrate",
       "kind": "spoken",
