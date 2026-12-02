@@ -4627,7 +4627,7 @@ details.entry[open] {
 .strip-screen .strip-name {
   margin: 0;
   font:
-    600 var(--t-name)/1.1 "Playfair Display",
+    600 var(--t-name)/1.32 "Playfair Display",
     Georgia,
     serif;
   letter-spacing: 0.3px;
@@ -4663,7 +4663,7 @@ details.entry[open] {
 .strip-screen .sechead {
   margin: 0;
   padding: 2px 14px 0;
-  font: 700 var(--t-ui) var(--f-title);
+  font: 700 var(--t-ui)/1.32 var(--f-title);
   letter-spacing: 0.6px;
   color: var(--gold);
 }
@@ -4802,6 +4802,7 @@ details.entry[open] {
   width: min(1180px, calc(var(--vw) - 2 * var(--gutter)));
 }
 #person.dossier .heading {
+  line-height: 1.32;
   position: absolute;
   width: 1px;
   height: 1px;
