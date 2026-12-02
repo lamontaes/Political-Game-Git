@@ -176,6 +176,56 @@
       "author": "Story line writer (Sonnet), reviewed by Story lead (Fable)",
       "date": "2026-11-19",
       "kind": "written"
+    },
+    {
+      "key": "calendar.filing-missed.you-missed-filing-for-office",
+      "move": "filing-missed",
+      "text": "You missed filing for {office}",
+      "origin": "authored",
+      "author": "Story Filing (the calendar's filing-missed notice)",
+      "date": "2026-12-02",
+      "kind": "written",
+      "elements": ["a-form-one-minute-late-ends-a-candidacy"]
+    },
+    {
+      "key": "calendar.filing-missed.filing-closed-for-office-and-you-didn-t-file",
+      "move": "filing-missed",
+      "text": "Filing closed for {office}, and you didn't file",
+      "origin": "authored",
+      "author": "Story Filing (the calendar's filing-missed notice)",
+      "date": "2026-12-02",
+      "kind": "written",
+      "elements": ["a-form-one-minute-late-ends-a-candidacy"]
+    },
+    {
+      "key": "calendar.filing-missed.filing-for-office-closed-without-you",
+      "move": "filing-missed",
+      "text": "Filing for {office} closed without you",
+      "origin": "authored",
+      "author": "Story Filing (the calendar's filing-missed notice)",
+      "date": "2026-12-02",
+      "kind": "written",
+      "elements": ["a-form-one-minute-late-ends-a-candidacy"]
+    },
+    {
+      "key": "calendar.filing-missed.you-missed-filing-for-office-count-seats",
+      "move": "filing-missed",
+      "text": "You missed filing for {office}, {count} seats",
+      "origin": "authored",
+      "author": "Story Filing (the calendar's filing-missed notice)",
+      "date": "2026-12-02",
+      "kind": "written",
+      "elements": ["a-form-one-minute-late-ends-a-candidacy"]
+    },
+    {
+      "key": "calendar.filing-missed.filing-closed-for-office-count-seats-and-you-didn-t-file",
+      "move": "filing-missed",
+      "text": "Filing closed for {office}, {count} seats, and you didn't file",
+      "origin": "authored",
+      "author": "Story Filing (the calendar's filing-missed notice)",
+      "date": "2026-12-02",
+      "kind": "written",
+      "elements": ["a-form-one-minute-late-ends-a-candidacy"]
     }
   ]
 }

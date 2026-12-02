@@ -69,5 +69,232 @@
       "breaks": 1,
       "per100": 8.3
     }
+  },
+  "road": {
+    "days": 3,
+    "draws": [
+      {
+        "seed": "road-1",
+        "placeKey": "4175050",
+        "place": "Tumalo, Oregon"
+      },
+      {
+        "seed": "road-10",
+        "placeKey": "1378744",
+        "place": "Uvalda, Georgia"
+      },
+      {
+        "seed": "road-11",
+        "placeKey": "4102200",
+        "place": "Annex, Oregon"
+      },
+      {
+        "seed": "road-12",
+        "placeKey": "3558070",
+        "place": "Placitas, New Mexico"
+      },
+      {
+        "seed": "road-13",
+        "placeKey": "1268525",
+        "place": "Starke, Florida"
+      },
+      {
+        "seed": "road-14",
+        "placeKey": "4470700",
+        "place": "Tiverton, Rhode Island"
+      },
+      {
+        "seed": "road-15",
+        "placeKey": "2107264",
+        "place": "Blaine, Kentucky"
+      },
+      {
+        "seed": "road-16",
+        "placeKey": "5376125",
+        "place": "Wapato, Washington"
+      },
+      {
+        "seed": "road-17",
+        "placeKey": "2628360",
+        "place": "Flat Rock, Michigan"
+      },
+      {
+        "seed": "road-18",
+        "placeKey": "0869480",
+        "place": "Shaw Heights, Colorado"
+      },
+      {
+        "seed": "road-19",
+        "placeKey": "4769740",
+        "place": "South Cleveland, Tennessee"
+      },
+      {
+        "seed": "road-2",
+        "placeKey": "4213384",
+        "place": "Chest Springs, Pennsylvania"
+      },
+      {
+        "seed": "road-20",
+        "placeKey": "territory:VI:charlotte-amalie",
+        "place": "Charlotte Amalie, U.S. Virgin Islands"
+      },
+      {
+        "seed": "road-3",
+        "placeKey": "0114202",
+        "place": "Cherokee Ridge, Alabama"
+      },
+      {
+        "seed": "road-4",
+        "placeKey": "2402275",
+        "place": "Arnold, Maryland"
+      },
+      {
+        "seed": "road-5",
+        "placeKey": "4422960",
+        "place": "East Providence, Rhode Island"
+      },
+      {
+        "seed": "road-6",
+        "placeKey": "1529000",
+        "place": "Kapaau, Hawaii"
+      },
+      {
+        "seed": "road-7",
+        "placeKey": "5362120",
+        "place": "Seabeck, Washington"
+      },
+      {
+        "seed": "road-8",
+        "placeKey": "5511500",
+        "place": "Butte des Morts, Wisconsin"
+      },
+      {
+        "seed": "road-9",
+        "placeKey": "2835220",
+        "place": "Isola, Mississippi"
+      }
+    ],
+    "rules": {
+      "narration-opens-on-the-occasion-not-the-clock": {
+        "read": 320,
+        "breaks": 0,
+        "per100": 0
+      },
+      "pronoun-fits-the-person": {
+        "read": 700,
+        "breaks": 20,
+        "per100": 2.9
+      },
+      "address-is-national-not-about-the-player": {
+        "read": 126,
+        "breaks": 13,
+        "per100": 10.3
+      },
+      "speech-has-one-theme": {
+        "read": 130,
+        "breaks": 44,
+        "per100": 33.8
+      },
+      "asks-differ-by-world": {
+        "read": 130,
+        "breaks": 0,
+        "per100": 0
+      },
+      "person-said-by-role-pronoun-or-relationship": {
+        "read": 1112,
+        "breaks": 346,
+        "per100": 31.1
+      },
+      "one-idea-to-a-sentence": {
+        "read": 1112,
+        "breaks": 6,
+        "per100": 0.5
+      },
+      "no-reply-asks-what-the-listener-cannot-know": {
+        "read": 320,
+        "breaks": 0,
+        "per100": 0
+      },
+      "two-speakers-make-different-points": {
+        "read": 320,
+        "breaks": 0,
+        "per100": 0
+      },
+      "line-fits-the-hour": {
+        "read": 700,
+        "breaks": 0,
+        "per100": 0
+      },
+      "no-non-replies": {
+        "read": 320,
+        "breaks": 27,
+        "per100": 8.4
+      },
+      "reason-holds-for-the-side": {
+        "read": 320,
+        "breaks": 0,
+        "per100": 0
+      },
+      "note-stands-alone": {
+        "read": 166,
+        "breaks": 5,
+        "per100": 3
+      },
+      "no-figure-in-composed-talk": {
+        "read": 320,
+        "breaks": 3,
+        "per100": 0.9
+      },
+      "policy-said-by-people-not-the-catalog": {
+        "read": 320,
+        "breaks": 207,
+        "per100": 64.7
+      },
+      "address-name-check-does-work": {
+        "read": 126,
+        "breaks": 0,
+        "per100": 0
+      },
+      "address-close-names-the-body": {
+        "read": 126,
+        "breaks": 81,
+        "per100": 64.3
+      },
+      "address-no-capital-after-comma": {
+        "read": 130,
+        "breaks": 0,
+        "per100": 0
+      },
+      "scene-goes-on-when-it-matters": {
+        "read": 285,
+        "breaks": 194,
+        "per100": 68.1
+      },
+      "reply-as-long-as-graded-good": {
+        "read": 320,
+        "breaks": 15,
+        "per100": 4.7
+      },
+      "no-bare-yes-or-no": {
+        "read": 320,
+        "breaks": 0,
+        "per100": 0
+      },
+      "sentence-connects-to-the-one-before": {
+        "read": 446,
+        "breaks": 777,
+        "per100": 174.2
+      },
+      "address-is-ten-to-fifteen-boxes": {
+        "read": 126,
+        "breaks": 126,
+        "per100": 100
+      },
+      "frame-repeated-across-lives": {
+        "read": 936,
+        "breaks": 21,
+        "per100": 2.2
+      }
+    }
   }
 }
