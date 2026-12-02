@@ -5422,6 +5422,66 @@
       "stakes": ["race", "tie"]
     },
     {
+      "key": "volunteer-ask",
+      "receive": {
+        "age": "any",
+        "counterpart": "apart",
+        "seat": "any"
+      },
+      "note": "A campaign that reaches the player asks them to volunteer (the campaigns engine's volunteer-asked record names the player, the candidate and the race). The candidate asks. A yes puts the player on the campaign's volunteers (answerVolunteerAsk); a no stands, unless given up on the press that follows it in the same scene. The Blockers lane built the record and its reply on Nov 17 (#9811) with no scene to stage it.",
+      "roles": [
+        {
+          "key": "candidate",
+          "fill": "counterpart",
+          "count": "one",
+          "moves": ["greet", "request", "tell", "press", "thank", "accept"],
+          "wants": ["commit"],
+          "bearing": "eager"
+        },
+        {
+          "key": "you",
+          "fill": "subject",
+          "count": "one",
+          "moves": ["agree", "decline"],
+          "wants": ["play-safe"],
+          "bearing": "guarded"
+        }
+      ],
+      "setting": ["home"],
+      "timing": "at-cause",
+      "causes": [
+        {
+          "match": {
+            "label": "cause:event:volunteer-asked",
+            "selfNamed": true,
+            "causeFacts": [
+              {
+                "key": "askedId",
+                "is": "subject"
+              }
+            ]
+          },
+          "causeEngine": "campaigns",
+          "causeRecord": "volunteer-asked",
+          "bind": {
+            "candidate": "counterpart",
+            "you": "subject"
+          },
+          "opener": "candidate",
+          "opening": "request"
+        }
+      ],
+      "tag": {
+        "key": "favor-asked",
+        "endpoint": "political",
+        "registers": ["scene-talk", "scene-words", "journal"]
+      },
+      "purpose": "ask-volunteer",
+      "asker": "candidate",
+      "asked": "you",
+      "stakes": ["race", "tie"]
+    },
+    {
       "key": "volunteer-offer",
       "receive": {
         "age": "any",

@@ -1883,10 +1883,14 @@ function composeBinding(
     facts.nays = { text: said.no ?? "", sourceRecordIds: [moment.causeId] };
     facts.ayes = { text: said.yes ?? "", sourceRecordIds: [moment.causeId] };
   }
-  // A candidate's campaign asking the player to endorse (the campaigns
-  // engine's endorsement-asked record): the asker gives one reason, the
-  // strongest the record holds, and only a favor names a deal.
-  if (binding.typeKey === "endorsement-ask") {
+  // A candidate's campaign asking the player to endorse or to volunteer (the
+  // campaigns engine's endorsement-asked and volunteer-asked records): the
+  // asker gives one reason, the strongest the record holds, and only a favor
+  // names a deal.
+  if (
+    binding.typeKey === "endorsement-ask" ||
+    binding.typeKey === "volunteer-ask"
+  ) {
     const cited = [moment.causeId];
     const reason = said.obligationId
       ? "reason-favor"

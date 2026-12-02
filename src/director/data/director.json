@@ -1534,6 +1534,11 @@
       "impactParameter": "directorFilingImpact"
     },
     {
+      "eventKind": "volunteer-asked",
+      "channel": "cause",
+      "impactParameter": "directorFilingImpact"
+    },
+    {
       "eventKind": "job-offered",
       "channel": "cause",
       "impactParameter": "directorFilingImpact"

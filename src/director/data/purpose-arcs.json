@@ -4105,6 +4105,48 @@
           "when": {}
         }
       ]
+    },
+    "ask-volunteer": {
+      "state": "request",
+      "stateMoves": ["tell-reason", "tell-need", "request"],
+      "replies": ["agree", "decline"],
+      "follow": {
+        "agree": ["thank"],
+        "decline": ["press"],
+        "refuse": ["accept"],
+        "relent": ["thank"]
+      },
+      "repeatable": {
+        "tell-reason": ["agree", "decline"],
+        "tell-need": ["agree", "decline"]
+      },
+      "again": {
+        "press": ["agree", "relent", "refuse"]
+      },
+      "endings": [
+        {
+          "id": "volunteering",
+          "label": "You'll volunteer",
+          "keeps": "promise",
+          "when": {
+            "reply": ["agree", "relent"]
+          }
+        },
+        {
+          "id": "refused",
+          "label": "You said no",
+          "keeps": "relationship-strained",
+          "when": {
+            "reply": ["decline", "refuse"]
+          }
+        },
+        {
+          "id": "left-there",
+          "label": "Left it there",
+          "keeps": "none",
+          "when": {}
+        }
+      ]
     }
   },
   "beats": {
