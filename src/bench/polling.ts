@@ -32,13 +32,24 @@ export function pollingScene(core: CoreState, visit: PollingVisit) {
     place: visit.place,
     backdrop,
     people: peopleHere(core, backdrop.file, cast).people,
-    contests: visit.contests.map((contest) => ({
-      ...contest,
-      marked:
-        contest.id in visit.record.marked
-          ? { candidateId: visit.record.marked[contest.id] }
+    contests: visit.contests.map((contest) => {
+      const seen = contest.seatIds.filter((id) => id in visit.record.marked);
+      return {
+        ...contest,
+        seats: contest.seatIds.length,
+        // The candidates marked so far, and whether every seat of the race is marked (a blank
+        // closes the rest), for a race that fills one seat or several ("vote for three").
+        marked: seen.length
+          ? {
+              candidateIds: seen.flatMap((id) => {
+                const picked = visit.record.marked[id];
+                return picked ? [picked] : [];
+              }),
+              done: seen.length === contest.seatIds.length,
+            }
           : null,
-    })),
+      };
+    }),
     status: visit.record.status,
   };
 }

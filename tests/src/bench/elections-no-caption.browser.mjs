@@ -2,7 +2,8 @@
 // No caption sits under a race's buttons on Politics > Elections, in a real browser on the bench
 // (npm run bench) (the CTO's catch and send-back, Nov 24; the Nov 8 no-subtext rule): a race not yet
 // open to file for shows its dates and its Sim button alone, and a race the player cannot run for, or whose
-// filing has closed, says so on a disabled button, with no Sim to a filing date that is not theirs. Each race on the
+// filing has closed, keeps a disabled File for it that says so when the pointer rests on it (owner, Dec 1: the
+// reason is on the disabled button, on hover, in the menu look), with no Sim to a filing date that is not theirs. Each race on the
 // ballot is made one or the other in turn (an edge case made by hand; the clerk's real answer
 // carries the same `bar`).
 import assert from "node:assert/strict";
@@ -21,6 +22,8 @@ try {
     for (const race of ballot.races ?? []) {
       race.bar = scenario.bar;
       race.barWhy = null;
+      // The scenario's bar is the one reason on show (a real age rule would say its own).
+      race.cannotFile = null;
       race.mayAnnounce = false;
       race.announced = false;
       if (scenario.bar === "window-closed") {
@@ -66,7 +69,10 @@ try {
           disabled: buttons.filter(
             (b) =>
               b.disabled &&
-              /can.t run for this office|has closed/i.test(b.textContent ?? ""),
+              /^file for it$/i.test(b.textContent?.trim() ?? "") &&
+              /can.t run for this office|has closed|hasn.t opened/i.test(
+                b.dataset.reason ?? "",
+              ),
           ).length,
         };
       });
@@ -92,6 +98,19 @@ try {
   await page.locator("#sheet-close").click();
   await open();
   const refused = await read("not-your-office");
+  // Resting the pointer on the disabled File for it shows the engine's reason on the menu-look plate, and the
+  // button carries no native title.
+  await page.locator(".roster-row").first().click();
+  const stuck = page.locator('[data-testid="file-for-it-disabled"]').first();
+  await stuck.waitFor();
+  const at = await stuck.boundingBox();
+  await page.mouse.move(at.x + at.width / 2, at.y + at.height / 2);
+  const plate = page.locator(".reason-plate:not([hidden])");
+  await plate.waitFor();
+  assert.match(await plate.innerText(), /can.t run for this office/i);
+  assert.equal(await stuck.getAttribute("title"), null);
+  await page.mouse.move(4, 4);
+  await page.locator(".reason-plate").waitFor({ state: "hidden" });
   scenario.bar = "window-closed";
   await page.locator("#sheet-close").click();
   await open();

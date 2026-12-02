@@ -53,9 +53,8 @@ import {
   nationalExecutive,
 } from "../core2/offices-executives";
 import { allBills, billById } from "../core2/modules/bodies-reads";
-import { allContests } from "../core2/modules/elections";
+import { allContests, LOCAL_LEVELS } from "../core2/modules/elections";
 
-const LOCAL_LEVELS = new Set(["city", "township", "county"]);
 /** A town's own government before the county's. */
 const LOCAL_ORDER = ["city", "township", "county"];
 const ELECTIONS = "core2-elections-v1";

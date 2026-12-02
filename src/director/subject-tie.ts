@@ -179,6 +179,7 @@ const ACT_RECORDS: Readonly<Record<string, "billId" | "question">> = {
   "public-comment": "billId",
   "vote-recorded": "question",
 };
+const ACT_KINDS = Object.keys(ACT_RECORDS);
 
 /** The id of the person's own recorded act on the story's bill or question, or null. */
 function recordedAct(
@@ -188,10 +189,12 @@ function recordedAct(
 ): string | null {
   const bill = story.facts.billId;
   const question = story.topic;
+  // Only the act kinds are read: a talk asks this once per story and person, and the
+  // person's whole played history, told row by row, took seconds a press.
   for (const done of historyOf(
     core as CoreState,
     { person: personId as PersonId },
-    { from: "played" },
+    { from: "played", kinds: ACT_KINDS },
   )) {
     const id = done.id;
     const record = core.durableLog.get(id as never);

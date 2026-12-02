@@ -232,6 +232,14 @@ export {
   type GroupQuartersType,
 } from "./group-quarters-types";
 
+/** The shapes a town's households are drawn in (src/core2/household-mix.ts reads and orders them). */
+export type HouseholdShape =
+  | "alone"
+  | "couple"
+  | "couple-with-children"
+  | "parent-with-children"
+  | "housemates";
+
 export interface HouseholdInput {
   id: string;
   placeId: PlaceId;
@@ -260,6 +268,13 @@ export interface HouseholdInput {
    * nursing-home room): its type. Absent for a household.
    */
   quarters?: GroupQuartersType;
+  /**
+   * The shape the town drew the household in (src/core2/household-mix.ts),
+   * kept so a screen can say why its members live together (a home of
+   * unrelated adults is "housemates"). Absent for a household the world did
+   * not draw (a relative's, a group-quarters room or one made in play).
+   */
+  shape?: HouseholdShape;
 }
 
 /** P15: why a closeness changed, the cause and the record behind it. */
