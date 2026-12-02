@@ -5637,6 +5637,11 @@
           "date": "2026-11-12",
           "words": "You could say I'm with the president, or... I thought he made sense.",
           "via": "2026-11-12-life-1 voice note"
+        },
+        {
+          "date": "2026-12-02",
+          "words": "It would be about Sam or Mr. Ortiz or Senator Ortiz or whatever, and let the room supply the rest? No. First of all, who's saying that? And let the room supply the rest? That's not how people talk.",
+          "via": "#10703, the CTO's 15:16 UTC record of his grades of the open Story PRs"
         }
       ],
       "note": "Composed check (docs/design/words-composer.md, part 6): a full name twice on one screen, and a full name first said with no role or relationship about someone the listener was not given, over every kind of text. Sample: it reports, it pulls no bank line. An organization (an employer, a school district) is named once in an exchange, then said by the tie (organization-named-once).",
@@ -5935,6 +5940,11 @@
         {
           "date": "2026-11-23",
           "words": "Again, random ass laws like ban the box public hiring. What does that mean?"
+        },
+        {
+          "date": "2026-12-02",
+          "words": "Again, just saying right to work or whatever. Like, that's not how people talk. I get what it's trying to say, but that doesn't make any sense.",
+          "via": "#10703, the CTO's 15:16 UTC record of his grades of the open Story PRs"
         }
       ],
       "note": "Composed check no-catalog-name-in-speech over whole texts played in drawn worlds (npm run words:composed): a spoken line whose filled text holds a policy's catalog name or its `about` noun phrase. Sample: it reports, it pulls no bank line. The bank lines that fill these names are held to a list that only shrinks by tests/guards/english/policy-name-in-speech.test.ts.",

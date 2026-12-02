@@ -435,6 +435,13 @@
       "date": "2026-10-28",
       "note": "Oct 28: \"'unemployment is 3.4 percent' should be 'is at 3.4 percent'\"",
       "reason": "A wording fix for one slot line (\"is at\" for \"is\"); the line quotes a national figure, which the address should not carry (Oct 27), so the fix is to remove the figure, not to reword it."
+    },
+    {
+      "file": "2026-12-02-owner-scene-samples.json",
+      "key": "scene-talk.reply-thank.thank-you-for-putting-it-in-with-me-i-d-rather-have-lost-by-margin-with-you-than",
+      "date": "2026-12-02",
+      "note": "That one's fine.",
+      "reason": "Praise of a plain, specific line said with feeling; the pass the writers are pointed to, with no fault stated."
     }
   ]
 }
