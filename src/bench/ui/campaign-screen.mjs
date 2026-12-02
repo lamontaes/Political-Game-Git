@@ -44,7 +44,7 @@ export function namesOpening(text, candidates, open) {
     );
 }
 
-export async function campaignParts(ctx) {
+export async function campaignParts(ctx, keep = null) {
   const v = await ctx.api(`/api/campaign?id=${encodeURIComponent(ctx.me.id)}`);
   const parts = [];
   for (const {
@@ -143,7 +143,8 @@ export async function campaignParts(ctx) {
         ctx.drawHere(result.scene, (p) => ctx.talkTo(p.personId));
       }
       if (moment) await ctx.showStory(moment.recordId);
-      if (!result.scene && !moment) ctx.reopenTrail(filing.id);
+      if (!result.scene && !moment)
+        ctx.reopenTrail(filing.id, ctx.controls.campaignOutings[outing]);
     };
     const act = async (kind, extra = {}) => {
       ctx.campaignLines = [];
@@ -193,7 +194,12 @@ export async function campaignParts(ctx) {
         ctx.drawHere(result.scene);
         return;
       }
-      ctx.reopenTrail(filing.id);
+      ctx.reopenTrail(
+        filing.id,
+        kind === "contribute"
+          ? ctx.controls.campaignContribute.give
+          : ctx.controls.campaignActs[kind],
+      );
     };
     const venue = select({
       options: (v.venues ?? []).map((place) => ({
@@ -213,13 +219,16 @@ export async function campaignParts(ctx) {
     // controls beside the list.
     const T = ctx.controls.campaignBoard;
     const go = (onClick) => ({ label: T.go, onClick });
+    // Why an outing is out of reach today, in the words the trail already has.
+    const whyWords = (choice) =>
+      choice.why
+        ? (ctx.controls.campaignUnavailable[choice.why.key] ?? "")
+            .replace("{price}", moneyWords(choice.why.priceMinor ?? 0))
+            .replace("{cash}", moneyWords(choice.why.cashMinor ?? 0))
+        : "";
     const entries = [
       ...(outings ?? []).map((choice) => {
-        const why = choice.why
-          ? (ctx.controls.campaignUnavailable[choice.why.key] ?? "")
-              .replace("{price}", moneyWords(choice.why.priceMinor ?? 0))
-              .replace("{cash}", moneyWords(choice.why.cashMinor ?? 0))
-          : "";
+        const why = whyWords(choice);
         return {
           group: T.groupOut,
           title: ctx.controls.campaignOutings[choice.outing],
@@ -230,6 +239,10 @@ export async function campaignParts(ctx) {
                 label: T.howLong,
                 value: `${choice.hours} ${ctx.controls.campaignOutings.hours}`,
               },
+              // What the hall costs, before the event or forum is booked.
+              ...(choice.hallMinor !== undefined
+                ? [{ label: T.hall, value: moneyWords(choice.hallMinor) }]
+                : []),
               // What the doors ask for now: signatures while the petition is
               // short of its target, votes after it and in a race with none.
               ...(choice.outing === "doors"
@@ -355,13 +368,13 @@ export async function campaignParts(ctx) {
               venue,
               onBegin: async () => {
                 ctx.speechState = await ctx.post("/api/campaign/speech/begin");
-                ctx.reopenTrail(filing.id);
+                ctx.reopenTrail(filing.id, T.speech);
               },
               onPick: async (choice) => {
                 ctx.speechState = await ctx.post(
                   `/api/campaign/speech/pick?${new URLSearchParams({ key: choice.key })}`,
                 );
-                ctx.reopenTrail(filing.id);
+                ctx.reopenTrail(filing.id, T.speech);
               },
               onGive: async () => {
                 const result = await ctx.post(
@@ -406,7 +419,10 @@ export async function campaignParts(ctx) {
                     debateId: debate.id,
                   })}`,
                 );
-                ctx.reopenTrail(filing.id);
+                ctx.reopenTrail(
+                  filing.id,
+                  ctx.controls.debate.title ?? T.debate,
+                );
               },
               // No: the debate is held without the player's answers.
               onDecline: async () => {
@@ -416,7 +432,10 @@ export async function campaignParts(ctx) {
                     answers: "[]",
                   })}`,
                 );
-                ctx.reopenTrail(filing.id);
+                ctx.reopenTrail(
+                  filing.id,
+                  ctx.controls.debate.title ?? T.debate,
+                );
               },
             }),
           ],
@@ -426,6 +445,8 @@ export async function campaignParts(ctx) {
     const trail = [
       ...travelScreen({
         entries,
+        // The act that was open stays open after a step of its own (a speech's opener, a point).
+        selectedTitle: keep?.filingId === filing.id ? keep.title : undefined,
         // The only list under a trail tile is why the act is out of reach today.
         labels: { peopleOfInterest: "", whatICanDo: T.notToday },
       }),
@@ -437,8 +458,43 @@ export async function campaignParts(ctx) {
     // Its card in Travel shows the street the trail starts on, as each act's tile shows its place.
     const part = { filing, contest, trail, picture: pictures?.doors };
     const labelsC = ctx.controls.campaignBoard ?? {};
-    const out = makeButton({ textContent: labelsC.trail });
-    out.addEventListener("click", () => ctx.trailView(part));
+    // One click per act (owner, Dec 1, P47 and P51: "I shouldn't have to click that every time"):
+    // each outing and each ask is a button on the board itself, doing what its tile's Go does. An
+    // outing that is out of reach today stays on the board, disabled, and says why on hover. What
+    // needs a form (money in, mail, circulators) and the speech and debates stay under the one
+    // "More" button, which opens the trail's tiles.
+    const more = makeButton({ textContent: labelsC.trail });
+    more.addEventListener("click", () => ctx.trailView(part));
+    const outButtons = (outings ?? []).map((choice) => {
+      const b = makeButton({
+        textContent: ctx.controls.campaignOutings[choice.outing],
+        disabled: !choice.available,
+        reason: choice.available ? "" : whyWords(choice) || labelsC.notToday,
+      });
+      b.dataset.testid = `board-${choice.outing}`;
+      if (choice.available)
+        b.addEventListener("click", () =>
+          goOut(choice.outing, choice.outletId),
+        );
+      return b;
+    });
+    const askButtons = ["volunteer", "endorsement", "ad", "poll"].map(
+      (kind) => {
+        const b = makeButton({ textContent: ctx.controls.campaignActs[kind] });
+        b.dataset.testid = `board-${kind}`;
+        b.addEventListener("click", () =>
+          act(
+            kind,
+            kind === "ad"
+              ? { amountMinor: "5000" }
+              : kind === "poll"
+                ? { sampleSize: String(pollSample) }
+                : {},
+          ),
+        );
+        return b;
+      },
+    );
     part.tab = stripBoard({
       className: "campaign-board",
       columns: [
@@ -458,6 +514,10 @@ export async function campaignParts(ctx) {
           ...(runningMate ? [ctx.ticketSection(filing, runningMate)] : []),
         ],
         [
+          ...(outButtons.length
+            ? [stripSection(1, labelsC.groupOut, buttonRow(...outButtons))]
+            : []),
+          stripSection(2, labelsC.groupAsk, buttonRow(...askButtons)),
           stripSection(
             2,
             labelsC.money,
@@ -577,7 +637,7 @@ export async function campaignParts(ctx) {
                 ),
               ]
             : []),
-          buttonRow(out),
+          buttonRow(more),
         ],
       ],
     });

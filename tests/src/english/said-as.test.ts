@@ -103,6 +103,44 @@ describe("said-as", () => {
     expect(saidAs(telling, known)).toBe("Lee");
   });
 
+  it("says a friend of the speaker by first name and someone the speaker knows by title and surname (owner, Dec 2)", () => {
+    const sam: SaidPerson = {
+      id: "p:sam",
+      givenName: "Sam",
+      familyName: "Ortiz",
+      pronouns: "he-him",
+      knownToListener: true,
+    };
+    expect(
+      saidAs(tellingOf({ speakerId: "p:a", listenerId: "p:b" }), {
+        ...sam,
+        speakerKnows: "friend",
+      }),
+    ).toBe("Sam");
+    expect(
+      saidAs(tellingOf({ speakerId: "p:a", listenerId: "p:b" }), {
+        ...sam,
+        speakerKnows: "known",
+      }),
+    ).toBe("Mr. Ortiz");
+    // An official is said by the office, whatever the speaker's tie.
+    expect(
+      saidAs(tellingOf({ speakerId: "p:a", listenerId: "p:b" }), {
+        ...sam,
+        officeKind: "president",
+        speakerKnows: "known",
+      }),
+    ).toBe("President Sam Ortiz");
+    // No he or she on record: no title to say, so the rule before stands.
+    expect(
+      saidAs(tellingOf({ speakerId: "p:a", listenerId: "p:b" }), {
+        ...sam,
+        pronouns: "they-them",
+        speakerKnows: "known",
+      }),
+    ).toBe("Sam Ortiz");
+  });
+
   it("never says the outside market as an employer or its title as a job", () => {
     expect(
       employerSaidAs({
