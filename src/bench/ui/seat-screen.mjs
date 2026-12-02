@@ -132,6 +132,7 @@ export async function seatRows(ctx) {
         riseYearsNeeded: seat.riseYearsNeeded ?? "",
         riseDateNeeded: seat.riseDateNeeded ?? "",
         none: ctx.controls.bill?.none ?? "",
+        datePicker: ctx.controls.datePicker,
       },
       groups: (body.menus ?? []).map((menu) => ({
         name: menu.name,

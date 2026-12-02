@@ -44,10 +44,10 @@
       "spread": [0.2, 0.6]
     },
     "questionsPerInterview": {
-      "value": 3,
+      "value": 5,
       "tag": "TUNABLE",
-      "source": "Questions on the record in a short candidate interview or questionnaire.",
-      "spread": [2, 5]
+      "source": "Questions on the record in a candidate interview, each answered and then pushed on once: the owner's Desk Q12 (Dec 1) asks for interviews of 8 to 15 exchanges with follow-ups that push on his answers, and the CTO's line of Dec 2 (02:22 UTC) moves this to 4 to 6.",
+      "spread": [4, 6]
     },
     "interviewWeight": {
       "value": 0.25,
