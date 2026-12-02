@@ -24,6 +24,7 @@ import type { Stance } from "../core2/campaign-data";
 import {
   campaignDayChoices,
   raceLive,
+  campaignLog,
   contestStanding,
   takeCampaignDayChoice,
   whyNotToday,
@@ -205,6 +206,8 @@ export function campaignView(core: CoreState, personId: string) {
           })),
         },
         polls: polls.slice(-3),
+        // Each day's acts and what they did, read from the campaign's cause rows.
+        log: campaignLog(api, filing.id),
         petition: petitionView(api, filing.id),
         // What the contest turns on: each candidate's acts and how the people they reached came to feel.
         causes,

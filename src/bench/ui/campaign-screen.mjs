@@ -14,6 +14,7 @@ import {
 } from "./strips.mjs";
 import { moneyWords, dateWords } from "../../english/plain-words.mjs";
 import { speechCard, debateCard } from "./campaign-acts.mjs";
+import { pager } from "./pager.mjs";
 
 export async function campaignParts(ctx) {
   const v = await ctx.api(`/api/campaign?id=${encodeURIComponent(ctx.me.id)}`);
@@ -29,6 +30,7 @@ export async function campaignParts(ctx) {
     standing,
     debates,
     team,
+    log,
     pictures,
     runningMate,
   } of v.campaigns) {
@@ -476,6 +478,49 @@ export async function campaignParts(ctx) {
                   ...team.volunteers.map((p) =>
                     ctx.row(p.name, labelsC.volunteer),
                   ),
+                ),
+              ]
+            : []),
+          // The log: each day's acts and what they did, from the campaign's records.
+          ...(log?.length
+            ? [
+                stripSection(
+                  5,
+                  ctx.controls.campaignLog.title,
+                  pager({
+                    items: log.map((entry) => ({
+                      label: dateWords(entry.date),
+                      value: [
+                        ctx.controls.campaignLog.acts[entry.act] ?? "",
+                        ctx.controls.campaignLog.reached.replace(
+                          "{n}",
+                          entry.reached,
+                        ),
+                        entry.warmer
+                          ? ctx.controls.campaignLog.warmer.replace(
+                              "{n}",
+                              entry.warmer,
+                            )
+                          : "",
+                        entry.cooler
+                          ? ctx.controls.campaignLog.cooler.replace(
+                              "{n}",
+                              entry.cooler,
+                            )
+                          : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" \u00b7 "),
+                    })),
+                    render: (entry) => dotRows([entry]),
+                    rows: 5,
+                    columns: 1,
+                    rowHeight: 32,
+                    gap: 4,
+                    growRows: true,
+                    wholeRows: true,
+                    className: "campaign-log",
+                  }),
                 ),
               ]
             : []),

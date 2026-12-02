@@ -644,6 +644,72 @@ export function contestStanding(
   });
 }
 
+/** One day's one kind of act on the board's log, read from the cause rows. */
+export interface CampaignLogEntry {
+  readonly date: string;
+  readonly act: string;
+  /** People the act reached that day, each once. */
+  readonly reached: number;
+  readonly warmer: number;
+  readonly cooler: number;
+}
+
+/**
+ * The campaign board's log (owner, Dec 1: the board keeps a log of each action,
+ * its date and what it did): the acts this candidate's campaign took in this
+ * race, a line for each day and kind of act, newest first, with who they
+ * reached and how many came away warmer or cooler. Read from the cause rows the
+ * campaign engine keeps, in the race's own window (as `contestStanding` reads
+ * them); a closed race's rows are folded, so its log is gone with the race.
+ */
+export function campaignLog(
+  api: CoreAPI,
+  filingId: string,
+): readonly CampaignLogEntry[] {
+  const filing = api
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("filings")
+    .get(filingId) as unknown as FilingRow | undefined;
+  if (!filing) return [];
+  const electionDate = (
+    api
+      .moduleState(ELECTIONS_MODULE_ID)
+      .table("contests")
+      .get(filing.contestId) as unknown as { electionDate: string } | undefined
+  )?.electionDate;
+  const from = filing.announcedOn ?? filing.filedOn;
+  const days = new Map<
+    string,
+    { date: string; act: string; voters: Map<string, number> }
+  >();
+  for (const row of api
+    .moduleState(CAMPAIGNS_MODULE_ID)
+    .table("causes")
+    .query("byCandidate", [filing.personId]) as unknown as CauseRow[]) {
+    if (row.date < from || (electionDate && row.date > electionDate)) continue;
+    const key = `${row.date}:${row.act}`;
+    const day = days.get(key) ?? {
+      date: row.date,
+      act: row.act,
+      voters: new Map<string, number>(),
+    };
+    day.voters.set(
+      row.voterId,
+      (day.voters.get(row.voterId) ?? 0) + (row.warmthAfter - row.warmthBefore),
+    );
+    days.set(key, day);
+  }
+  return [...days.values()]
+    .sort((a, b) => b.date.localeCompare(a.date) || a.act.localeCompare(b.act))
+    .map(({ date, act, voters }) => ({
+      date,
+      act,
+      reached: voters.size,
+      warmer: [...voters.values()].filter((d) => d > 0).length,
+      cooler: [...voters.values()].filter((d) => d < 0).length,
+    }));
+}
+
 export function campaignDayChoices(
   api: CoreAPI,
   filingId: string,
