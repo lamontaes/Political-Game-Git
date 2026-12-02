@@ -99668,6 +99668,144 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
+      "key": "scene-talk.state-rule-filing-deadline.filing-for-seat-hasn-t-opened-yet-when-it-does-it-runs-to-deadline-and-i-can-t-t",
+      "move": "state-rule-filing-deadline",
+      "kind": "spoken",
+      "text": "Filing for {seat} hasn't opened yet. When it does it runs to {deadline}, and I can't take your papers before then.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-filing-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "deadline", "before-open"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "rule-filing-deadline", "key": "routine" },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-filing-deadline.it-s-too-early-for-seat-the-window-isn-t-open-and-it-closes-deadline-come-back-o",
+      "move": "state-rule-filing-deadline",
+      "kind": "spoken",
+      "text": "It's too early for {seat}. The window isn't open, and it closes {deadline}. Come back once it opens.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-filing-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "deadline", "before-open"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "rule-filing-deadline", "key": "routine" },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-filing-deadline.i-know-you-re-ready-but-seat-isn-t-open-for-filing-yet-it-closes-deadline-so-you",
+      "move": "state-rule-filing-deadline",
+      "kind": "spoken",
+      "text": "I know you're ready, but {seat} isn't open for filing yet. It closes {deadline}, so you have time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-filing-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "deadline", "before-open"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "rule-filing-deadline", "key": "routine" },
+      "bearing": "warm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-filing-deadline.filing-for-seat-closed-deadline-i-can-t-take-papers-now-and-i-can-t-change-the-d",
+      "move": "state-rule-filing-deadline",
+      "kind": "spoken",
+      "text": "Filing for {seat} closed {deadline}. I can't take papers now, and I can't change the date.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-filing-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "deadline", "after-close"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "rule-filing-deadline", "key": "routine" },
+      "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-filing-deadline.i-m-sorry-the-window-for-seat-ended-deadline-there-s-nothing-i-can-do-on-this-en",
+      "move": "state-rule-filing-deadline",
+      "kind": "spoken",
+      "text": "I'm sorry. The window for {seat} ended {deadline}. There's nothing I can do on this end.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-filing-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "deadline", "after-close"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "rule-filing-deadline", "key": "routine" },
+      "bearing": "calm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.state-rule-filing-deadline.that-one-s-closed-seat-stopped-taking-papers-deadline",
+      "move": "state-rule-filing-deadline",
+      "kind": "spoken",
+      "text": "That one's closed. {seat} stopped taking papers {deadline}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "rule-filing-deadline",
+          "role": "asker",
+          "purpose": "filing-clerk",
+          "key": "routine",
+          "requiresFacts": ["seat", "deadline", "after-close"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the filing counter)",
+      "date": "2026-12-01",
+      "tag": { "move": "rule-filing-deadline", "key": "routine" },
+      "bearing": "plain",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
       "key": "scene-talk.state-rule-already-filed.you-re-already-on-the-list-for-seat-i-take-one-filing-per-person-for-a-race",
       "move": "state-rule-already-filed",
       "kind": "spoken",
