@@ -191,6 +191,7 @@ const INLINE_PHRASES: Readonly<Record<string, readonly string[]>> = {
   "ranking-member": ["ranking member"],
   "presiding-officer": ["presiding officer"],
   "president-pro-tempore": ["president pro tempore"],
+  "pro-tem": ["mayor pro tem", "pro tem"],
   "majority-leader": ["majority leader"],
   "minority-leader": ["minority leader"],
   "majority-whip": ["majority whip"],

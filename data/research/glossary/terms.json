@@ -103,6 +103,18 @@
       }
     },
     {
+      "semanticKey": "pro-tem",
+      "term": "Pro tem",
+      "shortDefinition": "Short for pro tempore, “for the time being”: the member who presides when the regular presiding officer is away.",
+      "explanation": "A mayor pro tem is a member of the council who takes the chair when the mayor is absent or the office is empty, and in some towns holds the title all year. The words are the same as the President pro tempore of a legislature, shortened the way people say them aloud. The title names what the person does in the chair; it does not make them the mayor, and it does not change how they vote as a member.",
+      "contextNote": "Whether a body has a pro tem, and what the holder may do, comes from that body's own recorded rules.",
+      "relatedKeys": ["president-pro-tempore", "presiding-officer", "quorum"],
+      "source": {
+        "note": "Written from the same recorded municipal and legislative leadership data as the President pro tempore entry; the Latin phrase is general knowledge and no wording is reused.",
+        "url": null
+      }
+    },
+    {
       "semanticKey": "majority-leader",
       "term": "Majority leader",
       "shortDefinition": "The member who leads the largest party's business in a chamber.",
