@@ -1109,6 +1109,7 @@
 /tests/src/core2/condense-decisions.test.ts @lamontaes
 /tests/src/core2/corruption-calibration.test.ts @lamontaes
 /tests/src/core2/corruption.test.ts @lamontaes
+/tests/src/core2/counted-news-birthdays.test.ts @lamontaes
 /tests/src/core2/coverage-from-own-records.test.ts @lamontaes
 /tests/src/core2/coverage-kept-job.test.ts @lamontaes
 /tests/src/core2/credit.test.ts @lamontaes
