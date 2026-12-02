@@ -102640,10 +102640,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-about-the-road-back-to-place-i-m-glad-i-asked",
+      "key": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back-in-place",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me about the road back to {place}. I'm glad I asked.",
+      "text": "Thank you for telling me that. I'm glad I asked, and glad you're back in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -102970,10 +102970,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-what-it-was-like-in-place-i-m-glad-i-asked",
+      "key": "scene-talk.reply-agree.care-visit-thank-you-for-telling-me-that-i-m-glad-i-asked-and-i-m-here-in-place",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me what it was like in {place}. I'm glad I asked.",
+      "text": "Thank you for telling me that. I'm glad I asked, and I'm here in {place}.",
       "uses": [
         {
           "subject": "scene",
