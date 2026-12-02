@@ -933,6 +933,19 @@ async function renderJournalNote() {
 const closedFilingNotes = new Set();
 // The race whose page the Elections tab opens on, once (Sim to a filing day sets it).
 let electionsFocus = null;
+// The filing morning a Sim to is running toward: its race's page opens when the clock reaches it.
+let filingJump = null;
+async function landOnFilingMorning() {
+  if (!filingJump || today() < filingJump.date || packet?.kind === "stop")
+    return false;
+  const { contestId, date } = filingJump;
+  // Past the morning (the player went on another way): nothing to land on.
+  filingJump = null;
+  if (today() > date) return false;
+  electionsFocus = contestId;
+  await openSheet("campaigns");
+  return true;
+}
 async function renderFilingNote() {
   const notices = await api("/api/government/filing-notices").catch(() => null);
   // A read that failed leaves the toast as it is.
@@ -986,6 +999,7 @@ async function refresh(scene = {}) {
   // No card notice that "a law took effect" (owner, Oct 27: "Why am I getting a
   // notification that a law took effect?"): a law that reaches the player is
   // told by its own scene and story, which say how.
+  if (await landOnFilingMorning()) return;
   if (openTab) await openSheet(openTab);
 }
 
@@ -4311,12 +4325,11 @@ const sheets = {
         closeSheet();
         await act(`/api/advance?mode=calendar&date=${race.filingOpens}`);
         // Landed on the filing morning with the clock free: the race's page is open with File for it.
-        // A stop on the way (a scene, the polls) keeps the clock, and the toast and the Calendar
-        // still offer the filing once it is released.
-        if (today() >= race.filingOpens && packet?.kind !== "stop") {
-          electionsFocus = race.contestId;
-          await openSheet("campaigns");
-        }
+        // A stop on the way (a scene, the polls) keeps the clock; the run on to that morning, once
+        // the stop is released, lands there the same way (refresh), and the toast and the Calendar
+        // offer the filing too.
+        filingJump = { contestId: race.contestId, date: race.filingOpens };
+        await landOnFilingMorning();
       });
       // A race the player cannot run for says so on a disabled button, never on a caption under
       // the buttons (the CTO's send-back, Nov 24; the Nov 8 no-subtext rule), and then offers no
