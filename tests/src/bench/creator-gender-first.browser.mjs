@@ -1,7 +1,8 @@
-/* global process, console, URL, document */
+/* global process, console, URL, document, getComputedStyle */
 // The creator's first screen and its one Random (owner, Nov 16 and 17; #9995):
-//   - no person and no look before a gender is picked;
-//   - the birthday opens on age 18, the youngest a life may begin at;
+//   - no person and no look before a gender is picked: the look's column is laid out but
+//     hidden, so the panel keeps one size when a gender brings the look in;
+//   - the birthday (the game's own date picker) opens on age 18, the youngest a life may begin at;
 //   - once a gender is picked the person appears, and skin and colors are swatches while hair,
 //     facial hair and the top are pictures, never arrows;
 //   - one Random draws the whole character (gender, name, birthday, place, look) and nothing
@@ -9,6 +10,7 @@
 // Run against a fresh bench: node tests/src/bench/creator-gender-first.browser.mjs [screenshot-dir]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { birthdayText } from "../../support/creator.mjs";
 
 const shots = process.argv[2];
 const browser = await chromium.launch({
@@ -33,11 +35,32 @@ try {
     await page.locator("#cr-look-col").isHidden(),
     "the look is shown before a gender",
   );
+  // Hidden but laid out: it holds its room, so nothing moves when the look arrives.
+  const look = await page.evaluate(() => {
+    const column = document.getElementById("cr-look-col");
+    const box = column.getBoundingClientRect();
+    return {
+      waiting: column.classList.contains("waiting"),
+      visibility: getComputedStyle(column).visibility,
+      width: Math.round(box.width),
+      height: Math.round(box.height),
+    };
+  });
+  assert.ok(look.waiting, "the look column is not marked waiting");
+  assert.equal(look.visibility, "hidden", "the waiting look is not hidden");
+  assert.ok(
+    look.width > 0 && look.height > 0,
+    `the waiting look holds no room (${look.width}x${look.height})`,
+  );
+  const panel = () =>
+    page.evaluate(() => {
+      const r = document.getElementById("cr-screen").getBoundingClientRect();
+      return [r.left, r.top, r.width, r.height].map(Math.round).join(",");
+    });
+  const opened = await panel();
   assert.equal(await page.locator("#cr-given").inputValue(), "");
   // Age 18 unless picked.
-  const year = (
-    await page.locator("#cr-year option:checked").innerText()
-  ).trim();
+  const year = (await birthdayText(page)).trim();
   assert.match(year, /\(age 18\)$/, `the birthday opens on ${year}`);
   if (shots)
     await page.screenshot({
@@ -59,6 +82,17 @@ try {
     .first()
     .waitFor();
   assert.ok(await page.locator("#cr-look-col").isVisible());
+  assert.equal(
+    await page.evaluate(
+      () => getComputedStyle(document.getElementById("cr-look-col")).visibility,
+    ),
+    "visible",
+  );
+  assert.equal(
+    await panel(),
+    opened,
+    "the panel changed size when a gender was picked",
+  );
   for (const row of ["skin", "hair-color"])
     assert.ok(
       (await page
@@ -128,13 +162,16 @@ try {
       .getAttribute("aria-pressed"),
     "true",
   );
-  assert.equal(
-    await page.locator("#cr-month").inputValue(),
-    String(first.birthday.month),
+  const monthName = new Date(2001, first.birthday.month - 1, 1).toLocaleString(
+    "en-US",
+    { month: "long" },
   );
-  assert.equal(
-    await page.locator("#cr-year").inputValue(),
-    String(first.birthday.year),
+  await page.waitForFunction(
+    ([month, year]) =>
+      new RegExp(`^${month} \\d+, ${year} `).test(
+        document.querySelector(".date-trigger").textContent,
+      ),
+    [monthName, first.birthday.year],
   );
   assert.match(
     await page.locator("#cr-place-summary-name").innerText(),

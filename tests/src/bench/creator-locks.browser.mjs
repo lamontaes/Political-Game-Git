@@ -36,10 +36,14 @@ const read = () =>
       .querySelector("[data-gender][aria-pressed=true]")
       ?.getAttribute("data-gender"),
     skin: document
-      .querySelector("[data-testid=engine-appearance-skin] .swatch-button[aria-pressed=true]")
+      .querySelector(
+        "[data-testid=engine-appearance-skin] .swatch-button[aria-pressed=true]",
+      )
       ?.getAttribute("data-swatch"),
     hair: document
-      .querySelector("[data-testid=engine-appearance-hair] .pick-picture[aria-pressed=true]")
+      .querySelector(
+        "[data-testid=engine-appearance-hair] .pick-picture[aria-pressed=true]",
+      )
       ?.getAttribute("data-pick"),
   }));
 try {
@@ -56,22 +60,24 @@ try {
   // A person to lock: Randomize once, so every row holds something.
   await page.locator("#cr-random").click();
   await page.waitForFunction(
-    () => document.getElementById("cr-given").value && document.querySelector(".look-row"),
+    () =>
+      document.getElementById("cr-given").value &&
+      document.querySelector(".look-row"),
   );
-  assert.equal(await panel(), opened, "the panel moved when the person arrived");
+  assert.equal(
+    await panel(),
+    opened,
+    "the panel moved when the person arrived",
+  );
 
   // Every lockable row has a lock: gender, name, birthday, town and each look row.
-  const locks = await page.locator(".lock-toggle").evaluateAll((nodes) =>
-    nodes.map((n) => n.dataset.lock),
-  );
+  const locks = await page
+    .locator(".lock-toggle")
+    .evaluateAll((nodes) => nodes.map((n) => n.dataset.lock));
   for (const id of ["gender", "name", "birthday", "town", "skin", "hair"])
     assert.ok(locks.includes(id), `no lock on ${id}: ${locks.join(",")}`);
   const rowCount = await page.locator(".look-row").count();
-  assert.equal(
-    locks.length,
-    4 + rowCount,
-    "a look row has no lock",
-  );
+  assert.equal(locks.length, 4 + rowCount, "a look row has no lock");
 
   // The panel is the same size however the look changes.
   for (const gender of ["male", "nonbinary", "female"]) {
@@ -86,7 +92,11 @@ try {
     assert.equal(await panel(), opened, `the panel moved for ${gender}`);
     await page.locator(".look-tabs .tab").nth(1).click();
     await page.waitForTimeout(300);
-    assert.equal(await panel(), opened, `the panel moved on ${gender}'s formal tab`);
+    assert.equal(
+      await panel(),
+      opened,
+      `the panel moved on ${gender}'s formal tab`,
+    );
     await page.locator(".look-tabs .tab").nth(0).click();
   }
 
@@ -98,7 +108,8 @@ try {
   for (let press = 0; press < 2; press++) {
     await page.locator("#cr-random").click();
     await page.waitForFunction(
-      (was) => document.getElementById("cr-place-summary-name").textContent !== was,
+      (was) =>
+        document.getElementById("cr-place-summary-name").textContent !== was,
       [...towns].at(-1),
     );
     await page.waitForTimeout(1500);
@@ -107,7 +118,11 @@ try {
     assert.equal(after.family, before.family, "a locked name changed");
     assert.equal(after.birthday, before.birthday, "a locked birthday changed");
     assert.equal(after.skin, before.skin, "a locked skin changed");
-    assert.equal(after.gender, before.gender, "a locked look row changed the gender");
+    assert.equal(
+      after.gender,
+      before.gender,
+      "a locked look row changed the gender",
+    );
     towns.add(after.place);
   }
   assert.ok(towns.size >= 2, "Randomize never changed the unlocked town");
@@ -131,15 +146,24 @@ try {
   await page.waitForFunction(() =>
     document.querySelector(".date-trigger").textContent.startsWith("March 14,"),
   );
-  assert.match(await page.locator(".date-trigger").innerText(), /^March 14, \d{4} \(age \d+\)$/);
+  assert.match(
+    await page.locator(".date-trigger").innerText(),
+    /^March 14, \d{4} \(age \d+\)$/,
+  );
 
   // The town is typed, from every state, and picked from a short list.
   await page.locator("#cr-town-search").fill("Marietta, Ohio");
   await page.locator("#cr-towns button").first().waitFor();
-  assert.match(await page.locator("#cr-towns button").first().innerText(), /Marietta, Ohio/);
+  assert.match(
+    await page.locator("#cr-towns button").first().innerText(),
+    /Marietta, Ohio/,
+  );
   if (shots) await page.screenshot({ path: `${shots}/creator-town.png` });
   await page.locator("#cr-towns button").first().click();
-  assert.match(await page.locator("#cr-place-summary-name").innerText(), /Marietta, Ohio/);
+  assert.match(
+    await page.locator("#cr-place-summary-name").innerText(),
+    /Marietta, Ohio/,
+  );
 
   // Nothing in the creator is a system pop-up or a scrolling list.
   const bad = await page.evaluate(() => {
@@ -147,7 +171,10 @@ try {
     for (const node of document.querySelectorAll("#front *")) {
       if (/^(SELECT|DATALIST|OPTION|OPTGROUP)$/.test(node.tagName))
         found.push(`native ${node.tagName}`);
-      if (node.tagName === "INPUT" && /date|time|month|week|color/.test(node.type))
+      if (
+        node.tagName === "INPUT" &&
+        /date|time|month|week|color/.test(node.type)
+      )
         found.push(`native input ${node.type}`);
       if (node.getAttribute?.("list")) found.push("input list");
       const y = getComputedStyle(node).overflowY;
@@ -160,7 +187,11 @@ try {
     }
     return found;
   });
-  assert.deepEqual(bad, [], "a system pop-up or a scrolling list in the creator");
+  assert.deepEqual(
+    bad,
+    [],
+    "a system pop-up or a scrolling list in the creator",
+  );
   assert.deepEqual(errors, []);
   console.log("PASS locks, date picker, typed town; the panel never moved");
 } finally {

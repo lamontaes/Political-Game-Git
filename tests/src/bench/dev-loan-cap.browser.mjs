@@ -9,6 +9,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { playOpening } from "../../support/start-life.mjs";
+import { choose, menuNamed } from "../../support/choice.mjs";
 
 const SEED =
   process.env.LOAN_CAP_SEED ??
@@ -63,20 +64,16 @@ try {
   // Government: the cap as a bill at the state senate, every member voting yes, the governor signing.
   await dock("Politics").click();
   await page.locator('[data-testid="dev-introduce"]').waitFor();
-  await page.locator('select[aria-label="Body"]').selectOption({ value: BODY });
-  await page.locator('select[aria-label="Law"]').selectOption({ value: CAP });
-  await page
-    .locator('select[aria-label="Answer"]')
-    .selectOption({ value: "1" });
+  await choose(menuNamed(page, "Body"), BODY);
+  await choose(menuNamed(page, "Law"), CAP);
+  await choose(menuNamed(page, "Answer"), "1");
   await page.locator('[data-testid="dev-introduce"]').click();
   await page.waitForFunction(() =>
     /drafted/.test(
       document.querySelector(".dev-bills .option-status")?.textContent ?? "",
     ),
   );
-  await page
-    .locator('select[aria-label="Executive"]')
-    .selectOption({ value: "sign" });
+  await choose(menuNamed(page, "Executive"), "sign");
   await page.locator('input[aria-label="Margin"]').fill("100");
   await page.locator('[data-testid="dev-pass"]').click();
   await page.waitForFunction(() =>

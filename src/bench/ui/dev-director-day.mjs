@@ -82,7 +82,7 @@ export const slots = {
     const date = datePicker({
       labels: dateWords,
       monthNames: MONTH_NAMES,
-      empty: labels.show,
+      empty: dateWords.pick,
       // Any day of a run, from the first year the game simulates.
       yearsFor: async () =>
         Array.from({ length: 201 }, (_, i) => ({

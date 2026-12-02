@@ -11,6 +11,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { devModeOn } from "../../support/dev-setup.mjs";
+import { chooseAnyTown, setBirthday } from "../../support/creator.mjs";
 import { playOpening } from "../../support/start-life.mjs";
 
 const [shots] = process.argv.slice(2);
@@ -50,7 +51,7 @@ async function newLife() {
   // A life with money to be asked for: made in the creator with a 1980
   // birthday, so the player is a working adult with savings (a drawn new life
   // starts at 18 with nothing to give, and nobody asks a person with nothing
-  // past their cushion: donationAnswer's no-spare). State and town are drawn.
+  // past their cushion: donationAnswer's no-spare). The town is drawn.
   await page.goto("http://localhost:3000/play");
   await page.locator("#new-life").click();
   await page.locator("#new-start").click();
@@ -58,12 +59,8 @@ async function newLife() {
   await page.locator("#cr-given").fill("Test");
   await page.locator("#cr-family").fill("Person");
   await page.waitForFunction(() => document.getElementById("cr-given").value);
-  await page.locator("#cr-year").selectOption("1980");
-  const states = page.locator("#cr-states button");
-  await states.nth(Math.floor(Math.random() * (await states.count()))).click();
-  const towns = page.locator("#cr-towns button");
-  await towns.first().waitFor();
-  await towns.nth(Math.floor(Math.random() * (await towns.count()))).click();
+  await setBirthday(page, { year: 1980 });
+  await chooseAnyTown(page);
   await page.locator("#cr-screen:not([hidden])").waitFor();
   const built = page.waitForResponse(
     (r) => new URL(r.url()).pathname === "/api/newlife",

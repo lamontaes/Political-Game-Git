@@ -7,8 +7,14 @@
 //   node tests/src/bench/player-age.browser.mjs [screenshot-dir]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import {
+  birthAgesOffered,
+  birthYearsOffered,
+  setBirthday,
+} from "../../support/creator.mjs";
 import { playOpening, startLife } from "../../support/start-life.mjs";
 import { devModeOn } from "../../support/dev-setup.mjs";
+import { choose } from "../../support/choice.mjs";
 
 const shots = process.argv[2];
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
@@ -33,9 +39,7 @@ async function ageRow(name) {
     .first()
     .click();
   await page.locator(".dev-opening").waitFor();
-  await page
-    .locator('[data-testid="dev-opening-subject"]')
-    .selectOption("person");
+  await choose(page.locator('[data-testid="dev-opening-subject"]'), "person");
   const row = page.locator(".dev-opening-row", {
     hasText: "Age when the life began",
   });
@@ -66,15 +70,22 @@ try {
   await page.locator("#cr-given").fill("Test");
   await page.locator("#cr-family").fill("Person");
   await page.waitForFunction(() => document.getElementById("cr-given").value);
-  const years = await page
-    .locator("#cr-year option")
-    .evaluateAll((options) => options.map((o) => o.textContent));
-  const ages = years.map((label) => Number(/age (\d+)/.exec(label)?.[1]));
+  // The years the date picker offers across its decades are the years the server lists, each
+  // with the age it makes.
+  const offered = await birthYearsOffered(page);
+  const listed = await birthAgesOffered(page);
+  assert.deepEqual(
+    [...offered].sort(),
+    listed.map((row) => row.year).sort(),
+    "the picker offers other years than the server listed",
+  );
+  const ages = listed.map((row) => row.age);
   console.log("creator ages", Math.min(...ages), "to", Math.max(...ages));
   assert.equal(Math.min(...ages), 18, "the creator's youngest age");
-  await page
-    .locator("#cr-year")
-    .selectOption({ index: ages.indexOf(Math.min(...ages)) });
+  // Begin at the youngest.
+  await setBirthday(page, {
+    year: listed.find((row) => row.age === Math.min(...ages)).year,
+  });
   await page.locator("#cr-bust .bust-stack:not(.loading)").waitFor();
   const born = page.waitForResponse(
     (r) => new URL(r.url()).pathname === "/api/newlife",

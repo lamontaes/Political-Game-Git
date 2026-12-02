@@ -9,6 +9,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { drawPlace } from "../../../scripts/core2-year/place.ts";
 import { devModeOn } from "../../support/dev-setup.mjs";
+import { choose, optionValues } from "../../support/choice.mjs";
 
 const runSeed = process.env.BUDGET_SEED ?? crypto.randomUUID();
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
@@ -53,10 +54,10 @@ try {
     .evaluate((e) => e.click());
   const panel = page.locator(".dev-budget-line");
   await panel.waitFor();
-  const lines = panel.locator("select").nth(1).locator("option");
-  assert.ok(await lines.count(), "the panel lists a spending line to change");
-  const chosen = await lines.first().getAttribute("value");
-  await panel.locator("select").nth(1).selectOption(chosen);
+  const line = panel.locator(".choice-menu").nth(1);
+  const lines = await optionValues(line);
+  assert.ok(lines.length, "the panel lists a spending line to change");
+  await choose(line, lines[0]);
   await panel.locator("input").fill("250000");
   await panel.scrollIntoViewIfNeeded();
   if (shots)
@@ -81,15 +82,17 @@ try {
   assert.ok(paper.ok, "the filed bill has a paper");
   assert.ok(
     JSON.parse(paper.body).sections.some(
-      (s) => s.key === `budget-line:${chosen}`,
+      (s) => s.key === `budget-line:${lines[0]}`,
     ),
-    `the bill's paper has a section for the ${chosen} line`,
+    `the bill's paper has a section for the ${lines[0]} line`,
   );
   console.log("PAPER:", paper.body.slice(0, 400));
   if (shots)
     await page.screenshot({ path: `${shots}/dev-budget-line-after.png` });
   assert.deepEqual(errors, [], "page errors");
-  console.log(`PASS a budget bill on ${chosen} was introduced from the panel`);
+  console.log(
+    `PASS a budget bill on ${lines[0]} was introduced from the panel`,
+  );
 } catch (e) {
   console.error(String(e.stack ?? e).slice(0, 800));
   if (shots)

@@ -14,9 +14,6 @@
     }
   },
   "scroll": {
-    "Creator [front]": {
-      "#cr-states scrolls": 1
-    },
     "politics > Elections [sheet]": {
       "nav.pick-list.roster scrolls": 1
     },

@@ -3,9 +3,10 @@
 // title's rotation stops while a creator panel is open, and the opening loads
 // its backdrop once, not the room and then the chamber (owner, Oct 28 sitting,
 // point 2: "it fades into a background and then fades again, as if two
-// pictures load"). Draws a state and town from the creator's own lists.
+// pictures load"). Draws a town by typing two letters into the creator's town field.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { chooseAnyTown } from "../../support/creator.mjs";
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
@@ -57,17 +58,7 @@ try {
   await page.locator("#cr-given").fill("Test");
   await page.locator("#cr-family").fill("Person");
   await page.locator("#cr-screen:not([hidden])").waitFor();
-  const states = page.locator("#cr-states button");
-  await states.first().waitFor();
-  const stateCount = await states.count();
-  const stateAt = Math.floor(Math.random() * stateCount);
-  const stateName = await states.nth(stateAt).innerText();
-  await states.nth(stateAt).click();
-  const towns = page.locator("#cr-towns button");
-  await towns.first().waitFor();
-  const townAt = Math.floor(Math.random() * (await towns.count()));
-  const townName = (await towns.nth(townAt).innerText()).split("\n")[0];
-  await towns.nth(townAt).click();
+  const placeName = await chooseAnyTown(page);
   await page.locator("#cr-screen:not([hidden])").waitFor();
   await page.locator("#cr-begin").click();
   await page.locator("#front").waitFor({ state: "hidden" });
@@ -78,7 +69,7 @@ try {
     src: document.getElementById("backdrop").getAttribute("src"),
   }));
   console.log(
-    `${townName}, ${stateName}: opening loaded ${opened.loads} backdrop(s): ${opened.src}`,
+    `${placeName}: opening loaded ${opened.loads} backdrop(s): ${opened.src}`,
   );
   assert.equal(opened.loads, 1, "the opening loaded more than one backdrop");
   if (process.env.SHOT_DIR)

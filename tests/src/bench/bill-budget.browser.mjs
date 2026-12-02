@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { chooseIndex } from "../../support/choice.mjs";
 const SHOTS = process.env.SHOTS_DIR;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch({
@@ -201,7 +202,7 @@ try {
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/budget.png` });
   assert.match(bills, /budget/i, "the screen is the state budget");
   // Change the first line, then send the budget.
-  await page.locator("#desk-items select").first().selectOption({ index: 4 });
+  await chooseIndex(page.locator("#desk-items .choice-menu").first(), 4);
   await page.waitForTimeout(500);
   await page
     .locator("#desk-items .action", { hasText: /send the budget/i })

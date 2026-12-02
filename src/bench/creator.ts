@@ -276,14 +276,38 @@ export const PLACE_SUGGESTIONS = 6;
  * county, read only for the states the few results touch.
  */
 export function creatorPlaceSearch(query: string, seed: string) {
-  const typed = query.replace(/,/g, " ").replace(/\s+/g, " ").trim();
+  // "Town, State": the town is searched, then only the states that begin as the rest reads.
+  const comma = query.indexOf(",");
+  const typed = (comma < 0 ? query : query.slice(0, comma))
+    .replace(/\s+/g, " ")
+    .trim();
+  const stateText =
+    comma < 0
+      ? ""
+      : query
+          .slice(comma + 1)
+          .trim()
+          .toLowerCase();
   if (typed.length === 0) return [];
   const states = new Map(
     corePlaceStateIdentities().map((row) => [row.jurisdictionKey, row]),
   );
-  const found = searchCorePlaces(typed, PLACE_SUGGESTIONS, {
-    scope: "locality",
-  });
+  const stateOf = (place: { stateJurisdictionKey?: string | null }) =>
+    states.get(place.stateJurisdictionKey ?? "");
+  const found = searchCorePlaces(
+    typed,
+    stateText ? Infinity : PLACE_SUGGESTIONS,
+    {
+      scope: "locality",
+    },
+  )
+    .filter(
+      (place) =>
+        !stateText ||
+        stateOf(place)?.name.toLowerCase().startsWith(stateText) ||
+        place.stateJurisdictionKey?.toLowerCase() === `us-${stateText}`,
+    )
+    .slice(0, PLACE_SUGGESTIONS);
   // Where the same name shows twice in one state, the county tells them apart.
   const repeated = new Set(
     found

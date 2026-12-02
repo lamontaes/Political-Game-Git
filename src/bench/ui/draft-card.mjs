@@ -65,11 +65,11 @@ export function draftCard({ groups, words, today = "", onDraft }) {
         live.textContent = item.say(typed.value);
       });
     let firstDate = null;
-    const dateField = (name) => {
+    const dateField = () => {
       const field = datePicker({
         labels: words.datePicker,
         monthNames: MONTH_NAMES,
-        empty: name,
+        empty: words.datePicker.pick,
         // The years from the day after today on.
         yearsFor: async () =>
           Array.from({ length: 31 }, (_, i) => {
@@ -88,12 +88,12 @@ export function draftCard({ groups, words, today = "", onDraft }) {
     addStep.addEventListener("click", () => {
       // The first amount gets its own day the moment there is more than one.
       if (!firstDate) {
-        firstDate = dateField(words.stepDate ?? "");
+        firstDate = dateField();
         when.textContent = words.stepDate ?? "";
         firstRow.append(firstDate);
       }
       const amount = numberBox({ value: 0, label: words.newAmount });
-      const date = dateField(words.stepDate ?? "");
+      const date = dateField();
       rows.push({ amount, date });
       checkRise();
       // Every row reads the same way: the amount with its unit, then when it takes effect.
@@ -125,7 +125,7 @@ export function draftCard({ groups, words, today = "", onDraft }) {
       label: words.risePercent,
     });
     const years = numberBox({ value: 2, min: 2, label: words.riseYears });
-    const riseDate = dateField(words.riseFirstDate ?? "");
+    const riseDate = dateField();
     const riseRow = (...children) =>
       el("div", { className: "draft-rise-row" }, ...children);
     const rise = el(

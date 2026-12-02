@@ -69,12 +69,7 @@ test("the title menu and the creator follow the Oct 12 build", () => {
     "gender-male",
     "gender-nonbinary",
     "creator-random",
-    "start-birth-month",
-    "start-birth-day",
-    "start-birth-year",
-    "state-search",
-    "state-choices",
-    "creator-change-state",
+    "start-birthday",
     "place-search",
     "place-choices",
     "creator-bust",
@@ -84,6 +79,17 @@ test("the title menu and the creator follow the Oct 12 build", () => {
     "begin",
   ])
     assert.match(front, new RegExp(`data-testid="${id}"`), id);
+  // The creator has no state list, no state step and no system pop-up for the birthday.
+  for (const gone of [
+    "state-search",
+    "state-choices",
+    "creator-change-state",
+    "start-birth-month",
+    "start-birth-day",
+    "start-birth-year",
+  ])
+    assert.doesNotMatch(front, new RegExp(`data-testid="${gone}"`), gone);
+  assert.doesNotMatch(front, /<select\b/, "a native select in the creator");
   // Random works before a gender is chosen (owner, Oct 14; one Random button
   // since the creator rework).
   const randomButton = front.slice(

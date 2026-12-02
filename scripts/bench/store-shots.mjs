@@ -5,6 +5,7 @@
 // Every shot is a played moment in a generated town: nothing is staged.
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
+import { chooseAnyTown } from "../../tests/support/creator.mjs";
 
 const [out = "store-shots", ...seeds] = process.argv.slice(2);
 const url = process.env.BENCH_URL ?? "http://localhost:3000/play";
@@ -51,14 +52,13 @@ for (const seed of seeds.length ? seeds : ["store-a", "store-b"]) {
   await page.fill("#seed", seed);
   await page.click("#front-close");
   await page.click("#new-start");
-  // The creator: a drawn name and birthday, the first state and town.
+  // The creator: a typed name, the default birthday and a drawn town.
   await page.waitForSelector("#cr-screen:not([hidden])");
   await page.click("[data-gender=male]");
   await page.fill("#cr-given", "Test");
   await page.fill("#cr-family", "Person");
   await page.waitForFunction(() => document.getElementById("cr-given").value);
-  await page.click("#cr-states button");
-  await page.click("#cr-towns button");
+  await chooseAnyTown(page);
   await page.waitForSelector("#cr-screen:not([hidden])");
   await page.click("#cr-begin");
   // The opening: the President, then the Senate.

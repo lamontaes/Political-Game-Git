@@ -24,7 +24,10 @@ rulings screen by screen under `docs/mocks/2026-11-07-approved/specs/`.
    `tab.mjs`, `panel.mjs`, `section.mjs`, `strips.mjs`, `list-row.mjs`,
    `roster-screen.mjs`, `split-screen.mjs`, `pager.mjs`, `toast.mjs`,
    `talk-box.mjs` and so on. A part builds the markup and gives it its one
-   class. Its look is one block of rules in `play.css` that reads the names.
+   class. A choice of one is `choice-menu.mjs` (a button and a dark glass plate
+   of buttons, never the system's pop-up list), a day is `date-picker.mjs`, and
+   a row's padlock is `lock.mjs`; no screen uses `select`, `datalist` or a date
+   field (the guard `no-native-pop-ups` fails one that does). Its look is one block of rules in `play.css` that reads the names.
 3. **Screens** (`src/bench/play.mjs` and the `*-screen.mjs` parts). A screen
    calls parts and hands them records. It builds no markup of its own and
    writes no rule that restyles a control.

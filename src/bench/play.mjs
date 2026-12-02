@@ -59,7 +59,7 @@ import { picture as pictureFrame } from "./ui/picture.mjs";
 import { select, numberBox, statusLine } from "./ui/fields.mjs";
 import { lookRow } from "./ui/look-row.mjs";
 import { datePicker } from "./ui/date-picker.mjs";
-import { lockToggle } from "./ui/lock.mjs";
+import { lockLabel, lockToggle } from "./ui/lock.mjs";
 import { fitUiScale, uiScale, viewHeight, viewWidth } from "./ui/dom.mjs";
 import { termWord } from "./ui/term.mjs";
 import { watchTerms } from "./ui/term-mark.mjs";
@@ -5968,7 +5968,9 @@ if (window.location.protocol === "app:") {
 const drawSeed = () =>
   api("/api/seed").then((value) => {
     $("seed").value = value.seed;
-    $("date").value = value.date;
+    // The opening day is shown in words; the world is asked for it by its record date.
+    $("date").value = dateWords(value.date);
+    $("date").dataset.iso = value.date;
   });
 void drawSeed();
 $("seed-random").addEventListener("click", () => void drawSeed());
@@ -6144,11 +6146,10 @@ function attachLocks() {
   for (const host of document.querySelectorAll("#cr-screen [data-lockable]")) {
     if (host.querySelector(":scope > .label-cell")) continue;
     const id = host.dataset.lockable;
-    const name = host.querySelector(":scope > .label");
-    const cell = document.createElement("div");
-    cell.className = "label-cell";
-    name.replaceWith(cell);
-    cell.append(lockFor(id, controls.creator.rows[id] ?? ""), name);
+    lockLabel(
+      host.querySelector(":scope > .label"),
+      lockFor(id, controls.creator.rows[id] ?? ""),
+    );
   }
 }
 /** A record value as the player reads it: an ISO date in words, else as kept. */
@@ -6478,6 +6479,8 @@ $("cr-random").addEventListener("click", async () => {
   const who = await api(
     `/api/creator/character?${new URLSearchParams({ seed: setup.seed, draw })}`,
   );
+  // A newer press has gone out since: its draw is the one that lands.
+  if (draw !== setup.nameDraws) return;
   const gender = keepGender ? setup.gender : who.gender;
   if (!setup.locks.has("town")) {
     setup.state = who.place.state;
@@ -6505,7 +6508,11 @@ $("cr-random").addEventListener("click", async () => {
   // The locked rows go back on the drawn look, each by the pick that was on it.
   for (const row of lockedLook) {
     const pick = row.options?.find((option) => option.chosen)?.id;
-    if (!pick || !look.rows.some((r) => r.id === row.id)) continue;
+    // Only a pick the drawn look offers goes back on: a row the look does not have (a top's color
+    // with no top yet), or a choice it does not list, is left as drawn.
+    const offered = look.rows.find((r) => r.id === row.id);
+    if (!pick || !offered?.options?.some((option) => option.id === pick))
+      continue;
     look = await post(
       `/api/creator/appearance?${lookQuery({ recipe: JSON.stringify(look.recipe), row: row.id, pick })}`,
     );
@@ -6800,7 +6807,7 @@ async function startLife({ custom = false, pick = false, placeKey, person }) {
     let life;
     try {
       life = await post(
-        `/api/newlife?${new URLSearchParams({ seed, date: $("date").value, ...(placeKey ? { placeKey } : {}), ...(person ? { person: JSON.stringify(person) } : {}), ...(settings ? { settings: JSON.stringify(settings) } : {}) })}`,
+        `/api/newlife?${new URLSearchParams({ seed, date: $("date").dataset.iso, ...(placeKey ? { placeKey } : {}), ...(person ? { person: JSON.stringify(person) } : {}), ...(settings ? { settings: JSON.stringify(settings) } : {}) })}`,
       );
     } finally {
       progress.stop();

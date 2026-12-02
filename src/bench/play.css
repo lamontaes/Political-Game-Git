@@ -1641,7 +1641,11 @@ input[type="range"]::-moz-range-thumb {
 .lock-toggle[aria-pressed="true"],
 .lock-toggle[aria-pressed="true"]:hover {
   color: var(--iron);
-  background: linear-gradient(var(--brass-hi), var(--gold) 55%, var(--brass-lo));
+  background: linear-gradient(
+    var(--brass-hi),
+    var(--gold) 55%,
+    var(--brass-lo)
+  );
   box-shadow: none;
 }
 /* The game's own menu in place of the system's pop-up list: a button that names the choice,
@@ -1659,15 +1663,27 @@ input[type="range"]::-moz-range-thumb {
 .choice-plate,
 .date-plate {
   position: absolute;
+  isolation: isolate;
   z-index: 30;
   top: 100%;
   left: 0;
   margin-top: 4px;
   padding: 10px;
-  background: var(--solid-bottom);
-  border: 1px solid rgba(214, 189, 132, 0.45);
-  border-radius: var(--control-radius);
+  /* The menu panel's own edge and glass (a small cut), not a drawn rectangle. */
+  border: 2.5px solid transparent;
+  border-image: var(--panel-art) 64 fill / var(--panel-edge-small) stretch;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
   box-shadow: var(--panel-shadow);
+}
+.choice-plate::before,
+.date-plate::before {
+  content: "";
+  position: absolute;
+  inset: var(--panel-tint-inset);
+  z-index: -1;
+  pointer-events: none;
+  background: var(--panel-tint);
 }
 .choice-plate[hidden],
 .date-plate[hidden] {
@@ -1752,7 +1768,7 @@ input[type="range"]::-moz-range-thumb {
 }
 .look-row {
   display: grid;
-  grid-template-columns: 110px auto 1fr auto;
+  grid-template-columns: 110px 34px 1fr 34px;
   align-items: center;
   gap: 6px;
   padding: 3px 0;

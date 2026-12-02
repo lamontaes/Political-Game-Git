@@ -6,6 +6,7 @@
 //   BENCH_PORT=3000 node tests/src/bench/continue-face.browser.mjs [shot.png]
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { chooseAnyTown } from "../../support/creator.mjs";
 import { playOpening } from "../../support/start-life.mjs";
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const [shot] = process.argv.slice(2);
@@ -22,25 +23,21 @@ try {
   await page.locator("#cr-given").fill("Test");
   await page.locator("#cr-family").fill("Person");
   await page.waitForFunction(() => document.getElementById("cr-given").value);
-  await page.locator("#cr-states button").first().click();
-  await page.locator("#cr-towns button").first().click();
+  await chooseAnyTown(page);
   await page.locator("#cr-screen:not([hidden])").waitFor();
-  // A color steps with arrows: press the next arrow until the row names the color.
+  // A color is a swatch: press the one the row names for the color.
   const choose = async (row, name) => {
     const line = page.locator(`[data-testid=engine-appearance-${row}]`);
     // A look offers only the rows its person has; a row it lacks is left alone.
     if (!(await line.count())) return false;
-    for (let i = 0; i < 16; i += 1) {
-      if (
-        (await line.locator(".look-value").innerText())
-          .toLowerCase()
-          .includes(name)
-      )
-        return true;
-      await line.getByRole("button").last().click();
-      await page.waitForTimeout(250);
-    }
-    return false;
+    const swatch = line.locator(`.swatch-button[title*="${name}" i]`).first();
+    if (!(await swatch.count())) return false;
+    await swatch.click();
+    await line
+      .locator(`.swatch-button[title*="${name}" i][aria-pressed=true]`)
+      .first()
+      .waitFor();
+    return true;
   };
   await choose("skin", "deep");
   await page.locator("#cr-bust .bust-stack:not(.loading)").waitFor();

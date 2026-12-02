@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { mkdirSync, writeFileSync } from "node:fs";
+import {
+  birthYearForAge,
+  chooseTown,
+  setBirthday,
+} from "../../../tests/support/creator.mjs";
 import { playOpening } from "../../../tests/support/start-life.mjs";
 import { chromium } from "playwright";
 const root = fileURLToPath(
@@ -37,36 +42,26 @@ try {
       await page.locator("#new-life").click();
       await page.locator("#new-advanced").click();
       await page.locator("#seed").fill(replay);
-      await page.locator("#advanced-back").click();
+      await page.locator("#front-close").click();
       await page.locator("#new-start").click();
       await page.locator("[data-gender=female]").click();
-      await page.locator("#cr-random-name").click();
-      await page.waitForFunction(
-        () => document.getElementById("cr-given").value,
-      );
-      await page.locator("#cr-month").selectOption("1");
-      await page.locator("#cr-day").selectOption("27");
-      await page.waitForFunction(() =>
-        [...document.getElementById("cr-year").options].some(
-          (x) => x.value === "2007",
-        ),
-      );
-      await page.locator("#cr-year").selectOption("2007");
-      await page.locator(`[data-testid="state-${state}"]`).click();
-      const wait = page.waitForResponse(
-        (r) =>
-          new URL(r.url()).pathname === "/api/creator/towns" &&
-          new URL(r.url()).searchParams.get("q") === name,
-      );
-      await page.locator("#cr-town-search").fill(name);
-      const found = await (await wait).json();
-      const ix = found.findIndex((t) => t.key === key);
-      assert(ix >= 0, `${name} ${key} is offered`);
-      await page.locator("#cr-towns .town").nth(ix).click();
-      await page.locator("#cr-screen:not([hidden])").waitFor();
-      const actualTown = await page
-        .locator("#cr-place-summary-name")
-        .innerText();
+      await page.locator("#cr-given").fill("Test");
+      await page.locator("#cr-family").fill("Person");
+      // January 27 of the year that makes the character 18 on the start date (the youngest a life may begin at).
+      await setBirthday(page, {
+        month: 1,
+        day: 27,
+        year: await birthYearForAge(page, 18, { month: 1, day: 27 }),
+      });
+      // The town is typed with its state; its key picks it among the matches.
+      const states = await (
+        await page.request.get("http://localhost:3000/api/creator/states")
+      ).json();
+      const actualTown = await chooseTown(page, {
+        town: name,
+        state: states.find((row) => row.key === state).name,
+        key,
+      });
       console.log(
         JSON.stringify({ phase: "opening", name, key, replay, actualTown }),
       );

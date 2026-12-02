@@ -22,7 +22,11 @@ function padlock(locked) {
     svg.append(p);
   };
   path("M3.5 7.5h9v6h-9z");
-  path(locked ? "M5.5 7.5v-2a2.5 2.5 0 0 1 5 0v2" : "M5.5 7.5v-2a2.5 2.5 0 0 1 4.6-1.3");
+  path(
+    locked
+      ? "M5.5 7.5v-2a2.5 2.5 0 0 1 5 0v2"
+      : "M5.5 7.5v-2a2.5 2.5 0 0 1 4.6-1.3",
+  );
   return svg;
 }
 
@@ -43,4 +47,16 @@ export function lockToggle({ id, name, locked = false, onToggle }) {
     onToggle(on);
   });
   return b;
+}
+
+/**
+ * Puts a lock before a row's name: the name moves into one cell with the lock, so every row of the
+ * creator reads lock, name, then its choices.
+ */
+export function lockLabel(label, lock) {
+  const cell = document.createElement("div");
+  cell.className = "label-cell";
+  label.replaceWith(cell);
+  cell.append(lock, label);
+  return cell;
 }
