@@ -120494,7 +120494,27 @@
           "after": "scene-talk.continue-story.breakup-tell-the-first-night-we-met-i-thought-it-would-last-forever-after-together-i-still-th",
           "beat": "story",
           "requiresFacts": ["together"]
-        },
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Home",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "brothers-on-opposite-campaigns-stop-speaking",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.breakup-tell-thank-you-for-telling-me-about-the-note-i-kept-things-from-together-too",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me about the note. I kept things from {together} too.",
+      "uses": [
         {
           "subject": "scene",
           "step": "reply",
