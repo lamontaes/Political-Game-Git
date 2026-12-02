@@ -5076,6 +5076,7 @@ const sheets = {
           $("sheet-body").replaceChildren(node);
           // A government page with only its main column (a town with only a mayor) is as wide
           // as what it holds; one with a side column takes the window.
+          $("sheet").style.minHeight = "";
           $("sheet").classList.toggle(
             "fits",
             node.classList.contains("single"),
@@ -5812,6 +5813,7 @@ async function openSheet(tab) {
   // the calendar, the people web and two-column readers fill the window.
   // A screen that ends under its content fits; one that flows in columns or
   // lays its sections out in a grid (Politics, Budgets) takes the window.
+  $("sheet").style.minHeight = "";
   $("sheet").classList.toggle(
     "fits",
     !["calendar", "people", "watch", "bills"].includes(tab) &&
@@ -5853,9 +5855,37 @@ function growIntoRoom(box) {
   const tallest = parseFloat(getComputedStyle(sheet).maxHeight);
   if (!Number.isFinite(tallest)) return;
   const hidden = box.scrollHeight - box.clientHeight;
-  const room = tallest - sheet.getBoundingClientRect().height / uiScale();
+  // The sheet's own room, and the room its column leaves under it where the column beside is taller
+  // (Government's members beside a long side): growing there never makes the sheet taller.
+  const body = box.closest(".split-body");
+  const part = box.closest(".split-main, .split-side");
+  const slack =
+    body && part
+      ? (Math.min(
+          body.getBoundingClientRect().bottom,
+          $("sheet-body").getBoundingClientRect().bottom,
+        ) -
+          part.getBoundingClientRect().bottom) /
+        uiScale()
+      : 0;
+  const room =
+    Math.max(0, tallest - sheet.getBoundingClientRect().height / uiScale()) +
+    Math.max(0, slack);
   if (hidden <= 1 || room <= 1) return;
-  box.style.maxHeight = `${box.clientHeight + Math.min(hidden, Math.floor(room))}px`;
+  let next = box.clientHeight + Math.min(hidden, Math.floor(room));
+  // Rows of a fixed height are taken whole: the foot of the box never cuts one.
+  const step = Number(box.dataset.rowStep);
+  if (step > 0) {
+    const gap = parseFloat(getComputedStyle(box.firstElementChild).rowGap) || 0;
+    next = Math.max(
+      box.clientHeight,
+      Math.floor((next + gap) / step) * step - gap,
+    );
+  }
+  box.style.maxHeight = `${next}px`;
+  // A list that still scrolls (whole rows left a row's worth of room over) makes its sheet the
+  // window's height: a scroller is allowed only in a panel with no room to spare.
+  if (next < box.scrollHeight - 1) sheet.style.minHeight = `${tallest}px`;
 }
 function fitPagersNow(root, waits = 30) {
   window.requestAnimationFrame(() => {
@@ -5864,6 +5894,8 @@ function fitPagersNow(root, waits = 30) {
       if (waits > 0) fitPagersNow(root, waits - 1);
       return;
     }
+    // A fit starts from the sheet as its content leaves it; a list that still scrolls asks again below.
+    $("sheet").style.minHeight = "";
     const over = (node) => node && node.scrollHeight > node.clientHeight + 1;
     for (const box of root.querySelectorAll(".pager")) {
       if (!box.setRows) continue;
