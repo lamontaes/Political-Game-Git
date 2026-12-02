@@ -262,6 +262,8 @@ function main() {
       scenes.push({
         id,
         purpose: scene.purpose,
+        // Forced through dev mode's control after the road, not met in play.
+        ...(scene.forced ? { forced: true } : {}),
         stretch: stretchOf(scene.family ?? scene.purpose),
         title: `${asker?.name ?? "Someone"}${asker?.relationToPlayer ? `, ${asker.relationToPlayer}` : ""}: ${scene.purpose.replace(/[-.]/g, " ")}`,
         world: {
@@ -300,6 +302,16 @@ function main() {
           boxes: text.screens.map((screen) =>
             screen.lines.map((line) => line.text).join(" "),
           ),
+          // The player's own speech: the parts offered at each stage and the
+          // one picked, so the page can offer the other wordings.
+          ...(text.kind === "speech:player"
+            ? {
+                stages:
+                  (life.speechBuilds ?? []).find(
+                    (row) => row.date === text.date,
+                  )?.stages ?? [],
+              }
+            : {}),
         });
   }
   if (cuts) wrong.push(`${cuts} paths cut at the composer's node bound`);
