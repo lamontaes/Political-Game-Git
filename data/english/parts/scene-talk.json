@@ -102984,16 +102984,6 @@
           "key": "arrival",
           "after": "scene-talk.continue-worry.homecoming-i-don-t-know-how-people-in-place-will-take-me-after-away",
           "beat": "worry"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-don-t-know-how-to-be-in-this-house-anymore-it-isn-t-mine-the-way-it-was-before",
-          "beat": "worry"
         }
       ],
       "bearing": "calm",
@@ -104186,10 +104176,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.homecoming-really-that-may-be-too-much-for-them-to-take-in-all-at-once",
+      "key": "scene-talk.follow-press.homecoming-really-that-may-be-too-much-to-take-in-all-at-once",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Really? That may be too much for them to take in all at once.",
+      "text": "Really? That may be too much to take in all at once.",
       "uses": [
         {
           "subject": "scene",
@@ -105807,37 +105797,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.homecoming-they-asked-me-last-week-if-i-was-ever-coming-home-i-couldn-t-say-no-to-that",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "They asked me last week if I was ever coming home. I couldn't say no to that.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "ask",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "hurt",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.follow-accept.homecoming-alright-i-ll-take-the-no-and-ask-another-way",
       "move": "follow-accept",
       "kind": "spoken",
@@ -105918,37 +105877,6 @@
         }
       ],
       "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-thank.homecoming-they-ll-feel-it-even-if-nobody-says-so-thank-you",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "They'll feel it, even if nobody says so. Thank you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "agree",
-          "beat": "suggest",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "warm",
       "origin": "authored",
       "author": "Story Home",
       "date": "2026-12-02",
@@ -106076,37 +106004,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "promise",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-answer.homecoming-it-was-hard-to-say-no-once-they-put-it-that-way",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "It was hard to say no once they put it that way.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "ask",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "hurt",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
         "key": "arrival"
       },
       "elements": [
