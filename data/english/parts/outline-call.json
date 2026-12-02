@@ -12475,6 +12475,270 @@
       "author": "the call-and-charge writer",
       "date": "2026-11-24",
       "after": ["stand", "stand-reason", "acknowledge", "pledge"]
+    },
+    {
+      "key": "outline-call.greeting.sotu-members-chambers-vp",
+      "move": "greeting",
+      "kind": "spoken",
+      "text": "{the-vice-president}, members of the House and the Senate, and my fellow citizens.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["the-vice-president"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-polite"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
+    },
+    {
+      "key": "outline-call.greeting.sotu-congress-vp-everywhere",
+      "move": "greeting",
+      "kind": "spoken",
+      "text": "{the-vice-president}, members of Congress, and fellow citizens everywhere.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["the-vice-president"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-polite"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
+    },
+    {
+      "key": "outline-call.greeting.sotu-congress-vp-tonight",
+      "move": "greeting",
+      "kind": "spoken",
+      "text": "Members of Congress, {the-vice-president}, and all of you listening tonight.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["the-vice-president", "evening"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-polite"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
+    },
+    {
+      "key": "outline-call.greeting.sotu-both-chambers-nation",
+      "move": "greeting",
+      "kind": "spoken",
+      "text": "{the-vice-president}, members of both chambers, and the people of {nation}.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["the-vice-president", "nation"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-polite"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
+    },
+    {
+      "key": "outline-call.greeting.sotu-congress-nation",
+      "move": "greeting",
+      "kind": "spoken",
+      "text": "Members of Congress, and the people of {nation}.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "greeting",
+          "tie": "frame",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-polite"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
+    },
+    {
+      "key": "outline-call.call.w5-inaugural-challenge-2",
+      "move": "call",
+      "kind": "spoken",
+      "text": "Renew your vows to the duties of a citizen. Vote, serve on a jury, show up at the meeting, and teach your children that {nation} is built by showing up.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "call",
+          "tie": "record",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "elements": ["ask-of-listeners-comes-last"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "outline-call.call.w5-inaugural-challenge-3",
+      "move": "call",
+      "kind": "spoken",
+      "text": "Invest in your neighbors. Hire the person down the road, buy from the family that has served your town for years, and share what you have.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "call",
+          "tie": "record",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "elements": ["ask-of-listeners-comes-last"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "outline-call.call.w5-inaugural-challenge-5",
+      "move": "call",
+      "kind": "spoken",
+      "text": "When the lights go out on someone's street, be the one who knocks on the door. That is how {nation} has always rebuilt itself, one porch at a time.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "call",
+          "tie": "record",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "elements": ["ask-of-listeners-comes-last"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "outline-call.call.w5-inaugural-challenge-6",
+      "move": "call",
+      "kind": "spoken",
+      "text": "Take up the work of your own town. {nation} was never held together by Washington alone; it was held together by people who carried each other's burdens.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "call",
+          "tie": "record",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "elements": ["ask-of-listeners-comes-last"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "outline-call.report.w5-state-hard-stretch-kitchen-table",
+      "move": "report",
+      "kind": "spoken",
+      "text": "{realm-name} is in a hard stretch. Families here felt it at the kitchen table long before it reached this chamber.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "report",
+          "tie": "record",
+          "requiresFacts": ["realm-name", "kind-crisis"],
+          "excludesFacts": []
+        }
+      ],
+      "after": ["greeting"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-call.report.w5-prior-office-slow-turn",
+      "move": "report",
+      "kind": "spoken",
+      "text": "Having held office before, I know how slowly a country like {nation} turns, and I'd rather you heard that from me than found it out.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "report",
+          "tie": "record",
+          "requiresFacts": ["nation", "prior-office"],
+          "excludesFacts": []
+        }
+      ],
+      "elements": ["opens-on-the-occasion"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "after": ["greeting"]
+    },
+    {
+      "key": "outline-call.bridge.w5-asked-where-i-stand",
+      "move": "bridge",
+      "kind": "spoken",
+      "text": "Which brings me to {theme-short}, where people have asked me where I stand.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["theme-short"],
+          "excludesFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "bridge",
+          "tie": "record",
+          "requiresFacts": ["theme-short"],
+          "excludesFacts": []
+        }
+      ],
+      "after": [
+        "run",
+        "run-meaning",
+        "disaster",
+        "disaster-meaning",
+        "disaster-help"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["signpost-is-rare"]
     }
   ]
 }

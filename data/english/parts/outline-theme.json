@@ -49,7 +49,8 @@
     "law": "the bill or law by its name, never its number",
     "purpose": "what the bill does, as a noun phrase from the bill catalog",
     "count": "the vote count in words and figures (\"3 to 2\")",
-    "body-word": "the body the governor reports to, said as people say it after 'the' (\"legislature\"), from the speech's facts"
+    "body-word": "the body the governor reports to, said as people say it after 'the' (\"legislature\"), from the speech's facts",
+    "nation": "the country as a national speaker names it (speech-outlines.json nationWords: \"America\"), for the national kinds only"
   },
   "maxWords": 30,
   "parts": [
@@ -6095,6 +6096,937 @@
       "author": "the stand-and-close writer",
       "date": "2026-11-24",
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
+    },
+    {
+      "key": "outline-theme.people.s2-the-people-about-touches-most-are-not-in-this-room-and-i-hav",
+      "move": "people",
+      "kind": "spoken",
+      "text": "The people {about} touches most are not in this room, and I haven't forgotten them.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.s2-ask-who-pays-for-it-when-about-goes-wrong-and-you-ll-find-th",
+      "move": "people",
+      "kind": "spoken",
+      "text": "Ask who pays for it when {about} goes wrong, and you'll find the answer lives on an ordinary street.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.s2-most-of-the-people-about-reaches-will-never-hear-a-speech-ab",
+      "move": "people",
+      "kind": "spoken",
+      "text": "Most of the people {about} reaches will never hear a speech about it, so I'll say it for them.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.hope.s2-i-m-hopeful-about-about-because-people-have-already-started-",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "I'm hopeful about {about}, because people have already started on it without waiting for me.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.s2-the-ones-working-on-about-right-now-give-me-more-reason-to-h",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "The ones working on {about} right now give me more reason to hope than any speech could.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.families.s2-to-every-family-waiting-on-an-answer-about-about-you-re-who-",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To every family waiting on an answer about {about}: you're who this is for.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families.s2-think-of-the-kitchen-table-where-about-is-a-worry-and-you-ll",
+      "move": "families",
+      "kind": "spoken",
+      "text": "Think of the kitchen table where {about} is a worry, and you'll know why I'm saying this.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families.s2-to-the-parents-wondering-what-about-means-for-their-kids-i-v",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the parents wondering what {about} means for their kids: I've heard you.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.history.s2-we-have-argued-about-about-before-and-each-time-the-country-",
+      "move": "history",
+      "kind": "spoken",
+      "text": "We have argued about {about} before, and each time the country came out of it a little fairer.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history-meaning.s2-we-ve-done-harder",
+      "move": "history-meaning",
+      "kind": "spoken",
+      "text": "We've done harder.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "history-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["history"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history-meaning.s2-hard-years-pass",
+      "move": "history-meaning",
+      "kind": "spoken",
+      "text": "Hard years pass.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "history-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["history"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history-meaning.s2-patience-pays",
+      "move": "history-meaning",
+      "kind": "spoken",
+      "text": "Patience pays.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "history-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["history"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history-meaning.s2-we-endure",
+      "move": "history-meaning",
+      "kind": "spoken",
+      "text": "We endure.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "history-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["history"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.people-meaning.s2-that-s-the-point",
+      "move": "people-meaning",
+      "kind": "spoken",
+      "text": "That's the point.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "people-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["people"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-humble"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people-meaning.s2-they-come-first",
+      "move": "people-meaning",
+      "kind": "spoken",
+      "text": "They come first.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "people-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["people"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-humble"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people-meaning.s2-they-ll-hear-me",
+      "move": "people-meaning",
+      "kind": "spoken",
+      "text": "They'll hear me.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "people-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["people"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-humble"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people-meaning.s2-they-deserve-better",
+      "move": "people-meaning",
+      "kind": "spoken",
+      "text": "They deserve better.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "people-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["people"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-humble"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people-meaning.s2-that-s-my-reason",
+      "move": "people-meaning",
+      "kind": "spoken",
+      "text": "That's my reason.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "people-meaning",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["people"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-humble"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.hope-turn.s2-earn-it",
+      "move": "hope-turn",
+      "kind": "spoken",
+      "text": "Earn it.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "hope-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["hope"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope-turn.s2-hope-needs-work",
+      "move": "hope-turn",
+      "kind": "spoken",
+      "text": "Hope needs work.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "hope-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["hope"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope-turn.s2-so-let-s-start",
+      "move": "hope-turn",
+      "kind": "spoken",
+      "text": "So let's start.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "hope-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["hope"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope-turn.s2-act-on-it",
+      "move": "hope-turn",
+      "kind": "spoken",
+      "text": "Act on it.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "hope-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["hope"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope-turn.s2-build-on-it",
+      "move": "hope-turn",
+      "kind": "spoken",
+      "text": "Build on it.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "hope-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["hope"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.families-turn.s2-that-s-my-job",
+      "move": "families-turn",
+      "kind": "spoken",
+      "text": "That's my job.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "families-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["families"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-persistent"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families-turn.s2-it-starts-there",
+      "move": "families-turn",
+      "kind": "spoken",
+      "text": "It starts there.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "families-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["families"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-persistent"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families-turn.s2-that-comes-first",
+      "move": "families-turn",
+      "kind": "spoken",
+      "text": "That comes first.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "families-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["families"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-persistent"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families-turn.s2-i-own-it",
+      "move": "families-turn",
+      "kind": "spoken",
+      "text": "I own it.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "families-turn",
+          "tie": "frame",
+          "requiresFacts": []
+        }
+      ],
+      "after": ["families"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-persistent"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.history.w5-inaugural-weight-1",
+      "move": "history",
+      "kind": "spoken",
+      "text": "Every generation of {nation} has had its winter, and every one found the road again. We argued about {about} before, and we came through.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["about", "nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
     }
   ]
 }
