@@ -3662,11 +3662,13 @@ const TAILS = (SLOT_AGAIN_ROW.tails ?? {}) as Readonly<
 const OFFICE_SLOTS: ReadonlySet<string> = new Set(["office", "seat"]);
 /** The nouns a slot names something longer with ("the {office} debate"): the slot keeps its full words before them. */
 const NOUNS_AFTER = (SLOT_AGAIN_ROW.nounsAfter ?? []) as readonly string[];
+/** The words a slot is said as a title after ("as {office}"): the slot keeps its full words after them. */
+const WORDS_BEFORE = (SLOT_AGAIN_ROW.wordsBefore ?? []) as readonly string[];
 
 /**
  * Whether a piece says a slot that is said short here as part of a longer
- * name: an article right before it ("the {office} debate") or a word right
- * after it ("{office} race").
+ * name: an article right before it ("the {office} debate"), a word right
+ * after it ("{office} race"), or a title's word before it ("as {office}").
  */
 export function saysAttributively(
   template: string | undefined,
@@ -3678,7 +3680,7 @@ export function saysAttributively(
     (slot) =>
       known[slot]?.text !== full[slot]?.text &&
       new RegExp(
-        `\\b(?:[Tt]he|[Aa]n?)\\s+\\{${slot}\\}|\\{${slot}\\}\\s+(?:${NOUNS_AFTER.join("|")})\\b`,
+        `\\b(?:[Tt]he|[Aa]n?|${WORDS_BEFORE.join("|")})\\s+\\{${slot}\\}|\\{${slot}\\}\\s+(?:${NOUNS_AFTER.join("|")})\\b`,
       ).test(template),
   );
 }

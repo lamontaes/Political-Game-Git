@@ -93,7 +93,7 @@ const PARTS: BankPart[] = [
     "follow",
     "accept",
     "asker",
-    "Then {office} waits for someone else.",
+    "Then someone else serves as {office}.",
     "decline",
   ),
 ];
@@ -129,6 +129,8 @@ describe("an office said once in a scene", () => {
     expect(after).toContain("Then I'll file.");
     expect(after).toContain("Not the commission seat, and not this year.");
     expect(after).toContain(`Good. I'll tell the ${office} committee tonight.`);
+    // Said as a title ("as {office}"), it keeps its full words.
+    expect(after).toContain(`Then someone else serves as ${office}.`);
     expect(after.filter((text) => text.includes("the the "))).toEqual([]);
   });
 
