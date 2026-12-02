@@ -102159,7 +102159,7 @@
   "key": "scene-talk.follow-thank.thank-you-a-friendly-face-does-more-for-than-a-sheet",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. A friendly face does more for {cause} than a sheet.",
+  "text": "That means a lot. A friendly face does more for {cause} than a sheet.",
   "uses": [
     {
       "subject": "scene",
@@ -102575,7 +102575,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-leave-it-on-your-porch-for",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll leave it on your porch for {cause}.",
+  "text": "I'm glad to hear it. I'll leave it on your porch for {cause}.",
   "uses": [
     {
       "subject": "scene",
@@ -102799,7 +102799,7 @@
   "key": "scene-talk.follow-thank.thank-you-i-ll-call-her-this-week-about",
   "move": "follow-thank",
   "kind": "spoken",
-  "text": "Thank you. I'll call them about {cause} this week.",
+  "text": "That's kind of you. I'll call them about {cause} this week.",
   "uses": [
     {
       "subject": "scene",
