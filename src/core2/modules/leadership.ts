@@ -868,6 +868,29 @@ export function committeeRoster(
 }
 
 /**
+ * The committees of a chamber a member sits on, in the committees' order, and
+ * whether they chair each: the same rows `committeeRoster` returns for each
+ * committee, with the chamber organized once for all of them.
+ */
+export function committeeSeatsOf(
+  api: CoreAPI,
+  body: string,
+  memberId: string,
+): readonly { committee: string; chair: boolean }[] {
+  const chamber = chamberOf(api, body);
+  organize(api, chamber);
+  const rows = table(api, "committees");
+  const out: { committee: string; chair: boolean }[] = [];
+  for (const committee of COMMITTEES) {
+    const row = rows.get(`${chamber}:${committee}`) as unknown as
+      CommitteeRow | undefined;
+    if (row?.memberIds.includes(memberId))
+      out.push({ committee, chair: row.chairId === memberId });
+  }
+  return out;
+}
+
+/**
  * A chamber's committees as leadership last seated them, without seating them
  * again: read by the sitting reader (`office-day-state.ts` ROOMS), which
  * leadership's own elections read through closeness, so organizing from it
