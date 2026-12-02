@@ -136,6 +136,8 @@
 /tests/src/core2/modules/parties.ts @lamontaes
 /src/core2/modules/interest-groups.ts @lamontaes
 /tests/src/core2/modules/interest-groups.ts @lamontaes
+/src/core2/modules/interest-group-rows.ts @lamontaes
+/tests/src/core2/modules/interest-group-rows.ts @lamontaes
 /src/core2/ballot-order.ts @lamontaes
 /tests/src/core2/ballot-order.ts @lamontaes
 /src/core2/party-sides.ts @lamontaes
