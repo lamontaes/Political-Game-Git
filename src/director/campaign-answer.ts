@@ -6,7 +6,10 @@
  * (words-campaign-asks-spoken-by-trait). The answer itself is the ask's own
  * recorded answer; this only words it.
  */
+import { ELECTIONS_MODULE_ID } from "../core2/modules/elections";
 import { corePlaceByJurisdictionId } from "../core2/place-lookup";
+import { coreAPI } from "../core2/state";
+import { officeSaid } from "./cause-facts";
 import type { CoreState, PersonId } from "../core2/types";
 import { wordSceneMove } from "../english/scene-talk-words";
 import { tieSide } from "./relation-facts";
@@ -22,6 +25,8 @@ export function campaignAnswer(
     ask: CampaignAsk;
     yes: boolean;
     momentKey: string;
+    /** The player's filing, where the ask is a campaign's: the race's office and its other candidate become facts. */
+    filingId?: string;
   },
 ): { text: string; pieceKey: string; sourceRecordIds: string[] } | null {
   const speaker = core.people.get(input.speakerId);
@@ -31,7 +36,11 @@ export function campaignAnswer(
   // The speaker answers from their own town, the same fact every other scene
   // carries, so an answer can say why in more than three words (the insert
   // guard asks a longer line for one).
+  // The race the ask is for: its office as people say it, and the other
+  // candidate by name (the door's reads, door-facts.ts, do the same).
+  const race = raceFacts(core, input.filingId, input.playerId);
   const facts = {
+    ...race,
     ...(town
       ? { place: { text: spoken(town), sourceRecordIds: [speaker.placeId] } }
       : {}),
@@ -65,4 +74,50 @@ export function campaignAnswer(
     pieceKey: line.pieceKey,
     sourceRecordIds: [input.speakerId, ...(side ? [side.tieId] : [])],
   };
+}
+
+interface FilingRow {
+  readonly id: string;
+  readonly personId: string;
+  readonly contestId: string;
+  readonly status: string;
+}
+
+/** The office and the rival of the filing a campaign ask is made for; nothing where no filing is named. */
+function raceFacts(
+  core: Readonly<CoreState>,
+  filingId: string | undefined,
+  playerId: PersonId,
+): Record<string, { text: string; sourceRecordIds: string[] }> {
+  if (!filingId || !core.modules.has(ELECTIONS_MODULE_ID)) return {};
+  const elections = coreAPI(core as CoreState).moduleState(ELECTIONS_MODULE_ID);
+  const filing = elections.table("filings").get(filingId) as unknown as
+    FilingRow | undefined;
+  if (!filing) return {};
+  const facts: Record<string, { text: string; sourceRecordIds: string[] }> = {};
+  const office = officeSaid(core, { contestId: filing.contestId });
+  if (office)
+    facts.office = {
+      text: office.text,
+      sourceRecordIds: [filing.id, filing.contestId],
+    };
+  const rival = (
+    elections
+      .table("filings")
+      .query("byContest", [filing.contestId]) as unknown as FilingRow[]
+  )
+    .filter(
+      (row) =>
+        row.personId !== playerId &&
+        row.status !== "withdrawn" &&
+        row.status !== "short",
+    )
+    .sort((a, b) => a.id.localeCompare(b.id))[0];
+  const person = rival ? core.people.get(rival.personId as PersonId) : null;
+  if (rival && person)
+    facts.rival = {
+      text: `${person.givenName} ${person.familyName}`,
+      sourceRecordIds: [filing.contestId, rival.id, person.id],
+    };
+  return facts;
 }

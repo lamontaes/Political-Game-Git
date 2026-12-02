@@ -712,6 +712,7 @@ export function campaignAct(
               ask: "volunteer",
               yes,
               momentKey: `${input.filingId}|${id}`,
+              filingId: input.filingId,
             })?.text ?? "",
         };
       });
@@ -755,6 +756,7 @@ export function campaignAct(
                 ask: "endorse",
                 yes,
                 momentKey: `${input.filingId}|${id}`,
+                filingId: input.filingId,
               })?.text ?? "",
           };
         }),
