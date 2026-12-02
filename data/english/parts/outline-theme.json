@@ -6097,10 +6097,10 @@
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
-      "key": "outline-theme.today.nat-here-s-where-we-are",
+      "key": "outline-theme.today.nat-here-s-how-i-see-it",
       "move": "today",
       "kind": "spoken",
-      "text": "Here's where we are. {today}",
+      "text": "Here's how I see it. {today}",
       "uses": [
         {
           "subject": "state-of-the-union",
@@ -6150,10 +6150,10 @@
       "elements": ["diagnosis-before-acts"]
     },
     {
-      "key": "outline-theme.today.nat-look-at-what-s-true-right-now",
+      "key": "outline-theme.today.nat-look-at-it-the-way-i-do",
       "move": "today",
       "kind": "spoken",
-      "text": "Look at what's true right now: {today-clause}",
+      "text": "Look at it the way I do: {today-clause}",
       "uses": [
         {
           "subject": "state-of-the-union",
@@ -6178,10 +6178,10 @@
       "elements": ["diagnosis-before-acts"]
     },
     {
-      "key": "outline-theme.today.nat-most-of-us-already-know-the-facts",
+      "key": "outline-theme.today.nat-most-of-us-already-know-this-from-our-own-lives-and-i-ll-say-how-i-see",
       "move": "today",
       "kind": "spoken",
-      "text": "Most of us already know the facts. {today}",
+      "text": "Most of us already know this from our own lives, and I'll say how I see it. {today}",
       "uses": [
         {
           "subject": "state-of-the-union",
@@ -6206,10 +6206,10 @@
       "elements": ["diagnosis-before-acts"]
     },
     {
-      "key": "outline-theme.today.nat-plenty-of-people-already-know-this-from-their-own-lives",
+      "key": "outline-theme.today.nat-plenty-of-people-feel-this-in-their-own-lives-and-i-think",
       "move": "today",
       "kind": "spoken",
-      "text": "Plenty of people already know this from their own lives: {today-clause}",
+      "text": "Plenty of people feel this in their own lives, and I think {today-clause}",
       "uses": [
         {
           "subject": "state-of-the-union",
@@ -6259,10 +6259,10 @@
       "elements": ["diagnosis-before-acts"]
     },
     {
-      "key": "outline-theme.today.nat-the-facts-are-not-complicated",
+      "key": "outline-theme.today.nat-put-plainly-here-is-how-i-see-it",
       "move": "today",
       "kind": "spoken",
-      "text": "The facts are not complicated. {today}",
+      "text": "Put plainly, here is how I see it: {today}",
       "uses": [
         {
           "subject": "state-of-the-union",
