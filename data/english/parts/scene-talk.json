@@ -101861,10 +101861,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-that-s-fair-child-should-hear-it-from-you-and-i-ll-be-nearby",
+      "key": "scene-talk.reply-agree.homecoming-fair-enough-it-should-come-from-you-and-i-ll-stay-close-by",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "That's fair. {child} should hear it from you, and I'll be nearby.",
+      "text": "Fair enough. It should come from you, and I'll stay close by.",
       "uses": [
         {
           "subject": "scene",
@@ -101914,10 +101914,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-that-s-fair-i-d-want-the-same-in-your-place-with-child-watching",
+      "key": "scene-talk.reply-agree.homecoming-understood-in-your-position-i-d-want-the-same-thing-and-i-mean-that",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "That's fair. I'd want the same in your place, with {child} watching.",
+      "text": "Understood. In your position I'd want the same thing, and I mean that.",
       "uses": [
         {
           "subject": "scene",
@@ -101967,10 +101967,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-i-ll-be-here-for-child-you-have-my-word-on-that",
+      "key": "scene-talk.reply-agree.homecoming-count-on-me-i-ll-be-here-and-you-have-my-word-on-that",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'll be here for {child}. You have my word on that.",
+      "text": "Count on me. I'll be here, and you have my word on that.",
       "uses": [
         {
           "subject": "scene",
@@ -102068,10 +102068,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-you-won-t-have-to-earn-it-twice-this-room-in-place-is-yours",
+      "key": "scene-talk.reply-agree.homecoming-this-room-is-yours-and-you-won-t-have-to-earn-it-twice",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "You won't have to earn it twice. This room in {place} is yours.",
+      "text": "This room is yours, and you won't have to earn it twice.",
       "uses": [
         {
           "subject": "scene",
@@ -102098,10 +102098,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-bargain.homecoming-let-s-tell-child-together-but-you-start-and-i-ll-stay-in-the-room",
+      "key": "scene-talk.reply-bargain.homecoming-together-works-as-long-as-you-start-and-i-stay-in-the-room",
       "move": "reply-bargain",
       "kind": "spoken",
-      "text": "Let's tell {child} together, but you start and I'll stay in the room.",
+      "text": "Together works, as long as you start and I stay in the room.",
       "uses": [
         {
           "subject": "scene",
@@ -102162,10 +102162,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-bargain.homecoming-give-me-a-week-to-settle-in-at-place-and-then-we-ll-set-the-rules-together",
+      "key": "scene-talk.reply-bargain.homecoming-one-week-to-settle-in-then-we-sit-down-and-set-the-rules-together",
       "move": "reply-bargain",
       "kind": "spoken",
-      "text": "Give me a week to settle in at {place}, and then we'll set the rules together.",
+      "text": "One week to settle in, then we sit down and set the rules together.",
       "uses": [
         {
           "subject": "scene",
@@ -102212,10 +102212,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.homecoming-what-would-you-want-me-to-say-if-child-asks-me-first",
+      "key": "scene-talk.reply-ask.homecoming-if-the-question-reaches-me-first-what-should-i-say",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What would you want me to say if {child} asks me first?",
+      "text": "If the question reaches me first, what should I say?",
       "uses": [
         {
           "subject": "scene",
@@ -102366,10 +102366,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.homecoming-i-can-t-promise-that-yet-i-d-like-to-see-how-child-takes-it-first",
+      "key": "scene-talk.reply-decline.homecoming-promising-now-is-too-soon-i-d-like-to-see-how-this-goes-first",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I can't promise that yet. I'd like to see how {child} takes it first.",
+      "text": "Promising now is too soon. I'd like to see how this goes first.",
       "uses": [
         {
           "subject": "scene",
@@ -102430,31 +102430,11 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.homecoming-i-can-t-agree-to-that-yet-ask-me-again-once-place-is-quiet-and-we-ve-both-slept",
+      "key": "scene-talk.reply-decline.homecoming-not-yet-ask-me-again-once-things-are-quiet-and-we-ve-both-slept-on-it",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I can't agree to that yet. Ask me again once {place} is quiet and we've both slept on it.",
+      "text": "Not yet. Ask me again once things are quiet and we've both slept on it.",
       "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-before-i-come-in-i-want-to-be-the-one-who-tells-child-not-you-and-not-anyone-els",
-          "beat": "condition"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-before-we-go-any-further-i-d-like-to-be-the-one-who-tells-child-can-you-give-me",
-          "beat": "condition"
-        },
         {
           "subject": "scene",
           "step": "reply",
@@ -102510,10 +102490,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.homecoming-i-can-t-give-you-a-date-for-that-yet-ask-me-when-place-is-quiet-and-i-ve-seen-yo",
+      "key": "scene-talk.reply-decline.homecoming-i-can-t-promise-you-that-time-yet-ask-me-when-things-are-quiet-and-i-ve-seen-you",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I can't give you a date for that yet. Ask me when {place} is quiet and I've seen you settle.",
+      "text": "I can't promise you that time yet. Ask me when things are quiet and I've seen you settle.",
       "uses": [
         {
           "subject": "scene",
@@ -102540,10 +102520,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-thank-you-place-feels-a-little-smaller-already-with-that-said",
+      "key": "scene-talk.follow-thank.homecoming-thanks-for-that-it-already-feels-a-little-smaller-now-that-it-s-said",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. {place} feels a little smaller already, with that said.",
+      "text": "Thanks for that. It already feels a little smaller, now that it's said.",
       "uses": [
         {
           "subject": "scene",
@@ -102570,10 +102550,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-thank-you-child-will-hear-it-right-from-both-of-us",
+      "key": "scene-talk.follow-thank.homecoming-i-appreciate-that-it-will-land-right-coming-from-both-of-us",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. {child} will hear it right, from both of us.",
+      "text": "I appreciate that. It will land right, coming from both of us.",
       "uses": [
         {
           "subject": "scene",
@@ -102601,10 +102581,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.homecoming-together-then-i-ll-start-child-will-see-you-in-the-room-and-you-won-t-leave-it",
+      "key": "scene-talk.follow-accept.homecoming-together-it-is-i-ll-start-and-you-ll-be-in-the-room-the-whole-time",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Together, then. I'll start, {child} will see you in the room, and you won't leave it.",
+      "text": "Together it is. I'll start, and you'll be in the room the whole time.",
       "uses": [
         {
           "subject": "scene",
@@ -102613,7 +102593,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-bargain.homecoming-let-s-tell-child-together-but-you-start-and-i-ll-stay-in-the-room",
+          "after": "scene-talk.reply-bargain.homecoming-together-works-as-long-as-you-start-and-i-stay-in-the-room",
           "beat": "condition",
           "requiresFacts": ["child"]
         }
@@ -102644,7 +102624,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-bargain.homecoming-give-me-a-week-to-settle-in-at-place-and-then-we-ll-set-the-rules-together",
+          "after": "scene-talk.reply-bargain.homecoming-one-week-to-settle-in-then-we-sit-down-and-set-the-rules-together",
           "beat": "condition"
         }
       ],
@@ -102662,10 +102642,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.homecoming-say-i-m-home-and-i-m-not-going-anywhere-say-it-plainly-and-let-child-ask-the-res",
+      "key": "scene-talk.follow-answer.homecoming-say-i-m-home-and-not-going-anywhere-say-it-plainly-and-let-the-questions-come",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Say I'm home and I'm not going anywhere. Say it plainly and let {child} ask the rest.",
+      "text": "Say I'm home and not going anywhere. Say it plainly and let the questions come.",
       "uses": [
         {
           "subject": "scene",
@@ -102674,7 +102654,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-ask.homecoming-what-would-you-want-me-to-say-if-child-asks-me-first",
+          "after": "scene-talk.reply-ask.homecoming-if-the-question-reaches-me-first-what-should-i-say",
           "beat": "condition",
           "requiresFacts": ["child"]
         }
@@ -102783,10 +102763,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.homecoming-then-we-wait-and-i-won-t-push-tell-me-when-place-feels-like-home-to-you",
+      "key": "scene-talk.follow-accept.homecoming-then-we-wait-and-i-won-t-push-tell-me-when-this-starts-to-feel-like-home",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Then we wait, and I won't push. Tell me when {place} feels like home to you.",
+      "text": "Then we wait, and I won't push. Tell me when this starts to feel like home.",
       "uses": [
         {
           "subject": "scene",
@@ -102813,10 +102793,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.homecoming-i-understand-but-child-will-ask-me-before-you-answer-me-what-do-i-say",
+      "key": "scene-talk.follow-press.homecoming-i-hear-you-but-the-question-will-reach-me-before-your-answer-does-what-do-i-say",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "I understand. But {child} will ask me before you answer me. What do I say?",
+      "text": "I hear you. But the question will reach me before your answer does. What do I say?",
       "uses": [
         {
           "subject": "scene",
@@ -103061,10 +103041,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-comfort.homecoming-child-has-been-asking-about-you-that-means-something",
+      "key": "scene-talk.reply-comfort.homecoming-there-have-been-questions-about-you-and-that-means-something",
       "move": "reply-comfort",
       "kind": "spoken",
-      "text": "{child} has been asking about you. That means something.",
+      "text": "There have been questions about you, and that means something.",
       "uses": [
         {
           "subject": "scene",
@@ -103125,10 +103105,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-comfort.homecoming-people-in-place-will-talk-for-a-week-and-then-they-ll-move-on",
+      "key": "scene-talk.reply-comfort.homecoming-people-will-talk-for-a-week-and-then-they-ll-move-on",
       "move": "reply-comfort",
       "kind": "spoken",
-      "text": "People in {place} will talk for a week and then they'll move on.",
+      "text": "People will talk for a week and then they'll move on.",
       "uses": [
         {
           "subject": "scene",
@@ -103226,10 +103206,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.homecoming-i-ll-stand-next-to-you-the-first-time-child-sees-you",
+      "key": "scene-talk.reply-promise.homecoming-i-ll-stand-next-to-you-for-that-first-look-you-won-t-face-it-alone",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "I'll stand next to you the first time {child} sees you.",
+      "text": "I'll stand next to you for that first look. You won't face it alone.",
       "uses": [
         {
           "subject": "scene",
@@ -103290,10 +103270,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.homecoming-i-ll-go-with-you-the-first-time-you-walk-through-place",
+      "key": "scene-talk.reply-promise.homecoming-first-time-out-i-ll-go-with-you-you-won-t-have-to-do-it-alone",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "I'll go with you the first time you walk through {place}.",
+      "text": "First time out, I'll go with you. You won't have to do it alone.",
       "uses": [
         {
           "subject": "scene",
@@ -103370,10 +103350,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.homecoming-i-was-afraid-too-the-whole-way-across-place-i-m-still-glad-you-came",
+      "key": "scene-talk.reply-tell.homecoming-i-was-afraid-too-the-whole-way-over-i-m-still-glad-you-came",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I was afraid too, the whole way across {place}. I'm still glad you came.",
+      "text": "I was afraid too, the whole way over. I'm still glad you came.",
       "uses": [
         {
           "subject": "scene",
@@ -103480,10 +103460,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-disagree.homecoming-that-s-the-fear-talking-give-place-a-week-before-you-decide-anything",
+      "key": "scene-talk.reply-disagree.homecoming-that-s-the-fear-talking-give-it-a-week-before-you-decide-anything",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "That's the fear talking. Give {place} a week before you decide anything.",
+      "text": "That's the fear talking. Give it a week before you decide anything.",
       "uses": [
         {
           "subject": "scene",
@@ -103530,10 +103510,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-disagree.homecoming-you-don-t-know-that-yet-let-child-show-you-first",
+      "key": "scene-talk.reply-disagree.homecoming-you-don-t-know-that-yet-let-them-show-you-first",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "You don't know that yet. Let {child} show you first.",
+      "text": "You don't know that yet. Let them show you first.",
       "uses": [
         {
           "subject": "scene",
@@ -103624,10 +103604,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-that-will-help-more-than-you-know-with-all-of-place-looking-thank-you",
+      "key": "scene-talk.follow-thank.homecoming-that-will-help-more-than-you-know-thank-you",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "That will help more than you know, with all of {place} looking. Thank you.",
+      "text": "That will help more than you know. Thank you.",
       "uses": [
         {
           "subject": "scene",
@@ -103654,10 +103634,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.homecoming-do-you-mean-it-because-i-ll-hold-on-to-that-all-the-way-through-place",
+      "key": "scene-talk.follow-press.homecoming-do-you-mean-it-because-i-ll-hold-on-to-that-the-whole-way-through",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Do you mean it? Because I'll hold on to that all the way through {place}.",
+      "text": "Do you mean it? Because I'll hold on to that the whole way through.",
       "uses": [
         {
           "subject": "scene",
@@ -103684,10 +103664,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.homecoming-then-we-re-both-scared-and-we-re-both-here-that-s-a-start-and-place-can-wait",
+      "key": "scene-talk.follow-comfort.homecoming-both-scared-both-here-that-s-a-start-and-the-rest-can-wait",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then we're both scared, and we're both here. That's a start, and {place} can wait.",
+      "text": "Both scared, both here. That's a start, and the rest can wait.",
       "uses": [
         {
           "subject": "scene",
@@ -103714,10 +103694,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-ask.homecoming-what-were-you-most-afraid-of-on-the-way-back-to-place",
+      "key": "scene-talk.follow-ask.homecoming-what-frightened-you-most-on-the-way-back",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "What were you most afraid of, on the way back to {place}?",
+      "text": "What frightened you most on the way back?",
       "uses": [
         {
           "subject": "scene",
@@ -103775,10 +103755,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-confront.homecoming-maybe-but-i-can-t-just-decide-not-to-worry-about-place",
+      "key": "scene-talk.follow-confront.homecoming-maybe-so-but-i-can-t-just-decide-not-to-worry-about-it",
       "move": "follow-confront",
       "kind": "spoken",
-      "text": "Maybe. But I can't just decide not to worry about {place}.",
+      "text": "Maybe so. But I can't just decide not to worry about it.",
       "uses": [
         {
           "subject": "scene",
@@ -103960,10 +103940,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-a-little-at-a-time-is-right-child-can-ask-for-more",
+      "key": "scene-talk.reply-agree.homecoming-slowly-is-right-they-can-ask-for-more",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "A little at a time is right. {child} can ask for more.",
+      "text": "Slowly is right. They can ask for more.",
       "uses": [
         {
           "subject": "scene",
@@ -104002,10 +103982,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-a-quiet-week-sounds-right-just-us-and-child-and-the-rest-can-wait",
+      "key": "scene-talk.reply-agree.homecoming-quiet-sounds-right-just-us-for-a-week-and-the-rest-can-wait",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "A quiet week sounds right. Just us and {child}, and the rest can wait.",
+      "text": "Quiet sounds right. Just us for a week, and the rest can wait.",
       "uses": [
         {
           "subject": "scene",
@@ -104033,10 +104013,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-work-first-then-tell-me-what-you-need-and-i-ll-make-a-call-around-place",
+      "key": "scene-talk.reply-agree.homecoming-work-first-then-tell-me-what-you-need-and-i-ll-make-some-calls",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Work first, then. Tell me what you need and I'll make a call around {place}.",
+      "text": "Work first, then. Tell me what you need and I'll make some calls.",
       "uses": [
         {
           "subject": "scene",
@@ -104063,10 +104043,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-sleep-on-it-we-ll-work-out-breakfast-in-place-tomorrow",
+      "key": "scene-talk.reply-agree.homecoming-sleep-on-it-we-ll-work-out-breakfast-tomorrow",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Sleep on it. We'll work out breakfast in {place} tomorrow.",
+      "text": "Sleep on it. We'll work out breakfast tomorrow.",
       "uses": [
         {
           "subject": "scene",
@@ -104093,10 +104073,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.homecoming-what-would-you-want-child-to-hear-first",
+      "key": "scene-talk.reply-ask.homecoming-which-part-would-you-like-them-to-hear-first",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What would you want {child} to hear first?",
+      "text": "Which part would you like them to hear first?",
       "uses": [
         {
           "subject": "scene",
@@ -104176,10 +104156,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.homecoming-i-d-rather-tell-child-all-of-it-now-a-secret-is-worse",
+      "key": "scene-talk.reply-decline.homecoming-i-d-sooner-tell-all-of-it-now-a-secret-is-worse",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather tell {child} all of it now. A secret is worse.",
+      "text": "I'd sooner tell all of it now. A secret is worse.",
       "uses": [
         {
           "subject": "scene",
@@ -104218,10 +104198,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.homecoming-i-d-rather-not-hide-away-in-place-for-a-week-quiet-starts-to-feel-like-a-secret",
+      "key": "scene-talk.reply-decline.homecoming-a-week-of-hiding-doesn-t-suit-me-quiet-starts-to-feel-like-a-secret",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather not hide away in {place} for a week. Quiet starts to feel like a secret.",
+      "text": "A week of hiding doesn't suit me. Quiet starts to feel like a secret.",
       "uses": [
         {
           "subject": "scene",
@@ -104248,10 +104228,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.homecoming-unpack-first-it-ll-feel-less-like-a-visit-to-place",
+      "key": "scene-talk.reply-decline.homecoming-unpack-first-it-ll-feel-less-like-a-visit",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "Unpack first. It'll feel less like a visit to {place}.",
+      "text": "Unpack first. It'll feel less like a visit.",
       "uses": [
         {
           "subject": "scene",
@@ -104278,10 +104258,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.homecoming-i-d-rather-decide-now-sleeping-on-it-only-makes-breakfast-in-place-harder",
+      "key": "scene-talk.reply-decline.homecoming-deciding-now-is-better-sleeping-on-it-only-makes-breakfast-harder",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather decide now. Sleeping on it only makes breakfast in {place} harder.",
+      "text": "Deciding now is better. Sleeping on it only makes breakfast harder.",
       "uses": [
         {
           "subject": "scene",
@@ -104308,10 +104288,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-that-s-a-relief-thank-you-i-think-that-s-the-right-pace-for-child",
+      "key": "scene-talk.follow-thank.homecoming-what-a-relief-i-think-that-s-the-right-pace",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "That's a relief, thank you. I think that's the right pace for {child}.",
+      "text": "What a relief. I think that's the right pace.",
       "uses": [
         {
           "subject": "scene",
@@ -104339,10 +104319,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-alright-good-thank-you-one-thing-at-a-time-in-place-is-what-i-need",
+      "key": "scene-talk.follow-thank.homecoming-good-that-helps-one-thing-at-a-time-is-what-i-need",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Alright, good. Thank you. One thing at a time in {place} is what I need.",
+      "text": "Good, that helps. One thing at a time is what I need.",
       "uses": [
         {
           "subject": "scene",
@@ -104381,7 +104361,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-ask.homecoming-what-would-you-want-child-to-hear-first",
+          "after": "scene-talk.reply-ask.homecoming-which-part-would-you-like-them-to-hear-first",
           "beat": "suggest",
           "requiresFacts": ["away"]
         }
@@ -104400,10 +104380,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.homecoming-that-i-m-home-that-i-m-sorry-for-the-time-i-lost-with-child-and-that-i-m-staying",
+      "key": "scene-talk.follow-answer.homecoming-that-i-m-home-that-i-m-sorry-for-the-time-i-lost-and-that-i-m-staying",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "That I'm home, that I'm sorry for the time I lost with {child}, and that I'm staying.",
+      "text": "That I'm home, that I'm sorry for the time I lost, and that I'm staying.",
       "uses": [
         {
           "subject": "scene",
@@ -104412,7 +104392,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-ask.homecoming-what-would-you-want-child-to-hear-first",
+          "after": "scene-talk.reply-ask.homecoming-which-part-would-you-like-them-to-hear-first",
           "beat": "suggest",
           "requiresFacts": ["child"]
         }
@@ -104431,10 +104411,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.homecoming-anywhere-that-will-take-a-name-from-place-and-a-straight-answer",
+      "key": "scene-talk.follow-answer.homecoming-anywhere-that-will-take-a-local-name-and-a-straight-answer",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Anywhere that will take a name from {place} and a straight answer.",
+      "text": "Anywhere that will take a local name and a straight answer.",
       "uses": [
         {
           "subject": "scene",
@@ -104461,10 +104441,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.homecoming-alright-it-s-your-house-and-child-is-yours-to-tell-i-ll-go-with-that",
+      "key": "scene-talk.follow-accept.homecoming-alright-it-s-your-house-and-the-telling-is-yours-i-ll-go-with-that",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. It's your house and {child} is yours to tell. I'll go with that.",
+      "text": "Alright. It's your house and the telling is yours. I'll go with that.",
       "uses": [
         {
           "subject": "scene",
@@ -104473,7 +104453,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-decline.homecoming-i-d-rather-tell-child-all-of-it-now-a-secret-is-worse",
+          "after": "scene-talk.reply-decline.homecoming-i-d-sooner-tell-all-of-it-now-a-secret-is-worse",
           "beat": "suggest",
           "requiresFacts": ["child"]
         }
@@ -104492,10 +104472,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.homecoming-really-child-might-not-be-ready-for-all-of-it",
+      "key": "scene-talk.follow-press.homecoming-really-they-might-not-be-ready-for-all-of-it",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Really? {child} might not be ready for all of it.",
+      "text": "Really? They might not be ready for all of it.",
       "uses": [
         {
           "subject": "scene",
@@ -104504,7 +104484,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-decline.homecoming-i-d-rather-tell-child-all-of-it-now-a-secret-is-worse",
+          "after": "scene-talk.reply-decline.homecoming-i-d-sooner-tell-all-of-it-now-a-secret-is-worse",
           "beat": "suggest",
           "requiresFacts": ["child"]
         }
@@ -104523,10 +104503,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.homecoming-alright-we-won-t-hide-then-we-ll-let-place-see-us-together-and-child-too",
+      "key": "scene-talk.follow-accept.homecoming-alright-no-hiding-we-ll-let-everyone-see-us-together",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. We won't hide, then. We'll let {place} see us together, and {child} too.",
+      "text": "Alright, no hiding. We'll let everyone see us together.",
       "uses": [
         {
           "subject": "scene",
@@ -104535,7 +104515,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-decline.homecoming-i-d-rather-not-hide-away-in-place-for-a-week-quiet-starts-to-feel-like-a-secret",
+          "after": "scene-talk.reply-decline.homecoming-a-week-of-hiding-doesn-t-suit-me-quiet-starts-to-feel-like-a-secret",
           "beat": "suggest",
           "requiresFacts": ["child"]
         }
@@ -104554,10 +104534,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.homecoming-are-you-sure-about-that-a-quiet-week-might-be-kinder-to-child-than-place-watchin",
+      "key": "scene-talk.follow-press.homecoming-are-you-sure-a-quiet-week-might-be-kinder-than-everyone-watching",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Are you sure about that? A quiet week might be kinder to {child} than {place} watching.",
+      "text": "Are you sure? A quiet week might be kinder than everyone watching.",
       "uses": [
         {
           "subject": "scene",
@@ -104566,7 +104546,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-decline.homecoming-i-d-rather-not-hide-away-in-place-for-a-week-quiet-starts-to-feel-like-a-secret",
+          "after": "scene-talk.reply-decline.homecoming-a-week-of-hiding-doesn-t-suit-me-quiet-starts-to-feel-like-a-secret",
           "beat": "suggest",
           "requiresFacts": ["child"]
         }
@@ -104585,10 +104565,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.homecoming-alright-i-ll-unpack-and-i-won-t-bring-child-up-again-today",
+      "key": "scene-talk.follow-accept.homecoming-alright-then-i-ll-unpack-and-i-won-t-bring-it-up-again-today",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. I'll unpack, and I won't bring {child} up again today.",
+      "text": "Alright then. I'll unpack, and I won't bring it up again today.",
       "uses": [
         {
           "subject": "scene",
@@ -104597,7 +104577,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-decline.homecoming-unpack-first-it-ll-feel-less-like-a-visit-to-place",
+          "after": "scene-talk.reply-decline.homecoming-unpack-first-it-ll-feel-less-like-a-visit",
           "beat": "suggest",
           "requiresFacts": ["child"]
         }
@@ -104628,7 +104608,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-decline.homecoming-unpack-first-it-ll-feel-less-like-a-visit-to-place",
+          "after": "scene-talk.reply-decline.homecoming-unpack-first-it-ll-feel-less-like-a-visit",
           "beat": "suggest"
         }
       ],
@@ -104646,10 +104626,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.homecoming-alright-now-then-let-s-decide-at-the-table-in-place-and-not-drag-it-out",
+      "key": "scene-talk.follow-accept.homecoming-alright-let-s-decide-at-the-table-and-not-drag-it-out",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright, now, then. Let's decide at the table in {place} and not drag it out.",
+      "text": "Alright, let's decide at the table and not drag it out.",
       "uses": [
         {
           "subject": "scene",
@@ -104658,7 +104638,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-decline.homecoming-i-d-rather-decide-now-sleeping-on-it-only-makes-breakfast-in-place-harder",
+          "after": "scene-talk.reply-decline.homecoming-deciding-now-is-better-sleeping-on-it-only-makes-breakfast-harder",
           "beat": "suggest"
         }
       ],
@@ -104914,10 +104894,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.homecoming-which-night-was-the-worst-before-you-got-back-to-place",
+      "key": "scene-talk.reply-ask.homecoming-which-night-was-worst-in-the-stretch-before-you-got-back",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Which night was the worst, before you got back to {place}?",
+      "text": "Which night was worst, in the stretch before you got back?",
       "uses": [
         {
           "subject": "scene",
@@ -104964,10 +104944,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-ask.homecoming-what-did-you-do-with-the-nights-before-you-got-back-to-place",
+      "key": "scene-talk.reply-ask.homecoming-how-did-you-spend-the-nights-before-you-got-back",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What did you do with the nights, before you got back to {place}?",
+      "text": "How did you spend the nights, before you got back?",
       "uses": [
         {
           "subject": "scene",
@@ -105104,10 +105084,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.homecoming-i-d-have-kept-the-radio-off-too-it-s-a-long-drive-into-place-with-that-on-your-m",
+      "key": "scene-talk.reply-tell.homecoming-i-d-have-kept-the-radio-off-too-it-s-a-long-drive-with-that-on-your-mind",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I'd have kept the radio off too. It's a long drive into {place} with that on your mind.",
+      "text": "I'd have kept the radio off too. It's a long drive with that on your mind.",
       "uses": [
         {
           "subject": "scene",
@@ -105164,10 +105144,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.homecoming-thank-you-for-telling-me-about-those-away-i-didn-t-know-that",
+      "key": "scene-talk.reply-thank.homecoming-news-to-me-those-nights-i-m-glad-you-told-me",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me about those {away}. I didn't know that.",
+      "text": "News to me, those nights. I'm glad you told me.",
       "uses": [
         {
           "subject": "scene",
@@ -105206,10 +105186,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-thank.homecoming-thank-you-for-telling-me-i-didn-t-know-that-even",
+      "key": "scene-talk.reply-thank.homecoming-hearing-that-means-a-lot-i-didn-t-know-it-even",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for telling me. I didn't know that, even.",
+      "text": "Hearing that means a lot. I didn't know it, even.",
       "uses": [
         {
           "subject": "scene",
@@ -105318,10 +105298,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.homecoming-the-first-one-and-then-the-long-middle-the-middle-was-the-worst-with-place-so-fa",
+      "key": "scene-talk.follow-answer.homecoming-the-first-one-and-then-the-long-middle-the-middle-was-the-worst-with-everything",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "The first one, and then the long middle. The middle was the worst, with {place} so far away.",
+      "text": "The first one, and then the long middle. The middle was the worst, with everything so far away.",
       "uses": [
         {
           "subject": "scene",
@@ -105330,7 +105310,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-ask.homecoming-which-night-was-the-worst-before-you-got-back-to-place",
+          "after": "scene-talk.reply-ask.homecoming-which-night-was-worst-in-the-stretch-before-you-got-back",
           "beat": "story"
         }
       ],
@@ -105360,7 +105340,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-ask.homecoming-what-did-you-do-with-the-nights-before-you-got-back-to-place",
+          "after": "scene-talk.reply-ask.homecoming-how-did-you-spend-the-nights-before-you-got-back",
           "beat": "story"
         }
       ],
@@ -105378,10 +105358,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-ask.homecoming-did-you-you-never-said-that-to-me-before-not-once-before-place",
+      "key": "scene-talk.follow-ask.homecoming-did-you-you-never-said-that-to-me-before-not-once",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "Did you? You never said that to me before, not once before {place}.",
+      "text": "Did you? You never said that to me before, not once.",
       "uses": [
         {
           "subject": "scene",
@@ -105438,10 +105418,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-promise.homecoming-i-ll-tell-you-more-about-it-when-you-want-it-a-little-at-a-time",
+      "key": "scene-talk.follow-promise.homecoming-more-about-it-when-you-want-it-a-little-at-a-time-that-s-a-promise",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "I'll tell you more about it when you want it, a little at a time.",
+      "text": "More about it when you want it, a little at a time. That's a promise.",
       "uses": [
         {
           "subject": "scene",
@@ -105480,7 +105460,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.follow-ask.homecoming-what-were-you-most-afraid-of-on-the-way-back-to-place",
+          "after": "scene-talk.follow-ask.homecoming-what-frightened-you-most-on-the-way-back",
           "beat": "worry"
         }
       ],
@@ -105507,7 +105487,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.follow-ask.homecoming-did-you-you-never-said-that-to-me-before-not-once-before-place",
+          "after": "scene-talk.follow-ask.homecoming-did-you-you-never-said-that-to-me-before-not-once",
           "beat": "story"
         }
       ],
@@ -105534,7 +105514,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.follow-promise.homecoming-i-ll-tell-you-more-about-it-when-you-want-it-a-little-at-a-time",
+          "after": "scene-talk.follow-promise.homecoming-more-about-it-when-you-want-it-a-little-at-a-time-that-s-a-promise",
           "beat": "story"
         }
       ],
@@ -105549,10 +105529,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-that-works-for-me-we-ll-go-that-way-a-day-at-a-time",
+      "key": "scene-talk.reply-agree.homecoming-i-m-glad-you-re-staying-we-ll-take-it-a-day-at-a-time",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "That works for me. We'll go that way, a day at a time.",
+      "text": "I'm glad you're staying. We'll take it a day at a time.",
       "uses": [
         {
           "subject": "scene",
@@ -105571,7 +105551,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.follow-answer.homecoming-that-i-m-home-that-i-m-sorry-for-the-time-i-lost-with-child-and-that-i-m-staying",
+          "after": "scene-talk.follow-answer.homecoming-that-i-m-home-that-i-m-sorry-for-the-time-i-lost-and-that-i-m-staying",
           "beat": "suggest"
         }
       ],
@@ -105586,10 +105566,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-that-s-somewhere-to-start-we-ll-ask-around-place-together",
+      "key": "scene-talk.reply-agree.homecoming-that-s-somewhere-to-start-we-ll-ask-around-together",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "That's somewhere to start. We'll ask around {place} together.",
+      "text": "That's somewhere to start. We'll ask around together.",
       "uses": [
         {
           "subject": "scene",
@@ -105598,7 +105578,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.follow-answer.homecoming-anywhere-that-will-take-a-name-from-place-and-a-straight-answer",
+          "after": "scene-talk.follow-answer.homecoming-anywhere-that-will-take-a-local-name-and-a-straight-answer",
           "beat": "suggest"
         }
       ],
@@ -105650,10 +105630,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back",
+      "key": "scene-talk.reply-agree.homecoming-i-asked-and-you-answered-i-m-glad-you-re-back",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thank you for telling me that. I'm glad I asked, and glad you're back.",
+      "text": "I asked, and you answered. I'm glad you're back.",
       "uses": [
         {
           "subject": "scene",
@@ -105672,7 +105652,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.follow-answer.homecoming-the-first-one-and-then-the-long-middle-the-middle-was-the-worst-with-place-so-fa",
+          "after": "scene-talk.follow-answer.homecoming-the-first-one-and-then-the-long-middle-the-middle-was-the-worst-with-everything",
           "beat": "story"
         }
       ],
@@ -105687,10 +105667,10 @@
       "elements": ["a-text-asking-if-you-want-to-talk"]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-alright-i-m-glad-we-got-that-far-with-child-asleep-down-the-hall",
+      "key": "scene-talk.follow-thank.homecoming-alright-i-m-glad-we-got-that-far",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Alright. I'm glad we got that far, with {child} asleep down the hall.",
+      "text": "Alright, I'm glad we got that far.",
       "uses": [
         {
           "subject": "scene",
@@ -105699,7 +105679,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-agree.homecoming-that-works-for-me-we-ll-go-that-way-a-day-at-a-time",
+          "after": "scene-talk.reply-agree.homecoming-i-m-glad-you-re-staying-we-ll-take-it-a-day-at-a-time",
           "beat": "suggest",
           "requiresFacts": ["child"]
         },
@@ -105710,7 +105690,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-agree.homecoming-that-works-for-me-we-ll-go-that-way-a-day-at-a-time",
+          "after": "scene-talk.reply-agree.homecoming-i-m-glad-you-re-staying-we-ll-take-it-a-day-at-a-time",
           "beat": "suggest",
           "requiresFacts": ["child"]
         },
@@ -105721,7 +105701,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-agree.homecoming-that-s-somewhere-to-start-we-ll-ask-around-place-together",
+          "after": "scene-talk.reply-agree.homecoming-that-s-somewhere-to-start-we-ll-ask-around-together",
           "beat": "suggest",
           "requiresFacts": ["child"]
         },
@@ -105754,7 +105734,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back",
+          "after": "scene-talk.reply-agree.homecoming-i-asked-and-you-answered-i-m-glad-you-re-back",
           "beat": "story",
           "requiresFacts": ["child"]
         },
@@ -105765,7 +105745,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-agree.homecoming-thank-you-for-telling-me-that-i-m-glad-i-asked-and-glad-you-re-back",
+          "after": "scene-talk.reply-agree.homecoming-i-asked-and-you-answered-i-m-glad-you-re-back",
           "beat": "story",
           "requiresFacts": ["child"]
         }
@@ -106066,10 +106046,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-then-ask-i-m-listening-this-time-for-child-s-sake",
+      "key": "scene-talk.reply-agree.homecoming-then-ask-i-m-listening-this-time-for-their-sake",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Then ask. I'm listening this time, for {child}'s sake.",
+      "text": "Then ask. I'm listening this time, for their sake.",
       "uses": [
         {
           "subject": "scene",
@@ -106127,10 +106107,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-comfort.homecoming-child-never-stopped-i-watched-it-and-you-can-see-it-for-yourself",
+      "key": "scene-talk.reply-comfort.homecoming-they-never-stopped-i-watched-it-and-you-can-see-it-for-yourself",
       "move": "reply-comfort",
       "kind": "spoken",
-      "text": "{child} never stopped. I watched it, and you can see it for yourself.",
+      "text": "They never stopped. I watched it, and you can see it for yourself.",
       "uses": [
         {
           "subject": "scene",
@@ -106158,10 +106138,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.homecoming-i-ll-be-there-the-first-time-child-says-your-name-out-loud",
+      "key": "scene-talk.reply-promise.homecoming-i-ll-be-there-the-first-time-they-say-your-name-out-loud",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "I'll be there the first time {child} says your name out loud.",
+      "text": "I'll be there the first time they say your name out loud.",
       "uses": [
         {
           "subject": "scene",
@@ -106189,10 +106169,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-let-child-set-the-pace-i-should-have-said-yes-the-first-time",
+      "key": "scene-talk.reply-agree.homecoming-let-them-set-the-pace-i-should-have-said-yes-the-first-time",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Let {child} set the pace. I should have said yes the first time.",
+      "text": "Let them set the pace. I should have said yes the first time.",
       "uses": [
         {
           "subject": "scene",
@@ -106220,10 +106200,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.homecoming-i-still-don-t-think-letting-child-choose-is-fair-to-child",
+      "key": "scene-talk.reply-decline.homecoming-letting-them-choose-still-doesn-t-seem-fair-to-them",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I still don't think letting {child} choose is fair to {child}.",
+      "text": "Letting them choose still doesn't seem fair to them.",
       "uses": [
         {
           "subject": "scene",
@@ -106251,10 +106231,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-i-m-glad-i-did-a-day-at-a-time-then-for-child",
+      "key": "scene-talk.reply-agree.homecoming-glad-i-did-a-day-at-a-time-then",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I'm glad I did. A day at a time, then, for {child}.",
+      "text": "Glad I did. A day at a time, then.",
       "uses": [
         {
           "subject": "scene",
@@ -106342,10 +106322,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-thank-you-between-family-that-means-more-than-the-words-with-child-in-the-house",
+      "key": "scene-talk.follow-thank.homecoming-between-family-that-means-more-than-the-words-thank-you",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. Between family, that means more than the words, with {child} in the house.",
+      "text": "Between family, that means more than the words. Thank you.",
       "uses": [
         {
           "subject": "scene",
@@ -106373,10 +106353,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.homecoming-child-asked-me-last-week-if-i-was-ever-coming-home-i-couldn-t-say-no-to-that",
+      "key": "scene-talk.follow-answer.homecoming-they-asked-me-last-week-if-i-was-ever-coming-home-i-couldn-t-say-no-to-that",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "{child} asked me last week if I was ever coming home. I couldn't say no to that.",
+      "text": "They asked me last week if I was ever coming home. I couldn't say no to that.",
       "uses": [
         {
           "subject": "scene",
@@ -106404,10 +106384,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.homecoming-alright-i-ll-take-the-no-and-ask-another-way-for-child",
+      "key": "scene-talk.follow-accept.homecoming-alright-i-ll-take-the-no-and-ask-another-way",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. I'll take the no, and ask another way, for {child}.",
+      "text": "Alright. I'll take the no, and ask another way.",
       "uses": [
         {
           "subject": "scene",
@@ -106435,10 +106415,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-thank-you-i-needed-someone-who-saw-child-to-say-it",
+      "key": "scene-talk.follow-thank.homecoming-i-needed-someone-who-saw-them-to-say-it-thank-you",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. I needed someone who saw {child} to say it.",
+      "text": "I needed someone who saw them to say it. Thank you.",
       "uses": [
         {
           "subject": "scene",
@@ -106466,10 +106446,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-thank-you-i-ll-hold-you-to-that-for-child",
+      "key": "scene-talk.follow-thank.homecoming-i-m-grateful-i-ll-keep-you-to-that",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. I'll hold you to that, for {child}.",
+      "text": "I'm grateful. I'll keep you to that.",
       "uses": [
         {
           "subject": "scene",
@@ -106497,10 +106477,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-thank-you-child-will-feel-it-even-if-nobody-says-so",
+      "key": "scene-talk.follow-thank.homecoming-they-ll-feel-it-even-if-nobody-says-so-thank-you",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. {child} will feel it, even if nobody says so.",
+      "text": "They'll feel it, even if nobody says so. Thank you.",
       "uses": [
         {
           "subject": "scene",
@@ -106528,10 +106508,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.homecoming-alright-i-ll-go-your-way-and-watch-how-child-takes-it",
+      "key": "scene-talk.follow-accept.homecoming-alright-i-ll-go-your-way-and-watch-how-it-s-taken",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. I'll go your way, and watch how {child} takes it.",
+      "text": "Alright. I'll go your way, and watch how it's taken.",
       "uses": [
         {
           "subject": "scene",
