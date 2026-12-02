@@ -153,7 +153,7 @@ export function seatsOfOffices(
       const holder = (table(api, "terms").query("bySeatStatus", [
         seat.id,
         "serving",
-      ])[0] ?? null) as TermRow | null;
+      ])[0] ?? null) as unknown as TermRow | null;
       out.push({ office, seat, holder });
     }
   return out;
@@ -176,7 +176,7 @@ export function townSeats(api: CoreAPI): readonly {
       const holder = (table(api, "terms").query("bySeatStatus", [
         seat.id,
         "serving",
-      ])[0] ?? null) as TermRow | null;
+      ])[0] ?? null) as unknown as TermRow | null;
       out.push({ office, seat, holder });
     }
   return out;
