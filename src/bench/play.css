@@ -4539,6 +4539,16 @@ details.entry[open] {
   font: var(--t-ui) var(--ui);
   color: var(--cream);
 }
+/* People of interest: small, under the place's hours (owner, Dec 1: "it should be small"). */
+.strip-screen .travel-people .sechead {
+  font-size: var(--t-label);
+}
+.travel-people .secbody {
+  padding: 4px 14px 2px;
+}
+.strip-screen .travel-people .hispeople {
+  font: 400 var(--t-ui)/1.4 var(--ui);
+}
 #sheet-body .travel-go {
   white-space: normal;
   text-align: left;
