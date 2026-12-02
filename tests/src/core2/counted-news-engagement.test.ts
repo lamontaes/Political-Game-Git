@@ -1,61 +1,47 @@
 /**
- * A counted news group's engagement is the same number whether it is worked
- * out fresh for every member or kept by member: after the opening, and after
- * days that rebuild groups (a birth, a death, a birthday).
+ * A counted member's kept engagement is the number worked out fresh: read back
+ * after days that rebuild groups (a birth, a death, a birthday) and after a
+ * restore, for every counted member of a drawn place.
  */
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
-import { countedNewsGroups } from "../../../src/core2/counted-news-views";
-import { gameStartDate } from "../../../src/core2/game-start";
 import {
-  addDays,
-  ageOnDate,
-  makeIsoDate,
-} from "../../../src/core2/kernel/dates";
+  countedNewsGroups,
+  engagementOfMember,
+} from "../../../src/core2/counted-news-views";
+import { gameStartDate } from "../../../src/core2/game-start";
+import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { residentsRuntime } from "../../../src/core2/residents-reads";
 import { countedEngagement } from "../../../src/core2/modules/views";
+import { restoreWorld, snapshotWorld } from "../../../src/core2/snapshot";
 import { coreAPI } from "../../../src/core2/state";
+import type { CoreState } from "../../../src/core2/types";
 
 const replay = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 const place = drawPlace(replay, "counted-news-engagement");
-it(`a group's kept engagement equals the fresh read in ${place.name} (${replay})`, () => {
+it(`a member's kept engagement equals the fresh read in ${place.name} (${replay})`, () => {
   setBookkeeping(false);
   const core = buildBenchWorld(place.seed, gameStartDate(), {
     placeKey: place.key,
     twoLevel: true,
   }).core;
   const api = coreAPI(core);
-  const store = residentsRuntime(core)!.store;
-  const fresh = (groupId: string): number | undefined => {
-    const group = store.groups.find((g) => g.id === groupId)!;
-    let count = 0,
-      engagement = 0;
-    for (const hix of group.households) {
-      const h = store.households[hix]!;
-      const weight = store.weightOf(h);
-      for (const m of store.countedMembers(h)) {
-        const voter = store.factsOf(m);
-        if (ageOnDate(voter.birthDate, core.date) < api.parameter("votingAge"))
-          continue;
-        if (core.people.has(voter.id)) continue;
-        count += weight;
-        engagement += countedEngagement(api, voter) * weight;
-      }
-    }
-    return count > 0 ? engagement / count : undefined;
-  };
+  const store = () => residentsRuntime(core as CoreState)!.store;
   let compared = 0;
   const check = () => {
-    const groups = countedNewsGroups(api);
-    expect(groups.length).toBeGreaterThan(0);
-    for (const group of groups) {
-      const expected = fresh(group.id.replace(/^counted-news:/, ""));
-      if (expected === undefined) continue;
-      expect(group.engagement, `${core.date}: ${group.id}`).toBe(expected);
+    // The news desk reads every group, which keeps each counted member's value.
+    expect(countedNewsGroups(api).length).toBeGreaterThan(0);
+    const s = store();
+    for (let m = 0; m < s.memberCount; m++) {
+      const voter = s.factsOf(m);
+      expect(
+        engagementOfMember(api, s, m, voter),
+        `${core.date}: ${voter.id}`,
+      ).toBe(countedEngagement(api, voter));
       compared += 1;
     }
   };
@@ -65,5 +51,11 @@ it(`a group's kept engagement equals the fresh read in ${place.name} (${replay})
     advanceCore(core, addDays(makeIsoDate(opened), day));
     check();
   }
+  // A restore drops what was kept; every member reads back the same.
+  const saved = snapshotWorld(core);
+  advanceCore(core, addDays(makeIsoDate(opened), 70));
+  check();
+  restoreWorld(core, saved);
+  check();
   expect(compared).toBeGreaterThan(0);
 }, 600_000);

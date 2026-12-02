@@ -56,22 +56,35 @@ registerDerivedCache(groupsCache);
  * it back instead of working it out for every member again. A member that
  * has no value yet holds NaN.
  */
-const keptEngagement = new WeakMap<object, Float64Array>();
+const keptEngagement = new WeakMap<
+  CoreState,
+  { store: CountedStore; values: Float64Array }
+>();
 registerDerivedCache(keptEngagement);
-function engagementOfMember(
+export function engagementOfMember(
   api: CoreAPI,
   store: CountedStore,
   member: number,
   voter: Parameters<typeof countedEngagement>[1],
 ): number {
-  let kept = keptEngagement.get(store);
-  if (!kept || kept.length <= member) {
+  // A restore clears the cache, and a store made again (a load, a rebuild)
+  // starts it over: a kept value is only read back for the store it came from.
+  let entry = keptEngagement.get(api.state as CoreState);
+  if (!entry || entry.store !== store || entry.values.length <= member) {
     const grown = new Float64Array(
-      Math.max(store.memberCount, member + 1, (kept?.length ?? 0) * 2),
+      Math.max(
+        store.memberCount,
+        member + 1,
+        entry?.store === store ? entry.values.length * 2 : 0,
+      ),
     ).fill(Number.NaN);
-    if (kept) grown.set(kept);
-    keptEngagement.set(store, (kept = grown));
+    if (entry?.store === store) grown.set(entry.values);
+    keptEngagement.set(
+      api.state as CoreState,
+      (entry = { store, values: grown }),
+    );
   }
+  const kept = entry.values;
   const held = kept[member]!;
   if (!Number.isNaN(held)) return held;
   const value = countedEngagement(api, voter);
