@@ -5482,10 +5482,15 @@ const sheets = {
       // at which level; changes on one day are one row, so a date is said once.
       const changeParts = await Promise.all(
         [...changes.took, ...changes.ahead]
-          // A law that took effect at the value it already had changed nothing.
+          // A law that took effect at the value it already had changed nothing, and the law in
+          // force already says when it began under "In force".
           .filter(
             (c) =>
-              c.series === law.series && !(c.was != null && c.was === c.value),
+              c.series === law.series &&
+              !(c.was != null && c.was === c.value) &&
+              !law.levels.some(
+                (l) => l.level === c.level && l.row?.effectiveDate === c.date,
+              ),
           )
           .map(async (change) => {
             const paper = change.measure
