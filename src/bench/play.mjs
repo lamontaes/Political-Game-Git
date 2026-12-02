@@ -4613,7 +4613,8 @@ const sheets = {
           .map((item) => ({
             key: item.id,
             label: item.title,
-            aside: item.number,
+            // The number and the body that has the bill: two bodies number alike.
+            aside: [item.number, item.body].filter(Boolean).join(" · "),
           })),
       })),
       render: (entry, show) => void openBillPaper(entry.key, show, () => {}),
