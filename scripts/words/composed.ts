@@ -157,6 +157,8 @@ export interface RoadRecord {
   /** What the filing office's talk offered and said, when the player went to it. */
   counter?: Json;
   night?: Json;
+  /** Nights of returns for the player's race before its own (a primary). */
+  nights?: Json[];
 }
 
 /** A life played: its composed texts, and on the road its scenes and steps. */
@@ -609,8 +611,27 @@ export async function playLife(
             (filer) => filer.personId === me && !filer.announced,
           ),
       );
+    /**
+     * A night of returns for the player's race before its own (a primary):
+     * its result is played and the night marked watched, as the screen does,
+     * so the next night the route gives is the next one.
+     */
+    const watchEarlierNight = async () => {
+      const night = await ask(
+        "GET",
+        `/api/election-night?${new URLSearchParams({ id: me })}`,
+      ).catch(() => null);
+      if (!night || night.contestId === race.contestId) return;
+      reach("primary-night");
+      (out.nights ??= []).push(night);
+      if (night.resultMomentId) await playStory(String(night.resultMomentId));
+      await ask(
+        "POST",
+        `/api/election-night/watched?${new URLSearchParams({ id: me, contestId: String(night.contestId) })}`,
+      ).catch(() => null);
+    };
     /** Runs the calendar to a date, playing every stop and scene on the way. */
-    const runTo = async (target: string) => {
+    const runTo = async (target: string, nights = false) => {
       for (let jump = 0; jump < MOST_JUMPS && date() < target; jump += 1) {
         const body = await ask(
           "POST",
@@ -618,6 +639,7 @@ export async function playLife(
         ).catch(() => ask("POST", "/api/advance?mode=day"));
         if (body) await drive(body);
         await toasts();
+        if (nights) await watchEarlierNight();
       }
     };
     await runTo(String(race.filingOpens ?? date()));
@@ -692,7 +714,7 @@ export async function playLife(
     }
     out.wayIn = askedBy ?? "counter";
     if (await filed()) reach("filed");
-    await runTo(String(race.electionDate));
+    await runTo(String(race.electionDate), true);
     reach("election-day");
     for (let day = 0; day < NIGHT_DAYS; day += 1) {
       const night = await ask(
