@@ -81,7 +81,8 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - **The two-hour fallback** (CTO, Dec 2): when a batch's grader hasn't posted for two hours, the next session in the ring that didn't write it grades it instead.
 - **A grade is the pre-grade** (the `pre-grade` skill): read on the played packet at three drawn places, the sameness gate where it applies, the owner's plain-sense test first ("would a plain person know exactly what this means and say it out loud?"), then his Dec 2 rulings in OWNER-DECISIONS. A lean read is not a grade. Post "<session>: graded <writer> batch #N", with a verdict per line. A grade posted is finished for you.
 - **The advisor, a ton** (owner, Dec 2: "very important for the story sessions to use the advisor button a ton, especially for skills and interpretations of my grades"). Call it on every reading of his grades, every grade you give, every skill line and every batch you mark ready. Each grade and each skills PR carries "Advisor: <what it changed or confirmed>".
-- **Mark a batch ready only after its grade passes** and the gates are green. The CTO merges ready, graded batches at check-ins. Never edit or delete a bank line: a failed line is replaced by a new one, and the rules pull the old one.
+- **Mark a batch ready only after its grade passes** and the gates are green. The CTO merges ready, graded batches at check-ins.
+- **A failed line is changed in place or removed** (owner, Dec 2: "No, don't block. Remove. Change. This is how we get bloat."). No pull rule, verdict or check keeps a dead line around. When the fault is the engine's (a slot, a fact, a frame), fix the engine too (Nov 25).
 
 **Grades owed now:**
 
@@ -110,12 +111,12 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - Give `{issue}` and the full-name slots the said-again short forms #11316 gives the office and the place.
   - **Done when:** the rival-word and offer-help scenes at three drawn places say each issue in full once and each person by their tie after the first time; a test fails on main.
 
-- **SL8, first: his failed lines stop playing** (CTO, 3:53 p.m. ET). Every line the owner failed on Dec 2 gets a judged-fail verdict that pulls it, by key:
+- **SL8, first: his failed lines are gone** (owner, Dec 2, 3:55 p.m.: "No, don't block. Remove. Change."). Every line the owner failed on Dec 2 is changed in place or deleted from its bank, with the writer of that bank, and its replacement replaces it. No verdict, pull rule or check is added:
   - the A2v1 boxes (`docs/coordination/wave-dec1/notes/2026-12-02-scene-player-addresses.md`);
   - the this-or-that fails and the four line grades (OWNER-DECISIONS, Dec 2);
   - "this room tonight" outside a State of the Union.
-  - Add a check that fails the build when a line with his fail on record can play. Then cut a new export head on the same three worlds.
-  - **Done when:** the head plays 0 of his failed lines, and its post gives the count of lines that differ against f5cf77f6.
+  - Where the fault is the engine's, fix that too. Then cut a new export head on the same three worlds.
+  - **Done when:** his failed lines are gone from the banks, the head plays their replacements, and its post gives the count of lines that differ against f5cf77f6.
 
 ### Story Home
 
