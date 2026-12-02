@@ -12590,6 +12590,120 @@
       "author": "Story Speeches",
       "date": "2026-12-02",
       "elements": ["sotu-opens-by-greeting-or-saluting-the-speaker"]
+    },
+    {
+      "key": "outline-call.call.w5-inaugural-challenge-1",
+      "move": "call",
+      "kind": "spoken",
+      "text": "I challenge every one of you to pay it forward this year: spend your money on your own street, and help the neighbor who carries more than you do.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "call",
+          "tie": "record",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "elements": ["ask-of-listeners-comes-last"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "outline-call.call.w5-inaugural-challenge-2",
+      "move": "call",
+      "kind": "spoken",
+      "text": "Renew your vows to the duties of a citizen. Vote, serve on a jury, show up at the meeting, and teach your children that {nation} is built by showing up.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "call",
+          "tie": "record",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "elements": ["ask-of-listeners-comes-last"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "outline-call.call.w5-inaugural-challenge-3",
+      "move": "call",
+      "kind": "spoken",
+      "text": "Invest in your neighbors. Hire the person down the road, buy from the family that has served your town for years, and share what you have.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "call",
+          "tie": "record",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "elements": ["ask-of-listeners-comes-last"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "outline-call.call.w5-inaugural-challenge-4",
+      "move": "call",
+      "kind": "spoken",
+      "text": "Every generation of {nation} has been asked for something, and ours is being asked now. Give an hour, a skill, a vote, and pass the torch lit.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "call",
+          "tie": "record",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "elements": ["ask-of-listeners-comes-last"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "outline-call.call.w5-inaugural-challenge-5",
+      "move": "call",
+      "kind": "spoken",
+      "text": "When the lights go out on someone's street, be the one who knocks on the door. That is how {nation} has always rebuilt itself, one porch at a time.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "call",
+          "tie": "record",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "elements": ["ask-of-listeners-comes-last"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
+    },
+    {
+      "key": "outline-call.call.w5-inaugural-challenge-6",
+      "move": "call",
+      "kind": "spoken",
+      "text": "Take up the work of your own town. {nation} was never held together by Washington alone; it was held together by people who carried each other's burdens.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "call",
+          "tie": "record",
+          "requiresFacts": ["nation"],
+          "excludesFacts": []
+        }
+      ],
+      "elements": ["ask-of-listeners-comes-last"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02"
     }
   ]
 }
