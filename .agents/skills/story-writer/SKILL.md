@@ -21,6 +21,12 @@ The owner, Nov 24, 2026:
 
 - 3:30 p.m., on the first played page: "the writers do not seem capable of the middle part of talking, connecting the ideas through natural sentences and stuff like that."
 
+**The advisor, a ton** (owner, Dec 2: "very important for the story sessions to use the advisor button a ton, especially for skills and interpretations of my grades and all that. It's very important."):
+
+- Before you turn any grade of his into a rule, a note or a rewrite, call the advisor with his exact words and your reading. His words outrank your reading, and an example he gives is a concept, not a line to paste.
+- Call it before every skill line you add or change, every grade you give in the ring, every batch you mark ready and every "done".
+- Say so where it counts: each grade entry you file from his words, and each skills PR body, carries one line, "Advisor: <what it changed or confirmed>".
+
 **The middle part is the job.** A line that reads fine alone still fails if it doesn't follow from the one before it, and the next one doesn't follow from it.
 
 The format of a line, the bank files, the moves and facts of each lane and the exact checks are in the Story lead's `docs/story/writer-spec.md` on branch `story/first-evening`. This skill holds what stays true across lanes.

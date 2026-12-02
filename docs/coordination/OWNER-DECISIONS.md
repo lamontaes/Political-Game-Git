@@ -44,6 +44,7 @@ The CTO's only writer. When two rulings conflict, the most recent wins unless th
     - **A close that asks something of the people.** His concept: "I challenge the American people to pay it forward this year... Invest in your local businesses. Help your neighbors... renew your vows to your civic duties."
     - His own lines are concepts, not lines to paste: "Don't take this literally."
   - **His goals rule:** "I don't want to keep sending goal after goal after goal." Sessions get one goal that works a queue the CTO keeps filled, not a new goal for each item.
+- **The advisor, for Story** (about 1:35 p.m.): "very important for the story sessions to use the advisor button a ton, especially for skills and interpretations of my grades and all that. It's very important." Every reading of his grades, every skill line, every ring grade and every batch marked ready goes through the advisor first. Grade entries and skills PR bodies carry "Advisor: <what it changed or confirmed>" (`story-writer`, `words-engine`, #11318).
 - **Speed and full people:** asked again whether big towns keep every resident as a full person, he said "i've answered this multiple times". The standing law stands (Oct 7: "It should only do stuff in their vicinity... simulate stuff when you click it"; Oct 8: "keep the result, not the reasoning"): full detail only in the player's circle, with the rest on its calendar and kept as results.
 - **Merges:** "You have my standing authority for merges." (Dec 1, 7:18 p.m.)
 

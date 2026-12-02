@@ -191,6 +191,7 @@
 /tests/src/core2/at-large-standing.test.ts @lamontaes
 /tests/src/core2/announce-way.test.ts @lamontaes
 /tests/src/core2/multi-member-district.test.ts @lamontaes
+/tests/src/core2/primary-pairs.test.ts @lamontaes
 /tests/src/core2/ballot-dead-candidate.test.ts @lamontaes
 /tests/src/core2/ballot-measures.test.ts @lamontaes
 /tests/src/core2/ballot-order.test.ts @lamontaes
@@ -1259,6 +1260,7 @@
 /tests/src/core2/unplaced-workers-unit.test.ts @lamontaes
 /tests/src/core2/vacancy-press-staff.test.ts @lamontaes
 /tests/src/core2/veto-grudge.test.ts @lamontaes
+/tests/src/core2/counted-news-engagement.test.ts @lamontaes
 /tests/src/core2/views-counted-victims.test.ts @lamontaes
 /tests/src/core2/views-opening-record.test.ts @lamontaes
 /tests/src/core2/views.test.ts @lamontaes
