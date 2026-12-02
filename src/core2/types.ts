@@ -1,6 +1,7 @@
 import type { SnapshotPart } from "./snapshot";
 import type { HistorySource } from "./past-history";
 import type { GroupQuartersType } from "./group-quarters-types";
+import type { HouseholdShape } from "./household-mix";
 import type { PurchaseTaxInput } from "./modules/purchase-tax";
 import type { MarketEntry } from "./modules/residents";
 import type { ResidentsInput } from "./residents";
@@ -260,6 +261,13 @@ export interface HouseholdInput {
    * nursing-home room): its type. Absent for a household.
    */
   quarters?: GroupQuartersType;
+  /**
+   * The shape the town drew the household in (src/core2/household-mix.ts),
+   * kept so a screen can say why its members live together (a home of
+   * unrelated adults is "housemates"). Absent for a household the world did
+   * not draw (a relative's, a group-quarters room or one made in play).
+   */
+  shape?: HouseholdShape;
 }
 
 /** P15: why a closeness changed, the cause and the record behind it. */
