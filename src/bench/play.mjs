@@ -3944,9 +3944,6 @@ const sheets = {
         columns: [
           [
             ...(seeing.length ? [{ title: labels.seeing, rows: seeing }] : []),
-            ...(stopping.length
-              ? [{ title: labels.sceneStop, rows: stopping }]
-              : []),
             {
               title: labels.leave,
               rows: [
@@ -3954,6 +3951,9 @@ const sheets = {
               ],
             },
           ],
+          ...(stopping.length
+            ? [[{ title: labels.sceneStop, rows: stopping }]]
+            : []),
           [
             {
               title: labels.devMode,
@@ -5635,9 +5635,14 @@ const groups = {
 };
 const groupOf = (tab) =>
   Object.entries(groups).find(([, tabs]) => tabs.includes(tab))?.[0] ?? tab;
+// The Politics tab the player was last on, for this life: the rail button reopens it there
+// (owner, Dec 1, S41: "Politics always reopens on Government > Federal, never the tab I was on").
+let politicsLast = { for: undefined, tab: undefined };
 async function openSheet(tab) {
   await controlsReady;
-  if (tab === "politics") tab = "government";
+  const fromRail = tab === "politics";
+  if (fromRail)
+    tab = (politicsLast.for === me?.id && politicsLast.tab) || "government";
   openTab = tab;
   if (tab !== "news") newsShowing = null;
   if (tab === "news") {
@@ -5679,6 +5684,9 @@ async function openSheet(tab) {
         politics.filings.length > 0 ||
         politics.ofVotingAge),
   );
+  // The tab it left off on may be gone (a campaign that ended): Politics then opens on Government.
+  if (fromRail && !tabNames.includes(tab)) return openSheet("government");
+  if (group === "politics") politicsLast = { for: me?.id, tab };
   // The sheet's tabs on the one tab bar (ui/tab.mjs).
   $("sheet-tabs").replaceChildren(
     ...(tabNames.length > 1

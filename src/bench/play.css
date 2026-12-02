@@ -2211,7 +2211,7 @@ body:not(.dev) .dev-only {
   top: 50%;
   bottom: auto;
   transform: translate(-50%, -50%);
-  width: min(760px, calc(var(--vw) - 2 * var(--gutter)));
+  width: min(1000px, calc(var(--vw) - 2 * var(--gutter)));
   max-height: calc(var(--vh) - 2 * var(--gutter));
   padding: 30px 40px;
 }
@@ -4465,7 +4465,7 @@ details.entry[open] {
   width: min(1000px, calc(var(--vw) * 0.88));
   max-width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
   gap: 26px;
   align-items: start;
   font-family: var(--ui);
@@ -4491,10 +4491,6 @@ details.entry[open] {
 }
 .travel-left {
   min-height: 0;
-  max-height: calc(100vh - 230px);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(214, 189, 132, 0.4) transparent;
 }
 .travel-group {
   margin: 12px 0 6px;
@@ -4503,14 +4499,17 @@ details.entry[open] {
   text-transform: uppercase;
   color: var(--gold);
 }
+/* Tiles flow into as many columns as the panel holds and are short, so Travel and the campaign
+   trail (fifteen or so tiles) fit their panel and nothing scrolls (owner, Nov 23, C14: "the panel
+   scrolls"; Dec 1, S29: the trail's panel shrank to two columns with a scroll bar). */
 .travel-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 10px;
 }
 #sheet-body .travel-tile {
   position: relative;
-  height: 104px;
+  height: 84px;
   padding: 0;
   overflow: hidden;
   border: 1px solid transparent;
@@ -4543,18 +4542,6 @@ details.entry[open] {
   inset: 0;
   background: linear-gradient(transparent 30%, rgba(0, 0, 0, 0.78));
 }
-/* The campaign trail has fifteen or so tiles: they take the panel's width in more columns and a
-   shorter tile, so the trail fits its panel and nothing scrolls (owner, Nov 23, C14: "the panel scrolls"). */
-#sheet-body.place-view .travel-screen {
-  width: 100%;
-  grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
-}
-#sheet-body.place-view .travel-grid {
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-}
-#sheet-body.place-view .travel-tile {
-  height: 84px;
-}
 #sheet-body .travel-tile:hover,
 #sheet-body .travel-tile:focus-visible,
 #sheet-body .travel-tile[aria-pressed="true"] {
@@ -4581,7 +4568,7 @@ details.entry[open] {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.65));
+  background: linear-gradient(transparent 25%, rgba(0, 0, 0, 0.82));
 }
 .travel-hero h2,
 #sheet-body .travel-hero h2 {
@@ -5413,8 +5400,13 @@ details.entry[open] {
   text-transform: uppercase;
   color: var(--gold2);
 }
-.strip-board .board-cols:has(.setting) {
-  grid-template-columns: minmax(280px, 1fr) minmax(220px, 0.6fr);
+/* Options: the settings, the scenes that may stop the day and dev mode side by side, so the panel
+   never scrolls (owner, Dec 1, S1: "menus never scroll"). */
+.strip-board .board-cols:has(.setting),
+.strip-board .board-cols.two:has(.setting) {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(210px, 1fr);
 }
 
 /* Patch notes (Nov 8 front mock, fr-notes): builds at the left, the notes in strips. */
@@ -5912,6 +5904,12 @@ details.entry[open] {
   align-items: flex-start;
   justify-content: flex-start;
   gap: 2px;
+}
+/* An aside under its name wraps inside the row: a long body name is never cut at the list's edge
+   (Reader, Dec 2: "The list column clips long body names"). */
+.pick-list[data-stacked] .pick span {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 #sheet-body .pick-list .pick:hover,
 #sheet-body .pick-list .pick:focus-visible {

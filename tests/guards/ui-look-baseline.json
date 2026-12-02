@@ -28,9 +28,6 @@
     "politics > Budgets [sheet]": {
       "div.bsdepts.pager scrolls": 1
     },
-    "travel [sheet]": {
-      "div.travel-left scrolls": 1
-    },
     "politics [sheet]": {
       "div.members-pager.pager scrolls": 1
     },
