@@ -1,4 +1,4 @@
-/* global requestAnimationFrame, ResizeObserver, getComputedStyle */
+/* global requestAnimationFrame, ResizeObserver, getComputedStyle, Event */
 // The one long-list box: a bounded box that shows `rows` rows and scrolls
 // inside itself for the rest. No arrows and no "1 of N" (owner, Nov 8: "like
 // those shitty survey sites"); the menu panel itself still never scrolls (Oct
@@ -87,6 +87,8 @@ export function pager({
       box.style.maxHeight = "";
       sizeBox();
       fitWholeRows();
+      // The screen takes the room whole rows left over again (its box was just cut back).
+      box.dispatchEvent(new Event("pagerfit"));
     }).observe(grid);
   }
   if (wholeRows) requestAnimationFrame(() => fitWholeRows());

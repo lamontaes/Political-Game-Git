@@ -98863,10 +98863,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.say-it-exactly-like-that-at-the-table-and-they-ll-hear-it-people-in-place-rememb",
+      "key": "scene-talk.follow-thank.say-it-exactly-like-that-at-the-table-and-they-ll-hear-it-people-remember-who-di",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Say it exactly like that at the table, and they'll hear it. People in {place} remember who didn't gloat.",
+      "text": "Say it exactly like that at the table, and they'll hear it. People remember who didn't gloat, {opponent} included.",
       "uses": [
         {
           "subject": "scene",
@@ -98877,7 +98877,7 @@
           "key": "honor",
           "after": "scene-talk.reply-comfort.they-ll-be-at-the-table-and-so-will-i-i-won-t-treat-the-people-in-place-who-vote",
           "beat": "worry",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["opponent"]
         }
       ],
       "bearing": "warm",
@@ -99163,10 +99163,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.good-a-promise-that-small-is-the-kind-place-can-hold-you-to-and-that-s-what-peop",
+      "key": "scene-talk.follow-thank.good-a-promise-that-small-is-the-kind-you-can-be-held-to-for-office-and-that-s-w",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. A promise that small is the kind {place} can hold you to, and that's what people want.",
+      "text": "Good. A promise that small is the kind you can be held to for {office}, and that's what people want.",
       "uses": [
         {
           "subject": "scene",
@@ -99177,7 +99177,7 @@
           "key": "honor",
           "after": "scene-talk.reply-promise.i-ll-tell-place-in-plain-words-what-i-can-do-in-the-first-year-and-what-i-can-t",
           "beat": "worry",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "warm",
@@ -99225,10 +99225,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.that-s-what-a-good-winner-sounds-like-in-place-say-it-to-them-in-the-speech",
+      "key": "scene-talk.follow-comfort.that-s-what-a-good-winner-of-office-sounds-like-say-it-to-them-in-the-speech",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "That's what a good winner sounds like in {place}. Say it to them in the speech.",
+      "text": "That's what a good winner of {office} sounds like. Say it to them in the speech.",
       "uses": [
         {
           "subject": "scene",
@@ -99239,7 +99239,7 @@
           "key": "honor",
           "after": "scene-talk.reply-tell.i-m-scared-of-letting-place-down-i-d-rather-say-so-than-pretend-i-m-not",
           "beat": "worry",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "warm",
@@ -99359,10 +99359,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.good-say-thank-you-for-the-race-and-ask-about-office-people-in-place-will-hear-i",
+      "key": "scene-talk.follow-thank.good-say-thank-you-for-the-race-and-ask-about-office-people-will-hear-it-from-bo",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Say thank you for the race, and ask about {office}. People in {place} will hear it from both of you.",
+      "text": "Good. Say thank you for the race, and ask about {office}. People will hear it from both of you.",
       "uses": [
         {
           "subject": "scene",
@@ -99373,7 +99373,7 @@
           "key": "honor",
           "after": "scene-talk.reply-agree.i-ll-call-opponent-as-soon-as-i-step-off-the-stage-it-s-the-right-thing-to-do",
           "beat": "suggest",
-          "requiresFacts": ["office", "place"]
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "warm",
@@ -99617,10 +99617,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.good-people-who-see-it-will-work-harder-for-you-next-time-in-place",
+      "key": "scene-talk.follow-thank.good-people-who-see-it-will-work-harder-for-you-next-time-for-office",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. People who see it will work harder for you next time in {place}.",
+      "text": "Good. People who see it will work harder for you next time for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -99631,7 +99631,7 @@
           "key": "honor",
           "after": "scene-talk.reply-agree.i-ll-do-that-they-gave-more-to-place-than-i-did",
           "beat": "suggest",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "warm",
@@ -99679,10 +99679,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.ask-the-room-in-place-someone-will-point-and-that-someone-is-usually-right",
+      "key": "scene-talk.follow-answer.ask-the-room-about-office-someone-will-point-and-that-someone-is-usually-right",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Ask the room in {place}. Someone will point, and that someone is usually right.",
+      "text": "Ask the room about {office}. Someone will point, and that someone is usually right.",
       "uses": [
         {
           "subject": "scene",
@@ -99693,7 +99693,7 @@
           "key": "honor",
           "after": "scene-talk.reply-ask.how-will-i-know-who-stayed-latest-on-office-i-never-counted",
           "beat": "suggest",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "calm",
@@ -99744,7 +99744,7 @@
       "key": "scene-talk.follow-accept.that-s-yours-to-decide-a-private-word-counts-too-as-long-as-they-hear-it-from-yo",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "That's yours to decide. A private word counts too, as long as they hear it from you and not from {place}.",
+      "text": "That's yours to decide. A private word counts too, as long as they hear it from you and not from the room around {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -99755,7 +99755,7 @@
           "key": "honor",
           "after": "scene-talk.reply-decline.i-d-rather-thank-them-in-private-a-public-thank-you-for-office-sounds-like-a-per",
           "beat": "suggest",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "calm",
@@ -100217,10 +100217,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.that-s-what-they-ll-remember-in-place-nobody-forgets-who-showed-up",
+      "key": "scene-talk.follow-comfort.that-s-what-they-ll-remember-about-office-nobody-forgets-who-showed-up",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "That's what they'll remember in {place}. Nobody forgets who showed up.",
+      "text": "That's what they'll remember about {office}. Nobody forgets who showed up.",
       "uses": [
         {
           "subject": "scene",
@@ -100231,7 +100231,7 @@
           "key": "honor",
           "after": "scene-talk.reply-tell.i-ll-go-i-thought-about-it-during-the-count-and-i-want-opponent-s-people-to-see",
           "beat": "story",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "warm",
@@ -100393,10 +100393,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-comfort.then-say-that-in-the-speech-too-short-and-go-place-will-understand",
+      "key": "scene-talk.follow-comfort.then-say-that-in-the-speech-too-short-and-go-the-room-will-understand-about-offi",
       "move": "follow-comfort",
       "kind": "spoken",
-      "text": "Then say that in the speech too, short, and go. {place} will understand.",
+      "text": "Then say that in the speech too, short, and go. The room will understand about {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -100407,7 +100407,7 @@
           "key": "honor",
           "after": "scene-talk.reply-tell.i-ll-be-on-it-i-told-place-i-d-come-home-and-i-mean-to",
           "beat": "story",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "warm",
@@ -100530,7 +100530,7 @@
       "key": "scene-talk.reply-bargain.i-ll-tell-them-tomorrow-in-person-one-table-at-a-time-if-you-keep-the-screen-off",
       "move": "reply-bargain",
       "kind": "spoken",
-      "text": "I'll tell them tomorrow, in person, one table at a time, if you keep the screen off until then. Nobody in {place} needs it before that.",
+      "text": "I'll tell them tomorrow, in person, one table at a time, if you keep the screen off until then. Nobody needs it before that for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -100541,7 +100541,7 @@
           "key": "loss",
           "after": "scene-talk.continue-condition.i-ll-keep-the-room-quiet-while-you-call-opponent-but-i-need-one-thing-tell-the-p",
           "beat": "condition",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "steady",
@@ -100558,10 +100558,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.the-screen-stays-off-tomorrow-then-and-don-t-let-it-slip-past-place-before-you-d",
+      "key": "scene-talk.follow-accept.the-screen-stays-off-tomorrow-then-and-don-t-let-it-slip-past-the-room-before-yo",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "The screen stays off. Tomorrow, then, and don't let it slip past {place} before you do.",
+      "text": "The screen stays off. Tomorrow, then, and don't let it slip past the room before you do, {office} or not.",
       "uses": [
         {
           "subject": "scene",
@@ -100572,7 +100572,7 @@
           "key": "loss",
           "after": "scene-talk.reply-bargain.i-ll-tell-them-tomorrow-in-person-one-table-at-a-time-if-you-keep-the-screen-off",
           "beat": "condition",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "calm",
@@ -100682,10 +100682,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.i-ll-tell-them-but-they-ll-want-your-voice-not-mine-before-place-moves-on",
+      "key": "scene-talk.follow-accept.i-ll-tell-them-but-they-ll-want-your-voice-not-mine-before-office-moves-on",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "I'll tell them. But they'll want your voice, not mine, before {place} moves on.",
+      "text": "I'll tell them. But they'll want your voice, not mine, before {office} moves on.",
       "uses": [
         {
           "subject": "scene",
@@ -100696,7 +100696,7 @@
           "key": "loss",
           "after": "scene-talk.reply-decline.i-can-t-face-them-yet-tell-them-i-ll-thank-every-one-of-them-in-place-this-week",
           "beat": "condition",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "tender",
