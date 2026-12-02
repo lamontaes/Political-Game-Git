@@ -308,6 +308,8 @@ export async function playLife(
     parts: readonly string[],
     presentIds: readonly string[],
     proof = false,
+    /** The record's own day and occasion, where it has them (Reader, Dec 2: not the day the road saw the news). */
+    record: { readonly date?: string; readonly occasion?: string } = {},
   ) => {
     if (spoken.has(id)) return;
     spoken.add(id);
@@ -324,6 +326,8 @@ export async function playLife(
         presentIds,
         ownPlaces: ownPlacesOf(kind),
         ...(proof ? { proof } : {}),
+        ...(record.date ? { date: record.date } : {}),
+        ...(record.occasion ? { occasion: record.occasion } : {}),
       },
     );
   };
@@ -585,6 +589,16 @@ export async function playLife(
           String(facts[ADDRESS_FACT.speaker] ?? ""),
           addressPartsOf(facts as Record<string, unknown>),
           [me],
+          false,
+          {
+            // The day the engine recorded it, which its id carries
+            // (`president.address:2025-03-04`); a row's own date may be the
+            // day the news showed it.
+            date: /\d{4}-\d{2}-\d{2}/.exec(String(row.id))?.[0],
+            ...(typeof facts[ADDRESS_FACT.kind] === "string"
+              ? { occasion: String(facts[ADDRESS_FACT.kind]) }
+              : {}),
+          },
         );
     }
     const story = rows.find(

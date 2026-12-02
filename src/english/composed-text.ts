@@ -62,6 +62,8 @@ export interface ComposedText {
   readonly proof?: boolean;
   /** A staged scene's talk, as the read loop measured its tree. */
   readonly scene?: SceneShape;
+  /** An address's occasion as its record names it (`address:kind`: inaugural, joint address, State of the Union). */
+  readonly occasion?: string;
 }
 
 /** How a scene's talk could go: its purpose, its stakes and its shortest way to an end. */

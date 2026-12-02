@@ -288,6 +288,9 @@ function main() {
         speeches.push({
           id: `${life.seed}:${text.id}`,
           kind: text.kind.slice("speech:".length),
+          // The occasion the address's record names (inaugural, joint
+          // address, State of the Union), so the page titles it right.
+          ...(text.occasion ? { occasion: text.occasion } : {}),
           world: {
             place: placeName,
             state: stateName,
