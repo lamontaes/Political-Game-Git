@@ -4686,8 +4686,10 @@ const sheets = {
           .map((item) => ({
             key: item.id,
             label: item.title,
-            // The number and the body that has the bill: two bodies number alike.
-            aside: [item.number, item.body].filter(Boolean).join(" · "),
+            // The number, the body that has the bill and, where one body numbers two sessions alike, the year.
+            aside: [item.number, item.body, item.session]
+              .filter(Boolean)
+              .join(" · "),
           })),
       })),
       render: (entry, show) => void openBillPaper(entry.key, show, () => {}),
