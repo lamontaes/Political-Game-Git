@@ -865,13 +865,7 @@ export function composeOpeningStory(
   )
     ? "inaugural"
     : "state-of-the-union";
-  const composed = composeAddressOf(
-    core,
-    president,
-    official,
-    kind,
-    recordId,
-  );
+  const composed = composeAddressOf(core, president, official, kind, recordId);
   if (!composed?.sentences.length) return null;
   const { sentences, addressKind, story, theme, asks, points } = composed;
   const pastFact = (kindKey: string) =>

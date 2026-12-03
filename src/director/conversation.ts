@@ -5991,8 +5991,7 @@ function raiseBroughtNews(
     !!toldStory &&
     watchedTogether(core, playerId, otherId) &&
     storiesHeard(coreAPI(core), otherId).some(
-      (row) =>
-        row.id === toldStory && isPresidentAddress(row.facts.recordKind),
+      (row) => row.id === toldStory && isPresidentAddress(row.facts.recordKind),
     );
   // The speaker's own hard news (an eviction, a lost job, a death) leads
   // their talk, so the newest change they know of is not brought up ahead of

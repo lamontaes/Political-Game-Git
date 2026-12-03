@@ -18,6 +18,7 @@ import { advanceCore } from "../../../src/core2/life";
 import { jointAddress } from "../../../src/core2/office-day-federal-calendar";
 import { coreAPI } from "../../../src/core2/state";
 import { ADDRESS_FACT } from "../../../src/director/opening-facts";
+import { wordPrintedStory } from "../../../src/bench/archive-words";
 import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
 
@@ -122,6 +123,14 @@ it("records the President's address once and prints it once per paper", () => {
       `${where}: papers that printed the address more than once`,
     ).toEqual([]);
     if (!scene) continue;
+    // The one record is told as the address: its story carries a line the
+    // President said, not only the stand the engine's statements took.
+    const said = (wordPrintedStory(core, printed[0]!)?.paragraphs ?? []).join(
+      " ",
+    );
+    expect(said, `${where}: the story of the address quotes a line`).toMatch(
+      /["“]/,
+    );
     checked += 1;
     process.stdout.write(
       `ADDRESS ONE RECORD ${where}: joint-address:${day}, printed ${printed.length} time(s)\n`,
