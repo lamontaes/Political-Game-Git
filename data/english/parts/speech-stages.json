@@ -532,6 +532,1224 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19"
+    },
+    {
+      "key": "speech-stages.stage-opener.i-ll-be-brief-place",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "I'll be brief, {place}.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
+    },
+    {
+      "key": "speech-stages.stage-opener.questions-welcome-place",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "Questions welcome, {place}.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
+    },
+    {
+      "key": "speech-stages.stage-opener.hello-place-let-s-talk",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "Hello, {place}. Let's talk.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
+    },
+    {
+      "key": "speech-stages.stage-opener.listen-first-place-judge-after",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "Listen first, {place}. Judge after.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
+    },
+    {
+      "key": "speech-stages.stage-opener.stay-a-minute-place",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "Stay a minute, {place}.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
+    },
+    {
+      "key": "speech-stages.stage-opener.i-didn-t-come-here-place-to-tell-you-everything-is-fine",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "I didn't come here, {place}, to tell you everything is fine.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
+    },
+    {
+      "key": "speech-stages.stage-opener.let-me-start-with-a-question-when-did-anyone-in-place-last-feel-listened-to",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "Let me start with a question: when did anyone in {place} last feel listened to?",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
+    },
+    {
+      "key": "speech-stages.stage-opener.i-know-what-you-re-tired-of-hearing-in-place-so-i-ll-keep-this-plain",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "I know what you're tired of hearing in {place}, so I'll keep this plain.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
+    },
+    {
+      "key": "speech-stages.stage-opener.everybody-in-place-knows-somebody-who-is-worried-right-now-that-s-who-i-m-here-a",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "Everybody in {place} knows somebody who is worried right now. That's who I'm here about.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
+    },
+    {
+      "key": "speech-stages.stage-opener.some-of-you-in-place-came-to-hear-a-promise-i-d-rather-give-you-a-plan",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "Some of you in {place} came to hear a promise. I'd rather give you a plan.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
+    },
+    {
+      "key": "speech-stages.stage-opener.i-ll-be-brief-place-because-you-have-better-things-to-do-than-hear-me-talk",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "I'll be brief, {place}, because you have better things to do than hear me talk.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
+    },
+    {
+      "key": "speech-stages.stage-opener.i-m-not-the-loudest-voice-in-place-but-i-ve-been-listening-for-a-long-time",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "I'm not the loudest voice in {place}, but I've been listening for a long time.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
+    },
+    {
+      "key": "speech-stages.stage-opener.whatever-you-think-of-me-place-i-m-glad-you-came-out",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "Whatever you think of me, {place}, I'm glad you came out.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
+    },
+    {
+      "key": "speech-stages.stage-opener.here-in-place-the-things-that-matter-are-close-to-home-so-that-s-where-i-ll-star",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "Here in {place}, the things that matter are close to home, so that's where I'll start.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
+    },
+    {
+      "key": "speech-stages.stage-opener.place-has-been-through-plenty-and-i-m-not-here-to-pretend-it-hasn-t",
+      "move": "stage-opener",
+      "kind": "spoken",
+      "text": "{place} has been through plenty, and I'm not here to pretend it hasn't.",
+      "uses": [
+        {
+          "move": "stage-opener",
+          "subject": "stage",
+          "role": "opener",
+          "choice": "opener"
+        }
+      ],
+      "tag": {
+        "move": "greet"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["advance-note-supplies-a-town-specific-opening"]
+    },
+    {
+      "key": "speech-stages.stage-closer.that-s-my-case-place",
+      "move": "stage-closer",
+      "kind": "spoken",
+      "text": "That's my case, {place}.",
+      "uses": [
+        {
+          "move": "stage-closer",
+          "subject": "stage",
+          "role": "closer",
+          "choice": "closer"
+        }
+      ],
+      "tag": {
+        "move": "close"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
+    },
+    {
+      "key": "speech-stages.stage-closer.vote-how-you-see-it-place",
+      "move": "stage-closer",
+      "kind": "spoken",
+      "text": "Vote how you see it, {place}.",
+      "uses": [
+        {
+          "move": "stage-closer",
+          "subject": "stage",
+          "role": "closer",
+          "choice": "closer"
+        }
+      ],
+      "tag": {
+        "move": "close"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
+    },
+    {
+      "key": "speech-stages.stage-closer.i-ll-be-around-place",
+      "move": "stage-closer",
+      "kind": "spoken",
+      "text": "I'll be around, {place}.",
+      "uses": [
+        {
+          "move": "stage-closer",
+          "subject": "stage",
+          "role": "closer",
+          "choice": "closer"
+        }
+      ],
+      "tag": {
+        "move": "close"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
+    },
+    {
+      "key": "speech-stages.stage-closer.ask-me-anything-place",
+      "move": "stage-closer",
+      "kind": "spoken",
+      "text": "Ask me anything, {place}.",
+      "uses": [
+        {
+          "move": "stage-closer",
+          "subject": "stage",
+          "role": "closer",
+          "choice": "closer"
+        }
+      ],
+      "tag": {
+        "move": "close"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
+    },
+    {
+      "key": "speech-stages.stage-closer.that-s-the-case-i-came-to-make-place-the-rest-is-up-to-you",
+      "move": "stage-closer",
+      "kind": "spoken",
+      "text": "That's the case I came to make, {place}. The rest is up to you.",
+      "uses": [
+        {
+          "move": "stage-closer",
+          "subject": "stage",
+          "role": "closer",
+          "choice": "closer"
+        }
+      ],
+      "tag": {
+        "move": "close"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
+    },
+    {
+      "key": "speech-stages.stage-closer.think-it-over-place-and-then-do-what-you-believe-is-right",
+      "move": "stage-closer",
+      "kind": "spoken",
+      "text": "Think it over, {place}, and then do what you believe is right.",
+      "uses": [
+        {
+          "move": "stage-closer",
+          "subject": "stage",
+          "role": "closer",
+          "choice": "closer"
+        }
+      ],
+      "tag": {
+        "move": "close"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
+    },
+    {
+      "key": "speech-stages.stage-closer.i-ll-keep-showing-up-in-place-whether-or-not-it-s-on-the-ballot",
+      "move": "stage-closer",
+      "kind": "spoken",
+      "text": "I'll keep showing up in {place} whether or not it's on the ballot.",
+      "uses": [
+        {
+          "move": "stage-closer",
+          "subject": "stage",
+          "role": "closer",
+          "choice": "closer"
+        }
+      ],
+      "tag": {
+        "move": "close"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
+    },
+    {
+      "key": "speech-stages.stage-closer.i-ll-answer-every-question-you-have-after-this-place",
+      "move": "stage-closer",
+      "kind": "spoken",
+      "text": "I'll answer every question you have after this, {place}.",
+      "uses": [
+        {
+          "move": "stage-closer",
+          "subject": "stage",
+          "role": "closer",
+          "choice": "closer"
+        }
+      ],
+      "tag": {
+        "move": "close"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
+    },
+    {
+      "key": "speech-stages.stage-closer.however-you-vote-place-we-ll-still-be-neighbors-tomorrow",
+      "move": "stage-closer",
+      "kind": "spoken",
+      "text": "However you vote, {place}, we'll still be neighbors tomorrow.",
+      "uses": [
+        {
+          "move": "stage-closer",
+          "subject": "stage",
+          "role": "closer",
+          "choice": "closer"
+        }
+      ],
+      "tag": {
+        "move": "close"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
+    },
+    {
+      "key": "speech-stages.stage-closer.i-m-asking-for-your-vote-place-and-i-ll-try-to-earn-it-every-day-after",
+      "move": "stage-closer",
+      "kind": "spoken",
+      "text": "I'm asking for your vote, {place}, and I'll try to earn it every day after.",
+      "uses": [
+        {
+          "move": "stage-closer",
+          "subject": "stage",
+          "role": "closer",
+          "choice": "closer"
+        }
+      ],
+      "tag": {
+        "move": "close"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
+    },
+    {
+      "key": "speech-stages.stage-closer.place-deserves-leaders-who-listen-i-m-trying-to-be-one",
+      "move": "stage-closer",
+      "kind": "spoken",
+      "text": "{place} deserves leaders who listen. I'm trying to be one.",
+      "uses": [
+        {
+          "move": "stage-closer",
+          "subject": "stage",
+          "role": "closer",
+          "choice": "closer"
+        }
+      ],
+      "tag": {
+        "move": "close"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
+    },
+    {
+      "key": "speech-stages.stage-closer.that-s-all-place-go-home-and-talk-it-over-at-dinner",
+      "move": "stage-closer",
+      "kind": "spoken",
+      "text": "That's all, {place}. Go home and talk it over at dinner.",
+      "uses": [
+        {
+          "move": "stage-closer",
+          "subject": "stage",
+          "role": "closer",
+          "choice": "closer"
+        }
+      ],
+      "tag": {
+        "move": "close"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["a-rally-feeds-the-next-councils-public-comment"]
+    },
+    {
+      "key": "speech-stages.stage-work.i-ve-put-in-my-time-at-employer-nobody-in-place-should-have-to-explain-why-a-pay",
+      "move": "stage-work",
+      "kind": "spoken",
+      "text": "I've put in my time at {employer}. Nobody in {place} should have to explain why a paycheck matters.",
+      "uses": [
+        {
+          "move": "stage-work",
+          "subject": "stage",
+          "role": "work",
+          "choice": "work"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-work.working-at-employer-you-learn-quickly-what-people-in-place-can-and-can-t-afford",
+      "move": "stage-work",
+      "kind": "spoken",
+      "text": "Working at {employer}, you learn quickly what people in {place} can and can't afford.",
+      "uses": [
+        {
+          "move": "stage-work",
+          "subject": "stage",
+          "role": "work",
+          "choice": "work"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-work.i-show-up-at-employer-every-day-and-i-ll-show-up-for-place-the-same-way",
+      "move": "stage-work",
+      "kind": "spoken",
+      "text": "I show up at {employer} every day, and I'll show up for {place} the same way.",
+      "uses": [
+        {
+          "move": "stage-work",
+          "subject": "stage",
+          "role": "work",
+          "choice": "work"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-work.my-time-at-employer-taught-me-to-finish-what-i-start-i-ll-do-the-same-for-place",
+      "move": "stage-work",
+      "kind": "spoken",
+      "text": "My time at {employer} taught me to finish what I start. I'll do the same for {place}.",
+      "uses": [
+        {
+          "move": "stage-work",
+          "subject": "stage",
+          "role": "work",
+          "choice": "work"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-home.i-live-in-place-so-what-happens-here-lands-on-my-own-street-first",
+      "move": "stage-home",
+      "kind": "spoken",
+      "text": "I live in {place}, so what happens here lands on my own street first.",
+      "uses": [
+        {
+          "move": "stage-home",
+          "subject": "stage",
+          "role": "home",
+          "choice": "home"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-home.my-neighbors-in-place-are-the-first-people-i-d-answer-to",
+      "move": "stage-home",
+      "kind": "spoken",
+      "text": "My neighbors in {place} are the first people I'd answer to.",
+      "uses": [
+        {
+          "move": "stage-home",
+          "subject": "stage",
+          "role": "home",
+          "choice": "home"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-home.i-m-not-passing-through-place-this-is-where-i-m-staying",
+      "move": "stage-home",
+      "kind": "spoken",
+      "text": "I'm not passing through {place}. This is where I'm staying.",
+      "uses": [
+        {
+          "move": "stage-home",
+          "subject": "stage",
+          "role": "home",
+          "choice": "home"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-home.when-something-goes-wrong-in-place-i-m-among-the-people-who-feel-it",
+      "move": "stage-home",
+      "kind": "spoken",
+      "text": "When something goes wrong in {place}, I'm among the people who feel it.",
+      "uses": [
+        {
+          "move": "stage-home",
+          "subject": "stage",
+          "role": "home",
+          "choice": "home"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-children.i-want-my-kids-to-be-able-to-stay-in-place-if-they-choose-and-that-s-the-standar",
+      "move": "stage-children",
+      "kind": "spoken",
+      "text": "I want my kids to be able to stay in {place} if they choose, and that's the standard I hold myself to.",
+      "uses": [
+        {
+          "move": "stage-children",
+          "subject": "stage",
+          "role": "children",
+          "choice": "children"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-children.with-number-kids-at-home-i-think-about-place-in-decades-not-months",
+      "move": "stage-children",
+      "kind": "spoken",
+      "text": "With {number} kids at home, I think about {place} in decades, not months.",
+      "uses": [
+        {
+          "move": "stage-children",
+          "subject": "stage",
+          "role": "children",
+          "choice": "children"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-children.i-have-number-children-watching-what-i-do-in-place-and-so-are-you",
+      "move": "stage-children",
+      "kind": "spoken",
+      "text": "I have {number} children watching what I do in {place}, and so are you.",
+      "uses": [
+        {
+          "move": "stage-children",
+          "subject": "stage",
+          "role": "children",
+          "choice": "children"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-children.i-m-raising-number-kids-here-in-place-so-schools-and-safe-streets-aren-t-abstrac",
+      "move": "stage-children",
+      "kind": "spoken",
+      "text": "I'm raising {number} kids here in {place}, so schools and safe streets aren't abstract to me.",
+      "uses": [
+        {
+          "move": "stage-children",
+          "subject": "stage",
+          "role": "children",
+          "choice": "children"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-school.school-gave-me-more-than-a-diploma-and-i-d-like-every-kid-in-place-to-get-the-sa",
+      "move": "stage-school",
+      "kind": "spoken",
+      "text": "{school} gave me more than a diploma, and I'd like every kid in {place} to get the same.",
+      "uses": [
+        {
+          "move": "stage-school",
+          "subject": "stage",
+          "role": "school",
+          "choice": "school"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-school.i-still-think-about-my-years-at-school-and-what-it-would-take-to-make-them-bette",
+      "move": "stage-school",
+      "kind": "spoken",
+      "text": "I still think about my years at {school}, and what it would take to make them better for kids in {place}.",
+      "uses": [
+        {
+          "move": "stage-school",
+          "subject": "stage",
+          "role": "school",
+          "choice": "school"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-school.i-went-to-school-and-i-want-kids-in-place-to-get-at-least-what-i-did",
+      "move": "stage-school",
+      "kind": "spoken",
+      "text": "I went to {school}, and I want kids in {place} to get at least what I did.",
+      "uses": [
+        {
+          "move": "stage-school",
+          "subject": "stage",
+          "role": "school",
+          "choice": "school"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-stance-enact.here-s-my-answer-on-issue-goal-yes-i-d-rather-argue-it-with-you-than-hide-it",
+      "move": "stage-stance-enact",
+      "kind": "spoken",
+      "text": "Here's my answer on {issue}: {goal}? Yes. I'd rather argue it with you than hide it.",
+      "uses": [
+        {
+          "move": "stage-stance-enact",
+          "subject": "stage",
+          "role": "stance-enact",
+          "choice": "stance-enact"
+        }
+      ],
+      "tag": {
+        "move": "promise"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-stance-enact.i-m-not-going-to-dodge-issue-goal-yes",
+      "move": "stage-stance-enact",
+      "kind": "spoken",
+      "text": "I'm not going to dodge {issue}. {goal}? Yes.",
+      "uses": [
+        {
+          "move": "stage-stance-enact",
+          "subject": "stage",
+          "role": "stance-enact",
+          "choice": "stance-enact"
+        }
+      ],
+      "tag": {
+        "move": "promise"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-stance-enact.a-lot-of-people-in-place-are-asking-about-issue-goal-my-answer-is-yes",
+      "move": "stage-stance-enact",
+      "kind": "spoken",
+      "text": "A lot of people in {place} are asking about {issue}. {goal}? My answer is yes.",
+      "uses": [
+        {
+          "move": "stage-stance-enact",
+          "subject": "stage",
+          "role": "stance-enact",
+          "choice": "stance-enact"
+        }
+      ],
+      "tag": {
+        "move": "promise"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-stance-enact.wherever-i-go-people-bring-up-issue-goal-yes-and-i-d-say-so-to-anyone",
+      "move": "stage-stance-enact",
+      "kind": "spoken",
+      "text": "Wherever I go, people bring up {issue}. {goal}? Yes, and I'd say so to anyone.",
+      "uses": [
+        {
+          "move": "stage-stance-enact",
+          "subject": "stage",
+          "role": "stance-enact",
+          "choice": "stance-enact"
+        }
+      ],
+      "tag": {
+        "move": "promise"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-stance-enact.plenty-of-people-disagree-with-me-on-issue-and-i-ll-say-it-to-their-faces-goal-y",
+      "move": "stage-stance-enact",
+      "kind": "spoken",
+      "text": "Plenty of people disagree with me on {issue}, and I'll say it to their faces: {goal}? Yes.",
+      "uses": [
+        {
+          "move": "stage-stance-enact",
+          "subject": "stage",
+          "role": "stance-enact",
+          "choice": "stance-enact"
+        }
+      ],
+      "tag": {
+        "move": "promise"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-stance-repeal.here-s-my-answer-on-issue-goal-no-i-d-rather-argue-it-with-you-than-hide-it",
+      "move": "stage-stance-repeal",
+      "kind": "spoken",
+      "text": "Here's my answer on {issue}: {goal}? No. I'd rather argue it with you than hide it.",
+      "uses": [
+        {
+          "move": "stage-stance-repeal",
+          "subject": "stage",
+          "role": "stance-repeal",
+          "choice": "stance-repeal"
+        }
+      ],
+      "tag": {
+        "move": "promise"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-stance-repeal.i-m-not-going-to-dodge-issue-goal-no",
+      "move": "stage-stance-repeal",
+      "kind": "spoken",
+      "text": "I'm not going to dodge {issue}. {goal}? No.",
+      "uses": [
+        {
+          "move": "stage-stance-repeal",
+          "subject": "stage",
+          "role": "stance-repeal",
+          "choice": "stance-repeal"
+        }
+      ],
+      "tag": {
+        "move": "promise"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-stance-repeal.a-lot-of-people-in-place-are-asking-about-issue-goal-my-answer-is-no",
+      "move": "stage-stance-repeal",
+      "kind": "spoken",
+      "text": "A lot of people in {place} are asking about {issue}. {goal}? My answer is no.",
+      "uses": [
+        {
+          "move": "stage-stance-repeal",
+          "subject": "stage",
+          "role": "stance-repeal",
+          "choice": "stance-repeal"
+        }
+      ],
+      "tag": {
+        "move": "promise"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-stance-repeal.wherever-i-go-people-bring-up-issue-goal-no-and-i-d-say-so-to-anyone",
+      "move": "stage-stance-repeal",
+      "kind": "spoken",
+      "text": "Wherever I go, people bring up {issue}. {goal}? No, and I'd say so to anyone.",
+      "uses": [
+        {
+          "move": "stage-stance-repeal",
+          "subject": "stage",
+          "role": "stance-repeal",
+          "choice": "stance-repeal"
+        }
+      ],
+      "tag": {
+        "move": "promise"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-stance-repeal.plenty-of-people-disagree-with-me-on-issue-and-i-ll-say-it-to-their-faces-goal-n",
+      "move": "stage-stance-repeal",
+      "kind": "spoken",
+      "text": "Plenty of people disagree with me on {issue}, and I'll say it to their faces: {goal}? No.",
+      "uses": [
+        {
+          "move": "stage-stance-repeal",
+          "subject": "stage",
+          "role": "stance-repeal",
+          "choice": "stance-repeal"
+        }
+      ],
+      "tag": {
+        "move": "promise"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-area-worse.everyone-in-place-can-name-something-that-has-slipped-on-issue-and-i-m-not-going",
+      "move": "stage-area-worse",
+      "kind": "spoken",
+      "text": "Everyone in {place} can name something that has slipped on {issue}, and I'm not going to argue with you.",
+      "uses": [
+        {
+          "move": "stage-area-worse",
+          "subject": "stage",
+          "role": "area-worse",
+          "choice": "area-worse"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-area-worse.on-issue-place-is-behind-where-it-was-and-i-d-rather-say-so-than-spin-it",
+      "move": "stage-area-worse",
+      "kind": "spoken",
+      "text": "On {issue}, {place} is behind where it was, and I'd rather say so than spin it.",
+      "uses": [
+        {
+          "move": "stage-area-worse",
+          "subject": "stage",
+          "role": "area-worse",
+          "choice": "area-worse"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-area-worse.if-issue-feels-worse-in-place-that-s-because-it-is",
+      "move": "stage-area-worse",
+      "kind": "spoken",
+      "text": "If {issue} feels worse in {place}, that's because it is.",
+      "uses": [
+        {
+          "move": "stage-area-worse",
+          "subject": "stage",
+          "role": "area-worse",
+          "choice": "area-worse"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-area-better.on-issue-place-is-better-and-the-people-doing-the-work-should-hear-it-said",
+      "move": "stage-area-better",
+      "kind": "spoken",
+      "text": "On {issue}, {place} is better, and the people doing the work should hear it said.",
+      "uses": [
+        {
+          "move": "stage-area-better",
+          "subject": "stage",
+          "role": "area-better",
+          "choice": "area-better"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-area-better.not-everything-is-broken-issue-in-place-has-improved-and-we-should-keep-what-s-w",
+      "move": "stage-area-better",
+      "kind": "spoken",
+      "text": "Not everything is broken: {issue} in {place} has improved, and we should keep what's working.",
+      "uses": [
+        {
+          "move": "stage-area-better",
+          "subject": "stage",
+          "role": "area-better",
+          "choice": "area-better"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
+    },
+    {
+      "key": "speech-stages.stage-area-better.good-news-on-issue-place-is-doing-better-and-i-d-like-to-keep-it-that-way",
+      "move": "stage-area-better",
+      "kind": "spoken",
+      "text": "Good news on {issue}: {place} is doing better, and I'd like to keep it that way.",
+      "uses": [
+        {
+          "move": "stage-area-better",
+          "subject": "stage",
+          "role": "area-better",
+          "choice": "area-better"
+        }
+      ],
+      "tag": {
+        "move": "tell"
+      },
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["stump-own-record-as-evidence"]
     }
   ]
 }
