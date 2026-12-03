@@ -2,8 +2,15 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7458,
+  "judged": 7447,
   "no": {
+    "021bvur2xlx": {
+      "keys": [
+        "scene-talk.follow-confront.if-i-ve-got-the-record-wrong-show-the-crowd-in-where",
+        "scene-talk.reply-confess.you-re-right-opponent-i-said-more-than-i-should-have"
+      ],
+      "why": "The rival only said 'if I've got the record wrong, show the crowd where', so 'You're right, I said more than I should have' agrees with a claim nobody made and ignores the request to show where."
+    },
     "0d240j5aggs": {
       "keys": [
         "scene-talk.state-ask.best-place-gave-you-your-biggest-share-today-are-you-going-there-first",
@@ -88,6 +95,13 @@
       ],
       "why": "The line before gives a vote detail and does not push a call, so Not yet answers nothing asked."
     },
+    "1q3m9nxtqfe": {
+      "keys": [
+        "scene-talk.follow-confront.you-say-that-like-it-ends-it-the-crowd-in-is-still-waiting-for-you-to-say-someth",
+        "scene-talk.reply-confess.you-re-right-opponent-i-said-more-than-i-should-have"
+      ],
+      "why": "The rival complains the player has said too little ('still waiting for you to say something'), so confessing 'I said more than I should have' contradicts the earlier line."
+    },
     "1yl45mnadg8": {
       "keys": [
         "scene-talk.state-ask.that-s-lead-votes-ahead-who-do-you-thank-first",
@@ -110,5 +124,5 @@
       "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
     }
   },
-  "yesHash": "1ds1nsppuxr"
+  "yesHash": "21fvq0kx8k6"
 }
