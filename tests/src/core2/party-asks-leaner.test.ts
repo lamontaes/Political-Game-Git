@@ -26,7 +26,6 @@ import {
   type TieRow,
 } from "../../../src/core2/modules/parties";
 import { leanOf } from "../../../src/core2/modules/legislature";
-import { addDaysText as addDays } from "../../../src/core2/kernel/dates";
 import { coreAPI } from "../../../src/core2/state";
 import type { PersonId } from "../../../src/core2/types";
 
@@ -44,7 +43,12 @@ const DRAWS = 3;
 const WINDOWS = 3;
 
 it(`a party asks a resident who leans its way, who joins on filing (seed ${SEED})`, () => {
-  setBookkeeping(false);
+  // Bookkeeping on: in play a declined decision leaves the table once its
+  // race is past keeping (`dropPastNonRunners`), and the test reads every
+  // ask's decision at the end of its wait, so it would look the same as one
+  // never weighed (Santa Rita, Guam, seed 4ea24146da696cf1f13f: a special
+  // election's ask written after that day's weighing).
+  setBookkeeping(true);
   const passed: string[] = [];
   for (let draw = 0; draw < DRAWS; draw += 1) {
     const seed = draw === 0 ? SEED : `${SEED}:${draw}`;
@@ -106,12 +110,6 @@ it(`a party asks a resident who leans its way, who joins on filing (seed ${SEED}
     const filings = api.moduleState(ELECTIONS_MODULE_ID).table("filings");
     let joined = 0;
     let playerAsked = 0;
-    const dropped: string[] = [];
-    const contests = api.moduleState(ELECTIONS_MODULE_ID).table("contests");
-    const dropBefore = addDays(
-      core.date,
-      -api.parameter("candidacyDecisionRetentionDays"),
-    );
     for (const ask of asks) {
       const said = `${ask.id} at ${where}`;
       const party = partiesHere(api).find(
@@ -142,16 +140,6 @@ it(`a party asks a resident who leans its way, who joins on filing (seed ${SEED}
         playerAsked += 1;
         continue;
       }
-      // A declined decision leaves the table once its race is more than
-      // candidacyDecisionRetentionDays past (`dropPastNonRunners`), as in
-      // play; an ask for such a race is named and passed over.
-      const contest = contests.get(
-        String(ask.facts.contestId),
-      ) as unknown as ContestRow;
-      if (!decision && contest.electionDate < dropBefore) {
-        dropped.push(`${ask.id} (race of ${contest.electionDate})`);
-        continue;
-      }
       // They weighed the seat with the ask among their reasons.
       expect(decision?.reasons.partyAsked, said).toBeGreaterThan(0);
       // One who filed under the party's label joined it first.
@@ -170,7 +158,7 @@ it(`a party asks a resident who leans its way, who joins on filing (seed ${SEED}
       .table("ties")
       .rows().length;
     process.stdout.write(
-      `party-leaner: ${asks.length} leaner asks (${joined} joined and filed, ${playerAsked} to the player, who answers in the scene; ${dropped.length} for races past keeping: ${dropped.join(", ") || "none"}) at ${where} among ${members} ties; passed over: ${passed.join("; ") || "none"}\n`,
+      `party-leaner: ${asks.length} leaner asks (${joined} joined and filed, ${playerAsked} to the player, who answers in the scene) at ${where} among ${members} ties; passed over: ${passed.join("; ") || "none"}\n`,
     );
     return;
   }

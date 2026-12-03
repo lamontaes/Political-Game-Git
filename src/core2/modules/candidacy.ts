@@ -1466,8 +1466,11 @@ export function fileRunners(
   if (!first || first.filedOn !== null) return;
   // Filing opens: each party asks first, so the day's weighing counts the ask.
   const askedFirst = askBeforeWeighing(api, contest);
+  // Weighed again when time has passed, or when an ask came after a weighing
+  // the same day (a special election weighed the day filing opens): the asked
+  // weigh the seat with the ask, never on an earlier day's "no".
   const row =
-    first.date < api.state.date
+    first.date < api.state.date || askedFirst.length
       ? weighContest(api, contest, localRank, true)
       : first;
   // Every drawn counted runner is filled in before any platform is read, so
