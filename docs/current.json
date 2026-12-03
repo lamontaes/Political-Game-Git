@@ -2228,6 +2228,12 @@
       "now": "tests/src/core2/world-races.test.ts and world-races-fold.test.ts: they run the world races' count of every seat a town does not cover at the coarser level in every drawn world; no town in the states, D.C. or Puerto Rico sits in no district any more (the district files place every one)",
       "when": "2026-11-28",
       "why": "The test drew a town placed in no district of either chamber; none exists, so it could not stage its case (Green main, World's vote)."
+    },
+    {
+      "old": "src/director/yearly-address.ts",
+      "now": "src/director/opening-story.ts tellFederalAddress, written onto the federal engine's one joint-address record by src/core2/office-day-federal-president.ts deliverAddress through the module field addressTelling",
+      "when": "2026-12-02",
+      "why": "One address, one record: the calendar's President's address had two records on the same day, the director's and the federal engine's."
     }
   ]
 }

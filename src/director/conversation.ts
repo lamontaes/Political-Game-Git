@@ -46,7 +46,7 @@ import {
   addressPoints,
   type AddressPoint,
 } from "./opening-facts";
-import { OPENING_ADDRESS_EVENT, macroMonths } from "./opening-story";
+import { isPresidentAddress, macroMonths } from "./opening-story";
 import { stableHash } from "../core2/kernel/ids";
 import { CALIBRATION, type CalibrationTable } from "../english/calibration";
 import {
@@ -5827,7 +5827,7 @@ function mainTopic(
       storiesHeard(coreAPI(core as CoreState), holderId).some(
         (row) =>
           row.id === subject.aboutId &&
-          row.facts.recordKind === OPENING_ADDRESS_EVENT,
+          isPresidentAddress(row.facts.recordKind),
       )
     )
       return;
@@ -5991,8 +5991,7 @@ function raiseBroughtNews(
     !!toldStory &&
     watchedTogether(core, playerId, otherId) &&
     storiesHeard(coreAPI(core), otherId).some(
-      (row) =>
-        row.id === toldStory && row.facts.recordKind === OPENING_ADDRESS_EVENT,
+      (row) => row.id === toldStory && isPresidentAddress(row.facts.recordKind),
     );
   // The speaker's own hard news (an eviction, a lost job, a death) leads
   // their talk, so the newest change they know of is not brought up ahead of

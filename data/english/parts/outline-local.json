@@ -4334,35 +4334,6 @@
       "issues": ["none"]
     },
     {
-      "key": "outline-local.stand.i-m-for-it-and-here-s-why",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "I'm for it, and here's why: {belief}.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["stance-for", "belief"],
-          "excludesFacts": []
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["stance-for", "belief"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["contrast"],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "elements": ["inaugural-point-opens-on-a-contrast"],
-      "issues": ["none"]
-    },
-    {
       "key": "outline-local.stand.i-m-with-those-who-want-it-because",
       "move": "stand",
       "kind": "spoken",
