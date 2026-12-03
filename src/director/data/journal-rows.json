@@ -219,6 +219,7 @@
       "entry": "story",
       "oncePer": "other+season-of",
       "wordOnce": true,
+      "firstToldStage": "first",
       "stageFact": "kept",
       "stageWords": {
         "first": "\\ba letter\\b",

@@ -1996,6 +1996,23 @@ export function composeJournal(
           sourceIds,
         );
     else {
+      const wordedFor = row.wordOnce
+        ? `${row.kindPrefix}|${subjectOf(moment) ?? ""}`
+        : undefined;
+      // A run's first told line is told as its start, though it began
+      // before the Journal does (Tumalo, Oregon, seed road-1: "My
+      // grandmother wrote again in the winter." with no letter before it).
+      if (
+        wordedFor !== undefined &&
+        row.firstToldStage &&
+        row.stageFact &&
+        facts[row.stageFact] &&
+        !wordings.has(wordedFor)
+      )
+        facts[row.stageFact] = {
+          text: row.firstToldStage,
+          sourceRecordIds: [moment.causeId],
+        };
       const wordLine = (key: string) =>
         render(
           {
@@ -2027,9 +2044,7 @@ export function composeJournal(
       const said = moment.beat
         ? beatEntries.get(moment.beat)?.text.toLowerCase()
         : undefined;
-      const wordedFor = row.wordOnce
-        ? `${row.kindPrefix}|${subjectOf(moment) ?? ""}`
-        : undefined;
+
       const shapeOf = (text: string) =>
         Object.entries(facts).reduce(
           (shape, [key, fact]) =>
