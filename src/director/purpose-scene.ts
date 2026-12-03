@@ -3659,6 +3659,9 @@ export function endingStrainHours(
     : row.value;
 }
 
+/** Settings where the two are apart: a letter or a call (situation-types.json `settings`). */
+const APART_SETTINGS: ReadonlySet<string> = new Set(["letter", "phone"]);
+
 /**
  * The player's reply in a scene with a purpose, by its path through the tree
  * (the index of each reply chosen, from the first). The reply is a record of
@@ -3827,8 +3830,13 @@ export function replyInScene(
   // other side of the scene know each other by name, and the first tie holds
   // the scene's time together, an exchange's minutes for each reply said. A
   // party's chair met at the welcome is then someone the player knows.
+  // A scene played by letter or phone is not in one place, so it meets no
+  // one (the settings situation-types.json describes as between two apart).
   const otherId = scene.askerId === personId ? scene.askedId : scene.askerId;
-  if (otherId !== personId)
+  const settingKind = entry.bindings.find(
+    (row) => row.typeKey === scene.typeKey,
+  )?.setting.kind;
+  if (otherId !== personId && !APART_SETTINGS.has(settingKind ?? ""))
     meetAtMeeting(
       coreAPI(core),
       personId,
