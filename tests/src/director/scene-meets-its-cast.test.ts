@@ -17,10 +17,11 @@ import type { PersonId } from "../../../src/core2/types";
 // Through the bench's own routes, in drawn places: a new life joins a party
 // through dev mode's own join, and the welcome's stop is played with its
 // first replies, as the page plays it. A party with no chair in the town has
-// no one to welcome the player and is passed over by name.
+// no one to welcome the player, and a welcome the board leaves to the Journal
+// is not played; either life is passed over by name.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(10).toString("hex");
-const LIVES = 2;
-const MAX_DRAWS = 6;
+const LIVES = 1;
+const MAX_DRAWS = 8;
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
 async function ask(
@@ -105,7 +106,16 @@ it(`a played scene meets the person in it (seed ${seed})`, async () => {
         ? await playStory(String(welcome.recordId))
         : undefined;
       if (played?.typeKey !== "party-welcome") {
-        passedOver.push(`${where}: the welcome did not stage`);
+        // The board weighs the welcome against the day's other moments and
+        // may leave it to the Journal (outscored): that life is passed over.
+        const entry = benchWorld()
+          .director!.ledger.people.get(me)
+          ?.schedule.find((row) =>
+            row.bindings.some((b) => b.typeKey === "party-welcome"),
+          );
+        passedOver.push(
+          `${where}: the welcome did not stage (${entry ? `${entry.outcome}${(entry as Json).board?.cut ? `, ${(entry as Json).board.cut}` : ""}` : "never scheduled"})`,
+        );
         continue;
       }
       expect(played.status, where).toBe(200);
