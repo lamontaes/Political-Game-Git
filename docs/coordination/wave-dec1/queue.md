@@ -72,7 +72,7 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 
 ## Congress
 
-- **C6, first: Story Night's two graded PRs and its skills PR, made clean.** All three are mechanical: change no line's words, since the grades stand.
+- `done #11357 #11359, up #11358` **C6, first: Story Night's two graded PRs and its skills PR, made clean.** All three are mechanical: change no line's words, since the grades stand.
   - **#11301** (`story-night/closes`) and **#11323** (`story-night/sn1`) conflict with main in `scene-talk.json`. For each, cut `congress/c6-closes` and `congress/c6-sn1` from its head. Take main's `scene-talk.json`, re-append that PR's own pieces exactly as they are, and check that the piece count equals main's plus the PR's.
   - **#11353** (`skills/story-night-dec1`) has merge-conflict markers committed in both copies of `story-writer`, plus duplicated lines. On `congress/c6-skills`, remove the markers, keep one copy of each line, and keep both copies byte-identical.
   - **Done when:** the three PRs are up and green, each superseding its Story PR, and you post "Congress: C6 up as #N, #N, #N".
@@ -89,6 +89,10 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 
 - **C5. The player's first bill, played.** C1 to C4 counted the chambers the player watches. Now the player's own body. Play a drawn life that wins a council seat (draw until one wins, the way Reader's R4 drew for family filing), take the oath, file one bill on a question that council can change, and follow it to its vote. If it passes, follow it to the law in force and the effect it must have. Use the screens at 1440 by 900.
   - **Done when:** the path is posted ("Congress: C5 posted") with each step's screen, date and seed; every stop he'd hit is handed to its owner on #10703; and any lawmaking fault in the engine is up with a test that fails on main.
+
+- **C7. Story Night's changed concession line, made clean and played** (Story's draft #11351, `story-night/sn3`, 16 commits behind main). A reply on main since Dec. 1 (#11186) failed as played (CTO, #10703, Dec. 2, 10:32 p.m. ET): "The screen stays off. Tomorrow, then, and don't let it slip past the room before you do, {office} or not." Story Night changed it in place, with the same key and the same reply pair: "...and don't let anyone in {place} hear it before you tell them." Cut `congress/c7` from #11351's head and merge main in. Change no other line.
+  - Play the concession call until this reply plays (it follows an accept), at road-1 and one drawn seed. Reader's R4 `--force` route plays the concession call. Judge the line as played, by his rules in OWNER-DECISIONS. If it fails, change it in place again, never beside it.
+  - **Done when:** the PR is up and green, superseding #11351, with the line quoted as played at both seeds, and you post "Congress: C7 up as #N".
 
 ## Screens
 
