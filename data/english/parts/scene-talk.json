@@ -101862,7 +101862,7 @@
       "key": "scene-talk.follow-accept.that-s-honest-and-it-ll-land-nobody-in-that-room-will-mistake-you-for-a-winner-w",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "That's honest, and it'll land. Nobody in that room will mistake you for a winner who doesn't know it, not for {office}.",
+      "text": "That's honest, and it'll land. Nobody in that room will mistake you for a winner who doesn't know it, and {place} will hear it.",
       "uses": [
         {
           "subject": "scene",
@@ -101872,7 +101872,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-tell.i-m-going-to-tell-place-it-was-one-vote-and-that-it-could-have-gone-the-other-wa",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
@@ -102288,10 +102288,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-the-humble-way-to-say-it-and-it-fits-office",
+      "key": "scene-talk.follow-accept.that-s-the-humble-way-to-say-it-and-people-in-place-will-hear-it-that-way",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "That's the humble way to say it, and it fits {office}.",
+      "text": "That's the humble way to say it, and people in {place} will hear it that way.",
       "uses": [
         {
           "subject": "scene",
@@ -102301,7 +102301,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-tell.then-i-ll-tell-them-i-know-it-could-have-gone-either-way-and-i-ll-earn-office",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["office", "place"]
         }
       ],
       "bearing": "warm",
@@ -102666,10 +102666,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-enough-for-us-go-on-and-thank-them-like-you-mean-it-for-office",
+      "key": "scene-talk.follow-accept.that-s-enough-for-us-go-on-and-thank-them-like-you-mean-it-in-front-of-place",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "That's enough for us. Go on, and thank them like you mean it for {office}.",
+      "text": "That's enough for us. Go on, and thank them like you mean it in front of {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -102679,7 +102679,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-tell.i-m-going-to-say-your-names-and-then-i-m-going-to-say-there-s-work-in-place-i-ca",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
@@ -102693,10 +102693,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-answer.say-them-we-d-rather-hear-it-in-front-of-the-room-than-in-the-car-afterward-and",
+      "key": "scene-talk.follow-answer.say-them-we-d-rather-hear-it-in-front-of-everyone-in-place-than-in-the-car-after",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Say them. We'd rather hear it in front of the room than in the car afterward, and that's the whole of {office}.",
+      "text": "Say them. We'd rather hear it in front of everyone in {place} than in the car afterward.",
       "uses": [
         {
           "subject": "scene",
@@ -102706,7 +102706,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-ask.do-you-want-me-to-say-them-in-front-of-place-or-would-you-rather-it-was-just-us",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
@@ -102759,7 +102759,7 @@
           "role": "asked",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.follow-answer.say-them-we-d-rather-hear-it-in-front-of-the-room-than-in-the-car-afterward-and",
+          "after": "scene-talk.follow-answer.say-them-we-d-rather-hear-it-in-front-of-everyone-in-place-than-in-the-car-after",
           "requiresFacts": ["office"]
         }
       ],
@@ -102786,7 +102786,7 @@
           "role": "asked",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.follow-answer.say-them-we-d-rather-hear-it-in-front-of-the-room-than-in-the-car-afterward-and",
+          "after": "scene-talk.follow-answer.say-them-we-d-rather-hear-it-in-front-of-everyone-in-place-than-in-the-car-after",
           "requiresFacts": ["place"]
         }
       ],
@@ -103233,10 +103233,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.they-ll-spot-you-in-the-room-and-that-s-all-they-want-from-office",
+      "key": "scene-talk.follow-accept.they-ll-spot-you-in-the-room-in-place-and-that-s-all-they-want-from-you",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "They'll spot you in the room, and that's all they want from {office}.",
+      "text": "They'll spot you in the room in {place}, and that's all they want from you.",
       "uses": [
         {
           "subject": "scene",
@@ -103246,7 +103246,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-answer.then-i-ll-look-for-you-in-the-crowd-when-i-thank-them-for-office",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["office", "place"]
         }
       ],
       "bearing": "warm",
@@ -103260,10 +103260,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.they-hear-it-first-and-the-room-second-that-s-the-order-for-office",
+      "key": "scene-talk.follow-accept.they-hear-it-first-and-the-room-second-that-s-the-right-order-in-place",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "They hear it first, and the room second. That's the order for {office}.",
+      "text": "They hear it first, and the room second. That's the right order in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -103273,7 +103273,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-tell.then-you-ll-hear-it-first-and-i-ll-say-it-again-for-office",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["office", "place"]
         }
       ],
       "bearing": "warm",
