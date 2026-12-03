@@ -1836,14 +1836,14 @@
     "rows": [
       {
         "fact": "first-to-congress",
-        "why": "A new President's first address to Congress, about six weeks after the oath, opens on Congress, not on the inaugural's 'Fellow citizens.' (the four export worlds, 2025-03-04).",
+        "why": "A new President's first address to Congress, about six weeks after the oath, opens on Congress, not on the inaugural's 'Fellow citizens.' (the four export worlds, March 4, 2025).",
         "subjects": ["state-of-the-union"],
         "move": "greeting",
         "keepsWhen": "\\b(Congress|House|Senate|Speaker)\\b"
       },
       {
         "fact": "term-under-a-year",
-        "why": "A term not yet a year old has no year behind it: 'This year the worst disaster to hit the country was the fires' six weeks after the oath (Arnold, Cherokee Ridge, Tumalo, 2025-03-04). Lines about the year ahead still play.",
+        "why": "A term not yet a year old has no year behind it: 'This year the worst disaster to hit the country was the fires' six weeks after the oath (Arnold, Cherokee Ridge and Tumalo, March 4, 2025). Lines about the year ahead still play.",
         "subjects": [
           "state-of-the-union",
           "state-of-the-state",
