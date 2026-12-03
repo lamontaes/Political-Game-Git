@@ -1099,11 +1099,14 @@ export async function playLife(
       const before = scenes.length;
       const caused = await ask("POST", "/api/dev/scene-trace/force", {
         typeKey: type.key,
-      }).catch(() => null);
-      if (!caused) {
-        forced.push(`${type.key}: refused`);
-        continue;
-      }
+      }).catch((error: unknown) => {
+        // Why dev mode refused, so a refused kind says its cause.
+        forced.push(
+          `${type.key}: refused (${String(error).slice(0, ERROR_WORDS)})`,
+        );
+        return null;
+      });
+      if (!caused) continue;
       process.stderr.write(
         `forced ${type.key}: staged ${caused.staged} recipe ${caused.recipe ?? "-"} ${caused.reason ?? ""}\n`,
       );
@@ -1111,9 +1114,20 @@ export async function playLife(
       if (open?.kind === "stop") await drive({ packet: open });
       const next = await ask("POST", "/api/advance?mode=day").catch(() => null);
       if (next) await drive(next);
-      for (const scene of scenes.slice(before))
-        (scene as { forced?: string }).forced = type.key;
-      forced.push(`${type.key}: ${scenes.length - before} played`);
+      // Only a scene of the forced type is the forced one; anything else the
+      // day played is the road's own (R4, #11349: a forced filing printed the
+      // filing and manager-offer scenes, not family-filing).
+      const own = scenes
+        .slice(before)
+        .filter((scene) => scene.typeKey === type.key);
+      for (const scene of own) (scene as { forced?: string }).forced = type.key;
+      const others = scenes
+        .slice(before)
+        .filter((scene) => scene.typeKey !== type.key)
+        .map((scene) => scene.typeKey);
+      forced.push(
+        `${type.key}: ${own.length} played${others.length ? `; also ${others.join(", ")}` : ""}`,
+      );
     }
   }
   // A governor's or mayor's address the window did not reach: composed from
