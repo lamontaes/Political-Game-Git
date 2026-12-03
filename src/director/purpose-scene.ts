@@ -2178,6 +2178,24 @@ function composeBinding(
       sourceRecordIds: [moment.causeId],
     };
 
+  // A party's meeting invitation (parties' party-meeting-invited): the party
+  // by its name, the meeting's day as a person says it, and, for a player
+  // with no party who leans its way, that they would come as a guest.
+  if (record?.kind === "party-meeting-invited") {
+    if (typeof said.party === "string")
+      facts.party = {
+        text: said.party.replace(/\s+party$/i, ""),
+        sourceRecordIds: [moment.causeId],
+      };
+    if (typeof said.meetingDate === "string")
+      facts.day = {
+        text: spokenDate(said.meetingDate, core.date),
+        sourceRecordIds: [moment.causeId],
+      };
+    if (said.member === "no")
+      facts.guest = { text: "yes", sourceRecordIds: [moment.causeId] };
+  }
+
   // Joining a party: the party the record names, by its name.
   if (type.purpose === "party-welcome" && typeof said.party === "string") {
     facts.party = {
