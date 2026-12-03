@@ -47,7 +47,9 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 
 ## Reader
 
-- **R7, first: the job mentor comes off the advice scene** (Story's #11355, head `84b8b272` on `story-lead/sl14`; CTO ruling, #10703, 15:56 UTC). His Nov. 24 rule is that jobs happen in the background, so only the party's mentor plays the mentor's advice. Cut `reader/r7` from that head.
+- **R8, first: the job mentorship's director row, on #11360** (your CTO? 2, answered Dec. 3). Delete the `director.json` row that sizes a director moment from the job mentorship. It now ends in a journal line with no words, which is the bloat he ruled against. Push it to `reader/r7`.
+  - **Done when:** the row is gone, the test shows a job mentorship stages no director moment, and you post "Reader: R8 up as #11360".
+- `up #11360` **R7, first: the job mentor comes off the advice scene** (Story's #11355, head `84b8b272` on `story-lead/sl14`; CTO ruling, #10703, 15:56 UTC). His Nov. 24 rule is that jobs happen in the background, so only the party's mentor plays the mentor's advice. Cut `reader/r7` from that head.
   - Find everything that reads the job mentorship record. The record stays: it still writes the tie between the two coworkers. Only its route into the advice scene goes.
   - **Done when:** in a drawn life with a job mentorship, the advice scene never plays for it; in a drawn life where the party asks the player, the party mentor's advice still plays once; a test fails on #11355's head; and the PR, which supersedes #11355, is up.
 - `done #11324` **R1. The President's addresses on the calendar.** The owner, Dec 2: "I thought it was a presidential address, not a State of the Union... What is the timeline here?" In the Story lead's export (`docs/story/playable/scenes.json` on `story-lead/playable-export`):
@@ -72,7 +74,13 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 
 ## Congress
 
-- `done #11357 #11359, up #11358` **C6, first: Story Night's two graded PRs and its skills PR, made clean.** All three are mechanical: change no line's words, since the grades stand.
+- **C8, first: the clerk's counter, so a player can file** (his Dec. 1 stop S42, `docs/coordination/wave-dec1/notes/sitting-2.md`, line 89; your C5 find at 21:46 UTC). Main has no `filing-clerk` lines, so the counter offers no choice, and nobody has filed in any life since about Nov. 17. Story Filing's lines are in draft #11173 (`story-filing/clerk-lines`, head `b7aabef6`, 115 commits behind main). Story Home graded 10 of its pieces as played on Dec. 2, but none of the 202 counter pieces was ever seen played, so none has passed. Cut `congress/c8` from that head and merge main in. Your PR supersedes #11173; never push to Story's branch.
+  - **Grade the counter as played,** by the `pre-grade` skill on main: three or more drawn lives at your head, the counter's screens in order, blind readers with his plants mixed in, and a rule id or his dated words for every fail. Its rule 10 needs Opus at medium effort or higher, in a session that didn't write the lines, so say your model in the post.
+  - **Change or delete each failed line in place,** never beside it. Delete where the move keeps other lines. Story Home's two fails are still at the head: "every day after that counts toward {general}" and "A campaign comes down to doors and money... A race won't run itself" (two sayings in one line). A line you change gets a second reader: post it, and the CTO names one.
+  - **Make CI see it.** `tests/golden-path/path-check.ts` (line 291) returns `held: false` without failing when the counter gives no result. Make the golden-path check fail when a filing window passes with no file choice.
+  - #11173 also changes `judged/reply-second-move-follows-the-first.json`, as Elections' E4 does. Whichever lands second merges main in.
+  - **Done when:** the golden-path check fails on main and passes on your branch; `tests/src/bench/filing-walkthrough.test.ts` and `tests/src/bench/filing-rule-office.test.ts` pass; in Renee's save, replayed to the filing window, the clerk speaks and offers the filing; the counter is quoted as played at three drawn places, with `words:rules`, `guards` and the sameness gate green; and you post "Congress: C8 up as #N".
+- `done #11357 #11358 #11359` **C6: Story Night's two graded PRs and its skills PR, made clean.** All three are mechanical: change no line's words, since the grades stand.
   - **#11301** (`story-night/closes`) and **#11323** (`story-night/sn1`) conflict with main in `scene-talk.json`. For each, cut `congress/c6-closes` and `congress/c6-sn1` from its head. Take main's `scene-talk.json`, re-append that PR's own pieces exactly as they are, and check that the piece count equals main's plus the PR's.
   - **#11353** (`skills/story-night-dec1`) has merge-conflict markers committed in both copies of `story-writer`, plus duplicated lines. On `congress/c6-skills`, remove the markers, keep one copy of each line, and keep both copies byte-identical.
   - **Done when:** the three PRs are up and green, each superseding its Story PR, and you post "Congress: C6 up as #N, #N, #N".
