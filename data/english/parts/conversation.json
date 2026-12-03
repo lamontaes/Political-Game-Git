@@ -37960,26 +37960,6 @@
       "date": "2026-12-02"
     },
     {
-      "key": "conversation.own-view-answer-why.is-it-something-at-employer",
-      "move": "own-view-answer-why",
-      "kind": "spoken",
-      "text": "Is it something at {employer}?",
-      "uses": [
-        {
-          "move": "own-view-answer-why",
-          "subject": "own-view",
-          "role": "answer",
-          "choice": "why",
-          "requiresFacts": ["has-reason", "employer"]
-        }
-      ],
-      "bearing": "curious",
-      "elements": ["a-listener-asks-what-is-behind-a-view"],
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02"
-    },
-    {
       "key": "conversation.own-view-answer-why.did-money-in-place-do-that",
       "move": "own-view-answer-why",
       "kind": "spoken",
