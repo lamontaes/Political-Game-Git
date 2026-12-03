@@ -162,7 +162,6 @@ import {
   slantOf,
   usualSpace,
   type DeskContext,
-  type DeskOutlet,
   type PrintedStory,
 } from "../press-desk";
 // The press desk's own story record, read by the director through this entry.
@@ -261,6 +260,16 @@ export interface OutletRow {
   readonly raceCredit?: Readonly<Record<string, number>>;
   /** How far each level's stories have built up at this outlet (`levelRoom`). */
   readonly storyCredit?: Readonly<Partial<Record<WireLevel, number>>>;
+  /** For a local outlet: the day its next issue is due (`issueDays` after the last). */
+  readonly nextIssue?: string;
+  /** The day of its last issue, and the calendar row it ran from (forgotten at the next). */
+  readonly lastIssue?: string;
+  readonly issueKey?: string;
+  /** The week's allowance its issues have spent: each reporter's stories and the briefs column. */
+  readonly weekFiled?: Readonly<Record<string, number>>;
+  readonly weekBriefs?: number;
+  /** Whether the next issue is the week's first (the week's meetings brief runs once). */
+  readonly newWeek?: boolean;
 }
 
 /**
@@ -482,6 +491,7 @@ const PRESS_MODULE: CoreModule & CountedNewsModule = {
     if (work.kind === "press-dig") checkClaim(api, work);
     else if (work.kind === "press-run") runExposure(api, work);
     else if (work.kind === "press-invite") inviteDay(api, work);
+    else if (work.kind === "press-issue") pressIssue(api, work);
     else pressWeek(api, work);
   },
   eventKinds: ["*"],
@@ -1119,6 +1129,8 @@ export function openPress(core: CoreState): readonly OutletRow[] {
       ofRecord: true,
     } as unknown as ModuleRow);
   scheduleWeek(api, api.state.date);
+  for (const outlet of outletsHere(api))
+    if (outlet.tier !== "national") scheduleIssue(api, outlet);
   pressStaffChanged(api);
   return outletsHere(api);
 }
@@ -4541,25 +4553,136 @@ const LEVELS: readonly WireLevel[] = ["town", "county", "state", "nation"];
  * builds up a story now and then, and the rest of the week goes to the
  * county's, the state's and the nation's records on the wire. No dice.
  */
-function levelRoom(api: CoreAPI, outlet: OutletRow): Map<WireLevel, number> {
+function levelRoom(
+  api: CoreAPI,
+  outlet: OutletRow,
+  days: number = api.parameter("daysPerWeek"),
+): Map<WireLevel, number> {
   const room = new Map<WireLevel, number>();
   if (!outlet.audiencePeople) return room;
-  const reporters = outlet.reporterIds.filter(
-    (id) => api.state.people.get(id)?.alive,
-  ).length;
-  const space =
-    reporters * pressParameter("storiesPerReporterWeek") +
-    pressParameter("briefsPerOutletWeek");
+  const space = weekSpace(api, outlet);
+  // An issue adds the share of the week it covers.
+  const added = (space * days) / api.parameter("daysPerWeek");
   for (const level of LEVELS)
     room.set(
       level,
       Math.min(
         space,
         (outlet.storyCredit?.[level] ?? 0) +
-          levelAudienceShare(api, outlet, level) * space,
+          levelAudienceShare(api, outlet, level) * added,
       ),
     );
   return room;
+}
+
+/** What an outlet's week holds: its living reporters' stories and its briefs. */
+function weekSpace(api: CoreAPI, outlet: OutletRow): number {
+  const reporters = outlet.reporterIds.filter(
+    (id) => api.state.people.get(id)?.alive,
+  ).length;
+  return (
+    reporters * pressParameter("storiesPerReporterWeek") +
+    pressParameter("briefsPerOutletWeek")
+  );
+}
+
+/**
+ * Days between a local outlet's issues, from its own record: a week over the
+ * issues its week's space fills (its space over the stories an issue holds),
+ * between one issue a week and one a day. A national outlet sits weekly.
+ */
+export function issueDays(api: CoreAPI, outlet: OutletRow): number {
+  // stopgapId: SG-PEOPLE-press-stories-per-issue
+  const week = api.parameter("daysPerWeek");
+  if (outlet.tier === "national") return week;
+  const perWeek = Math.min(
+    week,
+    Math.max(1, weekSpace(api, outlet) / pressParameter("storiesPerIssue")),
+  );
+  return Math.max(1, Math.round(week / perWeek));
+}
+
+/** The calendar row of a local outlet's next issue, and the day it is due on its row. */
+function scheduleIssue(api: CoreAPI, outlet: OutletRow): void {
+  const date = addDays(makeIsoDate(api.state.date), issueDays(api, outlet));
+  const key = `press-issue:${outlet.id}:${date}`;
+  const calendar = api.moduleCalendar(PRESS_MODULE_ID);
+  if (!calendar.get(key))
+    calendar.schedule({
+      key,
+      date,
+      kind: "press-issue",
+      source: {
+        tag: "ESTIMATED",
+        citation:
+          "A local newsroom prints an issue each time its week's space fills one",
+        asOf: api.state.date,
+        estimatedFrom: "storiesPerIssue",
+      },
+      sourceRecordIds: [outlet.id],
+    });
+  table(api, "outlets").put({
+    ...outlet,
+    nextIssue: date,
+  } as unknown as ModuleRow);
+}
+
+/**
+ * A local outlet's issue: its desk sits when a wire item it has not printed
+ * has landed since its last issue, or at the week's first issue, then the
+ * next issue is scheduled. A night's count runs in the first issue after it
+ * (`runDesk`'s breaking set); the week's allowance is spent down across issues.
+ */
+function pressIssue(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
+  const outlet = table(api, "outlets").get(
+    work.sourceRecordIds[0]!,
+  ) as unknown as OutletRow | undefined;
+  if (!outlet) return;
+  const calendar = api.moduleCalendar(PRESS_MODULE_ID);
+  // The previous issue's finished row goes: a day's issue is not kept.
+  if (outlet.issueKey && outlet.issueKey !== work.key) {
+    const done = calendar.get(outlet.issueKey);
+    if (done && done.status === "completed") calendar.forget(outlet.issueKey);
+  }
+  const today = api.state.date;
+  // An issue prints the days before it: what lands on its own day is the
+  // next morning's news (the night's count runs the morning after).
+  const wire = freshWire(api).filter((item) => item.date < today);
+  const ctx = deskContext(api);
+  const since = outlet.lastIssue ?? "";
+  const filing =
+    (outlet.newWeek ?? true) ||
+    wire.some((item) => item.date >= since && !ctx.printed(item.id, outlet.id));
+  let row: OutletRow = { ...outlet, issueKey: work.key };
+  if (filing) {
+    const elapsed = since
+      ? Math.min(api.parameter("daysPerWeek"), daysBetweenText(since, today))
+      : api.parameter("daysPerWeek");
+    const room = levelRoom(api, outlet, elapsed);
+    const spent = {
+      stories: { ...outlet.weekFiled },
+      briefs: outlet.weekBriefs ?? 0,
+      newWeek: outlet.newWeek ?? true,
+    };
+    runDesk(
+      api,
+      { ...ctx, levelRoom: () => room, weekSpent: () => spent },
+      outlet,
+      wire,
+    );
+    // The desk wrote the outlet's own row while it sat (its race credit), so
+    // the issue's changes go on the row as it stands now.
+    row = {
+      ...(table(api, "outlets").get(outlet.id) as unknown as OutletRow),
+      issueKey: work.key,
+      lastIssue: today,
+      storyCredit: Object.fromEntries(room),
+      weekFiled: spent.stories,
+      weekBriefs: spent.briefs,
+      newWeek: false,
+    };
+  }
+  scheduleIssue(api, row);
 }
 
 function pressWeek(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
@@ -4588,30 +4711,31 @@ function pressWeek(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
   weighRaces(api, contests);
 }
 
-/** Each reporter files the week's stories from the fresh wire; the wire's old items then go. */
+/**
+ * The national outlets sit weekly: each reporter files the week's stories from
+ * the fresh wire, and the wire's old items then go. A local outlet sits at its
+ * own issues (`pressIssue`), and its week starts again here.
+ */
+// stopgapId: SG-PEOPLE-press-national-outlets-sit-weekly
 function fileWeeksStories(api: CoreAPI): void {
-  // The week's stories: each reporter files from the fresh wire.
   const wire = freshWire(api);
   // A national outlet covers the nation and the town's own state; a town's
   // council is not its beat.
   const wider = wire.filter((i) => i.level === "nation" || i.level === "state");
-  const rooms = new Map<string, Map<WireLevel, number>>(
-    outletsHere(api).map((outlet) => [outlet.id, levelRoom(api, outlet)]),
-  );
-  const ctx = {
-    ...deskContext(api),
-    levelRoom: (o: DeskOutlet) => rooms.get(o.id)!,
-  };
+  const ctx = deskContext(api);
   for (const outlet of outletsHere(api)) {
-    const beat = outlet.tier === "national" ? wider : wire;
-    runDesk(api, ctx, outlet, beat);
-    // What each level has left carries to next week.
-    if (outlet.audiencePeople)
+    if (outlet.tier !== "national") {
+      // The week's allowance renews for a local outlet's issues.
       table(api, "outlets").put({
-        ...(table(api, "outlets").get(outlet.id) as unknown as OutletRow),
-        storyCredit: Object.fromEntries(rooms.get(outlet.id)!),
+        ...outlet,
+        weekFiled: {},
+        weekBriefs: 0,
+        newWeek: true,
       } as unknown as ModuleRow);
-    if (outlet.kind === "magazine") writeProfile(api, ctx, outlet, beat);
+      continue;
+    }
+    runDesk(api, ctx, outlet, wider);
+    if (outlet.kind === "magazine") writeProfile(api, ctx, outlet, wider);
   }
   forgetOldWire(api);
 }
