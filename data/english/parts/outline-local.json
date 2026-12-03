@@ -12086,6 +12086,1414 @@
       "elements": [
         "state-of-the-city-situation"
       ]
+    },
+    {
+      "key": "outline-local.history.sc-loc-realm-name-has-been-tested-before-and-each-time-it-found-a-w",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{realm-name} has been tested before, and each time it found a way through together.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.history.sc-loc-every-generation-in-realm-name-was-handed-a-hard-thing-and-a",
+      "move": "history",
+      "kind": "spoken",
+      "text": "Every generation in {realm-name} was handed a hard thing and asked what it would do.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.history.sc-loc-the-story-of-realm-name-is-not-a-straight-line-and-the-hard-",
+      "move": "history",
+      "kind": "spoken",
+      "text": "The story of {realm-name} is not a straight line, and the hard stretches are part of it.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.history.sc-loc-realm-name-was-built-by-people-who-disagreed-and-still-made-",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{realm-name} was built by people who disagreed and still made room for each other.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.history.sc-loc-nobody-who-came-before-us-in-realm-name-had-it-easy-and-they",
+      "move": "history",
+      "kind": "spoken",
+      "text": "Nobody who came before us in {realm-name} had it easy, and they built it anyway.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.people.sc-loc-the-people-of-realm-name-are-the-reason-i-believe-any-of-thi",
+      "move": "people",
+      "kind": "spoken",
+      "text": "The people of {realm-name} are the reason I believe any of this can be done.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.people.sc-loc-behind-every-number-in-realm-name-is-someone-getting-up-in-t",
+      "move": "people",
+      "kind": "spoken",
+      "text": "Behind every number in {realm-name} is someone getting up in the morning to go to work.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.people.sc-loc-people-across-realm-name-ask-for-very-little-and-give-a-grea",
+      "move": "people",
+      "kind": "spoken",
+      "text": "People across {realm-name} ask for very little and give a great deal.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.people.sc-loc-realm-name-is-its-people-the-ones-who-show-up-the-ones-who-h",
+      "move": "people",
+      "kind": "spoken",
+      "text": "{realm-name} is its people: the ones who show up, the ones who help, and the ones who disagree with me.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.hope.sc-loc-i-believe-the-best-years-of-realm-name-are-still-ahead-of-us",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "I believe the best years of {realm-name} are still ahead of us.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "stump-own-record-as-evidence"
+      ]
+    },
+    {
+      "key": "outline-local.hope.sc-loc-there-is-more-good-in-realm-name-than-the-news-lets-on",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "There is more good in {realm-name} than the news lets on.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "stump-own-record-as-evidence"
+      ]
+    },
+    {
+      "key": "outline-local.hope.sc-loc-i-m-hopeful-about-realm-name-because-of-what-it-does-when-it",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "I'm hopeful about {realm-name}, because of what it does when it's asked.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "stump-own-record-as-evidence"
+      ]
+    },
+    {
+      "key": "outline-local.hope.sc-loc-look-around-realm-name-and-you-ll-find-people-already-doing-",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "Look around {realm-name} and you'll find people already doing the work of getting better.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "stump-own-record-as-evidence"
+      ]
+    },
+    {
+      "key": "outline-local.families.sc-loc-to-every-family-in-realm-name-getting-by-on-less-than-you-d-",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To every family in {realm-name} getting by on less than you'd like: I see you.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.families.sc-loc-to-the-parents-in-realm-name-who-worry-about-what-comes-next",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the parents in {realm-name} who worry about what comes next for their kids: so do I.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.families.sc-loc-to-the-families-in-realm-name-who-ve-had-a-hard-year-you-re-",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the families in {realm-name} who've had a hard year: you're not alone in it.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.history.s3-l-hopeful-realm-name-has-a-habit-of-getting-better-when-people-sto",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{realm-name} has a habit of getting better when people stop waiting to be told to.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.history.s3-l-hopeful-the-best-chapters-of-realm-name-were-written-by-people-w",
+      "move": "history",
+      "kind": "spoken",
+      "text": "The best chapters of {realm-name} were written by people who started before they were sure.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.history.s3-l-hopeful-every-time-realm-name-has-made-room-for-more-people-at-t",
+      "move": "history",
+      "kind": "spoken",
+      "text": "Every time {realm-name} has made room for more people at the table, it has been stronger for it.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.people.s3-l-hopeful-the-people-of-realm-name-are-already-ahead-of-their-gove",
+      "move": "people",
+      "kind": "spoken",
+      "text": "The people of {realm-name} are already ahead of their government on a lot of this.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.people.s3-l-hopeful-there-are-people-in-every-corner-of-realm-name-quietly-d",
+      "move": "people",
+      "kind": "spoken",
+      "text": "There are people in every corner of {realm-name} quietly doing more than their share.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.hope.s3-l-hopeful-realm-name-is-in-better-shape-than-the-headlines-let-on-",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "{realm-name} is in better shape than the headlines let on, and I'd like to say so out loud.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "stump-own-record-as-evidence"
+      ]
+    },
+    {
+      "key": "outline-local.hope.s3-l-hopeful-i-think-realm-name-is-closer-to-a-good-year-than-it-look",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "I think {realm-name} is closer to a good year than it looks.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "stump-own-record-as-evidence"
+      ]
+    },
+    {
+      "key": "outline-local.hope.s3-l-hopeful-what-gives-me-hope-in-realm-name-is-how-many-people-want",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "What gives me hope in {realm-name} is how many people want the same ordinary things.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "stump-own-record-as-evidence"
+      ]
+    },
+    {
+      "key": "outline-local.families.s3-l-hopeful-to-the-families-in-realm-name-who-are-finally-getting-a-",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the families in {realm-name} who are finally getting a little room to breathe: keep it, and I'll help.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.families.s3-l-hopeful-to-the-young-families-in-realm-name-starting-out-there-s",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the young families in {realm-name} starting out: there's a place for you here.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-hopeful"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.history.s3-l-policy-realm-name-argues-about-a-lot-of-things-and-it-has-alway",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{realm-name} argues about a lot of things, and it has always settled the biggest ones by arguing them out in the open.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.history.s3-l-policy-most-of-the-laws-realm-name-is-proudest-of-started-as-so",
+      "move": "history",
+      "kind": "spoken",
+      "text": "Most of the laws {realm-name} is proudest of started as someone's unpopular idea.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.history.s3-l-policy-realm-name-has-changed-its-mind-before-and-it-has-usuall",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{realm-name} has changed its mind before, and it has usually been right to.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.people.s3-l-policy-most-people-in-realm-name-don-t-follow-every-bill-and-th",
+      "move": "people",
+      "kind": "spoken",
+      "text": "Most people in {realm-name} don't follow every bill, and they shouldn't have to. They should be able to trust the ones who do.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.people.s3-l-policy-the-people-of-realm-name-want-to-know-what-a-law-will-do",
+      "move": "people",
+      "kind": "spoken",
+      "text": "The people of {realm-name} want to know what a law will do for them on Monday morning.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.people.s3-l-policy-people-in-realm-name-sort-out-their-problems-with-each-o",
+      "move": "people",
+      "kind": "spoken",
+      "text": "People in {realm-name} sort out their problems with each other long before anyone in office notices.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.hope.s3-l-policy-i-m-hopeful-about-the-work-in-front-of-realm-name-becaus",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "I'm hopeful about the work in front of {realm-name} because most of it is practical and can be done.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "stump-own-record-as-evidence"
+      ]
+    },
+    {
+      "key": "outline-local.hope.s3-l-policy-there-is-a-path-through-this-for-realm-name-and-it-runs-",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "There is a path through this for {realm-name}, and it runs through ordinary, good decisions.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "stump-own-record-as-evidence"
+      ]
+    },
+    {
+      "key": "outline-local.hope.s3-l-policy-what-realm-name-needs-to-do-is-not-mysterious-and-i-m-ho",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "What {realm-name} needs to do is not mysterious, and I'm hopeful about that.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "stump-own-record-as-evidence"
+      ]
+    },
+    {
+      "key": "outline-local.families.s3-l-policy-to-the-families-in-realm-name-who-read-the-news-and-wond",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the families in {realm-name} who read the news and wonder what any of it means for them: I'll tell you plainly.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.families.s3-l-policy-to-every-household-in-realm-name-i-ll-try-to-explain-eac",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To every household in {realm-name}: I'll try to explain each decision in words you'd use at your own table.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.families.s3-l-policy-to-families-in-realm-name-with-a-question-about-what-s-c",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To families in {realm-name} with a question about what's coming: ask, and I'll answer.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": [
+            "realm-name",
+            "kind-policy"
+          ],
+          "excludesFacts": [
+            "kind-crisis"
+          ]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
     }
   ]
 }
