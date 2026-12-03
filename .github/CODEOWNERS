@@ -269,6 +269,7 @@
 /tests/src/core2/outside-races-field.test.ts @lamontaes
 /tests/src/core2/parties.test.ts @lamontaes
 /tests/src/core2/party-ask-before-weighing.test.ts @lamontaes
+/tests/src/core2/party-asks-leaner.test.ts @lamontaes
 /tests/src/core2/party-chair.test.ts @lamontaes
 /tests/src/core2/party-filing.test.ts @lamontaes
 /tests/src/core2/party-mentor.test.ts @lamontaes
