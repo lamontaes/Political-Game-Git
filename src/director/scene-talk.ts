@@ -3673,6 +3673,13 @@ const TAILS = (SLOT_AGAIN_ROW.tails ?? {}) as Readonly<
     readonly { readonly after: readonly string[]; readonly say: string }[]
   >
 >;
+/** The phrases a slot said again is said by wherever they stand ("the {slot} Party" is "the party"). */
+const PHRASES = (SLOT_AGAIN_ROW.phrases ?? {}) as Readonly<
+  Record<
+    string,
+    readonly { readonly for: readonly string[]; readonly say: string }[]
+  >
+>;
 const OFFICE_SLOTS: ReadonlySet<string> = new Set(["office", "seat"]);
 /** The nouns a slot names something longer with ("the {office} debate"): the slot keeps its full words before them. */
 const NOUNS_AFTER = (SLOT_AGAIN_ROW.nounsAfter ?? []) as readonly string[];
@@ -3710,11 +3717,17 @@ function saidAgain(
   said: ReadonlySet<string>,
   textOfPiece: ReadonlyMap<string, ReadonlySet<string>>,
 ): Readonly<Record<string, Fact>> {
+  const textsOf = (pieces: readonly string[]) =>
+    pieces.flatMap((piece) => [...(textOfPiece.get(piece) ?? [])]);
   return shortAfterSaid(
     facts,
-    [...said].flatMap((piece) => [...(textOfPiece.get(piece) ?? [])]),
+    textsOf([...said]),
+    textsOf([...said].filter((piece) => !NARRATED.test(piece))),
   );
 }
+
+/** A narrator's piece: what the narrator said, which nobody in the talk has said yet. */
+const NARRATED = /\.narrate-/;
 
 /**
  * The facts with each office or seat slot whose full words are already in one
@@ -3725,6 +3738,10 @@ function saidAgain(
 export function shortAfterSaid(
   facts: Readonly<Record<string, Fact>>,
   texts: readonly string[],
+  // What someone in the talk has said, not the narrator: a slot said by
+  // `phrases` is said in full by a speaker once ("Hi, it's Chris with the
+  // Democratic Party", though the narrator named the party).
+  spoken: readonly string[] = texts,
 ): Readonly<Record<string, Fact>> {
   let out: Record<string, Fact> | null = null;
   for (const [slot, again] of Object.entries(SLOT_AGAIN)) {
@@ -3732,9 +3749,10 @@ export function shortAfterSaid(
     if (!fact?.text) continue;
     const short = shortFormOf(slot, again, fact);
     const tails = TAILS[slot];
+    const phrases = PHRASES[slot];
     const said = (text: string) =>
       text.includes(fact.text) || (!!fact.bare && text.includes(fact.bare));
-    if (!texts.some(said)) {
+    if (!(phrases ? spoken : texts).some(said)) {
       // Not said yet: a line that names it twice says it in full once, then
       // short (Story Speeches, Dec 2: the issue twice in one line).
       if (short !== fact.text) {
@@ -3743,13 +3761,14 @@ export function shortAfterSaid(
       }
       continue;
     }
-    if (fact.text === short && !tails) continue;
+    if (fact.text === short && !tails && !phrases) continue;
     out ??= { ...facts };
     const { bare, ...rest } = fact;
     out[slot] = {
       ...(short === fact.text ? fact : rest),
       text: short,
       ...(tails ? { tails } : {}),
+      ...(phrases ? { phrases } : {}),
     };
     void bare;
   }
