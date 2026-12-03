@@ -21,6 +21,8 @@ export interface Fact {
   bare?: string;
   /** The phrases a slot said again drops where they end a sentence (grounded-english.ts `tails`). */
   tails?: GroundedEnglishFact["tails"];
+  /** The phrases a slot said again is said by wherever they stand (grounded-english.ts `phrases`). */
+  phrases?: GroundedEnglishFact["phrases"];
   /** What a second use of the slot in one line says (grounded-english.ts `repeat`). */
   repeat?: string;
 }
