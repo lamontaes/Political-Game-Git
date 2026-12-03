@@ -101631,7 +101631,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "narrate", "key": "favor-asked" },
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
       "bearing": "calm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -101654,7 +101657,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "narrate", "key": "favor-asked" },
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
       "bearing": "calm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -101677,7 +101683,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "narrate", "key": "favor-asked" },
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
       "bearing": "calm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -101700,7 +101709,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "greet", "key": "favor-asked" },
+      "tag": {
+        "move": "greet",
+        "key": "favor-asked"
+      },
       "bearing": "warm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -101723,7 +101735,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "greet", "key": "favor-asked" },
+      "tag": {
+        "move": "greet",
+        "key": "favor-asked"
+      },
       "bearing": "plain",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -101746,7 +101761,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "greet", "key": "favor-asked" },
+      "tag": {
+        "move": "greet",
+        "key": "favor-asked"
+      },
       "bearing": "calm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -101770,7 +101788,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "request", "key": "favor-asked" },
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
       "bearing": "warm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -101794,7 +101815,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "request", "key": "favor-asked" },
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
       "bearing": "plain",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -101818,7 +101842,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "request", "key": "favor-asked" },
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
       "bearing": "calm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -101841,7 +101868,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "request", "key": "favor-asked" },
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
       "bearing": "warm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -101864,7 +101894,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "request", "key": "favor-asked" },
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
       "bearing": "plain",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -101887,15 +101920,18 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "request", "key": "favor-asked" },
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
       "bearing": "calm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
     {
-      "key": "scene-talk.reply-ask.what-goes-on-at-those-meetings-name",
+      "key": "scene-talk.reply-ask.what-goes-on-at-a-party-party-meeting",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What goes on at those meetings, {name}?",
+      "text": "What goes on at a {party} Party meeting?",
       "uses": [
         {
           "subject": "scene",
@@ -101904,7 +101940,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.we-re-holding-the-party-party-s-meeting-on-day-and-i-d-like-you-to-come"
         },
         {
@@ -101914,7 +101950,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.the-party-party-meets-on-day-will-you-come-i-d-like-you-there"
         },
         {
@@ -101924,7 +101960,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.i-m-calling-to-ask-you-to-the-party-party-s-next-meeting-on-day"
         },
         {
@@ -101934,7 +101970,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.the-party-party-meets-on-day-and-anyone-is-welcome-i-d-like-you-to-come-and-see"
         },
         {
@@ -101944,7 +101980,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.i-m-calling-to-invite-you-to-the-party-party-s-meeting-on-day-you-don-t-have-to"
         },
         {
@@ -101954,22 +101990,25 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.we-meet-on-day-and-you-d-be-welcome-whether-you-re-a-member-or-not-would-you-com"
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
-      "date": "2026-12-02",
-      "tag": { "move": "ask", "key": "favor-asked" },
+      "date": "2026-12-03",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
       "bearing": "curious",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
     {
-      "key": "scene-talk.reply-ask.who-comes-to-those-meetings-name",
+      "key": "scene-talk.reply-ask.who-comes-to-the-party-party-s-meetings",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Who comes to those meetings, {name}?",
+      "text": "Who comes to the {party} Party's meetings?",
       "uses": [
         {
           "subject": "scene",
@@ -101978,7 +102017,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.we-re-holding-the-party-party-s-meeting-on-day-and-i-d-like-you-to-come"
         },
         {
@@ -101988,7 +102027,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.the-party-party-meets-on-day-will-you-come-i-d-like-you-there"
         },
         {
@@ -101998,7 +102037,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.i-m-calling-to-ask-you-to-the-party-party-s-next-meeting-on-day"
         },
         {
@@ -102008,7 +102047,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.the-party-party-meets-on-day-and-anyone-is-welcome-i-d-like-you-to-come-and-see"
         },
         {
@@ -102018,7 +102057,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.i-m-calling-to-invite-you-to-the-party-party-s-meeting-on-day-you-don-t-have-to"
         },
         {
@@ -102028,22 +102067,25 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.we-meet-on-day-and-you-d-be-welcome-whether-you-re-a-member-or-not-would-you-com"
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
-      "date": "2026-12-02",
-      "tag": { "move": "ask", "key": "favor-asked" },
+      "date": "2026-12-03",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
       "bearing": "guarded",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
     {
-      "key": "scene-talk.reply-ask.what-would-you-want-from-me-there-on-day-name",
+      "key": "scene-talk.reply-ask.what-would-you-want-from-me-there-on-day",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What would you want from me there on {day}, {name}?",
+      "text": "What would you want from me there on {day}?",
       "uses": [
         {
           "subject": "scene",
@@ -102052,7 +102094,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["day", "name"],
+          "requiresFacts": ["day"],
           "after": "scene-talk.state-request.we-re-holding-the-party-party-s-meeting-on-day-and-i-d-like-you-to-come"
         },
         {
@@ -102062,7 +102104,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["day", "name"],
+          "requiresFacts": ["day"],
           "after": "scene-talk.state-request.the-party-party-meets-on-day-will-you-come-i-d-like-you-there"
         },
         {
@@ -102072,7 +102114,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["day", "name"],
+          "requiresFacts": ["day"],
           "after": "scene-talk.state-request.i-m-calling-to-ask-you-to-the-party-party-s-next-meeting-on-day"
         },
         {
@@ -102082,7 +102124,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["day", "name"],
+          "requiresFacts": ["day"],
           "after": "scene-talk.state-request.the-party-party-meets-on-day-and-anyone-is-welcome-i-d-like-you-to-come-and-see"
         },
         {
@@ -102092,7 +102134,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["day", "name"],
+          "requiresFacts": ["day"],
           "after": "scene-talk.state-request.i-m-calling-to-invite-you-to-the-party-party-s-meeting-on-day-you-don-t-have-to"
         },
         {
@@ -102102,14 +102144,17 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["day", "name"],
+          "requiresFacts": ["day"],
           "after": "scene-talk.state-request.we-meet-on-day-and-you-d-be-welcome-whether-you-re-a-member-or-not-would-you-com"
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
-      "date": "2026-12-02",
-      "tag": { "move": "ask", "key": "favor-asked" },
+      "date": "2026-12-03",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
       "bearing": "nervous",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -102183,7 +102228,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "agree", "key": "favor-asked" },
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
       "bearing": "firm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -102257,7 +102305,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "agree", "key": "favor-asked" },
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
       "bearing": "warm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -102331,7 +102382,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "agree", "key": "favor-asked" },
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
       "bearing": "calm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -102405,7 +102459,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "decline", "key": "favor-asked" },
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
       "bearing": "guarded",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -102479,15 +102536,18 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "decline", "key": "favor-asked" },
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
       "bearing": "steady",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
     {
-      "key": "scene-talk.reply-decline.i-d-rather-not-come-to-a-meeting-name-i-hope-you-understand",
+      "key": "scene-talk.reply-decline.i-d-rather-not-come-to-a-party-party-meeting-i-hope-you-understand",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd rather not come to a meeting, {name}. I hope you understand.",
+      "text": "I'd rather not come to a {party} Party meeting. I hope you understand.",
       "uses": [
         {
           "subject": "scene",
@@ -102496,7 +102556,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.we-re-holding-the-party-party-s-meeting-on-day-and-i-d-like-you-to-come"
         },
         {
@@ -102506,7 +102566,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.the-party-party-meets-on-day-will-you-come-i-d-like-you-there"
         },
         {
@@ -102516,7 +102576,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.i-m-calling-to-ask-you-to-the-party-party-s-next-meeting-on-day"
         },
         {
@@ -102526,7 +102586,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.the-party-party-meets-on-day-and-anyone-is-welcome-i-d-like-you-to-come-and-see"
         },
         {
@@ -102536,7 +102596,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.i-m-calling-to-invite-you-to-the-party-party-s-meeting-on-day-you-don-t-have-to"
         },
         {
@@ -102546,14 +102606,17 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["party"],
           "after": "scene-talk.state-request.we-meet-on-day-and-you-d-be-welcome-whether-you-re-a-member-or-not-would-you-com"
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
-      "date": "2026-12-02",
-      "tag": { "move": "decline", "key": "favor-asked" },
+      "date": "2026-12-03",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
       "bearing": "firm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -102570,7 +102633,7 @@
           "role": "asker",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "after": "scene-talk.reply-ask.what-goes-on-at-those-meetings-name",
+          "after": "scene-talk.reply-ask.what-goes-on-at-a-party-party-meeting",
           "excludesFacts": ["guest"],
           "requiresFacts": ["party", "place"]
         }
@@ -102578,7 +102641,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "answer", "key": "favor-asked" },
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
       "bearing": "plain",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -102595,14 +102661,17 @@
           "role": "asker",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "after": "scene-talk.reply-ask.what-goes-on-at-those-meetings-name",
+          "after": "scene-talk.reply-ask.what-goes-on-at-a-party-party-meeting",
           "requiresFacts": ["guest", "party", "place"]
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "answer", "key": "favor-asked" },
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
       "bearing": "plain",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -102619,14 +102688,17 @@
           "role": "asker",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "after": "scene-talk.reply-ask.who-comes-to-those-meetings-name",
+          "after": "scene-talk.reply-ask.who-comes-to-the-party-party-s-meetings",
           "requiresFacts": ["party", "place"]
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "answer", "key": "favor-asked" },
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
       "bearing": "warm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -102643,14 +102715,17 @@
           "role": "asker",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "after": "scene-talk.reply-ask.what-would-you-want-from-me-there-on-day-name",
+          "after": "scene-talk.reply-ask.what-would-you-want-from-me-there-on-day",
           "requiresFacts": ["day"]
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "answer", "key": "favor-asked" },
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
       "bearing": "calm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -102688,13 +102763,16 @@
           "purpose": "invite-meeting",
           "key": "favor-asked",
           "requiresFacts": ["day"],
-          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-meeting-name-i-hope-you-understand"
+          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-party-party-meeting-i-hope-you-understand"
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "press", "key": "favor-asked" },
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
       "bearing": "hopeful",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -102735,13 +102813,16 @@
           "key": "favor-asked",
           "excludesFacts": ["guest"],
           "requiresFacts": ["day"],
-          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-meeting-name-i-hope-you-understand"
+          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-party-party-meeting-i-hope-you-understand"
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "press", "key": "favor-asked" },
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
       "bearing": "calm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -102779,13 +102860,16 @@
           "purpose": "invite-meeting",
           "key": "favor-asked",
           "requiresFacts": ["day", "guest"],
-          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-meeting-name-i-hope-you-understand"
+          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-party-party-meeting-i-hope-you-understand"
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "press", "key": "favor-asked" },
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
       "bearing": "plain",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -102869,7 +102953,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "agree", "key": "favor-asked" },
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
       "bearing": "warm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -102953,7 +103040,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "agree", "key": "favor-asked" },
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
       "bearing": "firm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -103037,15 +103127,18 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "decline", "key": "favor-asked" },
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
       "bearing": "guarded",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
     {
-      "key": "scene-talk.reply-decline.i-d-still-rather-not-name-i-hope-that-s-all-right",
+      "key": "scene-talk.reply-decline.i-d-still-rather-not-come-on-day-i-hope-that-s-all-right",
       "move": "reply-decline",
       "kind": "spoken",
-      "text": "I'd still rather not, {name}. I hope that's all right.",
+      "text": "I'd still rather not come on {day}. I hope that's all right.",
       "uses": [
         {
           "subject": "scene",
@@ -103054,7 +103147,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["day"],
           "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
         },
         {
@@ -103064,7 +103157,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["day"],
           "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-get-together-and-talk-about-what-s-coming-u"
         },
         {
@@ -103074,7 +103167,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["day"],
           "after": "scene-talk.follow-answer.people-from-the-party-party-in-place-it-s-a-good-way-to-meet-them-and-they-d-lik"
         },
         {
@@ -103084,7 +103177,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["day"],
           "after": "scene-talk.follow-answer.just-that-you-come-and-sit-with-us-nothing-else-is-asked-of-you-on-day"
         },
         {
@@ -103094,7 +103187,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["day"],
           "after": "scene-talk.follow-press.would-you-think-about-it-the-meeting-is-on-day-and-you-can-still-change-your-min"
         },
         {
@@ -103104,7 +103197,7 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["day"],
           "after": "scene-talk.follow-press.you-d-only-have-to-sit-and-listen-on-day-could-you-try-one"
         },
         {
@@ -103114,14 +103207,17 @@
           "role": "asked",
           "purpose": "invite-meeting",
           "key": "favor-asked",
-          "requiresFacts": ["name"],
+          "requiresFacts": ["day"],
           "after": "scene-talk.follow-press.you-wouldn-t-be-signing-anything-and-you-can-leave-whenever-you-like-on-day"
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
-      "date": "2026-12-02",
-      "tag": { "move": "decline", "key": "favor-asked" },
+      "date": "2026-12-03",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
       "bearing": "steady",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -103185,7 +103281,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "thank", "key": "favor-asked" },
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
       "bearing": "warm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -103249,7 +103348,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "thank", "key": "favor-asked" },
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
       "bearing": "calm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -103287,7 +103389,7 @@
           "purpose": "invite-meeting",
           "key": "favor-asked",
           "requiresFacts": ["day"],
-          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-meeting-name-i-hope-you-understand"
+          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-party-party-meeting-i-hope-you-understand"
         },
         {
           "subject": "scene",
@@ -103307,13 +103409,16 @@
           "purpose": "invite-meeting",
           "key": "favor-asked",
           "requiresFacts": ["day"],
-          "after": "scene-talk.reply-decline.i-d-still-rather-not-name-i-hope-that-s-all-right"
+          "after": "scene-talk.reply-decline.i-d-still-rather-not-come-on-day-i-hope-that-s-all-right"
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "accept", "key": "favor-asked" },
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
       "bearing": "calm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -103351,7 +103456,7 @@
           "purpose": "invite-meeting",
           "key": "favor-asked",
           "requiresFacts": ["party"],
-          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-meeting-name-i-hope-you-understand"
+          "after": "scene-talk.reply-decline.i-d-rather-not-come-to-a-party-party-meeting-i-hope-you-understand"
         },
         {
           "subject": "scene",
@@ -103371,13 +103476,16 @@
           "purpose": "invite-meeting",
           "key": "favor-asked",
           "requiresFacts": ["party"],
-          "after": "scene-talk.reply-decline.i-d-still-rather-not-name-i-hope-that-s-all-right"
+          "after": "scene-talk.reply-decline.i-d-still-rather-not-come-on-day-i-hope-that-s-all-right"
         }
       ],
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "accept", "key": "favor-asked" },
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
       "bearing": "plain",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -103401,7 +103509,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "thank", "key": "favor-asked" },
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
       "bearing": "warm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -103425,7 +103536,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "promise", "key": "favor-asked" },
+      "tag": {
+        "move": "promise",
+        "key": "favor-asked"
+      },
       "bearing": "warm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -103449,7 +103563,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "accept", "key": "favor-asked" },
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
       "bearing": "calm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -103473,7 +103590,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "warn", "key": "favor-asked" },
+      "tag": {
+        "move": "warn",
+        "key": "favor-asked"
+      },
       "bearing": "plain",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -103497,7 +103617,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "press", "key": "favor-asked" },
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
       "bearing": "hopeful",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
@@ -103521,7 +103644,10 @@
       "origin": "authored",
       "author": "Story Filing (the ways in: a party invites you to its meeting)",
       "date": "2026-12-02",
-      "tag": { "move": "warn", "key": "favor-asked" },
+      "tag": {
+        "move": "warn",
+        "key": "favor-asked"
+      },
       "bearing": "firm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     }
