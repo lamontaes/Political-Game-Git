@@ -1243,10 +1243,10 @@ export function runDesk(
     // Mexico, seed 2f279bff0762b7f00275).
     if (sittingVote(item))
       return followers.length + ctx.countedFollowers(outlet);
-    // An address an official gives the jurisdiction that governs the follower
-    // (a governor's to the state, a mayor's to the town, a board chair's to
-    // the county) is the business of every follower it governs, named or
-    // counted, as a law in force is: it printed days late behind town halls
+    // An address an official gives a state or a town (a governor's, a
+    // mayor's, a board chair's) is the business of every follower of a local
+    // outlet, named or counted, as a town body's vote is (the test is the
+    // record's level, not a place): it printed days late behind town halls
     // and laws, six for a governor's and fourteen for a mayor's (Marietta,
     // Ohio, seed 1117fda4-bda6-451d-b6af-caf93261e250). The record carries
     // its speaker (the director writes it, `address:speaker`).
