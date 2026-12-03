@@ -23,8 +23,8 @@ import type { CoreState, PersonId } from "../../../src/core2/types";
 //
 // The case is built in the world the test draws (CTO, Dec 3, on #11355: a constructed world is
 // allowed for a waiting scene): two people the player knows who live apart each take the player
-// under their wing at work, written as the engine writes it (the same record and tie), one senior
-// enough to stop the day at once (seniority 1) and one who weighs 0.34 and goes to the board (0.57), then the days are played.
+// under their wing at work, written as the engine writes it (the same record and tie), one at
+// seniority 1 and one at 0.57 (a month apart, since the director tells one kind at most once in 30 days), then the days are played.
 // The party's side, that its mentor's advice still plays, is proved by political-asks.test.ts in
 // played worlds.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(10).toString("hex");
