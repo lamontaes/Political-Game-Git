@@ -136,6 +136,9 @@ it("records the President's address once and prints it once per paper", () => {
       `ADDRESS ONE RECORD ${where}: joint-address:${day}, printed ${printed.length} time(s)\n`,
     );
   }
+  process.stdout.write(
+    `ADDRESS ONE RECORD passed over: ${passedOver.join("; ") || "none"}\n`,
+  );
   expect(
     checked,
     `a place whose paper printed the address in ${DRAWS} draws; passed over: ${passedOver.join("; ")}`,
