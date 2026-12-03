@@ -6030,7 +6030,7 @@
       "key": "outline-call.report.state-of-the-state-realmname-is-in-a-hard-stretch-and-im-going-to",
       "move": "report",
       "kind": "spoken",
-      "text": "{realm-name} is in a hard stretch, and I'm going to say so plainly.",
+      "text": "{realm-name} is in a hard stretch.",
       "uses": [
         {
           "subject": "state-of-the-state",
@@ -12246,7 +12246,7 @@
       "key": "outline-call.report.w2-having-held-office-before-i-know-how-slowly-a-country",
       "move": "report",
       "kind": "spoken",
-      "text": "Having held office before, I know how slowly a country like {nation} turns, and I would rather say it plainly.",
+      "text": "Having held office before, I know how slowly a country like {nation} turns.",
       "uses": [
         {
           "subject": "state-of-the-union",

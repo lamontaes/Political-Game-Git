@@ -1533,7 +1533,7 @@
       "key": "outline-theme.value.inaugural-i-ll-keep-saying-it-plainly-on-even-when-it-costs-me",
       "move": "value",
       "kind": "spoken",
-      "text": "I'll keep saying it plainly on {theme-short}, even when it costs me.",
+      "text": "I'll keep saying it on {theme-short}, even when it costs me.",
       "uses": [
         {
           "subject": "inaugural",
