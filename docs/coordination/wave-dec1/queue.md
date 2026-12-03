@@ -39,7 +39,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - **Done when:** a table of every President's address by date and occasion, at road-1, road-2, road-3 and both saves, matches that rule; a test fails on main and passes on your branch.
 - **R1b. One address, one record** (your 19:51 UTC CTO?). Each address after the oath is two records on the same day, the director's `president.address` and the federal engine's `joint-address`, and the press prints both. Keep the federal engine's record as the source, have the director read it, and print one story.
   - **Done when:** at the five seeds, each address has one record and one printed story; a test fails on main.
-- **R2. The morning-after paper carries the result** (his stop S52; the CTO's answer to your 15:40 CTO?: it's a gap, not by design).
+- `up #11339` **R2. The morning-after paper carries the result** (his stop S52; the CTO's answer to your 15:40 CTO?: it's a gap, not by design).
   - The result runs in the paper's first issue after the count, on the paper's own schedule. For a daily, that's the morning after.
   - **Done when:** in Renee's save, advanced past the count, News shows the result in the paper's first issue after it. If her paper is a daily, that's Nov. 5.
 - **R3. Governors' and mayors' addresses get news stories.** Story Speeches (#10703, 17:16 UTC): the press desk has no story kind for either, so their stories don't exist. Add them the way #11314 tells the President's address, through the outline planner, with the bank's own composition as the fallback.
@@ -56,6 +56,9 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - `done` CTO's to fold: #11315 (count script), merged.
 - **C3. Why the law leans to each world's House majority** (your C1 flag). In all five worlds, the law in force on 8 to 11 of the 12 open questions already sits on the House majority's side. Read the 1925 history's enactments by party to confirm that the history, not a fixed answer, put it there. Build nothing unless you find a fault.
   - **Done when:** the table is posted ("Congress: C3 posted").
+
+- **C4. `bill-sections`, two tests red on main** (the Story lead's 23:37 UTC find; they fail at 0c29e33e and at today's tip). Find the cause and fix it, or post that a change of yours made it.
+  - **Done when:** both pass on main, with the PR up.
 
 ## Screens
 
@@ -75,7 +78,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - **Done when:** at seed 79cd2d683232789e and two drawn seeds, the calibration checks hold (the re-election totals and their paired ablation, from the governing-measurement skill), the town and county races are unchanged, and the year-4 time is posted against base. If it doesn't reach the bar, post "can't build" with the numbers.
 - `can't build (20:30 UTC: no drift on main)` **SP4. The kept news engagement drifts** (your 18:33 UTC note): a news group's engagement differed from a fresh sum by about 6% at a drawn place on main. #11309 keeps that value, so find why it drifts and fix it at the cause.
   - **Done when:** at three drawn seeds, every group's kept engagement equals a fresh sum after 10 and 40 days; a test fails on main.
-- `up #11336 (done) #11338` **SP5. Year 4 outside campaign work.** Profile year 4 at seed 79cd2d683232789e with campaign work set aside, and post the ten biggest costs, each with its file and line. Fix the ones that cut time without changing a result, proven with the records proof.
+- `done #11336 #11338` **SP5. Year 4 outside campaign work.** Profile year 4 at seed 79cd2d683232789e with campaign work set aside, and post the ten biggest costs, each with its file and line. Fix the ones that cut time without changing a result, proven with the records proof.
   - **Done when:** the profile is posted, and each fix is up with before and after on the same replay. If nothing can be cut, post that with the numbers.
 
 - **SP6. The voting calendar's count of places** (your SP5 profile, 20:53 UTC): `votingCalendarWork` (`src/core2/modules/voting.ts:1132`) is 20.0 s of year 4, with `countPlaces` and `ownMoves` (`src/core2/electorate.ts:1068` and `:1207`) at 12.8 s inside it. Find what it recounts that hasn't changed since the last count, and keep the result instead. That's the Oct 8 law: keep the result, not the reasoning.
@@ -109,13 +112,13 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 
 - `done #11286` **SL1. #11286** conflicts with main since #11285 merged. Merge main in.
 - `done` **SL2. #11229** is red on `unit`, and **#11296** is red on `guards`. Fix both, or post that the red is main's, with the test name.
-- `up #11327` **SL3. The bridge between boxes** (owner, Dec 2, on the inaugural: a jump from the storms to optimism is "a jarring transition"). The planner says how each point follows from the one before, and one address holds one stand per question (box 2 against more foreign aid, box 7 for it, failed).
+- `done #11327` **SL3. The bridge between boxes** (owner, Dec 2, on the inaugural: a jump from the storms to optimism is "a jarring transition"). The planner says how each point follows from the one before, and one address holds one stand per question (box 2 against more foreign aid, box 7 for it, failed).
   - **Done when:** a played inaugural at three drawn places has no point without its bridge, and no question said both ways; a test fails on main. Story Speeches waits on this.
 - `done` **SL4. Today's readings, back through the advisor:** the ten cards (#11304), the address notes (`docs/coordination/wave-dec1/notes/2026-12-02-scene-player-addresses.md`) and the four line grades. Post what changed ("Story lead: SL4 posted").
 - **SL5. The fourth export head**, with the forced kinds, the concession call included. Post it ("Story lead: SL5 posted").
 - `up #11334` **SL6. The ways in, A and B, as one PR**, with the world change (who runs, in three drawn worlds) and whether a fresh player who goes to the meeting gets asked. That's once Story Filing's `invite-meeting` lines land, or with the stand-in reply record by 4 p.m. ET, labeled as one.
 
-- `up #11329 (conflicts with main)` **SL7. Say a slot once in a scene** (Story Speeches' 19:01 UTC grades). Three slots still repeat in full:
+- `done #11329` **SL7. Say a slot once in a scene** (Story Speeches' 19:01 UTC grades). Three slots still repeat in full:
   - `{issue}`: "a higher minimum wage" about nine times in one rival-word scene, twice in one line. After the first time, it's "it" or "that".
   - Full names: "How many hours a week can you give, Pat Rivera?" A person is said by the tie after the first time (#11305's rule).
   - `{office}` standing in for a person: "{office} will hear it." A seat doesn't hear.
@@ -128,6 +131,9 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - "this room tonight" outside a State of the Union.
   - Where the fault is the engine's, fix that too. Then cut a new export head on the same three worlds.
   - **Done when:** his failed lines are gone from the banks, the head plays their replacements, and its post gives the count of lines that differ against f5cf77f6.
+
+- **SL9. Main's five reds in the words tests** (your 23:37 UTC post): `line-rules` ("the grade notes no rule cites"), `opening-speech-ties` and `mined/conversation-bank` are yours. Fix them at the cause, with the remove-or-change rule. `bill-sections` (two tests) goes to Congress as C4.
+  - **Done when:** the three pass on main, and the PR is up.
 
 ### Story Home
 

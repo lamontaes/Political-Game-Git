@@ -343,4 +343,77 @@ describe("an office said once in a scene", () => {
     expect(all).toContain("I'll settle it with you this week.");
     expect(all).toContain("It is behind us.");
   });
+
+  it("says an issue once, then 'it' (the second time in one line too), and calls the asker by their given name to their face", () => {
+    const parts: BankPart[] = [
+      part(
+        "narrate-5",
+        "narrate",
+        "narrate",
+        "narrator" as never,
+        "{name} stops by after supper.",
+      ),
+      part(
+        "state-5",
+        "state",
+        "request",
+        "asker",
+        "People keep asking me about {issue}. Will you run on {issue}?",
+      ),
+      part(
+        "agree-5",
+        "reply",
+        "agree",
+        "asked",
+        "Yes, {name}. I'll run on {issue}.",
+        "request",
+      ),
+      part(
+        "decline-5",
+        "reply",
+        "decline",
+        "asked",
+        "Not this year, {name}.",
+        "request",
+      ),
+      part(
+        "thank-5",
+        "follow",
+        "thank",
+        "asker",
+        "{issue} is the fight, then.",
+        "agree",
+      ),
+      part(
+        "accept-5",
+        "follow",
+        "accept",
+        "asker",
+        "Then I'll ask around.",
+        "decline",
+      ),
+    ];
+    const issue = "a higher minimum wage";
+    const result = composeSceneTalk(
+      core,
+      director,
+      { askerId, askedId },
+      type,
+      { ...facts, issue: { text: issue, sourceRecordIds: ["test:issue"] } },
+      {},
+      { ...HELD, parts },
+    );
+    if (result.kind !== "composed") throw new Error(result.reason);
+    // Story Speeches' grades, Dec 2: the issue nine times in one scene and
+    // twice in one line; "How many hours a week can you give, Pat Rivera?"
+    const given = core.people.get(askerId)!.givenName;
+    expect(result.talk.state.text).toBe(
+      `People keep asking me about ${issue}. Will you run on it?`,
+    );
+    const all = lines(result.talk.tree);
+    expect(all).toContain(`Yes, ${given}. I'll run on it.`);
+    expect(all).toContain(`Not this year, ${given}.`);
+    expect(all).toContain("It is the fight, then.");
+    expect(all.filter((text) => text.includes(issue))).toEqual([]);
+  });
 });

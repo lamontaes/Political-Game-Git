@@ -27,6 +27,8 @@ export interface GroundedEnglishFact {
    * otherwise (said-as.json `slotAgain.tails`: "on the seat." is ".", "in
    * Millbrook." is "here."): the words before the slot, then the mark.
    */
+  /** What a second use of the slot in one line says ("a higher minimum wage" once, then "it"). */
+  readonly repeat?: string;
   readonly tails?: readonly {
     readonly after: readonly string[];
     readonly say: string;
@@ -240,6 +242,7 @@ export function renderGroundedEnglish(
   // sentence by the joiner (`framedByAge`): it keeps it.
   // A slot the line itself follows with a comma or a possessive ("{{name}}'s
   // name") takes the bare name: no appositive inside a possessive.
+  const seen = new Set<string>();
   const text = saidArticles(
     (variant.kind === "verbatim"
       ? packet.facts[variant.factKey]!.text
@@ -247,11 +250,22 @@ export function renderGroundedEnglish(
           SLOT,
           (slot, key: string, at: number, whole: string) => {
             const fact = packet.facts[key]!;
-            const said =
+            // A slot the line names twice says its short form the second time.
+            const again =
+              fact.repeat !== undefined && seen.has(key) ? fact.repeat : null;
+            seen.add(key);
+            const named =
               fact.bare !== undefined &&
               /[,'\u2019]/.test(whole.charAt(at + slot.length))
                 ? fact.bare
                 : fact.text;
+            const plain = again ?? named;
+            // A slot that opens a sentence takes its capital ("It", "The race").
+            const said = /(?:^|[.!?]["\u201d\u2019]?\s+)$/.test(
+              whole.slice(0, at),
+            )
+              ? plain.charAt(0).toUpperCase() + plain.slice(1)
+              : plain;
             // The line's own "the" before a slot whose words already open on
             // one is said once ("about the {{seat}} race" with "the Bradford
             // Township Board of Supervisors"; Story Campaign, Dec 2).

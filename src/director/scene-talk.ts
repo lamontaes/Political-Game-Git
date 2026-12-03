@@ -1890,7 +1890,21 @@ export function composeSceneTalk(
     spoken: ReadonlySet<string> = said,
   ): SceneTalkLine | null => {
     const full = given === facts ? heard(said) : given;
-    const known = saidAgain(full, spoken, textOfPiece);
+    const again = saidAgain(full, spoken, textOfPiece);
+    // Said to their face, the asker is called by their given name, as the
+    // one speaking to them would (#11305's rule, a person said by how the
+    // speaker knows them; Story Speeches, Dec 2: "How many hours a week can
+    // you give, Pat Rivera?").
+    const known =
+      speakerId !== cast.askerId && again.name && asker.givenName
+        ? {
+            ...again,
+            name: {
+              text: asker.givenName,
+              sourceRecordIds: again.name.sourceRecordIds,
+            },
+          }
+        : again;
     // The English engine picks and words the piece; the director only says
     // which move this is, who says it and what it answers.
     // A talk does not close two branches on the same words while another close
@@ -3716,20 +3730,20 @@ export function shortAfterSaid(
   for (const [slot, again] of Object.entries(SLOT_AGAIN)) {
     const fact = facts[slot];
     if (!fact?.text) continue;
-    // A person's short form is their surname: the last word of their name,
-    // without the appositive that says what they are.
-    const name = fact.bare ?? fact.text.split(",").at(zero)!.trim();
-    const short =
-      again === SAME
-        ? fact.text
-        : OFFICE_SLOTS.has(slot)
-          ? (seatAgain(fact.text) ?? again)
-          : again.replace("{surname}", name.split(/\s+/).at(-one)!);
+    const short = shortFormOf(slot, again, fact);
     const tails = TAILS[slot];
-    if (fact.text === short && !tails) continue;
     const said = (text: string) =>
       text.includes(fact.text) || (!!fact.bare && text.includes(fact.bare));
-    if (!texts.some(said)) continue;
+    if (!texts.some(said)) {
+      // Not said yet: a line that names it twice says it in full once, then
+      // short (Story Speeches, Dec 2: the issue twice in one line).
+      if (short !== fact.text) {
+        out ??= { ...facts };
+        out[slot] = { ...fact, repeat: short };
+      }
+      continue;
+    }
+    if (fact.text === short && !tails) continue;
     out ??= { ...facts };
     const { bare, ...rest } = fact;
     out[slot] = {
@@ -3740,6 +3754,23 @@ export function shortAfterSaid(
     void bare;
   }
   return out ?? facts;
+}
+
+/**
+ * The words a slot is said by once it has been said in full: a person by
+ * their surname or given name (the last or first word of their name, without
+ * the appositive that says what they are), an office by the seat words, else
+ * the row's own words.
+ */
+function shortFormOf(slot: string, again: string, fact: Fact): string {
+  if (again === SAME) return fact.text;
+  if (OFFICE_SLOTS.has(slot)) return seatAgain(fact.text) ?? again;
+  const name = (fact.bare ?? fact.text.split(",").at(zero)!.trim()).split(
+    /\s+/,
+  );
+  return again
+    .replace("{surname}", name.at(-one)!)
+    .replace("{given}", name.at(zero)!);
 }
 
 /**
