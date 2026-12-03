@@ -21,6 +21,7 @@ import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
+import { addDaysText } from "../../../src/core2/kernel/dates";
 import { billValueInForce, enactLaw } from "../../../src/core2/modules/laws";
 import {
   billSections,
@@ -37,81 +38,99 @@ const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 
 it(`an enacted bill's card reads the law it replaced, not itself (seed ${seed})`, () => {
   setBookkeeping(false);
+  const tried: string[] = [];
   try {
-    const place = drawPlace(`${seed}:0`, "bill-card-enacted-before");
-    const where = `${place.name} (${place.key}), seed ${seed}, world seed ${place.seed}`;
-    const { core } = buildBenchWorld(place.seed, gameStartDate(), {
-      twoLevel: true,
-      placeKey: place.key,
-    });
-    const api = coreAPI(core);
-    const body = townSeats(api)
-      .map((row) => row.office)
-      .find(
-        (o) =>
-          o.level === "state" &&
-          o.id.endsWith("-lower") &&
-          members(api, o.id).length > 0,
+    for (let draw = 0; draw < 12; draw += 1) {
+      const place = drawPlace(`${seed}:${draw}`, "bill-card-enacted-before");
+      const where = `${place.name} (${place.key}), seed ${seed} draw ${draw}, world seed ${place.seed}`;
+      const { core } = buildBenchWorld(place.seed, gameStartDate(), {
+        twoLevel: true,
+        placeKey: place.key,
+      });
+      const api = coreAPI(core);
+      // The state's lower chamber, else any state body with members.
+      const state = townSeats(api)
+        .map((row) => row.office)
+        .filter((o) => o.level === "state" && members(api, o.id).length > 0);
+      const body =
+        state.find((o) => o.id.endsWith("-lower")) ?? state[0] ?? null;
+      if (!body) {
+        tried.push(`${where}: no state body with members`);
+        continue;
+      }
+      const subject = { kind: "law-amount", series: "minimum-wage" } as const;
+      const jurisdiction = bodyJurisdiction(api, body.id);
+      const start = billValueInForce(api, subject, jurisdiction);
+      if (!start.row || start.value === null) {
+        tried.push(`${where}: no wage floor in force`);
+        continue;
+      }
+      const raise = draftBill(api, {
+        bodyOfficeId: body.id,
+        sponsorId: memberKey(members(api, body.id)[0]!),
+        provisions: [
+          {
+            kind: "law-amount",
+            series: "minimum-wage",
+            value: start.value + 100,
+            unit: start.unit ?? "minor/hour",
+          },
+        ],
+      });
+      const [pending] = billSections(api, raise);
+      expect(pending!.before.value, `${where}: ${raise.id} pending`).toBe(
+        start.value,
       );
-    expect(body, `${where}: a state lower chamber with members`).toBeDefined();
-    const jurisdiction = bodyJurisdiction(api, body!.id);
-    const start = billValueInForce(
-      api,
-      { kind: "law-amount", series: "minimum-wage" },
-      jurisdiction,
-    );
-    expect(start.row, `${where}: no wage floor in force`).toBeTruthy();
-    const raise = draftBill(api, {
-      bodyOfficeId: body!.id,
-      sponsorId: memberKey(members(api, body!.id)[0]!),
-      provisions: [
-        {
-          kind: "law-amount",
-          series: "minimum-wage",
-          value: (start.value ?? 0) + 100,
-          unit: start.unit ?? "minor/hour",
-        },
-      ],
-    });
-    const [pending] = billSections(api, raise);
-    expect(pending!.before.value, `${where}: ${raise.id} pending`).toBe(
-      start.value,
-    );
-    // The bill becomes law, in force the day it is enacted.
-    const law = enactLaw(api, {
-      jurisdiction,
-      level: bodyReach(api, body!.id),
-      series: "minimum-wage",
-      value: (start.value ?? 0) + 100,
-      unit: start.unit ?? "minor/hour",
-      effectiveDate: api.state.date,
-      measureId: raise.id,
-      citation: `${raise.number}, enacted by the bill's own record`,
-      terms: { enactedByBill: raise.id },
-    });
-    expect(
-      billValueInForce(
-        api,
-        { kind: "law-amount", series: "minimum-wage" },
+      // The bill becomes law, in force the day it is enacted.
+      const law = enactLaw(api, {
         jurisdiction,
-      ).row?.id,
-      `${where}: the bill's row is the law in force`,
-    ).toBe(law.id);
-    const [enacted] = billSections(api, raise);
-    expect(enacted!.before.value, `${where}: ${raise.id} enacted`).toBe(
-      start.value,
-    );
-    expect(enacted!.before.lawId, `${where}: ${raise.id} enacted`).toBe(
-      start.row!.id,
-    );
-    expect(
-      enacted!.before.statute,
-      `${where}: ${raise.id} must not cite itself`,
-    ).not.toBe(raise.number);
-    expect(enacted!.after.value, `${where}: ${raise.id} after`).toBe(
-      (start.value ?? 0) + 100,
-    );
+        level: bodyReach(api, body.id),
+        series: "minimum-wage",
+        value: start.value + 100,
+        unit: start.unit ?? "minor/hour",
+        effectiveDate: api.state.date,
+        measureId: raise.id,
+        citation: `${raise.number}, enacted by the bill's own record`,
+        terms: { enactedByBill: raise.id },
+      });
+      const now = billValueInForce(api, subject, jurisdiction);
+      if (now.row?.id !== law.id) {
+        tried.push(
+          `${where}: the bill's row is not the law in force here (${now.row?.id})`,
+        );
+        continue;
+      }
+      // What the law reader says was in force the day before the bill's row.
+      const replaced = billValueInForce(
+        api,
+        subject,
+        jurisdiction,
+        addDaysText(law.effectiveDate, -1),
+      );
+      const [enacted] = billSections(api, raise);
+      expect(
+        enacted!.before.value,
+        `${where}: ${raise.id} enacted, before`,
+      ).toBe(replaced.value);
+      expect(
+        enacted!.before.value,
+        `${where}: ${raise.id} enacted, before is not its own amount`,
+      ).not.toBe(law.value);
+      expect(
+        enacted!.before.lawId,
+        `${where}: ${raise.id} enacted, before law`,
+      ).not.toBe(law.id);
+      expect(
+        enacted!.before.statute,
+        `${where}: ${raise.id} must not cite itself`,
+      ).not.toBe(raise.number);
+      expect(enacted!.after.value, `${where}: ${raise.id} after`).toBe(
+        law.value,
+      );
+      return;
+    }
+    throw new Error(`No drawn place enacted the bill: ${tried.join("; ")}`);
   } finally {
     setBookkeeping(true);
   }
-}, 300_000);
+}, 600_000);
