@@ -27,6 +27,11 @@
       "question": "us-policy-positions:fiscal.graduated-income-tax",
       "raiseIs": 1,
       "why": "Raising the inheritance tax puts more of the burden on the wealthiest households, the side the graduated-income-tax question measures; an estimate of how members read it until the catalog has its own question."
+    },
+    "property-tax": {
+      "question": "us-policy-positions:fiscal.cap-property-tax-growth",
+      "raiseIs": -1,
+      "why": "Raising the property tax rate runs against capping how fast property taxes may grow, the side the cap-property-tax-growth question measures; an estimate of how members read it, the same reading the sales-tax row makes of the grocery exemption."
     }
   },
   "budget": {
