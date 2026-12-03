@@ -1772,6 +1772,8 @@ export function composeJournal(
   let chapterKind: string | undefined;
   const toldOnce = new Set<string>();
   const beatEntries = new Map<string, JournalLine>();
+  // The wordings a run's row has told each person in (row.wordOnce).
+  const wordings = new Map<string, Set<string>>();
   // What each beat has told already, by its facts: the same parent going to
   // the same employer is told once.
   const beatTold = new Map<string, Set<string>>();
@@ -2016,19 +2018,42 @@ export function composeJournal(
         );
       event = wordLine(moment.id);
       // Two tellings in one entry never read the same: a sentence the beat
-      // has said already takes another wording.
+      // has said already takes another wording. A row that sums up a run
+      // (a relative's letters, a season at a time) never tells one person
+      // in a wording it used for them before, whatever its facts: once its
+      // wordings are spent the run has been told (Goochland, Virginia, seed
+      // c69da5e842: "My sister kept writing to me all summer." then "... all
+      // fall.").
       const said = moment.beat
         ? beatEntries.get(moment.beat)?.text.toLowerCase()
         : undefined;
+      const wordedFor = row.wordOnce
+        ? `${row.kindPrefix}|${subjectOf(moment) ?? ""}`
+        : undefined;
+      const shapeOf = (text: string) =>
+        Object.entries(facts).reduce(
+          (shape, [key, fact]) =>
+            fact.text
+              ? shape.split(fact.text.toLowerCase()).join(`{${key}}`)
+              : shape,
+          text.toLowerCase(),
+        );
+      const repeats = (text: string) =>
+        !!said?.includes(text.toLowerCase()) ||
+        (wordedFor !== undefined &&
+          !!wordings.get(wordedFor)?.has(shapeOf(text)));
       for (
         let again = one;
-        event &&
-        said?.includes(event.text.toLowerCase()) &&
-        again <= rewordings;
+        event && repeats(event.text) && again <= rewordings;
         again += one
       )
         event = wordLine(`${moment.id}:again:${again}`);
-      if (event && said?.includes(event.text.toLowerCase())) event = null;
+      if (event && repeats(event.text)) event = null;
+      if (event && wordedFor !== undefined)
+        wordings.set(
+          wordedFor,
+          (wordings.get(wordedFor) ?? new Set()).add(shapeOf(event.text)),
+        );
     }
     if (!event) continue;
     if (once !== undefined) toldOnce.add(once);

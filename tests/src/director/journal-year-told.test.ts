@@ -8,6 +8,7 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import type { PersonId } from "../../../src/core2/types";
 import { composeJournal } from "../../../src/director/journal";
+import { JOURNAL_WORDS } from "../../../src/english/journal-words";
 
 // A fresh life played to November writes its year into the Journal, and tells
 // no fact twice (Screens' S3, Dec 3: a new life in Tice, Florida, seed
@@ -21,6 +22,11 @@ const LIVES = 3;
 /** The most places drawn to find them. */
 const MAX_DRAWS = 8;
 const STEP_DAYS = 30;
+/** The season words a line may differ by and still say the same thing. */
+const SEASONS = new RegExp(
+  `\\b(?:${[...new Set(JOURNAL_WORDS.seasonWords ?? [])].join("|")})\\b`,
+  "gi",
+);
 /** The parts the played stretch is cut into: each must have a told line. */
 const PARTS = 3;
 const startYear = () => Number(gameStartDate().slice(0, 4));
@@ -93,8 +99,13 @@ it(`a played year is told across its months, each fact once (seed ${seed})`, () 
         ).toEqual([]);
       }
       // No fact told twice: each line's own words (the joining words before
-      // it set aside) once.
-      const said = year.map((line) => line.plain ?? line.text);
+      // it set aside) once, and with the season set aside too, so a run told
+      // a season at a time never says the same thing in the same words
+      // (Goochland, Virginia, seed c69da5e842: "My sister kept writing to me
+      // all summer." then "... all fall.").
+      const said = year.map((line) =>
+        (line.plain ?? line.text).replace(SEASONS, "{season}"),
+      );
       expect(
         said.filter((text, at) => said.indexOf(text) !== at),
         where,

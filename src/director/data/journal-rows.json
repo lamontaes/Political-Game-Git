@@ -218,6 +218,7 @@
       "turn": false,
       "entry": "story",
       "oncePer": "other+season-of",
+      "wordOnce": true,
       "stageFact": "kept",
       "stageWords": {
         "first": "\\ba letter\\b",

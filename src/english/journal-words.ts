@@ -76,6 +76,8 @@ interface JournalWordRow {
   sameDay?: string;
   /** A fact told once: a later moment with the same text for it is skipped. */
   oncePer?: string;
+  /** A row that sums up a run: one person is never told in a wording used for them before. */
+  wordOnce?: boolean;
   /** What happens around a young person (a death, a move): their age frames it. */
   framesAge?: boolean;
   /** The kind of look-back the moment takes: only a memorable one for a birth. */
@@ -109,6 +111,7 @@ interface RowShape {
   turnFor?: JournalWordRow["turnFor"];
   sameDay?: string;
   oncePer?: string;
+  wordOnce?: boolean;
   framesAge?: boolean;
   lookBack?: "memorable";
   /** The line says its own time ("Today I turned eighteen."): no words of time passed open it. */
