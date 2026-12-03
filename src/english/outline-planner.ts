@@ -34,6 +34,7 @@ import outlineJournalBank from "../../data/english/parts/outline-journal.json" w
 import type { EntityId } from "../core2/kernel/brands";
 import { stableHash } from "../core2/kernel/ids";
 import { admittedParts, directorSlots } from "./bank-parts";
+import { connectsBack } from "./composed-checks";
 import { joinPieces } from "./english-composition";
 import { SAID_AS_DATA } from "./said-as";
 import {
@@ -913,8 +914,18 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
     // the Constitution to... healthcare"): a section that opens a new
     // paragraph after another leads with a bridge where the row has them and
     // a bridge piece follows the sentence before (its `after` names that
-    // sentence's move). With none that fits, the section opens as it would.
-    if (opens && last && row.bridges?.includes(section.name)) {
+    // sentence's move). With none that fits, the section opens as it would
+    // and the caller is told of the unbridged jump. An opening that already
+    // ties back to the sentence before (composed-checks' `connectsBack`, the
+    // read loop's own measure) needs none (the owner, Dec 2: "that's a
+    // jarring transition").
+    if (
+      opens &&
+      last &&
+      row.bridges?.includes(section.name) &&
+      told[0] &&
+      !connectsBack(told[0].text, last.text)
+    ) {
       const spending = new Map(spent);
       const bridge = wordMove(
         knownHere,
@@ -946,7 +957,7 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
           },
           ...told,
         ];
-      }
+      } else input.onMiss?.(section.name, "bridge", last.move);
     }
     if (opens) paragraph += 1;
     for (const sentence of told)

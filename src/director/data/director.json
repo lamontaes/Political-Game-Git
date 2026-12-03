@@ -1288,6 +1288,11 @@
       "impactParameter": "directorElectionResultImpact"
     },
     {
+      "eventKind": "joint-address",
+      "channel": "cause",
+      "impactParameter": "directorElectionResultImpact"
+    },
+    {
       "eventKind": "executive.emergency-offered",
       "channel": "cause",
       "impactParameter": "directorEmergencyOfferImpact"

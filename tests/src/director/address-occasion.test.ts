@@ -31,7 +31,8 @@ describe("the President's address and its occasion", () => {
   it("is the oath on January 20, a first-year address to Congress, then a State of the Union", () => {
     const record = (date: string) => {
       advanceCore(core, date as never);
-      return core.durableLog.get(`${OPENING_ADDRESS_EVENT}:${date}`);
+      // The calendar's addresses are the federal engine's one record.
+      return core.durableLog.get(`joint-address:${date}`);
     };
     // The opening is the oath where the offices engine recorded it, and no
     // occasion where it did not (a day the calendar does not set).

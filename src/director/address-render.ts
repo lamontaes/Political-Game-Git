@@ -12,6 +12,7 @@
  */
 import { historyOf } from "../core2/past";
 import { joinPieces } from "../english/english-composition";
+import { articleMarked, saidArticles } from "../english/grounded-english";
 import {
   OPENING_SPEECH_BANK,
   type OpeningLevel,
@@ -72,13 +73,19 @@ export function sentenceText(
       const template = TEXT_OF.get(key);
       if (template === undefined) return [];
       return [
-        template.replace(
-          SLOT,
-          (slot, name: string, at: number, whole: string) =>
-            sentence.bare?.[name] !== undefined &&
-            /[,'’]/.test(whole.charAt(at + slot.length))
-              ? sentence.bare[name]!
-              : (sentence.values[name] ?? ""),
+        saidArticles(
+          template.replace(
+            SLOT,
+            (slot, name: string, at: number, whole: string) =>
+              articleMarked(
+                whole,
+                at,
+                sentence.bare?.[name] !== undefined &&
+                  /[,'’]/.test(whole.charAt(at + slot.length))
+                  ? sentence.bare[name]!
+                  : (sentence.values[name] ?? ""),
+              ),
+          ),
         ),
       ];
     }),

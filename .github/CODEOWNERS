@@ -345,6 +345,7 @@
 /tests/src/core2/congress-budget-line-bill.test.ts @lamontaes
 /tests/src/core2/congress-budget-roll-record.test.ts @lamontaes
 /tests/src/core2/congress-federal-readers.test.ts @lamontaes
+/tests/src/core2/congress-cosponsors.test.ts @lamontaes
 /tests/src/core2/congress-committees.test.ts @lamontaes
 /tests/src/core2/congress-federal-routes.test.ts @lamontaes
 /tests/src/core2/congress-senate-floor-trade.test.ts @lamontaes
@@ -1481,6 +1482,7 @@
 /tests/src/core2/law-knowledge.test.ts @lamontaes
 /tests/src/core2/modules/news.traits.test.ts @lamontaes
 /tests/src/core2/modules/press.traits.test.ts @lamontaes
+/tests/src/core2/address-one-record.test.ts @lamontaes
 /tests/src/core2/national-reads.test.ts @lamontaes
 /tests/src/core2/news-followed-delivery.test.ts @lamontaes
 /tests/src/core2/outcome-news.test.ts @lamontaes

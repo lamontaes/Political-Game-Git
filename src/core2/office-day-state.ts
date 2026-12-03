@@ -91,9 +91,9 @@ import {
   type Provision,
 } from "./modules/legislature";
 import {
-  COMMITTEES,
   committeeAssignment,
   committeeRoster,
+  committeeSeatsOf,
   leaderOf,
   seatedCommittees,
   LEADERSHIP_MODULE_ID,
@@ -359,12 +359,7 @@ export function committeesOf(
   memberId: string,
 ): readonly { committee: string; chair: boolean }[] {
   if (!api.state.modules.has(LEADERSHIP_MODULE_ID)) return [];
-  return COMMITTEES.flatMap((committee) => {
-    const roster = committeeRoster(api, chamber, committee);
-    return roster?.memberIds.includes(memberId)
-      ? [{ committee, chair: roster.chairId === memberId }]
-      : [];
-  });
+  return committeeSeatsOf(api, chamber, memberId);
 }
 
 /**

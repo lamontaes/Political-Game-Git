@@ -1,6 +1,24 @@
 {
   "schema": "english-notes-not-rules/1",
   "about": "Grade notes of the owner's that no rule cites by its words, each with the reason it is not a rule. Read by the run's report (npm run words:rules). A note that is unattached and has no row here fails src/english/line-rules.test.ts.",
+  "stockPhrases": [
+    {
+      "words": "I don't like",
+      "why": "He says it of many lines (\"I don't like that\"); in a note it is his verdict, not words a rule keeps from one line (the CTO, Dec 2, 7:51 p.m.)."
+    },
+    {
+      "words": "I have to",
+      "why": "\"I have to say\" and \"what I have to\" run through his talk about many lines; they cite none of them (the CTO, Dec 2, 7:51 p.m.)."
+    },
+    {
+      "words": "the line it answers",
+      "why": "How a grader names the line before a reply; a rule saying \"a reply fits the line it answers\" cites no note that uses the phrase."
+    },
+    {
+      "words": "graded something like",
+      "why": "\"I've graded something like this 1,000 times\" is his remark on how often a kind of line comes up, said of the concession calls and the offers alike."
+    }
+  ],
   "notes": [
     {
       "file": "2026-11-09-batch-2-voice.json",
@@ -99,13 +117,6 @@
       "date": "2026-11-09",
       "note": "13.3, that's the second best.",
       "reason": "Ranks 13.3 second best of its closings; a ranking among lines, not a rule."
-    },
-    {
-      "file": "2026-11-09-batch-2-voice.json",
-      "key": "scene-talk.reply-relent.all-right-you-ve-made-your-case",
-      "date": "2026-11-09",
-      "note": "It sounds like the end of a hearing, not giving in to hold one; it reads as a fragment.",
-      "reason": "Covered by the rule no-dangling-fragments, which already names this fragment (\"You've made your case.\" on its own) but does not cite this note's words; it ends a hearing instead of giving in."
     },
     {
       "file": "2026-11-09-batch-2-voice.json",
@@ -298,20 +309,6 @@
     },
     {
       "file": "voice-notes-batches-11-19.json",
-      "key": "conversation.charge-answer-refuse.i-m-not-going-to-talk-about-that",
-      "date": "2026-10-16",
-      "note": "Oct 16, early morning: batch 14 review: unnatural",
-      "reason": "A one-word verdict (unnatural) on a refusal, with no reason given; the pattern behind it is the evasion rule, cited from the ruling that quotes the line."
-    },
-    {
-      "file": "voice-notes-batches-11-19.json",
-      "key": "scene-talk.reply-refuse.i-m-not-going-to-talk-about-that",
-      "date": "2026-10-16",
-      "note": "Oct 16, early morning: batch 14 review: unnatural",
-      "reason": "A one-word verdict (unnatural) on a refusal, with no reason given; the pattern behind it is the evasion rule, cited from the ruling that quotes the line."
-    },
-    {
-      "file": "voice-notes-batches-11-19.json",
       "key": "scene-talk.reply-deflect.i-ll-have-something-to-say-after-the-vote",
       "date": "2026-10-16",
       "note": "Oct 16, early morning: batch 14 review: the most natural",
@@ -340,13 +337,6 @@
     },
     {
       "file": "voice-notes-batches-11-19.json",
-      "key": "scene-talk.open-react.the-back-of-the-room-was-standing-by-the-end",
-      "date": "2026-10-16",
-      "note": "Oct 16, morning: batch 15 review: doesn't connect",
-      "reason": "Says the line does not connect to the question it answers; that is reply-follows-the-line-before, and this line is one of its cases."
-    },
-    {
-      "file": "voice-notes-batches-11-19.json",
       "key": "scene-talk.reply-ask.where-d-you-drive-in-from",
       "date": "2026-10-16",
       "note": "Oct 16, morning: batch 15 review: creepy",
@@ -358,13 +348,6 @@
       "date": "2026-10-16",
       "note": "Oct 16, morning: batch 15 review: awkward",
       "reason": "Calls \"Go home. I'll call you at eight.\" awkward; a remark on one line with no pattern behind it."
-    },
-    {
-      "file": "voice-notes-batches-11-19.json",
-      "key": "scene-talk.reply-relent.okay-for-you-i-ll-do-it",
-      "date": "2026-10-16",
-      "note": "Oct 16, morning: batch 15 review: a weird answer",
-      "reason": "Says the answer is weird after the question it follows (\"What do you need to get there?\"); that is reply-follows-the-line-before, and this line is one of its cases."
     },
     {
       "file": "voice-notes-batches-11-19.json",
@@ -409,32 +392,88 @@
       "reason": "Liked \"Don't make me chase you.\" (the other version); praise for one line, held good by the ledger."
     },
     {
-      "file": "voice-notes-batches-11-19.json",
-      "key": "scene-talk.reply-apologize.i-will-first-thing-on-the-agenda-in-my-own-words",
-      "date": "2026-10-19",
-      "note": "Oct 19: batch 17 review: makes no sense after the line before it",
-      "reason": "Says the line makes no sense after the line before it; that is reply-follows-the-line-before, cited from the ruling that quotes it."
-    },
-    {
-      "file": "voice-notes-batches-11-19.json",
-      "key": "scene-talk.state-ask.quick-question-before-the-day-eats-us-did-anybody-tell-you-what-you-re",
-      "date": "2026-10-19",
-      "note": "Oct 19, evening: batch 19 review: wording took a step back",
-      "reason": "Says the wording took a step back on \"Before the day eats us\" without naming the fault; a remark on one line, with no pattern behind it."
-    },
-    {
-      "file": "voice-notes-batches-11-19.json",
-      "key": "scene-talk.reply-answer.take-the-message-i-m-not-holding-the-room",
-      "date": "2026-10-19",
-      "note": "Oct 19, evening: batch 19 review: wording took a step back",
-      "reason": "Says the wording took a step back on \"Take the message. I'm not holding the room\" without naming the fault; a remark on one line, with no pattern behind it."
-    },
-    {
       "file": "voice-notes-oct15-28.json",
       "key": "opening-speech.story-fig.plain-ina-sta-across-the-country-unemployment-is-unemployment-rate-percent",
       "date": "2026-10-28",
       "note": "Oct 28: \"'unemployment is 3.4 percent' should be 'is at 3.4 percent'\"",
       "reason": "A wording fix for one slot line (\"is at\" for \"is\"); the line quotes a national figure, which the address should not carry (Oct 27), so the fix is to remove the figure, not to reword it."
+    },
+    {
+      "file": "2026-12-02-owner-this-or-that.json",
+      "key": "scene-talk.follow-answer.a-man-who-ran-four-times-before-he-won-once-he-said-the-calls-started-the-week-a",
+      "date": "2026-12-02",
+      "note": "Q1, neither sounds real: \"They're both really wordy and don't make a ton of sense.\" Shown without the line it answers (\"Who told you that?\"), so not a no-context rule (CTO, f2ea90fd).",
+      "reason": "Shown without the line it answers; the CTO ruled it is not a rule yet (OWNER-DECISIONS, f2ea90fd). It returns on the page with its lead-up."
+    },
+    {
+      "file": "2026-12-02-owner-this-or-that.json",
+      "key": "scene-talk.follow-answer.then-call-the-ones-who-matter-most-and-send-word-through-the-rest-nobody-from-of",
+      "date": "2026-12-02",
+      "note": "Q1, neither sounds real: \"sounds more real, but it's still not great... That's more natural, except reached. I don't like that.\"",
+      "reason": "A single-line dislike of \"reached\" here; filed as a note, as the CTO directed (16:00 UTC), unless it repeats in a line."
+    },
+    {
+      "file": "2026-12-02-owner-this-or-that.json",
+      "key": "outline-theme.question.inaugural-people-ask-me-whether-we-should-keep",
+      "date": "2026-12-02",
+      "note": "Q2, clicked A: \"That's fine... The first sentence is good.\" The second (\"I would, since every life deserves protection, born and unborn\") \"feels like a word or two off.\"",
+      "reason": "A pass, with a word-level doubt about the second sentence; nothing testable to flag."
+    },
+    {
+      "file": "2026-12-02-owner-this-or-that.json",
+      "key": "outline-call.address-to.state-of-the-union-to-the-people-who-voted-for-the-other-party-the-next-are-you",
+      "date": "2026-12-02",
+      "note": "Q3, clicked B: \"definitely more natural, a little wordy on the second sentence.\"",
+      "reason": "A pass, \"a little wordy\"; nothing testable to flag."
+    },
+    {
+      "file": "2026-12-02-owner-this-or-that.json",
+      "key": "outline-call.report.state-of-the-union-wages-in-this-country-have-been-climbing-for",
+      "date": "2026-12-02",
+      "note": "Q4, neither sounds real: \"terrible.\"",
+      "reason": "Two openers he called terrible with no fault named; the address's opening is Story Speeches' (the mayor's concept, Q7)."
+    },
+    {
+      "file": "2026-12-02-owner-this-or-that.json",
+      "key": "outline-call.report.w2-a-good-part-of-what-went-wrong-in-nation-this",
+      "date": "2026-12-02",
+      "note": "Q4, neither sounds real: \"A good part of what went wrong in America is mine to own, and I own it, That is out of place. Most of what I have to say today is about wages. Why is it so specific?\"",
+      "reason": "Single-line dislikes (\"is mine to own, and I own it\", an opening as specific as \"about wages\"), filed as notes as the CTO directed."
+    },
+    {
+      "file": "2026-12-02-owner-this-or-that.json",
+      "key": "scene-talk.follow-thank.that-s-what-i-needed-to-hear-make-the-call-to-opponent-and-then-we-ll-go-home",
+      "date": "2026-12-02",
+      "note": "Q5: \"That's fine, but I've graded something like this 1,000 times, these concession calls.\" Fine as a line; the call needs variety in what is said (CTO, 16:00 UTC).",
+      "reason": "Fine as a line; what fails is how often the concession call says the same thing, which is Story Night's variety work, not a line rule."
+    },
+    {
+      "file": "2026-12-02-owner-this-or-that.json",
+      "key": "outline-call.run.spoken-for-everything-on-the-shelf-has-cost-a-little-more-than-it-should-and",
+      "date": "2026-12-02",
+      "note": "Q9: \"A little more. I don't like that. And families have felt it. I don't like that.\"",
+      "reason": "Single-line dislikes (\"a little more than it should\", \"and families have felt it\"), filed as notes as the CTO directed."
+    },
+    {
+      "file": "2026-12-02-owner-this-or-that.json",
+      "key": "outline-theme.answer.inaugural-i-say-no-and-here-s-why",
+      "date": "2026-12-02",
+      "note": "Q9: \"Disaster and the minimum wage? I'm confused... I say no, and here's why. No, I hate that... The states can set a wage that fits what living there costs. No, I don't like that.\" The rule no-announced-reason; an address doesn't jump topics in one box (Story Speeches). Graded against the \"here's why\" piece only: \"the disaster\" was his confusion at the topic jump, not a fault of the bridge line (CTO, f2ea90fd).",
+      "reason": "The \"here's why\" turn is the rule no-announced-reason; the topic jump in one box and \"living there\" go to Story Speeches as notes."
+    },
+    {
+      "file": "2026-12-02-owner-this-or-that.json",
+      "key": "outline-theme.contrast.inaugural-you-ll-hear-plenty-of-folks-in-washington-say-we-ought-to",
+      "date": "2026-12-02",
+      "note": "Q10, clicked B: \"number 2 sounds more real. You'll hear plenty of folks in Washington say we ought to raise the federal minimum wage. I like that part.\"",
+      "reason": "Praise of a plain contrast line; the pass the writers are pointed to."
+    },
+    {
+      "file": "2026-12-02-owner-this-or-that.json",
+      "key": "outline-theme.stand.inaugural-i-disagree-and-here-s-why",
+      "date": "2026-12-02",
+      "note": "Q10: \"Saying, I disagree and here's why. I hate that. That keeps popping up... The states can set a living wage. That's just another statement.\" The rule no-announced-reason.",
+      "reason": "The \"here's why\" turn is the rule no-announced-reason; \"just another statement\" is a single-line note."
     }
   ]
 }

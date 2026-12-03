@@ -1401,6 +1401,22 @@ const contentStems = (sentence: string): Set<string> =>
   );
 
 /**
+ * Whether a sentence ties back to the one before it: one of its first words
+ * reaches back (a pronoun, "then", "so", "but": `connectBack`), or it shares a
+ * content word with it. The one definition: the `sentence-connects` check
+ * reads it, and the outline planner reads it to bridge a jump into a new
+ * subject only where the opening does not already tie back.
+ */
+export const connectsBack = (sentence: string, before: string): boolean => {
+  const reaches = words(sentence)
+    .slice(zero, CONNECT_OPENING_WORDS)
+    .some((word) => CONNECT_BACK.has(word.toLowerCase()));
+  if (reaches) return true;
+  const stems = contentStems(before);
+  return [...contentStems(sentence)].some((stem) => stems.has(stem));
+};
+
+/**
  * A sentence in a line that does not connect to the sentence before it in
  * the same line: it shares no content word with it, and none of its first
  * words reaches back (a pronoun, "then", "so", "but": `connectBack`). Only a
@@ -1426,12 +1442,7 @@ export const sentenceConnects: ComposedCheck = (text) => {
           words(after).length <= value("ackMostWords")
         )
           continue;
-        const reaches = words(after)
-          .slice(zero, CONNECT_OPENING_WORDS)
-          .some((word) => CONNECT_BACK.has(word.toLowerCase()));
-        const stems = contentStems(before);
-        const shares = [...contentStems(after)].some((stem) => stems.has(stem));
-        if (!reaches && !shares)
+        if (!connectsBack(after, before))
           found.push(
             breakOf(
               "sentence-connects",
