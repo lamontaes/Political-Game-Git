@@ -176481,6 +176481,1021 @@
         "a-crowd-gathers-before-the-meeting"
       ],
       "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-voted-the-last-time-was-on-the-ballot-and-i-d-like-a-choice-this-time-i-ll-sig",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I voted the last time {office} was on the ballot, and I'd like a choice this time. I'll sign.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": [
+            "signed",
+            "voted-last",
+            "office"
+          ],
+          "excludesFacts": [
+            "would-not-sign"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I sat out the last one for {office}. If a petition is how someone gets on the ballot, I'll sign yours.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": [
+            "signed",
+            "sat-out-last",
+            "office"
+          ],
+          "excludesFacts": [
+            "would-not-sign"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "What I care about most is {about}, and you're on my side of it. I'll sign. Tell me what you'd do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": [
+            "signed",
+            "stand-with",
+            "about"
+          ],
+          "excludesFacts": [
+            "would-not-sign"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I care about {about}, and we land in different places on it. I'll sign anyway, because the ballot should have more than one side.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": [
+            "signed",
+            "stand-apart",
+            "about"
+          ],
+          "excludesFacts": [
+            "would-not-sign"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-signed-for-too-i-d-rather-see-both-of-you-on-the-ballot-for",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I signed for {rival} too. I'd rather see both of you on the ballot for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": [
+            "signed",
+            "rival-signed",
+            "rival",
+            "office"
+          ],
+          "excludesFacts": [
+            "would-not-sign"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-agree.what-i-care-about-most-is-if-you-ll-talk-about-it-i-ll-sign",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "What I care about most is {about}. If you'll talk about it, I'll sign.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": [
+            "signed",
+            "about"
+          ],
+          "excludesFacts": [
+            "would-not-sign"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'll earn your vote on {about}, not just your name.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": [
+            "stand-apart",
+            "about"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'll try to be worth the vote you cast for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": [
+            "voted-last",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. {rival} and I will both be on the ballot for {office} because of people like you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": [
+            "rival-signed",
+            "rival",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I hope I'll see you at the polls for {office} this time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": [
+            "sat-out-last",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'll keep my word on {about}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": [
+            "stand-with",
+            "about"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I vote every time, and I decide at the polls. I won't sign a petition for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": [
+            "would-not-sign",
+            "voted-last",
+            "office"
+          ],
+          "excludesFacts": [
+            "door-pressed"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-didn-t-vote-last-time-and-i-m-not-going-to-start-by-signing-for",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I didn't vote last time, and I'm not going to start by signing for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": [
+            "would-not-sign",
+            "sat-out-last",
+            "office"
+          ],
+          "excludesFacts": [
+            "door-pressed"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-already-signed-for-i-won-t-put-my-name-on-two-petitions-for",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I already signed for {rival}. I won't put my name on two petitions for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": [
+            "would-not-sign",
+            "rival-signed",
+            "rival",
+            "office"
+          ],
+          "excludesFacts": [
+            "door-pressed"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-decline.is-what-i-care-about-and-we-re-on-different-sides-of-it-i-can-t-sign-for-you-on",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "{about} is what I care about, and we're on different sides of it. I can't sign for you on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": [
+            "would-not-sign",
+            "stand-apart",
+            "about",
+            "office"
+          ],
+          "excludesFacts": [
+            "door-pressed"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-decline.is-what-i-care-about-and-you-re-on-my-side-of-it-but-i-don-t-sign-petitions-at-t",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "{about} is what I care about, and you're on my side of it, but I don't sign petitions at the door. Come back when you're on the ballot.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": [
+            "would-not-sign",
+            "stand-with",
+            "about"
+          ],
+          "excludesFacts": [
+            "door-pressed"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "{about} matters to me, and I don't know where you stand on it. I won't sign until I do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": [
+            "would-not-sign",
+            "about"
+          ],
+          "excludesFacts": [
+            "door-pressed",
+            "stand"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.follow-press.you-vote-every-time-wouldn-t-you-rather-have-a-choice-on-the-ballot-for",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "You vote every time. Wouldn't you rather have a choice on the ballot for {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "decline",
+          "requiresFacts": [
+            "voted-last",
+            "office"
+          ],
+          "setsFacts": [
+            "door-pressed"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-ll-weigh-the-ballot-in-the-booth-not-at-the-door-good-luck-with",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'll weigh the ballot in the booth, not at the door. Good luck with {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.follow-press.you-vote-every-time-wouldn-t-you-rather-have-a-choice-on-the-ballot-for",
+          "requiresFacts": [
+            "would-not-sign",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-press.signing-is-a-way-to-have-a-say-in-before-it-takes-a-minute",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Signing is a way to have a say in {office} before {vote-day}. It takes a minute.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "decline",
+          "requiresFacts": [
+            "sat-out-last",
+            "office",
+            "vote-day"
+          ],
+          "setsFacts": [
+            "door-pressed"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.reply-decline.maybe-i-ll-have-a-say-before-it-won-t-be-on-a-petition",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Maybe I'll have a say before {vote-day}. It won't be on a petition.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.follow-press.signing-is-a-way-to-have-a-say-in-before-it-takes-a-minute",
+          "requiresFacts": [
+            "would-not-sign",
+            "vote-day"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.follow-press.signing-for-me-takes-nothing-from-it-only-keeps-the-ballot-open-for",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Signing for me takes nothing from {rival}. It only keeps the ballot open for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "decline",
+          "requiresFacts": [
+            "rival-signed",
+            "rival",
+            "office"
+          ],
+          "setsFacts": [
+            "door-pressed"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-decline.keep-the-ballot-open-without-me-i-ve-given-my-name-already",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Keep the ballot open without me. I've given {rival} my name already.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.follow-press.signing-for-me-takes-nothing-from-it-only-keeps-the-ballot-open-for",
+          "requiresFacts": [
+            "would-not-sign",
+            "rival"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.follow-press.we-can-disagree-on-and-still-give-the-ballot-a-second-name-for",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "We can disagree on {about} and still give the ballot a second name for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "decline",
+          "requiresFacts": [
+            "stand-apart",
+            "about",
+            "office"
+          ],
+          "setsFacts": [
+            "door-pressed"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-decline.that-s-fair-and-my-answer-s-still-no-i-d-want-to-hear-you-out-on-first",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "That's fair, and my answer's still no. I'd want to hear you out on {about} first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.follow-press.we-can-disagree-on-and-still-give-the-ballot-a-second-name-for",
+          "requiresFacts": [
+            "would-not-sign",
+            "about"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-press.then-you-know-what-i-d-do-on-a-signature-only-gets-me-the-chance-to-do-it",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "So you know what I'd do on {about}. A signature only gets me the chance to do it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "decline",
+          "requiresFacts": [
+            "stand-with",
+            "about"
+          ],
+          "setsFacts": [
+            "door-pressed"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.reply-decline.a-chance-to-do-it-on-is-more-than-i-ll-promise-at-the-door-come-back-after-you-v",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "A chance to do it on {about} is more than I'll promise at the door. Come back after you've filed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.follow-press.then-you-know-what-i-d-do-on-a-signature-only-gets-me-the-chance-to-do-it",
+          "requiresFacts": [
+            "would-not-sign",
+            "about"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-accept.i-understand-ask-me-about-when-i-come-back-and-i-ll-have-an-answer",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I understand. Ask me about {about} when I come back, and I'll have an answer.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "decline",
+          "requiresFacts": [
+            "about"
+          ],
+          "excludesFacts": [
+            "stand"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair enough. I'll be on the ballot, or I won't, and either way I'll ask you about {office} again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "ask-signature",
+          "key": "door",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "decline",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the door)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "door"
+      },
+      "elements": [
+        "door-lets-a-candidate-meet-neighbors",
+        "petition-the-hustle-before-the-deadline"
+      ],
+      "bearing": "calm"
     }
   ]
 }
