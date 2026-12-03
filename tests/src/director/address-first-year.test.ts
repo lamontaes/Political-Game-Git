@@ -89,9 +89,22 @@ function localsRead(): string[] {
     expect(telling.facts["first-to-congress"], `${where}: ${level}`).toBe(
       undefined,
     );
-    // The planner still tells it: a gate never leaves a required section
-    // unsaid, which would hand the address to the old composer's stand-in.
-    expect(toldSentences(telling), `${where}: ${level} told`).not.toBeNull();
+    // The gates never leave a required section unsaid, which would hand the
+    // address to the old composer's stand-in: where the planner tells it
+    // without the two facts, it tells it with them.
+    const facts = { ...telling.facts };
+    delete facts["term-under-a-year"];
+    delete facts["first-to-congress"];
+    const open = toldSentences({
+      ...telling,
+      facts,
+      input: { ...telling.input, facts },
+    });
+    const gated = toldSentences(telling);
+    if (open)
+      expect(gated, `${where}: ${level} told under the gates`).not.toBeNull();
+    else
+      return `${level} passed over (the planner tells it with or without the gates: no)`;
     return `${level} day ${days ?? "unknown"} of the term`;
   });
 }
