@@ -5,7 +5,8 @@
  * its first spring; every address the governor or the mayor gave is found by
  * its record, and a local outlet's story of it is printed within a day and
  * carries a line the speaker said. A place whose first spring holds neither
- * address is passed over and named. Seed from GOLDEN_PATH_SEED (random when
+ * address is passed over and named; draws go on until a governor's and a
+ * mayor's address have both been checked. Seed from GOLDEN_PATH_SEED (random when
  * unset), printed with the place.
  */
 import { randomBytes } from "node:crypto";
@@ -33,7 +34,8 @@ it("prints a governor's and a mayor's address the day after, naming what was sai
   setBookkeeping(false);
   const passedOver: string[] = [];
   let checked = 0;
-  for (let k = 0; k < DRAWS && checked < 2; k += 1) {
+  const kindsSeen = new Set<string>();
+  for (let k = 0; k < DRAWS && (checked < 2 || kindsSeen.size < 2); k += 1) {
     const place = drawPlace(`${seed}:${k}`, "address-story-next-day");
     const where = `${place.name} (${place.key}), seed ${seed}:${k}`;
     const { core } = buildBenchWorld(place.seed, gameStartDate(), {
@@ -53,6 +55,7 @@ it("prints a governor's and a mayor's address the day after, naming what was sai
       api.moduleState("news").table("stories").rows() as unknown as PrintedRow[]
     ).filter((s) => s.kind === "press.printed");
     for (const id of addresses) {
+      kindsSeen.add(id.slice(0, id.indexOf(".")));
       const date = id.slice(id.indexOf(":") + 1);
       const told = printed
         .filter(
@@ -84,4 +87,10 @@ it("prints a governor's and a mayor's address the day after, naming what was sai
     checked,
     `a place with an address in ${DRAWS} draws; passed over: ${passedOver.join("; ")}`,
   ).toBeGreaterThan(0);
+  // Both kinds of address are checked across the draws, so the town's own
+  // is not left to the governor's.
+  expect(
+    [...kindsSeen].sort(),
+    `a governor's and a mayor's address both checked in ${DRAWS} draws; passed over: ${passedOver.join("; ")}`,
+  ).toEqual(["governor", "mayor"]);
 }, 2_400_000);
