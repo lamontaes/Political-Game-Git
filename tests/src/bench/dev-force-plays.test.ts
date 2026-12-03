@@ -12,8 +12,10 @@
  * advice is not here: its scene is cut by the director's board ("no-room", src/director/board.ts:844:
  * rank 5 of the life's pace of 4), and its timing is `next-together`, which `registerWaiting` never
  * opens (src/director/ledger.ts:2090; pool item director-a-waiting-scene-is-never-played, fix 3).
- * A drawn place may not hold a kind's case (a player too young to file anywhere, a job already held,
- * a race the votes win): the draw moves to the next place and names each place passed over and why.
+ * A drawn place may not hold a kind's case (a player too young to file anywhere, a race the votes
+ * win, a family filing in a life with no other adult at home, whom the filing's stake is read from:
+ * src/director/family-stake.ts): the draw moves to the next place and names each place passed over
+ * and why.
  * Set `R4_SEED` to replay one run's places.
  */
 import { randomBytes } from "node:crypto";
@@ -28,7 +30,7 @@ const KINDS = [
   "family-filing",
   "race-lost",
 ] as const;
-const MOST_DRAWS = Number(process.env.R4_DRAWS ?? 8);
+const MOST_DRAWS = Number(process.env.R4_DRAWS ?? 14);
 const SEED = process.env.R4_SEED ?? randomBytes(8).toString("hex");
 
 interface Packet {
@@ -106,6 +108,30 @@ it("a forced kind plays through the player's own advance: the concession call, f
       ).json?.packet;
     for (const kind of KINDS) {
       if (played.has(kind)) continue;
+      if (kind === "family-filing") {
+        // The relative who asks is cast from the household's other adults (the stake is read from
+        // their money and the filer's time); a life with none has no such scene to play.
+        const core = benchWorld().core!;
+        const me = core.people.get(playerId as never)!;
+        const adults = [
+          ...(core.households.get(me.householdId)?.memberIds ?? []),
+        ]
+          .map((id) => core.people.get(id))
+          .filter(
+            (row) =>
+              row &&
+              row.alive &&
+              row.id !== me.id &&
+              row.birthDate <=
+                `${Number(core.date.slice(0, 4)) - 18}${core.date.slice(4)}`,
+          );
+        if (adults.length === 0) {
+          passedOver.push(
+            `${where}: family-filing skipped, no other adult in the player's household`,
+          );
+          continue;
+        }
+      }
       const forced = await ask("POST", "/api/dev/scene-trace/force", {
         typeKey: kind,
       });
