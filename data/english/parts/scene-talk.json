@@ -85865,32 +85865,6 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-turns-the-television-down-and-the-room-goes-quiet-around-you",
-      "move": "narrate-narrate",
-      "kind": "spoken",
-      "text": "{name} turns the television down, and the room goes quiet around you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "concession-call",
-          "key": "loss",
-          "step": "narrate",
-          "move": "narrate",
-          "role": "narrator",
-          "requiresFacts": ["name"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "narrate",
-        "key": "loss"
-      },
-      "elements": ["close-count-ends-in-a-concession"]
-    },
-    {
       "key": "scene-talk.open-greet.we-need-to-talk-about-the-call-to-opponent",
       "move": "open-greet",
       "kind": "spoken",
@@ -100612,37 +100586,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "ask",
-        "key": "loss"
-      },
-      "elements": [
-        "concession-thanks-the-ones-who-worked",
-        "concession-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-answer.then-call-the-ones-who-matter-most-and-send-word-through-the-rest-nobody-from-of",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "Then call the ones who matter most, and send word through the rest. Nobody from {office} will care how it reached them.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "concession-call",
-          "key": "loss",
-          "after": "scene-talk.reply-ask.what-if-some-of-them-have-already-gone-home-from-office-do-i-call-them-one-by-on",
-          "beat": "condition",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
         "key": "loss"
       },
       "elements": [
