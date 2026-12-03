@@ -128,7 +128,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - Story Speeches' (#11314 and the address batches as each is pushed): **Story Night**.
 - Story Home's (#11164 at 5a545c77, #11171 at 17402211, #11238 at 948c5c7c): **Story Speeches**, a full pre-grade after Night's.
 - Story Filing's #11320 (`invite-meeting`) and Story Home's #11321 (the `said` values): **Story Home** grades #11320, and **Story Speeches** grades #11321.
-- **Story Home, now** (CTO, Dec. 3): the Story lead's SL13 letter lines (#11352), the 2 changed `invite-meeting` lines on #11334 (SL16), then the job mentor's lines on #11355 (SL15).
+- **Story Home, now** (CTO, Dec. 3): the Story lead's SL13 letter lines (#11352), the 2 changed `invite-meeting` lines on #11334 (SL16), after the 12 reply pairs on #11334 (the lead's 15:00 UTC post).
 
 ### Story lead
 
@@ -178,7 +178,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - `up #11355 #11356` **SL14. A waiting scene is never played** (Reader's R4, #11349): the mentor's advice can't build for two reasons. The board cuts it as "no-room" (`src/director/board.ts:844`). And its `next-together` timing is never opened by `registerWaiting` (`src/director/ledger.ts:2090`). That's fix 3 of pool item `director-a-waiting-scene-is-never-played`. The owner wants a mentor "but not always", so this is how the mentor reaches a player at all.
   - **Done when:** in a drawn life where the party asks the player, the mentor's advice plays once when the board picks it; a test fails on main.
 
-- **SL15. The job mentor's lines** (was SF3; Story Filing has been quiet since 19:21 UTC, Dec. 2). In #11355, write the job mentor's `mentor-advice` lines to the slots in your first SL14 post, beside #11299's party-mentor lines. Use his rules: plain speech, names by tie, no riddle lines. Story Home grades them on played lines.
+- `dropped (CTO, Dec. 3, 10:45 a.m.: jobs happen in the background, his Nov. 24 rule; only the party's mentor plays the advice scene)` **SL15. The job mentor's lines** (was SF3; Story Filing has been quiet since 19:21 UTC, Dec. 2). In #11355, write the job mentor's `mentor-advice` lines to the slots in your first SL14 post, beside #11299's party-mentor lines. Use his rules: plain speech, names by tie, no riddle lines. Story Home grades them on played lines.
   - **Done when:** the lines are up for grading on #11355.
 - **SL16. #11334's two failed `invite-meeting` lines** (Story Home's played grade, 03:37 UTC). #11320 merged into your branch on Dec. 2, so change the 2 in place there. Then judge the 12 reply pairs `guards` flags, and fix the reading line in the PR body.
   - **Done when:** both are changed, #11334's checks are green, and Story Home's re-grade is asked for.
@@ -193,7 +193,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - `done (merged into #11334's branch, Dec. 2)` **SF1. `invite-meeting` lines** on `story-lead/party-meeting-invite-scene` (the lead's 18:45 UTC post): the chair calls to invite the player to the meeting on `{day}`. Replies are ask, agree and decline; after a no, press or accept. With `guest`, the chair says anyone's welcome and going doesn't sign them up. Open the PR from that branch.
 - `done (printed read)` **SF2. Grade Story Campaign's beats** (above).
 
-- `moved to the Story lead (SL15)` **SF3. The mentor's advice, for both mentors** (the Story lead's SL14 posts, #10703 09:07 to 10:04 UTC). Extend #11299's `mentor-advice` lines to the job's mentor as well as the party's, to the slots in the lead's first SL14 post. Use his rules: plain speech, names by tie, no riddle lines. Put it up for grading. Story Home grades it on played lines once SL14 makes the scene play.
+- `dropped (see SL15)` **SF3. The mentor's advice, for both mentors** (the Story lead's SL14 posts, #10703 09:07 to 10:04 UTC). Extend #11299's `mentor-advice` lines to the job's mentor as well as the party's, to the slots in the lead's first SL14 post. Use his rules: plain speech, names by tie, no riddle lines. Put it up for grading. Story Home grades it on played lines once SL14 makes the scene play.
 
 ### Story Campaign
 
