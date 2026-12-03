@@ -12195,6 +12195,257 @@
       "author": "the call-and-charge writer",
       "date": "2026-11-24",
       "after": ["stand", "stand-reason", "acknowledge", "pledge"]
+    },
+    {
+      "key": "outline-call.report.state-o-pay-in-slipped-this-year-and-i-d-be-lying-to-say-otherwise",
+      "move": "report",
+      "kind": "spoken",
+      "text": "Pay in {realm-name} slipped this year, and I'd be lying to say otherwise.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "report",
+          "tie": "record",
+          "requiresFacts": ["realm-name", "pay-worse"]
+        }
+      ],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-guarded"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-call.report.state-o-there-is-more-work-in-than-a-year-ago-and-each-job-is-a-family-i-m-gla",
+      "move": "report",
+      "kind": "spoken",
+      "text": "There is more work in {realm-name} than a year ago, and each job is a family I'm glad to see working.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "report",
+          "tie": "record",
+          "requiresFacts": ["realm-name", "jobs-better"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-call.report.state-o-added-work-this-year-and-the-and-i-have-a-stake-in-keeping-it-that-way",
+      "move": "report",
+      "kind": "spoken",
+      "text": "{realm-name} added work this year, and the {body-word} and I have a stake in keeping it that way.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "report",
+          "tie": "record",
+          "requiresFacts": ["realm-name", "jobs-better", "body-word"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-mediating"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-call.report.state-o-jobs-got-harder-to-find-in-this-year-and-i-d-rather-say-so-first-than-",
+      "move": "report",
+      "kind": "spoken",
+      "text": "Jobs got harder to find in {realm-name} this year, and I'd rather say so first than hear it from you.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "report",
+          "tie": "record",
+          "requiresFacts": ["realm-name", "jobs-worse"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-call.report.state-o-we-took-in-more-than-we-spent-in-this-year-and-what-we-do-with-the-roo",
+      "move": "report",
+      "kind": "spoken",
+      "text": "We took in more than we spent in {realm-name} this year, and what we do with the room is the real question.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "report",
+          "tie": "record",
+          "requiresFacts": ["realm-name", "condition-budget-ahead"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-call.report.state-o-spent-more-than-it-took-in-this-year-and-everything-on-the-table-is-me",
+      "move": "report",
+      "kind": "spoken",
+      "text": "{realm-name} spent more than it took in this year, and everything on the table is measured against that.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "report",
+          "tie": "record",
+          "requiresFacts": ["realm-name", "condition-budget-short"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-meticulous",
+        "personality-v1:facet-guarded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-call.report.state-o-the-books-in-got-tighter-this-year-and-the-and-i-both-know-it",
+      "move": "report",
+      "kind": "spoken",
+      "text": "The books in {realm-name} got tighter this year, and the {body-word} and I both know it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "report",
+          "tie": "record",
+          "requiresFacts": ["realm-name", "condition-budget-worse", "body-word"]
+        }
+      ],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-call.report.state-o-the-books-in-are-in-better-shape-than-last-year-and-i-d-like-to-keep-t",
+      "move": "report",
+      "kind": "spoken",
+      "text": "The books in {realm-name} are in better shape than last year, and I'd like to keep them there.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "report",
+          "tie": "record",
+          "requiresFacts": ["realm-name", "condition-budget-better"]
+        }
+      ],
+      "lean": ["personality-v1:facet-ambitious", "personality-v1:facet-proud"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-call.report.state-o-there-s-more-to-be-hopeful-about-in-than-there-was-a-year-ago-and-i-ll",
+      "move": "report",
+      "kind": "spoken",
+      "text": "There's more to be hopeful about in {realm-name} than there was a year ago, and I'll show where.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "report",
+          "tie": "record",
+          "requiresFacts": ["realm-name", "kind-hopeful"]
+        }
+      ],
+      "lean": ["personality-v1:facet-charming", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-call.report.state-o-i-d-be-doing-no-favors-if-i-called-this-year-ordinary-it-wasn-t",
+      "move": "report",
+      "kind": "spoken",
+      "text": "I'd be doing {realm-name} no favors if I called this year ordinary. It wasn't.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "report",
+          "tie": "record",
+          "requiresFacts": ["realm-name", "kind-crisis"]
+        }
+      ],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-dramatic"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-call.report.state-o-families-across-have-gone-through-of-losing-work-and-nothing-i-say-ton",
+      "move": "report",
+      "kind": "spoken",
+      "text": "Families across {nation} have gone through {run-span} of losing work, and nothing I say tonight makes that smaller.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "report",
+          "tie": "record",
+          "requiresFacts": ["nation", "run-hard", "run-jobs-lost", "run-span"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sensitive",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-call.report.state-o-for-the-cost-of-getting-by-has-climbed-and-families-across-have-felt-e",
+      "move": "report",
+      "kind": "spoken",
+      "text": "For {run-span} the cost of getting by has climbed, and families across {nation} have felt every bit of it.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "report",
+          "tie": "record",
+          "requiresFacts": [
+            "nation",
+            "run-hard",
+            "run-prices-ahead",
+            "run-span"
+          ]
+        }
+      ],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
     }
   ]
 }
