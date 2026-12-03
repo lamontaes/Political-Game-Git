@@ -196161,10 +196161,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-promise.then-i-ll-say-it-plainly-on-issue-and-i-ll-tell-you-when-i-ve-done-it",
+      "key": "scene-talk.reply-promise.then-i-ll-say-it-plainly-to-the-people-in-place-and-i-ll-tell-you-when-i-ve-done",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "Then I'll say it plainly on {issue}, and I'll tell you when I've done it.",
+      "text": "Then I'll say it plainly to the people in {place}, and I'll tell you when I've done it.",
       "uses": [
         {
           "subject": "scene",
@@ -196174,7 +196174,7 @@
           "purpose": "rival-word",
           "key": "news-received",
           "after": "answer",
-          "requiresFacts": ["issue"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
