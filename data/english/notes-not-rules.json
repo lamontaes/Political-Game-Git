@@ -1,6 +1,24 @@
 {
   "schema": "english-notes-not-rules/1",
   "about": "Grade notes of the owner's that no rule cites by its words, each with the reason it is not a rule. Read by the run's report (npm run words:rules). A note that is unattached and has no row here fails src/english/line-rules.test.ts.",
+  "stockPhrases": [
+    {
+      "words": "I don't like",
+      "why": "He says it of many lines (\"I don't like that\"); in a note it is his verdict, not words a rule keeps from one line (the CTO, Dec 2, 7:51 p.m.)."
+    },
+    {
+      "words": "I have to",
+      "why": "\"I have to say\" and \"what I have to\" run through his talk about many lines; they cite none of them (the CTO, Dec 2, 7:51 p.m.)."
+    },
+    {
+      "words": "the line it answers",
+      "why": "How a grader names the line before a reply; a rule saying \"a reply fits the line it answers\" cites no note that uses the phrase."
+    },
+    {
+      "words": "graded something like",
+      "why": "\"I've graded something like this 1,000 times\" is his remark on how often a kind of line comes up, said of the concession calls and the offers alike."
+    }
+  ],
   "notes": [
     {
       "file": "2026-11-09-batch-2-voice.json",

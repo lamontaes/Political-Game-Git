@@ -45,6 +45,14 @@ interface NoteNotRule {
 export interface NotesNotRulesFile {
   readonly schema: "english-notes-not-rules/1";
   readonly about: string;
+  /**
+   * Phrases he says of many lines ("I don't like that"), each with why: four
+   * words that hold one are never a citation (the CTO, Dec 2, 7:51 p.m.).
+   */
+  readonly stockPhrases?: readonly {
+    readonly words: string;
+    readonly why: string;
+  }[];
   readonly notes: readonly NoteNotRule[];
 }
 
@@ -100,9 +108,16 @@ export function gradeNotesOf(
 /**
  * Whether a rule cites the note: some four words of the note run through
  * the words a rule keeps from him (`from` and `examples`), or the whole note
- * sits inside one of them.
+ * sits inside one of them. Four words that hold a stock phrase (`stock`)
+ * cite nothing: he says them of many lines.
  */
-function noteMatcher(rules: readonly LineRule[]): (note: string) => boolean {
+function noteMatcher(
+  rules: readonly LineRule[],
+  stock: readonly string[] = [],
+): (note: string) => boolean {
+  const stockRuns = stock.map((words) => ` ${normalWords(words).join(" ")} `);
+  const cites = (gram: string) =>
+    !stockRuns.some((run) => ` ${gram} `.includes(run));
   const said = rules.flatMap((rule) => [
     ...rule.from.map((entry) => entry.words),
     ...(rule.examples ?? []).map((entry) => entry.words),
@@ -118,8 +133,8 @@ function noteMatcher(rules: readonly LineRule[]): (note: string) => boolean {
     const words = normalWords(note);
     if (!words.length) return false;
     if (
-      grams(normalWords(note.replace(HEADING, ""))).some((gram) =>
-        seen.has(gram),
+      grams(normalWords(note.replace(HEADING, ""))).some(
+        (gram) => seen.has(gram) && cites(gram),
       )
     )
       return true;
@@ -154,7 +169,10 @@ export function readingOf(
   rulings: RulingsReadFile,
   reasons: NotesNotRulesFile,
 ): ReadingReport {
-  const attached = noteMatcher(rules);
+  const attached = noteMatcher(
+    rules,
+    (reasons.stockPhrases ?? []).map((phrase) => phrase.words),
+  );
   const why = new Map(
     reasons.notes.map((row) => [`${row.file}::${row.key}`, row]),
   );
