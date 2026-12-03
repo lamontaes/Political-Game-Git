@@ -57,7 +57,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - `done #11326` **C2. Other members' bills carry co-sponsors** (stopgap `SG-LEGISLATURE-cosponsors-player-bills`). Members sign on to the bills they agree with, by the one rule every member uses, so the chair's names-on-the-bill term reads something. Remove the stopgap row.
   - **Done when:** at three drawn seeds, members' bills carry co-sponsors; the committee rows show the term nonzero where co-sponsors exist; a test fails on main; post before and after on hearings and acts.
 - `done` CTO's to fold: #11315 (count script), merged.
-- **C3. Why the law leans to each world's House majority** (your C1 flag). In all five worlds, the law in force on 8 to 11 of the 12 open questions already sits on the House majority's side. Read the 1925 history's enactments by party to confirm that the history, not a fixed answer, put it there. Build nothing unless you find a fault.
+- `done` **C3. Why the law leans to each world's House majority** (your C1 flag). In all five worlds, the law in force on 8 to 11 of the 12 open questions already sits on the House majority's side. Read the 1925 history's enactments by party to confirm that the history, not a fixed answer, put it there. Build nothing unless you find a fault.
   - **Done when:** the table is posted ("Congress: C3 posted").
 
 - **C4. `bill-sections`, two tests red on main** (the Story lead's 23:37 UTC find; they fail at 0c29e33e and at today's tip). Find the cause and fix it, or post that a change of yours made it.
@@ -110,7 +110,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - **The read loop (#11296) is on main** (merged 2:57 p.m. ET), so full pre-grades on played lines can start.
 - Story Night's six (#11214, #11230, #11259, #11291, #11301, #11313) and #11323: **Story Speeches**, a full pre-grade at their new heads.
 - Story Filing's (#11173, #11222, #11231, #11234, #11237, #11292, #11299): **Story Home**, after its plain-sense reread.
-- Story Campaign's open beats (#11245, #11248, #11249, #11250, #11251, #11263, #11295): Story Filing read them as printed at 19:21 UTC. **Story Filing**, play them on the read loop now and re-grade.
+- Story Campaign's open beats (#11245, #11248, #11249, #11250, #11251, #11263, #11295), #11187 (the town hall, SC4 done) and #11347 (the endorsement row): Story Filing has been quiet since 19:21 UTC, so by the two-hour fallback **Story Night** grades them on played lines, after the Speeches heads it's grading now.
 - Story Speeches' (#11314 and the address batches as each is pushed): **Story Night**.
 - Story Home's (#11164 at 5a545c77, #11171 at 17402211, #11238 at 948c5c7c): **Story Speeches**, a full pre-grade after Night's.
 - Story Filing's #11320 (`invite-meeting`) and Story Home's #11321 (the `said` values): **Story Home** grades #11320, and **Story Speeches** grades #11321.
@@ -167,9 +167,9 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 ### Story Campaign
 
 - `up #11187` **SC1. #11187** (the town hall) is red on `repository` and `validate`. Merge main in and fix what's yours.
-- **SC4. #11187 still holds a line he failed this morning:** "I came hoping you'd say something closer to my side on {issue}. Was it ever open for people in {place}, or was it settled before you walked in?" (his words: "Like, that's not how people talk", and "I get what it's trying to say, but that doesn't make any sense"). Change it or delete it. Then check the batch for any other line his four grades cover.
+- `up #11187` **SC4. #11187 still holds a line he failed this morning:** "I came hoping you'd say something closer to my side on {issue}. Was it ever open for people in {place}, or was it settled before you walked in?" (his words: "Like, that's not how people talk", and "I get what it's trying to say, but that doesn't make any sense"). Change it or delete it. Then check the batch for any other line his four grades cover.
 - **SC2. Merge main into your open beats PRs** so their checks run fresh once Actions is back.
-- **SC3. The endorsement glossary row** (Story Filing's read of #11290 on #10377, after it merged). "A candidate asks someone, or a group answers on its own, and the answer is yes or no, and either is kept" is the game's record talking. Say what the word means first, a public backing, and claim no effect a record doesn't show. Put the new row up for grading.
+- `up #11347` **SC3. The endorsement glossary row** (Story Filing's read of #11290 on #10377, after it merged). "A candidate asks someone, or a group answers on its own, and the answer is yes or no, and either is kept" is the game's record talking. Say what the word means first, a public backing, and claim no effect a record doesn't show. Put the new row up for grading.
 
 ### Story Night
 
