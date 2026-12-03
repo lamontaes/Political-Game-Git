@@ -105,7 +105,8 @@
         "executive-action",
         "mayor.address",
         "governor.address",
-        "president.address"
+        "president.address",
+        "joint-address"
       ]
     },
     "endedDays": {
@@ -2750,6 +2751,43 @@
           },
           "causeEngine": "opening-story",
           "causeRecord": "president.address",
+          "setting": ["home"],
+          "said": "speaker",
+          "bind": {
+            "speaker": "counterpart",
+            "audience": "household"
+          }
+        },
+        {
+          "match": {
+            "label": "cause:event:joint-address",
+            "causeFacts": [
+              {
+                "key": "address:president",
+                "is": "subject"
+              }
+            ]
+          },
+          "causeEngine": "office-day-federal",
+          "causeRecord": "joint-address",
+          "bind": {
+            "speaker": "subject",
+            "aide": "staff",
+            "audience": "audience"
+          }
+        },
+        {
+          "match": {
+            "label": "cause:event:joint-address",
+            "causeFacts": [
+              {
+                "key": "address:president",
+                "is": "other"
+              }
+            ]
+          },
+          "causeEngine": "office-day-federal",
+          "causeRecord": "joint-address",
           "setting": ["home"],
           "said": "speaker",
           "bind": {
