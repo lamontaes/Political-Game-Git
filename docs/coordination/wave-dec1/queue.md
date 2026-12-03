@@ -224,6 +224,7 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 
 - `up #11238 #11171 #11164` **SH1. The plain-sense reread of your open lines** (your 17:27 UTC plan): openers first. Rewrite the failures as new lines, with their replies tied to them. Post the counts.
 - `done` **SH2. Re-grade Story Filing's batches** (above), with his test first.
+- **SH3. "Say it plainly" in #11238** (CTO, Dec. 3, from the Scene Player's New lines): `scene-talk.follow-answer.homecoming-say-i-m-home-and-not-going-anywhere-say-it-plainly-and-let-the-questions-come` announces plain speech, the turn he failed on Nov. 16. Change or delete it in place.
 
 ### Story Filing
 
@@ -250,6 +251,7 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
   - #11230: lines that use `{office}` as if it were a person. Use "the people" or "the room".
   - Six of #11301's 16 concession closes say "you handled {opponent} well". Add closes that say something else.
   - #11291's and #11313's repeats wait on SL7.
+- **SN4. "Say it plainly" in #11230** (CTO, Dec. 3, from the Scene Player's New lines). Three lines in the winner's talk announce plain speech, the turn he failed on Nov. 16 ("I'll tell you plainly... Americans don't talk like that"): `scene-talk.follow-answer.it-s-enough-that-nobody-has-a-reason-to-argue-say-it-plainly-and-let-the-count-f`, `scene-talk.reply-answer.then-i-ll-say-it-plainly-and-i-won-t-say-more-than-the-count-for-office-does` and `scene-talk.reply-tell.then-i-ll-say-it-plainly-the-places-that-backed-me-for-office-came-out-and-the-o`. Change or delete each in place.
 
 ### Story Speeches
 
