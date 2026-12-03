@@ -1,6 +1,7 @@
 import type { SnapshotPart } from "./snapshot";
 import type { HistorySource } from "./past-history";
 import type { GroupQuartersType } from "./group-quarters-types";
+import type { HouseholdShape } from "./household-shape";
 import type { PurchaseTaxInput } from "./modules/purchase-tax";
 import type { MarketEntry } from "./modules/residents";
 import type { ResidentsInput } from "./residents";
@@ -232,13 +233,8 @@ export {
   type GroupQuartersType,
 } from "./group-quarters-types";
 
-/** The shapes a town's households are drawn in (src/core2/household-mix.ts reads and orders them). */
-export type HouseholdShape =
-  | "alone"
-  | "couple"
-  | "couple-with-children"
-  | "parent-with-children"
-  | "housemates";
+/** The shapes a town's households are drawn in (the leaf file household-shape.ts names them). */
+export type { HouseholdShape } from "./household-shape";
 
 export interface HouseholdInput {
   id: string;
@@ -1167,6 +1163,21 @@ export interface CoreModule {
     organizationId: string;
     followerIds: readonly string[];
     countedFollowers: number;
+  } | null;
+  /**
+   * What the world's tellers add to the President's address on the day it is
+   * given (the story director composes what was said): the facts the one
+   * `joint-address` record carries and the people who watched it with the
+   * player. The federal engine writes the record; a teller adds to it, so an
+   * address is one record whichever engine tells it (Reader R1b, Dec 2).
+   */
+  addressTelling?(
+    core: CoreState,
+    presidentId: string,
+    recordId: string,
+  ): {
+    readonly facts: Readonly<Record<string, string>>;
+    readonly witnessIds: readonly string[];
   } | null;
   /**
    * The engine's own opening records, run once by the world builder right

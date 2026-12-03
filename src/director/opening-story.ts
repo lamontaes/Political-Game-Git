@@ -41,6 +41,8 @@ import {
   type ComposedMove,
 } from "../english/english-composition";
 import { addressesGivenBy } from "../core2/modules/people";
+import { jointAddress } from "../core2/modules/office-day";
+import { makeIsoDate, yearOf } from "../core2/kernel/dates";
 import type {
   OpeningLevel,
   OpeningMove,
@@ -121,11 +123,36 @@ export interface OpeningSentence {
   };
 }
 
+/** The occasions a President's address is given on (`ADDRESS_FACT.occasion`). */
+export type AddressOccasion =
+  "inaugural" | "joint-address" | "state-of-the-union";
+
+/**
+ * The occasion of the address given today: the oath when the offices engine
+ * recorded the taking of office today, else the calendar's own kind for the
+ * year when today is the day it sets (a new term's first-year address is not
+ * a State of the Union). Null for an address told on a day the calendar does
+ * not set (the opening of a game that starts mid-year): it has no occasion to
+ * record.
+ */
+export function addressOccasionOf(
+  core: Readonly<CoreState>,
+  kind: AddressTellingKind,
+): AddressOccasion | null {
+  if (kind === "inaugural") return "inaugural";
+  // stopgapId: SG-WORDS-address-occasion-unsaid
+  markWordsStopgap("SG-WORDS-address-occasion-unsaid");
+  const given = jointAddress(yearOf(makeIsoDate(core.date)));
+  return given.date === core.date ? given.kind : null;
+}
+
 export interface OpeningStory {
   /** The public event the address is recorded as. */
   readonly id: string;
   readonly date: string;
   readonly speechKind: OpeningSpeechKind;
+  /** The occasion the calendar gave it: the oath, a new term's first-year address to Congress, or a State of the Union. */
+  readonly occasion: AddressOccasion | null;
   /** The kind of address it is (crisis, combative, hopeful, victory, mourning, policy), picked from the world and the President. */
   readonly addressKind: AddressKind;
   /** The world's story the address opens on (address-story.ts), "steady" when none. */
@@ -171,6 +198,13 @@ const INAUGURATION_EVENT = "inauguration";
 
 /** The kind of public event the address is recorded as. */
 export const OPENING_ADDRESS_EVENT = "president.address";
+
+/** The federal engine's record of the calendar's address, which the director's telling is written on. */
+export const JOINT_ADDRESS_EVENT = "joint-address";
+
+/** Whether a record's kind is the President's address, the opening's or the calendar's. */
+export const isPresidentAddress = (kind: unknown): boolean =>
+  kind === OPENING_ADDRESS_EVENT || kind === JOINT_ADDRESS_EVENT;
 
 /** The world's names and subjects an address says no more often than `namesSaid` while another wording can do without them. */
 const WORLD_NAMES: readonly string[] = [
@@ -268,6 +302,7 @@ function composeAddressOf(
   president: PersonState,
   official: OfficialRow,
   kind: AddressTellingKind,
+  recordId: string,
 ): {
   sentences: OpeningSentence[];
   addressKind: AddressKind;
@@ -284,9 +319,7 @@ function composeAddressOf(
     core,
     kind,
     presidentSpeaker(president, official),
-    kind === "inaugural"
-      ? `${INAUGURATION_EVENT}:${core.date}`
-      : `${OPENING_ADDRESS_EVENT}:${core.date}`,
+    kind === "inaugural" ? `${INAUGURATION_EVENT}:${core.date}` : recordId,
   );
   const { plan } = telling;
   const told = toldSentences(telling);
@@ -818,6 +851,7 @@ export function composeBlocks(
 export function composeOpeningStory(
   core: CoreState,
   playerId: PersonId,
+  recordId: string = `${OPENING_ADDRESS_EVENT}:${core.date}`,
 ): OpeningStory | null {
   const api = coreAPI(core);
   const player = core.people.get(playerId);
@@ -831,7 +865,7 @@ export function composeOpeningStory(
   )
     ? "inaugural"
     : "state-of-the-union";
-  const composed = composeAddressOf(core, president, official, kind);
+  const composed = composeAddressOf(core, president, official, kind, recordId);
   if (!composed?.sentences.length) return null;
   const { sentences, addressKind, story, theme, asks, points } = composed;
   const pastFact = (kindKey: string) =>
@@ -854,13 +888,14 @@ export function composeOpeningStory(
     ) ??
     sentences.find((row) => row.level === "country") ??
     sentences[P.zero]!;
-  const id = `${OPENING_ADDRESS_EVENT}:${core.date}`;
+  const id = recordId;
   const allIds = [...new Set(sentences.flatMap((row) => row.sourceRecordIds))];
   const household = core.households.get(player.householdId);
   return {
     id,
     date: core.date,
     speechKind: kind,
+    occasion: addressOccasionOf(core, kind),
     addressKind,
     story,
     theme,
@@ -896,43 +931,23 @@ export function composeOpeningStory(
 }
 
 /**
- * Record the address once, as a public event on the opening day: the news
- * engine carries it to the town, the player and the household watching it
- * with them on the news at home saw it, and anyone who hears it can bring it
- * up. Returns the story it recorded, or null.
+ * What an address's record carries: the people who watched it with the player
+ * (the household, on the news they have on) and the facts the scenes, talks
+ * and papers read. One function for the opening's record and for the
+ * federal engine's, so an address is the same record whoever writes it.
  */
-export function recordOpeningStory(
+function addressRecordOf(
   core: CoreState,
   playerId: PersonId,
-): OpeningStory | null {
-  // The key chambers organize now, the first time anything needs their
-  // leaders, so composing reads them as they stand.
-  const api = coreAPI(core);
-  if (api.state.modules.has(LEADERSHIP_MODULE_ID))
-    for (const chamber of keyChambersOf(core, playerId)) organize(api, chamber);
-  const story = composeOpeningStory(core, playerId);
-  if (!story) return null;
-  applyCoreEvent(core, {
-    id: story.id,
-    date: core.date as never,
-    kind: OPENING_ADDRESS_EVENT,
-    personIds: [story.president.id],
-    // The household watches it with the player, on the news they have on.
+  story: OpeningStory,
+): { witnessIds: PersonId[]; facts: Record<string, string> } {
+  return {
     witnessIds: [
       playerId,
       ...story.home.memberIds.filter(
         (id) => id !== playerId && core.people.has(id),
       ),
     ],
-    placeId: core.people.get(playerId)!.placeId,
-    source: {
-      tag: "SOURCED",
-      citation:
-        "The President's address, composed by the English engine from the world's records (data/english/parts/opening-speech.json).",
-      asOf: core.date as never,
-    },
-    publicRecord: true,
-    news: true,
     facts: {
       // National news on every town's wire.
       level: "federal",
@@ -943,6 +958,7 @@ export function recordOpeningStory(
       [ADDRESS_FACT.president]: story.president.id,
       [ADDRESS_FACT.speaker]: story.president.id,
       [ADDRESS_FACT.kind]: story.speechKind,
+      ...(story.occasion ? { [ADDRESS_FACT.occasion]: story.occasion } : {}),
       [ADDRESS_FACT.airsAtMinute]: String(
         addressAiring(core, core.people.get(playerId)!.placeId).minuteOfDay,
       ),
@@ -956,6 +972,65 @@ export function recordOpeningStory(
         story.address.sentences.indexOf(story.address.rememberedLine),
       ),
     },
+  };
+}
+
+/** The key chambers organize now, the first time anything needs their leaders, so composing reads them as they stand. */
+function organizeKeyChambers(core: CoreState, playerId: PersonId): void {
+  const api = coreAPI(core);
+  if (api.state.modules.has(LEADERSHIP_MODULE_ID))
+    for (const chamber of keyChambersOf(core, playerId)) organize(api, chamber);
+}
+
+/**
+ * The telling of the address the federal engine is giving today, written onto
+ * the federal engine's one record (`joint-address:<date>`) by the engine, not
+ * as a second record: the facts and the watchers, or null where the world
+ * has no player to watch or no address can be composed.
+ */
+export function tellFederalAddress(
+  core: CoreState,
+  recordId: string,
+): { facts: Record<string, string>; witnessIds: PersonId[] } | null {
+  const playerId = core.playerId;
+  if (!playerId) return null;
+  organizeKeyChambers(core, playerId);
+  const story = composeOpeningStory(core, playerId, recordId);
+  return story ? addressRecordOf(core, playerId, story) : null;
+}
+
+/**
+ * Record the opening's address once, as a public event on the opening day
+ * (the oath, or the day a game opens): the news engine carries it to the
+ * town, the player and the household watching it with them on the news at
+ * home saw it, and anyone who hears it can bring it up. The calendar's
+ * addresses are the federal engine's record, told by `tellFederalAddress`.
+ * Returns the story it recorded, or null.
+ */
+export function recordOpeningStory(
+  core: CoreState,
+  playerId: PersonId,
+): OpeningStory | null {
+  organizeKeyChambers(core, playerId);
+  const story = composeOpeningStory(core, playerId);
+  if (!story) return null;
+  const { witnessIds, facts } = addressRecordOf(core, playerId, story);
+  applyCoreEvent(core, {
+    id: story.id,
+    date: core.date as never,
+    kind: OPENING_ADDRESS_EVENT,
+    personIds: [story.president.id],
+    witnessIds,
+    placeId: core.people.get(playerId)!.placeId,
+    source: {
+      tag: "SOURCED",
+      citation:
+        "The President's address, composed by the English engine from the world's records (data/english/parts/opening-speech.json).",
+      asOf: core.date as never,
+    },
+    publicRecord: true,
+    news: true,
+    facts,
   });
   return story;
 }

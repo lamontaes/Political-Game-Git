@@ -49,6 +49,34 @@ try {
     marked.some((text) => /veto override/i.test(text)),
     "the longest term wins: Veto override, not Veto",
   );
+  // The words a tester met as plain text (P62, P95): the standing-in officer's title in any
+  // office, and an endorsement the campaign asks for, each a term that opens its Guide entry.
+  await page.evaluate(() => {
+    const line = document.createElement("p");
+    line.id = "term-check-2";
+    line.textContent =
+      "A council member now serves as mayor pro tem, and the candidate asked the union for an endorsement.";
+    document.getElementById("front").append(line);
+  });
+  await page.locator("#term-check-2 .term").first().waitFor();
+  const marked2 = await page.locator("#term-check-2 .term").allInnerTexts();
+  console.log(`underlined: ${marked2.join(" | ")}`);
+  assert.ok(
+    marked2.some((text) => /^pro tem$/i.test(text)),
+    '"pro tem" inside "mayor pro tem" is a term',
+  );
+  assert.ok(
+    marked2.some((text) => /^endorsement$/i.test(text)),
+    "an endorsement is a term",
+  );
+  // Resting on a term opens its card; a click opens the Guide on its entry.
+  await page.locator("#term-check-2 .term", { hasText: /pro tem/i }).hover();
+  await page.locator("#tip:not([hidden])").waitFor();
+  assert.match(
+    await page.locator("#tip").innerText(),
+    /for the time being|stands in/i,
+  );
+  await page.keyboard.press("Escape");
   // The keyboard reaches a term too: focus opens the card, Escape closes it.
   const first = page.locator("#term-check .term").first();
   await first.focus();

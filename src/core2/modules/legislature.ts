@@ -2092,6 +2092,21 @@ export function localPlaceOf(
     : undefined;
 }
 
+/**
+ * The session a bill was numbered in: the period its body's numbering opened that run in, read
+ * from the same `bodyNumbering` that numbered it on the day it was introduced. A body restarts
+ * its numbers each session, so a number names a bill only within one.
+ */
+export function billSession(
+  api: CoreAPI,
+  bill: Pick<BillRow, "bodyOfficeId" | "introduced">,
+): number {
+  const body = bodyOf(api, bill.bodyOfficeId);
+  return body
+    ? bodyNumbering(body, bill.introduced, localPlaceOf(api, body)).periodOpened
+    : Number(bill.introduced.slice(0, 4));
+}
+
 /** The body's numbering for a bill drafted today, and the bill's form in it. */
 function numberAndForm(
   api: CoreAPI,
@@ -2695,30 +2710,46 @@ function requireSection(provisions: readonly Provision[]): void {
 }
 
 /**
- * Whom the sponsor asks to sign on: members of the body who know the sponsor (closeness on record),
- * the closest and most for the bill first, a few at most. Each answers in their own scene
- * (`askToSignOn`), from where they stand on the bill and their tie to the sponsor. Read for the
- * player's own bills only (SG-LEGISLATURE-cosponsors-player-bills): other members' bills carry none.
+ * Whom a sponsor turns to for names on a bill: members of the body who know the sponsor (closeness
+ * on record), the closest and most for the bill first, a few at most, each with where they stand on
+ * the bill. One rule for every sponsor: the player's colleagues answer in their own scene
+ * (`askToSignOn`); any other member's colleagues sign when they back the bill (`signedOn`).
  */
-function signOnCandidates(api: CoreAPI, bill: BillRow): readonly string[] {
-  const player =
-    snapshotExplicitControlV1(api.state).personId ??
-    (api.state as CoreState).playerId;
-  if (!player || bill.sponsorId !== player) return [];
+function signOnCandidates(
+  api: CoreAPI,
+  bill: BillRow,
+): readonly { readonly key: string; readonly total: number }[] {
   return members(api, bill.bodyOfficeId)
     .map((member) => memberKey(member))
     .filter((key) => key !== bill.sponsorId && api.state.people.get(key)?.alive)
     .map((key) => ({
       key,
-      total: memberPosition(api, bill.id, key).total,
       close: closenessBetween(api.state as CoreState, key, bill.sponsorId),
     }))
     .filter((row) => row.close > 0)
+    .map((row) => ({
+      ...row,
+      total: memberPosition(api, bill.id, row.key).total,
+    }))
     .sort(
       (a, b) =>
         b.close - a.close || b.total - a.total || a.key.localeCompare(b.key),
     )
-    .slice(0, campaignParameter("cosponsorsMax"))
+    .slice(0, campaignParameter("cosponsorsMax"));
+}
+
+/**
+ * The colleagues who put their names on a bill its sponsor (not the player) filed: the ones who
+ * know them and back it. The played person is never signed on without being asked: their name goes
+ * on a bill only through the ask the sponsor makes of them.
+ */
+function signedOn(
+  api: CoreAPI,
+  bill: BillRow,
+  playerId: string | undefined,
+): readonly string[] {
+  return signOnCandidates(api, bill)
+    .filter((row) => row.total > 0 && row.key !== playerId)
     .map((row) => row.key);
 }
 
@@ -2729,7 +2760,7 @@ function signOnCandidates(api: CoreAPI, bill: BillRow): readonly string[] {
  */
 function askToSignOn(api: CoreAPI, bill: BillRow): void {
   const section = bill.provisions[0];
-  for (const askedId of signOnCandidates(api, bill)) {
+  for (const { key: askedId } of signOnCandidates(api, bill)) {
     const id = `sign-on:${bill.id}:${askedId}`;
     if (api.state.durableLog.get(id)) continue;
     api.emit({
@@ -2833,10 +2864,16 @@ export function draftBill(
   };
   let titled = { ...bill, title: billTitle(bill) };
   table(api, "bills").put(titled as unknown as ModuleRow);
-  // stopgapId: SG-LEGISLATURE-cosponsors-player-bills
-  titled = { ...titled, cosponsors: [] };
+  const playerId =
+    snapshotExplicitControlV1(api.state).personId ??
+    (api.state as CoreState).playerId;
+  const own = titled.sponsorId === playerId;
+  titled = {
+    ...titled,
+    cosponsors: own ? [] : signedOn(api, titled, playerId),
+  };
   table(api, "bills").put(titled as unknown as ModuleRow);
-  askToSignOn(api, titled);
+  if (own) askToSignOn(api, titled);
   // A local body drafting under the state's grant of home rule is in that
   // law's reach; a screen's check of what a body may do records nothing.
   const level = bodyLevel(api, input.bodyOfficeId);

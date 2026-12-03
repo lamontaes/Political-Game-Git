@@ -8,11 +8,13 @@ import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { advanceCore } from "../../../src/core2/life";
 import { coreAPI } from "../../../src/core2/state";
 import {
+  atLargeGroup,
   ELECTIONS_MODULE_ID,
   type ContestRow,
 } from "../../../src/core2/modules/elections";
 import { advanceToRaceFiling } from "../../support/gov-test-clock";
 import { filingNotices } from "../../../src/bench/calendar";
+import { screenLineByMove } from "../../../src/english/screen-words";
 import {
   announceForOffice,
   fileForOffice,
@@ -108,5 +110,41 @@ describe("the filing notice", () => {
       "refused",
     );
     expect(filingNotices(core, playerId), `${where}: after filing`).toEqual([]);
+  }, 900_000);
+});
+
+describe("a filing window that closes on an announced race", () => {
+  it("no longer says it is open, and says it was missed once the Calendar has the line (S44)", () => {
+    const { core, race, where } = opening();
+    const api = coreAPI(core);
+    const playerId = core.playerId!;
+    const contest = api
+      .moduleState(ELECTIONS_MODULE_ID)
+      .table("contests")
+      .get(race.contestId) as unknown as ContestRow;
+    expect(
+      announceForOffice(core, playerId, race.contestId).status,
+      where,
+    ).toBe("announced");
+    advanceToRaceFiling(core, contest);
+    expect(filingNotices(core, playerId)[0]?.stage, where).toBe("open");
+
+    // Past the deadline with nothing filed: the race has gone by without them.
+    advanceCore(core, addDays(makeIsoDate(contest.filingDeadline), 1));
+    const after = filingNotices(core, playerId);
+    expect(
+      after.filter((n) => n.stage !== "missed"),
+      `${where}: nothing still says filing is open on ${core.date}`,
+    ).toEqual([]);
+    // The line is the Calendar's (a bank piece Story Filing writes); with it, the notice is the
+    // record's "missed" stage, and without it nothing is said in a stand-in's words.
+    const group = atLargeGroup(api, contest);
+    const has = !!screenLineByMove(
+      "calendar",
+      "filing-missed",
+      group.length > 1 ? "seats" : "plain",
+      { office: contest.title, count: group.length },
+    );
+    expect(after.length > 0, `${where}: the line exists: ${has}`).toBe(has);
   }, 900_000);
 });

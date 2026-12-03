@@ -34,7 +34,9 @@ import outlineJournalBank from "../../data/english/parts/outline-journal.json" w
 import type { EntityId } from "../core2/kernel/brands";
 import { stableHash } from "../core2/kernel/ids";
 import { admittedParts, directorSlots } from "./bank-parts";
+import { connectsBack } from "./composed-checks";
 import { joinPieces } from "./english-composition";
+import { SAID_AS_DATA } from "./said-as";
 import {
   renderGroundedEnglish,
   type AuthoredEnglishVariant,
@@ -51,6 +53,12 @@ interface SectionRow {
   readonly required?: boolean;
   /** Facts that must all hold for the section to be said. */
   readonly when?: readonly string[];
+  /**
+   * Facts any one of which leaves the section unsaid, required or not: a
+   * town head's occasion reports on the year, and a term not yet a year old
+   * has none behind it (SL11).
+   */
+  readonly skipWhen?: readonly string[];
   /** The section goes on in the paragraph before it instead of opening one. */
   readonly joins?: boolean;
   /** Where the picture is while the section is said (an address's camera); the caller reads it. */
@@ -92,6 +100,20 @@ interface OutlineRow {
   readonly surface: EnglishSurface;
   /** How many sentences of the text may say a fact's slot, by fact (the composer's budgets). */
   readonly budgets?: Readonly<Record<string, number>>;
+  /**
+   * This kind's own short forms for a spent slot, beside the shared ones
+   * (`shortWhenSpent`): what it says, and what it says instead where the
+   * slot's words end on a word (a place named "... County" is "the county").
+   */
+  readonly shortForms?: Readonly<
+    Record<
+      string,
+      {
+        readonly said: string;
+        readonly endings?: Readonly<Record<string, string>>;
+      }
+    >
+  >;
   readonly sections: readonly SectionRow[];
   /**
    * The orders its movable sections may take (the first is the row's own).
@@ -132,6 +154,8 @@ interface ShapeRow {
 }
 
 const OUTLINES = outlineData as unknown as {
+  /** Slots said by their short form once their budget is spent (`shortWhenSpent`). */
+  readonly shortWhenSpent?: readonly string[];
   readonly disasterWords: Readonly<Record<string, string>>;
   readonly kinds: Readonly<Record<string, OutlineRow>>;
   readonly shapes: Readonly<Record<string, ShapeRow>>;
@@ -140,7 +164,41 @@ const OUTLINES = outlineData as unknown as {
     readonly pieceBase: { readonly value: number };
     readonly specificFloor: { readonly value: number };
   };
+  readonly gates?: { readonly rows: readonly GateRow[] };
 };
+
+/** A fact of a text's record that rules pieces out by their words (outlines.json `gates`). */
+interface GateRow {
+  readonly fact: string;
+  readonly subjects: readonly string[];
+  readonly move?: string;
+  readonly keepsWhen?: string;
+  readonly refusesWhen?: string;
+  readonly unless?: readonly string[];
+}
+
+const GATES = (OUTLINES.gates?.rows ?? []).map((row) => ({
+  ...row,
+  keeps: row.keepsWhen ? new RegExp(row.keepsWhen) : undefined,
+  refuses: row.refusesWhen ? new RegExp(row.refusesWhen, "i") : undefined,
+  ahead: row.unless?.length ? new RegExp(row.unless.join("|"), "i") : undefined,
+}));
+
+/** The gates' facts that rule a piece out where it is said in a kind of text. */
+function gatedBy(
+  kind: string,
+  part: { readonly move: string; readonly text: string },
+): readonly string[] {
+  return GATES.filter(
+    (gate) =>
+      gate.subjects.includes(kind) &&
+      (!gate.move || gate.move === part.move) &&
+      ((gate.keeps && !gate.keeps.test(part.text)) ||
+        (gate.refuses &&
+          gate.refuses.test(part.text) &&
+          !gate.ahead?.test(part.text))),
+  ).map((gate) => gate.fact);
+}
 
 /** Where a piece is said: the outline kind (`subject`) and the facts it needs there. */
 interface TellingUse {
@@ -242,6 +300,8 @@ export interface ToldSentence {
   readonly camera: string | null;
   readonly facts: readonly string[];
   readonly sourceRecordIds: readonly EntityId[];
+  /** A slot said by other words than its fact's (a spent slot's short form), so a record re-says it as told. */
+  readonly said?: Readonly<Record<string, string>>;
 }
 
 export interface Told {
@@ -268,11 +328,30 @@ export function outlineRow(kind: string): OutlineRow {
 export function partsOf(
   kind: string,
 ): readonly (TellingPart & { readonly use: TellingUse })[] {
-  return PARTS.flatMap((part) => {
+  const known = PARTS_OF.get(kind);
+  if (known) return known;
+  const parts = PARTS.flatMap((part) => {
     const use = part.uses.find((row) => row.subject === kind);
-    return use ? [{ ...part, use }] : [];
+    if (!use) return [];
+    const gated = gatedBy(kind, part);
+    return [
+      {
+        ...part,
+        use: gated.length
+          ? { ...use, excludesFacts: [...(use.excludesFacts ?? []), ...gated] }
+          : use,
+      },
+    ];
   });
+  PARTS_OF.set(kind, parts);
+  return parts;
 }
+
+/** Each kind's pieces as `partsOf` reads them, read once. */
+const PARTS_OF = new Map<
+  string,
+  readonly (TellingPart & { readonly use: TellingUse })[]
+>();
 
 /** The slots a piece's text says. */
 const slotsOf = (text: string) =>
@@ -286,6 +365,54 @@ const slotsOf = (text: string) =>
  */
 const saidOf = (facts: TellingFacts, slot: string) =>
   (facts[slot]?.text ?? slot).toLowerCase().replace(/[.!?]+$/, "");
+
+/**
+ * The short form a spent slot is said by (`said-as.json` `slotAgain`, the one
+ * table the scene composer reads too), for the slots `shortWhenSpent` names:
+ * a slot whose short form reads right in every kind of text.
+ */
+const SHORT_WHEN_SPENT: Readonly<Record<string, string>> = Object.fromEntries(
+  (OUTLINES.shortWhenSpent ?? []).flatMap((slot) => {
+    const short = (
+      SAID_AS_DATA as unknown as { slotAgain?: Record<string, unknown> }
+    ).slotAgain?.[slot];
+    return typeof short === "string" ? [[slot, short]] : [];
+  }),
+);
+
+/**
+ * The facts with each slot whose full words have spent their budget said by
+ * its short form instead ("the country" for the nation's name; Story
+ * Speeches and the CTO, Dec 2), the records it cites the same: the kind's
+ * own short form (`shortForms`) first, else the shared one. The short form
+ * has a budget of its own, counted as its own words.
+ */
+function shortWhereSpent(
+  kind: string,
+  facts: TellingFacts,
+  spent: ReadonlyMap<string, number>,
+): TellingFacts {
+  let out: Record<string, TellingFacts[string]> | null = null;
+  const own = outlineRow(kind).shortForms ?? {};
+  const slots = new Set([
+    ...Object.keys(SHORT_WHEN_SPENT),
+    ...Object.keys(own),
+  ]);
+  for (const slot of slots) {
+    const fact = facts[slot];
+    if (!fact?.text) continue;
+    const form = own[slot];
+    const ending = Object.entries(form?.endings ?? {}).find(([word]) =>
+      new RegExp(`\\b${word}$`).test(fact.text.trim()),
+    );
+    const short = ending?.[1] ?? form?.said ?? SHORT_WHEN_SPENT[slot];
+    if (!short || fact.text === short) continue;
+    if ((spent.get(saidOf(facts, slot)) ?? 0) < budgetOf(kind, slot)) continue;
+    out ??= { ...facts };
+    out[slot] = { ...fact, text: short };
+  }
+  return out ?? facts;
+}
 
 /** How many sentences may say a slot's words: the slot's own budget, else the row's default (`*`). */
 const budgetOf = (kind: string, slot: string) => {
@@ -461,7 +588,13 @@ function wordMove(
   text: string;
   facts: readonly string[];
   ids: readonly EntityId[];
+  /** What each of the piece's slots said, as the budgets count it. */
+  said: readonly string[];
+  /** The slots said by other words than their facts' (a short form). */
+  shortened: Readonly<Record<string, string>>;
 } | null {
+  // A slot whose budget is spent is said short where it has a short form.
+  const said = shortWhereSpent(input.kind, input.facts, spent);
   const fitting = partsOf(input.kind).filter(
     (part) =>
       part.move === move &&
@@ -470,8 +603,7 @@ function wordMove(
       !(part.use.excludesFacts ?? []).some((fact) => !!input.facts[fact]) &&
       slotsOf(part.text).every(
         (slot) =>
-          (spent.get(saidOf(input.facts, slot)) ?? 0) <
-          budgetOf(input.kind, slot),
+          (spent.get(saidOf(said, slot)) ?? 0) < budgetOf(input.kind, slot),
       ),
   );
   const earlier = new Set(input.said ?? []);
@@ -516,7 +648,7 @@ function wordMove(
       bankVersion: BANK_VERSION,
       stage: move,
       sourceRecordIds: input.sourceRecordIds,
-      facts: input.facts,
+      facts: said,
       ...(input.knower
         ? {
             speaker: { personId: input.knower, traits: {} },
@@ -553,6 +685,14 @@ function wordMove(
     ),
     facts: result.usedFactKeys,
     ids: result.sourceRecordIds,
+    said: [...new Set(slotsOf(part.text).map((slot) => saidOf(said, slot)))],
+    shortened: Object.fromEntries(
+      slotsOf(part.text).flatMap((slot) =>
+        said[slot] && said[slot] !== input.facts[slot]
+          ? [[slot, said[slot]!.text]]
+          : [],
+      ),
+    ),
   };
 }
 
@@ -618,6 +758,9 @@ function joinClauses(saying: ToldSentence[], required: boolean[]): boolean {
           text: joinPieces([pending.text, sentence.text]),
           pieces: [...pending.pieces, ...sentence.pieces],
           facts: [...new Set([...pending.facts, ...sentence.facts])],
+          ...(pending.said || sentence.said
+            ? { said: { ...pending.said, ...sentence.said } }
+            : {}),
           sourceRecordIds: [
             ...new Set([
               ...pending.sourceRecordIds,
@@ -680,6 +823,7 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
     if (section.point && !own) continue;
     const here = own ? { ...withoutPointFacts(facts), ...own } : facts;
     const knownHere: TellingInput = own ? { ...known, facts: here } : known;
+    if ((section.skipWhen ?? []).some((fact) => !!here[fact])) continue;
     if (!holds(here, section.when)) {
       if (section.required) return null;
       continue;
@@ -750,9 +894,7 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
         )
           return false;
         taken.add(worded.part.key);
-        for (const said of new Set(
-          slotsOf(worded.part.text).map((slot) => saidOf(here, slot)),
-        ))
+        for (const said of worded.said)
           spending.set(said, (spending.get(said) ?? 0) + 1);
         saying.push({
           section: section.name,
@@ -765,6 +907,9 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
           camera: section.camera ?? null,
           facts: worded.facts,
           sourceRecordIds: worded.ids,
+          ...(Object.keys(worded.shortened).length
+            ? { said: worded.shortened }
+            : {}),
         });
         required.push(!optional);
         saidFacts[`said-${move}`] = {
@@ -829,8 +974,18 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
     // the Constitution to... healthcare"): a section that opens a new
     // paragraph after another leads with a bridge where the row has them and
     // a bridge piece follows the sentence before (its `after` names that
-    // sentence's move). With none that fits, the section opens as it would.
-    if (opens && last && row.bridges?.includes(section.name)) {
+    // sentence's move). With none that fits, the section opens as it would
+    // and the caller is told of the unbridged jump. An opening that already
+    // ties back to the sentence before (composed-checks' `connectsBack`, the
+    // read loop's own measure) needs none (the owner, Dec 2: "that's a
+    // jarring transition").
+    if (
+      opens &&
+      last &&
+      row.bridges?.includes(section.name) &&
+      told[0] &&
+      !connectsBack(told[0].text, last.text)
+    ) {
       const spending = new Map(spent);
       const bridge = wordMove(
         knownHere,
@@ -842,9 +997,7 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
         spending,
       );
       if (bridge) {
-        for (const said of new Set(
-          slotsOf(bridge.part.text).map((slot) => saidOf(here, slot)),
-        ))
+        for (const said of bridge.said)
           spent.set(said, (spent.get(said) ?? 0) + 1);
         told = [
           {
@@ -858,10 +1011,13 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
             camera: section.camera ?? null,
             facts: bridge.facts,
             sourceRecordIds: bridge.ids,
+            ...(Object.keys(bridge.shortened).length
+              ? { said: bridge.shortened }
+              : {}),
           },
           ...told,
         ];
-      }
+      } else input.onMiss?.(section.name, "bridge", last.move);
     }
     if (opens) paragraph += 1;
     for (const sentence of told)
