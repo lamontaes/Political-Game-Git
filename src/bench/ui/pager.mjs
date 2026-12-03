@@ -8,6 +8,28 @@
 import { el } from "./dom.mjs";
 
 /**
+ * The tallest a list box may stand, at most `px`, and still end on the foot of a row: the rows shown
+ * are whole and the box fits them, so no blank sits under the last one. `more` says a row is left
+ * below those (the box scrolls). Rows are the children of the box's grid (a pager) or of the box
+ * itself (a plain list); a row's own bottom margin is part of it.
+ */
+export function wholeRowsWithin(box, px) {
+  const host = box.querySelector(":scope > .pager-grid") ?? box;
+  const top = host.getBoundingClientRect().top;
+  let height = 0;
+  let more = false;
+  for (const child of host.children) {
+    const bottom =
+      child.getBoundingClientRect().bottom -
+      top +
+      (parseFloat(getComputedStyle(child).marginBottom) || 0);
+    if (bottom <= px + 0.5) height = Math.max(height, bottom);
+    else more = true;
+  }
+  return { height, more };
+}
+
+/**
  * `items`: anything `render` turns into a node. `rows` of `columns` show at
  * once, each `rowHeight` tall with `gap` between, in pixels.
  */
@@ -31,9 +53,6 @@ export function pager({
     : `${rowHeight}px`;
   grid.style.gap = `${gap}px`;
   const box = el("div", { className: `pager ${className}` }, grid);
-  // Rows of a fixed height: a box that takes more room (growIntoRoom) takes it in whole rows, so no
-  // row is ever shown half.
-  if (!growRows) box.dataset.rowStep = String(rowHeight + gap);
   grid.replaceChildren(...items.map(render));
   const sizeBox = () => {
     // Rows that grow when their text wraps get the whole allowance, so a
@@ -54,34 +73,12 @@ export function pager({
       return;
     }
     const limit = rows * rowHeight + Math.max(0, rows - 1) * gap;
-    // A refit measures the rows as they are, without the blank room it left.
-    for (const child of grid.children) child.style.marginBottom = "";
-    const top = grid.getBoundingClientRect().top;
-    let height = 0;
-    let last = null;
-    let cut = false;
-    for (const child of grid.children) {
-      // A row's own bottom margin is part of the room it takes.
-      const bottom =
-        child.getBoundingClientRect().bottom -
-        top +
-        (parseFloat(getComputedStyle(child).marginBottom) || 0);
-      if (bottom > limit) {
-        cut = true;
-        break;
-      }
-      height = bottom;
-      last = child;
-    }
-    // Rows that do not all fit keep the whole room (the panel is then as tall
-    // as it may be, so a scroll here is never beside free space): the last
-    // whole row is followed by blank room that pushes the next row wholly out
-    // of sight, so no row is shown half. Rows that all fit leave the box as
+    const { height, more } = wholeRowsWithin(box, limit);
+    // Rows that do not all fit: the box is as tall as the whole rows it shows and scrolls for the
+    // rest, so no row is shown half and no blank sits under the last one (the screen then takes
+    // back any room a whole row would fit in, `growIntoRoom`). Rows that all fit leave the box as
     // tall as they are (it does not scroll).
-    if (cut && last) {
-      last.style.marginBottom = `${Math.ceil(limit - height) + 1}px`;
-      box.style.maxHeight = `${limit}px`;
-    }
+    if (more && height) box.style.maxHeight = `${Math.ceil(height)}px`;
   };
   sizeBox();
   // The content settles after it is on the page (fonts, faces): fit again when it does.
@@ -95,6 +92,7 @@ export function pager({
     }).observe(grid);
   }
   if (wholeRows) requestAnimationFrame(() => fitWholeRows());
+  box.wholeWithin = (px) => wholeRowsWithin(box, px);
   // A screen that finds its box too tall for the room asks for fewer rows (never fewer than one).
   box.rowCount = () => rows;
   box.setRows = (next) => {
