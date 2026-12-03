@@ -60,7 +60,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - `done` **C3. Why the law leans to each world's House majority** (your C1 flag). In all five worlds, the law in force on 8 to 11 of the 12 open questions already sits on the House majority's side. Read the 1925 history's enactments by party to confirm that the history, not a fixed answer, put it there. Build nothing unless you find a fault.
   - **Done when:** the table is posted ("Congress: C3 posted").
 
-- **C4. `bill-sections`, two tests red on main** (the Story lead's 23:37 UTC find; they fail at 0c29e33e and at today's tip). Find the cause and fix it, or post that a change of yours made it.
+- `can't build (03:53 UTC: Story's #10613 holds the fix; the CTO folds it)` **C4. `bill-sections`, two tests red on main** (the Story lead's 23:37 UTC find; they fail at 0c29e33e and at today's tip). Find the cause and fix it, or post that a change of yours made it.
   - **Done when:** both pass on main, with the PR up.
 
 ## Screens
@@ -70,10 +70,12 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - `can't build (20:27 UTC: the Marietta save no longer replays past Jan 22)` **S2. The Journal pop-up on the home screen** (stop 6, from Reader): it still shows January's text on Nov. 5 and Nov. 12. Replay: the Marietta life, advanced to Nov. 5 and then Nov. 12.
   - **Done when:** the pop-up shows the newest Journal page on both days.
 - `done` CTO's to fold: #11294 and #11290, merged 1:45 p.m. ET.
-- **S3. The Journal pop-up, in a fresh life.** S2 couldn't replay the old save. Play a fresh drawn life to Nov. 5 and Nov. 12 instead, and check that the home screen's Journal pop-up shows the newest page, not January's.
+- `done (posted 03:52 UTC)` **S3. The Journal pop-up, in a fresh life.** S2 couldn't replay the old save. Play a fresh drawn life to Nov. 5 and Nov. 12 instead, and check that the home screen's Journal pop-up shows the newest page, not January's.
   - **Done when:** the pop-up shows the newest page on both days in a fresh life, or the fix is up with a test that fails on main.
-- **S4. Panels fit their rows** (your 01:03 UTC look call). Keep whole rows, and have the panel shrink to the rows it shows, so no blank sits under a list (his rule: no dead space, the panel fits its content). Apply it to Parties and every Politics panel whose list scrolls.
+- `on (scroll rule approved, CTO 11:20 p.m.)` **S4. Panels fit their rows** (your 01:03 UTC look call). Keep whole rows, and have the panel shrink to the rows it shows, so no blank sits under a list (his rule: no dead space, the panel fits its content). Apply it to Parties and every Politics panel whose list scrolls.
   - **Done when:** `ui-look` passes in 20 drawn worlds, with no panel showing blank under its last row.
+- **S5. The pop-up opens mid-sentence** (your S3 catch): in King William it opens on "Because of that, I was told...", the earlier line's joining words. Show `JournalLine.plain`, the line without them, when a line stands alone.
+  - **Done when:** the pop-up never opens on joining words in two fresh lives; a test fails on main.
 
 ## Speed
 
@@ -154,6 +156,12 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - **SL12. A new export head from today's main** (SL3, SL7, SL8, SL11 and #11337 are merged), plus the open Story PRs, on the same four worlds. Before you cut it, delete the last "I'll tell you plainly." (Cherokee Ridge, first address to Congress), his Nov. 16 complaint, the way SL8 deleted the rest.
   - **Done when:** the head is posted with its counts, and "I'll tell you plainly", "Fellow citizens. America spent the year" and "This year the worst disaster" each play 0 times.
 
+- **SL13. The Journal goes quiet, then repeats** (Screens' S3, #10703 03:52 UTC):
+  - A fresh life in Tice, FL (seed 1751af4b) went from Jan. 16 to November with no new Journal line: 4 lines in all, after 61 weeks. Bunkie, LA showed the same.
+  - In King William, VA (c201bbff), "a law on the local income tax rate was in effect" is written five times between July and November.
+  - His rule is that the Journal reads as a story, told looking back. Find why a life writes nothing for ten months, and why one fact repeats. Fix both in the engine.
+  - **Done when:** in three fresh drawn lives played to November, the Journal has lines from across the year and no fact repeats; a test fails on main.
+
 ### Story Home
 
 - `up #11238 #11171 #11164` **SH1. The plain-sense reread of your open lines** (your 17:27 UTC plan): openers first. Rewrite the failures as new lines, with their replies tied to them. Post the counts.
@@ -190,7 +198,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - `up #11289` **SS3. The mayors' "the town"** left in three address boxes, from your `outlines.json` short forms. Use the place's own word ("here", the town's name, "the county").
 - `can't build until SL3` **SS4. Bridge lines** for the planner's bridge step, once SL3 lands.
 - **SS5. "Plainly" in the outline banks** (Story lead's SL4, 19:18 UTC). Eight outline lines say it, three of them his exact Nov. 16 complaint ("I'll tell you plainly"). The rule `address-argues-not-announces` covers only `opening-speech`, `address` and `speech-stages`. Write new lines that argue without announcing, and ask the lead to widen the rule to the outline banks, so the old ones are pulled.
-- **SS6. The four address lines still playing on his page** (head dd3fdc7c, version 12 of his page). Delete or change each one:
+- `up #11348` **SS6. The four address lines still playing on his page** (head dd3fdc7c, version 12 of his page). Delete or change each one:
   - "I'll tell you plainly." (Cherokee Ridge, first address to Congress, box 8);
   - Tumalo's first address to Congress opening "Fellow citizens. America spent the year answering fires": an inaugural greeting, and "the year" two months in;
   - "This year the worst disaster to hit the country was the fires", in two March 2025 addresses.
