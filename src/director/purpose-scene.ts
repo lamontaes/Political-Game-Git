@@ -2178,6 +2178,25 @@ function composeBinding(
       sourceRecordIds: [moment.causeId],
     };
 
+  // A residents' group asking a member to run (candidacy's group-asked,
+  // story pattern A09): who put the member's name forward, by name, and the
+  // question the group stands on, as the issue and as its whole stand.
+  if (record?.kind === "group-asked") {
+    const nominator = said.nominatedById
+      ? core.people.get(said.nominatedById as PersonId)
+      : undefined;
+    if (nominator?.alive)
+      facts.nominator = personFact(nominator, [moment.causeId, nominator.id]);
+    if (said.question) {
+      const issue = questionSaid(said.question);
+      if (issue)
+        facts.issue = { text: issue, sourceRecordIds: [moment.causeId] };
+      const about = questionAbout(said.question);
+      if (about)
+        facts.about = { text: about, sourceRecordIds: [moment.causeId] };
+    }
+  }
+
   // Joining a party: the party the record names, by its name.
   if (type.purpose === "party-welcome" && typeof said.party === "string") {
     facts.party = {

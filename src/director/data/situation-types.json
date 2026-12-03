@@ -3791,6 +3791,144 @@
       "stakes": ["office", "party", "race"]
     },
     {
+      "key": "group-recruit",
+      "receive": {
+        "age": "any",
+        "counterpart": "apart",
+        "seat": "any"
+      },
+      "note": "Someone put your name in (story pattern A09): a residents' group whose way the seat's holder voted against asks one of its members to run. The candidacy engine's group-asked record names the member, the group's speaker who asks, the group, its question, the seat's holder and the fellow member who put the name forward. The speaker comes by the member's home. Their answer is a scene reply the candidacy engine reads: a yes is the decision to run, and the filing follows; a no sends the group to its next member.",
+      "roles": [
+        {
+          "key": "organizer",
+          "fill": "counterpart",
+          "count": "one",
+          "moves": [
+            "greet",
+            "request",
+            "answer",
+            "thank",
+            "press",
+            "accept",
+            "promise",
+            "warn"
+          ],
+          "wants": ["commit"],
+          "bearing": "hopeful"
+        },
+        {
+          "key": "you",
+          "fill": "subject",
+          "count": "one",
+          "moves": ["ask", "agree", "decline"],
+          "wants": ["play-safe"],
+          "bearing": "curious"
+        }
+      ],
+      "setting": ["home"],
+      "timing": "at-cause",
+      "causes": [
+        {
+          "match": {
+            "label": "cause:event:group-asked",
+            "selfNamed": true,
+            "causeFacts": [
+              {
+                "key": "askedId",
+                "is": "subject"
+              }
+            ]
+          },
+          "causeEngine": "candidacy",
+          "causeRecord": "group-asked",
+          "bind": {
+            "organizer": "counterpart",
+            "you": "subject"
+          },
+          "opener": "organizer",
+          "opening": "request"
+        }
+      ],
+      "tag": {
+        "key": "run-asked",
+        "endpoint": "political",
+        "registers": ["scene-talk", "scene-words", "journal"]
+      },
+      "purpose": "group-asks",
+      "asker": "organizer",
+      "asked": "you",
+      "stakes": ["office", "race"]
+    },
+    {
+      "key": "successor-recruit",
+      "receive": {
+        "age": "any",
+        "counterpart": "apart",
+        "seat": "any"
+      },
+      "note": "The outgoing holder of a seat no one has filed for asks someone to run for it in their place: the candidacy engine's successor-asked record names the one asked, the holder and the seat (a resident who weighed it and stayed out, or the player when the two know each other). The holder comes by. The answer is a scene reply the candidacy engine reads: a yes is the decision to run, and the filing follows; a no sends the holder to the next.",
+      "roles": [
+        {
+          "key": "holder",
+          "fill": "counterpart",
+          "count": "one",
+          "moves": [
+            "greet",
+            "request",
+            "answer",
+            "thank",
+            "press",
+            "accept",
+            "promise",
+            "warn"
+          ],
+          "wants": ["commit"],
+          "bearing": "hopeful"
+        },
+        {
+          "key": "you",
+          "fill": "subject",
+          "count": "one",
+          "moves": ["ask", "agree", "decline"],
+          "wants": ["play-safe"],
+          "bearing": "curious"
+        }
+      ],
+      "setting": ["home"],
+      "timing": "at-cause",
+      "causes": [
+        {
+          "match": {
+            "label": "cause:event:successor-asked",
+            "selfNamed": true,
+            "causeFacts": [
+              {
+                "key": "askedId",
+                "is": "subject"
+              }
+            ]
+          },
+          "causeEngine": "candidacy",
+          "causeRecord": "successor-asked",
+          "bind": {
+            "holder": "counterpart",
+            "you": "subject"
+          },
+          "opener": "holder",
+          "opening": "request"
+        }
+      ],
+      "tag": {
+        "key": "run-asked",
+        "endpoint": "political",
+        "registers": ["scene-talk", "scene-words", "journal"]
+      },
+      "purpose": "successor-asks",
+      "asker": "holder",
+      "asked": "you",
+      "stakes": ["office", "race"]
+    },
+    {
       "key": "party-welcome",
       "receive": {
         "age": "any",
