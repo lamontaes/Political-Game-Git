@@ -101611,6 +101611,3524 @@
         "a-winner-waits-by-the-phone-for-a-concession",
         "concession-night-situation"
       ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-hall-is-half-empty-when-comes-down-the-aisle-and-stops-in-front-of-you",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "The hall is half empty when {name} comes down the aisle and stops in front of you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.stayed-through-every-other-question-now-stands-in-front-of-you-and-nobody-else-i",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} stayed through every other question. Now {name} stands in front of you, and nobody else is close.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.chairs-scrape-as-the-hall-empties-stays-put-until-you-look-up",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "Chairs scrape as the hall empties. {name} stays put until you look up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.state-ask.i-heard-your-answer-on-and-i-don-t-share-it-i-d-like-to-hear-why-before-everyone",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "I heard your answer on {issue}, and I don't share it. I'd like to hear why, before everyone in {place} hears it secondhand.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "requiresFacts": ["host-opposed", "issue", "place"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-answer.because-i-weigh-differently-than-you-do-and-i-m-thinking-of-the-people-it-touche",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Because I weigh {issue} differently than you do, and I'm thinking of the people it touches who didn't come. You should hear that from me, not from the paper.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.i-heard-your-answer-on-and-i-don-t-share-it-i-d-like-to-hear-why-before-everyone",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-relent.the-honest-why-is-that-i-answered-on-before-i-d-heard-anyone-who-lives-it-i-d-ra",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "The honest why is that I answered on {issue} before I'd heard anyone who lives it. I'd rather change my mind than defend that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.state-ask.i-heard-your-answer-on-and-i-don-t-share-it-i-d-like-to-hear-why-before-everyone",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-offer.that-takes-longer-than-a-hallway-come-see-me-this-week-and-bring-what-you-have-o",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "That takes longer than a hallway. Come see me this week and bring what you have on {issue}, and I'll show you what I used.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.i-heard-your-answer-on-and-i-don-t-share-it-i-d-like-to-hear-why-before-everyone",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.state-ask.i-came-hoping-you-d-say-something-closer-to-my-side-on-was-it-ever-open-for-peop",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "I was hoping you'd be closer to my side on {issue}. Had you already made up your mind before you got here?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "requiresFacts": ["host-opposed", "issue", "place"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-answer.it-was-open-until-i-walked-in-here-i-listened-and-i-still-see-the-other-way-what",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "I had a view, but I listened. I still see {issue} the other way, and I haven't heard how it works out for the people it touches.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.i-came-hoping-you-d-say-something-closer-to-my-side-on-was-it-ever-open-for-peop",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-relent.it-was-closer-to-settled-than-i-let-on-you-may-be-right-that-i-answered-too-soon",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "I'd mostly made up my mind before I got here. You may be right that I answered too soon on {issue}. Tell me what I missed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.state-ask.i-came-hoping-you-d-say-something-closer-to-my-side-on-was-it-ever-open-for-peop",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-offer.it-was-open-and-it-still-can-be-bring-two-neighbors-who-see-your-way-to-come-see",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "I hadn't decided, and I still can. Bring two neighbors who see {issue} your way to come see me, and I'll hear all three of you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.i-came-hoping-you-d-say-something-closer-to-my-side-on-was-it-ever-open-for-peop",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.state-ask.people-in-will-live-with-what-you-say-on-who-did-you-talk-to-before-you-answered",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "People in {place} will live with what you say on {issue}. Who did you talk to before you answered?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "requiresFacts": ["host-opposed", "issue", "place"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-answer.people-on-both-sides-of-i-landed-where-i-did-because-of-the-people-in-it-touches",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "People on both sides of {issue}. I landed where I did because of the people in {place} it touches who never came.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.people-in-will-live-with-what-you-say-on-who-did-you-talk-to-before-you-answered",
+          "requiresFacts": ["host-opposed", "issue", "place"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-relent.not-enough-of-them-and-not-the-ones-who-live-it-that-s-on-me-on-and-i-ll-fix-it",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "Not enough of them, and not the ones who live it. That's on me on {issue}, and I'll fix it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.state-ask.people-in-will-live-with-what-you-say-on-who-did-you-talk-to-before-you-answered",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-offer.not-enough-of-them-yet-name-the-people-in-you-think-i-should-have-asked-and-i-ll",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Not enough of them yet. Name the people in {place} you think I should have asked, and I'll go to them on {issue} before this is settled.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.people-in-will-live-with-what-you-say-on-who-did-you-talk-to-before-you-answered",
+          "requiresFacts": ["host-opposed", "issue", "place"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-press.then-show-me-the-numbers-behind-it-on-if-it-s-only-a-feeling-say-so",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Then show me the numbers behind it on {issue}. If it's only a feeling, say so.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "answer",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-answer.it-isn-t-only-a-feeling-i-read-what-s-on-file-on-and-i-ll-put-it-in-front-of-you",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "It isn't only a feeling. I read what's on file on {issue}, and I'll put it in front of you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.then-show-me-the-numbers-behind-it-on-if-it-s-only-a-feeling-say-so",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-relent.fair-it-s-thinner-than-it-should-be-on-give-me-until-the-next-meeting-to-firm-it",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "Fair. It's thinner than it should be on {issue}. Give me until the next meeting to firm it up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.follow-press.then-show-me-the-numbers-behind-it-on-if-it-s-only-a-feeling-say-so",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-offer.come-sit-with-the-file-on-and-tell-me-what-s-missing-i-d-rather-you-find-the-hol",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Come sit with the file on {issue} and tell me what's missing. I'd rather you find the hole than a reporter.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.then-show-me-the-numbers-behind-it-on-if-it-s-only-a-feeling-say-so",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-press.name-one-person-who-lives-with-and-agrees-with-you-i-d-like-to-meet-them",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Name one person who lives with {issue} and agrees with you. I'd like to meet them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "answer",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-answer.i-talked-to-people-on-both-sides-of-and-i-ll-name-them-if-they-say-i-can-some-as",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "I talked to people on both sides of {issue}, and I'll name them if they say I can. Some asked me not to.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.name-one-person-who-lives-with-and-agrees-with-you-i-d-like-to-meet-them",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-relent.i-can-t-name-one-and-that-tells-me-something-i-ll-go-ask-the-people-who-d-be-hit",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "I can't name one, and that tells me something. I'll go ask the people who'd be hit hardest on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.follow-press.name-one-person-who-lives-with-and-agrees-with-you-i-d-like-to-meet-them",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-offer.i-can-t-name-one-yet-come-with-me-while-i-find-one-and-you-can-hear-what-people",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "I can't name one yet. Come with me while I find one, and you can hear what people living with {issue} tell me the way I do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.name-one-person-who-lives-with-and-agrees-with-you-i-d-like-to-meet-them",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-press.that-s-the-same-answer-you-gave-from-the-front-on-what-would-change-it",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "That's the same answer you gave from the front on {issue}. What would change it?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "answer",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-answer.proof-that-the-people-i-m-worried-about-won-t-be-hurt-show-me-that-on-and-i-ll-m",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Proof that the people I'm worried about won't be hurt. Show me that on {issue} and I'll move.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.that-s-the-same-answer-you-gave-from-the-front-on-what-would-change-it",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-relent.a-good-argument-honestly-i-came-in-on-the-other-side-on-and-i-haven-t-heard-your",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "A good argument, honestly. I came in on the other side on {issue}, and I haven't heard yours in full yet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.follow-press.that-s-the-same-answer-you-gave-from-the-front-on-what-would-change-it",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-offer.write-down-what-would-change-my-mind-and-i-ll-write-down-what-would-change-yours",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Write down what would change my mind and I'll write down what would change yours on {issue}. We'll compare.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.that-s-the-same-answer-you-gave-from-the-front-on-what-would-change-it",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-press.maybe-what-happens-on-between-now-and-then-while-things-move-ahead",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Maybe. What happens on {issue} between now and then?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "offer",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-answer.things-stay-where-they-are-for-now-but-i-ll-go-by-what-i-know-that-day-not-by-wh",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Things stay where they are for now. But I'll go by what I know that day, not by what I knew when I spoke on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.maybe-what-happens-on-between-now-and-then-while-things-move-ahead",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-relent.you-re-right-i-ll-ask-to-hold-off-on-until-we-ve-talked",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "Nothing has to move yet. I'll ask to hold off on {issue} until we've talked.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.follow-press.maybe-what-happens-on-between-now-and-then-while-things-move-ahead",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-offer.i-ll-call-you-before-anything-s-settled-and-tell-you-where-i-am-on-you-ll-hear-i",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "I'll call you before anything's settled and tell you where I am on {issue}. You'll hear it before the room does.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.maybe-what-happens-on-between-now-and-then-while-things-move-ahead",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-accept.i-don-t-agree-with-you-on-but-i-ll-say-this-for-you-you-said-it-to-my-face",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I don't agree with you on {issue}. But I'll say this for you: you said it to my face.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "answer",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-accept.i-ll-tell-the-others-you-didn-t-hide-from-we-still-see-it-differently",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I'll tell the others you didn't hide from {issue}. We still see it differently.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "answer",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-not-many-people-say-they-might-have-been-wrong-on-i-ll-hold-you-to-it",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. Not many people say they might have been wrong on {issue}. I'll hold you to it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "relent",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-more-than-i-expected-i-ll-bring-what-i-have-on-and-i-ll-bring-it-straight",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's more than I expected. I'll bring what I have on {issue}, and I'll bring it straight.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "relent",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-thank.alright-i-ll-tell-the-others-you-re-taking-another-look-at-don-t-make-me-a-liar",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Okay. I'll tell the others you're taking another look at {issue}. I'm counting on that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "relent",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.follow-thank.alright-i-ll-take-you-up-on-it-and-i-ll-bring-the-page-i-wrote-on-thank-you-for",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Okay. I'll take you up on it, and I'll bring the page I wrote on {issue}. Thank you for making the time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "offer",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.that-works-i-d-like-the-others-to-see-you-hear-this-out-on-not-just-me",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That works. I'd like the others to see you hear this out on {issue}, not just me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "offer",
+          "requiresFacts": ["host-opposed", "issue"],
+          "excludesFacts": [
+            "host-agreed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-last-question-is-answered-and-is-already-walking-toward-you.agr",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "The last question is answered, and {name} is already walking toward you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.claps-with-the-rest-when-you-finish-then-crosses-the-room-instead-of-heading-for.agr",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} claps with the rest when you finish, then crosses the room instead of heading for the door.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.a-few-people-stop-to-shake-your-hand-waits-for-them-to-clear.agr",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "A few people stop to shake your hand. {name} waits for them to clear.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.state-ask.i-liked-what-you-said-on-what-happens-once-people-in-go-home-and-somebody-pushes.agr",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "I liked what you said on {issue}. What happens once people in {place} go home and somebody pushes back?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "requiresFacts": ["host-agreed", "issue", "place"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.reply-answer.then-i-say-to-them-what-i-said-to-you-on-and-i-tell-them-why-i-m-not-going-to-sa.agr",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Then I say to them what I said to you on {issue}, and I tell them why. I'm not going to say one thing in here and another outside.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.i-liked-what-you-said-on-what-happens-once-people-in-go-home-and-somebody-pushes.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-relent.that-s-the-hard-part-and-i-haven-t-earned-your-trust-on-it-yet-i-ll-show-you-on.agr",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "That's the hard part, and I haven't earned your trust on it yet. I'll show you on {issue}, not tell you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.state-ask.i-liked-what-you-said-on-what-happens-once-people-in-go-home-and-somebody-pushes.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-offer.come-with-me-the-next-time-i-m-asked-about-i-d-rather-you-see-what-pushing-back.agr",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Come with me the next time I'm asked about {issue}. I'd rather you see what pushing back looks like.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.i-liked-what-you-said-on-what-happens-once-people-in-go-home-and-somebody-pushes.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.state-ask.you-re-with-us-on-people-in-have-heard-that-before-and-then-nothing-what-will-yo.agr",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "You're with us on {issue}. People in {place} have heard that before and then nothing. What will you actually do?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "requiresFacts": ["host-agreed", "issue", "place"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-answer.i-ll-back-what-i-said-on-where-it-counts-and-i-ll-tell-you-before-anyone-else-if.agr",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "I'll back what I said on {issue} where it counts, and I'll tell you before anyone else if that changes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.you-re-with-us-on-people-in-have-heard-that-before-and-then-nothing-what-will-yo.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-relent.you-re-right-to-push-i-said-i-m-with-you-on-and-i-haven-t-yet-said-what-i-ll-giv.agr",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "You're right to push. I said I'm with you on {issue}, and I haven't yet said what I'll give up to get it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.state-ask.you-re-with-us-on-people-in-have-heard-that-before-and-then-nothing-what-will-yo.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-offer.hold-me-to-it-send-me-the-three-people-in-who-care-most-about-and-i-ll-sit-down.agr",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Hold me to it. Send me the three people in {place} who care most about {issue}, and I'll sit down with them first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.you-re-with-us-on-people-in-have-heard-that-before-and-then-nothing-what-will-yo.agr",
+          "requiresFacts": ["host-agreed", "issue", "place"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.state-ask.thank-you-for-saying-it-plainly-on-can-i-tell-the-others-in-where-you-stand.agr",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "Thank you for saying it plainly on {issue}. Can I tell the others in {place} where you stand?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "requiresFacts": ["host-agreed", "issue", "place"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-answer.tell-them-if-i-change-my-mind-on-i-ll-tell-you-first-to-your-face-with-my-reason.agr",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Tell them. If I change my mind on {issue}, I'll tell you first, to your face, with my reasons.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.thank-you-for-saying-it-plainly-on-can-i-tell-the-others-in-where-you-stand.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-relent.yes-but-tell-them-the-rest-too-i-haven-t-promised-a-win-on-only-that-i-m-with-yo.agr",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "Yes, but tell them the rest too. I haven't promised a win on {issue}, only that I'm with you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.state-ask.thank-you-for-saying-it-plainly-on-can-i-tell-the-others-in-where-you-stand.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-offer.tell-them-and-bring-them-to-the-next-hall-so-they-can-hear-it-from-me-on.agr",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Tell them, and bring them to the next hall so they can hear it from me on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.thank-you-for-saying-it-plainly-on-can-i-tell-the-others-in-where-you-stand.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-press.then-say-what-you-ll-give-up-for-everyone-s-with-us-until-it-costs-something.agr",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Then say what you'll give up for {issue}. Being with us is easy until it costs something.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "answer",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-answer.i-ll-give-up-an-easy-answer-some-of-the-people-who-backed-me-won-t-like-it-on-an.agr",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "I'll give up an easy answer. Some of the people who backed me won't like it on {issue}, and I'll still say it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.then-say-what-you-ll-give-up-for-everyone-s-with-us-until-it-costs-something.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-relent.that-s-fair-i-haven-t-had-to-give-anything-up-yet-i-ll-tell-you-what-it-costs-me.agr",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "That's fair. I haven't had to give anything up yet. I'll tell you what it costs me on {issue} when it does.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.follow-press.then-say-what-you-ll-give-up-for-everyone-s-with-us-until-it-costs-something.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-offer.hold-me-to-it-ask-me-later-what-i-gave-up-on-and-i-ll-tell-you-straight.agr",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "I'd give up the easy vote on {issue}. Ask me later what it cost, and I'll tell you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.then-say-what-you-ll-give-up-for-everyone-s-with-us-until-it-costs-something.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-press.that-s-good-to-hear-and-i-believe-you-mean-it-who-else-is-with-you-on-if-the-oth.agr",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "That's good to hear, and I believe you mean it. Who else is with you on {issue} if the others push back?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "answer",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-answer.nobody-if-i-m-alone-i-ll-talk-to-the-others-about-and-i-ll-tell-you-who-s-with-u.agr",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Nobody yet. I'll talk to the others about {issue}, and I'll tell you who's with us.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.that-s-good-to-hear-and-i-believe-you-mean-it-who-else-is-with-you-on-if-the-oth.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-relent.you-re-right-i-haven-t-counted-i-ll-find-out-who-s-with-me-on-before-i-promise-y.agr",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "You're right, I haven't counted. I'll find out who's with me on {issue} before I promise you a win.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.follow-press.that-s-good-to-hear-and-i-believe-you-mean-it-who-else-is-with-you-on-if-the-oth.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-offer.come-help-me-count-people-in-the-hall-who-care-about-could-talk-to-the-ones-on-t.agr",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Come help me count. People in the hall who care about {issue} could talk to the ones on the fence.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.that-s-good-to-hear-and-i-believe-you-mean-it-who-else-is-with-you-on-if-the-oth.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-press.that-s-good-but-i-d-like-to-know-you-ll-hold-the-line-on-even-if-the-others-don.agr",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "That's good. But I'd like to know you'll stay with {issue} even if the others don't.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "offer",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-answer.i-ll-hold-it-on-as-far-as-i-can-where-i-can-t-you-ll-hear-it-from-me-before-you.agr",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "I'll keep to it on {issue} as far as I can. Where I can't, you'll hear it from me first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.that-s-good-but-i-d-like-to-know-you-ll-hold-the-line-on-even-if-the-others-don.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-relent.if-it-comes-down-to-a-trade-i-ll-tell-you-what-s-on-the-table-on-before-i-say-ye.agr",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "If it comes down to a trade, I'll tell you what's on the table on {issue} before I say yes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.follow-press.that-s-good-but-i-d-like-to-know-you-ll-hold-the-line-on-even-if-the-others-don.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-offer.then-sit-where-i-can-see-you-next-time-it-ll-keep-me-honest-on.agr",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "I will. Ask me about {issue} again next time, and I'll tell you where it stands.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.that-s-good-but-i-d-like-to-know-you-ll-hold-the-line-on-even-if-the-others-don.agr",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-accept.good-that-s-the-answer-i-came-for-on-i-ll-tell-people-you-said-it-where-i-could.agr",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Right. That's the answer I came for on {issue}. I'll tell people you said it where I could hear it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "answer",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-accept.then-we-understand-each-other-on-i-ll-tell-the-others-to-be-patient-but-not-fore.agr",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then we understand each other on {issue}. I'll tell the others to be patient, but not forever.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "answer",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-for-not-getting-defensive-that-s-the-part-i-needed-from-you-on.agr",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you for not getting defensive. That's the part I needed from you on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "relent",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.i-ll-take-that-i-ll-be-at-the-next-one-to-see-how-it-s-gone-on.agr",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I'll take that. I'll be at the next one to see how it's gone on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "relent",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-the-kind-of-answer-on-that-gets-people-to-come-back-i-ll-bring-them.agr",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's the kind of answer on {issue} that gets people to come back. I'll bring them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "offer",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-i-ll-bring-the-people-who-care-most-about-and-you-can-hear-it-from-the.agr",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'll bring the people who care most about {issue}, and you can hear it from them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "offer",
+          "requiresFacts": ["host-agreed", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-declined",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "hopeful"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.didn-t-leave-when-the-hall-emptied-and-now-comes-up-the-side-aisle.dec",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} didn't leave when the hall emptied, and now comes up the side aisle.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.you-moved-on-to-the-next-hand-stayed-through-the-rest-of-the-questions-then-cros.dec",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "You moved on to the next question. {name} stayed through the rest of them, then crossed the room.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.lets-the-crowd-thin-out-then-steps-in-front-of-you.dec",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} lets the crowd thin out, then steps in front of you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.state-ask.i-asked-you-about-and-you-didn-t-answer-i-d-like-an-answer-now-and-so-would-ever.dec",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "I asked you about {issue} and you didn't answer. I'd like an answer now, and so would everyone in {place} who stayed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "requiresFacts": ["host-declined", "issue", "place"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-answer.you-re-right-i-skipped-it-i-wanted-to-hear-every-question-on-before-i-answered-a.dec",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "You're right, I skipped it. I wanted to hear every question on {issue} before I answered any of them, and I ran out of time. Where I am is not settled.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.i-asked-you-about-and-you-didn-t-answer-i-d-like-an-answer-now-and-so-would-ever.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-relent.that-was-my-miss-you-deserved-more-than-a-nod-and-the-next-hand-on.dec",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "That was my mistake. You deserved a real answer on {issue}, not a nod and the next question.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.state-ask.i-asked-you-about-and-you-didn-t-answer-i-d-like-an-answer-now-and-so-would-ever.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-offer.give-me-a-week-and-i-ll-tell-you-where-i-land-on-i-ll-write-it-down-so-you-can-h.dec",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Give me a week, and I'll tell you where I land on {issue}. I'll write it down so you can hold me to it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.i-asked-you-about-and-you-didn-t-answer-i-d-like-an-answer-now-and-so-would-ever.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.state-ask.you-answered-everyone-else-what-s-your-position-on-for-the-people-in.dec",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "You answered everyone else. What's your position on {issue}, for the people in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "requiresFacts": ["host-declined", "issue", "place"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-answer.i-haven-t-settled-on-and-i-d-rather-say-that-than-make-one-up-in-front-of-the-ha.dec",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "I haven't settled on {issue}, and I'd rather say that than make one up in front of the hall.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.you-answered-everyone-else-what-s-your-position-on-for-the-people-in.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-relent.you-waited-so-you-get-an-answer-on-i-should-have-given-it-when-you-stood-up.dec",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "You waited, so you get an answer on {issue}. I should have given it when you stood up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.state-ask.you-answered-everyone-else-what-s-your-position-on-for-the-people-in.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-offer.i-haven-t-settled-yet-sit-with-me-and-walk-me-through-from-where-you-are-and-i-l.dec",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "I haven't settled yet. Sit with me and walk me through {issue} from where you are, and I'll answer after I've heard all of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.you-answered-everyone-else-what-s-your-position-on-for-the-people-in.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.state-ask.if-you-don-t-know-yet-on-say-that-people-in-would-take-that-over-a-speech.dec",
+      "move": "state-ask",
+      "kind": "spoken",
+      "text": "If you don't know yet on {issue}, say that. People in {place} would take that over a speech.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "ask",
+          "role": "asker",
+          "requiresFacts": ["host-declined", "issue", "place"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-answer.i-don-t-know-yet-on-i-ve-read-some-of-it-i-haven-t-heard-enough-and-i-won-t-pret.dec",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "I don't know yet on {issue}. I've read some of it, I haven't heard enough, and I won't pretend otherwise.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.if-you-don-t-know-yet-on-say-that-people-in-would-take-that-over-a-speech.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-relent.then-i-ll-say-it-i-don-t-know-yet-you-were-right-to-ask-on-and-i-should-have-sai.dec",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "Then I don't know yet. You were right to ask on {issue}, and I should have said so.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.state-ask.if-you-don-t-know-yet-on-say-that-people-in-would-take-that-over-a-speech.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-offer.i-don-t-know-yet-give-me-a-few-days-to-find-out-on-and-i-ll-call-you.dec",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "I don't know yet. Give me a few days to find out on {issue}, and I'll call you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.state-ask.if-you-don-t-know-yet-on-say-that-people-in-would-take-that-over-a-speech.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-press.that-s-honest-but-what-will-settle-it-on.dec",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "That's honest. But what will settle it on {issue}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "answer",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-answer.a-good-argument-a-count-of-who-s-hurt-or-somebody-who-lives-it-i-ll-know-it-when.dec",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "A good argument, a count of who's hurt, or somebody who lives it. I'll know it when I hear it on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.that-s-honest-but-what-will-settle-it-on.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-relent.you-re-right-to-ask-tell-me-the-one-thing-on-i-should-read-and-i-ll-read-it-this.dec",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "You're right to ask. Tell me the one thing on {issue} I should read, and I'll read it this week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.follow-press.that-s-honest-but-what-will-settle-it-on.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-offer.hearing-from-the-people-it-touches-and-a-few-days-to-read-ask-me-again-at-the-ne.dec",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Hearing from the people it touches, and a few days to read. Ask me again at the next hall and I'll have an answer on {issue} by then.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.that-s-honest-but-what-will-settle-it-on.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-press.fair-enough-but-people-want-to-know-where-you-stand-on-when-will-you-know.dec",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Fair enough. But people want to know where you stand on {issue}. When will you know?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "answer",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-answer.soon-and-i-ll-have-read-what-people-sent-me-by-then-i-won-t-answer-on-blind.dec",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Soon, and I'll have read what people sent me by then. I won't answer on {issue} blind.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.fair-enough-but-people-want-to-know-where-you-stand-on-when-will-you-know.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-relent.sooner-than-i-planned-i-ll-get-you-a-straight-answer-on.dec",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "Sooner than I planned. I'll get you a straight answer on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.follow-press.fair-enough-but-people-want-to-know-where-you-stand-on-when-will-you-know.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-offer.give-me-your-number-and-i-ll-call-you-the-day-i-know-on.dec",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Give me your number and I'll call you the day I know on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.fair-enough-but-people-want-to-know-where-you-stand-on-when-will-you-know.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-press.alright-but-people-are-waiting-on-what-do-i-tell-them-in-the-meantime.dec",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Okay, but people are waiting on {issue}. What do I tell them in the meantime?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "offer",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-answer.tell-them-i-haven-t-made-up-my-mind-on-and-that-i-m-reading-what-people-send-me.dec",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Tell them I haven't made up my mind on {issue}, and that I'm reading what people send me. That's the truth.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.alright-but-people-are-waiting-on-what-do-i-tell-them-in-the-meantime.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-relent.you-re-right-about-the-timing-i-ll-tell-you-my-lean-on-soon-and-why.dec",
+      "move": "reply-relent",
+      "kind": "spoken",
+      "text": "Tell them I'll have a lean on {issue} soon, and that I'll explain why.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "relent",
+          "role": "asked",
+          "after": "scene-talk.follow-press.alright-but-people-are-waiting-on-what-do-i-tell-them-in-the-meantime.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "relent",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-offer.i-ll-call-you-with-where-i-am-on-you-ll-hear-it-before-the-room-does.dec",
+      "move": "reply-offer",
+      "kind": "spoken",
+      "text": "Tell them I'm still deciding on {issue}, and that you'll hear from me before the room does.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "after": "scene-talk.follow-press.alright-but-people-are-waiting-on-what-do-i-tell-them-in-the-meantime.dec",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "offer",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-accept.i-can-work-with-that-a-straight-not-yet-beats-a-speech-on.dec",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I can work with that. A straight 'not yet' beats a speech on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "answer",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-accept.thank-you-for-not-pretending-on-i-ll-tell-the-others-what-you-said-including-the.dec",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Thank you for not pretending on {issue}. I'll tell the others what you said, including the part you aren't sure of.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "answer",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-that-s-all-i-wanted-for-somebody-to-say-i-was-right-to-ask-about.dec",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's all I wanted, for somebody to say I was right to ask about {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "relent",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.i-appreciate-that-i-ll-be-back-next-time-with-the-question-on-again-and-i-hope-y.dec",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I appreciate that. I'll be back next time with the question on {issue} again, and I hope you'll have it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "relent",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-thank.i-d-like-that-i-ll-be-there-for-what-you-say-on.dec",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I'd like that. I'll be there for what you say on {issue}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "offer",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-thank.good-most-people-don-t-want-to-hear-what-looks-like-from-where-i-stand.dec",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Glad to hear it. Most people don't want to hear what {issue} looks like from where I stand.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "town-hall-question",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "offer",
+          "requiresFacts": ["host-declined", "issue"],
+          "excludesFacts": [
+            "host-opposed",
+            "host-agreed",
+            "protest",
+            "strike",
+            "outdoors"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the town hall)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": ["a-member-calls-a-town-hall-after-a-zoning-vote"],
+      "bearing": "warm"
     }
   ]
 }
