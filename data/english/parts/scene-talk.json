@@ -101611,6 +101611,37 @@
         "a-winner-waits-by-the-phone-for-a-concession",
         "concession-night-situation"
       ]
+    },
+    {
+      "key": "scene-talk.follow-accept.the-screen-stays-off-tomorrow-then-and-don-t-let-anyone-in-place-hear-it-before",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "The screen stays off. Tomorrow, then, and don't let anyone in {place} hear it before you tell them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "concession-call",
+          "key": "loss",
+          "after": "scene-talk.reply-bargain.i-ll-tell-them-tomorrow-in-person-one-table-at-a-time-if-you-keep-the-screen-off",
+          "beat": "condition",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-03",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-thanks-the-ones-who-worked",
+        "concession-night-situation"
+      ]
     }
   ]
 }
