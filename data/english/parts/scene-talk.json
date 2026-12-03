@@ -187028,6 +187028,5358 @@
       "elements": [
         "victory-night-situation"
       ]
+    },
+    {
+      "key": "scene-talk.continue-condition.one-thing-i-ask-of-everyone-who-joins-the-party-party-in-place-come-to-the-next",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "One thing I ask of everyone who joins the {party} Party in {place}: come to the next meeting before you decide how much you want to do. Can you do that?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "after": "agree",
+          "requiresFacts": [
+            "party",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.i-d-like-you-to-meet-the-people-you-d-be-working-with-in-place-first-the-party-p",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "I'd like you to meet the people you'd be working with in {place} first. The {party} Party is mostly the same dozen faces. Is that alright?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "after": "agree",
+          "requiresFacts": [
+            "party",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-i-ll-come-to-the-next-meeting-in-place",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes. I'll come to the next meeting in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.one-thing-i-ask-of-everyone-who-joins-the-party-party-in-place-come-to-the-next"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.i-d-like-you-to-meet-the-people-you-d-be-working-with-in-place-first-the-party-p"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-fair-and-i-d-like-to-meet-the-party-party-s-people-first",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's fair, and I'd like to meet the {party} Party's people first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-condition.one-thing-i-ask-of-everyone-who-joins-the-party-party-in-place-come-to-the-next"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-condition.i-d-like-you-to-meet-the-people-you-d-be-working-with-in-place-first-the-party-p"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.when-is-the-next-meeting-of-the-party-party-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "When is the next meeting of the {party} Party in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.one-thing-i-ask-of-everyone-who-joins-the-party-party-in-place-come-to-the-next"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.i-d-like-you-to-meet-the-people-you-d-be-working-with-in-place-first-the-party-p"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "welcomed"
+      },
+      "bearing": "curious",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-do-people-usually-do-at-those-party-party-meetings",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What do people usually do at those {party} Party meetings?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-condition.one-thing-i-ask-of-everyone-who-joins-the-party-party-in-place-come-to-the-next"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-condition.i-d-like-you-to-meet-the-people-you-d-be-working-with-in-place-first-the-party-p"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "welcomed"
+      },
+      "bearing": "nervous",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-promise-a-meeting-in-place-right-now",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise a meeting in {place} right now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.one-thing-i-ask-of-everyone-who-joins-the-party-party-in-place-come-to-the-next"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.i-d-like-you-to-meet-the-people-you-d-be-working-with-in-place-first-the-party-p"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "welcomed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-joined-the-party-party-to-help-not-to-sit-through-meetings",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I joined the {party} Party to help, not to sit through meetings.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-condition.one-thing-i-ask-of-everyone-who-joins-the-party-party-in-place-come-to-the-next"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-condition.i-d-like-you-to-meet-the-people-you-d-be-working-with-in-place-first-the-party-p"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "welcomed"
+      },
+      "bearing": "firm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-i-ll-tell-the-party-party-s-people-to-save-you-a-seat-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. I'll tell the {party} Party's people to save you a seat in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.yes-i-ll-come-to-the-next-meeting-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.that-s-fair-and-i-d-like-to-meet-the-party-party-s-people-first"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-that-s-all-i-ask-to-start-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. That's all I ask to start in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.yes-i-ll-come-to-the-next-meeting-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.that-s-fair-and-i-d-like-to-meet-the-party-party-s-people-first"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.usually-the-first-thursday-of-the-month-at-the-same-hall-in-place-i-ll-text-you",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Usually the first Thursday of the month, at the same hall in {place}. I'll text you the time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.when-is-the-next-meeting-of-the-party-party-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.what-do-people-usually-do-at-those-party-party-meetings"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "welcomed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.mostly-planning-who-s-doing-what-in-place-this-month-and-who-s-short-a-pair-of-h",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Mostly planning: who's doing what in {place} this month, and who's short a pair of hands.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.when-is-the-next-meeting-of-the-party-party-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.what-do-people-usually-do-at-those-party-party-meetings"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-fair-come-when-you-can-and-the-party-party-in-place-will-take-what-you-ca",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair. Come when you can, and the {party} Party in {place} will take what you can give.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-decline.i-can-t-promise-a-meeting-in-place-right-now"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-decline.i-joined-the-party-party-to-help-not-to-sit-through-meetings"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-understand-the-party-party-needs-help-more-than-it-needs-meetings",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I understand. The {party} Party needs help more than it needs meetings.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-decline.i-can-t-promise-a-meeting-in-place-right-now"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "condition",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-decline.i-joined-the-party-party-to-help-not-to-sit-through-meetings"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "welcomed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.i-ll-be-honest-new-members-in-place-sometimes-find-the-party-party-isn-t-what-th",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'll be honest, new members in {place} sometimes find the {party} Party isn't what they pictured. What are you hoping to do with us?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "after": "agree",
+          "requiresFacts": [
+            "party",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "welcomed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.people-drift-away-from-the-party-party-in-place-when-nobody-gives-them-a-real-jo",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "People drift away from the {party} Party in {place} when nobody gives them a real job in the first month. I don't want that to be you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "after": "agree",
+          "requiresFacts": [
+            "party",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.don-t-worry-i-know-what-i-m-signing-up-for-in-place",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "Don't worry. I know what I'm signing up for in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.i-ll-be-honest-new-members-in-place-sometimes-find-the-party-party-isn-t-what-th"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.people-drift-away-from-the-party-party-in-place-when-nobody-gives-them-a-real-jo"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.i-m-here-for-the-long-haul-with-the-party-party-name",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I'm here for the long haul with the {party} Party, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "name",
+            "party"
+          ],
+          "after": "scene-talk.continue-worry.i-ll-be-honest-new-members-in-place-sometimes-find-the-party-party-isn-t-what-th"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "name",
+            "party"
+          ],
+          "after": "scene-talk.continue-worry.people-drift-away-from-the-party-party-in-place-when-nobody-gives-them-a-real-jo"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.honestly-i-joined-because-i-wanted-a-say-in-place-and-i-m-not-sure-how",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Honestly, I joined because I wanted a say in {place}, and I'm not sure how.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.i-ll-be-honest-new-members-in-place-sometimes-find-the-party-party-isn-t-what-th"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.people-drift-away-from-the-party-party-in-place-when-nobody-gives-them-a-real-jo"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "welcomed"
+      },
+      "bearing": "curious",
+      "elements": [
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-m-hoping-to-find-out-what-people-actually-do-for-the-party-party",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm hoping to find out what people actually do for the {party} Party.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-worry.i-ll-be-honest-new-members-in-place-sometimes-find-the-party-party-isn-t-what-th"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-worry.people-drift-away-from-the-party-party-in-place-when-nobody-gives-them-a-real-jo"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "welcomed"
+      },
+      "bearing": "nervous",
+      "elements": [
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.give-me-a-real-job-and-i-ll-do-it-for-the-party-party-in-place",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "Give me a real job and I'll do it for the {party} Party in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.i-ll-be-honest-new-members-in-place-sometimes-find-the-party-party-isn-t-what-th"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.people-drift-away-from-the-party-party-in-place-when-nobody-gives-them-a-real-jo"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "welcomed"
+      },
+      "bearing": "firm",
+      "elements": [
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-show-up-name-you-have-my-word",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll show up, {name}. You have my word.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-worry.i-ll-be-honest-new-members-in-place-sometimes-find-the-party-party-isn-t-what-th"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-worry.people-drift-away-from-the-party-party-in-place-when-nobody-gives-them-a-real-jo"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "welcomed"
+      },
+      "bearing": "steady",
+      "elements": [
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-people-who-say-that-and-mean-it-keep-the-party-party-going-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. People who say that and mean it keep the {party} Party going in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-comfort.don-t-worry-i-know-what-i-m-signing-up-for-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-comfort.i-m-here-for-the-long-haul-with-the-party-party-name"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-i-ll-hold-you-to-the-long-haul-with-the-party-party-gently",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'll hold you to the long haul with the {party} Party, gently.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-comfort.don-t-worry-i-know-what-i-m-signing-up-for-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-comfort.i-m-here-for-the-long-haul-with-the-party-party-name"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.that-s-what-we-re-for-we-ll-find-you-a-place-in-place-before-the-month-is-out",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "That's what we're for. We'll find you a place in {place} before the month is out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-tell.honestly-i-joined-because-i-wanted-a-say-in-place-and-i-m-not-sure-how"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-tell.i-m-hoping-to-find-out-what-people-actually-do-for-the-party-party"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.what-do-you-like-doing-so-i-can-match-you-to-the-party-party-s-work-in-place",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What do you like doing, so I can match you to the {party} Party's work in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-tell.honestly-i-joined-because-i-wanted-a-say-in-place-and-i-m-not-sure-how"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-tell.i-m-hoping-to-find-out-what-people-actually-do-for-the-party-party"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.then-i-have-a-job-for-you-i-ll-call-you-about-it-for-the-party-party-this-week",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then I have a job for you. I'll call you about it for the {party} Party this week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-promise.give-me-a-real-job-and-i-ll-do-it-for-the-party-party-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-promise.i-ll-show-up-name-you-have-my-word"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-what-i-wanted-to-hear-welcome-to-the-party-party-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's what I wanted to hear. Welcome to the {party} Party in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-promise.give-me-a-real-job-and-i-ll-do-it-for-the-party-party-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "worry",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-promise.i-ll-show-up-name-you-have-my-word"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "family-agreement-decides-whether-politics-can-be-spoken"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.go-and-meet-the-county-committee-chair-of-the-party-party-in-place-they-ll-tell",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Go and meet the county committee chair of the {party} Party in {place}. They'll tell you where help is wanted.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "after": "agree",
+          "requiresFacts": [
+            "party",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.come-to-our-table-at-the-next-event-in-place-it-s-the-easiest-way-to-meet-people",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Come to our table at the next event in {place}. It's the easiest way to meet people from the {party} Party.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "after": "agree",
+          "requiresFacts": [
+            "party",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-do-that-this-week-in-place",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll do that this week in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.go-and-meet-the-county-committee-chair-of-the-party-party-in-place-they-ll-tell"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.come-to-our-table-at-the-next-event-in-place-it-s-the-easiest-way-to-meet-people"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-sounds-good-where-do-i-find-them-name",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That sounds good. Where do I find them, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-suggest.go-and-meet-the-county-committee-chair-of-the-party-party-in-place-they-ll-tell"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-suggest.come-to-our-table-at-the-next-event-in-place-it-s-the-easiest-way-to-meet-people"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-should-i-tell-them-the-party-party-s-people-in-place-sent-me-for",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What should I tell them the {party} Party's people in {place} sent me for?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.go-and-meet-the-county-committee-chair-of-the-party-party-in-place-they-ll-tell"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.come-to-our-table-at-the-next-event-in-place-it-s-the-easiest-way-to-meet-people"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "welcomed"
+      },
+      "bearing": "curious",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.do-i-need-to-bring-anything-to-the-party-party-s-table-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Do I need to bring anything to the {party} Party's table in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.go-and-meet-the-county-committee-chair-of-the-party-party-in-place-they-ll-tell"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.come-to-our-table-at-the-next-event-in-place-it-s-the-easiest-way-to-meet-people"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "welcomed"
+      },
+      "bearing": "nervous",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-find-my-own-way-into-the-party-party-in-place",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather find my own way into the {party} Party in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.go-and-meet-the-county-committee-chair-of-the-party-party-in-place-they-ll-tell"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.come-to-our-table-at-the-next-event-in-place-it-s-the-easiest-way-to-meet-people"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "welcomed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.let-me-settle-in-first-name",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Let me settle in first, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-suggest.go-and-meet-the-county-committee-chair-of-the-party-party-in-place-they-ll-tell"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-suggest.come-to-our-table-at-the-next-event-in-place-it-s-the-easiest-way-to-meet-people"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "welcomed"
+      },
+      "bearing": "firm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-say-i-sent-you-and-they-ll-know-who-you-are-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Say I sent you, and they'll know who you are in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.i-ll-do-that-this-week-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.that-sounds-good-where-do-i-find-them-name"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-they-ll-be-glad-to-see-a-new-face-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. They'll be glad to see a new face in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.i-ll-do-that-this-week-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.that-sounds-good-where-do-i-find-them-name"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.say-you-just-joined-the-party-party-and-you-want-to-help-in-place-that-s-all-the",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Say you just joined the {party} Party and you want to help in {place}. That's all they need to hear.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.what-should-i-tell-them-the-party-party-s-people-in-place-sent-me-for"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.do-i-need-to-bring-anything-to-the-party-party-s-table-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "welcomed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.just-yourself-anything-else-they-ll-tell-you-about-in-place",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Just yourself. Anything else, they'll tell you about in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.what-should-i-tell-them-the-party-party-s-people-in-place-sent-me-for"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.do-i-need-to-bring-anything-to-the-party-party-s-table-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.fair-enough-the-party-party-in-place-will-be-here-when-you-re-ready",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair enough. The {party} Party in {place} will be here when you're ready.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-decline.i-d-rather-find-my-own-way-into-the-party-party-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-decline.let-me-settle-in-first-name"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.take-your-time-nobody-s-keeping-score-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Take your time. Nobody's keeping score in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-decline.i-d-rather-find-my-own-way-into-the-party-party-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-decline.let-me-settle-in-first-name"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "welcomed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.i-ll-tell-you-how-it-usually-goes-for-new-members-of-the-party-party-in-place-mo",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "I'll tell you how it usually goes for new members of the {party} Party in {place}. Most of them say yes, show up twice, and then wait to be asked again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "after": "agree",
+          "requiresFacts": [
+            "party",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.the-members-who-stay-with-the-party-party-in-place-are-the-ones-who-found-one-sm",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "The members who stay with the {party} Party in {place} are the ones who found one small job and did it every week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "after": "agree",
+          "requiresFacts": [
+            "party",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-s-the-small-job-then-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What's the small job, then, in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-how-it-usually-goes-for-new-members-of-the-party-party-in-place-mo"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-story.the-members-who-stay-with-the-party-party-in-place-are-the-ones-who-found-one-sm"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "welcomed"
+      },
+      "bearing": "curious",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.why-do-they-stop-coming-to-the-party-party-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Why do they stop coming to the {party} Party in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-how-it-usually-goes-for-new-members-of-the-party-party-in-place-mo"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-story.the-members-who-stay-with-the-party-party-in-place-are-the-ones-who-found-one-sm"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "welcomed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-ll-find-my-one-small-job-in-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'll find my one small job in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-how-it-usually-goes-for-new-members-of-the-party-party-in-place-mo"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-story.the-members-who-stay-with-the-party-party-in-place-are-the-ones-who-found-one-sm"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-d-rather-be-one-who-stays-name",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'd rather be one who stays, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-how-it-usually-goes-for-new-members-of-the-party-party-in-place-mo"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-story.the-members-who-stay-with-the-party-party-in-place-are-the-ones-who-found-one-sm"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "welcomed"
+      },
+      "bearing": "steady",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-name",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-how-it-usually-goes-for-new-members-of-the-party-party-in-place-mo"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-story.the-members-who-stay-with-the-party-party-in-place-are-the-ones-who-found-one-sm"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.that-s-good-to-know-about-the-party-party-in-place",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That's good to know about the {party} Party in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-how-it-usually-goes-for-new-members-of-the-party-party-in-place-mo"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-story.the-members-who-stay-with-the-party-party-in-place-are-the-ones-who-found-one-sm"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.folding-phone-calls-rides-to-the-polls-the-kind-of-thing-nobody-notices-until-it",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Folding, phone calls, rides to the polls: the kind of thing nobody notices until it's missing in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.what-s-the-small-job-then-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.why-do-they-stop-coming-to-the-party-party-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "welcomed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.nobody-gives-them-a-reason-to-come-back-the-party-party-is-bad-at-that-and-we-kn",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Nobody gives them a reason to come back. The {party} Party is bad at that, and we know it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-ask.what-s-the-small-job-then-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-ask.why-do-they-stop-coming-to-the-party-party-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.that-s-the-whole-secret-the-party-party-in-place-needs-more-of-that-than-speeche",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "That's the whole secret. The {party} Party in {place} needs more of that than speeches.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-tell.then-i-ll-find-my-one-small-job-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-tell.i-d-rather-be-one-who-stays-name"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.what-s-something-you-d-do-every-week-for-the-party-party-in-place",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What's something you'd do every week for the {party} Party in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-tell.then-i-ll-find-my-one-small-job-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-tell.i-d-rather-be-one-who-stays-name"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.i-ll-look-for-you-at-the-next-party-party-meeting-in-place-then",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll look for you at the next {party} Party meeting in {place}, then.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-thank.that-s-good-to-know-about-the-party-party-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.come-find-me-after-the-first-meeting-in-place",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Come find me after the first meeting in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-thank.that-s-good-to-know-about-the-party-party-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-reason.can-i-ask-what-holds-you-back-from-pitching-in-with-the-party-party-in-place-i-d",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "Can I ask what holds you back from pitching in with the {party} Party in {place}? I'd like to understand.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "after": "decline",
+          "requiresFacts": [
+            "party",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-kept-you-from-saying-yes-so-the-party-pa",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I won't push. I'd just like to know what kept you from saying yes, so the {party} Party asks the next person better.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "after": "decline",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "reason",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-would-the-party-party-in-place-have-asked-of-me-if-i-d-said-yes",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would the {party} Party in {place} have asked of me, if I'd said yes?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-reason.can-i-ask-what-holds-you-back-from-pitching-in-with-the-party-party-in-place-i-d"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-kept-you-from-saying-yes-so-the-party-pa"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "welcomed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.does-it-matter-to-the-party-party-why-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Does it matter to the {party} Party why, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "name",
+            "party"
+          ],
+          "after": "scene-talk.continue-reason.can-i-ask-what-holds-you-back-from-pitching-in-with-the-party-party-in-place-i-d"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "name",
+            "party"
+          ],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-kept-you-from-saying-yes-so-the-party-pa"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "welcomed"
+      },
+      "bearing": "curious",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-don-t-owe-the-party-party-a-reason-name",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I don't owe the {party} Party a reason, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "name",
+            "party"
+          ],
+          "after": "scene-talk.continue-reason.can-i-ask-what-holds-you-back-from-pitching-in-with-the-party-party-in-place-i-d"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "name",
+            "party"
+          ],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-kept-you-from-saying-yes-so-the-party-pa"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "welcomed"
+      },
+      "bearing": "firm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-joined-i-never-said-i-d-work-for-it-in-place",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I joined. I never said I'd work for it in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-reason.can-i-ask-what-holds-you-back-from-pitching-in-with-the-party-party-in-place-i-d"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-kept-you-from-saying-yes-so-the-party-pa"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "welcomed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-accept.it-s-my-time-name-i-have-a-lot-going-on-in-place-right-now",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "It's my time, {name}. I have a lot going on in {place} right now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "name",
+            "place"
+          ],
+          "after": "scene-talk.continue-reason.can-i-ask-what-holds-you-back-from-pitching-in-with-the-party-party-in-place-i-d"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "name",
+            "place"
+          ],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-kept-you-from-saying-yes-so-the-party-pa"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-accept.i-m-still-deciding-whether-the-party-party-is-for-me",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "I'm still deciding whether the {party} Party is for me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-reason.can-i-ask-what-holds-you-back-from-pitching-in-with-the-party-party-in-place-i-d"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-kept-you-from-saying-yes-so-the-party-pa"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "welcomed"
+      },
+      "bearing": "steady",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.a-few-hours-a-month-mostly-the-party-party-in-place-asks-very-little-of-new-peop",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A few hours a month, mostly. The {party} Party in {place} asks very little of new people.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.what-would-the-party-party-in-place-have-asked-of-me-if-i-d-said-yes"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.does-it-matter-to-the-party-party-why-name"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "welcomed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.it-matters-because-the-party-party-wants-to-ask-better-that-s-all",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It matters because the {party} Party wants to ask better. That's all.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-ask.what-would-the-party-party-in-place-have-asked-of-me-if-i-d-said-yes"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-ask.does-it-matter-to-the-party-party-why-name"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.fair-enough-i-won-t-ask-again-name",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Fair enough. I won't ask again, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.reply-disagree.i-don-t-owe-the-party-party-a-reason-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.reply-disagree.i-joined-i-never-said-i-d-work-for-it-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "welcomed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.that-s-your-right-i-d-hoped-for-more-from-a-new-member-of-the-party-party",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "That's your right. I'd hoped for more from a new member of the {party} Party.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-disagree.i-don-t-owe-the-party-party-a-reason-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-disagree.i-joined-i-never-said-i-d-work-for-it-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "welcomed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-for-telling-me-straight-that-s-a-better-answer-than-most-give-the-part",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me straight. That's a better answer than most give the {party} Party.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-accept.it-s-my-time-name-i-have-a-lot-going-on-in-place-right-now"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-accept.i-m-still-deciding-whether-the-party-party-is-for-me"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.i-understand-come-back-to-the-party-party-in-place-when-it-suits-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I understand. Come back to the {party} Party in {place} when it suits you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-accept.it-s-my-time-name-i-have-a-lot-going-on-in-place-right-now"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "reason",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-accept.i-m-still-deciding-whether-the-party-party-is-for-me"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-counter.then-would-you-at-least-let-the-party-party-put-your-name-down-for-the-mailing-l",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "Then would you at least let the {party} Party put your name down for the mailing list in {place}? No obligation.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "after": "decline",
+          "requiresFacts": [
+            "party",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "welcomed"
+      },
+      "bearing": "hopeful",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-counter.what-about-one-thing-a-year-like-the-picnic-in-place-we-d-be-glad-of-one-pair-of",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "What about one thing a year, like the picnic in {place}? We'd be glad of one pair of hands.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "after": "decline",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "counter",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-can-do-that-put-me-down-for-place",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I can do that. Put me down for {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-counter.then-would-you-at-least-let-the-party-party-put-your-name-down-for-the-mailing-l"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-counter.what-about-one-thing-a-year-like-the-picnic-in-place-we-d-be-glad-of-one-pair-of"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.one-thing-a-year-for-the-party-party-yes-i-can-manage-that",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "One thing a year for the {party} Party, yes. I can manage that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-counter.then-would-you-at-least-let-the-party-party-put-your-name-down-for-the-mailing-l"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-counter.what-about-one-thing-a-year-like-the-picnic-in-place-we-d-be-glad-of-one-pair-of"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.only-the-mailing-list-for-now-name",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "Only the mailing list for now, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-counter.then-would-you-at-least-let-the-party-party-put-your-name-down-for-the-mailing-l"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-counter.what-about-one-thing-a-year-like-the-picnic-in-place-we-d-be-glad-of-one-pair-of"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "welcomed"
+      },
+      "bearing": "steady",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-come-to-the-picnic-in-place-but-i-won-t-run-anything",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll come to the picnic in {place}, but I won't run anything.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-counter.then-would-you-at-least-let-the-party-party-put-your-name-down-for-the-mailing-l"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-counter.what-about-one-thing-a-year-like-the-picnic-in-place-we-d-be-glad-of-one-pair-of"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "welcomed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.no-name-not-this-year",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "No, {name}. Not this year.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-counter.then-would-you-at-least-let-the-party-party-put-your-name-down-for-the-mailing-l"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-counter.what-about-one-thing-a-year-like-the-picnic-in-place-we-d-be-glad-of-one-pair-of"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "welcomed"
+      },
+      "bearing": "firm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-not-hear-from-the-party-party-in-place-for-a-while",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not hear from the {party} Party in {place} for a while.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-counter.then-would-you-at-least-let-the-party-party-put-your-name-down-for-the-mailing-l"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-counter.what-about-one-thing-a-year-like-the-picnic-in-place-we-d-be-glad-of-one-pair-of"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "welcomed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-that-s-more-than-the-party-party-hoped-for-today-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. That's more than the {party} Party hoped for today in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.i-can-do-that-put-me-down-for-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.one-thing-a-year-for-the-party-party-yes-i-can-manage-that"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.i-ll-put-you-down-and-keep-the-party-party-s-mail-short",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I'll put you down and keep the {party} Party's mail short.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-agree.i-can-do-that-put-me-down-for-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-agree.one-thing-a-year-for-the-party-party-yes-i-can-manage-that"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.the-list-and-the-picnic-then-the-party-party-in-place-will-take-it",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "The list and the picnic, then. The {party} Party in {place} will take it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-bargain.only-the-mailing-list-for-now-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-bargain.i-ll-come-to-the-picnic-in-place-but-i-won-t-run-anything"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-fine-showing-up-at-the-party-party-s-picnic-is-plenty",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fine. Showing up at the {party} Party's picnic is plenty.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-bargain.only-the-mailing-list-for-now-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-bargain.i-ll-come-to-the-picnic-in-place-but-i-won-t-run-anything"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "welcomed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.understood-the-door-s-open-at-the-party-party-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Understood. The door's open at the {party} Party in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-decline.no-name-not-this-year"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-decline.i-d-rather-not-hear-from-the-party-party-in-place-for-a-while"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-that-s-that-thank-you-for-hearing-me-out-about-the-party-party",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then that's that. Thank you for hearing me out about the {party} Party.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-decline.no-name-not-this-year"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "counter",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-decline.i-d-rather-not-hear-from-the-party-party-in-place-for-a-while"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "welcomed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.then-think-of-someone-who-might-help-the-party-party-in-place-a-neighbor-a-cowor",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Then think of someone who might help the {party} Party in {place}. A neighbor, a coworker.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "after": "decline",
+          "requiresFacts": [
+            "party",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.if-it-isn-t-you-who-the-party-party-in-place-would-take-a-name-from-you",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "If it isn't you, who? The {party} Party in {place} would take a name from you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "after": "decline",
+          "requiresFacts": [
+            "party",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-know-someone-i-ll-ask-them-about-the-party-party-in-place",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I know someone. I'll ask them about the {party} Party in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.then-think-of-someone-who-might-help-the-party-party-in-place-a-neighbor-a-cowor"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-you-who-the-party-party-in-place-would-take-a-name-from-you"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.my-neighbor-might-give-me-a-day-name",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "My neighbor might. Give me a day, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-suggest.then-think-of-someone-who-might-help-the-party-party-in-place-a-neighbor-a-cowor"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-you-who-the-party-party-in-place-would-take-a-name-from-you"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-would-you-want-in-that-person-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would you want in that person, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-suggest.then-think-of-someone-who-might-help-the-party-party-in-place-a-neighbor-a-cowor"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-you-who-the-party-party-in-place-would-take-a-name-from-you"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "welcomed"
+      },
+      "bearing": "curious",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.would-the-party-party-take-someone-who-disagrees-with-it-sometimes",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Would the {party} Party take someone who disagrees with it sometimes?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-suggest.then-think-of-someone-who-might-help-the-party-party-in-place-a-neighbor-a-cowor"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-you-who-the-party-party-in-place-would-take-a-name-from-you"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "welcomed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-not-name-anyone-name",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather not name anyone, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-suggest.then-think-of-someone-who-might-help-the-party-party-in-place-a-neighbor-a-cowor"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-you-who-the-party-party-in-place-would-take-a-name-from-you"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "welcomed"
+      },
+      "bearing": "firm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.that-s-not-mine-to-say-in-place",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "That's not mine to say in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.then-think-of-someone-who-might-help-the-party-party-in-place-a-neighbor-a-cowor"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-you-who-the-party-party-in-place-would-take-a-name-from-you"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "welcomed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-that-helps-the-party-party-more-than-you-d-think",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That helps the {party} Party more than you'd think.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-agree.i-know-someone-i-ll-ask-them-about-the-party-party-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-agree.my-neighbor-might-give-me-a-day-name"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-tell-them-the-party-party-in-place-has-a-seat-for-them",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Tell them the {party} Party in {place} has a seat for them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.i-know-someone-i-ll-ask-them-about-the-party-party-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.my-neighbor-might-give-me-a-day-name"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.someone-people-in-place-already-trust-with-a-few-evenings-a-month",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Someone people in {place} already trust, with a few evenings a month.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.what-would-you-want-in-that-person-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.would-the-party-party-take-someone-who-disagrees-with-it-sometimes"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "welcomed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.yes-the-party-party-has-always-had-members-who-argue-with-it",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Yes. The {party} Party has always had members who argue with it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-ask.what-would-you-want-in-that-person-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-ask.would-the-party-party-take-someone-who-disagrees-with-it-sometimes"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-fair-i-won-t-press-you-on-the-party-party",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair. I won't press you on the {party} Party.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-decline.i-d-rather-not-name-anyone-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-decline.that-s-not-mine-to-say-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.all-right-i-ll-ask-around-myself-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "All right. I'll ask around myself in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-decline.i-d-rather-not-name-anyone-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "suggest",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-decline.that-s-not-mine-to-say-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "welcomed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.i-ll-tell-you-something-people-who-say-no-to-the-party-party-in-place-on-day-one",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "I'll tell you something. People who say no to the {party} Party in {place} on day one are often the ones who come back on their own a year later.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "after": "decline",
+          "requiresFacts": [
+            "party",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.half-of-the-party-party-s-regulars-in-place-said-no-the-first-time-they-were-ask",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "Half of the {party} Party's regulars in {place} said no the first time they were asked. I wanted you to hear that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "after": "decline",
+          "requiresFacts": [
+            "party",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-brings-them-back-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What brings them back, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-people-who-say-no-to-the-party-party-in-place-on-day-one"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-story.half-of-the-party-party-s-regulars-in-place-said-no-the-first-time-they-were-ask"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "welcomed"
+      },
+      "bearing": "curious",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.do-they-get-asked-again-by-the-party-party",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Do they get asked again by the {party} Party?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-people-who-say-no-to-the-party-party-in-place-on-day-one"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-story.half-of-the-party-party-s-regulars-in-place-said-no-the-first-time-they-were-ask"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "welcomed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-m-not-ruling-it-out-name-not-today-though",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm not ruling it out, {name}. Not today, though.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-people-who-say-no-to-the-party-party-in-place-on-day-one"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-story.half-of-the-party-party-s-regulars-in-place-said-no-the-first-time-they-were-ask"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.ask-me-again-about-the-party-party-after-the-new-year",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Ask me again about the {party} Party after the new year.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-people-who-say-no-to-the-party-party-in-place-on-day-one"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.continue-story.half-of-the-party-party-s-regulars-in-place-said-no-the-first-time-they-were-ask"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "welcomed"
+      },
+      "bearing": "steady",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-name-2",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-people-who-say-no-to-the-party-party-in-place-on-day-one"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party",
+            "place"
+          ],
+          "requiresFacts": [
+            "name"
+          ],
+          "after": "scene-talk.continue-story.half-of-the-party-party-s-regulars-in-place-said-no-the-first-time-they-were-ask"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.that-s-good-to-know-about-the-party-party-in-place-2",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That's good to know about the {party} Party in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-people-who-say-no-to-the-party-party-in-place-on-day-one"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.continue-story.half-of-the-party-party-s-regulars-in-place-said-no-the-first-time-they-were-ask"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.usually-a-neighbor-who-got-involved-or-an-issue-that-hit-home-in-place",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Usually a neighbor who got involved, or an issue that hit home in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.what-brings-them-back-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.do-they-get-asked-again-by-the-party-party"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "welcomed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.once-gently-the-party-party-in-place-doesn-t-chase-anyone",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Once, gently. The {party} Party in {place} doesn't chase anyone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.what-brings-them-back-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "requiresFacts": [
+            "party",
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.do-they-get-asked-again-by-the-party-party"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.that-s-all-i-ask-the-party-party-will-be-here",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "That's all I ask. The {party} Party will be here.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-tell.i-m-not-ruling-it-out-name-not-today-though"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-tell.ask-me-again-about-the-party-party-after-the-new-year"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.what-would-have-to-change-for-you-to-say-yes-to-the-party-party",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What would have to change for you to say yes to the {party} Party?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-tell.i-m-not-ruling-it-out-name-not-today-though"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-tell.ask-me-again-about-the-party-party-after-the-new-year"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.i-ll-hold-you-to-that-memory-about-the-party-party-then",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll hold you to that memory about the {party} Party, then.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "place"
+          ],
+          "requiresFacts": [
+            "party"
+          ],
+          "after": "scene-talk.reply-thank.that-s-good-to-know-about-the-party-party-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "welcomed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.come-find-me-whenever-you-re-ready-in-place",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Come find me whenever you're ready in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "party-welcome",
+          "key": "welcomed",
+          "beat": "story",
+          "onlyWhen": [
+            "party"
+          ],
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-thank.that-s-good-to-know-about-the-party-party-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: the party welcomes you)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "welcomed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-greeter-meets-newcomers-at-the-door-of-the-meeting"
+      ]
     }
   ]
 }
