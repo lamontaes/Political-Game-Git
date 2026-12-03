@@ -226,7 +226,16 @@ describe("English part banks", () => {
             .replace(/\{[\w-]+\},?/g, "")
             .trim()
             .split(/\s+/);
-          expect(words.length).toBeLessThanOrEqual(bank.maxWords);
+          // CTO, Dec 2 02:22 on #10703 (Story Campaign's interviews, Q12):
+          // the reporter's takes and pushes in an interview or a debate may
+          // run to 16 words, so a take can state what was said and press on it.
+          // Nothing else in conversation.json moves.
+          const reportersTake =
+            name === "conversation.json" &&
+            /^(interview|debate)-(take|push)-/.test(part.move);
+          expect(words.length).toBeLessThanOrEqual(
+            reportersTake ? Math.max(bank.maxWords, 16) : bank.maxWords,
+          );
         }
       });
 
