@@ -18,7 +18,8 @@ import type { CoreState, PersonId } from "../../../src/core2/types";
 // Only the party's mentor plays the mentor's advice scene (CTO, Dec 3, on the owner's Nov. 24 rule:
 // jobs happen in the background, with no job dialogue; Reader R7). A coworker who takes the player
 // under their wing at a new job still writes its record and the tie between the two
-// (`reviewMentorship`, src/core2/modules/mentorship.ts), and no scene is staged from it.
+// (`reviewMentorship`, src/core2/modules/mentorship.ts), and the director stages nothing from it: no
+// scene and no journal line (the `eventImpacts` row that sized a moment from it is deleted).
 //
 // The case is built in the world the test draws (CTO, Dec 3, on #11355: a constructed world is
 // allowed for a waiting scene): two people the player knows who live apart each take the player
@@ -178,12 +179,11 @@ it(`a job's mentor is never cast in the advice scene (seed ${seed})`, async () =
         const staged = book.schedule.filter((entry) =>
           entry.momentId.includes(row.id),
         );
-        const advice = staged.filter((entry) =>
-          entry.bindings.some((bound) => bound.typeKey === "advice"),
-        );
-        if (advice.length)
+        // No director moment at all: not the advice scene, and not a journal line with no words
+        // (CTO, Dec 3: the director's `eventImpacts` row for the job mentorship is deleted, Reader R8).
+        if (staged.length)
           problems.push(
-            `a job's mentor (seniority ${row.seniority}) was cast in the advice scene: ${advice.map((entry) => `${entry.outcome} ${entry.date}`).join("; ")}`,
+            `a job's mentor (seniority ${row.seniority}) staged ${staged.length} director moments: ${staged.map((entry) => `${entry.outcome} ${entry.date} ${entry.bindings.map((bound) => bound.typeKey).join("+") || "no scene"}`).join("; ")}`,
           );
         // A talk with the mentor is the plain talk.
         const opened = await ask(
