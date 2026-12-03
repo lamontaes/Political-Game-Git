@@ -66,6 +66,9 @@ const RACE_KINDS: ReadonlySet<string> = new Set([
 const nationalCarries = (item: WireItem): boolean =>
   !RACE_KINDS.has(item.kind) ||
   (item.kind === "campaign-endorsed" && item.level === "nation");
+/** The fact an address record carries its speaker under (written by the director, `ADDRESS_FACT.speaker`). */
+const ADDRESS_SPEAKER_FACT = "address:speaker";
+
 const raceTold = (item: WireItem): string | null =>
   RACE_KINDS.has(item.kind) && item.facts?.contestId
     ? `${item.kind}:${item.facts.contestId}`
@@ -1240,6 +1243,19 @@ export function runDesk(
     // Mexico, seed 2f279bff0762b7f00275).
     if (sittingVote(item))
       return followers.length + ctx.countedFollowers(outlet);
+    // An address an official gives a state or a town (a governor's, a
+    // mayor's, a board chair's) is the business of every follower of a local
+    // outlet, named or counted, as a town body's vote is (the test is the
+    // record's level, not a place): it printed days late behind town halls
+    // and laws, six for a governor's and fourteen for a mayor's (Marietta,
+    // Ohio, seed 1117fda4-bda6-451d-b6af-caf93261e250). The record carries
+    // its speaker (the director writes it, `address:speaker`).
+    if (
+      item.facts?.[ADDRESS_SPEAKER_FACT] &&
+      item.level !== "nation" &&
+      outlet.tier !== "national"
+    )
+      return followers.length + ctx.countedFollowers(outlet);
     // A budget the executive signs or vetoes binds the whole town as much as
     // a law in force: every follower, named or counted, is involved.
     if (item.kind === "executive-action" && isBudgetBill(api, item))
@@ -1349,12 +1365,18 @@ export function runDesk(
   const out: PrintedStory[] = [];
   const room = ctx.levelRoom?.(outlet);
   // The night's news is never refused for space: a count of the voters this
-  // outlet's readers are among runs in the first issue after it, ahead of what
+  // outlet's readers are among, or an address their own government's head
+  // gave them, runs in the first issue after it, ahead of what
   // it already held, and still spends the room (a real paper does not push
   // the result into later weeks).
   const breaking = new Set(
     open
-      .filter((item) => item.kind === "election-result" && involved(item) > 0)
+      .filter(
+        (item) =>
+          (item.kind === "election-result" ||
+            !!item.facts?.[ADDRESS_SPEAKER_FACT]) &&
+          involved(item) > 0,
+      )
       .map((item) => item.id),
   );
   const hasRoom = (item: Pick<WireItem, "level"> & { id?: string }) =>
