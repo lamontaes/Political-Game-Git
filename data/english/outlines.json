@@ -959,6 +959,7 @@
         {
           "name": "occasion",
           "required": true,
+          "skipWhen": ["term-under-a-year"],
           "joins": true,
           "camera": "occasion",
           "shapes": ["report-then-charge", "report-alone"]
@@ -1830,5 +1831,40 @@
       "turn-to"
     ],
     "prefixes": ["today", "policy:"]
+  },
+  "gates": {
+    "note": "Pieces a fact of the address's own record rules out, by what the piece says, so a line added later is held to the same rule (SL11, Dec 3). The planner adds the row's fact to the piece's `excludesFacts` in the subjects it names. `keepsWhen`: in the row's move, only a piece whose words match it is said. `refusesWhen`: a piece whose words match it is not said, unless they also match one of `unless` (words that look ahead).",
+    "rows": [
+      {
+        "fact": "first-to-congress",
+        "why": "A new President's first address to Congress, about six weeks after the oath, opens on Congress, not on the inaugural's 'Fellow citizens.' (the four export worlds, March 4, 2025).",
+        "subjects": ["state-of-the-union"],
+        "move": "greeting",
+        "keepsWhen": "\\b(Congress|House|Senate|Speaker)\\b"
+      },
+      {
+        "fact": "term-under-a-year",
+        "why": "A term not yet a year old has no year behind it: 'This year the worst disaster to hit the country was the fires' six weeks after the oath (Arnold, Cherokee Ridge and Tumalo, March 4, 2025). Lines about the year ahead still play.",
+        "subjects": [
+          "state-of-the-union",
+          "state-of-the-state",
+          "town-address",
+          "campaign-speech"
+        ],
+        "refusesWhen": "\\b(this|the) year\\b",
+        "unless": [
+          "this year's",
+          "the year (before|after|ahead|to come|is out)",
+          "this year, next year",
+          "is this the year",
+          "\\{(side|to)\\} this year",
+          "a few hours this year",
+          "this year unless",
+          "to ask for in \\{realm-name\\} this year",
+          "on the table this year",
+          "no one else to blame this year"
+        ]
+      }
+    ]
   }
 }
