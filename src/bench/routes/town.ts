@@ -141,7 +141,10 @@ export const townRoutes: readonly Route[] = [
               Object.keys(visit.names).filter(
                 (id) => id !== state.player?.personId,
               ) as PersonId[],
-              { date: makeIsoDate(arrived.date), minuteOfDay: arrived.minuteOfDay },
+              {
+                date: makeIsoDate(arrived.date),
+                minuteOfDay: arrived.minuteOfDay,
+              },
             )
           : undefined;
       send(200, {
