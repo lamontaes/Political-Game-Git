@@ -21,11 +21,12 @@ const PLAY_API_HOST = path.join(
 /**
  * The play server's V8 young generation, in MiB: a played year allocates a
  * great many short-lived records, and the default size spends about a sixth
- * of the year collecting. Kept equal to `nodeSemiSpaceMiB` in
+ * of the year collecting; 128 spends less than 64 in an election year (Dec 3,
+ * `semiSpaceReason` in the policy). Kept equal to `nodeSemiSpaceMiB` in
  * scripts/core2-guard/policies.json (a desktop test checks), which is where
  * the measurement is.
  */
-export const PLAY_SERVER_SEMI_SPACE_MIB = 64;
+export const PLAY_SERVER_SEMI_SPACE_MIB = 128;
 
 /**
  * The apps' fork: an Electron utility process for one play-api root. The

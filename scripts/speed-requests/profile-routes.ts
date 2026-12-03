@@ -5,7 +5,7 @@
  * then times each given GET route a few times and writes one V8 CPU profile
  * covering only those reads. `{id}` in a route is the played person's id.
  *
- *   node --max-semi-space-size=64 --import tsx scripts/speed-requests/profile-routes.ts \
+ *   node --max-semi-space-size=128 --import tsx scripts/speed-requests/profile-routes.ts \
  *     --save <save.json> --routes "/api/scene?id={id},/api/bills/following" \
  *     --repeat 2 --out <profile.cpuprofile>
  *

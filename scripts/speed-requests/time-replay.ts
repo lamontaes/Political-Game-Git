@@ -8,7 +8,7 @@
  * before and after, days moved, milliseconds per day, reply size and whether a
  * time request moved no days (the server half of "I had to press it again").
  *
- *   node --max-semi-space-size=64 --import tsx scripts/speed-requests/time-replay.ts \
+ *   node --max-semi-space-size=128 --import tsx scripts/speed-requests/time-replay.ts \
  *     --save <path to a save .json> --out <result .json> [--developer] [--extra <weeks>]
  *
  * Measurement only: it adds no route, reads nothing a player cannot read and
