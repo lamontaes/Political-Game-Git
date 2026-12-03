@@ -1711,12 +1711,26 @@ const REFUSING_MOVES: ReadonlySet<string> = new Set(["decline", "stall"]);
  */
 /** Members asked today, so a chair asks one member to run for one seat a day. */
 const askedOn = new WeakMap<object, { date: string; ids: Set<string> }>();
-function askedToday(api: CoreAPI): Set<string> {
-  const held = askedOn.get(api.state);
+/**
+ * The player asked today by an outgoing holder or a group. The player answers
+ * each ask in its own scene, so those asks come once a day but leave the day
+ * open to the party's (Marpi, Northern Mariana Islands, Dec 3: a holder's ask
+ * for a seat with no party label kept the party from asking the player for
+ * any of 24 partisan seats that day).
+ */
+const playerAskedOn = new WeakMap<object, { date: string; ids: Set<string> }>();
+function askedToday(api: CoreAPI, book = askedOn): Set<string> {
+  const held = book.get(api.state);
   if (held?.date === api.state.date) return held.ids;
   const today = { date: api.state.date, ids: new Set<string>() };
-  askedOn.set(api.state, today);
+  book.set(api.state, today);
   return today.ids;
+}
+/** The day's set an ask that is not the party's marks this person in. */
+function askedApartToday(api: CoreAPI, personId: PersonId): Set<string> {
+  return isExplicitlyControlledPersonV1(api.state, personId)
+    ? askedToday(api, playerAskedOn)
+    : askedToday(api);
 }
 
 /**
@@ -1880,6 +1894,7 @@ function askForSuccessor(api: CoreAPI, contest: ContestRow): void {
         person.id !== holderId &&
         person.placeId === town.townPlaceId &&
         !asked.has(person.id) &&
+        !askedApartToday(api, person.id).has(person.id) &&
         !committed.has(person.id) &&
         !decisionOf(api, contest.id, person.id)?.run &&
         ageOnDate(person.birthDate, date) >= rules.minimumAge,
@@ -1896,7 +1911,7 @@ function askForSuccessor(api: CoreAPI, contest: ContestRow): void {
   for (const { person } of prospects) {
     const recordId = `${SUCCESSOR_ASKED_EVENT}:${contest.id}:${person.id}`;
     if (api.state.eventIds.has(recordId)) continue;
-    asked.add(person.id);
+    askedApartToday(api, person.id).add(person.id);
     api.emit({
       id: recordId,
       date,
@@ -2243,7 +2258,7 @@ function writeGroupAsk(
     servingTermsOnSeat(api, contest.seatId) as unknown as TermRow[]
   )[0]?.personId as PersonId | undefined;
   const nominatedById = nominatorOf(api, group, person.id, organizerId);
-  askedToday(api).add(person.id);
+  askedApartToday(api, person.id).add(person.id);
   api.emit({
     id: recordId,
     date,
@@ -2295,7 +2310,11 @@ function askForGroupCandidates(
       const recordId = `${GROUP_ASKED_EVENT}:${contest.id}:${group.id}:${person.id}`;
       // One ask a day: a member of two groups the holder crossed is asked by
       // the first, as a party asks one member a day.
-      if (api.state.eventIds.has(recordId) || askedToday(api).has(person.id))
+      if (
+        api.state.eventIds.has(recordId) ||
+        askedToday(api).has(person.id) ||
+        askedApartToday(api, person.id).has(person.id)
+      )
         continue;
       writeGroupAsk(
         api,
