@@ -305,7 +305,7 @@ export async function playLife(
       ? "speech:governor"
       : eventKind.startsWith("mayor")
         ? "speech:mayor"
-        : eventKind.startsWith("president")
+        : eventKind.startsWith("president") || eventKind === "joint-address"
           ? "speech:president"
           : "speech:player";
   const spoken = new Set<string>();
@@ -588,7 +588,9 @@ export async function playLife(
       const kind = String(row.kind ?? "");
       const facts = (row.facts ?? {}) as Json;
       if (
-        /^(president|governor|mayor)\.address$/.test(kind) &&
+        // The President's address to Congress is its own record kind
+        // (`joint-address`, the first-year address and the State of the Union).
+        /^((president|governor|mayor)\.address|joint-address)$/.test(kind) &&
         saidOf(facts as Record<string, unknown>).length
       )
         addSpeech(
