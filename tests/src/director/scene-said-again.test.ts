@@ -413,6 +413,76 @@ describe("an office said once in a scene", () => {
     expect(all).toContain("Call me before then if you change your mind.");
   });
 
+  it("says a party once, then 'the party' wherever the line names it", () => {
+    const parts: BankPart[] = [
+      part(
+        "narrate-6",
+        "narrate",
+        "narrate",
+        "narrator" as never,
+        "{name} stops by after supper.",
+      ),
+      part(
+        "state-6",
+        "state",
+        "request",
+        "asker",
+        "The {party} Party meets next week. Will you come?",
+      ),
+      part(
+        "agree-6",
+        "reply",
+        "agree",
+        "asked",
+        "Who comes to the {party} Party's meetings?",
+        "request",
+      ),
+      part(
+        "decline-6",
+        "reply",
+        "decline",
+        "asked",
+        "I'd rather not come to a {party} Party meeting.",
+        "request",
+      ),
+      part(
+        "thank-6",
+        "follow",
+        "thank",
+        "asker",
+        "People from the {party} Party, mostly.",
+        "agree",
+      ),
+      part(
+        "accept-6",
+        "follow",
+        "accept",
+        "asker",
+        "The {party} Party won't push you on it.",
+        "decline",
+      ),
+    ];
+    const result = composeSceneTalk(
+      core,
+      director,
+      { askerId, askedId },
+      type,
+      {
+        ...facts,
+        party: { text: "Democratic", sourceRecordIds: ["test:party"] },
+      },
+      {},
+      { ...HELD, parts },
+    );
+    if (result.kind !== "composed") throw new Error(result.reason);
+    expect(result.talk.state.text).toContain("The Democratic Party meets");
+    const all = lines(result.talk.tree);
+    expect(all).toContain("Who comes to the party's meetings?");
+    expect(all).toContain("I'd rather not come to a party meeting.");
+    expect(all).toContain("People from the party, mostly.");
+    expect(all).toContain("The party won't push you on it.");
+  });
+
   it("says an issue once, then 'it' (the second time in one line too), and calls the asker by their given name to their face", () => {
     const parts: BankPart[] = [
       part(
