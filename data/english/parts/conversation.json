@@ -48559,6 +48559,1654 @@
       "elements": [
         "every-candidate-is-asked-the-same-questions"
       ]
+    },
+    {
+      "key": "conversation.interview-push-plain-ask-ask.you-re-for-why-is-that-the-right-call-and-who-pays-for-it",
+      "move": "interview-push-plain-ask-ask",
+      "kind": "spoken",
+      "text": "You're for {about}. Why is that the right call, and who pays for it?",
+      "uses": [
+        {
+          "move": "interview-push-plain-ask-ask",
+          "subject": "interview-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-for"
+          ]
+        },
+        {
+          "move": "debate-push-plain-ask-ask",
+          "subject": "debate-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-for"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-plain-ask-ask.some-voters-say-yes-on-costs-too-much-what-do-you-tell-them",
+      "move": "interview-push-plain-ask-ask",
+      "kind": "spoken",
+      "text": "Some voters say yes on {about} costs too much. What do you tell them?",
+      "uses": [
+        {
+          "move": "interview-push-plain-ask-ask",
+          "subject": "interview-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-for"
+          ]
+        },
+        {
+          "move": "debate-push-plain-ask-ask",
+          "subject": "debate-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-for"
+          ]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-plain-ask-ask.would-you-still-say-yes-on-if-it-cost-you-votes",
+      "move": "interview-push-plain-ask-ask",
+      "kind": "spoken",
+      "text": "Would you still say yes on {about} if it cost you votes?",
+      "uses": [
+        {
+          "move": "interview-push-plain-ask-ask",
+          "subject": "interview-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-for"
+          ]
+        },
+        {
+          "move": "debate-push-plain-ask-ask",
+          "subject": "debate-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-for"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-plain-ask-ask.you-back-what-would-change-your-mind",
+      "move": "interview-push-plain-ask-ask",
+      "kind": "spoken",
+      "text": "You back {about}. What would change your mind?",
+      "uses": [
+        {
+          "move": "interview-push-plain-ask-ask",
+          "subject": "interview-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-for"
+          ]
+        },
+        {
+          "move": "debate-push-plain-ask-ask",
+          "subject": "debate-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-for"
+          ]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-plain-ask-ask.people-against-say-it-hurts-the-ones-it-s-meant-to-help-are-they-wrong",
+      "move": "interview-push-plain-ask-ask",
+      "kind": "spoken",
+      "text": "People against {about} say it hurts the ones it's meant to help. Are they wrong?",
+      "uses": [
+        {
+          "move": "interview-push-plain-ask-ask",
+          "subject": "interview-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-for"
+          ]
+        },
+        {
+          "move": "debate-push-plain-ask-ask",
+          "subject": "debate-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-for"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-plain-ask-ask.how-would-you-explain-your-yes-on-to-a-voter-who-wants-it-gone",
+      "move": "interview-push-plain-ask-ask",
+      "kind": "spoken",
+      "text": "How would you explain your yes on {about} to a voter who wants it gone?",
+      "uses": [
+        {
+          "move": "interview-push-plain-ask-ask",
+          "subject": "interview-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-for"
+          ]
+        },
+        {
+          "move": "debate-push-plain-ask-ask",
+          "subject": "debate-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-for"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-plain-ask-ask.yes-on-what-s-the-first-thing-you-d-do-with-it-and-when",
+      "move": "interview-push-plain-ask-ask",
+      "kind": "spoken",
+      "text": "Yes on {about}. What's the first thing you'd do with it, and when?",
+      "uses": [
+        {
+          "move": "interview-push-plain-ask-ask",
+          "subject": "interview-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-for"
+          ]
+        },
+        {
+          "move": "debate-push-plain-ask-ask",
+          "subject": "debate-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-for"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-plain-ask-ask.a-yes-on-is-easy-to-say-what-do-you-give-up-to-get-it",
+      "move": "interview-push-plain-ask-ask",
+      "kind": "spoken",
+      "text": "A yes on {about} is easy to say. What do you give up to get it?",
+      "uses": [
+        {
+          "move": "interview-push-plain-ask-ask",
+          "subject": "interview-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-for"
+          ]
+        },
+        {
+          "move": "debate-push-plain-ask-ask",
+          "subject": "debate-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-for"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-plain-ask-ask.you-re-against-why-is-that-the-right-call-and-what-do-you-offer-instead",
+      "move": "interview-push-plain-ask-ask",
+      "kind": "spoken",
+      "text": "You're against {about}. Why is that the right call, and what do you offer instead?",
+      "uses": [
+        {
+          "move": "interview-push-plain-ask-ask",
+          "subject": "interview-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-against"
+          ]
+        },
+        {
+          "move": "debate-push-plain-ask-ask",
+          "subject": "debate-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-against"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-plain-ask-ask.some-voters-want-badly-what-do-you-tell-them",
+      "move": "interview-push-plain-ask-ask",
+      "kind": "spoken",
+      "text": "Some voters want {about} badly. What do you tell them?",
+      "uses": [
+        {
+          "move": "interview-push-plain-ask-ask",
+          "subject": "interview-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-against"
+          ]
+        },
+        {
+          "move": "debate-push-plain-ask-ask",
+          "subject": "debate-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-against"
+          ]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-plain-ask-ask.would-you-still-say-no-on-if-it-cost-you-votes",
+      "move": "interview-push-plain-ask-ask",
+      "kind": "spoken",
+      "text": "Would you still say no on {about} if it cost you votes?",
+      "uses": [
+        {
+          "move": "interview-push-plain-ask-ask",
+          "subject": "interview-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-against"
+          ]
+        },
+        {
+          "move": "debate-push-plain-ask-ask",
+          "subject": "debate-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-against"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-plain-ask-ask.you-oppose-what-would-change-your-mind",
+      "move": "interview-push-plain-ask-ask",
+      "kind": "spoken",
+      "text": "You oppose {about}. What would change your mind?",
+      "uses": [
+        {
+          "move": "interview-push-plain-ask-ask",
+          "subject": "interview-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-against"
+          ]
+        },
+        {
+          "move": "debate-push-plain-ask-ask",
+          "subject": "debate-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-against"
+          ]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-plain-ask-ask.people-for-say-saying-no-leaves-the-problem-alone-are-they-wrong",
+      "move": "interview-push-plain-ask-ask",
+      "kind": "spoken",
+      "text": "People for {about} say saying no leaves the problem alone. Are they wrong?",
+      "uses": [
+        {
+          "move": "interview-push-plain-ask-ask",
+          "subject": "interview-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-against"
+          ]
+        },
+        {
+          "move": "debate-push-plain-ask-ask",
+          "subject": "debate-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-against"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-plain-ask-ask.how-would-you-explain-your-no-on-to-a-voter-who-needs-it",
+      "move": "interview-push-plain-ask-ask",
+      "kind": "spoken",
+      "text": "How would you explain your no on {about} to a voter who needs it?",
+      "uses": [
+        {
+          "move": "interview-push-plain-ask-ask",
+          "subject": "interview-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-against"
+          ]
+        },
+        {
+          "move": "debate-push-plain-ask-ask",
+          "subject": "debate-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-against"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-plain-ask-ask.no-on-what-would-you-do-about-the-problem-it-was-meant-to-solve",
+      "move": "interview-push-plain-ask-ask",
+      "kind": "spoken",
+      "text": "No on {about}. What would you do about the problem it was meant to solve?",
+      "uses": [
+        {
+          "move": "interview-push-plain-ask-ask",
+          "subject": "interview-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-against"
+          ]
+        },
+        {
+          "move": "debate-push-plain-ask-ask",
+          "subject": "debate-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-against"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-plain-ask-ask.a-no-on-is-easy-to-say-what-does-it-cost-the-people-who-wanted-it",
+      "move": "interview-push-plain-ask-ask",
+      "kind": "spoken",
+      "text": "A no on {about} is easy to say. What does it cost the people who wanted it?",
+      "uses": [
+        {
+          "move": "interview-push-plain-ask-ask",
+          "subject": "interview-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-against"
+          ]
+        },
+        {
+          "move": "debate-push-plain-ask-ask",
+          "subject": "debate-push-plain",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "said-against"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-further-ask-ask.you-voted-that-way-on-and-you-d-do-it-again-what-would-make-you-vote-differently",
+      "move": "interview-push-further-ask-ask",
+      "kind": "spoken",
+      "text": "You voted that way on {about}, and you'd do it again. What would make you vote differently?",
+      "uses": [
+        {
+          "move": "interview-push-further-ask-ask",
+          "subject": "interview-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-same"
+          ]
+        },
+        {
+          "move": "debate-push-further-ask-ask",
+          "subject": "debate-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-same"
+          ]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-further-ask-ask.same-vote-same-answer-on-has-anything-the-voters-told-you-changed-your-mind",
+      "move": "interview-push-further-ask-ask",
+      "kind": "spoken",
+      "text": "Same vote, same answer on {about}. Has anything the voters told you changed your mind?",
+      "uses": [
+        {
+          "move": "interview-push-further-ask-ask",
+          "subject": "interview-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-same"
+          ]
+        },
+        {
+          "move": "debate-push-further-ask-ask",
+          "subject": "debate-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-same"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-further-ask-ask.you-ve-held-that-line-on-when-does-holding-it-stop-being-a-virtue",
+      "move": "interview-push-further-ask-ask",
+      "kind": "spoken",
+      "text": "You've held that line on {about}. When does holding it stop being a virtue?",
+      "uses": [
+        {
+          "move": "interview-push-further-ask-ask",
+          "subject": "interview-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-same"
+          ]
+        },
+        {
+          "move": "debate-push-further-ask-ask",
+          "subject": "debate-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-same"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-further-ask-ask.you-voted-that-way-on-who-did-you-hear-from-before-you-did",
+      "move": "interview-push-further-ask-ask",
+      "kind": "spoken",
+      "text": "You voted that way on {about}. Who did you hear from before you did?",
+      "uses": [
+        {
+          "move": "interview-push-further-ask-ask",
+          "subject": "interview-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-same"
+          ]
+        },
+        {
+          "move": "debate-push-further-ask-ask",
+          "subject": "debate-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-same"
+          ]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-further-ask-ask.your-record-on-is-steady-what-s-the-case-against-your-own-vote",
+      "move": "interview-push-further-ask-ask",
+      "kind": "spoken",
+      "text": "Your record on {about} is steady. What's the case against your own vote?",
+      "uses": [
+        {
+          "move": "interview-push-further-ask-ask",
+          "subject": "interview-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-same"
+          ]
+        },
+        {
+          "move": "debate-push-further-ask-ask",
+          "subject": "debate-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-same"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-further-ask-ask.you-stand-by-your-vote-on-what-would-you-say-to-the-people-it-hurt",
+      "move": "interview-push-further-ask-ask",
+      "kind": "spoken",
+      "text": "You stand by your vote on {about}. What would you say to the people it hurt?",
+      "uses": [
+        {
+          "move": "interview-push-further-ask-ask",
+          "subject": "interview-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-same"
+          ]
+        },
+        {
+          "move": "debate-push-further-ask-ask",
+          "subject": "debate-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-same"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-further-ask-ask.you-voted-differently-on-and-your-answer-has-moved-what-changed-your-mind",
+      "move": "interview-push-further-ask-ask",
+      "kind": "spoken",
+      "text": "You voted differently on {about}, and your answer has moved. What changed your mind?",
+      "uses": [
+        {
+          "move": "interview-push-further-ask-ask",
+          "subject": "interview-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-changed"
+          ]
+        },
+        {
+          "move": "debate-push-further-ask-ask",
+          "subject": "debate-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-changed"
+          ]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-further-ask-ask.your-answer-on-doesn-t-match-your-vote-which-one-should-voters-believe",
+      "move": "interview-push-further-ask-ask",
+      "kind": "spoken",
+      "text": "Your answer on {about} doesn't match your vote. Which one should voters believe?",
+      "uses": [
+        {
+          "move": "interview-push-further-ask-ask",
+          "subject": "interview-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-changed"
+          ]
+        },
+        {
+          "move": "debate-push-further-ask-ask",
+          "subject": "debate-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-changed"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-further-ask-ask.you-ve-changed-on-since-your-vote-was-the-vote-wrong-or-is-the-answer",
+      "move": "interview-push-further-ask-ask",
+      "kind": "spoken",
+      "text": "You've changed on {about} since your vote. Was the vote wrong, or is the answer?",
+      "uses": [
+        {
+          "move": "interview-push-further-ask-ask",
+          "subject": "interview-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-changed"
+          ]
+        },
+        {
+          "move": "debate-push-further-ask-ask",
+          "subject": "debate-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-changed"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-further-ask-ask.people-change-their-minds-on-when-did-you-change-yours-and-why",
+      "move": "interview-push-further-ask-ask",
+      "kind": "spoken",
+      "text": "People change their minds on {about}. When did you change yours, and why?",
+      "uses": [
+        {
+          "move": "interview-push-further-ask-ask",
+          "subject": "interview-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-changed"
+          ]
+        },
+        {
+          "move": "debate-push-further-ask-ask",
+          "subject": "debate-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-changed"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-further-ask-ask.your-vote-on-says-one-thing-and-today-says-another-explain-it",
+      "move": "interview-push-further-ask-ask",
+      "kind": "spoken",
+      "text": "Your vote on {about} says one thing and today says another. Explain it.",
+      "uses": [
+        {
+          "move": "interview-push-further-ask-ask",
+          "subject": "interview-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-changed"
+          ]
+        },
+        {
+          "move": "debate-push-further-ask-ask",
+          "subject": "debate-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-changed"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-further-ask-ask.a-change-on-can-look-like-a-calculation-how-do-you-answer-that",
+      "move": "interview-push-further-ask-ask",
+      "kind": "spoken",
+      "text": "A change on {about} can look like a calculation. How do you answer that?",
+      "uses": [
+        {
+          "move": "interview-push-further-ask-ask",
+          "subject": "interview-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-changed"
+          ]
+        },
+        {
+          "move": "debate-push-further-ask-ask",
+          "subject": "debate-push-further",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ],
+          "requiresFacts": [
+            "vote-changed"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-turn-ask-ask.says-the-opposite-on-why-should-voters-believe-you-over-them",
+      "move": "interview-push-turn-ask-ask",
+      "kind": "spoken",
+      "text": "{rival} says the opposite on {about}. Why should voters believe you over them?",
+      "uses": [
+        {
+          "move": "interview-push-turn-ask-ask",
+          "subject": "interview-push-turn",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        },
+        {
+          "move": "debate-push-turn-ask-ask",
+          "subject": "debate-push-turn",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-turn-ask-ask.you-and-split-on-what-does-get-wrong",
+      "move": "interview-push-turn-ask-ask",
+      "kind": "spoken",
+      "text": "You and {rival} split on {about}. What does {rival} get wrong?",
+      "uses": [
+        {
+          "move": "interview-push-turn-ask-ask",
+          "subject": "interview-push-turn",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        },
+        {
+          "move": "debate-push-turn-ask-ask",
+          "subject": "debate-push-turn",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-turn-ask-ask.will-answer-differently-what-would-you-want-voters-to-ask-them",
+      "move": "interview-push-turn-ask-ask",
+      "kind": "spoken",
+      "text": "{rival} will answer {about} differently. What would you want voters to ask them?",
+      "uses": [
+        {
+          "move": "interview-push-turn-ask-ask",
+          "subject": "interview-push-turn",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        },
+        {
+          "move": "debate-push-turn-ask-ask",
+          "subject": "debate-push-turn",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-turn-ask-ask.on-calls-your-position-a-mistake-how-do-you-respond",
+      "move": "interview-push-turn-ask-ask",
+      "kind": "spoken",
+      "text": "On {about}, {rival} calls your position a mistake. How do you respond?",
+      "uses": [
+        {
+          "move": "interview-push-turn-ask-ask",
+          "subject": "interview-push-turn",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        },
+        {
+          "move": "debate-push-turn-ask-ask",
+          "subject": "debate-push-turn",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-turn-ask-ask.if-voters-pick-on-what-do-they-lose",
+      "move": "interview-push-turn-ask-ask",
+      "kind": "spoken",
+      "text": "If voters pick {rival} on {about}, what do they lose?",
+      "uses": [
+        {
+          "move": "interview-push-turn-ask-ask",
+          "subject": "interview-push-turn",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        },
+        {
+          "move": "debate-push-turn-ask-ask",
+          "subject": "debate-push-turn",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-turn-ask-ask.what-would-say-about-that-you-d-agree-with",
+      "move": "interview-push-turn-ask-ask",
+      "kind": "spoken",
+      "text": "What would {rival} say about {about} that you'd agree with?",
+      "uses": [
+        {
+          "move": "interview-push-turn-ask-ask",
+          "subject": "interview-push-turn",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        },
+        {
+          "move": "debate-push-turn-ask-ask",
+          "subject": "debate-push-turn",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-brief-ask-ask.that-was-short-on-can-you-say-what-you-d-actually-do",
+      "move": "interview-push-brief-ask-ask",
+      "kind": "spoken",
+      "text": "That was short on {about}. Can you say what you'd actually do?",
+      "uses": [
+        {
+          "move": "interview-push-brief-ask-ask",
+          "subject": "interview-push-brief",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        },
+        {
+          "move": "debate-push-brief-ask-ask",
+          "subject": "debate-push-brief",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-brief-ask-ask.a-brief-answer-on-leaves-a-lot-out-what-s-the-rest",
+      "move": "interview-push-brief-ask-ask",
+      "kind": "spoken",
+      "text": "A brief answer on {about} leaves a lot out. What's the rest?",
+      "uses": [
+        {
+          "move": "interview-push-brief-ask-ask",
+          "subject": "interview-push-brief",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        },
+        {
+          "move": "debate-push-brief-ask-ask",
+          "subject": "debate-push-brief",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-brief-ask-ask.readers-will-want-more-on-what-would-you-add",
+      "move": "interview-push-brief-ask-ask",
+      "kind": "spoken",
+      "text": "Readers will want more on {about}. What would you add?",
+      "uses": [
+        {
+          "move": "interview-push-brief-ask-ask",
+          "subject": "interview-push-brief",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        },
+        {
+          "move": "debate-push-brief-ask-ask",
+          "subject": "debate-push-brief",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-brief-ask-ask.you-kept-short-is-there-something-you-d-rather-not-say",
+      "move": "interview-push-brief-ask-ask",
+      "kind": "spoken",
+      "text": "You kept {about} short. Is there something you'd rather not say?",
+      "uses": [
+        {
+          "move": "interview-push-brief-ask-ask",
+          "subject": "interview-push-brief",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        },
+        {
+          "move": "debate-push-brief-ask-ask",
+          "subject": "debate-push-brief",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-brief-ask-ask.give-me-a-sentence-more-on-where-does-it-leave-voters",
+      "move": "interview-push-brief-ask-ask",
+      "kind": "spoken",
+      "text": "Give me a sentence more on {about}. Where does it leave voters?",
+      "uses": [
+        {
+          "move": "interview-push-brief-ask-ask",
+          "subject": "interview-push-brief",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        },
+        {
+          "move": "debate-push-brief-ask-ask",
+          "subject": "debate-push-brief",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
+    },
+    {
+      "key": "conversation.interview-push-brief-ask-ask.that-s-the-headline-on-what-s-the-story-under-it",
+      "move": "interview-push-brief-ask-ask",
+      "kind": "spoken",
+      "text": "That's the short answer on {about}. What's the longer one?",
+      "uses": [
+        {
+          "move": "interview-push-brief-ask-ask",
+          "subject": "interview-push-brief",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        },
+        {
+          "move": "debate-push-brief-ask-ask",
+          "subject": "debate-push-brief",
+          "role": "ask",
+          "choice": "ask",
+          "stages": [
+            "push"
+          ]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the push)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask"
+      },
+      "elements": [
+        "sharp-answer-after-second-press",
+        "every-candidate-is-asked-the-same-questions"
+      ]
     }
   ]
 }
