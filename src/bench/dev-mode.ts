@@ -123,13 +123,7 @@ import {
 import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import type { EntityId } from "../core2/kernel/brands";
 import { isDemoted, residentsRuntime } from "../core2/modules/residents";
-import {
-  acceptJobOffer,
-  applyForOpening,
-  jobOffersFor,
-  layOffWorker,
-} from "../core2/modules/jobs";
-import { mentorshipLearningEnds } from "../core2/modules/partnerships";
+import { applyForOpening, layOffWorker } from "../core2/modules/jobs";
 import { fileForOffice, joinPartyAs } from "./government";
 import { partiesHere, partyTie } from "../core2/elections-reads";
 import { leaveJobAs } from "./openings";
@@ -192,11 +186,9 @@ const SCENE_RECIPES: Readonly<Record<string, string>> = {
   // town's openings each day, the Openings screen's own call, until one calls.
   "job-offered": "apply",
   // The player's own acts, through the doors the play screens use: a filing is the Races screen's
-  // file, a party's welcome is the Parties screen's join, a mentor is the one who takes a new hire
-  // under their wing (the player is hired through their own application and the accepted offer).
+  // file, a party's welcome is the Parties screen's join.
   "candidate-filed": "file",
   "party-joined": "join-party",
-  "work.mentorship-formed": "hire",
 };
 
 /**
@@ -1575,9 +1567,7 @@ export class DevMode {
       // until its cause record comes, or nothing (no engine writes its cause yet).
       const state = !recipe
         ? ("none" as const)
-        : ["wait", "moment", "apply", "file", "hire", "contest"].includes(
-              recipe,
-            )
+        : ["wait", "moment", "apply", "file", "contest"].includes(recipe)
           ? ("waits" as const)
           : ("plays" as const);
       return { key: type.key, causeRecords, recipe, state };
@@ -1759,7 +1749,9 @@ export class DevMode {
         for (const contest of playerContests(this.api)) {
           try {
             const row = fileForOffice(this.core, player.id, contest.id);
-            if (row.status !== "refused") {
+            if (
+              ["on-ballot", "announced", "petitioning"].includes(row.status)
+            ) {
               filing = { contestId: contest.id, status: row.status };
               break;
             }
@@ -1793,50 +1785,6 @@ export class DevMode {
         filed: filing,
         opened: open,
         ...(open ? {} : this.notOpened(scene.key, since)),
-      };
-    }
-    if (scene.recipe === "hire") {
-      // A new hire's mentor is the one who takes them under their wing at work: the player applies for
-      // the town's openings and takes the offer that comes, then the world runs until an elder
-      // coworker takes them on.
-      if (!player) throw new Error("There is no player to run the world for.");
-      const cap = input.cap ?? 366;
-      let days = 0;
-      // The mentors' review reads only the hires made after it has learned who works where (the
-      // opening's own filling is not a hire); the world runs on the player's clock until then.
-      for (
-        ;
-        days < cap &&
-        (mentorshipLearningEnds(this.api) ?? "9999-12-31") > this.core.date;
-        days++
-      )
-        this.playerDay(scene.key, since);
-      // A mentor takes in someone new, so a player at work leaves that job first, by the Leave work
-      // control's own call, and the world runs until it ends.
-      let left: ReturnType<DevMode["forceQuit"]> | undefined;
-      if (player.jobId) left = this.forceQuit(player.id);
-      for (; days < cap && this.core.people.get(player.id)?.jobId; days++)
-        this.playerDay(scene.key, since);
-      while (days < cap && !this.core.people.get(player.id)?.jobId) {
-        for (const row of openingsView(this.core, player.id).openings)
-          if (!row.applied) applyForOpening(this.api, row.recordId);
-        for (const offer of jobOffersFor(this.api, player.id))
-          acceptJobOffer(this.api, offer.id);
-        if (this.core.people.get(player.id)?.jobId) break;
-        this.playerDay(scene.key, since);
-        days += 1;
-      }
-      if (!this.core.people.get(player.id)?.jobId)
-        throw new Error("No one hired the player in the time given.");
-      // The partnerships engine reads new hires at its monthly review, so the mentor's welcome comes
-      // within about a month and a half of the hire, and when the two are next together.
-      return {
-        recipe: scene.recipe,
-        personId: player.id,
-        causeRecords: scene.causeRecords,
-        hiredAfter: days,
-        ...(left ? { left: left.quit } : {}),
-        ...this.reachScene(scene.key, since, 75),
       };
     }
     if (scene.recipe === "apply") {

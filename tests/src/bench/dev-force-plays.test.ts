@@ -9,10 +9,9 @@
  *
  * The kinds: the concession call (`race-lost`, the count's own result), family filing, the party
  * welcome, and `return` (a record kind the director binds the moment it is written). The mentor's
- * advice is not here: its recipe causes the real `work.mentorship-formed` record (the player is hired
- * through their own application, then the partnerships review pairs them), but the scene's timing is
- * `next-together` and nothing in the game opens such a scene (src/director/ledger.ts, `registerWaiting`
- * skips them; pool item director-a-waiting-scene-is-never-played, fix 3), a met one included.
+ * advice is not here: its scene is cut by the director's board ("no-room", src/director/board.ts:844:
+ * rank 5 of the life's pace of 4), and its timing is `next-together`, which `registerWaiting` never
+ * opens (src/director/ledger.ts:2090; pool item director-a-waiting-scene-is-never-played, fix 3).
  * A drawn place may not hold a kind's case (a player too young to file anywhere, a job already held,
  * a race the votes win): the draw moves to the next place and names each place passed over and why.
  * Set `R4_SEED` to replay one run's places.
@@ -75,7 +74,7 @@ const ask = async (
 };
 const q = (o: Record<string, string>) => new URLSearchParams(o).toString();
 
-it("a forced kind plays through the player's own advance: the concession call, family filing, the mentor and the party welcome", async () => {
+it("a forced kind plays through the player's own advance: the concession call, family filing and the party welcome", async () => {
   setBookkeeping(false);
   const played = new Map<string, string>();
   const passedOver: string[] = [];
@@ -110,17 +109,33 @@ it("a forced kind plays through the player's own advance: the concession call, f
       const forced = await ask("POST", "/api/dev/scene-trace/force", {
         typeKey: kind,
       });
-      if (forced.status !== 200 || !forced.json?.opened) {
+      if (forced.status !== 200) {
         passedOver.push(
-          `${where}: ${kind} not played: ${forced.json?.error ?? forced.json?.why ?? `status ${forced.status}, recipe ${forced.json?.recipe ?? "none"}`}`,
+          `${where}: ${kind} refused: ${forced.json?.error ?? `status ${forced.status}`}`,
         );
         continue;
       }
-      // The forced scene's stop is open on the player's clock, for the play screen to play.
-      const open = benchWorld().player?.packet as Packet | undefined;
-      expect(open?.kind, `${where}: ${kind} left no stop open`).toBe("stop");
+      // The road's own sequence: the forced scene's stop is open, else one day on the player's own
+      // advance reaches it. On main this advance refuses: the player's clock cannot cross the stop.
+      let open = benchWorld().player?.packet as Packet | undefined;
+      if (open?.kind !== "stop") {
+        const day = await ask("POST", "/api/advance?mode=day");
+        if (day.status !== 200) {
+          passedOver.push(
+            `${where}: ${kind} forced (${forced.json?.recipe}), then the player's advance failed: ${day.json?.error ?? `status ${day.status}`}`,
+          );
+          continue;
+        }
+        open = benchWorld().player?.packet as Packet | undefined;
+      }
+      if (open?.kind !== "stop") {
+        passedOver.push(
+          `${where}: ${kind} forced (${forced.json?.recipe}), no stop opened: ${forced.json?.why ?? "none staged"}; filed ${JSON.stringify((forced.json as { filed?: unknown })?.filed ?? null)}`,
+        );
+        continue;
+      }
       const book = benchWorld().director!.ledger.people.get(playerId as never)!;
-      const moment = (open!.stop?.modules ?? []).find((stop) =>
+      const moment = (open.stop?.modules ?? []).find((stop) =>
         book.schedule.some(
           (row) =>
             row.momentId === stop.recordId &&
@@ -129,7 +144,7 @@ it("a forced kind plays through the player's own advance: the concession call, f
       );
       expect(
         moment,
-        `${where}: the open stop is not for ${kind}: ${JSON.stringify(open!.stop?.modules)}`,
+        `${where}: the open stop is not for ${kind}: ${JSON.stringify(open.stop?.modules)}`,
       ).toBeTruthy();
       // It plays: the play page's own read of the scene returns its words.
       const story = await ask(
@@ -148,7 +163,7 @@ it("a forced kind plays through the player's own advance: the concession call, f
       let next = (
         await ask(
           "POST",
-          `/api/resume?${q({ kind: "stop", pauseId: open!.pauseId ?? "" })}`,
+          `/api/resume?${q({ kind: "stop", pauseId: open.pauseId ?? "" })}`,
         )
       ).json?.packet;
       for (let stops = 0; next?.kind === "stop" && stops < 20; stops++)

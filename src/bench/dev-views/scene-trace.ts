@@ -49,7 +49,6 @@ const OWN_RECIPES = [
   "quit",
   "file",
   "join-party",
-  "hire",
   "contest",
 ];
 
