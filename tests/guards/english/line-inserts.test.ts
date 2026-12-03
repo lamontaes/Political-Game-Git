@@ -73,6 +73,11 @@ export interface BankPartUse {
   readonly purpose?: string;
   /** The conversation subject the part is said about. */
   readonly subject?: string;
+  /** A scene part's step (reply, follow, continue ...), the move it answers and the beat it plays in. */
+  readonly step?: string;
+  readonly move?: string;
+  readonly after?: string;
+  readonly beat?: string;
 }
 
 export interface BankPart {
@@ -124,6 +129,50 @@ export function excusedAs(
   return null;
 }
 
+/**
+ * A reply or follow inside a beat answers a line that carries the insert
+ * (the CTO, Dec 2, 01:53 UTC on #10703, for Story Home: "a reply or follow
+ * inside a beat counts as joined to the line it answers, but only when that
+ * line carries an insert"). The line it answers is the opener of its beat
+ * (for a reply) or the reply (for a follow), found by the use's `after`: a
+ * piece key, or the move of the lines in that beat. It holds only while every
+ * line the part can answer carries an insert, itself or by the same rule.
+ */
+export function beatAnswerCarriesInsert(
+  part: BankPart,
+  parts: readonly BankPart[],
+  seen: ReadonlySet<string> = new Set(),
+): boolean {
+  const uses = (part.uses ?? []).filter((use) => use.beat !== undefined);
+  if (!uses.length || uses.length !== (part.uses ?? []).length) return false;
+  if (seen.has(part.key ?? "")) return false;
+  const next = new Set(seen).add(part.key ?? "");
+  return uses.every((use) => {
+    if (use.step !== "reply" && use.step !== "follow") return false;
+    const answers = parts.filter(
+      (other) =>
+        other !== part &&
+        (other.uses ?? []).some(
+          (u) =>
+            u.purpose === use.purpose &&
+            u.beat !== undefined &&
+            (use.beat ?? "").endsWith(u.beat) &&
+            (use.after === other.key ||
+              (u.step === (use.step === "reply" ? "continue" : "reply") &&
+                u.move === use.after)),
+        ),
+    );
+    return (
+      answers.length > 0 &&
+      answers.every(
+        (other) =>
+          hasInsert(other.text ?? "") ||
+          beatAnswerCarriesInsert(other, parts, next),
+      )
+    );
+  });
+}
+
 /** For each bank, the keys of its lines that carry no insert and are not excused. */
 export function linesWithNoInsert(dir: string): Record<string, string[]> {
   const out: Record<string, string[]> = {};
@@ -140,7 +189,9 @@ export function linesWithNoInsert(dir: string): Record<string, string[]> {
     out[name] = parts
       .filter(
         (part) =>
-          !hasInsert(part.text ?? "") && !excusedAs(name, part, composed),
+          !hasInsert(part.text ?? "") &&
+          !excusedAs(name, part, composed) &&
+          !beatAnswerCarriesInsert(part, parts),
       )
       .map((part) => part.key ?? part.text ?? "");
   }
@@ -169,6 +220,46 @@ describe("every bank line carries an insert from the world's records", () => {
           `${bank}: lower ${n} to ${found[bank]?.length ?? 0} in tests/guards/english/line-inserts-baseline.json`,
       );
     expect(stale).toEqual([]);
+  });
+
+  it("excuses a reply or follow in a beat only while the line it answers carries an insert", () => {
+    const use = (step: string, move: string, after: string, beat: string) => ({
+      step,
+      move,
+      after,
+      beat,
+      purpose: "p",
+    });
+    const opener: BankPart = {
+      key: "o",
+      text: "Maybe we wait for {child}.",
+      uses: [use("continue", "suggest", "agree", "suggest")],
+    };
+    const reply: BankPart = {
+      key: "r",
+      text: "A little at a time is right.",
+      uses: [use("reply", "agree", "suggest", "suggest")],
+    };
+    const follow: BankPart = {
+      key: "f",
+      text: "Good, thank you for that.",
+      uses: [use("follow", "thank", "r", "suggest")],
+    };
+    const bare: BankPart = {
+      key: "b",
+      text: "Maybe we wait a while.",
+      uses: [use("continue", "suggest", "agree", "suggest")],
+    };
+    expect(beatAnswerCarriesInsert(reply, [opener, reply, follow])).toBe(true);
+    expect(beatAnswerCarriesInsert(follow, [opener, reply, follow])).toBe(true);
+    // The opener has no insert: the reply must carry its own.
+    expect(beatAnswerCarriesInsert(reply, [bare, reply])).toBe(false);
+    // A line outside a beat is never excused.
+    expect(
+      beatAnswerCarriesInsert({ ...reply, uses: [{ step: "reply" }] }, [
+        opener,
+      ]),
+    ).toBe(false);
   });
 
   it("tells a line with an insert from one without", () => {
