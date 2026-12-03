@@ -18,6 +18,7 @@ import { advanceCore } from "../../../src/core2/life";
 import { jointAddress } from "../../../src/core2/office-day-federal-calendar";
 import { coreAPI } from "../../../src/core2/state";
 import { ADDRESS_FACT } from "../../../src/director/opening-facts";
+import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
@@ -41,15 +42,30 @@ it("records the President's address once and prints it once per paper", () => {
   for (let k = 0; k < DRAWS && checked < 2; k += 1) {
     const place = drawPlace(`${seed}:${k}`, "address-one-record");
     const where = `${place.name} (${place.key}), seed ${seed}:${k}`;
-    const { core, playerId } = buildBenchWorld(place.seed, gameStartDate(), {
-      twoLevel: true,
-      placeKey: place.key,
-    });
+    const { core, playerId, director } = buildBenchWorld(
+      place.seed,
+      gameStartDate(),
+      {
+        twoLevel: true,
+        placeKey: place.key,
+      },
+    );
     const day = jointAddress(Number(core.date.slice(0, 4))).date;
     if (day <= core.date) {
       passedOver.push(`${where}: the game opens after ${day}`);
       continue;
     }
+    advanceCore(core, day as never);
+    // The address plays at home as the director's scene, caused by that one
+    // record, on the day it is given.
+    new BenchPlayer(core, director).select(playerId);
+    const book = director.ledger.people.get(playerId)!;
+    const scene = book.schedule.find(
+      (row) =>
+        row.bindings.some((binding) => binding.typeKey === "address") &&
+        book.momentsById.get(row.momentId)?.causeId === `joint-address:${day}`,
+    );
+    if (!scene) passedOver.push(`${where}: no address scene staged on ${day}`);
     advanceCore(core, addDays(makeIsoDate(day), 10));
     const api = coreAPI(core);
     // One record for the day: the federal engine's, never the director's own.
@@ -105,6 +121,7 @@ it("records the President's address once and prints it once per paper", () => {
       [...perOutlet].filter(([, n]) => n > 1),
       `${where}: papers that printed the address more than once`,
     ).toEqual([]);
+    if (!scene) continue;
     checked += 1;
     process.stdout.write(
       `ADDRESS ONE RECORD ${where}: joint-address:${day}, printed ${printed.length} time(s)\n`,
