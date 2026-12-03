@@ -2,197 +2,8 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7438,
+  "judged": 9684,
   "no": {
-    "0d240j5aggs": {
-      "keys": [
-        "scene-talk.state-ask.best-place-gave-you-your-biggest-share-today-are-you-going-there-first",
-        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
-      ],
-      "why": "The reply gloats about the odds and does not answer whether to go to the best place first."
-    },
-    "0eeuuqzpaud": {
-      "keys": [
-        "scene-talk.state-ask.you-won-by-lead-votes-what-do-you-say-to-the-people-who-voted-the-other-way",
-        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
-      ],
-      "why": "The reply gloats about the odds and does not address what to say to those who voted the other way."
-    },
-    "0hj1vb18b54": {
-      "keys": [
-        "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
-        "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
-      ],
-      "why": "The line before is about the poll timing and never raises calling or thanking workers."
-    },
-    "0m3v4xsj57q": {
-      "keys": [
-        "scene-talk.follow-warn.a-win-by-lead-votes-is-a-win-not-a-mandate-the-people-who-lost-today-are-still-y",
-        "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
-      ],
-      "why": "The line before never raised anything about the opponent, so cutting a line about the opponent has no antecedent."
-    },
-    "0rrw8a9elcq": {
-      "keys": [
-        "scene-talk.state-request.the-count-is-in-opponent-ran-strongest-in-best-place-and-nobody-expects-the-numb",
-        "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
-      ],
-      "why": "The line before reports the count and never raises calling or the workers."
-    },
-    "0xypwr6lc9q": {
-      "keys": [
-        "scene-talk.follow-answer.a-call-is-a-courtesy-and-a-recount-is-your-right-but-once-you-say-you-lost-the-r",
-        "scene-talk.reply-agree.then-theres-nothing-to-wait-for-dial-it"
-      ],
-      "why": "The reply says there is nothing to wait for and to dial, but the line before warned that calling forfeits the recount, so it answers nothing raised."
-    },
-    "1524b77vnvj": {
-      "keys": [
-        "scene-talk.follow-answer.worse-than-our-poll-had-it-it-wasnt-close",
-        "scene-talk.reply-refuse.not-yet-i-m-not-calling-opponent-until-the-count-is-certain"
-      ],
-      "why": "The aide only states that the loss was not close and asks for nothing, so \"Not yet. I'm not calling...\" answers a request that was never made."
-    },
-    "15jucg8v69t": {
-      "keys": [
-        "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
-        "scene-talk.reply-refuse.not-yet-i-m-not-calling-opponent-until-the-count-is-certain"
-      ],
-      "why": "The line before explains the poll and does not push a call, so Not yet answers nothing asked."
-    },
-    "1deste8kses": {
-      "keys": [
-        "scene-talk.state-ask.before-you-go-out-the-family-wants-to-know-if-you-ll-say-their-names-when-you-th",
-        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
-      ],
-      "why": "The reply gloats about the odds and does not answer the family asking about saying their names."
-    },
-    "1iw2p8ew08x": {
-      "keys": [
-        "scene-talk.follow-answer.thank-them-for-the-race-say-the-voters-made-a-choice-and-that-you-ll-still-be-in",
-        "scene-talk.reply-agree.then-theres-nothing-to-wait-for-dial-it"
-      ],
-      "why": "The line before advises what to say to the opponent, and the reply jumps to dialing as if a wait had been discussed."
-    },
-    "1jp401xk031": {
-      "keys": [
-        "scene-talk.follow-warn.careful-lead-votes-is-a-win-and-some-of-the-room-didn-t-vote-for-you-say-it-like",
-        "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
-      ],
-      "why": "The line before is about calling it a win, not a line about the opponent, so cutting it has no antecedent."
-    },
-    "1ngwjtl1knu": {
-      "keys": [
-        "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
-        "scene-talk.reply-refuse.not-yet-i-m-not-calling-opponent-until-the-count-is-certain"
-      ],
-      "why": "The line before gives a vote detail and does not push a call, so Not yet answers nothing asked."
-    },
-    "1yl45mnadg8": {
-      "keys": [
-        "scene-talk.state-ask.that-s-lead-votes-ahead-who-do-you-thank-first",
-        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
-      ],
-      "why": "The reply does not answer who to thank first."
-    },
-    "28vfr5i79qf": {
-      "keys": [
-        "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
-        "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
-      ],
-      "why": "The line before only gives a vote detail and never raises calling, so refusing to call until thanking workers answers nothing."
-    },
-    "2at1r5iqink": {
-      "keys": [
-        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-in-place-they-we",
-        "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
-      ],
-      "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
-    },
-    "0yh6hmwtow8": {
-      "keys": [
-        "scene-talk.state-request.thank-you-for-letting-me-help-last-time-i-m-back-for",
-        "scene-talk.reply-ask.why-now-name-what-made-you-want-in"
-      ],
-      "why": "the asker helped last time and is returning, so \"what made you want in?\" does not fit."
-    },
-    "1ua0yan579s": {
-      "keys": [
-        "scene-talk.state-request.i-helped-you-before-i-d-like-to-help-again-with",
-        "scene-talk.reply-ask.why-now-name-what-made-you-want-in"
-      ],
-      "why": "the asker already helped before, so \"what made you want in?\" does not fit."
-    },
-    "1p5uc4tsyw9": {
-      "keys": [
-        "scene-talk.state-tell.opponent-s-people-stood-on-my-porch-and-told-me-opponent-is-against-about-i-ve-b",
-        "scene-talk.reply-thank.i-m-glad-you-told-me-i-d-want-to-hear-about-issue-before-it-reaches-the-newspape"
-      ],
-      "why": "Neighbor is puzzled that opponent opposes {about}; reply ignores that and talks generically of issue/newspaper."
-    },
-    "1wfysfxubn4": {
-      "keys": [
-        "scene-talk.state-tell.opponent-s-campaign-is-talking-about-issue-everywhere-it-reached-me",
-        "scene-talk.reply-thank.i-m-glad-you-told-me-i-d-want-to-hear-about-issue-before-it-reaches-the-newspape"
-      ],
-      "why": "Neighbor says it is already everywhere; 'before it reaches the newspaper' doesn't fit."
-    },
-    "0hhlqhm6dgw": {
-      "keys": [
-        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
-        "scene-talk.reply-apologize.fair-enough-i-won-t-say-anything-about-opponent-that-i-can-t-take-back"
-      ],
-      "why": "poll advice not about opponent"
-    },
-    "0jay4acx7gx": {
-      "keys": [
-        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
-        "scene-talk.reply-answer.i-want-to-thank-everyone-in-place-first-then-i-ll-think-about-what-s-next"
-      ],
-      "why": "does not address the poll advice"
-    },
-    "0zlvfzelo4j": {
-      "keys": [
-        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
-        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
-      ],
-      "why": "gloats at doubters, ignores advice"
-    },
-    "1gpj40n4dvd": {
-      "keys": [
-        "scene-talk.follow-warn.keep-it-about-everyone-in-the-race-for-office-not-just-us-there-are-people-on-bo",
-        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
-      ],
-      "why": "us-focused, contradicts advice"
-    },
-    "1nhs2rkxxr3": {
-      "keys": [
-        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
-        "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
-      ],
-      "why": "opponent line cut does not follow poll advice"
-    },
-    "24lb17pv0pt": {
-      "keys": [
-        "scene-talk.follow-warn.careful-everyone-in-place-is-listening-too",
-        "scene-talk.reply-answer.i-want-to-thank-everyone-in-place-first-then-i-ll-think-about-what-s-next"
-      ],
-      "why": "Does not answer the warning to be careful; it changes the subject to thanks, and 'then I'll think about what's next' hangs off nothing that was said."
-    },
-    "2a7jmfrmz1e": {
-      "keys": [
-        "scene-talk.follow-warn.careful-everyone-in-place-is-listening-too",
-        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
-      ],
-      "why": "Ignores the warning and brags; it also invents a history (nobody gave us a chance) and a 'we'. The second sentence does not follow from the first as an answer."
-    },
-    "2fog8xkff6h": {
-      "keys": [
-        "scene-talk.follow-answer.say-you-know-how-it-feels-then-ask-them-to-give-you-the-first-year-in-office-bef",
-        "scene-talk.reply-answer.i-want-to-thank-everyone-in-place-first-then-i-ll-think-about-what-s-next"
-      ],
-      "why": "does not engage with asking for the first year"
-    },
     "00ag6ws2vvi": {
       "keys": [
         "scene-talk.follow-accept.fair-enough-i-ll-be-on-the-ballot-or-i-won-t-and-either-way-i-ll-ask-you-about-a",
@@ -262,6 +73,13 @@
         "scene-talk.reply-decline.i-vote-every-time-and-i-decide-at-the-polls-i-won-t-sign-a-petition-for"
       ],
       "why": "After a thank-you for a signature (\"That's one more name for my run for {office}. Thank you....\"), \"I vote every time, and I decide at the polls. I won't s...\" declines to sign, which contradicts the signature the candidate just thanked them for."
+    },
+    "021bvur2xlx": {
+      "keys": [
+        "scene-talk.follow-confront.if-i-ve-got-the-record-wrong-show-the-crowd-in-where",
+        "scene-talk.reply-confess.you-re-right-opponent-i-said-more-than-i-should-have"
+      ],
+      "why": "The rival only said 'if I've got the record wrong, show the crowd where', so 'You're right, I said more than I should have' agrees with a claim nobody made and ignores the request to show where."
     },
     "026rhj94yzn": {
       "keys": [
@@ -515,12 +333,26 @@
       ],
       "why": "After a thank-you for a signature (\"Thank you. That's one more before {due}....\"), \"I vote every time, and I decide at the polls. I won't s...\" declines to sign, which contradicts the signature the candidate just thanked them for."
     },
+    "0d240j5aggs": {
+      "keys": [
+        "scene-talk.state-ask.best-place-gave-you-your-biggest-share-today-are-you-going-there-first",
+        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
+      ],
+      "why": "The reply gloats about the odds and does not answer whether to go to the best place first."
+    },
     "0dp2urqc2wc": {
       "keys": [
         "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
         "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen"
       ],
       "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"Sure. Everybody should get a shot at {office}. Give me ...\" has the resident agree to sign a second time."
+    },
+    "0eeuuqzpaud": {
+      "keys": [
+        "scene-talk.state-ask.you-won-by-lead-votes-what-do-you-say-to-the-people-who-voted-the-other-way",
+        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
+      ],
+      "why": "The reply gloats about the odds and does not address what to say to those who voted the other way."
     },
     "0eflo9pqcix": {
       "keys": [
@@ -627,6 +459,20 @@
       ],
       "why": "\"You came back. Okay, I'll sign for {office}....\" presumes an earlier visit or an earlier refusal, but \"You vote every time. Wouldn't you rather have a choice on th...\" has the candidate meeting or pressing the resident in this same conversation."
     },
+    "0hhlqhm6dgw": {
+      "keys": [
+        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
+        "scene-talk.reply-apologize.fair-enough-i-won-t-say-anything-about-opponent-that-i-can-t-take-back"
+      ],
+      "why": "poll advice not about opponent"
+    },
+    "0hj1vb18b54": {
+      "keys": [
+        "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
+        "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
+      ],
+      "why": "The line before is about the poll timing and never raises calling or thanking workers."
+    },
     "0hjh71muik8": {
       "keys": [
         "scene-talk.follow-thank.thank-you-and-i-will-both-be-on-the-ballot-for-because-of-people-like-you",
@@ -682,6 +528,13 @@
         "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
       ],
       "why": "Signing again does not follow: the candidate calls it 'one more name for the sheet' and thanks {place}, so it is already signed."
+    },
+    "0jay4acx7gx": {
+      "keys": [
+        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
+        "scene-talk.reply-answer.i-want-to-thank-everyone-in-place-first-then-i-ll-think-about-what-s-next"
+      ],
+      "why": "does not address the poll advice"
     },
     "0jnr4lofm5x": {
       "keys": [
@@ -773,6 +626,13 @@
         "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
       ],
       "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"I sat out the last one for {office}. If a petition is h...\" has the resident agree to sign a second time."
+    },
+    "0m3v4xsj57q": {
+      "keys": [
+        "scene-talk.follow-warn.a-win-by-lead-votes-is-a-win-not-a-mandate-the-people-who-lost-today-are-still-y",
+        "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
+      ],
+      "why": "The line before never raised anything about the opponent, so cutting a line about the opponent has no antecedent."
     },
     "0mfg5ncfagu": {
       "keys": [
@@ -906,6 +766,13 @@
         "scene-talk.reply-agree.i-sat-out-the-last-one-for-if-a-petition-is-how-someone-gets-on-the-ballot-i-ll"
       ],
       "why": "The resident says they sat out the last race, contradicting the candidate's line that they vote every time."
+    },
+    "0rrw8a9elcq": {
+      "keys": [
+        "scene-talk.state-request.the-count-is-in-opponent-ran-strongest-in-best-place-and-nobody-expects-the-numb",
+        "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
+      ],
+      "why": "The line before reports the count and never raises calling or the workers."
     },
     "0rzth6hc7yt": {
       "keys": [
@@ -1075,6 +942,13 @@
       ],
       "why": "Signing again does not follow: the candidate thanks them and promises to keep his word on {about}, which presumes a signature."
     },
+    "0xypwr6lc9q": {
+      "keys": [
+        "scene-talk.follow-answer.a-call-is-a-courtesy-and-a-recount-is-your-right-but-once-you-say-you-lost-the-r",
+        "scene-talk.reply-agree.then-theres-nothing-to-wait-for-dial-it"
+      ],
+      "why": "The reply says there is nothing to wait for and to dial, but the line before warned that calling forfeits the recount, so it answers nothing raised."
+    },
     "0y3obmxzy35": {
       "keys": [
         "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-in-place",
@@ -1096,12 +970,26 @@
       ],
       "why": "The candidate has just thanked them for signing (\"Thank you. That helps me get on the ballot in {place}....\"), so \"I sat out the last one for {office}. If a petition is h...\" has the resident agree to sign a second time."
     },
+    "0yh6hmwtow8": {
+      "keys": [
+        "scene-talk.state-request.thank-you-for-letting-me-help-last-time-i-m-back-for",
+        "scene-talk.reply-ask.why-now-name-what-made-you-want-in"
+      ],
+      "why": "the asker helped last time and is returning, so \"what made you want in?\" does not fit."
+    },
     "0zhcu9reukc": {
       "keys": [
         "scene-talk.follow-accept.fair-enough-i-m-collecting-until-due-if-you-change-your-mind",
         "scene-talk.reply-decline.matters-to-me-and-i-don-t-know-where-you-stand-on-it-i-won-t-sign-until-i-do"
       ],
       "why": "After the candidate accepts the no, \"{about} matters to me, and I don't know where you stand...\" does more than restate the refusal; it adds a new argument or invites more talk that the earlier line did not open."
+    },
+    "0zlvfzelo4j": {
+      "keys": [
+        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
+        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
+      ],
+      "why": "gloats at doubters, ignores advice"
     },
     "0zthe0qzhgu": {
       "keys": [
@@ -1250,6 +1138,20 @@
       ],
       "why": "Declining contradicts the signature already given: the candidate thanks them and promises to earn their vote on {about}, so the signature is already given."
     },
+    "1524b77vnvj": {
+      "keys": [
+        "scene-talk.follow-answer.worse-than-our-poll-had-it-it-wasnt-close",
+        "scene-talk.reply-refuse.not-yet-i-m-not-calling-opponent-until-the-count-is-certain"
+      ],
+      "why": "The aide only states that the loss was not close and asks for nothing, so \"Not yet. I'm not calling...\" answers a request that was never made."
+    },
+    "15jucg8v69t": {
+      "keys": [
+        "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
+        "scene-talk.reply-refuse.not-yet-i-m-not-calling-opponent-until-the-count-is-certain"
+      ],
+      "why": "The line before explains the poll and does not push a call, so Not yet answers nothing asked."
+    },
     "15s7lte8hao": {
       "keys": [
         "scene-talk.follow-accept.fair-enough-thanks-for-hearing-me-out-on-the-race-for-office",
@@ -1397,6 +1299,13 @@
       ],
       "why": "The candidate has just thanked them for signing (\"Thank you. I'll try to be worth the vote you cast for {offic...\"), so \"What I care about most is {about}. If you'll talk about...\" has the resident agree to sign a second time."
     },
+    "1deste8kses": {
+      "keys": [
+        "scene-talk.state-ask.before-you-go-out-the-family-wants-to-know-if-you-ll-say-their-names-when-you-th",
+        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
+      ],
+      "why": "The reply gloats about the odds and does not answer the family asking about saying their names."
+    },
     "1dyibcrsn4t": {
       "keys": [
         "scene-talk.follow-accept.i-understand-i-ll-find-the-rest-of-my-names-somewhere-else-in-place",
@@ -1480,6 +1389,13 @@
         "scene-talk.reply-agree.sure-everybody-should-get-a-shot-at-office-give-me-the-pen"
       ],
       "why": "The candidate has just thanked them for signing (\"Thank you. {rival} and I will both be on the ballot for {off...\"), so \"Sure. Everybody should get a shot at {office}. Give me ...\" has the resident agree to sign a second time."
+    },
+    "1gpj40n4dvd": {
+      "keys": [
+        "scene-talk.follow-warn.keep-it-about-everyone-in-the-race-for-office-not-just-us-there-are-people-on-bo",
+        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
+      ],
+      "why": "us-focused, contradicts advice"
     },
     "1gq1bilmi2e": {
       "keys": [
@@ -1572,6 +1488,13 @@
       ],
       "why": "The candidate has just thanked them for signing (\"That's one more name for my run for {office}. Thank you....\"), so \"I voted the last time {office} was on the ballot, and I...\" has the resident agree to sign a second time."
     },
+    "1iw2p8ew08x": {
+      "keys": [
+        "scene-talk.follow-answer.thank-them-for-the-race-say-the-voters-made-a-choice-and-that-you-ll-still-be-in",
+        "scene-talk.reply-agree.then-theres-nothing-to-wait-for-dial-it"
+      ],
+      "why": "The line before advises what to say to the opponent, and the reply jumps to dialing as if a wait had been discussed."
+    },
     "1ixoa7j1ldn": {
       "keys": [
         "scene-talk.follow-thank.thank-you-that-helps-me-get-on-the-ballot-for-office",
@@ -1585,6 +1508,13 @@
         "scene-talk.reply-agree.sure-people-in-place-should-get-to-choose-who-s-on-the-ballot-so-i-ll-sign"
       ],
       "why": "The candidate has just thanked them for signing (\"Thank you. I hope I'll see you at the polls for {office} thi...\"), so \"Sure. People in {place} should get to choose who's on t...\" has the resident agree to sign a second time."
+    },
+    "1jp401xk031": {
+      "keys": [
+        "scene-talk.follow-warn.careful-lead-votes-is-a-win-and-some-of-the-room-didn-t-vote-for-you-say-it-like",
+        "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
+      ],
+      "why": "The line before is about calling it a win, not a line about the opponent, so cutting it has no antecedent."
     },
     "1jqqgxm2j3s": {
       "keys": [
@@ -1656,6 +1586,20 @@
       ],
       "why": "The candidate asked whether {rival} has been by, and the reply never answers whether the rival has come."
     },
+    "1ngwjtl1knu": {
+      "keys": [
+        "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
+        "scene-talk.reply-refuse.not-yet-i-m-not-calling-opponent-until-the-count-is-certain"
+      ],
+      "why": "The line before gives a vote detail and does not push a call, so Not yet answers nothing asked."
+    },
+    "1nhs2rkxxr3": {
+      "keys": [
+        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
+        "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
+      ],
+      "why": "opponent line cut does not follow poll advice"
+    },
     "1npwanvfbvj": {
       "keys": [
         "scene-talk.follow-press.has-rival-said-where-they-stand-on-about",
@@ -1690,6 +1634,13 @@
         "scene-talk.reply-agree.sure-everybody-in-place-should-get-a-shot-give-me-the-pen"
       ],
       "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"Sure. Everybody in {place} should get a shot. Give me t...\" has the resident agree to sign a second time."
+    },
+    "1p5uc4tsyw9": {
+      "keys": [
+        "scene-talk.state-tell.opponent-s-people-stood-on-my-porch-and-told-me-opponent-is-against-about-i-ve-b",
+        "scene-talk.reply-thank.i-m-glad-you-told-me-i-d-want-to-hear-about-issue-before-it-reaches-the-newspape"
+      ],
+      "why": "Neighbor is puzzled that opponent opposes {about}; reply ignores that and talks generically of issue/newspaper."
     },
     "1phj08yseu7": {
       "keys": [
@@ -1732,6 +1683,13 @@
         "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
       ],
       "why": "Resident reverses to a signature, but the candidate thanks them for hearing him out on the race, a goodbye to a refusal, so a sudden signature does not follow."
+    },
+    "1q3m9nxtqfe": {
+      "keys": [
+        "scene-talk.follow-confront.you-say-that-like-it-ends-it-the-crowd-in-is-still-waiting-for-you-to-say-someth",
+        "scene-talk.reply-confess.you-re-right-opponent-i-said-more-than-i-should-have"
+      ],
+      "why": "The rival complains the player has said too little ('still waiting for you to say something'), so confessing 'I said more than I should have' contradicts the earlier line."
     },
     "1qdlwyajssp": {
       "keys": [
@@ -1831,6 +1789,13 @@
       ],
       "why": "The candidate has just accepted a refusal (\"I understand. Ask me about {about} when I come back, and I'l...\"), and \"{self}, you didn't need to ask. I'll sign....\" reverses it to a signature with no new argument made in between."
     },
+    "1ua0yan579s": {
+      "keys": [
+        "scene-talk.state-request.i-helped-you-before-i-d-like-to-help-again-with",
+        "scene-talk.reply-ask.why-now-name-what-made-you-want-in"
+      ],
+      "why": "the asker already helped before, so \"what made you want in?\" does not fit."
+    },
     "1uxl5qmxt7u": {
       "keys": [
         "scene-talk.follow-thank.that-s-one-more-name-for-the-sheet-thank-you-place",
@@ -1866,6 +1831,13 @@
       ],
       "why": "After a thank-you for a signature (\"Thank you. That helps me get on the ballot for {office}....\"), \"I vote every time, and I decide at the polls. I won't s...\" declines to sign, which contradicts the signature the candidate just thanked them for."
     },
+    "1wfysfxubn4": {
+      "keys": [
+        "scene-talk.state-tell.opponent-s-campaign-is-talking-about-issue-everywhere-it-reached-me",
+        "scene-talk.reply-thank.i-m-glad-you-told-me-i-d-want-to-hear-about-issue-before-it-reaches-the-newspape"
+      ],
+      "why": "Neighbor says it is already everywhere; 'before it reaches the newspaper' doesn't fit."
+    },
     "1x7elckqscz": {
       "keys": [
         "scene-talk.follow-thank.thank-you-i-ll-keep-my-word-on",
@@ -1893,6 +1865,13 @@
         "scene-talk.reply-agree.i-m-against-about-i-ll-sign-anyway-people-should-get-to-choose"
       ],
       "why": "\"I'm against {about}. I'll sign anyway. People should ge...\" leans on {about} and the candidate's stance on it, which \"Signing is a way to have a say in {office} before {vote-day}...\" never raised or contradicts."
+    },
+    "1yl45mnadg8": {
+      "keys": [
+        "scene-talk.state-ask.that-s-lead-votes-ahead-who-do-you-thank-first",
+        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
+      ],
+      "why": "The reply does not answer who to thank first."
     },
     "1zmj2qb0aek": {
       "keys": [
@@ -2026,6 +2005,13 @@
         "scene-talk.reply-agree.fine-i-ll-put-my-name-down-for-office"
       ],
       "why": "The candidate has just thanked them for signing (\"Thank you. I'll keep my word on {about}....\"), so \"Fine. I'll put my name down for {office}....\" has the resident agree to sign a second time."
+    },
+    "24lb17pv0pt": {
+      "keys": [
+        "scene-talk.follow-warn.careful-everyone-in-place-is-listening-too",
+        "scene-talk.reply-answer.i-want-to-thank-everyone-in-place-first-then-i-ll-think-about-what-s-next"
+      ],
+      "why": "Does not answer the warning to be careful; it changes the subject to thanks, and 'then I'll think about what's next' hangs off nothing that was said."
     },
     "24lpm0ipq4c": {
       "keys": [
@@ -2167,6 +2153,13 @@
       ],
       "why": "The candidate has just thanked them for signing (\"Thank you. That's one more before {due}....\"), so \"I sat out the last one for {office}. If a petition is h...\" has the resident agree to sign a second time."
     },
+    "28vfr5i79qf": {
+      "keys": [
+        "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
+        "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
+      ],
+      "why": "The line before only gives a vote detail and never raises calling, so refusing to call until thanking workers answers nothing."
+    },
     "28y4q4gkhb6": {
       "keys": [
         "scene-talk.follow-thank.thank-you-i-ll-earn-your-vote-on-not-just-your-name",
@@ -2216,6 +2209,13 @@
       ],
       "why": "The candidate has just accepted a refusal (\"Fair enough. Thanks for hearing me out before {vote-day}....\"), and \"I sat out the last one for {office}. If a petition is h...\" reverses it to a signature with no new argument made in between."
     },
+    "2a7jmfrmz1e": {
+      "keys": [
+        "scene-talk.follow-warn.careful-everyone-in-place-is-listening-too",
+        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
+      ],
+      "why": "Ignores the warning and brags; it also invents a history (nobody gave us a chance) and a 'we'. The second sentence does not follow from the first as an answer."
+    },
     "2a8df094vsy": {
       "keys": [
         "scene-talk.follow-thank.thank-you-i-hope-i-ll-see-you-at-the-polls-for-this-time",
@@ -2264,6 +2264,13 @@
         "scene-talk.reply-agree.i-care-about-and-we-land-in-different-places-on-it-i-ll-sign-anyway-because-the"
       ],
       "why": "Resident reverses to a signature, but the candidate is parking the conversation until he comes back with an answer on {about}, so the resident signing now skips the very thing he postponed."
+    },
+    "2at1r5iqink": {
+      "keys": [
+        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-in-place-they-we",
+        "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
+      ],
+      "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
     },
     "2ayxuvi1slc": {
       "keys": [
@@ -2391,6 +2398,13 @@
       ],
       "why": "After a thank-you for a signature (\"Thank you. I'll earn your vote on {about}, not just your nam...\"), \"I don't follow the race in {place}. I won't sign....\" declines to sign, which contradicts the signature the candidate just thanked them for."
     },
+    "2fog8xkff6h": {
+      "keys": [
+        "scene-talk.follow-answer.say-you-know-how-it-feels-then-ask-them-to-give-you-the-first-year-in-office-bef",
+        "scene-talk.reply-answer.i-want-to-thank-everyone-in-place-first-then-i-ll-think-about-what-s-next"
+      ],
+      "why": "does not engage with asking for the first year"
+    },
     "2fquystxbav": {
       "keys": [
         "scene-talk.follow-thank.thank-you-i-ll-try-to-be-worth-the-vote-you-cast-for",
@@ -2404,21 +2418,7 @@
         "scene-talk.reply-agree.what-i-care-about-most-is-and-you-re-on-my-side-of-it-i-ll-sign-tell-me-what-you"
       ],
       "why": "Signing again does not follow: the candidate says the signature 'helps me get on the ballot in {place}', so it is already given."
-    },
-    "021bvur2xlx": {
-      "keys": [
-        "scene-talk.follow-confront.if-i-ve-got-the-record-wrong-show-the-crowd-in-where",
-        "scene-talk.reply-confess.you-re-right-opponent-i-said-more-than-i-should-have"
-      ],
-      "why": "The rival only said 'if I've got the record wrong, show the crowd where', so 'You're right, I said more than I should have' agrees with a claim nobody made and ignores the request to show where."
-    },
-    "1q3m9nxtqfe": {
-      "keys": [
-        "scene-talk.follow-confront.you-say-that-like-it-ends-it-the-crowd-in-is-still-waiting-for-you-to-say-someth",
-        "scene-talk.reply-confess.you-re-right-opponent-i-said-more-than-i-should-have"
-      ],
-      "why": "The rival complains the player has said too little ('still waiting for you to say something'), so confessing 'I said more than I should have' contradicts the earlier line."
     }
   },
-  "yesHash": "18get235f9l"
+  "yesHash": "1sj3lfbur4y"
 }
