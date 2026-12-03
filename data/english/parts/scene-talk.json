@@ -100535,7 +100535,7 @@
       "key": "scene-talk.follow-accept.the-screen-stays-off-tomorrow-then-and-don-t-let-it-slip-past-the-room-before-yo",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "The screen stays off. Tomorrow, then, and don't let it slip past the room before you do, {office} or not.",
+      "text": "The screen stays off. Tomorrow, then, and don't let anyone in {place} hear it before you tell them.",
       "uses": [
         {
           "subject": "scene",
@@ -100546,13 +100546,13 @@
           "key": "loss",
           "after": "scene-talk.reply-bargain.i-ll-tell-them-tomorrow-in-person-one-table-at-a-time-if-you-keep-the-screen-off",
           "beat": "condition",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "calm",
       "origin": "authored",
       "author": "Story Night (W4)",
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "tag": {
         "move": "accept",
         "key": "loss"
