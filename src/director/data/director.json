@@ -1340,13 +1340,6 @@
       "minDaysApart": 30
     },
     {
-      "eventKind": "work.mentorship-formed",
-      "channel": "feeling",
-      "impactParameter": "directorKinContactImpact",
-      "scaleFact": "seniority",
-      "minDaysApart": 30
-    },
-    {
       "eventKind": "health.rescued",
       "channel": "feeling",
       "impactParameter": "directorEvictionImpact"
