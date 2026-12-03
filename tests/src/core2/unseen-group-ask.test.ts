@@ -34,13 +34,14 @@ import type { CoreState, PersonId } from "../../../src/core2/types";
 //
 // A drawn life rarely puts the player in a group whose way a seated holder
 // voted against, so the test builds that case in the life it draws (CTO,
-// Dec 3). Someone the player knows starts a movement, the game's own door
-// (owner, Nov 8: "can you start a movement?"), over a question the holder
-// voted against and no group yet stands for. The player is its one other
-// member, so the one its speaker would ask. The player's days are played to
-// the morning the first such seat opens for filing, since a group asks only
-// while a seat is open. A place with no seat the player could file for whose
-// holder voted against such a question is passed over by name.
+// Dec 3). Someone the player knows starts a movement, by the movement
+// engine's own function (owner, Nov 8: "can you start a movement?"), over a
+// question the holder voted against and no group yet stands for. The player
+// is its one other member, so the one its speaker would ask. The player's
+// days are played to the morning the first such seat opens for filing, since
+// a group asks only while a seat is open. A place with no seat the player
+// could file for whose holder voted against such a question is passed over
+// by name.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(10).toString("hex");
 const DRAWS = 4;
 /** A player old enough for any seat a town files for. */
