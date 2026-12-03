@@ -101881,7 +101881,7 @@
       "key": "scene-talk.state-ask.i-came-hoping-you-d-say-something-closer-to-my-side-on-was-it-ever-open-for-peop",
       "move": "state-ask",
       "kind": "spoken",
-      "text": "I came hoping you'd say something closer to my side on {issue}. Was it ever open for people in {place}, or was it settled before you walked in?",
+      "text": "I was hoping you'd be closer to my side on {issue}. Had you already made up your mind before you got here?",
       "uses": [
         {
           "subject": "scene",
@@ -101914,7 +101914,7 @@
       "key": "scene-talk.reply-answer.it-was-open-until-i-walked-in-here-i-listened-and-i-still-see-the-other-way-what",
       "move": "reply-answer",
       "kind": "spoken",
-      "text": "It was open until I walked in here. I listened, and I still see {issue} the other way. What I haven't heard is how it works out for the people it touches.",
+      "text": "I had a view, but I listened. I still see {issue} the other way, and I haven't heard how it works out for the people it touches.",
       "uses": [
         {
           "subject": "scene",
@@ -101948,7 +101948,7 @@
       "key": "scene-talk.reply-relent.it-was-closer-to-settled-than-i-let-on-you-may-be-right-that-i-answered-too-soon",
       "move": "reply-relent",
       "kind": "spoken",
-      "text": "It was closer to settled than I let on. You may be right that I answered too soon on {issue}. Tell me what I missed.",
+      "text": "I'd mostly made up my mind before I got here. You may be right that I answered too soon on {issue}. Tell me what I missed.",
       "uses": [
         {
           "subject": "scene",
@@ -101982,7 +101982,7 @@
       "key": "scene-talk.reply-offer.it-was-open-and-it-still-can-be-bring-two-neighbors-who-see-your-way-to-come-see",
       "move": "reply-offer",
       "kind": "spoken",
-      "text": "It was open, and it still can be. Bring two neighbors who see {issue} your way to come see me, and I'll hear all three of you.",
+      "text": "I hadn't decided, and I still can. Bring two neighbors who see {issue} your way to come see me, and I'll hear all three of you.",
       "uses": [
         {
           "subject": "scene",
@@ -102559,7 +102559,7 @@
       "key": "scene-talk.follow-press.maybe-what-happens-on-between-now-and-then-while-things-move-ahead",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Maybe. What happens on {issue} between now and then, while things move ahead?",
+      "text": "Maybe. What happens on {issue} between now and then?",
       "uses": [
         {
           "subject": "scene",
@@ -102627,7 +102627,7 @@
       "key": "scene-talk.reply-relent.you-re-right-i-ll-ask-to-hold-off-on-until-we-ve-talked",
       "move": "reply-relent",
       "kind": "spoken",
-      "text": "You're right. I'll ask to hold off on {issue} until we've talked.",
+      "text": "Nothing has to move yet. I'll ask to hold off on {issue} until we've talked.",
       "uses": [
         {
           "subject": "scene",
@@ -102831,7 +102831,7 @@
       "key": "scene-talk.follow-thank.alright-i-ll-tell-the-others-you-re-taking-another-look-at-don-t-make-me-a-liar",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Alright. I'll tell the others you're taking another look at {issue}. Don't make me a liar.",
+      "text": "Okay. I'll tell the others you're taking another look at {issue}. I'm counting on that.",
       "uses": [
         {
           "subject": "scene",
@@ -102865,7 +102865,7 @@
       "key": "scene-talk.follow-thank.alright-i-ll-take-you-up-on-it-and-i-ll-bring-the-page-i-wrote-on-thank-you-for",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Alright. I'll take you up on it, and I'll bring the page I wrote on {issue}. Thank you for making the time.",
+      "text": "Okay. I'll take you up on it, and I'll bring the page I wrote on {issue}. Thank you for making the time.",
       "uses": [
         {
           "subject": "scene",
@@ -103437,7 +103437,7 @@
       "key": "scene-talk.follow-press.then-say-what-you-ll-give-up-for-everyone-s-with-us-until-it-costs-something.agr",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Then say what you'll give up for {issue}. Everyone's with us until it costs something.",
+      "text": "Then say what you'll give up for {issue}. Being with us is easy until it costs something.",
       "uses": [
         {
           "subject": "scene",
@@ -103539,7 +103539,7 @@
       "key": "scene-talk.reply-offer.hold-me-to-it-ask-me-later-what-i-gave-up-on-and-i-ll-tell-you-straight.agr",
       "move": "reply-offer",
       "kind": "spoken",
-      "text": "Hold me to it. Ask me later what I gave up on {issue}, and I'll tell you straight.",
+      "text": "I'd give up the easy vote on {issue}. Ask me later what it cost, and I'll tell you.",
       "uses": [
         {
           "subject": "scene",
@@ -103607,7 +103607,7 @@
       "key": "scene-talk.reply-answer.nobody-if-i-m-alone-i-ll-talk-to-the-others-about-and-i-ll-tell-you-who-s-with-u.agr",
       "move": "reply-answer",
       "kind": "spoken",
-      "text": "Nobody if I'm alone. I'll talk to the others about {issue}, and I'll tell you who's with us.",
+      "text": "Nobody yet. I'll talk to the others about {issue}, and I'll tell you who's with us.",
       "uses": [
         {
           "subject": "scene",
@@ -104082,7 +104082,7 @@
       "key": "scene-talk.narrate-narrate.you-moved-on-to-the-next-hand-stayed-through-the-rest-of-the-questions-then-cros.dec",
       "move": "narrate-narrate",
       "kind": "spoken",
-      "text": "You moved on to the next hand. {name} stayed through the rest of the questions, then crossed the room.",
+      "text": "You moved on to the next question. {name} stayed through the rest of them, then crossed the room.",
       "uses": [
         {
           "subject": "scene",
@@ -104825,7 +104825,7 @@
       "key": "scene-talk.follow-press.alright-but-people-are-waiting-on-what-do-i-tell-them-in-the-meantime.dec",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Alright, but people are waiting on {issue}. What do I tell them in the meantime?",
+      "text": "Okay, but people are waiting on {issue}. What do I tell them in the meantime?",
       "uses": [
         {
           "subject": "scene",
@@ -104893,7 +104893,7 @@
       "key": "scene-talk.reply-relent.you-re-right-about-the-timing-i-ll-tell-you-my-lean-on-soon-and-why.dec",
       "move": "reply-relent",
       "kind": "spoken",
-      "text": "You're right about the timing. I'll tell you my lean on {issue} soon, and why.",
+      "text": "Tell them I'll have a lean on {issue} soon, and that I'll explain why.",
       "uses": [
         {
           "subject": "scene",
@@ -104927,7 +104927,7 @@
       "key": "scene-talk.reply-offer.i-ll-call-you-with-where-i-am-on-you-ll-hear-it-before-the-room-does.dec",
       "move": "reply-offer",
       "kind": "spoken",
-      "text": "I'll call you with where I am on {issue}. You'll hear it before the room does.",
+      "text": "Tell them I'm still deciding on {issue}, and that you'll hear from me before the room does.",
       "uses": [
         {
           "subject": "scene",
