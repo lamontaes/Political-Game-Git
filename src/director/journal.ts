@@ -1268,6 +1268,7 @@ export function composeJournal(
     if (moment.causeKind === KIN_LETTER) {
       const from = moment.counterpartIds.join(",");
       const through = options.through ?? core.date;
+      // One season table for every place (SG-DIRECTOR-journal-seasons-one-table).
       const seasons = (words ?? JOURNAL_WORDS).seasonWords ?? [];
       // The season a day falls in, by its month's word; a season that runs
       // over the new year (December into January) is the next year's.
