@@ -1303,8 +1303,16 @@ export function composeJournal(
           sourceRecordIds: [moment.causeId],
         };
       }
+      // A season still running when the Journal is read is not yet a
+      // season of letters, however many have come.
+      const now = seasonOf(through);
+      const running = now.word === season.word && now.key === season.key;
       facts.kept = {
-        text: first ? "first" : thisSeason.length > one ? "through" : "again",
+        text: first
+          ? "first"
+          : thisSeason.length > one && !running
+            ? "through"
+            : "again",
         sourceRecordIds: first
           ? [moment.causeId]
           : thisSeason.map((letter) => letter.causeId),
