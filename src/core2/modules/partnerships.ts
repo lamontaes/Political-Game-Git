@@ -63,7 +63,7 @@ import {
 import { birthCohortGivenName } from "../gov-rules/given-name-cohorts";
 import { inGroupQuarters, livesElsewhere } from "../moves-reads";
 import { takeCoarsePerson } from "./counted-moves";
-import { reviewMentorship } from "./mentorship";
+import { mentorshipLearningEnds, reviewMentorship } from "./mentorship";
 import { rescueOnset } from "./rescue";
 import { quarrelOverMoney } from "./quarrel";
 import {
@@ -1134,3 +1134,6 @@ export const partnershipsModule: CoreModule = {
   },
 };
 declareSnapshotCovered(PARTNERSHIPS_MODULE_ID);
+
+/** The day the mentors' review starts reading hires, for dev mode's forced mentor scene. */
+export { mentorshipLearningEnds };

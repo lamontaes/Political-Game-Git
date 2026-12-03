@@ -129,7 +129,7 @@ import {
   jobOffersFor,
   layOffWorker,
 } from "../core2/modules/jobs";
-import { mentorshipLearningEnds } from "../core2/modules/mentorship";
+import { mentorshipLearningEnds } from "../core2/modules/partnerships";
 import { fileForOffice, joinPartyAs } from "./government";
 import { partiesHere, partyTie } from "../core2/elections-reads";
 import { leaveJobAs } from "./openings";
