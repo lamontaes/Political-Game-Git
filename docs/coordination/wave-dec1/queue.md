@@ -39,10 +39,10 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - **Done when:** a table of every President's address by date and occasion, at road-1, road-2, road-3 and both saves, matches that rule; a test fails on main and passes on your branch.
 - **R1b. One address, one record** (your 19:51 UTC CTO?). Each address after the oath is two records on the same day, the director's `president.address` and the federal engine's `joint-address`, and the press prints both. Keep the federal engine's record as the source, have the director read it, and print one story.
   - **Done when:** at the five seeds, each address has one record and one printed story; a test fails on main.
-- `up #11339` **R2. The morning-after paper carries the result** (his stop S52; the CTO's answer to your 15:40 CTO?: it's a gap, not by design).
+- `done #11339` **R2. The morning-after paper carries the result** (his stop S52; the CTO's answer to your 15:40 CTO?: it's a gap, not by design).
   - The result runs in the paper's first issue after the count, on the paper's own schedule. For a daily, that's the morning after.
   - **Done when:** in Renee's save, advanced past the count, News shows the result in the paper's first issue after it. If her paper is a daily, that's Nov. 5.
-- **R3. Governors' and mayors' addresses get news stories.** Story Speeches (#10703, 17:16 UTC): the press desk has no story kind for either, so their stories don't exist. Add them the way #11314 tells the President's address, through the outline planner, with the bank's own composition as the fallback.
+- `up #11340 (conflicts with main after #11339)` **R3. Governors' and mayors' addresses get news stories.** Story Speeches (#10703, 17:16 UTC): the press desk has no story kind for either, so their stories don't exist. Add them the way #11314 tells the President's address, through the outline planner, with the bank's own composition as the fallback.
   - **Done when:** a played life's News carries a story the day after the governor's and the mayor's address, naming what was said; a test fails on main.
 - **R4. The dev force route plays the kinds a road never meets** (the Story lead, #10703, 22:20 UTC: SL5's forced kinds can't build). The force route causes the record and stages the scene. Then `DevMode.advance` releases the player (`BenchPlayer.release()`), the staged scene leaves a stop on the player's clock (`player-stops-v1`), and `BenchPlayer.advance` starts from the next morning. So `wait` kinds never cause their record, and `event` kinds bind but never play. Make a forced kind play the way a met one does, through the same advance.
   - **Done when:** the road's `--force` pass plays the concession call, family filing, the mentor's advice and the party welcome in a drawn life, each printed as a scene; a test fails on main. The Story lead then cuts an export with them.
@@ -132,8 +132,11 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - Where the fault is the engine's, fix that too. Then cut a new export head on the same three worlds.
   - **Done when:** his failed lines are gone from the banks, the head plays their replacements, and its post gives the count of lines that differ against f5cf77f6.
 
-- **SL9. Main's five reds in the words tests** (your 23:37 UTC post): `line-rules` ("the grade notes no rule cites"), `opening-speech-ties` and `mined/conversation-bank` are yours. Fix them at the cause, with the remove-or-change rule. `bill-sections` (two tests) goes to Congress as C4.
+- `done #11341 (6 line-rules rows left, see SL10)` **SL9. Main's five reds in the words tests** (your 23:37 UTC post): `line-rules` ("the grade notes no rule cites"), `opening-speech-ties` and `mined/conversation-bank` are yours. Fix them at the cause, with the remove-or-change rule. `bill-sections` (two tests) goes to Congress as C4.
   - **Done when:** the three pass on main, and the PR is up.
+
+- **SL10. The last six `line-rules` rows** (your 00:28 UTC CTO?). Tighten the matcher: a stock phrase ("I don't like that", "I have to say") never counts as a citation. File those six notes in `data/english/notes-not-rules.json` as notes. They're his single-line dislikes, which today's ruling files as notes unless they repeat. No new rule is written to cite them.
+  - **Done when:** `line-rules` passes on main, with the PR up.
 
 ### Story Home
 
