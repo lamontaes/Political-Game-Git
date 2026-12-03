@@ -2,7 +2,7 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7471,
+  "judged": 7435,
   "no": {
     "0d240j5aggs": {
       "keys": [
@@ -2336,5 +2336,5 @@
       "why": "The rival complains the player has said too little ('still waiting for you to say something'), so confessing 'I said more than I should have' contradicts the earlier line."
     }
   },
-  "yesHash": "0vnkvap6exd"
+  "yesHash": "28jln8bfjra"
 }

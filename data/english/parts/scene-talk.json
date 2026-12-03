@@ -180671,6 +180671,3202 @@
         "door-lets-a-candidate-meet-neighbors"
       ],
       "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.continue-condition.one-condition-and-it-s-the-rule-s-not-mine-every-name-has-to-be-a-registered-vot",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "One condition, and it's the rule's, not mine: every name has to be a registered voter in {place}, and I check each one. Can you work to that?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "after": "agree",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "filed"
+      },
+      "bearing": "firm",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.sheets-turned-in-after-due-don-t-count-however-many-names-are-on-them-can-you-ha",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Sheets turned in after {due} don't count, however many names are on them. Can you have yours in before then?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "after": "agree",
+          "requiresFacts": [
+            "due"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.i-d-like-your-sheets-in-batches-not-all-on-the-last-day-so-i-can-catch-bad-names",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "I'd like your sheets in batches, not all on the last day, so I can catch bad names while there's still time before {due}. Is that alright?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "after": "agree",
+          "requiresFacts": [
+            "due"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "filed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-i-ll-bring-them-in-as-i-go-and-i-ll-check-each-name-myself-first-so-nothing",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes. I'll bring them in as I go, and I'll check each name myself first, so nothing fails at {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-condition.one-condition-and-it-s-the-rule-s-not-mine-every-name-has-to-be-a-registered-vot"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-condition.sheets-turned-in-after-due-don-t-count-however-many-names-are-on-them-can-you-ha"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-condition.i-d-like-your-sheets-in-batches-not-all-on-the-last-day-so-i-can-catch-bad-names"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "filed"
+      },
+      "bearing": "firm",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-fair-i-ll-work-to-it-in-place",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's fair. I'll work to it in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.one-condition-and-it-s-the-rule-s-not-mine-every-name-has-to-be-a-registered-vot"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.sheets-turned-in-after-due-don-t-count-however-many-names-are-on-them-can-you-ha"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.i-d-like-your-sheets-in-batches-not-all-on-the-last-day-so-i-can-catch-bad-names"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.can-i-bring-the-first-batch-next-week-and-the-rest-closer-to-due",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "Can I bring the first batch next week and the rest closer to {due}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-condition.one-condition-and-it-s-the-rule-s-not-mine-every-name-has-to-be-a-registered-vot"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-condition.sheets-turned-in-after-due-don-t-count-however-many-names-are-on-them-can-you-ha"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-condition.i-d-like-your-sheets-in-batches-not-all-on-the-last-day-so-i-can-catch-bad-names"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "filed"
+      },
+      "bearing": "steady",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-can-do-that-if-i-can-skip-a-week-when-i-m-working-in-place",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I can do that if I can skip a week when I'm working in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.one-condition-and-it-s-the-rule-s-not-mine-every-name-has-to-be-a-registered-vot"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.sheets-turned-in-after-due-don-t-count-however-many-names-are-on-them-can-you-ha"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.i-d-like-your-sheets-in-batches-not-all-on-the-last-day-so-i-can-catch-bad-names"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-makes-a-name-bad-in-place-so-i-can-check-before-i-bring-them-in",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What makes a name bad in {place}, so I can check before I bring them in?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.one-condition-and-it-s-the-rule-s-not-mine-every-name-has-to-be-a-registered-vot"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.sheets-turned-in-after-due-don-t-count-however-many-names-are-on-them-can-you-ha"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.i-d-like-your-sheets-in-batches-not-all-on-the-last-day-so-i-can-catch-bad-names"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "filed"
+      },
+      "bearing": "curious",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.how-many-names-can-i-lose-and-still-be-safe-by-due",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How many names can I lose and still be safe by {due}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-condition.one-condition-and-it-s-the-rule-s-not-mine-every-name-has-to-be-a-registered-vot"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-condition.sheets-turned-in-after-due-don-t-count-however-many-names-are-on-them-can-you-ha"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-condition.i-d-like-your-sheets-in-batches-not-all-on-the-last-day-so-i-can-catch-bad-names"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "filed"
+      },
+      "bearing": "nervous",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-promise-batches-i-work-odd-days-in-place",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise batches. I work odd days in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.one-condition-and-it-s-the-rule-s-not-mine-every-name-has-to-be-a-registered-vot"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.sheets-turned-in-after-due-don-t-count-however-many-names-are-on-them-can-you-ha"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-condition.i-d-like-your-sheets-in-batches-not-all-on-the-last-day-so-i-can-catch-bad-names"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "filed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-bring-them-all-at-once-when-i-have-them-before-due",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather bring them all at once when I have them, before {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-condition.one-condition-and-it-s-the-rule-s-not-mine-every-name-has-to-be-a-registered-vot"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-condition.sheets-turned-in-after-due-don-t-count-however-many-names-are-on-them-can-you-ha"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-condition.i-d-like-your-sheets-in-batches-not-all-on-the-last-day-so-i-can-catch-bad-names"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "filed"
+      },
+      "bearing": "firm",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-that-s-how-most-people-who-make-the-ballot-in-place-do-it",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. That's how most people who make the ballot in {place} do it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.yes-i-ll-bring-them-in-as-i-go-and-i-ll-check-each-name-myself-first-so-nothing"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.that-s-fair-i-ll-work-to-it-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "filed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.then-we-re-set-i-ll-check-each-sheet-as-it-comes-in-place-sheets-first",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then we're set. I'll check each sheet as it comes in, {place} sheets first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.yes-i-ll-bring-them-in-as-i-go-and-i-ll-check-each-name-myself-first-so-nothing"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.that-s-fair-i-ll-work-to-it-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.a-first-batch-next-week-is-fine-bring-the-rest-as-you-can-and-keep-an-eye-on-due",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "A first batch next week is fine. Bring the rest as you can, and keep an eye on {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-bargain.can-i-bring-the-first-batch-next-week-and-the-rest-closer-to-due"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-bargain.i-can-do-that-if-i-can-skip-a-week-when-i-m-working-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-can-live-with-that-just-don-t-skip-the-weeks-near-due",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I can live with that. Just don't skip the weeks near {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-bargain.can-i-bring-the-first-batch-next-week-and-the-rest-closer-to-due"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-bargain.i-can-do-that-if-i-can-skip-a-week-when-i-m-working-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "filed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.mostly-people-who-aren-t-registered-at-the-address-they-gave-in-place-or-who-sig",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Mostly people who aren't registered at the address they gave in {place}, or who signed twice, or whose writing I can't read. Keep a few extra.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.what-makes-a-name-bad-in-place-so-i-can-check-before-i-bring-them-in"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.how-many-names-can-i-lose-and-still-be-safe-by-due"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "filed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.it-depends-on-how-many-fail-and-some-always-do-bring-more-than-the-number-and-yo",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It depends on how many fail, and some always do. Bring more than the number and you'll be safe by {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-ask.what-makes-a-name-bad-in-place-so-i-can-check-before-i-bring-them-in"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-ask.how-many-names-can-i-lose-and-still-be-safe-by-due"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-it-s-all-at-once-and-the-risk-is-yours-on-the-last-day-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then it's all at once, and the risk is yours on the last day in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-decline.i-can-t-promise-batches-i-work-odd-days-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-decline.i-d-rather-bring-them-all-at-once-when-i-have-them-before-due"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-your-choice-i-ll-check-them-the-day-they-come-whenever-that-is-before-due",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's your choice. I'll check them the day they come, whenever that is before {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-decline.i-can-t-promise-batches-i-work-odd-days-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "condition",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-decline.i-d-rather-bring-them-all-at-once-when-i-have-them-before-due"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "filed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "petition-can-be-contested",
+        "a-form-one-minute-late-ends-a-candidacy"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.my-worry-is-the-cushion-some-names-always-fail-and-signatures-is-the-number-do-y",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "My worry is the cushion. Some names always fail, and {signatures} is the number. Do you have more than that lined up?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "after": "agree",
+          "requiresFacts": [
+            "signatures"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "filed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.i-ve-seen-people-in-place-lose-it-on-the-last-day-with-a-box-of-sheets-and-no-ti",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I've seen people in {place} lose it on the last day with a box of sheets and no time to fix anything. How are you planning to pace it?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "after": "agree",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.doors-are-tiring-in-place-and-people-give-up-around-the-second-weekend-do-you-ha",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "Doors are tiring in {place}, and people give up around the second weekend. Do you have someone to go with?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "after": "agree",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "filed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.don-t-worry-i-ll-have-well-over-what-s-needed-before-due",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "Don't worry. I'll have well over what's needed before {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-worry.my-worry-is-the-cushion-some-names-always-fail-and-signatures-is-the-number-do-y"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-worry.i-ve-seen-people-in-place-lose-it-on-the-last-day-with-a-box-of-sheets-and-no-ti"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-worry.doors-are-tiring-in-place-and-people-give-up-around-the-second-weekend-do-you-ha"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.i-know-it-s-a-lot-i-have-a-plan-for-place",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I know it's a lot. I have a plan for {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.my-worry-is-the-cushion-some-names-always-fail-and-signatures-is-the-number-do-y"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.i-ve-seen-people-in-place-lose-it-on-the-last-day-with-a-box-of-sheets-and-no-ti"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.doors-are-tiring-in-place-and-people-give-up-around-the-second-weekend-do-you-ha"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "filed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-bring-the-first-sheets-in-early-so-you-can-check-them-before-due-i-promise",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll bring the first sheets in early so you can check them before {due}. I promise.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-worry.my-worry-is-the-cushion-some-names-always-fail-and-signatures-is-the-number-do-y"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-worry.i-ve-seen-people-in-place-lose-it-on-the-last-day-with-a-box-of-sheets-and-no-ti"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-worry.doors-are-tiring-in-place-and-people-give-up-around-the-second-weekend-do-you-ha"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "filed"
+      },
+      "bearing": "firm",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.you-ll-see-my-sheets-well-before-due-you-have-my-word",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "You'll see my sheets well before {due}. You have my word.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-worry.my-worry-is-the-cushion-some-names-always-fail-and-signatures-is-the-number-do-y"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-worry.i-ve-seen-people-in-place-lose-it-on-the-last-day-with-a-box-of-sheets-and-no-ti"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-worry.doors-are-tiring-in-place-and-people-give-up-around-the-second-weekend-do-you-ha"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "filed"
+      },
+      "bearing": "steady",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.honestly-i-m-not-sure-yet-how-many-names-i-can-get-in-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Honestly, I'm not sure yet how many names I can get in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.my-worry-is-the-cushion-some-names-always-fail-and-signatures-is-the-number-do-y"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.i-ve-seen-people-in-place-lose-it-on-the-last-day-with-a-box-of-sheets-and-no-ti"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.doors-are-tiring-in-place-and-people-give-up-around-the-second-weekend-do-you-ha"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "filed"
+      },
+      "bearing": "nervous",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ve-only-just-started-and-i-haven-t-counted-anyone-in-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I've only just started, and I haven't counted anyone in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.my-worry-is-the-cushion-some-names-always-fail-and-signatures-is-the-number-do-y"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.i-ve-seen-people-in-place-lose-it-on-the-last-day-with-a-box-of-sheets-and-no-ti"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.doors-are-tiring-in-place-and-people-give-up-around-the-second-weekend-do-you-ha"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "filed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-think-you-re-worrying-too-much-i-know-how-many-people-in-place-will-sign",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I think you're worrying too much. I know how many people in {place} will sign.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.my-worry-is-the-cushion-some-names-always-fail-and-signatures-is-the-number-do-y"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.i-ve-seen-people-in-place-lose-it-on-the-last-day-with-a-box-of-sheets-and-no-ti"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-worry.doors-are-tiring-in-place-and-people-give-up-around-the-second-weekend-do-you-ha"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "filed"
+      },
+      "bearing": "firm",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-ll-pace-it-my-own-way-and-i-ll-be-done-before-due",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I'll pace it my own way, and I'll be done before {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-worry.my-worry-is-the-cushion-some-names-always-fail-and-signatures-is-the-number-do-y"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-worry.i-ve-seen-people-in-place-lose-it-on-the-last-day-with-a-box-of-sheets-and-no-ti"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-worry.doors-are-tiring-in-place-and-people-give-up-around-the-second-weekend-do-you-ha"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "filed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.i-hope-so-people-who-plan-it-usually-do-better-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I hope so. People who plan it usually do better in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-comfort.don-t-worry-i-ll-have-well-over-what-s-needed-before-due"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-comfort.i-know-it-s-a-lot-i-have-a-plan-for-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "filed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-a-plan-is-worth-more-than-a-good-intention-with-due-coming",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. A plan is worth more than a good intention, with {due} coming.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-comfort.don-t-worry-i-ll-have-well-over-what-s-needed-before-due"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-comfort.i-know-it-s-a-lot-i-have-a-plan-for-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-all-i-ask-early-sheets-save-more-trouble-than-anything-else-by-due",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's all I ask. Early sheets save more trouble than anything else by {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-promise.i-ll-bring-the-first-sheets-in-early-so-you-can-check-them-before-due-i-promise"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-promise.you-ll-see-my-sheets-well-before-due-you-have-my-word"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "filed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.then-i-ll-hold-you-to-it-gently-until-due",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then I'll hold you to it, gently, until {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-promise.i-ll-bring-the-first-sheets-in-early-so-you-can-check-them-before-due-i-promise"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-promise.you-ll-see-my-sheets-well-before-due-you-have-my-word"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.that-s-honest-count-your-first-fifty-names-in-place-before-you-decide-how-worrie",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "That's honest. Count your first fifty names in {place} before you decide how worried to be.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-tell.honestly-i-m-not-sure-yet-how-many-names-i-can-get-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-tell.i-ve-only-just-started-and-i-haven-t-counted-anyone-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "filed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.everyone-starts-there-take-it-a-few-names-a-day-in-place",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Everyone starts there. Take it a few names a day in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-tell.honestly-i-m-not-sure-yet-how-many-names-i-can-get-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-tell.i-ve-only-just-started-and-i-haven-t-counted-anyone-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.maybe-so-but-i-ve-watched-people-in-place-be-sure-and-short-count-them-before-yo",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Maybe so, but I've watched people in {place} be sure and short. Count them before you trust that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-disagree.i-think-you-re-worrying-too-much-i-know-how-many-people-in-place-will-sign"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-disagree.i-ll-pace-it-my-own-way-and-i-ll-be-done-before-due"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "filed"
+      },
+      "bearing": "firm",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.i-hope-you-re-right-if-you-re-not-tell-me-early-well-before-due",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "I hope you're right. If you're not, tell me early, well before {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-disagree.i-think-you-re-worrying-too-much-i-know-how-many-people-in-place-will-sign"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "worry",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-disagree.i-ll-pace-it-my-own-way-and-i-ll-be-done-before-due"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "confront",
+        "key": "filed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "a-signature-challenge-leaves-a-candidate-short",
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.a-tip-since-you-re-new-ask-the-people-in-place-who-already-know-you-first-family",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "A tip, since you're new: ask the people in {place} who already know you first. Family, neighbors, people from work. Strangers come after.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "after": "agree",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.go-where-people-already-are-in-place-the-school-pickup-the-church-steps-the-mark",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Go where people already are in {place}: the school pickup, the church steps, the market. It's faster than going door to door.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "after": "agree",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "filed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.bring-a-clipboard-and-a-pen-on-a-string-to-every-door-in-place-people-sign-faste",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Bring a clipboard and a pen on a string to every door in {place}. People sign faster when they don't have to hunt for something to write with.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "after": "agree",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "filed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-good-advice-i-ll-start-with-the-people-i-know-in-place",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's good advice. I'll start with the people I know in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.a-tip-since-you-re-new-ask-the-people-in-place-who-already-know-you-first-family"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.go-where-people-already-are-in-place-the-school-pickup-the-church-steps-the-mark"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.bring-a-clipboard-and-a-pen-on-a-string-to-every-door-in-place-people-sign-faste"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-try-that-this-week-in-place",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll try that this week in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.a-tip-since-you-re-new-ask-the-people-in-place-who-already-know-you-first-family"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.go-where-people-already-are-in-place-the-school-pickup-the-church-steps-the-mark"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.bring-a-clipboard-and-a-pen-on-a-string-to-every-door-in-place-people-sign-faste"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "filed"
+      },
+      "bearing": "steady",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.is-it-allowed-to-ask-people-at-those-places-in-place-or-do-i-need-permission",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Is it allowed to ask people at those places in {place}, or do I need permission?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.a-tip-since-you-re-new-ask-the-people-in-place-who-already-know-you-first-family"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.go-where-people-already-are-in-place-the-school-pickup-the-church-steps-the-mark"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.bring-a-clipboard-and-a-pen-on-a-string-to-every-door-in-place-people-sign-faste"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "filed"
+      },
+      "bearing": "curious",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.where-do-most-people-get-theirs-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Where do most people get theirs in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.a-tip-since-you-re-new-ask-the-people-in-place-who-already-know-you-first-family"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.go-where-people-already-are-in-place-the-school-pickup-the-church-steps-the-mark"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.bring-a-clipboard-and-a-pen-on-a-string-to-every-door-in-place-people-sign-faste"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "filed"
+      },
+      "bearing": "nervous",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-knock-on-doors-in-place-like-i-planned",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather knock on doors in {place} like I planned.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.a-tip-since-you-re-new-ask-the-people-in-place-who-already-know-you-first-family"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.go-where-people-already-are-in-place-the-school-pickup-the-church-steps-the-mark"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.bring-a-clipboard-and-a-pen-on-a-string-to-every-door-in-place-people-sign-faste"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "filed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-ll-do-it-my-way-in-place-but-thank-you",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'll do it my way in {place}, but thank you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.a-tip-since-you-re-new-ask-the-people-in-place-who-already-know-you-first-family"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.go-where-people-already-are-in-place-the-school-pickup-the-church-steps-the-mark"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-suggest.bring-a-clipboard-and-a-pen-on-a-string-to-every-door-in-place-people-sign-faste"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "filed"
+      },
+      "bearing": "firm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-tell-me-how-it-goes-and-bring-a-sheet-in-early-well-before-due",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Tell me how it goes, and bring a sheet in early, well before {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-agree.that-s-good-advice-i-ll-start-with-the-people-i-know-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-agree.i-ll-try-that-this-week-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "filed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-starting-small-is-how-it-works-for-most-people-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Starting small is how it works for most people in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.that-s-good-advice-i-ll-start-with-the-people-i-know-in-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-agree.i-ll-try-that-this-week-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.public-places-are-fine-in-place-but-ask-first-at-a-store-or-a-church-and-never-s",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Public places are fine in {place}, but ask first at a store or a church, and never sign anyone up who says no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.is-it-allowed-to-ask-people-at-those-places-in-place-or-do-i-need-permission"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.where-do-most-people-get-theirs-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "filed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.most-go-where-they-already-see-people-every-week-in-place-and-ask-there-it-s-les",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Most go where they already see people every week in {place}, and ask there. It's less awkward than a stranger's door.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.is-it-allowed-to-ask-people-at-those-places-in-place-or-do-i-need-permission"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.where-do-most-people-get-theirs-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-fair-doors-work-too-in-place-just-slower",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair. Doors work too in {place}, just slower.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-decline.i-d-rather-knock-on-doors-in-place-like-i-planned"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-decline.i-ll-do-it-my-way-in-place-but-thank-you"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.alright-the-offer-stands-if-you-change-your-mind-before-due",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Alright. The offer stands if you change your mind before {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-decline.i-d-rather-knock-on-doors-in-place-like-i-planned"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "suggest",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-decline.i-ll-do-it-my-way-in-place-but-thank-you"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "filed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-with-petitions-in-place-someone-brings-every",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "I'll tell you what usually happens with petitions in {place}. Someone brings every name on the last day, a handful are crossed out, and they have no time to replace them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "after": "agree",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.the-ones-who-make-it-in-place-usually-did-it-in-the-first-two-weeks-they-treated",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "The ones who make it in {place} usually did it in the first two weeks. They treated it like a job, not a favor they'd get to later.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "after": "agree",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "filed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.how-early-is-early-with-due-coming",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How early is early, with {due} coming?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-with-petitions-in-place-someone-brings-every"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-story.the-ones-who-make-it-in-place-usually-did-it-in-the-first-two-weeks-they-treated"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "filed"
+      },
+      "bearing": "curious",
+      "elements": [
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-do-the-people-in-place-who-miss-it-do-wrong",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What do the people in {place} who miss it do wrong?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-with-petitions-in-place-someone-brings-every"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-story.the-ones-who-make-it-in-place-usually-did-it-in-the-first-two-weeks-they-treated"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "filed"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-d-rather-not-wait-until-due",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'd rather not wait until {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-with-petitions-in-place-someone-brings-every"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.continue-story.the-ones-who-make-it-in-place-usually-did-it-in-the-first-two-weeks-they-treated"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ll-start-this-week-in-place-then",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'll start this week in {place}, then.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-with-petitions-in-place-someone-brings-every"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-story.the-ones-who-make-it-in-place-usually-did-it-in-the-first-two-weeks-they-treated"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "filed"
+      },
+      "bearing": "steady",
+      "elements": [
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-that-about-place",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me that about {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-with-petitions-in-place-someone-brings-every"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-story.the-ones-who-make-it-in-place-usually-did-it-in-the-first-two-weeks-they-treated"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "filed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.that-s-good-to-know-before-i-start-in-place",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That's good to know before I start in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-with-petitions-in-place-someone-brings-every"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.continue-story.the-ones-who-make-it-in-place-usually-did-it-in-the-first-two-weeks-they-treated"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.a-week-in-you-should-have-a-quarter-of-them-by-the-middle-of-the-window-before-d",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A week in, you should have a quarter of them. By the middle of the window before {due}, you should know which sheets are good.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-ask.how-early-is-early-with-due-coming"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-ask.what-do-the-people-in-place-who-miss-it-do-wrong"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "filed"
+      },
+      "bearing": "plain",
+      "elements": [
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.they-wait-for-a-perfect-weekend-in-place-that-doesn-t-come-or-they-count-on-frie",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "They wait for a perfect weekend in {place} that doesn't come, or they count on friends who say yes and never sign.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.how-early-is-early-with-due-coming"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-ask.what-do-the-people-in-place-who-miss-it-do-wrong"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.good-that-s-the-whole-secret-and-nobody-in-place-believes-it",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Good. That's the whole secret, and nobody in {place} believes it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-tell.then-i-d-rather-not-wait-until-due"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-tell.i-ll-start-this-week-in-place-then"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "filed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.who-s-going-to-help-you-with-it-in-place",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Who's going to help you with it in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-tell.then-i-d-rather-not-wait-until-due"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "place"
+          ],
+          "after": "scene-talk.reply-tell.i-ll-start-this-week-in-place-then"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.i-ll-look-for-your-first-sheets-early-then-well-before-due",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll look for your first sheets early, then, well before {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-that-about-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-thank.that-s-good-to-know-before-i-start-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "filed"
+      },
+      "bearing": "calm",
+      "elements": [
+        "petition-struck-names-decide-it"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-promise.come-see-me-after-the-first-week-whatever-you-ve-got-before-due",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Come see me after the first week, whatever you've got, before {due}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-that-about-place"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "beat": "story",
+          "requiresFacts": [
+            "due"
+          ],
+          "after": "scene-talk.reply-thank.that-s-good-to-know-before-i-start-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the petition talk goes on)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "filed"
+      },
+      "bearing": "warm",
+      "elements": [
+        "petition-struck-names-decide-it"
+      ]
     }
   ]
 }
