@@ -2117,10 +2117,17 @@ function fieldOf(
           return won ? [won] : [];
         })
       : [];
-  const winners =
+  const seated =
     seats > 1
       ? ranked.map(([id]) => id).filter((id) => seatWinners.includes(id))
       : [f.winnerId ?? ""];
+  // A story told as one winner's own (the player's result, src/bench/
+  // archive-words.ts) names that winner first, so "A, B, C and two others"
+  // never leaves them among the others.
+  const winners =
+    f.subjectId && seated.includes(f.subjectId)
+      ? [f.subjectId, ...seated.filter((id) => id !== f.subjectId)]
+      : seated;
   // No more names on the ballot than seats is a race without opposition,
   // for one seat or several (rules 32 and the Words lead's read, Nov 14).
   const unopposed = ranked.length <= seats;
@@ -3158,6 +3165,10 @@ const budgetRequest: Builder = (read, f) => {
 
 /** The President's address to Congress: the stand it takes most firmly. */
 const jointAddress: Builder = (read, f) => {
+  // The calendar's address is the federal engine's one record; the story
+  // director's telling is written on it, and a record that carries what was
+  // said is told as the address (Reader R1b).
+  if (f["address:president"]) return address(read, f);
   const id = read.first();
   const [question, position] =
     Object.entries(f)

@@ -6,6 +6,7 @@ import { advanceCore, createLifeCore } from "../../../../src/core2/life";
 import { buildPopulation } from "../../../../src/core2/population";
 import {
   beliefsModule,
+  CONVERSATION_DATA,
   openConversation,
   say,
   type Conversation,
@@ -139,7 +140,9 @@ describe("the mined conversation bank in the director", () => {
       let choices = 0;
       const conversations: Conversation[] = [];
       for (const otherId of others) {
-        const data = MINED_CONVERSATION;
+        // The data the game hands a talk: the mined words with the home
+        // menu's tables, which join them in conversation.ts (9d0d4dd1).
+        const data = CONVERSATION_DATA;
         const talk = openConversation(core, player.id, otherId, { data });
         for (let turn = 0; turn < 4 && talk.choices.length > 0; turn += 1) {
           for (const choice of talk.choices) {
