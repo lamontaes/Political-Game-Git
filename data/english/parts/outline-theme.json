@@ -49,7 +49,8 @@
     "law": "the bill or law by its name, never its number",
     "purpose": "what the bill does, as a noun phrase from the bill catalog",
     "count": "the vote count in words and figures (\"3 to 2\")",
-    "body-word": "the body the governor reports to, said as people say it after 'the' (\"legislature\"), from the speech's facts"
+    "body-word": "the body the governor reports to, said as people say it after 'the' (\"legislature\"), from the speech's facts",
+    "realm-name": "the state, as the speech names it, from the speech's facts"
   },
   "maxWords": 30,
   "parts": [
@@ -5866,6 +5867,1518 @@
       "author": "the stand-and-close writer",
       "date": "2026-11-24",
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
+    },
+    {
+      "key": "outline-theme.stand.sots-right-to-work-for-no-worker-in-should-have-to-pay-a-union-to-keep-a-job-and-i-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "No worker in {realm-name} should have to pay a union to keep a job, and I'd make that the law.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["paying-a-fee-does-not-get-a-ratification-ballot"]
+    },
+    {
+      "key": "outline-theme.stand.sots-right-to-work-for-whether-you-join-a-union-shouldn-t-decide-who-gets-hired-in-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Whether you join a union shouldn't decide who gets hired in {realm-name}. Right-to-work fixes that.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["one-national-contract-has-a-state-exception"]
+    },
+    {
+      "key": "outline-theme.stand.sots-right-to-work-against-a-union-has-to-represent-every-worker-in-the-shop-so-those-w",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A union has to represent every worker in the shop, so those who don't pay in {realm-name} are riding for free. Right-to-work makes that the rule.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["coworker-keeps-asking-have-you-signed-yet"]
+    },
+    {
+      "key": "outline-theme.stand.sots-right-to-work-against-right-to-work-sounds-like-freedom-but-it-starves-the-union-t",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Right-to-work sounds like freedom, but it starves the union that bargained the raise in {realm-name}. I'll stand against it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:labor-workforce.right-to-work",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["organizer-ends-every-talk-with-a-specific-ask"]
+    },
+    {
+      "key": "outline-theme.stand.sots-age-verification-for-social-media-for-should-a-child-in-be-able-to-sign-up-for-a-feed-built-to-hol",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Should a child in {realm-name} be able to sign up for a feed built to hold their attention? Check ages.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sensitive",
+        "personality-v1:facet-nurturing"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-age-verification-for-social-media-for-we-check-ages-at-the-liquor-store-children-in-spend-hours-a-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "We check ages at the liquor store. Children in {realm-name} spend hours a day online, so check them there too.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-age-verification-for-social-media-against-checking-ages-means-collecting-ids-from-everyone-in-and-i-do",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Checking ages means collecting IDs from everyone in {realm-name}, and I don't trust that data to stay safe.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-age-verification-for-social-media-against-parents-in-not-a-government-form-should-decide-what-their-ch",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Parents in {realm-name}, not a government form, should decide what their children see online.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:technology-privacy.age-verification-for-social-media",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-public-sector-collective-bargaining-for-the-people-who-plow-the-roads-and-teach-the-children-of-dese",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The people who plow the roads and teach the children of {realm-name} deserve a seat at the table when their pay is set.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["city-workers-speak-with-affection-and-press-hard"]
+    },
+    {
+      "key": "outline-theme.stand.sots-public-sector-collective-bargaining-for-a-public-worker-who-can-bargain-tends-to-stay-and-that-leave",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A public worker who can bargain tends to stay, and that leaves fewer jobs empty in {realm-name}. I'd protect it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["striker-says-it-is-about-respect-as-well-as-wages"]
+    },
+    {
+      "key": "outline-theme.stand.sots-public-sector-collective-bargaining-against-who-speaks-for-the-taxpayers-of-when-public-workers-bargain-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Who speaks for the taxpayers of {realm-name} when public workers bargain with officials they helped elect? Nobody, and that's the trouble.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-skeptical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["striker-tells-passersby-pay-hasnt-kept-up"]
+    },
+    {
+      "key": "outline-theme.stand.sots-public-sector-collective-bargaining-against-a-contract-that-binds-the-next-legislature-takes-a-decision-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A contract that binds the next legislature takes a decision away from the voters of {realm-name}, and I'd end that.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:labor-workforce.public-sector-collective-bargaining",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-civilian-oversight-of-police-for-when-a-complaint-is-filed-against-an-officer-in-someone-outs",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When a complaint is filed against an officer in {realm-name}, someone outside the department should look into it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-fair-minded", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-civilian-oversight-of-police-for-a-badge-earns-trust-when-it-can-be-questioned-and-civilian-o",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A badge earns trust when it can be questioned, and civilian oversight is how {realm-name} gets to ask.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-civilian-oversight-of-police-against-an-officer-should-be-judged-by-people-who-understand-the-job",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "An officer should be judged by people who understand the job, and a board of outsiders in {realm-name} won't.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-civilian-oversight-of-police-against-i-d-rather-fix-training-in-than-add-a-board-that-slows-the-g",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'd rather fix training in {realm-name} than add a board that slows the good officers and doesn't stop the bad ones.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.civilian-oversight-of-police",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-legalize-cannabis-sales-for-grown-adults-in-can-make-their-own-choices-and-a-legal-store",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Grown adults in {realm-name} can make their own choices, and a legal store is safer than the street.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-fair-minded"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-legalize-cannabis-sales-for-cannabis-is-in-either-way-the-only-question-is-whether-the-m",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Cannabis is in {realm-name} either way. The only question is whether the money goes to a taxed store or to someone who pays nothing.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-legalize-cannabis-sales-against-i-don-t-want-to-profit-from-a-drug-that-harms-young-people",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I don't want {realm-name} to profit from a drug that harms young people.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-guarded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-legalize-cannabis-sales-against-say-yes-to-a-legal-market-in-and-you-say-yes-to-advertising-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Say yes to a legal market in {realm-name} and you say yes to advertising, and advertising brings more users.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:business-commerce.legalize-cannabis-sales",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-require-photo-id-to-vote-for-a-person-in-shows-an-id-to-board-a-plane-showing-one-to-vote",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A person in {realm-name} shows an ID to board a plane. Showing one to vote is no great ask, if the card is free.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:government-operations.require-photo-id-to-vote",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["queue-then-vote-then-the-returns"]
+    },
+    {
+      "key": "outline-theme.stand.sots-require-photo-id-to-vote-for-people-need-to-trust-that-every-ballot-in-is-a-real-one-and-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "People need to trust that every ballot in {realm-name} is a real one, and a free photo ID for anyone who needs it gets us there.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:government-operations.require-photo-id-to-vote",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-require-photo-id-to-vote-against-a-voter-in-without-a-driver-s-license-has-to-pay-and-travel-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A voter in {realm-name} without a driver's license has to pay and travel for an ID, and I don't see the fraud that would justify it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:government-operations.require-photo-id-to-vote",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-sensitive"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-require-photo-id-to-vote-against-i-d-rather-spend-the-effort-on-making-voting-easy-in-than-on",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "I'd rather spend the effort on making voting easy in {realm-name} than on checking cards at the door.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:government-operations.require-photo-id-to-vote",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-fair-minded", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-raise-minimum-wage-for-nobody-who-works-a-full-day-in-should-still-be-poor-raise-th",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Nobody who works a full day in {realm-name} should still be poor. Raise the minimum wage.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:labor-workforce.raise-minimum-wage",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["a-cashier-says-we-deserve-a-fair-wage"]
+    },
+    {
+      "key": "outline-theme.stand.sots-raise-minimum-wage-for-workers-on-the-minimum-in-spend-every-dollar-close-to-home-s",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Workers on the minimum in {realm-name} spend every dollar close to home, so a raise stays in town.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:labor-workforce.raise-minimum-wage",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["money-and-prices-recorded-in-the-entry"]
+    },
+    {
+      "key": "outline-theme.stand.sots-raise-minimum-wage-against-small-shops-in-feel-a-higher-minimum-wage-first-and-those-ar",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Small shops in {realm-name} feel a higher minimum wage first, and those are the shops that hire first jobs.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:labor-workforce.raise-minimum-wage",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-guarded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["payroll-change-at-a-named-local-industry"]
+    },
+    {
+      "key": "outline-theme.stand.sots-raise-minimum-wage-against-a-first-job-at-a-lower-wage-beats-no-job-at-all-so-the-minim",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A first job at a lower wage beats no job at all, so the minimum in {realm-name} should stay where it is.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:labor-workforce.raise-minimum-wage",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-skeptical"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-paid-family-leave-for-no-one-in-should-have-to-choose-between-a-newborn-and-a-payc",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "No one in {realm-name} should have to choose between a newborn and a paycheck.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:labor-workforce.paid-family-leave",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["save-paid-time-off-for-the-next-family-illness"]
+    },
+    {
+      "key": "outline-theme.stand.sots-paid-family-leave-for-workers-come-back-from-paid-leave-and-employers-in-keep-peop",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Workers come back from paid leave, and employers in {realm-name} keep people they can rely on. Pass it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:labor-workforce.paid-family-leave",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-paid-family-leave-against-paid-leave-is-a-mandate-on-every-employer-in-and-the-small-o",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Paid leave is a mandate on every employer in {realm-name}, and the small ones can't absorb it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:labor-workforce.paid-family-leave",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-guarded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-paid-family-leave-against-let-employers-and-workers-in-work-out-leave-themselves-inste",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Let employers and workers in {realm-name} work out leave themselves, instead of one rule for every shop.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:labor-workforce.paid-family-leave",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-fair-minded", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-child-access-prevention-for-if-a-child-in-gets-hold-of-a-loaded-gun-that-was-left-out-th",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If a child in {realm-name} gets hold of a loaded gun that was left out, the adult who left it should answer for it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-sensitive"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["gun-owners-split-between-a-right-and-a-privilege"]
+    },
+    {
+      "key": "outline-theme.stand.sots-child-access-prevention-for-locking-up-a-firearm-costs-little-and-can-save-a-child-s-lif",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Locking up a firearm costs little and can save a child's life, so make safe storage the law in {realm-name}.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["gun-owners-split-between-a-right-and-a-privilege"]
+    },
+    {
+      "key": "outline-theme.stand.sots-child-access-prevention-against-a-storage-mandate-treats-every-gun-owner-in-as-a-suspect-bef",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A storage mandate treats every gun owner in {realm-name} as a suspect before anything has gone wrong.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-skeptical",
+        "personality-v1:facet-assertive"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["gun-owners-split-between-a-right-and-a-privilege"]
+    },
+    {
+      "key": "outline-theme.stand.sots-child-access-prevention-against-gun-owners-in-already-know-to-lock-them-up-and-a-law-that-se",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Gun owners in {realm-name} already know to lock them up, and a law that second-guesses them gets my veto.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.child-access-prevention",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-fair-minded", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-stand-your-ground-for-why-should-a-person-in-attacked-in-their-own-place-have-to-r",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Why should a person in {realm-name} attacked in their own place have to run first? They shouldn't.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-stand-your-ground-for-nobody-in-should-have-to-weigh-a-retreat-while-someone-is-co",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Nobody in {realm-name} should have to weigh a retreat while someone is coming at them, and the law should say so.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-stand-your-ground-against-in-a-quarrel-that-could-end-with-someone-walking-away-should",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "In {realm-name}, a quarrel that could end with someone walking away shouldn't be allowed to end with a killing.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-sensitive"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-stand-your-ground-against-the-law-should-ask-a-person-in-to-step-back-when-they-safely",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "The law should ask a person in {realm-name} to step back when they safely can.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.stand-your-ground",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-analytical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-automatic-voter-registration-for-if-the-state-already-knows-who-you-are-signing-up-to-vote-in",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "If the state already knows who you are, signing up to vote in {realm-name} shouldn't be another form.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:government-operations.automatic-voter-registration",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["coming-of-age-brings-a-say-in-local-elections"]
+    },
+    {
+      "key": "outline-theme.stand.sots-automatic-voter-registration-for-registration-is-where-most-would-be-voters-in-fall-through-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Registration is where most would-be voters in {realm-name} fall through, and that's the gap to close.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:government-operations.automatic-voter-registration",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sensitive",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["first-vote-at-eighteen"]
+    },
+    {
+      "key": "outline-theme.stand.sots-automatic-voter-registration-against-voters-in-should-choose-to-register-not-be-signed-up-by-a-st",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Voters in {realm-name} should choose to register, not be signed up by a state office.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:government-operations.automatic-voter-registration",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-guarded",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-automatic-voter-registration-against-an-automatic-list-in-inherits-every-error-in-the-state-s-rec",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "An automatic list in {realm-name} inherits every error in the state's records, so registration should stay a choice.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:government-operations.automatic-voter-registration",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-meticulous",
+        "personality-v1:facet-skeptical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-permit-to-carry-concealed-for-carrying-a-loaded-gun-in-public-in-should-come-with-a-permit",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Carrying a loaded gun in public in {realm-name} should come with a permit and a background check.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["gun-owners-split-between-a-right-and-a-privilege"]
+    },
+    {
+      "key": "outline-theme.stand.sots-permit-to-carry-concealed-against-a-law-abiding-adult-in-shouldn-t-need-a-permission-slip-to-p",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A law-abiding adult in {realm-name} shouldn't need a permission slip to protect their family.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.permit-to-carry-concealed",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-assertive", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["gun-owners-split-between-a-right-and-a-privilege"]
+    },
+    {
+      "key": "outline-theme.stand.sots-partner-with-federal-immigration-enforcement-for-when-someone-arrested-in-is-wanted-by-federal-immigration-ag",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "When someone arrested in {realm-name} is wanted by federal immigration agents, our officers should work with them.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["defiant-not-angry-toward-the-higher-government"]
+    },
+    {
+      "key": "outline-theme.stand.sots-partner-with-federal-immigration-enforcement-against-local-officers-in-are-there-to-keep-us-safe-not-to-act-as-fe",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Local officers in {realm-name} are there to keep us safe, not to act as federal agents, and victims won't call if they fear it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.partner-with-federal-immigration-enforcement",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sensitive",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["a-voter-turns-on-deportations-after-a-friends-father"]
+    },
+    {
+      "key": "outline-theme.stand.sots-all-mail-voting-for-a-ballot-at-the-kitchen-table-means-more-people-in-vote-and-",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A ballot at the kitchen table means more people in {realm-name} vote, and nobody waits in line.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-friendly"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["queue-then-vote-then-the-returns"]
+    },
+    {
+      "key": "outline-theme.stand.sots-all-mail-voting-against-people-in-should-cast-their-ballots-in-person-where-official",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "People in {realm-name} should cast their ballots in person, where officials can see who is voting.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:government-operations.all-mail-voting",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-guarded",
+        "personality-v1:facet-meticulous"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["queue-then-vote-then-the-returns"]
+    },
+    {
+      "key": "outline-theme.stand.sots-end-cash-bail-for-nobody-in-should-sit-in-jail-for-being-poor-while-someone-ri",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Nobody in {realm-name} should sit in jail for being poor while someone richer walks out on the same charge.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-sensitive",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-end-cash-bail-against-a-judge-in-should-be-able-to-set-bail-so-a-person-charged-wi",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "A judge in {realm-name} should be able to set bail so a person charged with a crime has a reason to come back to court.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:justice-public-safety.end-cash-bail",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-restrict-government-facial-recognition-for-police-in-shouldn-t-be-able-to-scan-every-face-on-a-street-a",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Police in {realm-name} shouldn't be able to scan every face on a street, and the law should draw that line.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": ["personality-v1:facet-guarded", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.stand.sots-restrict-government-facial-recognition-against-facial-recognition-helps-police-in-find-a-suspect-fast-and-i",
+      "move": "stand",
+      "kind": "spoken",
+      "text": "Facial recognition helps police in {realm-name} find a suspect fast, and I'd regulate its use before I'd restrict it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "stand",
+          "tie": "stand",
+          "requiresFacts": [
+            "policy:question:us-policy-positions:technology-privacy.restrict-government-facial-recognition",
+            "realm-name",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["today", "contrast"],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-analytical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
     },
     {
       "key": "outline-theme.today.nat-here-s-how-i-see-it",
