@@ -101611,6 +101611,4302 @@
         "a-winner-waits-by-the-phone-for-a-concession",
         "concession-night-situation"
       ]
+    },
+    {
+      "key": "scene-talk.continue-condition.one-thing-before-we-start-if-i-run-it-i-run-it-nobody-changes-the-plan-for-offic",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "One thing before we start. If I run it, I run it: nobody changes the plan for {office} behind my back, you included. Can you live with that?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "after": "agree",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "condition", "key": "favor-asked" },
+      "bearing": "firm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.continue-condition.i-ll-need-to-see-the-books-every-week-and-i-ll-tell-you-the-truth-about-what-i-s",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "I'll need to see the books every week, and I'll tell you the truth about what I see in {place}. Is that alright?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "after": "agree",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "condition", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-name-i-can-live-with-that-for-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes, {name}. I can live with that for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-condition.one-thing-before-we-start-if-i-run-it-i-run-it-nobody-changes-the-plan-for-offic"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-condition.i-ll-need-to-see-the-books-every-week-and-i-ll-tell-you-the-truth-about-what-i-s"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "favor-asked" },
+      "bearing": "firm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-fair-name-i-ll-trust-you-with-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's fair, {name}. I'll trust you with {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-condition.one-thing-before-we-start-if-i-run-it-i-run-it-nobody-changes-the-plan-for-offic"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-condition.i-ll-need-to-see-the-books-every-week-and-i-ll-tell-you-the-truth-about-what-i-s"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.can-i-keep-a-say-in-the-big-things-for-office-name",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "Can I keep a say in the big things for {office}, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-condition.one-thing-before-we-start-if-i-run-it-i-run-it-nobody-changes-the-plan-for-offic"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-condition.i-ll-need-to-see-the-books-every-week-and-i-ll-tell-you-the-truth-about-what-i-s"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "bargain", "key": "favor-asked" },
+      "bearing": "steady",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-can-do-that-if-i-still-sign-off-on-the-biggest-ones-for-office",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I can do that if I still sign off on the biggest ones for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-condition.one-thing-before-we-start-if-i-run-it-i-run-it-nobody-changes-the-plan-for-offic"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-condition.i-ll-need-to-see-the-books-every-week-and-i-ll-tell-you-the-truth-about-what-i-s"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "bargain", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-does-running-office-mean-day-to-day-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What does running {office} mean, day to day, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-condition.one-thing-before-we-start-if-i-run-it-i-run-it-nobody-changes-the-plan-for-offic"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-condition.i-ll-need-to-see-the-books-every-week-and-i-ll-tell-you-the-truth-about-what-i-s"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "curious",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-happens-if-we-disagree-about-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What happens if we disagree about {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-condition.one-thing-before-we-start-if-i-run-it-i-run-it-nobody-changes-the-plan-for-offic"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-condition.i-ll-need-to-see-the-books-every-week-and-i-ll-tell-you-the-truth-about-what-i-s"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "nervous",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-m-not-ready-to-hand-office-over-name",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'm not ready to hand {office} over, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-condition.one-thing-before-we-start-if-i-run-it-i-run-it-nobody-changes-the-plan-for-offic"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-condition.i-ll-need-to-see-the-books-every-week-and-i-ll-tell-you-the-truth-about-what-i-s"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-need-to-keep-my-hand-on-office",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I need to keep my hand on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-condition.one-thing-before-we-start-if-i-run-it-i-run-it-nobody-changes-the-plan-for-offic"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-condition.i-ll-need-to-see-the-books-every-week-and-i-ll-tell-you-the-truth-about-what-i-s"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "favor-asked" },
+      "bearing": "firm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-we-start-tomorrow-and-i-ll-tell-you-if-anything-s-wrong-with-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. We start tomorrow, and I'll tell you if anything's wrong with {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-agree.yes-name-i-can-live-with-that-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-agree.that-s-fair-name-i-ll-trust-you-with-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-thank.then-we-re-set-i-ll-bring-the-first-plan-for-place-on-monday",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then we're set. I'll bring the first plan for {place} on Monday.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-agree.yes-name-i-can-live-with-that-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-agree.that-s-fair-name-i-ll-trust-you-with-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-accept.you-sign-off-on-the-big-things-for-office-and-i-run-everything-else-that-works",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "You sign off on the big things for {office}, and I run everything else. That works.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-bargain.can-i-keep-a-say-in-the-big-things-for-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-bargain.i-can-do-that-if-i-still-sign-off-on-the-biggest-ones-for-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-accept.final-say-on-the-big-things-is-fair-i-ll-flag-them-early-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Final say on the big things is fair. I'll flag them early in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-bargain.can-i-keep-a-say-in-the-big-things-for-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-bargain.i-can-do-that-if-i-still-sign-off-on-the-biggest-ones-for-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-d-handle-the-calendar-the-volunteers-and-the-money-for-office-and-you-d-handle",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'd handle the calendar, the volunteers and the money for {office}, and you'd handle the candidate. If we disagree, you decide, and I tell you what I think first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.what-does-running-office-mean-day-to-day-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.what-happens-if-we-disagree-about-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-d-keep-the-schedule-and-the-people-in-place-you-keep-the-message",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'd keep the schedule and the people in {place}. You keep the message.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-ask.what-does-running-office-mean-day-to-day-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-ask.what-happens-if-we-disagree-about-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-understand-i-ll-help-office-from-outside-whatever-you-decide",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I understand. I'll help {office} from outside, whatever you decide.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-m-not-ready-to-hand-office-over-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-need-to-keep-my-hand-on-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-your-call-on-office-the-offer-stands",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's your call on {office}. The offer stands.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-m-not-ready-to-hand-office-over-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "condition",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-need-to-keep-my-hand-on-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.continue-worry.i-worry-about-us-honestly-working-together-on-office-can-strain-things-are-we-re",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I worry about us, honestly. Working together on {office} can strain things. Are we ready for that?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "after": "agree",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "worry", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.continue-worry.i-worry-you-ll-burn-out-running-office-takes-more-than-people-expect-and-you-don",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I worry you'll burn out. Running {office} takes more than people expect, and you don't ask for help.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "after": "agree",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "worry", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.reply-comfort.we-ll-be-fine-name-i-d-rather-do-office-with-you-than-with-anyone",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "We'll be fine, {name}. I'd rather do {office} with you than with anyone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-worry.i-worry-about-us-honestly-working-together-on-office-can-strain-things-are-we-re"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-worry.i-worry-you-ll-burn-out-running-office-takes-more-than-people-expect-and-you-don"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.reply-comfort.i-ll-tell-you-if-office-gets-to-be-too-much",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I'll tell you if {office} gets to be too much.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.i-worry-about-us-honestly-working-together-on-office-can-strain-things-are-we-re"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.i-worry-you-ll-burn-out-running-office-takes-more-than-people-expect-and-you-don"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-listen-when-you-tell-me-it-s-too-much-for-office-i-promise",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll listen when you tell me it's too much for {office}. I promise.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.i-worry-about-us-honestly-working-together-on-office-can-strain-things-are-we-re"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.i-worry-you-ll-burn-out-running-office-takes-more-than-people-expect-and-you-don"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "favor-asked" },
+      "bearing": "firm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.reply-promise.if-office-strains-us-i-ll-say-so-first",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "If {office} strains us, I'll say so first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.i-worry-about-us-honestly-working-together-on-office-can-strain-things-are-we-re"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.i-worry-you-ll-burn-out-running-office-takes-more-than-people-expect-and-you-don"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "favor-asked" },
+      "bearing": "steady",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.reply-tell.honestly-i-ve-been-thinking-about-that-too-with-office-ahead",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Honestly, I've been thinking about that too, with {office} ahead.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.i-worry-about-us-honestly-working-together-on-office-can-strain-things-are-we-re"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.i-worry-you-ll-burn-out-running-office-takes-more-than-people-expect-and-you-don"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "tell", "key": "favor-asked" },
+      "bearing": "nervous",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-m-not-sure-yet-how-much-i-can-ask-of-you-in-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm not sure yet how much I can ask of you in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.continue-worry.i-worry-about-us-honestly-working-together-on-office-can-strain-things-are-we-re"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.continue-worry.i-worry-you-ll-burn-out-running-office-takes-more-than-people-expect-and-you-don"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "tell", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-think-you-re-worrying-too-much-about-office-name",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I think you're worrying too much about {office}, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-worry.i-worry-about-us-honestly-working-together-on-office-can-strain-things-are-we-re"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-worry.i-worry-you-ll-burn-out-running-office-takes-more-than-people-expect-and-you-don"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "disagree", "key": "favor-asked" },
+      "bearing": "firm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.we-ve-done-harder-things-together-in-place",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "We've done harder things together in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.continue-worry.i-worry-about-us-honestly-working-together-on-office-can-strain-things-are-we-re"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.continue-worry.i-worry-you-ll-burn-out-running-office-takes-more-than-people-expect-and-you-don"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "disagree", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-what-i-needed-to-hear-we-ll-pace-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's what I needed to hear. We'll pace {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-comfort.we-ll-be-fine-name-i-d-rather-do-office-with-you-than-with-anyone"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-comfort.i-ll-tell-you-if-office-gets-to-be-too-much"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-then-i-ll-stop-worrying-out-loud-about-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Then I'll stop worrying out loud about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-comfort.we-ll-be-fine-name-i-d-rather-do-office-with-you-than-with-anyone"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-comfort.i-ll-tell-you-if-office-gets-to-be-too-much"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.follow-thank.then-i-ll-hold-you-to-it-gently-until-office-is-over",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then I'll hold you to it, gently, until {office} is over.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-promise.i-ll-listen-when-you-tell-me-it-s-too-much-for-office-i-promise"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-promise.if-office-strains-us-i-ll-say-so-first"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-all-i-ask-we-ll-check-in-every-sunday-about-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's all I ask. We'll check in every Sunday about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-promise.i-ll-listen-when-you-tell-me-it-s-too-much-for-office-i-promise"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-promise.if-office-strains-us-i-ll-say-so-first"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.follow-comfort.then-we-ll-find-out-together-we-can-take-office-one-week-at-a-time",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we'll find out together. We can take {office} one week at a time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-tell.honestly-i-ve-been-thinking-about-that-too-with-office-ahead"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-tell.i-m-not-sure-yet-how-much-i-can-ask-of-you-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.follow-comfort.nobody-knows-before-they-start-we-ll-adjust-in-place",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Nobody knows before they start. We'll adjust in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-tell.honestly-i-ve-been-thinking-about-that-too-with-office-ahead"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-tell.i-m-not-sure-yet-how-much-i-can-ask-of-you-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.follow-confront.maybe-but-i-ve-seen-people-say-that-about-office-and-burn-out-in-march-promise-m",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Maybe. But I've seen people say that about {office} and burn out in March. Promise me a day off a week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-disagree.i-think-you-re-worrying-too-much-about-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-disagree.we-ve-done-harder-things-together-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "confront", "key": "favor-asked" },
+      "bearing": "firm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.follow-confront.i-hope-so-if-i-m-right-about-office-don-t-wave-it-off",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "I hope so. If I'm right about {office}, don't wave it off.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-disagree.i-think-you-re-worrying-too-much-about-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "worry",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-disagree.we-ve-done-harder-things-together-in-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "confront", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.continue-suggest.before-we-start-write-down-why-you-re-running-for-office-when-it-gets-hard-that",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Before we start, write down why you're running for {office}. When it gets hard, that's what we'll go back to.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "after": "agree",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "suggest", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.continue-suggest.let-s-tell-the-people-closest-to-you-in-place-first-before-the-paper-does-it-s-b",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Let's tell the people closest to you in {place} first, before the paper does. It's better coming from you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "after": "agree",
+          "requiresFacts": ["place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "suggest", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-a-good-idea-i-ll-do-it-this-week-name-before-office-gets-loud",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's a good idea. I'll do it this week, {name}, before {office} gets loud.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.before-we-start-write-down-why-you-re-running-for-office-when-it-gets-hard-that"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.let-s-tell-the-people-closest-to-you-in-place-first-before-the-paper-does-it-s-b"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-agree.let-s-start-tonight-office-should-begin-with-us-agreeing",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Let's start tonight. {office} should begin with us agreeing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.before-we-start-write-down-why-you-re-running-for-office-when-it-gets-hard-that"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.let-s-tell-the-people-closest-to-you-in-place-first-before-the-paper-does-it-s-b"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "favor-asked" },
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.where-do-i-start-on-that-for-office-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Where do I start on that for {office}, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.before-we-start-write-down-why-you-re-running-for-office-when-it-gets-hard-that"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.let-s-tell-the-people-closest-to-you-in-place-first-before-the-paper-does-it-s-b"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "curious",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-should-i-say-about-office-when-i-do",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What should I say about {office} when I do?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.before-we-start-write-down-why-you-re-running-for-office-when-it-gets-hard-that"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.let-s-tell-the-people-closest-to-you-in-place-first-before-the-paper-does-it-s-b"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "nervous",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-keep-office-to-myself-for-now",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather keep {office} to myself for now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.before-we-start-write-down-why-you-re-running-for-office-when-it-gets-hard-that"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.let-s-tell-the-people-closest-to-you-in-place-first-before-the-paper-does-it-s-b"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-know-why-i-m-running-for-office-i-don-t-need-a-plan-for-it",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I know why I'm running for {office}. I don't need a plan for it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.before-we-start-write-down-why-you-re-running-for-office-when-it-gets-hard-that"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.let-s-tell-the-people-closest-to-you-in-place-first-before-the-paper-does-it-s-b"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "favor-asked" },
+      "bearing": "firm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-i-ll-hold-you-to-it-and-i-ll-be-there-when-office-gets-hard",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. I'll hold you to it, and I'll be there when {office} gets hard.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-agree.that-s-a-good-idea-i-ll-do-it-this-week-name-before-office-gets-loud"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-agree.let-s-start-tonight-office-should-begin-with-us-agreeing"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-small-steps-in-place-and-we-ll-build-from-there",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Small steps in {place}, and we'll build from there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-agree.that-s-a-good-idea-i-ll-do-it-this-week-name-before-office-gets-loud"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-agree.let-s-start-tonight-office-should-begin-with-us-agreeing"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.start-with-one-person-and-one-plain-sentence-about-office-the-rest-follows-in-pl",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Start with one person and one plain sentence about {office}. The rest follows in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "requiresFacts": ["office", "place"],
+          "after": "scene-talk.reply-ask.where-do-i-start-on-that-for-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "requiresFacts": ["office", "place"],
+          "after": "scene-talk.reply-ask.what-should-i-say-about-office-when-i-do"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.say-that-you-re-running-for-office-why-and-that-you-want-their-help-in-that-orde",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Say that you're running for {office}, why, and that you want their help. In that order.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.where-do-i-start-on-that-for-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.what-should-i-say-about-office-when-i-do"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.all-right-the-offer-stands-if-office-gets-hard",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "All right. The offer stands if {office} gets hard.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-d-rather-keep-office-to-myself-for-now"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-know-why-i-m-running-for-office-i-don-t-need-a-plan-for-it"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.your-call-on-office-i-ll-be-here-either-way",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Your call on {office}. I'll be here either way.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-d-rather-keep-office-to-myself-for-now"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-know-why-i-m-running-for-office-i-don-t-need-a-plan-for-it"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-to-campaigns-for-office-that-start-with-a-fri",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "I'll tell you what usually happens to campaigns for {office} that start with a friend in charge. They work fine until the first real argument, and then everyone is quiet for a week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "after": "agree",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "story", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.continue-story.the-campaigns-that-work-in-place-had-one-person-who-said-no-to-the-candidate-onc",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "The campaigns that work in {place} had one person who said no to the candidate once and was thanked for it. I'll be that person for {office} if you let me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "after": "agree",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "story", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-do-they-do-after-the-quiet-week-on-a-race-like-office-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What do they do after the quiet week on a race like {office}, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-to-campaigns-for-office-that-start-with-a-fri"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-story.the-campaigns-that-work-in-place-had-one-person-who-said-no-to-the-candidate-onc"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "curious",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-ask.and-do-they-stay-friends-after-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "And do they stay friends after {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-to-campaigns-for-office-that-start-with-a-fri"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.the-campaigns-that-work-in-place-had-one-person-who-said-no-to-the-candidate-onc"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-d-rather-argue-early-about-office-name",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'd rather argue early about {office}, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-to-campaigns-for-office-that-start-with-a-fri"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-story.the-campaigns-that-work-in-place-had-one-person-who-said-no-to-the-candidate-onc"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "tell", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ll-listen-the-first-time-you-say-no-about-office",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'll listen the first time you say no about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-to-campaigns-for-office-that-start-with-a-fri"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.the-campaigns-that-work-in-place-had-one-person-who-said-no-to-the-candidate-onc"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "tell", "key": "favor-asked" },
+      "bearing": "steady",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-name-i-ll-remember-it-for-office",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me, {name}. I'll remember it for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-to-campaigns-for-office-that-start-with-a-fri"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-story.the-campaigns-that-work-in-place-had-one-person-who-said-no-to-the-candidate-onc"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-thank.that-s-good-to-know-before-we-start-on-office",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That's good to know before we start on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-what-usually-happens-to-campaigns-for-office-that-start-with-a-fri"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.the-campaigns-that-work-in-place-had-one-person-who-said-no-to-the-candidate-onc"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-answer.they-say-the-argument-out-loud-it-s-usually-smaller-than-the-week-of-quiet-about",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "They say the argument out loud. It's usually smaller than the week of quiet about {office} made it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.what-do-they-do-after-the-quiet-week-on-a-race-like-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.and-do-they-stay-friends-after-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-answer.mostly-the-ones-who-don-t-never-said-what-they-were-angry-about-in-place",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Mostly. The ones who don't never said what they were angry about in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-ask.what-do-they-do-after-the-quiet-week-on-a-race-like-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-ask.and-do-they-stay-friends-after-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-comfort.good-that-s-the-whole-job-and-it-s-most-of-office",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Good. That's the whole job, and it's most of {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-tell.then-i-d-rather-argue-early-about-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-tell.i-ll-listen-the-first-time-you-say-no-about-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-ask.what-s-the-first-thing-you-want-me-to-say-no-to-on-office",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What's the first thing you want me to say no to on {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-tell.then-i-d-rather-argue-early-about-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-tell.i-ll-listen-the-first-time-you-say-no-about-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-promise.i-ll-remind-you-of-it-in-a-month-when-office-is-loud",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll remind you of it in a month, when {office} is loud.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-name-i-ll-remember-it-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.that-s-good-to-know-before-we-start-on-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-promise.call-me-the-first-time-we-disagree-about-office",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Call me the first time we disagree about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-name-i-ll-remember-it-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.that-s-good-to-know-before-we-start-on-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.continue-reason.can-i-ask-why-you-d-rather-run-office-yourself-i-d-like-to-understand",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "Can I ask why you'd rather run {office} yourself? I'd like to understand.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "after": "decline",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "reason", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-i-d-have-to-be-to-be-the-right-person-fo",
+      "move": "continue-reason",
+      "kind": "spoken",
+      "text": "I won't push. I'd just like to know what I'd have to be, to be the right person for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "reason",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "after": "decline",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "reason", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-would-you-have-done-differently-on-office-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would you have done differently on {office}, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-reason.can-i-ask-why-you-d-rather-run-office-yourself-i-d-like-to-understand"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-i-d-have-to-be-to-be-the-right-person-fo"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-ask.does-it-matter-to-you-why-i-said-no-to-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Does it matter to you why I said no to {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-reason.can-i-ask-why-you-d-rather-run-office-yourself-i-d-like-to-understand"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-i-d-have-to-be-to-be-the-right-person-fo"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "curious",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-don-t-owe-you-a-reason-for-office-name",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I don't owe you a reason for {office}, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-reason.can-i-ask-why-you-d-rather-run-office-yourself-i-d-like-to-understand"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-i-d-have-to-be-to-be-the-right-person-fo"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "disagree", "key": "favor-asked" },
+      "bearing": "firm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-said-no-about-office-please-leave-it",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I said no about {office}. Please leave it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-reason.can-i-ask-why-you-d-rather-run-office-yourself-i-d-like-to-understand"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-i-d-have-to-be-to-be-the-right-person-fo"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "disagree", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-accept.it-s-not-you-name-i-need-to-hold-office-close-right-now",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "It's not you, {name}. I need to hold {office} close right now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-reason.can-i-ask-why-you-d-rather-run-office-yourself-i-d-like-to-understand"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-i-d-have-to-be-to-be-the-right-person-fo"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-accept.i-m-afraid-of-mixing-us-up-with-office",
+      "move": "reply-accept",
+      "kind": "spoken",
+      "text": "I'm afraid of mixing us up with {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-reason.can-i-ask-why-you-d-rather-run-office-yourself-i-d-like-to-understand"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "accept",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-reason.i-won-t-push-i-d-just-like-to-know-what-i-d-have-to-be-to-be-the-right-person-fo"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "steady",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-d-have-kept-the-schedule-tight-and-the-money-honest-on-office-that-s-all",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I'd have kept the schedule tight and the money honest on {office}. That's all.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.what-would-you-have-done-differently-on-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.does-it-matter-to-you-why-i-said-no-to-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-answer.it-matters-because-i-d-like-to-help-office-the-right-way",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It matters because I'd like to help {office} the right way.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.what-would-you-have-done-differently-on-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.does-it-matter-to-you-why-i-said-no-to-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-confront.fair-enough-i-won-t-ask-again-about-office",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Fair enough. I won't ask again about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-disagree.i-don-t-owe-you-a-reason-for-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-disagree.i-said-no-about-office-please-leave-it"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "confront", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-confront.that-s-your-right-it-stings-but-it-s-your-right-on-office",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "That's your right. It stings, but it's your right on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-disagree.i-don-t-owe-you-a-reason-for-office-name"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-disagree.i-said-no-about-office-please-leave-it"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "confront", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-for-telling-me-straight-that-s-all-i-wanted-to-know-about-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me straight. That's all I wanted to know about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-accept.it-s-not-you-name-i-need-to-hold-office-close-right-now"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-accept.i-m-afraid-of-mixing-us-up-with-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-thank.i-understand-i-ll-still-be-in-your-corner-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I understand. I'll still be in your corner in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-accept.it-s-not-you-name-i-need-to-hold-office-close-right-now"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "reason",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-accept.i-m-afraid-of-mixing-us-up-with-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.continue-counter.then-let-me-take-one-piece-of-office-like-the-volunteer-list-you-keep-the-rest-w",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "Then let me take one piece of {office}, like the volunteer list. You keep the rest. Would that work?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "after": "decline",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "counter", "key": "favor-asked" },
+      "bearing": "hopeful",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.continue-counter.what-if-i-just-run-the-money-for-office-and-you-run-everything-else",
+      "move": "continue-counter",
+      "kind": "spoken",
+      "text": "What if I just run the money for {office}, and you run everything else?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "counter",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "after": "decline",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "counter", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-works-for-office-name-take-the-piece",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That works for {office}, {name}. Take the piece.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-counter.then-let-me-take-one-piece-of-office-like-the-volunteer-list-you-keep-the-rest-w"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-counter.what-if-i-just-run-the-money-for-office-and-you-run-everything-else"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-thank-you-for-asking-it-that-way-about-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes. Thank you for asking it that way about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-counter.then-let-me-take-one-piece-of-office-like-the-volunteer-list-you-keep-the-rest-w"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-counter.what-if-i-just-run-the-money-for-office-and-you-run-everything-else"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.maybe-if-i-can-see-everything-you-spend-for-office",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "Maybe, if I can see everything you spend for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-counter.then-let-me-take-one-piece-of-office-like-the-volunteer-list-you-keep-the-rest-w"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-counter.what-if-i-just-run-the-money-for-office-and-you-run-everything-else"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "bargain", "key": "favor-asked" },
+      "bearing": "steady",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.a-small-piece-of-office-and-i-ll-check-on-it-often",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "A small piece of {office}, and I'll check on it often.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-counter.then-let-me-take-one-piece-of-office-like-the-volunteer-list-you-keep-the-rest-w"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-counter.what-if-i-just-run-the-money-for-office-and-you-run-everything-else"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "bargain", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-decline.no-name-not-even-a-piece-of-office",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "No, {name}. Not even a piece of {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-counter.then-let-me-take-one-piece-of-office-like-the-volunteer-list-you-keep-the-rest-w"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-counter.what-if-i-just-run-the-money-for-office-and-you-run-everything-else"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "favor-asked" },
+      "bearing": "firm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-keep-office-in-one-pair-of-hands",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather keep {office} in one pair of hands.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-counter.then-let-me-take-one-piece-of-office-like-the-volunteer-list-you-keep-the-rest-w"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-counter.what-if-i-just-run-the-money-for-office-and-you-run-everything-else"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-i-ll-start-tomorrow-on-office-and-send-you-a-note-every-friday",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. I'll start tomorrow on {office} and send you a note every Friday.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-agree.that-works-for-office-name-take-the-piece"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-agree.yes-thank-you-for-asking-it-that-way-about-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-thank.i-ll-take-it-and-keep-it-small-in-place",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I'll take it and keep it small in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-agree.that-works-for-office-name-take-the-piece"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-agree.yes-thank-you-for-asking-it-that-way-about-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-accept.you-ll-see-every-number-on-office-that-s-fair",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "You'll see every number on {office}. That's fair.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-bargain.maybe-if-i-can-see-everything-you-spend-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-bargain.a-small-piece-of-office-and-i-ll-check-on-it-often"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-accept.check-it-as-often-as-you-like-it-s-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Check it as often as you like. It's {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-bargain.maybe-if-i-can-see-everything-you-spend-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-bargain.a-small-piece-of-office-and-i-ll-check-on-it-often"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-accept.understood-i-ll-cheer-for-office-from-the-side-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Understood. I'll cheer for {office} from the side in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "requiresFacts": ["office", "place"],
+          "after": "scene-talk.reply-decline.no-name-not-even-a-piece-of-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "requiresFacts": ["office", "place"],
+          "after": "scene-talk.reply-decline.i-d-rather-keep-office-in-one-pair-of-hands"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-that-s-that-on-office-thank-you-for-hearing-me-out",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then that's that on {office}. Thank you for hearing me out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.no-name-not-even-a-piece-of-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "counter",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-d-rather-keep-office-in-one-pair-of-hands"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.continue-suggest.then-find-someone-who-can-a-good-manager-is-worth-more-than-a-good-plan-for-offi",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Then find someone who can. A good manager is worth more than a good plan for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "after": "decline",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "suggest", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.continue-suggest.if-it-isn-t-me-who-i-d-feel-better-knowing-someone-in-place-had-your-back-on-off",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "If it isn't me, who? I'd feel better knowing someone in {place} had your back on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "after": "decline",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "suggest", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-agree.you-re-right-i-ll-ask-around-for-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You're right. I'll ask around for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.then-find-someone-who-can-a-good-manager-is-worth-more-than-a-good-plan-for-offi"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-me-who-i-d-feel-better-knowing-someone-in-place-had-your-back-on-off"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-agree.maybe-my-neighbor-i-ll-talk-to-them-about-office-first",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Maybe my neighbor. I'll talk to them about {office} first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.then-find-someone-who-can-a-good-manager-is-worth-more-than-a-good-plan-for-offi"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-me-who-i-d-feel-better-knowing-someone-in-place-had-your-back-on-off"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-should-i-look-for-in-that-person-for-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What should I look for in that person for {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.then-find-someone-who-can-a-good-manager-is-worth-more-than-a-good-plan-for-offi"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-me-who-i-d-feel-better-knowing-someone-in-place-had-your-back-on-off"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "curious",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.do-you-know-anyone-in-place-you-d-trust-with-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Do you know anyone in {place} you'd trust with {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "requiresFacts": ["office", "place"],
+          "after": "scene-talk.continue-suggest.then-find-someone-who-can-a-good-manager-is-worth-more-than-a-good-plan-for-offi"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "requiresFacts": ["office", "place"],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-me-who-i-d-feel-better-knowing-someone-in-place-had-your-back-on-off"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-decide-that-on-my-own-name-it-s-office",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather decide that on my own, {name}. It's {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.then-find-someone-who-can-a-good-manager-is-worth-more-than-a-good-plan-for-offi"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-me-who-i-d-feel-better-knowing-someone-in-place-had-your-back-on-off"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "favor-asked" },
+      "bearing": "firm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-m-not-ready-to-think-about-who-runs-office-yet",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'm not ready to think about who runs {office} yet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.then-find-someone-who-can-a-good-manager-is-worth-more-than-a-good-plan-for-offi"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-suggest.if-it-isn-t-me-who-i-d-feel-better-knowing-someone-in-place-had-your-back-on-off"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-tell-them-i-said-they-d-be-lucky-to-work-on-office-with-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Tell them I said they'd be lucky to work on {office} with you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-agree.you-re-right-i-ll-ask-around-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-agree.maybe-my-neighbor-i-ll-talk-to-them-about-office-first"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-don-t-wait-too-long-on-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Don't wait too long on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-agree.you-re-right-i-ll-ask-around-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-agree.maybe-my-neighbor-i-ll-talk-to-them-about-office-first"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.someone-who-tells-you-no-and-someone-who-s-free-in-the-evenings-in-place",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Someone who tells you no, and someone who's free in the evenings in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-ask.what-should-i-look-for-in-that-person-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "requiresFacts": ["place"],
+          "after": "scene-talk.reply-ask.do-you-know-anyone-in-place-you-d-trust-with-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.a-person-who-s-done-a-campaign-like-office-before-if-you-can-find-one",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A person who's done a campaign like {office} before, if you can find one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.what-should-i-look-for-in-that-person-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.do-you-know-anyone-in-place-you-d-trust-with-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.take-your-time-on-office-i-won-t-ask-again",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Take your time on {office}. I won't ask again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-d-rather-decide-that-on-my-own-name-it-s-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-m-not-ready-to-think-about-who-runs-office-yet"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.fair-enough-the-offer-on-office-stands-for-now",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fair enough. The offer on {office} stands for now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-d-rather-decide-that-on-my-own-name-it-s-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "suggest",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-m-not-ready-to-think-about-who-runs-office-yet"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.continue-story.i-ll-tell-you-something-candidates-for-office-who-say-no-to-a-friend-s-help-earl",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "I'll tell you something. Candidates for {office} who say no to a friend's help early often ask for it back in the summer. I won't say I told you so.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "after": "decline",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "story", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.continue-story.people-who-turn-me-down-for-office-sometimes-come-back-in-a-month-tired-the-door",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "People who turn me down for {office} sometimes come back in a month, tired. The door's open when that's you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "after": "decline",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "story", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-do-they-need-by-then-name-on-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What do they need by then, {name}, on {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-candidates-for-office-who-say-no-to-a-friend-s-help-earl"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-story.people-who-turn-me-down-for-office-sometimes-come-back-in-a-month-tired-the-door"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "curious",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-ask.do-you-really-not-mind-about-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Do you really not mind about {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-candidates-for-office-who-say-no-to-a-friend-s-help-earl"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.people-who-turn-me-down-for-office-sometimes-come-back-in-a-month-tired-the-door"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "guarded",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-m-not-ruling-it-out-name-not-on-office-now-though",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm not ruling it out, {name}. Not on {office} now, though.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-candidates-for-office-who-say-no-to-a-friend-s-help-earl"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["name", "office"],
+          "after": "scene-talk.continue-story.people-who-turn-me-down-for-office-sometimes-come-back-in-a-month-tired-the-door"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "tell", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-tell.ask-me-again-in-a-month-about-office",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Ask me again in a month about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-candidates-for-office-who-say-no-to-a-friend-s-help-earl"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.people-who-turn-me-down-for-office-sometimes-come-back-in-a-month-tired-the-door"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "tell", "key": "favor-asked" },
+      "bearing": "steady",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.reply-thank.that-s-good-to-know-about-office-and-place",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That's good to know about {office} and {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "requiresFacts": ["office", "place"],
+          "after": "scene-talk.continue-story.i-ll-tell-you-something-candidates-for-office-who-say-no-to-a-friend-s-help-earl"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "requiresFacts": ["office", "place"],
+          "after": "scene-talk.continue-story.people-who-turn-me-down-for-office-sometimes-come-back-in-a-month-tired-the-door"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-answer.usually-someone-to-carry-the-lists-and-someone-to-say-office-is-going-fine-i-can",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Usually someone to carry the lists, and someone to say {office} is going fine. I can do both.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.what-do-they-need-by-then-name-on-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.do-you-really-not-mind-about-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "favor-asked" },
+      "bearing": "plain",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-answer.not-at-all-i-d-rather-be-asked-late-than-never-on-office",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Not at all. I'd rather be asked late than never on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.what-do-they-need-by-then-name-on-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.do-you-really-not-mind-about-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-comfort.that-s-all-i-need-on-office-i-ll-be-here",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "That's all I need on {office}. I'll be here.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-tell.i-m-not-ruling-it-out-name-not-on-office-now-though"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-tell.ask-me-again-in-a-month-about-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-ask.what-would-have-to-change-for-you-to-say-yes-to-office",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What would have to change for you to say yes to {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-tell.i-m-not-ruling-it-out-name-not-on-office-now-though"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-tell.ask-me-again-in-a-month-about-office"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-promise.i-ll-hold-you-to-that-memory-when-office-gets-loud",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll hold you to that memory when {office} gets loud.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-name-i-ll-remember-it-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.that-s-good-to-know-about-office-and-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "favor-asked" },
+      "bearing": "calm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
+    },
+    {
+      "key": "scene-talk.follow-promise.call-me-whenever-it-s-time-for-office",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Call me whenever it's time for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-name-i-ll-remember-it-for-office"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "offer-to-run",
+          "key": "favor-asked",
+          "beat": "story",
+          "onlyWhen": ["place"],
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.that-s-good-to-know-about-office-and-place"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a friend offers to run your campaign)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "favor-asked" },
+      "bearing": "warm",
+      "elements": ["a-greeter-meets-newcomers-at-the-door-of-the-meeting"]
     }
   ]
 }
