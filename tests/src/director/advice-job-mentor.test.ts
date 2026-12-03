@@ -23,7 +23,7 @@ import type { CoreState, PersonId } from "../../../src/core2/types";
 // The case is built in the world the test draws (CTO, Dec 3, on #11355: a constructed world is
 // allowed for a waiting scene): two people the player knows who live apart each take the player
 // under their wing at work, written as the engine writes it (the same record and tie), one senior
-// enough to stop the day at once (seniority 1) and one who is not (0.3), then the days are played.
+// enough to stop the day at once (seniority 1) and one who weighs 0.34 and goes to the board (0.57), then the days are played.
 // The party's side, that its mentor's advice still plays, is proved by political-asks.test.ts in
 // played worlds.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(10).toString("hex");
@@ -114,7 +114,7 @@ it(`a job's mentor is never cast in the advice scene (seed ${seed})`, async () =
       const made: { id: string; mentor: PersonId; seniority: string }[] = [];
       [
         ["1", mentors[0]!],
-        ["0.3", mentors[1]!],
+        ["0.57", mentors[1]!],
       ].forEach(([seniority, mentor]) => {
         const recordId = `${WORK_MENTORSHIP}:${me}:${mentor}:${core().date}`;
         // As `reviewMentorship` writes it: the tie (a coworker tie, the mentorship's first hours)
@@ -158,45 +158,45 @@ it(`a job's mentor is never cast in the advice scene (seed ${seed})`, async () =
       // pick among them have each had their chance.
       for (let n = 0; n < 3; n += 1) await dayPassingStops();
       const book = benchWorld().director!.ledger.people.get(me)!;
+      const problems: string[] = [];
       for (const row of made) {
         // The record and the tie stand: only the scene's route from it is gone.
-        expect(
-          core().durableLog.get(row.id),
-          `${where}: ${row.id}`,
-        ).toBeTruthy();
-        expect(
-          [...(core().relationshipsByPerson.get(me) ?? [])].some((key) => {
+        if (!core().durableLog.get(row.id))
+          problems.push(`${row.id}: the record is gone`);
+        const tied = [...(core().relationshipsByPerson.get(me) ?? [])].some(
+          (key) => {
             const tie = core().relationships.get(key);
             return (
               tie && (tie.actorId === row.mentor || tie.otherId === row.mentor)
             );
-          }),
-          `${where}: the tie with ${row.mentor} stands`,
-        ).toBe(true);
+          },
+        );
+        if (!tied) problems.push(`${row.mentor}: the tie is gone`);
         const staged = book.schedule.filter((entry) =>
           entry.momentId.includes(row.id),
         );
         const advice = staged.filter((entry) =>
           entry.bindings.some((bound) => bound.typeKey === "advice"),
         );
-        expect(
-          advice.map((entry) => `${entry.outcome} ${entry.date}`),
-          `${where}: a job's mentor (seniority ${row.seniority}) must not be cast in the advice scene`,
-        ).toEqual([]);
+        if (advice.length)
+          problems.push(
+            `a job's mentor (seniority ${row.seniority}) was cast in the advice scene: ${advice.map((entry) => `${entry.outcome} ${entry.date}`).join("; ")}`,
+          );
         // A talk with the mentor is the plain talk.
         const opened = await ask(
           "POST",
           `/api/talk/open?${q({ otherId: row.mentor })}`,
         );
-        expect(
-          opened.sceneMomentId,
-          `${where}: a talk with ${row.mentor} opens no advice scene`,
-        ).toBeUndefined();
+        if (opened.sceneMomentId)
+          problems.push(
+            `a talk with ${row.mentor} (seniority ${row.seniority}) opened a scene`,
+          );
         await ask("POST", "/api/talk/leave");
         process.stdout.write(
-          `JOB-MENTOR ${where}: seniority ${row.seniority}, ${staged.length} entries staged for it (${staged.map((entry) => `${entry.outcome} ${entry.date}, ${entry.bindings.map((bound) => bound.typeKey).join("+") || "no scene"}`).join("; ") || "none"}), none cast as advice\n`,
+          `JOB-MENTOR ${where}: seniority ${row.seniority}, ${staged.length} entries staged for it (${staged.map((entry) => `${entry.outcome} ${entry.date}, ${entry.bindings.map((bound) => bound.typeKey).join("+") || "no scene"}`).join("; ") || "none"})\n`,
         );
       }
+      expect(problems, where).toEqual([]);
       return;
     }
     expect.fail(`no life held the case: ${passedOver.join("; ")}`);
@@ -304,13 +304,19 @@ it(`the party's mentor is still cast in the advice scene, once (seed ${seed})`, 
         (bound) => bound.typeKey === "advice",
       )!;
       expect(
-        (row as Json).casts ?? (row as Json).cast ?? row,
-        `${where}: cast with the party's mentor`,
-      ).toBeTruthy();
-      expect(
         JSON.stringify(row),
         `${where}: cast with the party's mentor`,
       ).toContain(mentorId);
+      if (advice[0]!.outcome === "scene-now") {
+        // With lines in the bank the scene stops the day: its words are read as the play page reads them.
+        const story = await ask(
+          "GET",
+          `/api/story?${q({ momentId: advice[0]!.momentId })}`,
+        );
+        process.stdout.write(
+          `PARTY-MENTOR words: ${JSON.stringify(story.talk?.state?.text ?? story.narration ?? null)}\n`,
+        );
+      }
       process.stdout.write(
         `PARTY-MENTOR ${where}: ${party.name}'s ask staged advice once (${advice[0]!.outcome} ${advice[0]!.date}), mentor ${mentorId}\n`,
       );
