@@ -23,7 +23,7 @@ import {
   JOINT_ADDRESS_EVENT,
   OPENING_ADDRESS_EVENT,
 } from "../../../src/director/opening-story";
-import { termOf } from "../../../src/director/speech-outline";
+import { OFFICES_MODULE_ID } from "../../../src/core2/modules/offices";
 import { partsOf } from "../../../src/english/outline-planner";
 
 // A new President's first address to Congress, about six weeks after the oath
@@ -48,7 +48,15 @@ const piece = new Map(
 
 const yearDays = () => coreAPI(core).parameter("daysPerMeanYear");
 const daysOf = (termId: string | null | undefined) => {
-  const start = termOf(core, termId ?? null).term?.startDate;
+  // The term's start, read from the offices engine's own row.
+  const start = termId
+    ? (
+        coreAPI(core)
+          .moduleState(OFFICES_MODULE_ID)
+          .table("terms")
+          .get(termId) as { startDate?: string } | undefined
+      )?.startDate
+    : undefined;
   return start ? daysBetweenText(start, core.date) : undefined;
 };
 
