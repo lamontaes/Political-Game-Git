@@ -101587,6 +101587,2817 @@
       ]
     },
     {
+      "key": "scene-talk.state-comfort.i-worked-every-shift-i-could-on-the-race-for-office-and-it-came-up-margin-short",
+      "move": "state-comfort",
+      "kind": "spoken",
+      "text": "I worked every shift I could on the race for {office}, and it came up {margin} short. I'd do every one of them again, and I don't want you thinking the work was wasted.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "requiresFacts": ["stake-worked", "margin", "office"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-every-shift-losing-by-margin-would-have-been-worse-without-you-in",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for every shift. Losing by {margin} would have been worse without you in it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.state-comfort.i-worked-every-shift-i-could-on-the-race-for-office-and-it-came-up-margin-short",
+          "requiresFacts": ["margin"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-blame.i-blame-myself-for-the-canvassing-we-didn-t-get-to-and-i-keep-counting-the-peopl",
+      "move": "reply-blame",
+      "kind": "spoken",
+      "text": "I blame myself for the canvassing we didn't get to, and I keep counting the people we missed for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "blame",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.state-comfort.i-worked-every-shift-i-could-on-the-race-for-office-and-it-came-up-margin-short",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "blame",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-make-it-up-to-you-whatever-i-do-next-you-gave-more-to-office-than-i-had-any",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll make it up to you, whatever I do next. You gave more to {office} than I had any right to ask.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.state-comfort.i-worked-every-shift-i-could-on-the-race-for-office-and-it-came-up-margin-short",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.you-don-t-owe-me-thanks-for-office-i-d-work-it-again-and-i-d-rather-you-slept-th",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "You don't owe me thanks for {office}. I'd work it again, and I'd rather you slept than counted it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-thank.thank-you-for-every-shift-losing-by-margin-would-have-been-worse-without-you-in",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.nobody-could-have-reached-everyone-and-you-know-it-margin-is-what-the-count-says",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Nobody could have reached everyone, and you know it. {margin} is what the count says, and the people we did reach were real votes.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-blame.i-blame-myself-for-the-canvassing-we-didn-t-get-to-and-i-keep-counting-the-peopl",
+          "requiresFacts": ["margin"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-disagree.that-s-not-how-it-works-a-hundred-more-conversations-for-office-would-have-left",
+      "move": "follow-disagree",
+      "kind": "spoken",
+      "text": "That's not how it works. A hundred more conversations for {office} would have left us wondering about the next hundred.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "disagree",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-blame.i-blame-myself-for-the-canvassing-we-didn-t-get-to-and-i-keep-counting-the-peopl",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.what-would-you-do-next-then-run-for-office-again-or-something-else",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What would you do next, then? Run for {office} again, or something else?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-make-it-up-to-you-whatever-i-do-next-you-gave-more-to-office-than-i-had-any",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-all-i-need-make-it-up-by-being-at-the-table-with-the-rest-of-us-whatever",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's all I need. Make it up by being at the table with the rest of us, whatever {office} turns into.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-make-it-up-to-you-whatever-i-do-next-you-gave-more-to-office-than-i-had-any",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.thanks-for-saying-that-and-for-margin-not-being-the-whole-story-it-helps-more-th",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thanks for saying that, and for {margin} not being the whole story. It helps more than I thought it would.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-comfort.nobody-could-have-reached-everyone-and-you-know-it-margin-is-what-the-count-says",
+          "requiresFacts": ["margin"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-keep-going-back-to-opponent-s-side-of-the-count-did-they-work-harder-or-did-th",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I keep going back to {opponent}'s side of the count. Did they work harder, or did they just have more people?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-comfort.nobody-could-have-reached-everyone-and-you-know-it-margin-is-what-the-count-says",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-stop-going-over-the-count-for-office-street-by-street-and-i-ll-sit-down-to",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll stop going over the count for {office} street by street, and I'll sit down to dinner with you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-comfort.nobody-could-have-reached-everyone-and-you-know-it-margin-is-what-the-count-says",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.fine-you-re-right-thank-you-for-working-the-race-for-office-with-me",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Fine. You're right. Thank you for working the race for {office} with me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-disagree.that-s-not-how-it-works-a-hundred-more-conversations-for-office-would-have-left",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-know-it-s-easier-to-blame-the-streets-we-skipped-than-to-blame-the-count-for-o",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I know. It's easier to blame the streets we skipped than to blame the count for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-disagree.that-s-not-how-it-works-a-hundred-more-conversations-for-office-would-have-left",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-m-thinking-about-running-again-but-not-yet-ask-me-when-the-count-for-office-st",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm thinking about running again, but not yet. Ask me when the count for {office} stops feeling fresh.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-ask.what-would-you-do-next-then-run-for-office-again-or-something-else",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-tell-you-before-i-tell-anyone-else-what-i-decide-about-running-for-office-a",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll tell you before I tell anyone else what I decide about running for {office} again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-ask.what-would-you-do-next-then-run-for-office-again-or-something-else",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-that-s-all-i-wanted-from-you-after-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. That's all I wanted from you after {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-stop-going-over-the-count-for-office-street-by-street-and-i-ll-sit-down-to",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-tell-me-first-and-i-ll-tell-you-what-i-think-of-running-for-office-again",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. Tell me first, and I'll tell you what I think of running for {office} again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-tell-you-before-i-tell-anyone-else-what-i-decide-about-running-for-office-a",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.state-comfort.we-put-given-of-our-own-into-the-race-for-office-and-it-came-up-margin-short-wha",
+      "move": "state-comfort",
+      "kind": "spoken",
+      "text": "We put {given} of our own into the race for {office}, and it came up {margin} short. Whatever you decide next, we decide it together.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "requiresFacts": ["stake-gave", "given", "margin", "office"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-putting-it-in-with-me-i-d-rather-have-lost-by-margin-with-you-than",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for putting it in with me. I'd rather have lost by {margin} with you than won without you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.state-comfort.we-put-given-of-our-own-into-the-race-for-office-and-it-came-up-margin-short-wha",
+          "requiresFacts": ["margin"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-blame.given-of-our-own-money-went-into-this-and-it-s-gone-i-keep-thinking-about-what-i",
+      "move": "reply-blame",
+      "kind": "spoken",
+      "text": "{given} of our own money went into this, and it's gone. I keep thinking about what it could have done at home instead of for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "blame",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.state-comfort.we-put-given-of-our-own-into-the-race-for-office-and-it-came-up-margin-short-wha",
+          "requiresFacts": ["given", "office"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "blame",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-make-given-right-not-at-once-but-i-won-t-leave-it-as-a-loss-we-never-talk-a",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll make {given} right. Not at once, but I won't leave it as a loss we never talk about.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.state-comfort.we-put-given-of-our-own-into-the-race-for-office-and-it-came-up-margin-short-wha",
+          "requiresFacts": ["given"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.we-chose-it-together-and-i-d-choose-it-again-let-s-not-keep-a-ledger-of-given",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "We chose it together, and I'd choose it again. Let's not keep a ledger of {given}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-thank.thank-you-for-putting-it-in-with-me-i-d-rather-have-lost-by-margin-with-you-than",
+          "requiresFacts": ["given"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.it-was-money-we-could-spare-for-something-we-believed-in-losing-by-margin-doesn",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "It was money we could spare for something we believed in. Losing by {margin} doesn't change what it was for.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-blame.given-of-our-own-money-went-into-this-and-it-s-gone-i-keep-thinking-about-what-i",
+          "requiresFacts": ["margin"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-disagree.i-don-t-want-to-hear-it-called-gone-we-have-the-house-the-table-and-each-other-a",
+      "move": "follow-disagree",
+      "kind": "spoken",
+      "text": "I don't want to hear it called gone. We have the house, the table and each other, and that's not in {given}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "disagree",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-blame.given-of-our-own-money-went-into-this-and-it-s-gone-i-keep-thinking-about-what-i",
+          "requiresFacts": ["given"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.how-though-i-d-like-to-know-what-that-looks-like-so-i-m-not-guessing-about-given",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "How, though? I'd like to know what that looks like, so I'm not guessing about {given}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-make-given-right-not-at-once-but-i-won-t-leave-it-as-a-loss-we-never-talk-a",
+          "requiresFacts": ["given"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-enough-for-now-come-to-the-table-and-we-ll-look-at-given-together",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's enough for now. Come to the table and we'll look at {given} together.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-make-given-right-not-at-once-but-i-won-t-leave-it-as-a-loss-we-never-talk-a",
+          "requiresFacts": ["given"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-putting-it-that-way-i-needed-to-hear-that-given-wasn-t-a-mistake",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for putting it that way. I needed to hear that {given} wasn't a mistake.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-comfort.it-was-money-we-could-spare-for-something-we-believed-in-losing-by-margin-doesn",
+          "requiresFacts": ["given"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.every-time-i-look-at-the-account-for-given-i-do-the-math-on-margin-again",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Every time I look at the account for {given}, I do the math on {margin} again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-comfort.it-was-money-we-could-spare-for-something-we-believed-in-losing-by-margin-doesn",
+          "requiresFacts": ["given", "margin"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-stop-checking-the-account-every-night-for-given-and-we-ll-go-over-it-on-sun",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll stop checking the account every night for {given}, and we'll go over it on Sunday instead.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-comfort.it-was-money-we-could-spare-for-something-we-believed-in-losing-by-margin-doesn",
+          "requiresFacts": ["given"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-not-letting-me-spiral-over-given",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for not letting me spiral over {given}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-disagree.i-don-t-want-to-hear-it-called-gone-we-have-the-house-the-table-and-each-other-a",
+          "requiresFacts": ["given"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-know-it-s-not-gone-it-just-feels-that-way-while-the-count-for-office-is-fresh",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I know it's not gone. It just feels that way while the count for {office} is fresh.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-disagree.i-don-t-want-to-hear-it-called-gone-we-have-the-house-the-table-and-each-other-a",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.we-can-carry-given-and-i-just-want-to-see-the-numbers-once",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "We can carry {given}, and I just want to see the numbers once.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-ask.how-though-i-d-like-to-know-what-that-looks-like-so-i-m-not-guessing-about-given",
+          "requiresFacts": ["given"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-sit-down-tomorrow-and-show-you-where-given-went-so-you-re-not-guessing",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll sit down tomorrow and show you where {given} went, so you're not guessing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-ask.how-though-i-d-like-to-know-what-that-looks-like-so-i-m-not-guessing-about-given",
+          "requiresFacts": ["given"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.sunday-works-we-ll-go-through-where-given-went-and-then-we-re-done-with-it",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Sunday works. We'll go through where {given} went, and then we're done with it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-stop-checking-the-account-every-night-for-given-and-we-ll-go-over-it-on-sun",
+          "requiresFacts": ["given"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-seeing-where-given-went-is-all-i-needed",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. Seeing where {given} went is all I needed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-sit-down-tomorrow-and-show-you-where-given-went-so-you-re-not-guessing",
+          "requiresFacts": ["given"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.state-comfort.i-know-margin-is-a-number-you-ll-carry-for-a-while-come-sit-down-opponent-will-s",
+      "move": "state-comfort",
+      "kind": "spoken",
+      "text": "I know {margin} is a number you'll carry for a while. Come sit down. {opponent} will still be there tomorrow, and so will we.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "requiresFacts": ["margin", "opponent"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-waiting-up-i-didn-t-want-to-tell-anyone-else-how-it-went-for-offic",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for waiting up. I didn't want to tell anyone else how it went for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.state-comfort.i-know-margin-is-a-number-you-ll-carry-for-a-while-come-sit-down-opponent-will-s",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-blame.i-keep-thinking-that-if-i-d-talked-to-a-few-more-people-margin-might-have-been-d",
+      "move": "reply-blame",
+      "kind": "spoken",
+      "text": "I keep thinking that if I'd talked to a few more people, {margin} might have been different.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "blame",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.state-comfort.i-know-margin-is-a-number-you-ll-carry-for-a-while-come-sit-down-opponent-will-s",
+          "requiresFacts": ["margin"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "blame",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-be-here-more-now-the-race-for-office-took-more-of-me-than-it-should-have",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll be here more now. The race for {office} took more of me than it should have.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.state-comfort.i-know-margin-is-a-number-you-ll-carry-for-a-while-come-sit-down-opponent-will-s",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.you-don-t-need-to-explain-i-just-wanted-you-to-know-someone-was-here-when-the-co",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "You don't need to explain. I just wanted you to know someone was here when the count for {office} came in.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-thank.thank-you-for-waiting-up-i-didn-t-want-to-tell-anyone-else-how-it-went-for-offic",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.you-talked-to-plenty-of-people-margin-is-spread-over-everyone-who-voted-and-it-i",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "You talked to plenty of people. {margin} is spread over everyone who voted, and it isn't one thing you did or didn't do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-blame.i-keep-thinking-that-if-i-d-talked-to-a-few-more-people-margin-might-have-been-d",
+          "requiresFacts": ["margin"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-disagree.you-can-t-know-that-a-few-more-conversations-might-have-changed-nothing-and-then",
+      "move": "follow-disagree",
+      "kind": "spoken",
+      "text": "You can't know that. A few more conversations might have changed nothing, and then you'd have the same {margin} to carry.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "disagree",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-blame.i-keep-thinking-that-if-i-d-talked-to-a-few-more-people-margin-might-have-been-d",
+          "requiresFacts": ["margin"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-ask.you-said-you-ll-be-here-more-now-do-you-mean-that-after-office-or-is-it-the-loss",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "You said you'll be here more now. Do you mean that after {office}, or is it the loss talking? I'd rather you told me what you want it to look like.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-be-here-more-now-the-race-for-office-took-more-of-me-than-it-should-have",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-all-i-wanted-dinner-s-on-the-table-when-you-re-ready-and-office-can-wait",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's all I wanted. Dinner's on the table when you're ready, and {office} can wait until tomorrow.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-be-here-more-now-the-race-for-office-took-more-of-me-than-it-should-have",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.thanks-i-needed-someone-to-say-that-losing-office-wasn-t-one-thing",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thanks. I needed someone to say that losing {office} wasn't one thing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-comfort.you-talked-to-plenty-of-people-margin-is-spread-over-everyone-who-voted-and-it-i",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-keep-seeing-the-people-i-didn-t-get-to-and-wondering-who-they-voted-for-was-it",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I keep seeing the people I didn't get to, and wondering who they voted for. Was it {opponent}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-comfort.you-talked-to-plenty-of-people-margin-is-spread-over-everyone-who-voted-and-it-i",
+          "requiresFacts": ["opponent"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-stop-going-over-the-list-of-who-i-missed-for-office-at-least-until-tomorrow",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll stop going over the list of who I missed for {office}, at least until tomorrow.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-comfort.you-talked-to-plenty-of-people-margin-is-spread-over-everyone-who-voted-and-it-i",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-thank.maybe-you-re-right-thank-you-for-not-letting-me-turn-margin-into-a-story",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Maybe you're right. Thank you for not letting me turn {margin} into a story.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-disagree.you-can-t-know-that-a-few-more-conversations-might-have-changed-nothing-and-then",
+          "requiresFacts": ["margin"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-d-rather-have-the-story-than-the-shrug-losing-by-margin-should-mean-something",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'd rather have the story than the shrug. Losing by {margin} should mean something.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-disagree.you-can-t-know-that-a-few-more-conversations-might-have-changed-nothing-and-then",
+          "requiresFacts": ["margin"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-mean-it-about-the-race-for-office-i-just-don-t-know-yet-what-it-looks-like-whe",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I mean it about the race for {office}. I just don't know yet what it looks like when I'm not running.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-ask.you-said-you-ll-be-here-more-now-do-you-mean-that-after-office-or-is-it-the-loss",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-tell-you-what-i-want-office-to-turn-into-by-the-weekend-and-i-ll-ask-what-y",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll tell you what I want {office} to turn into by the weekend, and I'll ask what you want too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.follow-ask.you-said-you-ll-be-here-more-now-do-you-mean-that-after-office-or-is-it-the-loss",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-the-list-of-who-you-missed-for-office-will-still-be-there-on-monday",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. The list of who you missed for {office} will still be there on Monday.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-stop-going-over-the-list-of-who-i-missed-for-office-at-least-until-tomorrow",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-by-the-weekend-then-and-i-ll-have-my-own-answer-about-office-too",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. By the weekend, then, and I'll have my own answer about {office} too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-tell-you-what-i-want-office-to-turn-into-by-the-weekend-and-i-ll-ask-what-y",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-is-waiting-at-home-when-the-count-comes-in-and-turns-the-television-off",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} is waiting at home when the count comes in, and turns the television off.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "family-loss",
+          "key": "loss",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-house-is-quiet-when-you-get-in-name-is-waiting-at-the-table",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "The house is quiet when you get in. {name} is waiting at the table.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "family-loss",
+          "key": "loss",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.everyone-who-worked-the-race-knows-the-count-by-now-name-is-the-one-who-waits-up",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "Everyone who worked the race knows the count by now. {name} is the one who waits up for you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "family-loss",
+          "key": "loss",
+          "requiresFacts": ["stake-worked", "name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-waited-up-and-nobody-has-said-the-number-out-loud-yet",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} waited up, and nobody has said the number out loud yet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "family-loss",
+          "key": "loss",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-worry.i-keep-thinking-about-the-next-few-weeks-everyone-you-meet-will-ask-about-office",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I keep thinking about the next few weeks. Everyone you meet will ask about {office}, and you'll have to say something every time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "thank",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "tell",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "promise",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "worry",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-comfort.i-know-i-ll-have-one-answer-ready-about-office-and-i-ll-say-it-the-same-way-each",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I know. I'll have one answer ready about {office}, and I'll say it the same way each time, so it stops costing me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.i-keep-thinking-about-the-next-few-weeks-everyone-you-meet-will-ask-about-office",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-s-a-good-plan-one-answer-said-plainly-and-people-stop-asking-about-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That's a good plan. One answer, said plainly, and people stop asking about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-comfort.i-know-i-ll-have-one-answer-ready-about-office-and-i-ll-say-it-the-same-way-each",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-ll-tell-you-when-it-gets-to-be-too-much-and-i-won-t-pretend-i-m-fine-about-off",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I'll tell you when it gets to be too much, and I won't pretend I'm fine about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.i-keep-thinking-about-the-next-few-weeks-everyone-you-meet-will-ask-about-office",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-i-ll-hold-you-to-it-on-office-and-i-won-t-ask-twice",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. I'll hold you to it on {office}, and I won't ask twice.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-promise.i-ll-tell-you-when-it-gets-to-be-too-much-and-i-won-t-pretend-i-m-fine-about-off",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.that-s-the-part-i-dread-everyone-wants-to-know-how-it-went-and-margin-is-hard-to",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "That's the part I dread. Everyone wants to know how it went, and {margin} is hard to say lightly.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.i-keep-thinking-about-the-next-few-weeks-everyone-you-meet-will-ask-about-office",
+          "beat": "worry",
+          "requiresFacts": ["margin"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.then-you-don-t-have-to-say-it-lightly-say-it-plainly-and-let-margin-be-what-it-w",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then you don't have to say it lightly. Say it plainly, and let {margin} be what it was.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-tell.that-s-the-part-i-dread-everyone-wants-to-know-how-it-went-and-margin-is-hard-to",
+          "beat": "worry",
+          "requiresFacts": ["margin"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-d-rather-they-asked-saying-it-out-loud-about-office-is-how-i-stop-going-over-i",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I'd rather they asked. Saying it out loud about {office} is how I stop going over it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.continue-worry.i-keep-thinking-about-the-next-few-weeks-everyone-you-meet-will-ask-about-office",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-deflect.then-i-ll-let-them-ask-about-office-and-i-ll-stand-next-to-you-when-they-do",
+      "move": "follow-deflect",
+      "kind": "spoken",
+      "text": "Then I'll let them ask about {office}, and I'll stand next to you when they do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "deflect",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-disagree.i-d-rather-they-asked-saying-it-out-loud-about-office-is-how-i-stop-going-over-i",
+          "beat": "worry",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "deflect",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-suggest.take-a-day-off-before-you-decide-anything-about-office-again-not-a-week-just-one",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Take a day off before you decide anything about {office} again. Not a week. Just one day where nobody asks.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "thank",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "tell",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "promise",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "beat": "worry>suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "beat": "condition>suggest",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "beat": "story>suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "suggest",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-take-the-day-i-won-t-read-anything-about-office-and-i-won-t-count-anything",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll take the day. I won't read anything about {office} and I won't count anything.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.take-a-day-off-before-you-decide-anything-about-office-again-not-a-week-just-one",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-i-ll-keep-the-phone-away-from-you-and-we-ll-do-something-that-has-nothing-t",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. I'll keep the phone away from you, and we'll do something that has nothing to do with {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-agree.i-ll-take-the-day-i-won-t-read-anything-about-office-and-i-won-t-count-anything",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-do-i-do-with-a-day-when-the-count-for-office-is-all-i-can-think-about",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What do I do with a day when the count for {office} is all I can think about?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.take-a-day-off-before-you-decide-anything-about-office-again-not-a-week-just-one",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.cook-something-with-me-walk-somewhere-you-ve-never-had-a-sign-on-the-lawn-it-doe",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Cook something with me. Walk somewhere you've never had a sign on the lawn. It doesn't have to mean anything about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.what-do-i-do-with-a-day-when-the-count-for-office-is-all-i-can-think-about",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-take-the-day-yet-if-i-stop-the-count-for-office-catches-up-with-me",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't take the day yet. If I stop, the count for {office} catches up with me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.continue-suggest.take-a-day-off-before-you-decide-anything-about-office-again-not-a-week-just-one",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-take-the-half-day-and-i-ll-stop-asking-it-will-still-be-waiting-on-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then take the half day, and I'll stop asking. It will still be waiting on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-decline.i-can-t-take-the-day-yet-if-i-stop-the-count-for-office-catches-up-with-me",
+          "beat": "suggest",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-story.i-read-about-a-man-who-lost-his-first-race-by-a-few-votes-and-won-the-next-one-h",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "I read about a man who lost his first race by a few votes and won the next one. He said the loss was the best campaign he ever ran, because by then he knew {office} from the other side.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "thank",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "tell",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "promise",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "story",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.did-he-say-what-he-did-the-week-after-office-i-d-like-to-know-what-a-week-like-t",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Did he say what he did the week after {office}? I'd like to know what a week like that looks like.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.continue-story.i-read-about-a-man-who-lost-his-first-race-by-a-few-votes-and-won-the-next-one-h",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.a-man-who-lost-a-race-told-me-he-did-nothing-for-three-days-and-then-he-wrote-do",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A man who lost a race told me he did nothing for three days, and then he wrote down every conversation he'd had about {office}, and kept the list.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.did-he-say-what-he-did-the-week-after-office-i-d-like-to-know-what-a-week-like-t",
+          "beat": "story",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-m-not-there-yet-margin-still-feels-like-the-only-fact-about-me",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm not there yet. {margin} still feels like the only fact about me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.continue-story.i-read-about-a-man-who-lost-his-first-race-by-a-few-votes-and-won-the-next-one-h",
+          "beat": "story",
+          "requiresFacts": ["margin"]
+        }
+      ],
+      "bearing": "hurt",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-comfort.it-won-t-always-feel-like-that-margin-is-one-number-and-you-re-a-lot-more-than-i",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "It won't always feel like that. {margin} is one number, and you're a lot more than it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-tell.i-m-not-there-yet-margin-still-feels-like-the-only-fact-about-me",
+          "beat": "story",
+          "requiresFacts": ["margin"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "comfort",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.continue-condition.i-ll-back-whatever-you-decide-about-office-but-i-want-to-hear-it-from-you-before",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "I'll back whatever you decide about {office}, but I want to hear it from you before it's anywhere else.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "thank",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "tell",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "promise",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "condition",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.you-will-whatever-i-decide-about-office-you-hear-it-first",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You will. Whatever I decide about {office}, you hear it first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.i-ll-back-whatever-you-decide-about-office-but-i-want-to-hear-it-from-you-before",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "solemn",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-that-s-all-i-m-asking-and-it-s-enough-for-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. That's all I'm asking, and it's enough for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-agree.you-will-whatever-i-decide-about-office-you-hear-it-first",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-ll-tell-you-first-about-office-if-you-give-me-until-the-weekend-and-nobody-ask",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I'll tell you first about {office} if you give me until the weekend, and nobody asks me before then.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.i-ll-back-whatever-you-decide-about-office-but-i-want-to-hear-it-from-you-before",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "bargain",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.the-weekend-is-fine-i-ll-keep-office-quiet-until-then",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "The weekend is fine. I'll keep {office} quiet until then.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-bargain.i-ll-tell-you-first-about-office-if-you-give-me-until-the-weekend-and-nobody-ask",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-if-i-don-t-know-yet-or-i-change-my-mind-about-office-twice-in-a-week",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What if I don't know yet, or I change my mind about {office} twice in a week?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.i-ll-back-whatever-you-decide-about-office-but-i-want-to-hear-it-from-you-before",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "nervous",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.then-tell-me-twice-i-d-rather-hear-you-change-your-mind-about-office-than-hear-i",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Then tell me twice. I'd rather hear you change your mind about {office} than hear it from someone else.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-ask.what-if-i-don-t-know-yet-or-i-change-my-mind-about-office-twice-in-a-week",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-promise-that-some-of-office-i-won-t-know-myself-until-i-ve-said-it-to-so",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise that. Some of {office} I won't know myself until I've said it to someone else.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.continue-condition.i-ll-back-whatever-you-decide-about-office-but-i-want-to-hear-it-from-you-before",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "braced",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-tell-me-when-you-can-i-ll-wait-and-i-won-t-push-on-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then tell me when you can. I'll wait, and I won't push on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-loss",
+          "key": "loss",
+          "after": "scene-talk.reply-decline.i-can-t-promise-that-some-of-office-i-won-t-know-myself-until-i-ve-said-it-to-so",
+          "beat": "condition",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "tender",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "loss"
+      },
+      "elements": [
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again",
+        "concession-thanks-family-then-staff-then-donors"
+      ]
+    },
+    {
       "key": "scene-talk.narrate-narrate.the-last-precinct-is-up-on-the-screen-name-puts-a-hand-on-your-shoulder-and-wait",
       "move": "narrate-narrate",
       "kind": "spoken",
