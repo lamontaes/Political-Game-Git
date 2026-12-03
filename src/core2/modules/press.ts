@@ -162,7 +162,6 @@ import {
   slantOf,
   usualSpace,
   type DeskContext,
-  type DeskOutlet,
   type PrintedStory,
 } from "../press-desk";
 // The press desk's own story record, read by the director through this entry.
