@@ -57,6 +57,7 @@ import {
 import { addDays, daysBetweenText, makeIsoDate } from "../core2/kernel/dates";
 import { dayAhead, inNextMonth } from "../english/day-words";
 import { P, parameter } from "../core2/parameters";
+import { ENCOUNTERS, meetAtMeeting } from "../core2/modules/people";
 import { dayParts, sceneMinute } from "./day-part";
 import {
   corePlaceByJurisdictionId,
@@ -3821,6 +3822,22 @@ export function replyInScene(
     },
   });
   entry.replies = [...(entry.replies ?? []), id];
+  // Talking with someone in a scene is meeting them (CTO, Dec 3, on SL14:
+  // "the same door as meetAtMeeting, so it's one rule"): the player and the
+  // other side of the scene know each other by name, and the first tie holds
+  // the scene's time together, an exchange's minutes for each reply said. A
+  // party's chair met at the welcome is then someone the player knows.
+  const otherId = scene.askerId === personId ? scene.askedId : scene.askerId;
+  if (otherId !== personId)
+    meetAtMeeting(
+      coreAPI(core),
+      personId,
+      [otherId],
+      core.people.get(personId)!.placeId,
+      `${id}:met`,
+      ENCOUNTERS.causes.metInTalk,
+      (conversationRules.minutesPerExchange * path.length) / P.minutesPerHour,
+    );
   // A yes to come to a meeting with a friend: the player is marked to attend
   // it (the calendar's own mark) and the friend is written onto it, so the
   // meeting's record says who came (promises.ts settles the promise on it).
