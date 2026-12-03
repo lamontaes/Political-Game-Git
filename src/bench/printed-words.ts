@@ -7,31 +7,28 @@
  * it came from. A record whose facts can't be said is left unworded here.
  */
 import { governmentProperName } from "../core2/government-proper-name";
-import { rememberedOf } from "../director/address-render";
+import { rememberedOf, saidOf } from "../director/address-render";
 import billNames from "../../data/english/bill-names.json" with { type: "json" };
 import businessBooks from "../core2/data/business-books.json" with { type: "json" };
 import type { EntityId } from "../core2/kernel/brands";
 import { addDays, makeIsoDate, spokenDate } from "../core2/kernel/dates";
-import { partyName } from "../core2/appointments";
+import { partyName } from "../core2/party-sides";
 import board from "../core2/data/macro/board.json" with { type: "json" };
 import { BUDGETS_MODULE_ID, type BudgetRow } from "../core2/modules/budgets";
 import {
   atLargeGroup,
   ELECTIONS_MODULE_ID,
   type ContestRow,
+  partyOf,
 } from "../core2/modules/elections";
 import { HOUSING_MODULE_ID } from "../core2/modules/housing";
 import { BUSINESS_MODULE_ID } from "../core2/modules/business";
-import {
-  LAWS_MODULE_ID,
-  lawChain,
-  lawInForce,
-  stateLawInForce,
-} from "../core2/modules/laws";
+import { lawChain, lawInForce, stateLawInForce } from "../core2/modules/laws";
 import {
   LEGISLATURE_MODULE_ID,
   type BillRow,
   bodyOf,
+  chambersOf,
 } from "../core2/modules/legislature";
 import { MACRO_MODULE_ID } from "../core2/modules/macro";
 import {
@@ -48,10 +45,14 @@ import {
   PRESS_MODULE_ID,
   printedStoryOf,
   type InterviewRow,
+  interviewOf,
 } from "../core2/modules/press";
 import { placeNameSaid, coreStateName } from "../core2/place-lookup";
 import { familyFactsOf, SPEECH_MODULE_ID } from "../core2/modules/people";
-import { preStartHistory } from "../core2/past";
+import { historyOf } from "../core2/past";
+
+/** The fact a person is made with that names where they were born (the people engine's own kind). */
+const BIRTHPLACE = "birthplace";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId, PersonState } from "../core2/types";
 import {
@@ -64,7 +65,8 @@ import { joinList } from "../english/bill-names";
 import { JOURNAL_WORDS, seatSaid } from "../english/journal-words";
 import { raceMemberTitle } from "../director/cause-facts";
 import { storyTopicName } from "../english/policy-names";
-import { questionAbout } from "../english/question-names";
+import { questionAbout, questionPlainWords } from "../english/question-names";
+import { reachScopeOf } from "../core2/law-reach/applied";
 import {
   causeGroupForm,
   causeGroupName,
@@ -77,6 +79,7 @@ import { measureSaid, policyNames } from "./words";
 import { placeLabel } from "../director/journal";
 import { isOutsideMarket, stateInSentence } from "../director/words";
 import { beatenRunnerUp, VOTING_MODULE_ID } from "../core2/modules/voting";
+import { lawRowById } from "../core2/modules/laws-reads";
 
 /**
  * The ids of the modules whose tables a story is told from, named here by
@@ -365,6 +368,21 @@ class Reader {
           identity: { givenName: string; familyName: string };
         }
       | undefined;
+  }
+  /** A bill's recorded floor votes in one chamber: who voted which way. */
+  billVotes(
+    billId: string | undefined,
+    chamber: string | undefined,
+  ): readonly { memberId: string; vote: string }[] {
+    if (!billId) return [];
+    return (
+      (this.table(LEGISLATURE_MODULE_ID, "votes")?.query("byBill", [billId]) ??
+        []) as unknown as {
+        memberId: string;
+        vote: string;
+        chamber?: string;
+      }[]
+    ).filter((row) => !chamber || !row.chamber || row.chamber === chamber);
   }
   /** A full person's or a named official's name; null for anyone else. */
   name(id: string | undefined): string | null {
@@ -823,15 +841,16 @@ const lawTookEffect: Builder = (read, f) => {
     const to = typeof now === "number" ? amount(f.unit, now) : null;
     const from = typeof was === "number" ? amount(f.unit, was) : null;
     if (!to || !from) return rule(read, f, base);
+    // A law that changed nothing is not a story (the owner, Nov 24, P45).
+    if (from === to) return null;
     return story(
       "law-amount",
       {
         ...base,
         measure: read.fact(measureName(series), f.lawId ?? ""),
         to: read.fact(to, f.lawId ?? ""),
-        ...(from !== to
-          ? { from: read.fact(from, f.lawId ?? ""), changed: read.yes() }
-          : { same: read.yes() }),
+        from: read.fact(from, f.lawId ?? ""),
+        changed: read.yes(),
         ...(Number(now) < Number(was) ? { down: read.yes() } : {}),
         ...(Number(now) > Number(was) ? { up: read.yes() } : {}),
       },
@@ -862,10 +881,7 @@ export function archivedLawFacts(
   story: PrintedStory,
 ): PrintedFacts | null {
   const lawId = String(story.facts.lawId ?? "");
-  const row = coreAPI(core)
-    .moduleState(LAWS_MODULE_ID)
-    .table("laws")
-    .get(lawId) as unknown as
+  const row = lawRowById(coreAPI(core), lawId) as unknown as
     | {
         series: string;
         level: string;
@@ -900,10 +916,7 @@ export function archivedLawPassedFacts(
   printed: PrintedStory,
 ): PrintedFacts | null {
   const lawId = String(printed.facts.lawId ?? "");
-  const row = coreAPI(core)
-    .moduleState(LAWS_MODULE_ID)
-    .table("laws")
-    .get(lawId) as unknown as
+  const row = lawRowById(coreAPI(core), lawId) as unknown as
     | {
         series: string;
         level: string;
@@ -947,6 +960,8 @@ export function archivedLawPassedFacts(
     // The amount is told only when the law's own row is what holds from its
     // start; a rate another level sets on top of it is that level's story.
     if (!to || after !== row.value) return null;
+    // A law that changed nothing is not a story (the owner, Nov 24, P45).
+    if (from && from === to) return null;
     return story(
       "law-amount-passed",
       {
@@ -956,7 +971,6 @@ export function archivedLawPassedFacts(
         ...(from && from !== to
           ? { from: read.fact(from, lawId), changed: read.yes() }
           : {}),
-        ...(from && from === to ? { same: read.yes() } : {}),
         ...(from && after! < before! ? { down: read.yes() } : {}),
         ...(from && after! > before! ? { up: read.yes() } : {}),
       },
@@ -978,19 +992,110 @@ export function archivedLawPassedFacts(
   );
 }
 
+/**
+ * What a vote story's body tells after its lede (W5 and the CTO, Nov 24: a
+ * body that follows from the lede, not three fragments), each from the
+ * record, named as W5's pieces read them: who brought the bill (`sponsor`);
+ * for a bill that carried, the one member who voted against it by name
+ * (`voted-against`, `against-alone`), or `against-bloc` with the party's
+ * label (`against-party`) where every member against shares one party; the
+ * plain reasons people give for and against the bill's question
+ * (`reason-for`, `reason-against`, question-names.json); when a bill that
+ * carried takes effect (`takes-effect`, the earliest provision's date); and
+ * whether the next chamber still takes it up (`next-step`, with that
+ * chamber's name in `next-body`); and whom the law applies to by its data
+ * (`reaches-<group>`).
+ */
+function voteBody(
+  read: Reader,
+  f: Record<string, string>,
+  carried: boolean,
+): Facts {
+  const bill = read.bill(f.billId);
+  if (!bill) return {};
+  const out: Facts = {};
+  const sponsor = read.name(bill.sponsorId);
+  if (sponsor) out.sponsor = read.fact(sponsor, bill.sponsorId);
+  if (carried) {
+    const against = read
+      .billVotes(bill.id, f.chamber)
+      .filter((row) => row.vote === "no");
+    const lone = against.length === 1 ? read.name(against[0]!.memberId) : null;
+    const parties = new Set(
+      against.map((row) => partyOf(read.api, row.memberId as PersonId)),
+    );
+    const party = parties.size === 1 ? [...parties][0] : null;
+    if (lone) {
+      out["voted-against"] = read.fact(lone, against[0]!.memberId);
+      out["against-alone"] = read.yes();
+    } else if (against.length > 1 && party) {
+      out["against-bloc"] = read.yes();
+      out["against-party"] = read.fact(
+        party,
+        ...against.map((row) => row.memberId),
+      );
+    }
+  }
+  const question = bill.provisions.find((row) => row.question)?.question;
+  if (question)
+    for (const [key, text] of Object.entries(questionPlainWords(question)))
+      if (key.startsWith("reason-")) out[key] = read.fact(text, bill.id);
+  // Whom the law applies to by its data (law-reach/scope.ts), as one fact per
+  // group of people it selects (`reaches-tenants`, `reaches-workers`), for
+  // the banks to word.
+  for (const provision of bill.provisions) {
+    const scope = reachScopeOf(
+      provision.policyId ??
+        provision.question ??
+        provision.series ??
+        (provision.line ? `budget:${provision.line}` : null),
+    );
+    const people = Array.isArray(scope?.people)
+      ? (scope.people as { id?: string; target?: string }[])
+      : [];
+    for (const group of people)
+      if (group.target === "people" && group.id)
+        out[`reaches-${group.id}`] = read.fact("yes", bill.id);
+  }
+  const starts = bill.provisions
+    .map((row) => row.effectiveDate)
+    .filter((date): date is string => !!date)
+    .sort()[0];
+  if (carried && starts)
+    out["takes-effect"] = read.fact(spokenDate(starts), bill.id);
+  const chambers = chambersOf(read.api, bill);
+  const next = chambers[chambers.indexOf(f.chamber ?? "") + 1];
+  const nextBody = carried && f.chamber && next ? read.body(next) : null;
+  if (nextBody) {
+    out["next-step"] = read.yes();
+    out["next-body"] = read.fact(nextBody, next!);
+  }
+  return out;
+}
+
 /** A floor vote on a bill: the count and whether it carried. */
 const rollCall: Builder = (read, f) => {
   const yes = num(f.yes);
   const no = num(f.no);
   if (yes === undefined || no === undefined) return null;
   const body = read.body(f.chamber);
+  // How the count went, for a story that says it in words: by one vote, or
+  // with one lone vote on the losing side (the Story lead, Nov 24: a vote
+  // story is a lede and a body, not three one-line facts).
+  const margin = Math.abs(yes - no);
+  const losing = Math.min(yes, no);
   return story(
     "roll-call",
     {
       ...read.billFacts(f.billId, f.number),
+      ...voteBody(read, f, yes > no),
       count: read.fact(`${yes} to ${no}`),
+      date: read.date(),
       ...(body ? { body: read.fact(body, f.chamber ?? "") } : {}),
       [yes > no ? "passed" : "failed"]: read.yes(),
+      ...(margin === 1 ? { "by-one": read.yes() } : {}),
+      ...(margin > 1 && losing === 1 ? { "lone-vote": read.yes() } : {}),
+      ...(margin > 1 && losing === 0 ? { "no-dissent": read.yes() } : {}),
     },
     ["designation"],
   );
@@ -1702,7 +1807,7 @@ const interview: Builder = (read, f) => {
   const topic = read.story.topic ?? "";
   const interviewId = key?.slice("interview:".length, -":candidate".length);
   const row = (interviewId && read.core.modules.has(PRESS_MODULE_ID)
-    ? read.api.moduleState(PRESS_MODULE_ID).table("interviews").get(interviewId)
+    ? interviewOf(read.api, interviewId)
     : undefined) as unknown as InterviewRow | undefined;
   const asked = (question: string) => questionAbout(question);
   // The headline's question is said in the lede with its side; the rest
@@ -1756,7 +1861,7 @@ const interview: Builder = (read, f) => {
 const claimCheck: Builder = (read) => {
   const interviewId = read.sourceId.replace(/^claim:/, "").replace(/:\d+$/, "");
   const row = (read.core.modules.has(PRESS_MODULE_ID)
-    ? read.api.moduleState(PRESS_MODULE_ID).table("interviews").get(interviewId)
+    ? interviewOf(read.api, interviewId)
     : undefined) as unknown as { candidateId?: string } | undefined;
   return story(
     "claim-check",
@@ -1969,35 +2074,27 @@ const electionNotice: Builder = (read, f) => {
   );
 };
 
-/** A race's result: the winner and, when one is named, who they beat. */
-const electionResult: Builder = (read, f) => {
+/** The race's count by person, from the result row's totals (empty where it holds none). */
+function totalsOf(f: Record<string, string>): Record<string, number> {
   let totals: Record<string, number> = {};
   try {
     totals = JSON.parse(f.totals ?? "{}") as Record<string, number>;
   } catch {
     totals = {};
   }
-  // Nobody filed: the count names no winner and no votes.
-  if (!f.winnerId && !Object.keys(totals).length)
-    return story(
-      "unfilled",
-      f.office
-        ? {
-            office: read.fact(
-              read.contestOffice(f.contestId, f.office)!,
-              f.contestId ?? "",
-            ),
-          }
-        : {},
-      ["office"],
-      f.contestId,
-    );
-  const contest = read.row<ContestRow>(
-    ELECTIONS_MODULE_ID,
-    "contests",
-    f.contestId,
-  );
-  const cite = f.contestId ?? "";
+  return totals;
+}
+
+/**
+ * The race's field: who ranked where in its count, how many seats it fills, who won them and whether it
+ * had no opposition, and the one the winner beat (read from this race's own count).
+ */
+function fieldOf(
+  read: Reader,
+  f: Record<string, string>,
+  contest: ContestRow | undefined,
+  totals: Record<string, number>,
+) {
   const ranked = Object.entries(totals).sort(
     (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
   );
@@ -2020,10 +2117,17 @@ const electionResult: Builder = (read, f) => {
           return won ? [won] : [];
         })
       : [];
-  const winners =
+  const seated =
     seats > 1
       ? ranked.map(([id]) => id).filter((id) => seatWinners.includes(id))
       : [f.winnerId ?? ""];
+  // A story told as one winner's own (the player's result, src/bench/
+  // archive-words.ts) names that winner first, so "A, B, C and two others"
+  // never leaves them among the others.
+  const winners =
+    f.subjectId && seated.includes(f.subjectId)
+      ? [f.subjectId, ...seated.filter((id) => id !== f.subjectId)]
+      : seated;
   // No more names on the ballot than seats is a race without opposition,
   // for one seat or several (rules 32 and the Words lead's read, Nov 14).
   const unopposed = ranked.length <= seats;
@@ -2039,6 +2143,16 @@ const electionResult: Builder = (read, f) => {
       : beatenRunnerUp(f, f.winnerId ?? "");
   const rival = beaten && read.name(beaten.id) ? beaten.id : undefined;
   const cast = ranked.reduce((sum, [, votes]) => sum + votes, 0);
+  return { ranked, seats, winners, unopposed, rival, cast };
+}
+
+/** How each person in the story is named: by last name, and the headline's shorter or fuller form. */
+function namesOf(
+  read: Reader,
+  contest: ContestRow | undefined,
+  winners: readonly string[],
+  rival: string | undefined,
+) {
   // Each person in the story is named in full once, then by last name; two
   // who share a last name keep their full names (rule 31). A headline also
   // keeps full names where two of the day's winners share a last name.
@@ -2061,6 +2175,16 @@ const electionResult: Builder = (read, f) => {
       ? read.name(id)!
       : last(id);
   };
+  return { last, short };
+}
+
+/** Where and when the race was: its office as a person says it, the day of the count, who voted and the town. */
+function whereOf(
+  read: Reader,
+  f: Record<string, string>,
+  contest: ContestRow | undefined,
+  cite: string,
+) {
   const officeId = contest?.officeId;
   const district = seatFacts(read, contest?.seatId).district?.text;
   // The office as a person says it (rule 34): lower case, its district
@@ -2093,6 +2217,23 @@ const electionResult: Builder = (read, f) => {
     !district && (contest?.level === "city" || contest?.level === "township")
       ? read.place()
       : null;
+  return { officeId, said, day, voters, town };
+}
+
+/** How the winner stood: the others seated, how far behind the last winner the rival was, the body and the winner's share. */
+function marginOf(
+  read: Reader,
+  f: Record<string, string>,
+  race: {
+    totals: Record<string, number>;
+    winners: readonly string[];
+    rival: string | undefined;
+    cast: number;
+    ranked: readonly (readonly [string, number])[];
+  },
+  officeId: string | undefined,
+) {
+  const { totals, winners, rival, cast } = race;
   const shown = winners.filter((id) => read.name(id));
   const lastWinner = winners.at(-1);
   const behind =
@@ -2103,6 +2244,47 @@ const electionResult: Builder = (read, f) => {
   const winnerVotes = f.winnerId ? totals[f.winnerId] : undefined;
   const share =
     cast > 0 && winnerVotes !== undefined ? (winnerVotes / cast) * 100 : null;
+  return { shown, behind, body, winnerVotes, share };
+}
+
+/** A race's result: the winner and, when one is named, who they beat. */
+const electionResult: Builder = (read, f) => {
+  const totals = totalsOf(f);
+  // Nobody filed: the count names no winner and no votes.
+  if (!f.winnerId && !Object.keys(totals).length)
+    return story(
+      "unfilled",
+      f.office
+        ? {
+            office: read.fact(
+              read.contestOffice(f.contestId, f.office)!,
+              f.contestId ?? "",
+            ),
+          }
+        : {},
+      ["office"],
+      f.contestId,
+    );
+  const contest = read.row<ContestRow>(
+    ELECTIONS_MODULE_ID,
+    "contests",
+    f.contestId,
+  );
+  const cite = f.contestId ?? "";
+  const { ranked, seats, winners, unopposed, rival, cast } = fieldOf(
+    read,
+    f,
+    contest,
+    totals,
+  );
+  const { last, short } = namesOf(read, contest, winners, rival);
+  const { officeId, said, day, voters, town } = whereOf(read, f, contest, cite);
+  const { shown, behind, body, winnerVotes, share } = marginOf(
+    read,
+    f,
+    { totals, winners, rival, cast, ranked },
+    officeId,
+  );
   return story(
     "election",
     {
@@ -2366,12 +2548,39 @@ const tookOffice: Builder = (read, f) => {
     ])
     .filter((term) => term.endDate && term.endDate <= read.happened)
     .sort((a, b) => (b.endDate ?? "").localeCompare(a.endDate ?? ""))[0];
+  // With no term ended in play, the seat's last holder before day one, from
+  // the seat's history (each seat reached before the start; the offices
+  // table holds those terms only once someone opens them).
+  const reached = ended
+    ? undefined
+    : historyOf(
+        read.core,
+        { nation: true },
+        { kinds: ["office.seat-reached"], through: read.happened },
+      )
+        .filter((event) => event.facts?.seatId === f.seatId)
+        .at(-1);
+  const holder = reached?.personIds[0]
+    ? read.core.people.get(reached.personIds[0])
+    : undefined;
+  const earlier = ended
+    ? {
+        personId: ended.personId,
+        name: `${ended.identity.givenName} ${ended.identity.familyName}`,
+        recordId: ended.id,
+      }
+    : holder && reached
+      ? {
+          personId: holder.id,
+          name: `${holder.givenName} ${holder.familyName}`,
+          recordId: reached.id,
+        }
+      : undefined;
   const before =
-    ended &&
-    ended.personId !== f.winnerId &&
-    `${ended.identity.givenName} ${ended.identity.familyName}` !==
-      named.name?.text
-      ? `${ended.identity.givenName} ${ended.identity.familyName}`
+    earlier &&
+    earlier.personId !== f.winnerId &&
+    earlier.name !== named.name?.text
+      ? earlier.name
       : null;
   const vacancy = read.row<VacancyRow>(
     OFFICES_MODULE_ID,
@@ -2383,7 +2592,7 @@ const tookOffice: Builder = (read, f) => {
     "took-office",
     {
       ...named,
-      ...(before ? { before: read.fact(before, ended!.id) } : {}),
+      ...(before ? { before: read.fact(before, earlier!.recordId) } : {}),
       ...(by ? { by: read.fact(by, f.vacancyId ?? "") } : {}),
       ...(vacancy?.cause === "death"
         ? { died: read.fact("yes", vacancy.id) }
@@ -2497,9 +2706,11 @@ const exposed: Builder = (read, f) => {
   const when = read.happened || read.story.date;
   const exposures =
     conflict && firm && id && mine
-      ? [...(read.core.logByKind.get("press.exposed") ?? [])]
-          .map((logId) => read.core.durableLog.get(logId as EntityId))
-          .filter((row) => row?.personIds[0] === id)
+      ? historyOf(
+          read.core,
+          { person: id as PersonId },
+          { kinds: ["press.exposed"] },
+        ).filter((row) => row.personIds[0] === id)
       : [];
   // This story's own finding: two found the same day are told in award
   // order, so the first is not called the second (Wall, South Dakota, seed
@@ -2954,6 +3165,10 @@ const budgetRequest: Builder = (read, f) => {
 
 /** The President's address to Congress: the stand it takes most firmly. */
 const jointAddress: Builder = (read, f) => {
+  // The calendar's address is the federal engine's one record; the story
+  // director's telling is written on it, and a record that carries what was
+  // said is told as the address (Reader R1b).
+  if (f["address:president"]) return address(read, f);
   const id = read.first();
   const [question, position] =
     Object.entries(f)
@@ -3404,12 +3619,20 @@ const death: Builder = (read) => {
     person && read.happened
       ? yearsBetween(person.birthDate, read.happened)
       : undefined;
-  const born = person
-    ? preStartHistory(read.core, {
-        kind: "person.birth",
-        personId: person.id,
-      })[0]
-    : undefined;
+  // Where they were born, from their history: the birth the run recorded,
+  // else the birthplace their record was made with (a life that began before
+  // the run's window has no birth record of its own, and the obituary of
+  // anyone born before it said nothing of where they came from).
+  const birth = person
+    ? historyOf(
+        read.core,
+        { person: person.id },
+        { kinds: ["person.birth", BIRTHPLACE] },
+      )
+    : [];
+  const born =
+    birth.find((event) => event.record === "person.birth") ??
+    birth.find((event) => event.record === BIRTHPLACE && event.placeId);
   const bornIn = placeLabel(born?.placeId);
   // Their latest work: the commitment that started last, and its employer.
   const work = person
@@ -3941,10 +4164,50 @@ const schoolTests: Builder = (read) => {
 /** The president's address. */
 const address: Builder = (read, f) => {
   const id = f["address:president"];
+  // What the address stood on and the line a reader can quote, from the
+  // address's own record of what was said (the Story lead, Nov 24: a news
+  // story has a lede and a body).
+  const said = saidOf(f);
+  // The sentence that takes the stand, where one does; else the first on the subject.
+  const stood =
+    said.find(
+      (row) =>
+        row.values.about &&
+        (row.values["stance-for"] || row.values["stance-against"]),
+    ) ?? said.find((row) => row.values.about);
+  const quote = rememberedOf(f);
+  const named = read.who(id, "name", false);
+  const surname = named.name?.text.split(" ").at(-1);
+  // The President's party, and whom the stance's policy applies to by its
+  // data (law-reach/scope.ts), so a lede can lead with either (W5, Nov 24).
+  const party = id ? partyOf(read.api, id as PersonId) : null;
+  const question = stood?.sources
+    ?.find((ref) => ref.startsWith("question:"))
+    ?.slice("question:".length);
+  const scope = reachScopeOf(question ?? null);
+  const reaches = Array.isArray(scope?.people)
+    ? (scope.people as { id?: string; target?: string }[])
+    : [];
   return story(
     "address",
     {
-      ...read.who(id, "name", false),
+      ...named,
+      ...(surname && id ? { surname: read.fact(surname, id) } : {}),
+      ...(stood?.values.about
+        ? { about: read.fact(stood.values.about, id ?? "") }
+        : {}),
+      ...(stood?.values["stance-against"]
+        ? { "president-against": read.yes() }
+        : stood?.values["stance-for"]
+          ? { "president-for": read.yes() }
+          : {}),
+      ...(quote ? { quote: read.fact(quote, id ?? "") } : {}),
+      ...(party && id ? { "president-party": read.fact(party, id) } : {}),
+      ...Object.fromEntries(
+        reaches
+          .filter((group) => group.target === "people" && group.id)
+          .map((group) => [`reaches-${group.id}`, read.yes()]),
+      ),
       // An inaugural is told as the taking of office, citing the offices
       // engine's inauguration record the address was given at.
       ...(f["address:kind"] === "inaugural"

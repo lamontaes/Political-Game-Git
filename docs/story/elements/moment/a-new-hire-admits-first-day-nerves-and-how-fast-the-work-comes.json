@@ -1,0 +1,31 @@
+{
+  "id": "a-new-hire-admits-first-day-nerves-and-how-fast-the-work-comes",
+  "kind": "moment",
+  "summary": "A new hire tells a coworker they are nervous about the new place and about keeping up with how busy it is.",
+  "realLife": "Career guidance says first-day nerves are normal, can last days to weeks, and that nobody expects a new hire to know everything on day one. Small errors early on are common and performance improves over time.",
+  "sources": [
+    "https://www.calm.com/blog/new-job-nerves",
+    "https://www.psychologytoday.com/us/blog/caring-leadership/202310/5-ways-to-reduce-new-employees-anxiety"
+  ],
+  "fits": ["work-community", "journal", "home"],
+  "slots": ["{employer}", "{position}", "{coworker}"],
+  "gates": ["The player or a person has started a job in the last few days."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: job start date and the coworker's first talk with the new hire.",
+  "turns": [
+    {
+      "turn": "steadied",
+      "what": "The coworker says the first weeks are for learning and the nerves ease.",
+      "pulledBy": "The coworker has been in the job longer and remembers it.",
+      "writesBack": "The new hire asks a question the next day."
+    },
+    {
+      "turn": "overwhelmed",
+      "what": "The pace outruns the new hire and mistakes show up.",
+      "pulledBy": "The workplace is short-staffed and busy.",
+      "writesBack": "A supervisor notes the new hire needs help."
+    }
+  ]
+}

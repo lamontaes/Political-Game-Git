@@ -1,0 +1,30 @@
+{
+  "id": "a-supporter-wishes-the-cause-well-but-stays-out",
+  "kind": "voice",
+  "summary": "A person says they are glad someone is doing the work but that the cause is not theirs.",
+  "realLife": "Gallup and the Kettering Foundation found that people who do not volunteer more often lack knowing how, feel unwelcome, or doubt participation makes a difference than lack free time.",
+  "sources": [
+    "https://news.gallup.com/poll/708566/free-time-not-predict-americans-community-involvement.aspx"
+  ],
+  "fits": ["campaign", "work-community"],
+  "slots": ["{cause}"],
+  "gates": ["Someone invites the person into a cause."],
+  "weights": ["Interest in the cause", "Belief it will matter"],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "A cause record, a stance on the cause and an invitation carry it.",
+  "turns": [
+    {
+      "turn": "stays-out",
+      "what": "The person wishes the group well and does not join.",
+      "pulledBy": "Doubt that it will change anything.",
+      "writesBack": "A declined-invite note."
+    },
+    {
+      "turn": "joins-later",
+      "what": "The person comes to a meeting once a friend asks.",
+      "pulledBy": "A personal ask.",
+      "writesBack": "A new member record."
+    }
+  ]
+}

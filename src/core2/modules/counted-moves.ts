@@ -19,6 +19,7 @@
  * state's counts.
  */
 import { taxIndexOf } from "../tax-index";
+import { householdStatusRow } from "../housing-reads";
 import { placeStateKey } from "../place-map";
 import { createStableId, stableHash } from "../kernel/ids";
 import moveRows from "../data/moves/parameters.json" with { type: "json" };
@@ -31,8 +32,8 @@ import {
   countryAbroadArrivals,
   countryFlowsIn,
   countryStateMonth,
-  countryStates,
 } from "./macro";
+import { latestMacroMonthId } from "../macro-reads";
 import { regionalLevel, regionalRegistered } from "./regional";
 import type { LawInForceAnswer } from "../laws-in-force";
 import { ageOn, type CountedHousehold } from "../counted-groups";
@@ -46,6 +47,7 @@ import { webFactorFor, type Subject } from "../outcome-web-reach";
 import {
   admitCountedHousehold,
   countedParameter,
+  bringUnplacedPay,
   departCountedHousehold,
   householdIncome,
   residentsRuntime,
@@ -55,6 +57,8 @@ import {
 import type { ResidentHouseholdRecord } from "../residents";
 import type { ModuleRow } from "../module-data";
 import { registerWorldMapPart } from "../snapshot";
+import { coreAPI } from "../state";
+import type { HistoryRow, HistorySource } from "../past";
 import type {
   CoreAPI,
   CoreModule,
@@ -66,8 +70,13 @@ import type {
   PlaceId,
   Source,
 } from "../types";
-
-export const COUNTED_MOVES_MODULE_ID = "core2-counted-moves-v1";
+import {
+  COUNTED_MOVES_MODULE_ID,
+  TABLE,
+  countedMoves,
+} from "../counted-moves-reads";
+export { COUNTED_MOVES_MODULE_ID, countedMoves } from "../counted-moves-reads";
+import { allCountryStates } from "../macro-reads";
 
 /** The living members of a counted household who keep their own records: people returned to the counts earlier. */
 function returnedMembersOf(
@@ -84,7 +93,6 @@ function returnedMembersOf(
   return out;
 }
 
-const TABLE = "moves";
 const PULLS_TABLE = "pulls";
 
 /** Where newcomers from outside the country are from, in an arrival's key. */
@@ -255,12 +263,9 @@ function stateIncomeTax(
 export function stateUnemployment(api: CoreAPI): Map<string, number> {
   const out = new Map<string, number>();
   if (!api.state.modules.has("macro")) return out;
-  const latest = (
-    api.moduleState("macro").table("state").get("macro:state") as
-      { latestMonth?: string } | undefined
-  )?.latestMonth;
+  const latest = latestMacroMonthId(api);
   if (!latest) return out;
-  for (const state of countryStates(api)) {
+  for (const state of allCountryStates(api)) {
     const row = countryStateMonth(api, state.fips, latest);
     if (row) out.set(state.usps, row.unemploymentPct);
   }
@@ -434,7 +439,6 @@ function holdsOf(
 }
 
 /** The housing engine's module id (kept here so the moves engine does not import housing). */
-const HOUSING_MODULE = "housing";
 /** How the housing engine's eviction case ids begin (`eviction:<lease>:<date>`). */
 const EVICTION_CASE_PREFIX = "eviction:";
 
@@ -448,9 +452,8 @@ const EVICTION_CASE_PREFIX = "eviction:";
  * rate of leaving for as long as it is without a home.
  */
 function pushesOf(api: CoreAPI, h: CountedHousehold): Record<string, number> {
-  if (h.tenure !== "none" || !api.state.modules.has(HOUSING_MODULE)) return {};
-  const status = api.moduleState(HOUSING_MODULE).table("statuses").get(h.id) as
-    { caseId?: string } | undefined;
+  if (h.tenure !== "none") return {};
+  const status = householdStatusRow(api, h.id);
   if (!status?.caseId?.startsWith(EVICTION_CASE_PREFIX)) return {};
   // stopgapId: SG-WORLD-counted-evicted-push-rate
   return { evicted: MOVES.movesEvictedPull!.value };
@@ -1562,6 +1565,8 @@ function arrivals(
       // Working-age newcomers share the place's unplaced workers at its rate.
       rates ??= unplacedRates(residents, date);
       h.unplacedWorkers = jobShare(residents, h, rates, date);
+      // The pay of those workers joins the place's pool, as the leavers' came off it.
+      bringUnplacedPay(core, record.household.id);
       rt.serial++;
       api
         .moduleState(COUNTED_MOVES_MODULE_ID)
@@ -2079,20 +2084,6 @@ export function countedPull(
     { moversPerMonth: number; byCause: Record<string, number> } | undefined;
 }
 
-/** The moves recorded so far, oldest first. */
-export function countedMoves(api: CoreAPI): readonly MoveRecord[] {
-  return (
-    api
-      .moduleState(COUNTED_MOVES_MODULE_ID)
-      .table(TABLE)
-      .rows() as unknown as MoveRecord[]
-  )
-    .slice()
-    .sort((a, b) =>
-      a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : 1,
-    );
-}
-
 /** The coarse people of a state or territory by age band (for proof and reach). */
 export function coarsePlace(
   core: CoreState,
@@ -2122,8 +2113,46 @@ export function takeCoarsePerson(
   return true;
 }
 
+/** A counted household's move, as the one history reader tells it: at the place it left, or the place it came to. */
+function moveHistory(row: MoveRecord): HistoryRow {
+  return {
+    id: row.id,
+    date: row.date as HistoryRow["date"],
+    life: "move",
+    what: row.direction,
+    record: `counted-move:${row.direction}`,
+    from: "played",
+    personIds: [],
+    withIds: [],
+    placeId: (row.direction === "in"
+      ? row.toPlace
+      : row.fromPlace) as HistoryRow["placeId"],
+    facts: {
+      householdId: row.householdId,
+      direction: row.direction,
+      fromPlace: row.fromPlace,
+      toPlace: row.toPlace,
+      people: String(row.people),
+    },
+  };
+}
+
+/**
+ * The counted households' moves in and out are a place's history, read by
+ * kind (`counted-move:in`, `counted-move:out`).
+ */
+const MOVES_HISTORY: HistorySource = {
+  id: COUNTED_MOVES_MODULE_ID,
+  rows(core, scope, ask) {
+    if (!("place" in scope || "state" in scope || "nation" in scope)) return [];
+    if (!ask.kinds?.some((kind) => kind.startsWith("counted-move:"))) return [];
+    return countedMoves(coreAPI(core)).map(moveHistory);
+  },
+};
+
 export const COUNTED_MOVES_MODULE: CoreModule = {
   id: COUNTED_MOVES_MODULE_ID,
+  history: MOVES_HISTORY,
   state: {
     schemaVersion: 1,
     tables: { [TABLE]: {}, [PULLS_TABLE]: {} },

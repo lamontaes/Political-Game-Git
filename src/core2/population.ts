@@ -75,7 +75,7 @@ import {
 import {
   placeGovernmentOrganizations,
   placeLocalGovernmentUnits,
-} from "./gov-rules/local-governments";
+} from "./modules/executive";
 import {
   groupQuartersProfileOf,
   outsideLaborForce,
@@ -115,7 +115,7 @@ import {
   type GenderIdentityKey,
 } from "./gov-rules/person-identity";
 import { birthCohortGivenName } from "./gov-rules/given-name-cohorts";
-import { inventedPersonBirthDate } from "./gov-rules/invented-person-age";
+import { inventedPersonBirthDate } from "./person-invented-age";
 import { SeededRng } from "./kernel/rng";
 import moverRates from "../../data/research/migration/mover-rates-acs-2024.json" with { type: "json" };
 import { buildOpeningKin, OPENING_KIN } from "./opening-kin";
@@ -170,6 +170,13 @@ export interface PopulationOptions {
    * kind of household, so the search draws every shape the place shows.
    */
   playerAge?: number;
+  /**
+   * The gender the creator chose, when a woman or a man: the resident of the
+   * chosen age is searched for among that sex, so the household beside them is
+   * the place's own for it (a town with nobody of that age and sex draws more
+   * households until one holds them, the way it does for the age).
+   */
+  playerGender?: string;
   /**
    * Households (by id) that get kin outside the home. Absent means
    * every household, as the opening has always built it; an empty list leaves
@@ -839,8 +846,13 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     ? mix.shares.filter(([, share]) => share > p("zero"))
     : householdMixForJurisdiction(null).shares;
   const playerAge = options.playerAge;
+  const playerSex =
+    options.playerGender === "female" || options.playerGender === "male"
+      ? options.playerGender
+      : undefined;
   const ofPlayerAge = (person: CharacterHistoryContextPersonInput) =>
-    ageOnDate(makeIsoDate(person.birthDate), cohortsOn) === playerAge;
+    ageOnDate(makeIsoDate(person.birthDate), cohortsOn) === playerAge &&
+    (!playerSex || person.identity?.gender === playerSex);
   if (playerAge !== undefined && inputs.length && !inputs.some(ofPlayerAge)) {
     const total = everyShape.reduce((sum, [, share]) => sum + share, p("zero"));
     // Searched no further than as many households again as the town has, and
@@ -1214,7 +1226,9 @@ export function buildPopulation(options: PopulationOptions): CoreInput {
     placeId: town,
     memberIds: plan.ids,
     source,
-    ...(plan.quarters ? { quarters: plan.quarters } : {}),
+    ...(plan.quarters
+      ? { quarters: plan.quarters }
+      : { shape: plan.skeleton.shape }),
   }));
   const familyLinks: FamilyLink[] = [];
   const familyPast = new Map<

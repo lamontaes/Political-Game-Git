@@ -86,6 +86,40 @@
       "spread": [3, 12],
       "note": "The most scenes of one situation type a person is staged in a season (91 days, a quarter of a year); past it, that type's causes go to the journal until the window moves on. Checked against the played year Neodesha, Kansas, seed words-0115 (docs/reports/scene-web.md), where the floor vote fired 121 times and 29 of 80 types fired: six a season leaves room for a legislator's weekly sittings to stage one scene in two and lets other types through (the plan of Oct 28, section 3). The player's own asks (a type that is playerAsks and caused only by an event of the player's act: bill-sign-on, vote-sought, serve-sought) are not counted or held: the record limits them (scheduling.ts pressedByPlayer; stages of a bill, Nov 14)."
     },
+    "standingPace": {
+      "office": 3,
+      "filed": 1.5,
+      "none": 1,
+      "tag": "TUNABLE",
+      "spread": [1, 4],
+      "note": "How many times its pace (paces, above) a life's year holds in scenes the director's board picks, by the person's standing (standing.ts holds words): serving in an office, filed in a contest ahead, neither. An officeholder's year holds more (the Story lead, Nov 17, on #9841: a stop from the player's own vote or law must not be starved to thin the stops from nothing they did). Checked against the played year of Elkhart, Texas (4823140), seed ba995bbcf319779c52e6d2a4d029838d, as a council member. A candidate whose cause is the person's own record (a story of their vote, a law they passed reaching someone) is weighed outside the room and does not spend it (Story lead, Nov 17), so the office value likely settles lower once the cards' weights are in; for PR 5 to calibrate. A flat multiplier until the cards' weights decide what fills the room (SG-DIRECTOR-board-room-by-standing; pool item director-cards-require-and-weigh)."
+    },
+    "ownActKinds": {
+      "note": "Record kinds that are the person's own act when they name them: a vote cast, a bill they wrote or carried, a filing, an act of office, an executive act, a speech they gave (Story lead, Nov 17, on #9841). A scene caused by one, or by a record that reads one (a story of the vote, by its source record), or by a law the person passed (sponsored or voted yes), is weighed outside the board's room (board.ts ownCause). Attending a sitting (public-meeting) is not one.",
+      "kinds": [
+        "legislative-vote",
+        "office.voted",
+        "office.introduced",
+        "candidate-filed",
+        "office-act",
+        "executive-action",
+        "mayor.address",
+        "governor.address",
+        "president.address",
+        "joint-address"
+      ]
+    },
+    "endedDays": {
+      "value": 91,
+      "tag": "TUNABLE",
+      "spread": [30, 365],
+      "note": "How long an ended: fact holds after the scene's reply (card-facts.ts): a no to a party's ask keeps that ask away for the season, a quarter of a year (docs/design/director-board.md, section 2: 'excludes party-recruit from that party for the season')."
+    },
+    "noesBeforeExcluded": {
+      "value": 2,
+      "tag": "SOURCED",
+      "note": "The board's default exclusion (card-facts.ts cardCut): after this many refusals of the same scene by the person to the same asker, a further ask is not staged. Words lead ruling, Nov 15, class H (pool item director-two-noes-no-third-ask: 'All right. I won't ask a third time.')."
+    },
     "openDays": {
       "at-cause": 7,
       "effective-date": 3,
@@ -169,7 +203,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["agree", "promise", "ask", "deflect", "leave"],
+          "moves": ["agree", "promise", "ask"],
           "wants": ["engage", "keep-same"],
           "bearing": "calm"
         }
@@ -695,7 +729,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["agree", "promise", "ask", "decline", "leave"],
+          "moves": ["agree", "promise", "ask", "decline"],
           "wants": ["engage"],
           "bearing": "glad"
         },
@@ -909,7 +943,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["agree", "promise", "ask", "decline", "leave"],
+          "moves": ["agree", "promise", "ask", "decline"],
           "wants": ["engage"],
           "bearing": "solemn"
         },
@@ -2596,7 +2630,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["tell", "promise", "deflect", "blame"],
+          "moves": ["tell", "promise", "blame"],
           "wants": ["help-others"],
           "bearing": "calm"
         }
@@ -2717,6 +2751,43 @@
           },
           "causeEngine": "opening-story",
           "causeRecord": "president.address",
+          "setting": ["home"],
+          "said": "speaker",
+          "bind": {
+            "speaker": "counterpart",
+            "audience": "household"
+          }
+        },
+        {
+          "match": {
+            "label": "cause:event:joint-address",
+            "causeFacts": [
+              {
+                "key": "address:president",
+                "is": "subject"
+              }
+            ]
+          },
+          "causeEngine": "office-day-federal",
+          "causeRecord": "joint-address",
+          "bind": {
+            "speaker": "subject",
+            "aide": "staff",
+            "audience": "audience"
+          }
+        },
+        {
+          "match": {
+            "label": "cause:event:joint-address",
+            "causeFacts": [
+              {
+                "key": "address:president",
+                "is": "other"
+              }
+            ]
+          },
+          "causeEngine": "office-day-federal",
+          "causeRecord": "joint-address",
           "setting": ["home"],
           "said": "speaker",
           "bind": {
@@ -2988,7 +3059,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["agree", "refuse", "bargain", "stall", "relent"],
+          "moves": ["agree", "refuse", "bargain", "relent"],
           "wants": ["keep-same"],
           "bearing": "guarded"
         }
@@ -3336,7 +3407,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["agree", "withdraw", "bargain", "stall", "relent"],
+          "moves": ["agree", "withdraw", "bargain", "relent"],
           "wants": ["change"],
           "bearing": "anxious"
         }
@@ -3407,7 +3478,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["agree", "decline", "bargain", "stall", "relent"],
+          "moves": ["agree", "decline", "bargain", "relent"],
           "wants": ["play-safe"],
           "bearing": "curious"
         }
@@ -3485,7 +3556,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["agree", "refuse", "bargain", "deflect", "relent"],
+          "moves": ["agree", "refuse", "bargain", "relent"],
           "wants": ["play-safe"],
           "bearing": "guarded"
         }
@@ -3566,7 +3637,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["accept", "refuse", "confront", "stall", "lie", "leave"],
+          "moves": ["accept", "refuse", "confront", "lie"],
           "wants": ["play-safe"],
           "bearing": "guarded"
         }
@@ -3596,7 +3667,11 @@
     },
     {
       "key": "emergency-briefing",
-      "receive": { "age": "any", "counterpart": "any", "seat": "serving" },
+      "receive": {
+        "age": "any",
+        "counterpart": "any",
+        "seat": "serving"
+      },
       "eachCause": true,
       "openDecision": true,
       "note": "A disaster is recorded in the state of a governor the player plays: the executive engine's emergency-offered record names the governor and the disaster. The head of the department that leads for this disaster (data/executive/emergency.json, by incident type) opens and says what their department's records show of it; the other heads join when a room can seat more than one speaker (pool item director-emergency-briefing-other-heads). The player's answer is the declaration or letting it pass: the executive engine reads the scene reply and writes the same declaration the engine writes for any governor (declareEmergency). The engine never declares for the player (owner, Oct 14). It stops the day. The mayor's side waits on a local emergency declaration, which no engine records yet.",
@@ -3629,7 +3704,9 @@
           },
           "causeEngine": "executive",
           "causeRecord": "executive.emergency-offered",
-          "bind": { "you": "subject" },
+          "bind": {
+            "you": "subject"
+          },
           "opener": "briefer"
         }
       ],
@@ -3645,6 +3722,7 @@
     },
     {
       "key": "party-recruit",
+      "excludes": ["refused:party-recruit"],
       "receive": {
         "age": "any",
         "counterpart": "apart",
@@ -3673,7 +3751,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["ask", "agree", "decline", "stall", "leave"],
+          "moves": ["ask", "agree", "decline"],
           "wants": ["play-safe"],
           "bearing": "curious"
         }
@@ -3859,7 +3937,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["tell", "request", "deflect", "comfort"],
+          "moves": ["tell", "request", "comfort"],
           "wants": ["commit"],
           "bearing": "eager"
         }
@@ -3911,7 +3989,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["thank", "blame", "deflect", "promise"],
+          "moves": ["thank", "blame", "promise"],
           "wants": ["withdraw"],
           "bearing": "hurt"
         }
@@ -3964,6 +4042,7 @@
     },
     {
       "key": "family-absence",
+      "requires": ["stake:any"],
       "receive": {
         "age": "any",
         "counterpart": "any",
@@ -3986,7 +4065,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["apologize", "promise", "deflect", "blame"],
+          "moves": ["apologize", "promise", "blame"],
           "wants": ["keep-same"],
           "bearing": "contrite"
         }
@@ -4038,7 +4117,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["disagree", "deflect", "confront", "boast"],
+          "moves": ["disagree", "confront", "boast"],
           "wants": ["speak-out"],
           "bearing": "braced"
         }
@@ -4199,7 +4278,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["agree", "refuse", "bargain", "stall", "relent"],
+          "moves": ["agree", "refuse", "bargain", "relent"],
           "wants": ["play-safe"],
           "bearing": "guarded"
         }
@@ -4261,7 +4340,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["agree", "refuse", "bargain", "stall", "relent"],
+          "moves": ["agree", "refuse", "bargain", "relent"],
           "wants": ["play-safe"],
           "bearing": "guarded"
         }
@@ -4327,7 +4406,6 @@
           "bearing": "anxious"
         }
       ],
-
       "setting": ["office", "chamber", "phone"],
       "timing": "at-cause",
       "causes": [
@@ -4339,7 +4417,10 @@
                 "key": "sponsorId",
                 "is": "subject"
               },
-              { "key": "firstChamber", "equals": ["yes"] }
+              {
+                "key": "firstChamber",
+                "equals": ["yes"]
+              }
             ]
           },
           "causeEngine": "legislature",
@@ -4436,6 +4517,7 @@
     },
     {
       "key": "cause-invite",
+      "weights": [{ "read": "declined-party", "weight": 1 }],
       "receive": {
         "age": "any",
         "counterpart": "apart",
@@ -4512,7 +4594,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["answer", "relent", "offer", "deflect", "lie", "leave"],
+          "moves": ["answer", "relent", "offer", "lie"],
           "wants": ["keep-same"],
           "bearing": "calm"
         }
@@ -4577,7 +4659,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["answer", "relent", "offer", "deflect", "lie", "leave"],
+          "moves": ["answer", "relent", "offer", "lie"],
           "wants": ["keep-same"],
           "bearing": "calm"
         }
@@ -4635,7 +4717,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["agree", "thank", "promise", "deflect", "leave"],
+          "moves": ["agree", "thank", "promise"],
           "wants": ["engage", "play-safe"],
           "bearing": "calm"
         }
@@ -4688,7 +4770,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["tell", "comfort", "refuse", "deflect", "leave"],
+          "moves": ["tell", "comfort", "refuse"],
           "wants": ["keep-same"],
           "bearing": "calm"
         }
@@ -4742,7 +4824,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["refuse", "confront", "deflect", "leave"],
+          "moves": ["refuse", "confront"],
           "wants": ["play-safe"],
           "bearing": "guarded"
         }
@@ -4795,7 +4877,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["tell", "comfort", "promise", "deflect", "leave"],
+          "moves": ["tell", "comfort", "promise"],
           "wants": ["keep-same"],
           "bearing": "calm"
         }
@@ -4848,7 +4930,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["agree", "disagree", "ask", "deflect", "leave"],
+          "moves": ["agree", "disagree", "ask"],
           "wants": ["engage"],
           "bearing": "calm"
         }
@@ -4914,7 +4996,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["thank", "ask", "disagree", "deflect", "leave"],
+          "moves": ["thank", "ask", "disagree"],
           "wants": ["engage"],
           "bearing": "calm"
         }
@@ -5020,7 +5102,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["agree", "disagree", "ask", "deflect", "leave"],
+          "moves": ["agree", "disagree", "ask"],
           "wants": ["engage"],
           "bearing": "calm"
         }
@@ -5073,7 +5155,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["agree", "disagree", "ask", "deflect", "leave"],
+          "moves": ["agree", "disagree", "ask"],
           "wants": ["engage"],
           "bearing": "calm"
         }
@@ -5131,7 +5213,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["ask", "agree", "decline", "stall", "leave"],
+          "moves": ["ask", "agree", "decline"],
           "wants": ["play-safe"],
           "bearing": "guarded"
         }
@@ -5191,7 +5273,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["answer", "deflect", "tell", "lie"],
+          "moves": ["answer", "tell", "lie"],
           "wants": ["play-safe"],
           "bearing": "guarded"
         }
@@ -5248,7 +5330,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["answer", "deflect", "tell", "lie"],
+          "moves": ["answer", "tell", "lie"],
           "wants": ["play-safe"],
           "bearing": "braced"
         }
@@ -5314,7 +5396,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["ask", "agree", "decline", "stall", "leave"],
+          "moves": ["ask", "agree", "decline"],
           "wants": ["play-safe"],
           "bearing": "braced"
         }
@@ -5355,7 +5437,11 @@
     },
     {
       "key": "endorsement-ask",
-      "receive": { "age": "any", "counterpart": "apart", "seat": "any" },
+      "receive": {
+        "age": "any",
+        "counterpart": "apart",
+        "seat": "any"
+      },
       "note": "A candidate's campaign asks the player, one of the people closest to the candidate, to endorse them, or calls in a favor the player owes from a deal in office (the campaigns engine's endorsement-asked record: the endorsement row says `asked` until the player answers). The player's reply writes the row's yes or no. A put-off comes back after the offer spacing days as a second asking until the race is decided; the second asking offers no put-off. The asker gives one reason, the strongest the record holds; only a favor names a deal (owner, Oct 6: endorsements are not trades by default).",
       "roles": [
         {
@@ -5370,7 +5456,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["agree", "decline", "stall"],
+          "moves": ["agree", "decline"],
           "wants": ["play-safe"],
           "bearing": "guarded"
         }
@@ -5382,11 +5468,19 @@
           "match": {
             "label": "cause:event:endorsement-asked",
             "selfNamed": true,
-            "causeFacts": [{ "key": "askedId", "is": "subject" }]
+            "causeFacts": [
+              {
+                "key": "askedId",
+                "is": "subject"
+              }
+            ]
           },
           "causeEngine": "campaigns",
           "causeRecord": "endorsement-asked",
-          "bind": { "candidate": "counterpart", "you": "subject" },
+          "bind": {
+            "candidate": "counterpart",
+            "you": "subject"
+          },
           "opener": "candidate",
           "opening": "request"
         }
@@ -5430,7 +5524,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["ask", "agree", "decline", "stall", "leave"],
+          "moves": ["ask", "agree", "decline"],
           "wants": ["play-safe"],
           "bearing": "curious"
         }
@@ -5502,7 +5596,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["ask", "agree", "decline", "stall", "leave"],
+          "moves": ["ask", "agree", "decline"],
           "wants": ["play-safe"],
           "bearing": "curious"
         }
@@ -5575,7 +5669,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["ask", "agree", "decline", "stall", "leave"],
+          "moves": ["ask", "agree", "decline"],
           "wants": ["play-safe"],
           "bearing": "hopeful"
         }
@@ -5643,7 +5737,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["ask", "promise", "deflect", "thank", "leave"],
+          "moves": ["ask", "promise", "thank"],
           "wants": ["keep-same"],
           "bearing": "guarded"
         }
@@ -5704,7 +5798,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["ask", "promise", "deflect", "thank", "leave"],
+          "moves": ["ask", "promise", "thank"],
           "wants": ["commit"],
           "bearing": "anxious"
         }
@@ -5718,14 +5812,23 @@
             "label": "cause:event:petition-short",
             "selfNamed": true,
             "causeFacts": [
-              { "key": "invitedId", "is": "subject" },
-              { "key": "tellerKind", "equals": ["clerk"] }
+              {
+                "key": "invitedId",
+                "is": "subject"
+              },
+              {
+                "key": "tellerKind",
+                "equals": ["clerk"]
+              }
             ]
           },
           "causeEngine": "campaigns",
           "causeRecord": "petition-short",
           "setting": ["venue"],
-          "bind": { "teller": "counterpart", "you": "subject" },
+          "bind": {
+            "teller": "counterpart",
+            "you": "subject"
+          },
           "opener": "teller",
           "opening": "tell"
         },
@@ -5734,14 +5837,23 @@
             "label": "cause:event:petition-short",
             "selfNamed": true,
             "causeFacts": [
-              { "key": "invitedId", "is": "subject" },
-              { "key": "tellerKind", "equals": ["helper"] }
+              {
+                "key": "invitedId",
+                "is": "subject"
+              },
+              {
+                "key": "tellerKind",
+                "equals": ["helper"]
+              }
             ]
           },
           "causeEngine": "campaigns",
           "causeRecord": "petition-short",
           "setting": ["home"],
-          "bind": { "teller": "counterpart", "you": "subject" },
+          "bind": {
+            "teller": "counterpart",
+            "you": "subject"
+          },
           "opener": "teller",
           "opening": "tell"
         }
@@ -5852,7 +5964,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["promise", "ask", "offer", "deflect"],
+          "moves": ["promise", "ask", "offer"],
           "wants": ["keep-same"],
           "bearing": "braced"
         }
@@ -5914,7 +6026,7 @@
           "key": "you",
           "fill": "subject",
           "count": "one",
-          "moves": ["promise", "ask", "offer", "deflect"],
+          "moves": ["promise", "ask", "offer"],
           "wants": ["keep-same"],
           "bearing": "braced"
         }
@@ -5983,8 +6095,7 @@
             "ask",
             "tell",
             "comfort",
-            "offer",
-            "deflect"
+            "offer"
           ],
           "wants": ["commit"],
           "bearing": "steady"

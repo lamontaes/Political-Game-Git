@@ -11,6 +11,7 @@
  * tie it found; a Subject made of the speaker's or hearer's own record is
  * tied by its kind (`OWN_RECORD_KINDS`).
  */
+import { historyEvent, historyOf } from "../core2/past";
 import type { PartTie } from "../english/bank-parts";
 import type { CoreState, PersonId } from "../core2/types";
 import type { Story } from "../core2/modules/news";
@@ -116,9 +117,16 @@ export function belongsToPair(
     // A bare person id is the person, not a record of theirs.
     (!names.includes(id) &&
       (names.some((name) => id.includes(name)) ||
-        people.some((person) =>
-          core.logByPerson.get(person.id)?.has(id as never),
-        )));
+        people.some((person) => {
+          // A logged record of play that names them, or that they saw happen.
+          const record = historyEvent(core as CoreState, id);
+          return (
+            record?.from === "played" &&
+            core.durableLog.has(id as never) &&
+            (record.personIds.includes(person.id) ||
+              !!record.witnessIds?.includes(person.id))
+          );
+        })));
 }
 
 /**
@@ -171,22 +179,61 @@ const ACT_RECORDS: Readonly<Record<string, "billId" | "question">> = {
   "public-comment": "billId",
   "vote-recorded": "question",
 };
+const ACT_KINDS = Object.keys(ACT_RECORDS);
+
+/** One recorded act of a person: the record's id, which fact it carries it by, and that fact. */
+interface ActRow {
+  readonly id: string;
+  readonly by: "billId" | "question";
+  readonly value: string | undefined;
+}
+
+/**
+ * A person's recorded acts, kept for the stories one talk walks. A talk asks
+ * every story in turn, and a person's acts do not depend on the story, so they
+ * are read once per person for that talk. Made by the caller that walks the
+ * stories and dropped with it: nothing outlives one opening of a talk.
+ */
+export type ActMemo = Map<PersonId, readonly ActRow[]>;
+
+/** A person's recorded acts in the order their played history tells them. */
+function actsOf(
+  core: Readonly<CoreState>,
+  personId: PersonId,
+  memo: ActMemo | undefined,
+): readonly ActRow[] {
+  const kept = memo?.get(personId);
+  if (kept) return kept;
+  const acts: ActRow[] = [];
+  // Only the act kinds are read: a talk asks this once per story and person, and the
+  // person's whole played history, told row by row, took seconds a press.
+  for (const done of historyOf(
+    core as CoreState,
+    { person: personId as PersonId },
+    { from: "played", kinds: ACT_KINDS },
+  )) {
+    const record = core.durableLog.get(done.id as never);
+    const by = record && ACT_RECORDS[record.kind];
+    if (!by) continue;
+    acts.push({ id: done.id, by, value: record.facts?.[by] });
+  }
+  memo?.set(personId, acts);
+  return acts;
+}
 
 /** The id of the person's own recorded act on the story's bill or question, or null. */
 function recordedAct(
   core: Readonly<CoreState>,
   personId: PersonId,
   story: Story,
+  memo: ActMemo | undefined,
 ): string | null {
   const bill = story.facts.billId;
   const question = story.topic;
-  for (const id of core.logByPerson.get(personId) ?? []) {
-    const record = core.durableLog.get(id as never);
-    const by = record && ACT_RECORDS[record.kind];
-    if (!by) continue;
-    const value = record.facts?.[by];
-    if (by === "billId" && !!bill && value === bill) return id;
-    if (by === "question" && !!question && value === question) return id;
+  for (const act of actsOf(core, personId, memo)) {
+    if (act.by === "billId" && !!bill && act.value === bill) return act.id;
+    if (act.by === "question" && !!question && act.value === question)
+      return act.id;
   }
   return null;
 }
@@ -221,6 +268,8 @@ export function storyTie(
   story: Story,
   speakerId: PersonId,
   listenerId: PersonId,
+  // The acts already read for the two, where the caller walks many stories.
+  acts?: ActMemo,
 ): SubjectTie | null {
   const speaker = core.people.get(speakerId);
   const listener = core.people.get(listenerId);
@@ -261,7 +310,7 @@ export function storyTie(
   }
   // A recorded act of their own on the story's bill or question.
   for (const id of [speakerId, listenerId]) {
-    const act = recordedAct(core, id, story);
+    const act = recordedAct(core, id, story, acts);
     if (act) return { kind: "stand", recordIds: [story.id, act] };
   }
   if (facts.lawId)

@@ -25,7 +25,7 @@ const one = P.one;
 
 type Wording = { key: string; text: string; stages?: readonly string[] };
 
-export interface JournalWordRow {
+interface JournalWordRow {
   kindPrefix: string;
   turn: boolean;
   /** A setting (a school, a job) names a chapter; a story is an entry. */
@@ -91,7 +91,7 @@ export interface JournalWordRow {
 }
 
 /** A journal row's structure before the mined bank words it. */
-export interface RowShape {
+interface RowShape {
   kindPrefix: string;
   turn: boolean;
   entry?: "story" | "setting";
@@ -644,6 +644,20 @@ export function memberOfBody(
     (seatWords.memberBodies as Readonly<Record<string, string>>)[
       last.toLowerCase()
     ] ?? null
+  );
+}
+
+/**
+ * A seat said again in a scene, after its full words (`seat-words.json`
+ * `again`: "the council seat", "the mayor's job"): the first row whose words
+ * the seat's own words hold, or null where none does.
+ */
+export function seatAgain(said: string): string | null {
+  const lower = said.toLowerCase();
+  return (
+    (seatWords.again as readonly { has: string; said: string }[]).find((row) =>
+      lower.includes(row.has),
+    )?.said ?? null
   );
 }
 

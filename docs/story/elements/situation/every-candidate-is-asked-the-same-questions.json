@@ -1,0 +1,39 @@
+{
+  "id": "every-candidate-is-asked-the-same-questions",
+  "kind": "situation",
+  "summary": "A voter guide puts the same questions to every candidate for {office} in {place} and prints the answers side by side.",
+  "realLife": "The League of Women Voters sends one nonpartisan questionnaire to every candidate for an office and prints each answer up to a set limit, so readers can compare plain answers across candidates.",
+  "sources": [
+    "https://my.lwv.org/sites/default/files/leagues/wysiwyg/South%20Carolina/candidate_response_tips_2025.pdf",
+    "https://www.lwv.org/sites/default/files/2018-05/2014vote411howtofinal.pdf",
+    "https://lansingcitypulse.com/stories/the-entire-league-of-women-voters-voter-guide-in-city-pulse,24355"
+  ],
+  "fits": ["campaign", "news", "speeches"],
+  "slots": ["{candidate}", "{rival}", "{office}", "{question}"],
+  "gates": [
+    "A civic group or paper runs a guide for the race.",
+    "At least two candidates are invited."
+  ],
+  "weights": [
+    "Response limit",
+    "Which candidates answer",
+    "How plain each answer is"
+  ],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "Guide records for the race and each candidate's recorded stands carry it; plainness is read from the stand records.",
+  "turns": [
+    {
+      "turn": "both-answer",
+      "what": "Both candidates answer and readers compare them.",
+      "pulledBy": "Each wants to be read.",
+      "writesBack": "Printed answers a voter can quote at the door."
+    },
+    {
+      "turn": "one-skips",
+      "what": "One candidate does not respond and the guide says so.",
+      "pulledBy": "A campaign decides the guide is not worth the exposure.",
+      "writesBack": "A note of no response beside that name."
+    }
+  ]
+}

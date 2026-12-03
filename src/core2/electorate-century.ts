@@ -35,6 +35,7 @@ import {
   type CandidateInputs,
 } from "./electorate-inputs";
 import { countParties, type RacePlace, type SampleVoter } from "./electorate";
+import { governmentProperName } from "./government-proper-name";
 import {
   lawSession,
   sessionQuestions,
@@ -47,12 +48,18 @@ import {
   congressStateKeys,
   rosterLabel,
   publishedStatePlaces,
+  townEligibleVoters,
 } from "./electorate-places";
 import { seededUnit } from "./seeded";
+import { pastParameter } from "./past-reads";
 import senateClasses from "../../data/research/offices/senate-classes-2026.json" with { type: "json" };
 import { readinessOf } from "./turnout";
 import { gameStartDate } from "./game-start";
-import { stateOffices } from "./modules/offices";
+import {
+  localOfficesForPlace,
+  seatTermEnd,
+  stateOffices,
+} from "./modules/offices";
 import tenure from "./data/offices/tenure.json" with { type: "json" };
 import stateOfficeResearch from "../../data/research/offices/state-offices.json" with { type: "json" };
 import statewideParties from "../../data/research/offices/statewide-executive-parties-2026.json" with { type: "json" };
@@ -96,6 +103,14 @@ const openings = new Map<string, string>();
  * anything reads the offices.
  */
 const townStates = new Map<string, string>();
+/** The played state's last regular sitting before day one, named by the build (`tooling/past-sessions.ts`). */
+const townSittings = new Map<
+  string,
+  { year: number; conveneAt: string; adjournAt: string }
+>();
+
+/** The played town's place key: its own and its county's offices are counted seat by seat. */
+const townPlaces = new Map<string, { key: string; geoid: string }>();
 
 export function setHistoryMode(
   seed: string,
@@ -103,11 +118,18 @@ export function setHistoryMode(
   startDate?: string,
   /** The played town's state (`US-XX`): its legislature is counted seat by seat. */
   townState?: string,
+  /** The played state's last regular sitting before day one, which the real bill engine runs. */
+  sitting?: { year: number; conveneAt: string; adjournAt: string },
+  /** The played town's place key and geoid: its mayor, council and county offices are run from 1925. */
+  townPlace?: { key: string; geoid: string },
 ): void {
   if (mode === "century") modes.delete(seed);
   else modes.set(seed, mode);
   if (startDate) openings.set(seed, startDate);
   if (townState) townStates.set(seed, townState);
+  if (townPlace) townPlaces.set(seed, townPlace);
+  if (sitting) townSittings.set(seed, sitting);
+  else townSittings.delete(seed);
 }
 
 /** The day a world's century runs up to: the one its build recorded, else the game's start. */
@@ -167,6 +189,8 @@ export interface CenturyPresidency {
   readonly noMajority: boolean;
   /** The race's two-party votes cast. */
   readonly votes: number;
+  /** The founded party that stood in this race (History 9b) and its share of every vote cast; absent where none stood. */
+  readonly foundedParty?: { readonly id: string; readonly share: number };
   readonly states: readonly CenturyStateVote[];
 }
 
@@ -198,7 +222,7 @@ export interface CenturySeat {
   /** `<state key>:senate:<index>` or `<state key>:house:<district>`. */
   readonly key: string;
   readonly stateKey: string;
-  readonly chamber: "senate" | "house" | "executive" | "legislature";
+  readonly chamber: "senate" | "house" | "executive" | "legislature" | "local";
   /** The seat in the roster: the Senate seat's index, or the House district as the roster keys it. */
   readonly rosterKey: string;
   /** A Senate seat's class (1 to 3); 0 for the House and an executive. */
@@ -216,6 +240,8 @@ export interface CenturySeat {
    * results, its races not kept; a race is counted for it only when someone opens it.
    */
   readonly hidden?: boolean;
+  /** A local seat's own electorate: the town's or county's eligible voters. */
+  readonly eligible?: number;
   /** The holder's side now (+1 Republican, -1 Democratic). */
   side: number;
   /** The named-only holder: the same id for every term one person won. */
@@ -309,6 +335,13 @@ export interface CenturyFounding {
   readonly cost: number;
   /** The share of the century's voters neither national party reached that year. */
   readonly unreachedShare: number;
+  /**
+   * The presidential year its share had fallen in each of `centuryFoundedPartyFallCycles` straight
+   * races and it merged into the national party nearest it (`mergedInto`, a party id); both
+   * absent while it stands (History 9b part 3).
+   */
+  readonly endedYear?: number;
+  readonly mergedInto?: string;
 }
 
 /**
@@ -479,6 +512,35 @@ export function centuryParties(
   return centuryOf(seed, openingOf(seed)).parties;
 }
 
+/**
+ * Whether a founded party's vote share has fallen in each of the last
+ * `centuryFoundedPartyFallCycles` straight presidential races (its shares, oldest first), the
+ * cause of its merging (History 9b part 3).
+ */
+export function foundedPartyHasFallen(shares: readonly number[]): boolean {
+  const falls = centuryParameter("centuryFoundedPartyFallCycles");
+  const recent = shares.slice(-(falls + 1));
+  return (
+    recent.length === falls + 1 &&
+    recent.every((share, i) => i === 0 || share < recent[i - 1]!)
+  );
+}
+
+/** The national party whose position stood nearest `position` going into a presidential year (the last November's). */
+export function nearestParty(
+  parties: readonly CenturyParty[],
+  year: number,
+  position: number,
+): CenturyParty {
+  const at = partyPositionsAt(parties, year);
+  return parties.reduce((best, party) =>
+    Math.abs((at[party.side] ?? 0) - position) <
+    Math.abs((at[best.side] ?? 0) - position)
+      ? party
+      : best,
+  );
+}
+
 /** The parties founded in the century's own history, oldest first; undefined under "today". */
 export function centuryFoundings(
   seed: string,
@@ -582,6 +644,8 @@ interface SeatCount {
   readonly republican: number;
   readonly democratic: number;
   readonly republicanShare: number;
+  /** Votes for the founded party, where one stood (History 9b); not in the two-party share. */
+  readonly founded?: number;
 }
 
 /**
@@ -602,8 +666,14 @@ function countSeat(
   const republican = counted.votes["party:R"] ?? 0;
   const democratic = counted.votes["party:D"] ?? 0;
   const republicanShare = exactShare(counted.exact[0]!, place.rightShare);
+  const standing = field.find((c) => c.position !== undefined);
   return {
-    share: { republican, democratic, republicanShare },
+    share: {
+      republican,
+      democratic,
+      republicanShare,
+      ...(standing ? { founded: counted.votes[standing.id] ?? 0 } : {}),
+    },
     cleared: republicanShare - notCarriedGap(reasons),
   };
 }
@@ -695,6 +765,7 @@ function presidentialElection(
   leans: Readonly<Record<string, number>>,
   voters: readonly SampleVoter[],
   results: YearResults,
+  foundings: readonly CenturyFounding[] = [],
 ): CenturyPresidency {
   // stopgapId: SG-HIST-century-two-terms
   const incumbentRuns = Boolean(sitting && sitting.personTerms < 2);
@@ -726,37 +797,72 @@ function presidentialElection(
         : `presidential:${year}:${side}`,
     ),
   );
+  // A party founded in an earlier year stands a ticket too (History 9b part 2, plan 6952133362):
+  // no sitting holder, no office held, standing at the position it was founded at on the voters'
+  // own lean scale. Its votes come out of the two sides' by the one count; it carries no state
+  // yet (stopgap SG-HIST-century-founded-ticket).
+  // stopgapId: SG-HIST-century-founded-ticket
+  for (const founding of foundings)
+    if (founding.year < year && founding.endedYear === undefined) {
+      field.push({
+        id: founding.id,
+        party: null,
+        side: 0,
+        position: founding.position,
+        pull: centuryParameter("centuryFoundedPartyPull"),
+        incumbent: false,
+        experienced: false,
+        spentMinor: null,
+        record: 0,
+        presidentsParty: false,
+        seatPartyHolder: false,
+      });
+      means.push(campaignMeansOf(seed, `presidential:${year}:${founding.id}`));
+    }
   const states: CenturyStateVote[] = [];
   let republicanVotes = 0,
-    democraticVotes = 0;
+    democraticVotes = 0,
+    foundedVotes = 0;
   for (const stateKey of stateKeys()) {
     const eligible = eligibleOf(seed, stateKey);
     const lean = leans[stateKey]!;
-    const { share, cleared } = countSeat(
+    const place: RacePlace = {
+      id: `century:${stateKey}`,
+      name: stateKey,
+      eligible,
+      rightShare: lean,
+      votes2024: eligible,
+      source: "The century's count (src/core2/electorate-century.ts)",
+    };
+    const ticket = field.map((candidate, i) => ({
+      ...candidate,
+      spentMinor: typicalSpendPerVote("president") * eligible * means[i]!,
+    }));
+    const conditions = {
+      cycle: "presidential" as const,
+      federal: true,
+      typicalSpendPerVote: typicalSpendPerVote("president"),
+      raceVotes: eligible,
+      approvalGapPoints: gap,
+      town: null,
+    };
+    const { share, cleared: clearedWithThird } = countSeat(
       voters,
-      {
-        id: `century:${stateKey}`,
-        name: stateKey,
-        eligible,
-        rightShare: lean,
-        votes2024: eligible,
-        source: "The century's count (src/core2/electorate-century.ts)",
-      },
-      field.map((candidate, i) => ({
-        ...candidate,
-        spentMinor: typicalSpendPerVote("president") * eligible * means[i]!,
-      })),
-      {
-        cycle: "presidential",
-        federal: true,
-        typicalSpendPerVote: typicalSpendPerVote("president"),
-        raceVotes: eligible,
-        approvalGapPoints: gap,
-        town: null,
-      },
+      place,
+      ticket,
+      conditions,
     );
+    // Where a state stands carries from the two national sides' own count: a third party's
+    // voters leaving the two sides' count would otherwise push every state's two-party share
+    // away from even, and the carry would ratchet the map apart each cycle. The third party
+    // still moves the recorded vote and the electors.
+    const cleared =
+      ticket.length > 2
+        ? countSeat(voters, place, ticket.slice(0, 2), conditions).cleared
+        : clearedWithThird;
     republicanVotes += share.republican;
     democraticVotes += share.democratic;
+    foundedVotes += share.founded ?? 0;
     states.push({
       stateKey,
       electors: ELECTORS.states[stateKey]!,
@@ -807,6 +913,14 @@ function presidentialElection(
     timeForChange: timeForChangeOf(field, gap),
     noMajority: majority === 0,
     votes: Math.round(total),
+    ...(field.length > 2
+      ? {
+          foundedParty: {
+            id: field[2]!.id,
+            share: foundedVotes / (total + foundedVotes || 1),
+          },
+        }
+      : {}),
     states,
   };
 }
@@ -904,7 +1018,8 @@ function nationalChamber(stateKey: string, rosterChamber: string): boolean {
  * that side (Minnesota's Democratic-Farmer-Labor, Puerto Rico's Partido Nuevo Progresista), else
  * the roster's national label for the side.
  */
-function chamberLabel(
+/** A chamber's party label for a side, as the roster names it (the offices engine's party for a seat). */
+export function chamberLabel(
   stateKey: string,
   rosterChamber: string | undefined,
   side: number,
@@ -992,7 +1107,7 @@ function careerOf(
   seed: string,
   seatKey: string,
   year: number,
-  chamber: "senate" | "house" | "executive" | "legislature",
+  chamber: "senate" | "house" | "executive" | "legislature" | "local",
   executiveTermYears = 4,
 ): number {
   const termYears =
@@ -1005,7 +1120,9 @@ function careerOf(
           ? "usHouseTenureYears"
           : chamber === "legislature"
             ? "stateLegislatorTenureYears"
-            : "statewideExecutiveTenureYears"
+            : chamber === "local"
+              ? "localOfficialTenureYears"
+              : "statewideExecutiveTenureYears"
     ]!.value / termYears;
   const mean = Math.max(1, (sitting + 1) / 2);
   const p = 1 / mean;
@@ -1110,6 +1227,106 @@ function openingLegislatures(
         });
       }
     }
+  return seats;
+}
+
+/**
+ * The year of the election behind a term that starts on `termStart`: the November before a term
+ * that starts in the first quarter, else the lead the offices engine gives a local election
+ * before the term (`localElectionLeadDays`), as `electionBehind` dates it. `fallback` where the
+ * seat's term has no end.
+ */
+function localElectionYear(termStart: string | null, fallback: number): number {
+  if (!termStart) return fallback;
+  const year = Number(termStart.slice(0, 4));
+  if (termStart.slice(5, 7) <= "03") return year - 1;
+  const lead = TENURE.localElectionLeadDays?.value ?? 0;
+  return Number(
+    new Date(Date.parse(`${termStart}T00:00:00Z`) - lead * 86_400_000)
+      .toISOString()
+      .slice(0, 4),
+  );
+}
+
+/**
+ * The played town's own offices in 1925, as the offices engine lists them (`localOfficesForPlace`:
+ * which seats exist, their terms and their cycles, never who holds them): a mayor, a council or
+ * township board, the county's board and officers. Each seat stands where its state does, moved
+ * by its own seeded shift, and carries its own electorate (the town's eligible voters, or the
+ * county's; a ward seat its share of them). Local seats are counted seat by seat like the played
+ * state's legislature, but only the played town's: every other place's local bodies are not run.
+ */
+// stopgapId: SG-HIST-century-local-leans
+function openingLocal(
+  seed: string,
+  leans: Readonly<Record<string, number>>,
+  districtLeans: Record<string, number>,
+  townPlace: { key: string; geoid: string },
+  stateKey: string,
+  startDate: string,
+): Map<string, CenturySeat> {
+  const first = centuryParameter("centuryFirstYear");
+  const placeKey = townPlace.key;
+  const seats = new Map<string, CenturySeat>();
+  const usps = stateKey.slice(3);
+  const town = townEligibleVoters(placeKey, usps, seed);
+  const counties = publishedStatePlaces(usps, seed);
+  for (const office of localOfficesForPlace(placeKey)) {
+    if (!office.elected) continue;
+    const officeKey = office.id.slice("office:".length);
+    const whole =
+      office.level === "county"
+        ? (counties.find(
+            (place) =>
+              place.id ===
+              `county:${usps}|${governmentProperName(office.governmentName, office.jurisdiction, "county")}`,
+          )?.eligible ?? town)
+        : town;
+    if (!whole || whole <= 0) continue;
+    const termYears = office.termYears ?? 4;
+    for (let index = 0; index < office.seats; index += 1) {
+      const key = `seat:${officeKey}:${index}`;
+      const ward =
+        office.districted && index < (office.wardSeats ?? office.seats);
+      districtLeans[key] = Math.max(
+        0,
+        Math.min(
+          1,
+          placeOpeningLean(seed, leans, stateKey) +
+            centuryShift(seed, `century:lean:${key}`) *
+              centuryParameter("centuryDistrictLeanSpread"),
+        ),
+      );
+      seats.set(key, {
+        key,
+        stateKey,
+        chamber: "local",
+        rosterKey: ward ? String(index + 1) : "at-large",
+        senateClass: 0,
+        termYears,
+        cycleYear: localElectionYear(
+          seatTermEnd({
+            office,
+            seat: { index },
+            stateKey,
+            placeGeoid: townPlace.geoid,
+            date: startDate,
+          }),
+          first + 1,
+        ),
+        officeId: office.id,
+        eligible: ward
+          ? whole / Math.max(1, office.wardSeats ?? office.seats)
+          : whole,
+        side: districtLeans[key]! >= 0.5 ? 1 : -1,
+        holderId: `century:member:${key}:${first}`,
+        firstWon: first,
+        termsWon: 1,
+        careerTerms: careerOf(seed, key, first, "local", termYears),
+        races: [],
+      });
+    }
+  }
   return seats;
 }
 
@@ -1266,7 +1483,10 @@ function congressElections(
       else hidden.set(group, [seat]);
       continue;
     }
-    const house = seat.chamber === "house" || seat.chamber === "legislature";
+    const house =
+      seat.chamber === "house" ||
+      seat.chamber === "legislature" ||
+      seat.chamber === "local";
     const placeId = house ? seat.key : seat.stateKey;
     const lean =
       (house ? districtLeans[seat.key] : leans[seat.stateKey]) ?? 0.5;
@@ -1275,9 +1495,12 @@ function congressElections(
     // its holder keeps the seat (stopgap SG-HIST-century-uncounted-seats).
     // stopgapId: SG-HIST-century-uncounted-seats
     if (stateEligible <= 0) continue;
-    const eligible = house
-      ? districtEligible(seed, seats, seat, stateEligible)
-      : stateEligible;
+    const eligible =
+      seat.chamber === "local"
+        ? (seat.eligible ?? 0)
+        : house
+          ? districtEligible(seed, seats, seat, stateEligible)
+          : stateEligible;
     // A holder runs again until their career ends or the office's term limit stops them.
     const runs =
       seat.termsWon < Math.min(seat.careerTerms, seat.termLimit ?? Infinity);
@@ -1286,7 +1509,9 @@ function congressElections(
         ? "usHouse"
         : seat.chamber === "legislature"
           ? "stateLegislative"
-          : "statewideExecutive";
+          : seat.chamber === "local"
+            ? "local"
+            : "statewideExecutive";
     const typicalSpend = typicalSpendPerVote(family) * eligible;
     const field: CandidateInputs[] = [-1, 1].map((side) => ({
       id: `party:${side > 0 ? "R" : "D"}`,
@@ -1346,6 +1571,32 @@ function congressElections(
     );
 }
 
+/** The played town's local races over the century, by seed: elections held, holders who ran again, holders who won. */
+const localTallies = new Map<
+  string,
+  { held: number; ran: number; kept: number }
+>();
+
+/** How the played town's local incumbents fared across the century's elections (a read for checks against real rates). */
+export function centuryLocalTally(
+  seed: string,
+): Readonly<{ held: number; ran: number; kept: number }> | undefined {
+  return localTallies.get(seed);
+}
+
+/**
+ * A local race's ballots against the count's (the presidential year's turnout): the same year's
+ * for a presidential November, a midterm's in an even year, and a local election off the federal
+ * calendar's in an odd one (the past's sourced ratios, data/past/parameters.json).
+ */
+function localTurnoutRatio(year: number): number {
+  if (year % 4 === 0) return 1;
+  return pastParameter(
+    null,
+    year % 2 === 0 ? "pastMidtermTurnoutRatio" : "pastLocalTurnoutRatio",
+  );
+}
+
 /** A seat after its race: the holder kept or replaced, and (for a seat a player can open) the race kept. */
 function settle(
   seed: string,
@@ -1362,6 +1613,13 @@ function settle(
         ? -1
         : seat.side;
   const kept = runs && winnerSide === seat.side;
+  if (seat.chamber === "local") {
+    const tally = localTallies.get(seed) ?? { held: 0, ran: 0, kept: 0 };
+    tally.held += 1;
+    if (runs) tally.ran += 1;
+    if (kept) tally.kept += 1;
+    localTallies.set(seed, tally);
+  }
   if (kept) seat.termsWon += 1;
   else {
     seat.side = winnerSide;
@@ -1382,7 +1640,10 @@ function settle(
     winnerSide,
     winnerShare:
       winnerSide > 0 ? share.republicanShare : 1 - share.republicanShare,
-    votes: Math.round(share.republican + share.democratic),
+    votes: Math.round(
+      (share.republican + share.democratic) *
+        (seat.chamber === "local" ? localTurnoutRatio(year) : 1),
+    ),
     incumbentRan: runs,
   });
   // A seat of another state keeps only its last race, shown when someone opens its member.
@@ -1604,6 +1865,7 @@ export function* runCentury(
     positions: [] as { year: number; position: number }[],
   }));
   const foundings: CenturyFounding[] = [];
+  const foundedShares = new Map<string, number[]>();
   let foundingPressure = 0;
   let sittingSide = opening.presidentSide;
   for (const [at, year] of years.entries()) {
@@ -1630,9 +1892,29 @@ export function* runCentury(
         leans,
         voters,
         results,
+        foundings,
       );
       presidencies.push(row);
       sittingSide = row.winnerSide;
+      // A founded party whose share has fallen in each of several straight races merges into
+      // the national party nearest it, and its ticket ends (History 9b part 3).
+      const stood = row.foundedParty;
+      if (stood) {
+        const shares = foundedShares.get(stood.id) ?? [];
+        shares.push(stood.share);
+        foundedShares.set(stood.id, shares);
+        if (foundedPartyHasFallen(shares)) {
+          const at = foundings.findIndex((f) => f.id === stood.id);
+          const founding = foundings[at]!;
+          // Where the parties stood going into this election (the last November's).
+          const nearest = nearestParty(parties, year, founding.position);
+          foundings[at] = {
+            ...founding,
+            endedYear: year,
+            mergedInto: nearest.id,
+          };
+        }
+      }
     }
     if (year % 2 === 0) congresses.push(congressCount(year, seats));
     // Each governor's side as it changes (the legislatures' sessions read who signs).
@@ -1655,7 +1937,7 @@ export function* runCentury(
           parties,
           year,
           foundingPressure,
-          foundings.length > 0,
+          foundings.some((f) => f.endedYear === undefined),
         );
         foundingPressure = step.pressure;
         if (step.founding) foundings.push(step.founding);
@@ -1692,6 +1974,29 @@ export function* runCentury(
 }
 
 const legislatureRuns = new Map<string, Map<string, CenturySeat>>();
+const localRuns = new Map<string, ReadonlyMap<string, CenturySeat>>();
+
+/**
+ * The played state's last regular sitting before day one, the one the real bill engine runs in a
+ * small world before the day-one world opens (owner, Nov 26, 2026, row 14: "last few sessions"),
+ * and who sat for it: each legislative seat's side after the last even November before it, by the
+ * offices engine's seat id. The century's own law session for that sitting (and every later one)
+ * is not held for this state; the engine's sitting replaces it, and day one's own sitting runs on
+ * the real engine as it always did.
+ */
+export interface PastSessionPlan {
+  readonly stateKey: string;
+  readonly sittingYear: number;
+  readonly conveneAt: string;
+  readonly adjournAt: string;
+  readonly rosterYear: number;
+  readonly roster: ReadonlyMap<
+    string,
+    { readonly side: number; readonly rosterChamber: string }
+  >;
+}
+
+const pastPlans = new Map<string, PastSessionPlan>();
 
 /**
  * The century's state legislatures, a pass of their own after the century's other offices: no
@@ -1723,8 +2028,31 @@ export function* runLegislatures(
     districtLeans,
     startDate,
   );
+  const townPlace = townPlaces.get(seed);
+  const townState = townStates.get(seed);
+  // The played town's own offices run beside the legislatures, on the same yearly count.
+  if (townPlace && townState)
+    for (const [key, seat] of openingLocal(
+      seed,
+      century.opening.leans,
+      districtLeans,
+      townPlace,
+      townState,
+      startDate,
+    ))
+      seats.set(key, seat);
   const voters = centuryVoters();
   const stateLaws = new Map<string, CenturyLaw>();
+  const pastSitting = townState ? townSittings.get(seed) : undefined;
+  let pastRoster:
+    | {
+        year: number;
+        roster: ReadonlyMap<
+          string,
+          { readonly side: number; readonly rosterChamber: string }
+        >;
+      }
+    | undefined;
   const hiddenVoters = centuryVoters(centuryParameter("centuryHiddenVoters"));
   for (const [at, year] of years.entries()) {
     const results = new YearResults();
@@ -1748,6 +2076,24 @@ export function* runLegislatures(
     // Each state's legislature and governor sit after each even November.
     if (year % 2 === 0)
       for (const [stateKey, chambers] of stateChambers(seats, districtLeans)) {
+        if (pastSitting && stateKey === townState) {
+          // Who sat for the sitting: the seats after the last even November before it.
+          if (year < pastSitting.year) {
+            const roster = new Map<
+              string,
+              { side: number; rosterChamber: string }
+            >();
+            for (const seat of seats.values())
+              if (seat.stateKey === stateKey && seat.chamber === "legislature")
+                roster.set(seat.key, {
+                  side: seat.side,
+                  rosterChamber: seat.rosterChamber ?? "",
+                });
+            pastRoster = { year, roster };
+          }
+          // The engine's sitting replaces the century's session for it and every later one.
+          if (year + 1 >= pastSitting.year) continue;
+        }
         let governor = (century.leans[stateKey] ?? 0.5) >= 0.5 ? 1 : -1;
         for (const change of century.governorSides.get(stateKey) ?? [])
           if (change.year <= year) governor = change.side;
@@ -1763,8 +2109,25 @@ export function* runLegislatures(
       }
     yield { year, done: at + 1, total: years.length };
   }
+  // The played town's own offices ran beside the legislatures; they are read apart from them.
+  const local = new Map<string, CenturySeat>();
+  for (const [seatKey, seat] of [...seats])
+    if (seat.chamber === "local") {
+      local.set(seatKey, seat);
+      seats.delete(seatKey);
+    }
+  localRuns.set(key, local);
   legislatureRuns.set(key, seats);
   legislatureLaws.set(key, stateLaws);
+  if (townState && pastSitting && pastRoster)
+    pastPlans.set(key, {
+      stateKey: townState,
+      sittingYear: pastSitting.year,
+      conveneAt: pastSitting.conveneAt,
+      adjournAt: pastSitting.adjournAt,
+      rosterYear: pastRoster.year,
+      roster: pastRoster.roster,
+    });
   return seats;
 }
 
@@ -1809,6 +2172,7 @@ function stateChambers(
     { stateKey: string; members: { side: number; lean: number }[] }
   >();
   for (const seat of seats.values()) {
+    if (seat.chamber !== "legislature") continue;
     const office = seat.officeId ?? `${seat.stateKey}:${seat.rosterChamber}`;
     const row = byOffice.get(office) ?? {
       stateKey: seat.stateKey,
@@ -1854,6 +2218,18 @@ export function centuryLaw(
   return legislatureLaws.get(key)?.get(`${place}|${question}`) ?? null;
 }
 
+/**
+ * The played state's last sitting before day one and who sat for it, for the small world that runs
+ * it through the real bill engine; undefined under "today", where the century did not hold the
+ * state's sessions, and for a state with no sitting in the years before day one.
+ */
+export function pastSessionPlan(seed: string): PastSessionPlan | undefined {
+  if (historyMode(seed) !== "century") return undefined;
+  const start = openingOf(seed);
+  centuryLegislatures(seed, start);
+  return pastPlans.get(`${seed}|${centuryYears(start).at(-1) ?? ""}`);
+}
+
 /** The century's state legislative seats by the offices engine's seat id, run on first read. */
 export function centuryLegislatures(
   seed: string,
@@ -1864,6 +2240,19 @@ export function centuryLegislatures(
     const step = run.next();
     if (step.done) return step.value;
   }
+}
+
+/**
+ * The played town's own offices by the offices engine's seat id (`seat:<office>:<index>`), run
+ * with the legislatures on first read: empty where the build named no town.
+ */
+export function centuryLocalSeats(
+  seed: string,
+  startDate: string,
+): ReadonlyMap<string, CenturySeat> {
+  centuryLegislatures(seed, startDate);
+  const years = centuryYears(startDate);
+  return localRuns.get(`${seed}|${years.at(-1) ?? ""}`) ?? new Map();
 }
 
 /** A world's century, run once per seed and start year. */
@@ -2002,6 +2391,37 @@ export function centuryLegislatureRoster(
  * The century's seat behind an offices seat: a seat in Congress (`seat:<state>:us-senate:<i>`,
  * `seat:<state>:us-house:<district>`) or a statewide executive (`seat:<state>:<office kind>`).
  */
+/** Whether an office's jurisdiction is a town's, a township's or a county's: the nation's and the states' begin "US". */
+function isLocalJurisdiction(jurisdiction: string): boolean {
+  return !jurisdiction.startsWith("US");
+}
+
+/**
+ * The keys the century may hold an office's seat under, in the order to try
+ * them: a Senate seat by its index, a state legislative seat by the offices
+ * engine's own seat id, a statewide executive by its kind, a House seat by its
+ * district (an at-large state's one seat as district 0).
+ */
+export function centurySeatKeys(
+  office: { readonly kind: string; readonly jurisdiction: string },
+  seat: { readonly id: string; readonly district?: string | null },
+): readonly string[] {
+  const stateKey = office.jurisdiction;
+  // A local office (the town's, a township's or the county's): the offices engine's own seat id.
+  if (isLocalJurisdiction(stateKey)) return [seat.id];
+  if (office.kind === "us-senate")
+    return [`${stateKey}:senate:${seat.id.split(":").at(-1)}`];
+  if (office.kind.startsWith("legislature-")) return [seat.id];
+  const executive = `${stateKey}:executive:${office.kind}`;
+  if (office.kind === "us-house" || office.kind === "us-house-delegate")
+    return [
+      executive,
+      `${stateKey}:house:${String(Number(seat.district ?? 0))}`,
+      `${stateKey}:house:0`,
+    ];
+  return [executive];
+}
+
 export function centuryCongressSeat(
   seed: string,
   date: string,
@@ -2013,22 +2433,15 @@ export function centuryCongressSeat(
   },
 ): CenturySeat | undefined {
   if (historyMode(seed) !== "century") return undefined;
-  const seats = centuryOf(seed, date).seats;
-  const stateKey = office.jurisdiction;
-  if (office.kind === "us-senate")
-    return seats.get(`${stateKey}:senate:${seat.id.split(":").at(-1)}`);
-  // A state legislative seat, by the offices engine's own seat id.
-  if (office.kind.startsWith("legislature-"))
-    return centuryLegislatures(seed, date).get(seat.id);
-  // A statewide executive the century elects (a governor, an attorney general ...).
-  const executive = seats.get(`${stateKey}:executive:${office.kind}`);
-  if (executive) return executive;
-  if (office.kind === "us-house" || office.kind === "us-house-delegate") {
-    const district = String(Number(seat.district ?? 0));
-    return (
-      seats.get(`${stateKey}:house:${district}`) ??
-      seats.get(`${stateKey}:house:0`)
-    );
+  // A state legislative seat is the legislatures' run's; every other the century's.
+  const seats = office.kind.startsWith("legislature-")
+    ? centuryLegislatures(seed, date)
+    : !isLocalJurisdiction(office.jurisdiction)
+      ? centuryOf(seed, date).seats
+      : centuryLocalSeats(seed, date);
+  for (const key of centurySeatKeys(office, seat)) {
+    const held = seats.get(key);
+    if (held) return held;
   }
   return undefined;
 }
@@ -2053,11 +2466,11 @@ export function centuryRecordVotes(
   const century = centuryOf(seed, openingOf(seed));
   const president = century.presidencies.find((row) => row.id === recordId);
   if (president) return president.votes;
+  const key = recordId.slice("century:".length).replace(/:\d+$/, "");
   const seat =
-    century.seats.get(recordId.slice("century:".length).replace(/:\d+$/, "")) ??
-    centuryLegislatures(seed, openingOf(seed)).get(
-      recordId.slice("century:".length).replace(/:\d+$/, ""),
-    );
+    century.seats.get(key) ??
+    centuryLegislatures(seed, openingOf(seed)).get(key) ??
+    centuryLocalSeats(seed, openingOf(seed)).get(key);
   return seat?.races.find((race) => race.id === recordId)?.votes;
 }
 

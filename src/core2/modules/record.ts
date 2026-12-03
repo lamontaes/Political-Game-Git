@@ -17,33 +17,33 @@
  * the people it reaches.
  */
 import { votesAreTownNews } from "./officials";
-import { coreAPI, registerModule } from "../state";
-import type { CoreAPI, CoreModule, CoreState, PersonState } from "../types";
+import { coreAPI } from "../state";
+import { registerDerivedCache } from "../snapshot";
+import type {
+  CoreAPI,
+  CoreModule,
+  CoreState,
+  IsoDate,
+  PersonId,
+  PersonState,
+} from "../types";
+import {
+  historyOf,
+  type HistoryRow,
+  type HistorySource,
+} from "../past-history";
 import type { ModuleRow } from "../module-data";
-import { campaignParameter, type Stance } from "../campaign-data";
+import { campaignParameter } from "../campaign-data";
 import { viewOn } from "./views";
 import { CAMPAIGNS_MODULE_ID, type PromiseRow } from "./campaigns";
-
-export const RECORD_MODULE_ID = "core2-record-v1";
-
-export interface VoteRecordRow {
-  readonly id: string;
-  readonly personId: string;
-  readonly date: string;
-  readonly body: string;
-  /**
-   * The measure by its own id: the bill's id (or a past measure's), which no
-   * other bill shares. The record keys a vote by this and the question, never
-   * by the number below, which repeats across bodies and sessions.
-   */
-  readonly billId: string;
-  /** The measure's designation for display ("H.R. 25", "2026-001"); not a key. */
-  readonly measureId: string;
-  readonly stance: Stance;
-  /** The stance's question again, as the key a person's latest vote on it is found by. */
-  readonly question: string;
-  readonly passed: boolean | null;
-}
+import { RECORD_MODULE_ID, voteRecordId } from "./record-writes";
+import { type VoteRecordRow } from "./record-writes";
+export { type VoteRecordRow } from "./record-writes";
+export {
+  RECORD_MODULE_ID,
+  recordPastVote,
+  voteRecordId,
+} from "./record-writes";
 
 export interface PromiseStatus {
   readonly promise: PromiseRow;
@@ -59,8 +59,89 @@ export interface RecordReason {
   readonly effect: number;
 }
 
+/** The record kind of a member's vote on a measure, as the one history reader tells it. */
+export const VOTE_CAST = "record.vote";
+
+/** A member's vote, told on the day they cast it: the body, the measure and the question. */
+function voteHistory(core: CoreState, row: VoteRecordRow): HistoryRow {
+  return {
+    id: row.id,
+    date: row.date as IsoDate,
+    life: "politics",
+    what: "voted",
+    record: VOTE_CAST,
+    from: row.date < core.startedAt ? "past" : "played",
+    personIds: [row.personId as PersonId],
+    withIds: [row.personId as PersonId],
+    facts: {
+      body: row.body,
+      billId: row.billId,
+      measureId: row.measureId,
+      question: row.question,
+      ...(row.passed === null ? {} : { passed: String(row.passed) }),
+    },
+    publicRecord: true,
+  };
+}
+
+/**
+ * The record engine's votes are history: a member's (by person), a body's or
+ * a measure's (by the reader's `about`), or every vote, read by kind.
+ */
+const RECORD_HISTORY: HistorySource = {
+  id: RECORD_MODULE_ID,
+  rows(core, scope, ask) {
+    if (!ask.kinds?.includes(VOTE_CAST) || !core.modules.has(RECORD_MODULE_ID))
+      return [];
+    if ("household" in scope || "employer" in scope) return [];
+    const votes = coreAPI(core).moduleState(RECORD_MODULE_ID).table("votes");
+    return (
+      ("person" in scope
+        ? votes.query("byPerson", [scope.person])
+        : votes.rows()) as unknown as VoteRecordRow[]
+    )
+      .filter(
+        (row) =>
+          !ask.about || row.body === ask.about || row.billId === ask.about,
+      )
+      .map((row) => voteHistory(core, row));
+  },
+  row(core, id) {
+    if (!core.modules.has(RECORD_MODULE_ID)) return undefined;
+    const row = voteById(coreAPI(core), id);
+    return row ? voteHistory(core, row) : undefined;
+  },
+};
+
+/**
+ * A person's votes as the one history reader tells them, oldest first (by
+ * day, then id, as `votesOf` orders them): what a screen, scene or story reads.
+ * The engines read their own table (`votesOf`).
+ */
+export function votesCast(
+  core: CoreState,
+  personId: string,
+): readonly VoteRecordRow[] {
+  const api = coreAPI(core);
+  return historyOf(
+    core,
+    { person: personId as PersonId },
+    { kinds: [VOTE_CAST] },
+  )
+    .map((event) => voteById(api, event.id))
+    .filter((row): row is VoteRecordRow => !!row);
+}
+
+/** One vote by its id, as the record keeps it: what a view opens for an event the reader told. */
+export function voteById(api: CoreAPI, id: string): VoteRecordRow | undefined {
+  if (!api.state.modules.has(RECORD_MODULE_ID)) return undefined;
+  return api.moduleState(RECORD_MODULE_ID).table("votes").get(id) as unknown as
+    VoteRecordRow | undefined;
+}
+
 export const RECORD_MODULE: CoreModule = {
   id: RECORD_MODULE_ID,
+  history: RECORD_HISTORY,
   state: {
     schemaVersion: 1,
     tables: {
@@ -73,23 +154,6 @@ export const RECORD_MODULE: CoreModule = {
     },
   },
 };
-
-export function openRecord(core: CoreState): void {
-  if (!core.modules.has(RECORD_MODULE_ID)) registerModule(core, RECORD_MODULE);
-}
-
-/**
- * A member's vote on one question of one measure: one record per member, per
- * question, per bill. A bill with two sections on two questions leaves two
- * records, and a later bill that reuses the number leaves the first alone.
- */
-export function voteRecordId(
-  billId: string,
-  question: string,
-  personId: string,
-): string {
-  return `vote:${billId}:${question}:${personId}`;
-}
 
 /** A body's vote, on the record: who, on what question, which way. */
 export function recordVote(
@@ -150,6 +214,40 @@ export function votesOf(
   )
     .slice()
     .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+}
+
+/** How many votes the record holds for a person: the cheap check a reader keeps its own copy of their votes by. */
+export function voteCountOf(api: CoreAPI, personId: string): number {
+  if (!api.state.modules.has(RECORD_MODULE_ID)) return 0;
+  return (
+    api
+      .moduleState(RECORD_MODULE_ID)
+      .table("votes")
+      .query("byPerson", [personId]) as unknown as VoteRecordRow[]
+  ).length;
+}
+
+const castCounts = new WeakMap<
+  object,
+  Map<string, { date: string; rows: number; cast: number }>
+>();
+registerDerivedCache(castCounts);
+
+/**
+ * How many votes `votesCast` returns for a person, read once a day while the
+ * record holds the same number of rows for them: a campaign weighing a rival's
+ * record asks for the count every day and needs no list.
+ */
+export function votesCastCountOf(api: CoreAPI, personId: string): number {
+  const rows = voteCountOf(api, personId);
+  const held = castCounts.get(api.state) ?? new Map();
+  castCounts.set(api.state, held);
+  const kept = held.get(personId);
+  if (kept && kept.date === api.state.date && kept.rows === rows)
+    return kept.cast;
+  const cast = votesCast(api.state as CoreState, personId).length;
+  held.set(personId, { date: api.state.date, rows, cast });
+  return cast;
 }
 
 /** A person's latest vote on one question (by date, then id), in one pass over their record. */

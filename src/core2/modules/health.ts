@@ -1,9 +1,9 @@
 import healthJson from "../data/health.json" with { type: "json" };
 import { worldRateFactor } from "../world-base-rates";
 import { settleEstate } from "../estates";
+import { HOUSING_STATUS_EVENT } from "../housing-status-event";
 import {
   HEALTH_STATUS_FACTORS,
-  HOUSING_STATUS_EVENT,
   housingHealthFactor,
   type HousingStatus,
 } from "../housing-homeless";
@@ -26,9 +26,10 @@ import {
   deathWebFactor,
   markWaitingHealthLinks,
   youthCannabisWeb,
-} from "../health-web";
+} from "../laws-in-force";
 import {
   assignDeathCause,
+  type DeathCause,
   DEATH_CAUSE_FACT_KEY,
   remainingDaysAfterOnset,
   SUBSTANCE_CONDITION,
@@ -76,6 +77,44 @@ import type {
   PersonState,
   Source,
 } from "../types";
+export { NATIVITY_FACT } from "../nativity";
+export { ageOn } from "../counted-groups";
+export { fundGroups } from "../counted-money";
+export {
+  countedHouseholdSavings,
+  countedPayment,
+  fundBalance,
+} from "../counted-money";
+export {
+  addResidentFlow,
+  businessScaleOf,
+  outputLostPerYear,
+  purchaseShareOf,
+  scaleOutsideSales,
+  shiftPurchaseShare,
+  staffedScale,
+  weightedPayrollMinor,
+} from "../residents-economy";
+export type { OutsideSectorFactor } from "../residents-economy";
+export { countedPersonOf } from "../counted-actor";
+export { appraiseEvent } from "../emotion";
+export { initialPersonState } from "../person-state";
+export type {
+  CashJournalSourceRef,
+  ResolvedCashJournalSource,
+} from "../journal";
+export type {
+  CashJournalPostedMarker,
+  CashJournalSourceProvider,
+  CashJournalSourceSlot,
+} from "../journal-state";
+export { openEstates } from "../estates";
+export { openPublicAction } from "./public-action";
+export { collapseToTwoLevels, fullPeople } from "../residents";
+export { representativeSample } from "../representative-sample";
+export { retellingsOf, speechModule } from "./speech";
+export { DEFAULT_DRIVES_DATA, createDrivesModule, withDrives } from "./drives";
+export { TRAIT_CHANGE_MODULE } from "./trait-change";
 
 /**
  * P10 producer, not a health engine: the existing Ruling 29/38/39 mortality
@@ -149,7 +188,7 @@ interface Severity {
 }
 
 export const DEFAULT_HEALTH_DATA = healthJson as unknown as HealthData;
-export const HEALTH_MODULE_ID = "core2-health-producer-p10-v1";
+const HEALTH_MODULE_ID = "core2-health-producer-p10-v1";
 const RESULTS_OPENING_GAP_STOPGAP = "SG-HEALTH-results-mode-opening-gap";
 
 export interface HealthCase {
@@ -1235,7 +1274,8 @@ function hearBookedDay(
   }
   for (const id of [...(row.deathsByDate.get(booked) ?? [])].sort()) {
     // An unbuilt holder's death is not built either: it is written as its
-    // result, the seat it leaves (`UnbuiltHolders.died`), and counted.
+    // record (a public record, as anyone's death is) and its result, the seat
+    // it leaves (`UnbuiltHolders.died`), and counted.
     const holders = api.state.people.has(id)
       ? undefined
       : unbuiltHolderOf(api.state as CoreState, id);
@@ -1247,7 +1287,7 @@ function hearBookedDay(
       if (who)
         row.causeOfDeath.set(
           id,
-          assignDeathCause(api, {
+          deathCauseOf(api, found, {
             placeId: who.placeId,
             age: Math.floor(exactAge(api, makeIsoDate(who.birthDate), date)),
             incomeFifth: row.plans.get(id)?.fifth,
@@ -1259,7 +1299,35 @@ function hearBookedDay(
       found.deathEventId = `${data.deathEventKind}:${id}:${date}`;
       found.deathDate = date;
       row.deaths += api.parameter("one");
-      holders.died(api.state as CoreState, id);
+      // Their death is a public record, as anyone's is (the death
+      // certificate): the seat it leaves names it as its cause. A record
+      // names only the people the world holds, so the holder, never built,
+      // is named by id in its facts, and the press, which names a death's
+      // people, does not print it. It is kept where the world keeps the
+      // seat's vacancy and a member's recorded vote, the player's own
+      // places; where they lived is its fact.
+      if (who)
+        api.emit({
+          id: found.deathEventId,
+          date,
+          kind: data.deathEventKind,
+          personIds: [],
+          placeId: [...api.state.visiblePlaceIds][0] ?? who.placeId,
+          source: { ...data.source, asOf: date },
+          publicRecord: true,
+          news: false,
+          facts: {
+            deceasedId: id,
+            deceasedPlaceId: who.placeId,
+            [`event:${found.deathEventId}:${DEATH_CAUSE_FACT_KEY}`]:
+              row.causeOfDeath.get(id) ?? "",
+          },
+        });
+      holders.died(
+        api.state as CoreState,
+        id,
+        who ? found.deathEventId : undefined,
+      );
       continue;
     }
     // A husk whose death falls due is built now, then dies as anyone does.
@@ -1280,7 +1348,7 @@ function hearBookedDay(
       data.deathSeverity,
       true,
     );
-    const died = assignDeathCause(api, {
+    const died = deathCauseOf(api, found, {
       placeId: person.placeId,
       age: Math.floor(exactAge(api, person.birthDate, date)),
       incomeFifth: row.plans.get(id)?.fifth,
@@ -1309,6 +1377,23 @@ function hearBookedDay(
     // Their cash passes to their heirs, or escheats (money audit defect 6).
     settleEstate(api, id, event.id);
   }
+}
+
+/**
+ * The cause of a death: a death that follows a recorded condition is of that
+ * condition (the case's own record); only a death with no condition on record,
+ * or the overdose of someone with the substance-use condition, takes its cause
+ * from the place's age-band shares. One rule for a built person's death and an
+ * unbuilt holder's.
+ */
+function deathCauseOf(
+  api: CoreAPI,
+  found: HealthCase,
+  input: Parameters<typeof assignDeathCause>[1],
+): DeathCause {
+  return found.conditionKey && !input.substanceUse
+    ? { cause: found.conditionKey, recordId: null }
+    : assignDeathCause(api, input);
 }
 
 /**

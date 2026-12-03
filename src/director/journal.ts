@@ -20,6 +20,7 @@ import {
   billTitleSaid,
 } from "../english/bill-names";
 import { topicInSentence } from "../english/policy-names";
+import { laterRecordsOf, officePhrase } from "./journal-later";
 import type { CoreState, IsoDate, PersonId, PersonState } from "../core2/types";
 import {
   addDays,
@@ -63,9 +64,8 @@ import {
   PAST_WORK_SPELL,
   PERSON_MOVED_IN,
   SCHOOL_STARTED,
-  heldSinceRecord,
-  pastWorkOf,
-  preStartHistory,
+  historyEvent,
+  historyOf,
   schoolsAttended,
   sharedHistory,
 } from "../core2/past";
@@ -73,12 +73,9 @@ import { pastParameter } from "../core2/past-module";
 import { moneySaid } from "../english/count-words";
 
 import { spanSaid } from "../english/span-words";
-import type { Moment } from "./types";
+import type { CallbackLink, Moment } from "./types";
 import { tieSide } from "./relation-facts";
-import {
-  OFFICE_DAY_MODULE_ID,
-  type OfficeActRow,
-} from "../core2/modules/office-day";
+import { OFFICE_ACT, OFFICE_DAY_MODULE_ID } from "../core2/modules/office-day";
 
 /** The school year's end, as the director keeps its moment. */
 const SCHOOL_FINISHED = "event:school.finished";
@@ -152,6 +149,44 @@ type JournalMoment = Pick<
   /** Moments of one beat are told together, as one memoir entry. */
   readonly beat?: string;
 };
+
+/**
+ * A person's records of the asked kinds from the simulated past, read from
+ * the one history reader, as the Journal reads a record: its kind, day, place,
+ * the people it names and its facts.
+ */
+function pastOf(
+  core: Readonly<CoreState>,
+  personId: PersonId,
+  kinds: readonly string[],
+) {
+  return historyOf(
+    core as CoreState,
+    { person: personId },
+    { kinds, from: "past" },
+  ).map((event) => ({
+    id: event.id,
+    date: event.date,
+    kind: event.record,
+    placeId: event.placeId,
+    personIds: event.personIds,
+    facts: event.facts ?? {},
+  }));
+}
+
+/** The facts a person was made with (their family, their children), from the one history reader, in the order their record holds them. */
+function madeWith(core: Readonly<CoreState>, personId: PersonId) {
+  return historyOf(
+    core as CoreState,
+    { person: personId },
+    { from: "built" },
+  ).map((event) => ({
+    id: event.id,
+    date: event.date,
+    kind: event.record,
+    facts: event.facts,
+  }));
+}
 
 /**
  * A bill's real name, from the legislature's own record of it, as a
@@ -295,11 +330,12 @@ function householdMoments(
   person: PersonState,
 ): JournalMoment[] {
   const history = (kind: string, personId: PersonId) =>
-    preStartHistory(core as CoreState, { kind, personId });
+    pastOf(core, personId, [kind]);
+  const made = madeWith(core, person.id);
   // Each relative once, from the first family fact that names them.
   const toldOf = new Set<string>();
   const parentIds = new Set(
-    (person.pastFacts ?? [])
+    made
       .filter((fact) =>
         ["family:parent", "family:other-parent"].includes(fact.kind),
       )
@@ -307,7 +343,7 @@ function householdMoments(
   );
   // The parents or siblings of one story, told together as one moment.
   const familyGroups = new Map<string, PersonId[]>();
-  for (const fact of person.pastFacts ?? []) {
+  for (const fact of made) {
     const id = fact.facts?.otherPersonId as PersonId | undefined;
     const kin = id ? core.people.get(id) : undefined;
     const parent = ["family:parent", "family:other-parent"].includes(fact.kind);
@@ -336,7 +372,7 @@ function householdMoments(
   // home together, or the one who lived apart, by the household each is in.
   // Brothers and sisters by their birth against the person's own, older
   // ones together and younger ones together.
-  for (const fact of person.pastFacts ?? []) {
+  for (const fact of made) {
     const otherId = fact.facts?.otherPersonId;
     const relative = otherId ? core.people.get(otherId) : undefined;
     const parent = ["family:parent", "family:other-parent"].includes(fact.kind);
@@ -545,17 +581,17 @@ function householdMoments(
       continue;
     }
     if (!job) continue;
-    const held = heldSinceRecord(core as CoreState, earner.id, job.id);
+    const held = pastOf(core, earner.id, [PAST_WORK_SPELL]).find(
+      (row) => row.facts.jobId === job.id,
+    );
     const employer = employerName(core, job.organizationId, job.id);
     const cause = held?.id ?? job.id;
     // The last spell they started while the person was a child at home who
     // remembers it: the start of the job they hold ("started at ... when I
     // was 15 and still works there"), or the move to it from the one before.
-    const spells = pastWorkOf(core as CoreState, earner.id)
-      .filter((row) => row.kind === PAST_WORK_SPELL)
-      .sort((a, b) =>
-        String(a.facts.startedAt).localeCompare(String(b.facts.startedAt)),
-      );
+    const spells = pastOf(core, earner.id, [PAST_WORK_SPELL]).sort((a, b) =>
+      String(a.facts.startedAt).localeCompare(String(b.facts.startedAt)),
+    );
     const last = spells.at(-one);
     const startedAt = String(last?.facts.startedAt ?? "");
     const remembered =
@@ -616,7 +652,7 @@ function pastWorkMoments(
   core: Readonly<CoreState>,
   person: PersonState,
 ): JournalMoment[] {
-  const records = pastWorkOf(core as CoreState, person.id);
+  const records = pastOf(core, person.id, [PAST_WORK_SPELL, PAST_WORK_OUT]);
   const employer = (row: (typeof records)[number] | undefined) => {
     return row?.facts.organizationId
       ? employerName(core, String(row.facts.organizationId), row.id)
@@ -763,7 +799,7 @@ function pastWorkMoments(
         }),
       );
     } else if (facts.end === "child-born") {
-      const child = (person.pastFacts ?? []).find(
+      const child = madeWith(core, person.id).find(
         (fact) => fact.id === facts.causeRecordId,
       );
       const childId = child?.facts?.otherPersonId as PersonId | undefined;
@@ -918,9 +954,65 @@ function sceneEndingMoments(
 }
 
 /**
- * What the person did in office, read from the acts the office-day engine
- * keeps (a vote, a town hall, an interview): each is a moment the journal
- * tells, citing the act's own record and, for a vote, the bill.
+ * What the history says about the moments the Journal makes from records
+ * (owner, Nov 25: "THE JOURNAL, DIRECTOR, PERSON CARDS, ETC ALL PULL FROM THE
+ * SAME HISTORY"): how much each mattered, the history reader's one score for a
+ * record in the person's own history (src/core2/data/history/mattered.json),
+ * which the ledger reads for the same past; and what it echoes, an earlier
+ * moment whose record the reader names among this one's causes. A moment its
+ * history gives no score keeps none.
+ */
+function withWhatMattered(
+  core: Readonly<CoreState>,
+  personId: PersonId,
+  moments: readonly JournalMoment[],
+): JournalMoment[] {
+  const scores = new Map<string, number>();
+  for (const from of ["built", "past"] as const)
+    for (const event of historyOf(
+      core as CoreState,
+      { person: personId },
+      { from },
+    ))
+      if (event.mattered !== undefined) scores.set(event.id, event.mattered);
+  const recordOf = (moment: JournalMoment) =>
+    moment.causeFactId ?? moment.causeId;
+  const scored = moments.map((moment) => {
+    const score = scores.get(recordOf(moment));
+    return score === undefined
+      ? moment
+      : // A recorded past weighs then what it weighs now, as the ledger's does.
+        { ...moment, impact: score, hindsight: score };
+  });
+  const byRecord = new Map(scored.map((moment) => [recordOf(moment), moment]));
+  return scored.map((moment) => {
+    const event = historyEvent(core as CoreState, recordOf(moment));
+    if (!event) return moment;
+    const echoes = [...event.causeIds]
+      .flatMap((id) => {
+        const earlier = byRecord.get(id);
+        return earlier && earlier !== moment && earlier.date <= moment.date
+          ? [earlier]
+          : [];
+      })
+      .map((earlier): CallbackLink => ({
+        earlierId: earlier.id,
+        earlierKind: "moment",
+        otherId: earlier.counterpartIds[zero] ?? personId,
+        reason: "caused",
+        strength: earlier.impact,
+      }));
+    return echoes.length
+      ? { ...moment, echoes: [...moment.echoes, ...echoes] }
+      : moment;
+  });
+}
+
+/**
+ * What the person did in office, read from the one history reader (the
+ * office-day engine's acts, `office-act`: a vote, a town hall, an
+ * interview): each is a moment the journal tells, citing the act's own
+ * record and, for a vote, the bill.
  */
 function officeActMoments(
   core: Readonly<CoreState>,
@@ -929,11 +1021,30 @@ function officeActMoments(
   told: ReadonlySet<string>,
 ): JournalMoment[] {
   if (!core.modules.has(OFFICE_DAY_MODULE_ID)) return [];
-  const api = coreAPI(core as CoreState);
-  const bills = api.moduleState(LEGISLATURE_MODULE_ID).table("bills");
-  const acts = api.moduleState(OFFICE_DAY_MODULE_ID).table("acts");
-  return (acts.rows() as unknown as OfficeActRow[])
-    .filter((act) => act.personId === personId)
+  const bills = coreAPI(core as CoreState)
+    .moduleState(LEGISLATURE_MODULE_ID)
+    .table("bills");
+  return historyOf(
+    core as CoreState,
+    { person: personId },
+    { kinds: [OFFICE_ACT] },
+  )
+    .flatMap((event) => {
+      // The office day's own acts name their kind; an act a state office
+      // logged as its own record is told by that office's scenes.
+      const facts = event.facts;
+      return facts?.kind
+        ? [
+            {
+              id: event.id,
+              date: event.date,
+              kind: facts.kind,
+              detail: facts.detail ?? "",
+              recordId: facts.recordId ?? "",
+            },
+          ]
+        : [];
+    })
     .flatMap((act): JournalMoment[] => {
       const moment = (causeKind: string, actFacts?: Facts): JournalMoment => ({
         id: act.id,
@@ -999,7 +1110,8 @@ export function composeJournal(
     moment.counterpartIds.find((id) => person.knownIds.has(id)) ??
     moment.counterpartIds[zero];
 
-  const factsById = new Map((person.pastFacts ?? []).map((f) => [f.id, f]));
+  const made = madeWith(core, personId);
+  const factsById = new Map(made.map((f) => [f.id, f]));
 
   // How the person refers to someone: a relative by relation, anyone else by
   // name, and only someone whose name they know.
@@ -1057,13 +1169,32 @@ export function composeJournal(
     const text = placeLabel(placeId);
     return text ? { text, sourceRecordIds: [placeId!] } : null;
   };
+  // Where a record happened, from the record itself: the log's row of play,
+  // or the simulated past's. Read once, the first time a chapter is titled.
+  let placesOfPast: Map<string, string> | undefined;
+  const placeOfRecord = (recordId: string): string | undefined => {
+    const played = core.durableLog.get(recordId)?.placeId;
+    if (played) return played;
+    placesOfPast ??= new Map(
+      historyOf(
+        core as CoreState,
+        { person: personId },
+        { from: "past" },
+      ).flatMap((event) =>
+        event.placeId ? [[event.id, event.placeId] as const] : [],
+      ),
+    );
+    return placesOfPast.get(recordId);
+  };
 
   // The run's work records before the start: each names its own employer.
   const pastWorkIds = new Set(
-    pastWorkOf(core as CoreState, personId).map((row) => row.id),
+    pastOf(core, personId, [PAST_WORK_SPELL, PAST_WORK_OUT]).map(
+      (row) => row.id,
+    ),
   );
   /** The recorded facts a moment can be told with. */
-  const factsFor = (moment: JournalMoment): Facts | null => {
+  const baseFactsFor = (moment: JournalMoment): Facts | null => {
     const facts: Facts = { ...moment.actFacts };
     const fact = moment.causeFactId
       ? factsById.get(moment.causeFactId)
@@ -1137,10 +1268,9 @@ export function composeJournal(
     // before it, who came with them (the moves engine holds a mover back for
     // children at home).
     if (moment.causeKind === "moved") {
-      const move = preStartHistory(core as CoreState, {
-        kind: PERSON_MOVED_IN,
-        personId,
-      }).find((entry) => entry.id === moment.causeId);
+      const move = pastOf(core, personId, [PERSON_MOVED_IN]).find(
+        (entry) => entry.id === moment.causeId,
+      );
       const from = placeLabel(String(move?.facts.fromPlaceId ?? ""));
       // Only a place that is not the one they moved to (a county and its
       // seat are one answer).
@@ -1150,9 +1280,20 @@ export function composeJournal(
         !(placeName(person.placeId)?.text ?? "").endsWith(from)
       )
         facts["moved-from"] = { text: from, sourceRecordIds: [move.id] };
-      const children = (person.pastFacts ?? []).flatMap((entry) => {
+      // Who came is what the move's own record says (the moves engine names
+      // the children at home that day, in its people or its `childIds`), not
+      // every child born before it: a grown child living elsewhere stayed.
+      const cameWith = new Set<string>([
+        ...(move?.personIds ?? []),
+        ...String(move?.facts.childIds ?? "")
+          .split(" ")
+          .filter(Boolean),
+      ]);
+      const children = made.flatMap((entry) => {
         const child =
-          entry.kind === "family:child" && entry.date < moment.date
+          entry.kind === "family:child" &&
+          entry.date < moment.date &&
+          cameWith.has(String(entry.facts?.otherPersonId))
             ? core.people.get(entry.facts?.otherPersonId as PersonId)
             : undefined;
         const relation = child ? kin.get(child.id) : undefined;
@@ -1190,16 +1331,15 @@ export function composeJournal(
     // A child born to them: how old they were, and whether the first.
     if (moment.causeKind === "family:child") {
       facts["age-then"] = ageThen(person.birthDate, person.id);
-      const earlier = (person.pastFacts ?? []).some(
+      const earlier = made.some(
         (entry) => entry.kind === "family:child" && entry.date < moment.date,
       );
       if (!earlier)
         facts.firstborn = {
           text:
             core.people.get(
-              (person.pastFacts ?? []).find(
-                (entry) => entry.id === moment.causeFactId,
-              )?.facts?.otherPersonId as PersonId,
+              made.find((entry) => entry.id === moment.causeFactId)?.facts
+                ?.otherPersonId as PersonId,
             )?.givenName ?? "yes",
           sourceRecordIds: [moment.causeFactId ?? moment.causeId],
         };
@@ -1417,6 +1557,15 @@ export function composeJournal(
     return facts;
   };
 
+  // An entry is told looking back (owner, Nov 24, page 1): beside the facts of
+  // its own day it carries what the person's later records say, with their
+  // ids, as of the page's last day (journal-later.ts).
+  const laterOf = laterRecordsOf(core, personId, options.through ?? core.date);
+  const factsFor = (moment: JournalMoment): Facts | null => {
+    const own = baseFactsFor(moment);
+    return own ? { ...laterOf(moment.date), ...own } : own;
+  };
+
   // Each line is the English engine's: the director says which line it is,
   // what the records give it and the stage they put it in.
   const render = (
@@ -1502,11 +1651,13 @@ export function composeJournal(
           ),
       ),
     ),
-    ...sceneEndingMoments(core, book, personId),
-    ...householdMoments(core, person),
-    ...pastWorkMoments(core, person),
-    ...comingOfAgeMoments(core, person),
-    ...schoolFinishedMoments(core, person),
+    ...withWhatMattered(core, personId, [
+      ...sceneEndingMoments(core, book, personId),
+      ...householdMoments(core, person),
+      ...pastWorkMoments(core, person),
+      ...comingOfAgeMoments(core, person),
+      ...schoolFinishedMoments(core, person),
+    ]),
   ]
     .filter((moment) => moment.date <= through)
     .sort(
@@ -1676,7 +1827,11 @@ export function composeJournal(
       (ownTitle && ownTitle.text !== chapter.title)
     ) {
       chapterKind = turn ? row.kindPrefix : undefined;
-      const place = placeName(person.placeId);
+      // The chapter is titled by where its own first record happened (a
+      // birth in Haskins opens "Haskins"), and by where they live now only
+      // when that record names no place.
+      const place =
+        placeName(placeOfRecord(moment.causeId)) ?? placeName(person.placeId);
       const title =
         ownTitle ??
         render(
@@ -2151,7 +2306,9 @@ export function composeJournal(
     home.lines.sort((a, b) => a.date.localeCompare(b.date));
   }
   const kept = chapters.filter((row) => row.lines.length > zero);
-  linkLines(core, book.momentsById, kept);
+  // Every moment the entries tell, the ledger's and the history's, so a
+  // line whose record the one before caused is joined by that cause.
+  linkLines(core, momentsById, kept);
   // A line its records say came of the one before opens on that ("Because
   // of that, ..."); one after a month or more, on the time that passed
   // ("Three months later, ..."). Feeling and a short wait need no words.
@@ -2190,7 +2347,9 @@ function namesOf(core: Readonly<CoreState>, recordId: string): Set<string> {
 }
 
 /** The person's mood in a moment, by the sign of its channels' sum. */
-function moodOf(moment: Moment | undefined): number {
+function moodOf(
+  moment: { readonly channels?: Moment["channels"] } | undefined,
+): number {
   const sum = (moment?.channels ?? []).reduce(
     (total, row) => total + row.contribution,
     zero,
@@ -2204,7 +2363,13 @@ function moodOf(moment: Moment | undefined): number {
  */
 function linkLines(
   core: Readonly<CoreState>,
-  moments: ReadonlyMap<string, Moment>,
+  moments: ReadonlyMap<
+    string,
+    {
+      readonly echoes: Moment["echoes"];
+      readonly channels?: Moment["channels"];
+    }
+  >,
   chapters: JournalChapter[],
 ): void {
   let before: JournalLine | undefined;
@@ -2310,16 +2475,9 @@ function officeHolding(
       ? (offices.get(term.officeId) as unknown as
           { title?: string; seats?: number } | undefined)
       : undefined;
-    if (!office?.title) return undefined;
-    // One of several seats takes an article: "a council member", but "mayor".
-    const article = /^[aeiou]/i.test(office.title) ? "an" : "a";
-    return {
-      text:
-        (office.seats ?? one) > one
-          ? `${article} ${office.title}`
-          : office.title,
-      sourceRecordIds: [term!.id],
-    };
+    const said = office ? officePhrase(office) : undefined;
+    if (!said) return undefined;
+    return { text: said, sourceRecordIds: [term!.id] };
   };
 }
 

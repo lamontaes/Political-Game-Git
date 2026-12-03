@@ -1,6 +1,8 @@
 {
   "about": "Control names for the play screen: what each choice button does and the label for what ended a skip, named like any other control. They are not lines anyone says; the English engine's words replace them when it has them.",
   "creator": {
+    "nothingToReset": "Nothing has been changed yet.",
+    "nothingToUndo": "There is no change to undo yet.",
     "people": "people",
     "about": "about",
     "countyLine": "in {county}",
@@ -9,10 +11,27 @@
     "missingGender": "Choose a gender to continue.",
     "missingName": "Type a first and last name to continue.",
     "missingPlace": "Choose where you are from to continue.",
+    "lock": "Lock {row}",
+    "rows": {
+      "gender": "Gender",
+      "name": "Name",
+      "birthday": "Birthday",
+      "town": "Town"
+    },
     "lookTabs": {
       "everyday": "Everyday",
       "formal": "Formal"
     }
+  },
+  "choiceMenu": {
+    "find": "Search"
+  },
+  "datePicker": {
+    "year": "Year",
+    "month": "Month",
+    "day": "Day",
+    "decade": "{decade}s",
+    "pick": "Pick a day"
   },
   "debate": {
     "title": "Debate invitation",
@@ -170,7 +189,6 @@
     "school": "School",
     "history": "History",
     "knows": "Knows",
-    "noColleagues": "Knows no one in office yet",
     "tieWords": {
       "coworker": "Works with",
       "contact": "Knows",
@@ -281,6 +299,9 @@
     "furthest": "Furthest step",
     "none": "none",
     "step": "Step",
+    "specs": "Specs",
+    "specPasses": "passes",
+    "specNot": "not yet",
     "label": "Label",
     "status": "Status",
     "evidence": "Evidence",
@@ -451,7 +472,6 @@
     "leave": "Leave",
     "version": "Version",
     "fullScreen": "Full screen",
-    "fullScreenUnavailable": "Full screen is unavailable.",
     "devMode": "Dev mode",
     "quitToTitle": "Quit to title",
     "colorBlind": "Color-blind colors",
@@ -691,22 +711,6 @@
     "federal": "Federal"
   },
   "travel": {
-    "why": "Why it's listed",
-    "reasons": {
-      "work": "You work here",
-      "family": "Someone in your family works here",
-      "study": "Someone in your home goes to school here",
-      "studySelf": "You go to school here",
-      "known": "Someone you know works here",
-      "action": "Something to do now",
-      "serve": "You serve in office",
-      "member": "Your party's office",
-      "seat": "Your office",
-      "ownMeeting": "Your board meets today",
-      "meeting": "Its board meets today",
-      "filing": "You can file to run for office here",
-      "large": "One of the town's biggest workplaces"
-    },
     "memberHere": "Your party's office",
     "filing": "Filing office",
     "go": "Go to",
@@ -720,10 +724,11 @@
     "groupFiling": "Where you file",
     "groupTrail": "Campaign",
     "openLabel": "Open",
-    "whoIsThere": "Who's there",
+    "peopleOfInterest": "People of interest",
     "whatICanDo": "What I can do there"
   },
   "time": {
+    "stopped": "Something is waiting for you. Press Continue first.",
     "hour": "Hour",
     "day": "Day",
     "week": "Week",
@@ -837,7 +842,6 @@
     "seat": "seat",
     "yourMembers": "Your members",
     "leaders": "Leaders",
-    "notChosenHere": "Not chosen by this place's voters",
     "votes": "Votes",
     "yes": "Yes",
     "no": "No",
@@ -847,7 +851,6 @@
     "adopted": "Adopted",
     "elected": "Elected",
     "takesOffice": "Takes office",
-    "searchIssues": "Search issues",
     "issueFilter": {
       "level": "Level",
       "force": "In force",
@@ -1130,6 +1133,7 @@
     "live": "Live"
   },
   "talkBox": {
+    "noLie": "There is nothing false you could say here.",
     "continue": "Continue",
     "skipScene": "Skip scene",
     "markGap": "Mark gap"
@@ -1222,7 +1226,7 @@
     "riseBack": "Back to one amount",
     "risePercentNeeded": "Enter a percent above zero to draft this.",
     "riseYearsNeeded": "Enter two years or more to draft this.",
-    "riseDateNeeded": "Pick the day of the first increase to draft this.",
+    "riseDateNeeded": "Pick a day after today for every date, in order, to draft this.",
     "riseNeedsAmount": "Nothing is in force today, so there is no amount to increase by a percent.",
     "askedCarried": "{name} agreed to carry your bill.",
     "askedRefused": "{name} said no to sponsoring your bill, so nothing was filed.",
@@ -1414,10 +1418,34 @@
     "front-pick": "Play as",
     "cr-screen": "Start a life"
   },
+  "campaignLog": {
+    "title": "Log",
+    "reached": "{n} reached",
+    "asked": "{n} asked",
+    "yes": "{n} said yes",
+    "warmer": "+{n}",
+    "cooler": "\u2212{n}",
+    "acts": {
+      "door": "Doors",
+      "volunteer-door": "Volunteers",
+      "speech": "Speech",
+      "interview": "Interview",
+      "town-hall": "Forum",
+      "debate": "Debate",
+      "ad": "Ad",
+      "attack-ad": "Attack",
+      "donation-ask": "Calls",
+      "constituent-case": "Casework",
+      "mail": "Mail",
+      "event": "Event",
+      "endorsement-ask": "Endorsements",
+      "poll": "Poll"
+    }
+  },
   "campaignBoard": {
     "title": "Campaign",
     "money": "The money",
-    "trail": "Go out on the trail",
+    "trail": "More",
     "raised": "Raised",
     "spent": "Spent",
     "volunteers": "Volunteers",
@@ -1438,11 +1466,13 @@
     "endorsements": "Endorsements",
     "go": "Go",
     "howLong": "How long",
+    "hall": "Hall",
     "notToday": "Not today",
     "groupOut": "Out and about",
     "groupAsk": "Ask",
     "groupMoney": "Money",
     "groupSpeak": "Speak",
+    "platform": "Platform",
     "debate": "Debate",
     "speech": "Give a speech"
   },

@@ -29,10 +29,9 @@ import lookup from "../data/places/place-lookup.json" with { type: "json" };
 import { addDays, makeIsoDate } from "../kernel/dates";
 import type { ModuleRow } from "../module-data";
 import { seededUnit } from "../seeded";
-import { registerModule } from "../state";
-import type { CoreAPI, CoreModule, CoreState } from "../types";
-import { stateLawInForce } from "./laws";
-import { carriedLink, WEB_LINKS } from "./outcome-web";
+import type { CoreAPI, CoreModule } from "../types";
+import { stateLawInForce } from "./laws-reads";
+import { carriedLink, WEB_LINKS } from "../outcome-web-model";
 import { residentsOf, STATES } from "./budgets";
 
 export const CLIMATE_MODULE_ID = "climate";
@@ -270,7 +269,7 @@ export function hazardRate(
 }
 
 /** The last day FEMA's record of real disasters covers: after it the climate's hazard levels make the weather. */
-export const RECORD_END: string = history.recordEnd;
+export { RECORD_END } from "../national-disaster-record";
 
 /** The hazard a FEMA incident type belongs to (flood, storm or wildfire), or none. */
 export function hazardOfIncident(incidentType: string): Hazard | undefined {
@@ -318,10 +317,4 @@ export function stateHazardRate(
   return (
     (cell[seasonOf(month)]! / history.years / 3) * hazardFactor(api, hazard)
   );
-}
-
-/** Install the engine in a world (after the laws and the outside budgets). */
-export function openClimate(core: CoreState): void {
-  if (!core.modules.has(CLIMATE_MODULE_ID))
-    registerModule(core, CLIMATE_MODULE);
 }

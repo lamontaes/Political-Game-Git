@@ -39,7 +39,11 @@ import {
   type Fact,
   type Said,
 } from "../english/conversation-words";
-import { questionAbout, questionTo } from "../english/question-names";
+import {
+  questionAbout,
+  questionPlainWords,
+  questionTo,
+} from "../english/question-names";
 import rulesFile from "./data/sittings.json" with { type: "json" };
 import type {
   Conversation,
@@ -63,7 +67,14 @@ const RULES = rulesFile as unknown as {
   moves: readonly InterviewMove[];
   lie: InterviewMove;
   declined: string;
-  stages: { only: string; first: string; next: string; last: string };
+  stages: {
+    only: string;
+    first: string;
+    next: string;
+    last: string;
+    /** The asker's push on an answer, and the answers to it. */
+    push: string;
+  };
   order: {
     carryOn: readonly SittingMove[];
     keepShort: readonly SittingMove[];
@@ -81,6 +92,8 @@ const RULES = rulesFile as unknown as {
           answers: string;
           close: string;
           takePrefix: string;
+          /** The asker's push on an answer, by the answer's move (`<pushPrefix><move>`). */
+          pushPrefix: string;
         };
       }
     >
@@ -169,6 +182,10 @@ export interface Sitting {
   /** What the player said, by question. */
   readonly said: Map<string, InterviewAnswer>;
   now?: Asking;
+  /** The asker has pushed on the answer to the question now put (one push a question). */
+  pushed?: boolean;
+  /** What the player said first to the question now put, so a push is not answered in the same words. */
+  firstSaid?: string;
   /** How far the player's replies reach (above zero: carries a talk on). */
   readonly reach: number;
   /** The player said nothing to at least one question. */
@@ -278,6 +295,13 @@ function askingFor(
   };
   const to = questionTo(question);
   if (to) facts.to = { text: to, sourceRecordIds: cited };
+  // Each side's own reason on the question (question-names.json `reasons`),
+  // so a stand in the interview says why (pre-grade, Nov 25: "I'm opposed to
+  // {about}." gave none). A line names the side whose reason it says.
+  const plainWords = questionPlainWords(question);
+  for (const key of ["reason-for", "reason-against"] as const)
+    if (plainWords[key])
+      facts[key] = { text: plainWords[key], sourceRecordIds: cited };
   // Their stand is the platform they filed, else a vote of theirs or their
   // own view; with none of those they have none, and the sitting never states
   // one for them. It only decides which side is offered first: the player is
@@ -493,6 +517,69 @@ function stageOf(sitting: Sitting): string {
 }
 
 /**
+ * The answers the player may give to the question now put, ranked by their
+ * traits, and the lie where it is allowed; false where none can be worded. On
+ * a push (`sitting.pushed`) the answers are worded at the push stage, and one
+ * in the same words as the first answer is not offered again.
+ */
+function offer(
+  core: CoreState,
+  conversation: Conversation,
+  data: ConversationData,
+  asking: Asking,
+  subjectId: string,
+): boolean {
+  const sitting = conversation.sitting!;
+  const { row } = sitting;
+  const subjects = settingsOf(row.kind).subjects;
+  const { playerId } = conversation;
+  const round = sitting.pushed ? `:${RULES.stages.push}` : "";
+  const answered = (key: string, part: "answers" | "lie") =>
+    asking.answers.has(key)
+      ? word(core, data, {
+          speakerId: playerId,
+          subject: subjects.answers,
+          part,
+          facts: asking.answerFacts.get(key) ?? asking.facts,
+          momentKey: `${row.id}:${sitting.at}:${key}${round}`,
+          ...(sitting.pushed ? { stage: RULES.stages.push } : {}),
+          // The other side is said with the plain pieces of its own side.
+          ...(part === "answers"
+            ? { keys: [key === OTHER_SIDE ? "plain" : key] }
+            : {}),
+        })
+      : null;
+  const choiceFor = (key: string, said: Said): ConversationChoice => ({
+    key: `${sitting.at}${round}:${key}`,
+    move: key,
+    text: said.text,
+    answers: subjectId,
+    lie: key === RULES.lie,
+    sourceRecordIds: said.sourceRecordIds,
+    wording: said.wording,
+  });
+  const offered = [...RULES.moves, OTHER_SIDE].flatMap((move) => {
+    const said = answered(move, "answers");
+    return said && said.text !== sitting.firstSaid
+      ? [choiceFor(move, said)]
+      : [];
+  });
+  if (!offered.length) return false;
+  // Ranked by the player's traits: someone who carries a talk on sees the
+  // answers that say more first, someone who keeps it short the brief ones.
+  const order =
+    sitting.reach >= zero ? RULES.order.carryOn : RULES.order.keepShort;
+  conversation.choices = offered.sort(
+    (a, b) =>
+      order.indexOf(a.move as SittingMove) -
+      order.indexOf(b.move as SittingMove),
+  );
+  const lie = answered(RULES.lie, "lie");
+  conversation.lies = lie ? [choiceFor(RULES.lie, lie)] : [];
+  return true;
+}
+
+/**
  * Puts the next question, with the four answers the record allows and the lie
  * where it allows one; once every question is put, ends the sitting.
  */
@@ -504,7 +591,7 @@ function put(
   const sitting = conversation.sitting!;
   const { row } = sitting;
   const subjects = settingsOf(row.kind).subjects;
-  const { playerId, otherId } = conversation;
+  const { otherId } = conversation;
   conversation.choices = [];
   conversation.lies = [];
   while (sitting.at < sitting.asking.length) {
@@ -527,48 +614,10 @@ function put(
       sitting.at += one;
       continue;
     }
-    const answered = (key: string, part: "answers" | "lie") =>
-      asking.answers.has(key)
-        ? word(core, data, {
-            speakerId: playerId,
-            subject: subjects.answers,
-            part,
-            facts: asking.answerFacts.get(key) ?? asking.facts,
-            momentKey: `${row.id}:${sitting.at}:${key}`,
-            // The other side is said with the plain pieces of its own side.
-            ...(part === "answers"
-              ? { keys: [key === OTHER_SIDE ? "plain" : key] }
-              : {}),
-          })
-        : null;
-    const choiceFor = (key: string, said: Said): ConversationChoice => ({
-      key: `${sitting.at}:${key}`,
-      move: key,
-      text: said.text,
-      answers: subjectId,
-      lie: key === RULES.lie,
-      sourceRecordIds: said.sourceRecordIds,
-      wording: said.wording,
-    });
-    const offered = [...RULES.moves, OTHER_SIDE].flatMap((move) => {
-      const said = answered(move, "answers");
-      return said ? [choiceFor(move, said)] : [];
-    });
-    if (!offered.length) {
+    if (!offer(core, conversation, data, asking, subjectId)) {
       sitting.at += one;
       continue;
     }
-    // Ranked by the player's traits: someone who carries a talk on sees the
-    // answers that say more first, someone who keeps it short the brief ones.
-    const order =
-      sitting.reach >= zero ? RULES.order.carryOn : RULES.order.keepShort;
-    conversation.choices = offered.sort(
-      (a, b) =>
-        order.indexOf(a.move as SittingMove) -
-        order.indexOf(b.move as SittingMove),
-    );
-    const lie = answered(RULES.lie, "lie");
-    conversation.lies = lie ? [choiceFor(RULES.lie, lie)] : [];
     lineOf(conversation, otherId, subjectId, "ask", line);
     sitting.now = asking;
     return conversation;
@@ -636,7 +685,65 @@ function next(
   const sitting = conversation.sitting!;
   sitting.at += one;
   delete sitting.now;
+  delete sitting.pushed;
+  delete sitting.firstSaid;
   return put(core, conversation, data);
+}
+
+/**
+ * The asker pushes on the answer just given (owner, Dec 1, Desk Q12:
+ * interviews of 8 to 15 exchanges, "with follow-ups that push on his
+ * answers"), in words written for that answer's move and the side it put on
+ * the record, and the player answers again. Once a question; false where no
+ * push can be worded for the answer, and the sitting moves on as before.
+ */
+function push(
+  core: CoreState,
+  conversation: Conversation,
+  data: ConversationData,
+  move: string,
+  answer: InterviewAnswer,
+  said: string,
+): boolean {
+  const sitting = conversation.sitting!;
+  const { row, now } = sitting;
+  const prefix = settingsOf(row.kind).subjects.pushPrefix;
+  if (sitting.pushed || !now || !prefix) return false;
+  const side =
+    answer.position === null || answer.position === undefined
+      ? "said-none"
+      : answer.position > zero
+        ? "said-for"
+        : answer.position < zero
+          ? "said-against"
+          : "said-none";
+  const line = word(core, data, {
+    speakerId: conversation.otherId,
+    subject: `${prefix}${move}`,
+    part: "ask",
+    facts: {
+      ...row.ties,
+      ...now.facts,
+      ...(now.rival ? { rival: now.rival } : {}),
+      [side]: {
+        text: "yes",
+        sourceRecordIds: [answer.recordId ?? row.filingId ?? row.id],
+      },
+    },
+    momentKey: `${row.id}:${sitting.at}:${move}:push`,
+    stage: RULES.stages.push,
+  });
+  if (!line) return false;
+  sitting.pushed = true;
+  sitting.firstSaid = said;
+  const subjectId = `${settingsOf(row.kind).subjects.question}:${row.id}:${sitting.at}`;
+  if (!offer(core, conversation, data, now, subjectId)) {
+    delete sitting.pushed;
+    delete sitting.firstSaid;
+    return false;
+  }
+  lineOf(conversation, conversation.otherId, subjectId, "ask", line);
+  return true;
 }
 
 /** The player picks a way to answer the question put. */
@@ -661,8 +768,20 @@ export function saySitting(
     sourceRecordIds: choice.sourceRecordIds,
     ...(choice.wording ? { wording: choice.wording } : {}),
   });
+  // The answer given last to a question is the one on the record.
   sitting.said.set(answer.question, answer);
   take(core, conversation, data, answer.move ?? choice.move, answer);
+  if (
+    push(
+      core,
+      conversation,
+      data,
+      answer.move ?? choice.move,
+      answer,
+      choice.text,
+    )
+  )
+    return conversation;
   return next(core, conversation, data);
 }
 
@@ -674,13 +793,17 @@ export function declineInSitting(
 ): Conversation {
   const sitting = conversation.sitting!;
   if (!sitting.now) return conversation;
-  const plain: InterviewMove = "plain";
-  sitting.said.set(sitting.now.question, {
-    question: sitting.now.question,
-    position: null,
-    move: plain,
-  });
-  sitting.passed = true;
+  // Silence after a push keeps the answer already given: only a question the
+  // player never answered is passed.
+  if (!sitting.pushed) {
+    const plain: InterviewMove = "plain";
+    sitting.said.set(sitting.now.question, {
+      question: sitting.now.question,
+      position: null,
+      move: plain,
+    });
+    sitting.passed = true;
+  }
   take(core, conversation, data, RULES.declined);
   return next(core, conversation, data);
 }

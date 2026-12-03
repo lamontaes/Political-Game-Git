@@ -9,59 +9,66 @@ import { coreAPI } from "../core2/state";
 import { isFeeLevelSeries } from "../core2/fee-levels";
 import { AMOUNT_SERIES, lawHere } from "../core2/modules/laws";
 import { BUDGETS_MODULE_ID, governments } from "../core2/modules/budgets";
-import { keyPeopleOf } from "../core2/opening-key-people";
+import { keyPeopleOf } from "../core2/modules/people";
 import { faceOf, scenePlace, type PersonFace } from "./scene";
 import {
-  OFFICES_MODULE_ID,
+  officeById,
   officesOfState,
+  servingTermsOf,
   pastElections,
   seatsOfOffices,
+  termById,
   townSeats,
 } from "../core2/modules/offices";
-import { choosesPresident } from "../core2/electorate-places";
-import { federalOffices } from "../core2/offices-state";
+import { choosesPresident } from "../core2/modules/campaigns";
+import { federalOffices } from "../core2/modules/offices";
 import { corePlaceStateIdentities } from "../core2/place-lookup";
 import { lawChain } from "../core2/modules/laws";
 import { repealFor } from "./legislature";
 import { LAW_SERIES } from "../core2/laws-in-force";
 import {
   announceCandidacy,
+  type AnnounceWay,
   atLargeGroup,
   campaigning,
   checkEligibility,
-  ELECTIONS_MODULE_ID,
   fileCandidacy,
   filingOfficeFor,
+  filingOf,
   filingRulesFor,
+  filingsInContest,
+  filingsOfPerson,
   filingWindowOpen,
   playerContests,
   notYourOfficeWhy,
   playerFilingBar,
   seatIsAnotherDistrict,
   type ContestRow,
-  type FilingRow,
+  contestOf,
+  allContests,
 } from "../core2/modules/elections";
 import {
   candidateIdentity,
   petitionNeededHere,
   resultOf,
 } from "../core2/modules/voting";
-import { platformForContest } from "../core2/modules/candidacy";
 import {
+  LOCAL_LEVELS,
   PARTIES_MODULE_ID,
-  joinParty,
   partiesHere,
+  partyTie,
+  playerRaceReachable,
+} from "../core2/modules/elections";
+import {
+  joinParty,
   nextPartyMeeting,
   partyAgreement,
   partyMemberIds,
   partyStands,
-  partyTie,
-} from "../core2/modules/parties";
+} from "../core2/modules/campaigns";
 import { policyNames, standWords } from "./words";
 import type { CoreAPI, CoreState } from "../core2/types";
 import { ownRace } from "./results";
-
-const LOCAL_LEVELS = new Set(["city", "township", "county"]);
 
 /** A state's seats in Congress, as the offices engine kinds them. */
 const CONGRESS_KINDS = new Set(["us-senate", "us-house"]);
@@ -269,10 +276,7 @@ function partyFacts(core: CoreState, place: string) {
 export function governmentView(core: CoreState, personId: string) {
   const api = coreAPI(core);
   const place = facePlace(core, personId);
-  const filings = api
-    .moduleState(ELECTIONS)
-    .table("filings")
-    .query("byPerson", [personId]) as unknown as FilingRow[];
+  const filings = filingsOfPerson(api, personId);
   const seats = townSeats(api);
   // Who sets each level's law: the government its seats name ("Texas").
   const governmentOf = new Map<string, string>();
@@ -340,12 +344,7 @@ export function governmentView(core: CoreState, personId: string) {
     })),
     // Whether the person serves in any office at all, the town's or not (a member of Congress
     // from another district): the Your office tab opens for them (legislation, item 7).
-    holdsOffice: (
-      api
-        .moduleState("core2-offices-v1")
-        .table("terms")
-        .query("byPerson", [personId]) as unknown as { status: string }[]
-    ).some((term) => term.status === "serving"),
+    holdsOffice: servingTermsOf(api, personId).length > 0,
     seats: seats.map(({ office, seat, holder }) => ({
       officeId: office.id,
       title: office.title,
@@ -362,11 +361,7 @@ export function governmentView(core: CoreState, personId: string) {
       // Only races the world ran: the history before the opening carries an
       // average share for the office, not a count, so it is not shown.
       elections: pastElections(api, seat.id).filter(
-        (e) =>
-          (
-            api.moduleState(OFFICES_MODULE_ID).table("terms").get(e.termId) as
-              { reached?: string } | undefined
-          )?.reached !== "in office at the opening",
+        (e) => termById(api, e.termId)?.reached !== "in office at the opening",
       ),
       // Who won the seat's last race and has not taken office yet.
       elect: electOf(api, seat.id),
@@ -399,14 +394,7 @@ export function governmentView(core: CoreState, personId: string) {
             {
               title: contest.title,
               seat: {
-                bodyName:
-                  (
-                    api
-                      .moduleState(OFFICES_MODULE_ID)
-                      .table("offices")
-                      .get(contest.officeId) as unknown as
-                      { bodyName?: string } | undefined
-                  )?.bodyName ?? null,
+                bodyName: officeById(api, contest.officeId)?.bodyName ?? null,
               },
             },
           ]) ?? spokenOffice(filingOfficeFor(api, contest.id).filedWith),
@@ -458,12 +446,7 @@ function nextFiling(core: CoreState) {
   const today = core.date;
   const opensOn = (c: ContestRow) =>
     c.filingOpens && c.filingOpens > today ? c.filingOpens : today;
-  const next = (
-    api
-      .moduleState(ELECTIONS)
-      .table("contests")
-      .rows() as unknown as ContestRow[]
-  )
+  const next = (allContests(api) as unknown as ContestRow[])
     .filter((c) => c.filingDeadline >= today)
     .sort(
       (a, b) =>
@@ -493,18 +476,29 @@ function nextFiling(core: CoreState) {
 export function localRaces(core: CoreState) {
   const api = coreAPI(core);
   if (!core.modules.has(ELECTIONS)) return { date: null, races: [] };
-  const elections = api.moduleState(ELECTIONS);
-  const contests = (
-    elections.table("contests").rows() as unknown as ContestRow[]
-  ).filter(
-    (contest) =>
-      LOCAL_LEVELS.has(contest.level) && contest.electionDate >= core.date,
+  // The town's own races, and above it the ones the player could run in (the engine's
+  // one rule, `playerRaceReachable`): a state legislature's and Congress's seats at home.
+  const ahead = (allContests(api) as unknown as ContestRow[]).filter(
+    (contest) => contest.electionDate >= core.date,
   );
-  const date = contests.reduce<string | null>(
-    (first, contest) =>
-      !first || contest.electionDate < first ? contest.electionDate : first,
-    null,
+  // Above the town, only each such office's next election: the page lists a coming ballot,
+  // never the same seat again for every year the engine has scheduled.
+  const nextAbove = nextOwnContests(
+    api,
+    ahead.filter((contest) => !LOCAL_LEVELS.has(contest.level)),
   );
+  const contests = ahead.filter(
+    (contest) => LOCAL_LEVELS.has(contest.level) || nextAbove.has(contest.id),
+  );
+  // The town's next ballot day is its own local elections' (the day the page names); a state or
+  // federal race the player could run in joins it by its office's own next election below.
+  const date = contests
+    .filter((contest) => LOCAL_LEVELS.has(contest.level))
+    .reduce<string | null>(
+      (first, contest) =>
+        !first || contest.electionDate < first ? contest.electionDate : first,
+      null,
+    );
   // The viewer's room, for the candidates' headshots (the same faces the
   // People map draws).
   const place = facePlace(core, core.playerId ?? undefined);
@@ -528,12 +522,7 @@ export function localRaces(core: CoreState) {
     .filter(({ contest, group }) => group[0]!.id === contest.id)
     .map(({ contest, group }) => {
       const filers = group
-        .flatMap(
-          (seat) =>
-            elections
-              .table("filings")
-              .query("byContest", [seat.id]) as unknown as FilingRow[],
-        )
+        .flatMap((seat) => filingsInContest(api, seat.id))
         // Everyone running: filed, and announced while the window is ahead
         // (owner, Nov 17: "other people should be able to announce").
         .filter(campaigning)
@@ -577,12 +566,8 @@ export function localRaces(core: CoreState) {
       const announced = core.playerId
         ? group.some(
             (seat) =>
-              (
-                elections
-                  .table("filings")
-                  .get(`filing:${seat.id}:${core.playerId}`) as unknown as
-                  FilingRow | undefined
-              )?.status === "announced",
+              filingOf(api, `filing:${seat.id}:${core.playerId}`)?.status ===
+              "announced",
           )
         : false;
       const cannotFile = cannotFileFor(api, core.playerId, contest.id);
@@ -651,7 +636,6 @@ export function localRaces(core: CoreState) {
  */
 function politicsKeyPeople(core: CoreState, personId: string, place: string) {
   const api = coreAPI(core);
-  const offices = api.moduleState(OFFICES_MODULE_ID).table("offices");
   const stateName = new Map(
     corePlaceStateIdentities().map((s) => [s.jurisdictionKey, s.name]),
   );
@@ -675,7 +659,7 @@ function politicsKeyPeople(core: CoreState, personId: string, place: string) {
       // world may not have loaded (a territory's world has no Senate seat at
       // all): the office is read from that state's federal offices, without
       // seating them, so a read-only screen makes no record.
-      const office = (offices.get(row.officeId) ??
+      const office = (officeById(api, row.officeId) ??
         (row.stateKey
           ? federalOffices(row.stateKey, "", core.date)
               .map((entry) => entry.office)
@@ -765,8 +749,7 @@ function nextOwnContests(
   const first = new Map<string, string>();
   for (const contest of contests)
     if (
-      playerFilingBar(api, contest.id) !== "not-your-office" &&
-      !seatIsAnotherDistrict(api, contest.id) &&
+      playerRaceReachable(api, contest.id) &&
       (!first.has(contest.officeId) ||
         contest.electionDate < first.get(contest.officeId)!)
     )
@@ -785,10 +768,8 @@ function whyNotYours(
 ): { why: string; instead: string[] } | null {
   const why = notYourOfficeWhy(api, contestId);
   if (!why) return null;
-  const offices = api.moduleState(OFFICES_MODULE_ID).table("offices");
   const titles = why.insteadIds.flatMap((id) => {
-    const title = (offices.get(id) as unknown as { title?: string } | undefined)
-      ?.title;
+    const title = officeById(api, id)?.title;
     return title ? [title] : [];
   });
   return { why: why.why, instead: [...new Set(titles)] };
@@ -796,11 +777,7 @@ function whyNotYours(
 
 /** The level of the office a contest is for (city, county, township, state, federal). */
 function officeLevelOf(api: CoreAPI, officeId: string): string {
-  const office = api
-    .moduleState(OFFICES_MODULE_ID)
-    .table("offices")
-    .get(officeId) as unknown as { level?: string } | undefined;
-  return office?.level ?? "";
+  return officeById(api, officeId)?.level ?? "";
 }
 
 /**
@@ -812,6 +789,8 @@ export function announceForOffice(
   core: CoreState,
   personId: string,
   contestId: string,
+  /** The way the announcement was made and who was told, where a scene staged one (`ANNOUNCE_WAYS`). */
+  how: { way?: AnnounceWay; toldIds?: readonly string[] } = {},
 ) {
   const api = coreAPI(core);
   const bar = playerFilingBar(api, contestId, undefined, true);
@@ -820,10 +799,8 @@ export function announceForOffice(
       (controls.localRaces.refusal as Record<string, string>)[bar] ??
         controls.localRaces.refusal["not-your-office"],
     );
-  const contest = api
-    .moduleState(ELECTIONS_MODULE_ID)
-    .table("contests")
-    .get(contestId) as unknown as ContestRow | undefined;
+  const contest = contestOf(api, contestId) as unknown as
+    ContestRow | undefined;
   if (!contest) throw new Error(controls.localRaces.refusal["not-your-office"]);
   // The party the player is tied to, as the counter's filing reads it.
   const parties = core.modules.has(PARTIES_MODULE_ID) ? partiesHere(api) : [];
@@ -832,8 +809,12 @@ export function announceForOffice(
   return announceCandidacy(api, {
     personId,
     contestId,
-    platform: platformForContest(api, personId, party, contest),
+    // Announcing sets no stands: the player's platform is their own to set
+    // (the Platform page, `setPlatformStand`).
+    platform: [],
     party,
+    ...(how.way ? { way: how.way } : {}),
+    ...(how.toldIds ? { toldIds: how.toldIds } : {}),
   });
 }
 
@@ -852,22 +833,13 @@ export function fileForOffice(
       (controls.localRaces.refusal as Record<string, string>)[bar] ??
         controls.localRaces.refusal["not-your-office"],
     );
-  // Nothing handed in: the filing carries the filer's own stands, read from
-  // their views on the questions this seat takes up (the same read a
-  // simulated candidate's filing makes), and none for a question they have no
-  // view on.
-  const contest = api
-    .moduleState(ELECTIONS_MODULE_ID)
-    .table("contests")
-    .get(contestId) as unknown as ContestRow | undefined;
+  // Stands handed in are the filing's; none handed in, the announced filing's
+  // own stay and a first filing starts with none. The player's platform is
+  // their own to set (the Platform page), never read off their views here.
   return fileCandidacy(api, {
     personId,
     contestId,
-    platform:
-      choices.platform ??
-      (contest
-        ? platformForContest(api, personId, choices.party ?? null, contest)
-        : []),
+    ...(choices.platform?.length ? { platform: choices.platform } : {}),
     party: choices.party ?? null,
   });
 }

@@ -93,7 +93,8 @@ import {
 } from "../english/policy-names";
 import { amountSubjectAt, dollars } from "../english/bill-sections";
 import { lateSaid, moneySaid, monthsOfRentDays } from "../english/count-words";
-import { NOTICE_SERVED_EVENT, dwellingTenure } from "../core2/modules/housing";
+import { NOTICE_SERVED_EVENT } from "../core2/modules/housing";
+import { dwellingTenure } from "../core2/housing-reads";
 import {
   NEWS_MODULE_ID,
   NEWS_READ,
@@ -135,6 +136,7 @@ import {
   composeSceneTalk,
   lastAnswerAlong,
   playedNode,
+  replyRecordEnding,
   type AskStanding,
   type PurposeType,
   type SceneTalk,
@@ -669,6 +671,15 @@ function composeBinding(
       ...saidPersonOf(core, person.id, telling),
       knownToListener: true,
     });
+  /** A person as a fact: said as the telling says them, and bare for a slot a comma or a possessive follows ("{opponent}'s count"). */
+  const personFact = (
+    person: { id: string; givenName: string; familyName: string },
+    sourceRecordIds: readonly string[],
+  ): Fact => {
+    const text = sayPerson(person);
+    const bare = bareName(text, person);
+    return { text, sourceRecordIds, ...(bare ? { bare } : {}) };
+  };
   const asker = core.people.get(askerId);
   const asked = core.people.get(askedId);
   if (!asker || !asked)
@@ -685,6 +696,17 @@ function composeBinding(
       sourceRecordIds: [askerId],
     },
     first: { text: asked.givenName, sourceRecordIds: [askedId] },
+    // Which record called the scene (`cause-<kind>`): one kind of scene can
+    // have several causes (the mentor's advice: a work mentorship, or the
+    // party's ask), and a line says the one that fired (Story Filing, Dec 2).
+    ...(record?.kind
+      ? {
+          [`cause-${record.kind}`]: {
+            text: "yes",
+            sourceRecordIds: [moment.causeId],
+          },
+        }
+      : {}),
   };
   const town = corePlaceByJurisdictionId(asked.placeId as never);
   if (town)
@@ -1209,7 +1231,7 @@ function composeBinding(
       .table("townHalls")
       .get(said.townHallId) as unknown as TownHallRow | undefined;
     const asking = hall?.questions.find((row) => row.askedBy === askerId);
-    const issue = asking ? questionAbout(asking.question) : null;
+    const issue = asking ? questionSaid(asking.question) : null;
     if (hall && asking && issue) {
       facts.issue = {
         text: issue,
@@ -1242,7 +1264,7 @@ function composeBinding(
   // does when the host declined to answer: the protester wants to hear where
   // they stand.
   if (said.actionId && said.question && record?.kind !== RALLY_EVENT) {
-    const issue = questionAbout(said.question);
+    const issue = questionSaid(said.question);
     if (issue) {
       facts.issue = {
         text: issue,
@@ -1716,9 +1738,9 @@ function composeBinding(
             ),
         );
     const issue = split
-      ? questionAbout(split.question)
+      ? questionSaid(split.question)
       : ducked
-        ? questionAbout(ducked.question)
+        ? questionSaid(ducked.question)
         : null;
     if (issue && ducked) {
       facts.issue = {
@@ -1838,6 +1860,21 @@ function composeBinding(
       text: asker.givenName,
       sourceRecordIds: passed.refusedBefore,
     };
+  // What an earlier scene's last beat left between them (purpose-arcs.json
+  // `beats.leaves`): `left-condition` where the asked took up the condition
+  // then, `turned-down-condition` where they did not, and so on.
+  for (const [leaves, row] of Object.entries(passed.left)) {
+    if (row.taken.length)
+      facts[`left-${leaves}`] = {
+        text: asker.givenName,
+        sourceRecordIds: row.taken,
+      };
+    if (row.turnedDown.length)
+      facts[`turned-down-${leaves}`] = {
+        text: asker.givenName,
+        sourceRecordIds: row.turnedDown,
+      };
+  }
   // A committee trade coming due on the floor (legislature.ts
   // recordPromises): the member promised their vote, and the lines about a
   // promised vote need it.
@@ -1877,10 +1914,17 @@ function composeBinding(
   }
   if (said.office)
     facts.office = {
-      // Where the body is named for its members the race is for that member
-      // ("alderman"); else the record's title in a sentence.
+      // The race's office as every scene says it, from the one reader the
+      // door knock uses (`officeSaid`; W6, Nov 24: the interview said "the
+      // race for council member" where the knock said "the Greeley City
+      // Council"); else, with no contest on record, the member's title where
+      // the body is named for its members ("alderman"), else the record's.
       text:
-        raceMemberTitle(core, said.contestId) ?? titleInSentence(said.office),
+        (said.contestId
+          ? officeSaid(core, { contestId: said.contestId })?.text
+          : undefined) ??
+        raceMemberTitle(core, said.contestId) ??
+        titleInSentence(said.office),
       sourceRecordIds: [
         moment.causeId,
         ...(said.contestId ? [said.contestId] : []),
@@ -1890,11 +1934,7 @@ function composeBinding(
   const rival = said.rivalId
     ? core.people.get(said.rivalId as PersonId)
     : undefined;
-  if (rival)
-    facts.opponent = {
-      text: sayPerson(rival),
-      sourceRecordIds: [moment.causeId, rival.id],
-    };
+  if (rival) facts.opponent = personFact(rival, [moment.causeId, rival.id]);
   // Word of a rival's message passed on: how it reached the teller, what it
   // argued (the subject and the rival's side of it) and how far it moved the
   // teller, each from the message's own record. Nothing here quotes it.
@@ -2040,10 +2080,7 @@ function composeBinding(
     ? core.people.get(said.winnerId as PersonId)
     : undefined;
   if (winner && winner.id !== askedId)
-    facts.opponent = {
-      text: sayPerson(winner),
-      sourceRecordIds: [moment.causeId, winner.id],
-    };
+    facts.opponent = personFact(winner, [moment.causeId, winner.id]);
   // In a race the asked won, the opponent is the one they beat: first among
   // those who missed the cut (in an at-large race the other winners were
   // seated too).
@@ -2052,11 +2089,7 @@ function composeBinding(
     const runnerUp =
       beaten && core.people.has(beaten.id as PersonId) ? beaten.id : undefined;
     const other = runnerUp ? core.people.get(runnerUp as PersonId) : undefined;
-    if (other)
-      facts.opponent = {
-        text: sayPerson(other),
-        sourceRecordIds: [moment.causeId, other.id],
-      };
+    if (other) facts.opponent = personFact(other, [moment.causeId, other.id]);
   }
   // A race's result for the asked (the morning after): the lines for a
   // winner and for the one who lost differ.
@@ -2137,9 +2170,20 @@ function composeBinding(
   // the bill (`promised-against`) is said only from a record of one, which no
   // engine writes yet. stopgapId: SG-WORDS-recall-promise-record
 
+  // A chair asking a member to run: the party the record names, by its name.
+  // The lines say "the {party} Party", so a name that already ends in "Party" is given without it.
+  if (type.purpose === "ask-to-run" && typeof said.party === "string")
+    facts.party = {
+      text: said.party.replace(/\s+party$/i, ""),
+      sourceRecordIds: [moment.causeId],
+    };
+
   // Joining a party: the party the record names, by its name.
   if (type.purpose === "party-welcome" && typeof said.party === "string") {
-    facts.party = { text: said.party, sourceRecordIds: [moment.causeId] };
+    facts.party = {
+      text: said.party.replace(/\s+party$/i, ""),
+      sourceRecordIds: [moment.causeId],
+    };
     // What the party holds and runs in this place, from the offices' terms and
     // the open races' filings: the leader's answer to "what do you do here".
     const api = coreAPI(core as CoreState);
@@ -3666,7 +3710,11 @@ export function replyInScene(
       : undefined;
   const answer = reached?.lines.find((row) => row.role === "asker");
   const filingId = scene.cause.facts.filingId;
+  // A reply said inside a beat answers the beat (a worry, a condition), not
+  // the ask: what the ask's own reply does to the world is left to it.
+  const toAsk = !line.beat;
   const enlists =
+    toAsk &&
     !!stakeKind &&
     !!filingId &&
     line.move === "request" &&
@@ -3680,7 +3728,7 @@ export function replyInScene(
     (row) => row.key === "stake-worked" || row.key === "stake-gave",
   );
   const backing =
-    lossPart && line.move === "promise" && answer
+    toAsk && lossPart && line.move === "promise" && answer
       ? rulesFile.familyStakes.behindMoves.includes(answer.move)
         ? "behind"
         : rulesFile.familyStakes.doubtMoves.includes(answer.move)
@@ -3696,7 +3744,11 @@ export function replyInScene(
   // is written on its record for the engines that read it, and a tie it
   // strains is written to closeness (the plan, section 3: "Each 'keeps'
   // becomes a write to the engine that owns it").
-  const ending = reached?.end?.ending;
+  // Where the answer opens a beat, the purpose has settled on this reply, and
+  // its ending is written here; an end past a beat writes only what the beat
+  // left (purpose-arcs.json `beats`), so every reader of the ending sees it
+  // once, on the reply that settled it.
+  const { ending, beat: beatLeft } = replyRecordEnding(reached);
   const aboutQuestion = scene.facts.find((row) => row.key === "about");
   // The concession call: conceding, or refusing to that night, is marked on
   // the reply for the press to put on the public record.
@@ -3722,13 +3774,30 @@ export function replyInScene(
       typeKey: scene.typeKey,
       causeId: scene.cause.id,
       ...(scene.variant ? { variant: scene.variant.variant } : {}),
-      move: theirs ?? line.move,
+      // A reply inside a beat keeps its move apart (`beatMove`), so no
+      // engine that answers the ask by the reply's move (a candidacy, an
+      // offer, an endorsement) reads a turned-down condition as a no.
+      ...(toAsk ? { move: theirs ?? line.move } : { beatMove: line.move }),
       ...(theirs ? { asked: line.move } : {}),
       line: line.text,
       ...(stakeKind ? { stake: stakeKind } : {}),
       ...(enlists && filingId ? { enlisted: filingId } : {}),
       ...(backing ? { backing } : {}),
       ...(ending ? { ending: ending.id, keeps: ending.keeps } : {}),
+      // What the last beat of the scene left (purpose-arcs.json `beats`):
+      // a condition, a worry, a suggestion, a reason, a counter-offer or a
+      // story, and whether the player took it up; the relation reader gives
+      // it to the next scene between the two (relation-facts.ts).
+      ...(beatLeft
+        ? {
+            beat: beatLeft.move,
+            leaves: beatLeft.leaves,
+            beatTaken: beatLeft.taken ? "yes" : "no",
+          }
+        : {}),
+      // A reply inside a beat answers the beat, not the purpose: the relation
+      // reader does not count it as help or a refusal of the ask.
+      ...(line.beat ? { inBeat: line.beat } : {}),
       // A promise a record can settle: its kind and its tie, from the
       // ending's row in src/director/data/promise-endings.json (promises.ts). stopgapId:
       // SG-WORDS-favor-promise-keeps-unread (endings with no row yet)
@@ -3863,7 +3932,7 @@ export function replyInScene(
       undefined,
       { cause: `scene-ending:${ending!.keeps}`, sourceId: id },
     );
-  if (stakeKind && line.move === "deflect")
+  if (toAsk && stakeKind && line.move === "deflect")
     coreAPI(core).relationship(
       scene.askedId,
       scene.askerId,

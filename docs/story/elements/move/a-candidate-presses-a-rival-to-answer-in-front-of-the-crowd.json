@@ -1,0 +1,31 @@
+{
+  "id": "a-candidate-presses-a-rival-to-answer-in-front-of-the-crowd",
+  "kind": "move",
+  "summary": "At a rally or forum a candidate tells a rival that a non-answer will not do and asks them to answer where the room can hear.",
+  "realLife": "At 2026 and 2018 forums audiences and rivals repeatedly pressed candidates who sidestepped a question. One candidate called out another for skipping forums and for not answering the same question at three debates.",
+  "sources": [
+    "https://adn.com/politics/the-trail/2018/09/21/campaign-notebook-begich-and-walker-blast-dunleavy-for-absences-from-forums-dunleavy-fires-back",
+    "https://www.wlrn.org/government-politics/2026-09-21/gop-lt-gov-candidate-bryan-avila-avoids-comment-on-claim-trumps-gone-too-far-on-deportations"
+  ],
+  "fits": ["campaign", "speeches", "news", "journal"],
+  "slots": ["{opponent}", "{office}", "{crowd}"],
+  "gates": ["Two candidates for one office are in the same public room."],
+  "weights": [],
+  "usedBy": [],
+  "issues": ["none"],
+  "inGame": "needs: both candidates present at one event and the stand each has stated.",
+  "turns": [
+    {
+      "turn": "rival-answers",
+      "what": "The rival answers and the crowd hears a plain stand.",
+      "pulledBy": "The rival has a stand and is willing to state it.",
+      "writesBack": "The crowd's view of both moves and the paper reports it."
+    },
+    {
+      "turn": "rival-sidesteps",
+      "what": "The rival changes the subject and the crowd murmurs.",
+      "pulledBy": "The rival has something to hide or little to say.",
+      "writesBack": "The challenger's point is made and the paper notes the dodge."
+    }
+  ]
+}

@@ -17,6 +17,15 @@ export const ADDRESS_FACT = {
   /** Whoever gave the address: the President, a governor or a mayor. */
   speaker: "address:speaker",
   kind: "address:kind",
+  /**
+   * The occasion the calendar gave the address (`jointAddress`,
+   * src/core2/office-day-federal-calendar.ts): "inaugural" at the oath,
+   * "joint-address" for a new term's first-year address to Congress, and
+   * "state-of-the-union" for the year's after it. Planner shape (`kind`)
+   * and occasion are two facts: a first-year address is told in the State
+   * of the Union's shape but is not one.
+   */
+  occasion: "address:occasion",
   /** The kind it took (crisis, combative, hopeful, victory, mourning, policy): what the world and the speaker gave it to say. */
   style: "address:style",
   /** The address as said: each sentence's bank pieces, the facts its slots said, each piece's tie and the records behind them (address-render.ts `saidFact`). */
@@ -49,6 +58,8 @@ export interface AddressPoint {
   readonly to: string;
   /** Whether the President is for it or against it; a year point has no stance to stand against. */
   readonly stance?: "for" | "against";
+  /** Whether the law the point is about is already in force, so a listener says keep or undo, never pass (pre-grade, Nov 24). */
+  readonly inForce?: boolean;
   /** The ids the address's sentences on it stand on. */
   readonly sourceRecordIds: readonly string[];
 }
@@ -62,6 +73,7 @@ interface PointSentence {
     readonly about: string;
     readonly to: string;
     readonly stance: "for" | "against";
+    readonly inForce?: boolean;
   };
 }
 
@@ -97,6 +109,7 @@ export function addressPoints(opening: {
       about?: string;
       to?: string;
       stance?: "for" | "against";
+      inForce?: boolean;
       ids: Set<string>;
     }
   >();
@@ -124,6 +137,11 @@ export function addressPoints(opening: {
       : sentence.facts.includes("stance-against")
         ? "against"
         : sentence.stand?.stance;
+    row.inForce ??= sentence.facts.includes("law-in-force")
+      ? true
+      : sentence.facts.includes("law-not-in-force")
+        ? false
+        : sentence.stand?.inForce;
   }
   // The outline's own record of each point fills what the sentences left
   // out: a speech that only asks to be held to a question names no stance
@@ -160,6 +178,7 @@ export function addressPoints(opening: {
               about: row.about,
               to: row.to,
               stance: row.stance,
+              ...(row.inForce !== undefined ? { inForce: row.inForce } : {}),
               sourceRecordIds: [...row.ids],
             },
           ]
