@@ -2448,7 +2448,15 @@ export function composeJournal(
     const facts = lineFacts.get(line.id);
     if (!link || !facts || framed.has(line.id)) continue;
     const span = spanSaid(link.days);
-    const later = link.by === "time" && span !== spanSaid(zero);
+    // A line that already says its season ("... again that fall") has its
+    // time: the span before it would be a second time marker in one
+    // sentence (Fort Novosel, Alabama: "Three months afterward, I heard from
+    // my brother again that fall.").
+    const season = facts.season?.text;
+    const saysSeason =
+      season !== undefined &&
+      new RegExp(`\\b${season}\\b`, "i").test(line.text);
+    const later = link.by === "time" && span !== spanSaid(zero) && !saysSeason;
     if (link.by !== "cause" && !later) continue;
     const frame = render(
       {
@@ -2505,7 +2513,15 @@ function linkLines(
 ): void {
   let before: JournalLine | undefined;
   for (const line of chapters.flatMap((chapter) => chapter.lines)) {
-    if (before) {
+    // The first line of the life as it is played follows nothing: the line
+    // before it is the history before the start, a gap the player did not
+    // live, and "that" would have nothing the player saw to point at
+    // (Portis, Kansas, seed f924381a: "Seventeen years after that, I got a
+    // letter from my brother.").
+    if (
+      before &&
+      !(before.date < core.startedAt && line.date >= core.startedAt)
+    ) {
       const earlier = before;
       const days = daysBetween(
         makeIsoDate(earlier.date),

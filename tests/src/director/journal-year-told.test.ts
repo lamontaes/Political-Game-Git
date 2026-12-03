@@ -73,6 +73,28 @@ it(`a played year is told across its months, each fact once (seed ${seed})`, () 
           )
           .join("\n")}\n`,
       );
+      // The first line of the life as it is played follows nothing: the line
+      // before it is history the player did not live, so no "after that" and
+      // no span counted out across it (S6; Portis, Kansas, seed f924381a:
+      // "Seventeen years after that, I got a letter from my brother.").
+      expect(
+        year[0]?.link,
+        `${where}: the first played line takes a link (${year[0]?.text})`,
+      ).toBeUndefined();
+      // One time marker to a sentence: a line joined by the time since the
+      // one before it does not already say its season (Fort Novosel, Alabama:
+      // "Three months afterward, I heard from my brother again that fall.").
+      expect(
+        year
+          .filter(
+            (line) =>
+              line.plain !== undefined &&
+              line.link?.by === "time" &&
+              line.plain.search(SEASONS) >= 0,
+          )
+          .map((line) => line.text),
+        `${where}: lines with a span and a season`,
+      ).toEqual([]);
       // Told across the year, not only its first months: a line in each
       // third of the stretch played (Tice: nothing from January on;
       // Deerfield, seed jy-1751: nothing from April to September).
