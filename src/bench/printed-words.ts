@@ -3165,6 +3165,10 @@ const budgetRequest: Builder = (read, f) => {
 
 /** The President's address to Congress: the stand it takes most firmly. */
 const jointAddress: Builder = (read, f) => {
+  // The calendar's address is the federal engine's one record; the story
+  // director's telling is written on it, and a record that carries what was
+  // said is told as the address (Reader R1b).
+  if (f["address:president"]) return address(read, f);
   const id = read.first();
   const [question, position] =
     Object.entries(f)

@@ -11,8 +11,8 @@
  * the person's own traits; there is no list of moment kinds. Nothing here
  * draws by chance.
  */
-import { recordYearlyAddress } from "./yearly-address";
 import { recordLocalAddresses } from "./local-address";
+import { tellFederalAddress } from "./opening-story";
 import { SCHOOL_STARTED, historyOf as theHistory } from "../core2/past";
 import { addDays, daysBetween, makeIsoDate } from "../core2/kernel/dates";
 import type { EventAppraisal } from "../core2/emotion";
@@ -2358,11 +2358,15 @@ export function createDirector(
     id: "p13-story-director",
     eventKinds: data.eventKinds,
     onDay(api) {
-      // The President's address to Congress, on the day the calendar sets it.
-      if (started) {
-        recordYearlyAddress(api.state);
-        recordLocalAddresses(api.state);
-      }
+      // The governor's and the mayor's addresses, on their days. The
+      // President's address to Congress is the federal engine's record, told
+      // by `addressTelling` below.
+      if (started) recordLocalAddresses(api.state);
+    },
+    // What the President's address says, composed on the day the federal
+    // engine gives it and written on that engine's one record.
+    addressTelling(core, _presidentId, recordId) {
+      return started ? tellFederalAddress(core, recordId) : null;
     },
     onEvent(api, event, learnedBy) {
       if (!started) return;
