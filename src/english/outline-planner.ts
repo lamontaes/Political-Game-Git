@@ -53,6 +53,12 @@ interface SectionRow {
   readonly required?: boolean;
   /** Facts that must all hold for the section to be said. */
   readonly when?: readonly string[];
+  /**
+   * Facts any one of which leaves the section unsaid, required or not: a
+   * town head's occasion reports on the year, and a term not yet a year old
+   * has none behind it (SL11).
+   */
+  readonly skipWhen?: readonly string[];
   /** The section goes on in the paragraph before it instead of opening one. */
   readonly joins?: boolean;
   /** Where the picture is while the section is said (an address's camera); the caller reads it. */
@@ -158,7 +164,41 @@ const OUTLINES = outlineData as unknown as {
     readonly pieceBase: { readonly value: number };
     readonly specificFloor: { readonly value: number };
   };
+  readonly gates?: { readonly rows: readonly GateRow[] };
 };
+
+/** A fact of a text's record that rules pieces out by their words (outlines.json `gates`). */
+interface GateRow {
+  readonly fact: string;
+  readonly subjects: readonly string[];
+  readonly move?: string;
+  readonly keepsWhen?: string;
+  readonly refusesWhen?: string;
+  readonly unless?: readonly string[];
+}
+
+const GATES = (OUTLINES.gates?.rows ?? []).map((row) => ({
+  ...row,
+  keeps: row.keepsWhen ? new RegExp(row.keepsWhen) : undefined,
+  refuses: row.refusesWhen ? new RegExp(row.refusesWhen, "i") : undefined,
+  ahead: row.unless?.length ? new RegExp(row.unless.join("|"), "i") : undefined,
+}));
+
+/** The gates' facts that rule a piece out where it is said in a kind of text. */
+function gatedBy(
+  kind: string,
+  part: { readonly move: string; readonly text: string },
+): readonly string[] {
+  return GATES.filter(
+    (gate) =>
+      gate.subjects.includes(kind) &&
+      (!gate.move || gate.move === part.move) &&
+      ((gate.keeps && !gate.keeps.test(part.text)) ||
+        (gate.refuses &&
+          gate.refuses.test(part.text) &&
+          !gate.ahead?.test(part.text))),
+  ).map((gate) => gate.fact);
+}
 
 /** Where a piece is said: the outline kind (`subject`) and the facts it needs there. */
 interface TellingUse {
@@ -288,11 +328,30 @@ export function outlineRow(kind: string): OutlineRow {
 export function partsOf(
   kind: string,
 ): readonly (TellingPart & { readonly use: TellingUse })[] {
-  return PARTS.flatMap((part) => {
+  const known = PARTS_OF.get(kind);
+  if (known) return known;
+  const parts = PARTS.flatMap((part) => {
     const use = part.uses.find((row) => row.subject === kind);
-    return use ? [{ ...part, use }] : [];
+    if (!use) return [];
+    const gated = gatedBy(kind, part);
+    return [
+      {
+        ...part,
+        use: gated.length
+          ? { ...use, excludesFacts: [...(use.excludesFacts ?? []), ...gated] }
+          : use,
+      },
+    ];
   });
+  PARTS_OF.set(kind, parts);
+  return parts;
 }
+
+/** Each kind's pieces as `partsOf` reads them, read once. */
+const PARTS_OF = new Map<
+  string,
+  readonly (TellingPart & { readonly use: TellingUse })[]
+>();
 
 /** The slots a piece's text says. */
 const slotsOf = (text: string) =>
@@ -764,6 +823,7 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
     if (section.point && !own) continue;
     const here = own ? { ...withoutPointFacts(facts), ...own } : facts;
     const knownHere: TellingInput = own ? { ...known, facts: here } : known;
+    if ((section.skipWhen ?? []).some((fact) => !!here[fact])) continue;
     if (!holds(here, section.when)) {
       if (section.required) return null;
       continue;
