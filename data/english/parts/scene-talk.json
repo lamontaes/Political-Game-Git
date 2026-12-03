@@ -85865,32 +85865,6 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-turns-the-television-down-and-the-room-goes-quiet-around-you",
-      "move": "narrate-narrate",
-      "kind": "spoken",
-      "text": "{name} turns the television down, and the room goes quiet around you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "concession-call",
-          "key": "loss",
-          "step": "narrate",
-          "move": "narrate",
-          "role": "narrator",
-          "requiresFacts": ["name"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "narrate",
-        "key": "loss"
-      },
-      "elements": ["close-count-ends-in-a-concession"]
-    },
-    {
       "key": "scene-talk.open-greet.we-need-to-talk-about-the-call-to-opponent",
       "move": "open-greet",
       "kind": "spoken",
@@ -105261,6 +105235,93 @@
       "elements": [
         "concession-thanks-the-ones-who-worked",
         "concession-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-last-precinct-is-up-on-the-screen-name-puts-a-hand-on-your-shoulder-and-wait",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "The last precinct is up on the screen. {name} puts a hand on your shoulder and waits.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-night-situation",
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-comes-over-with-the-phone-and-waits-for-you-to-speak-first",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} comes over with the phone and waits for you to speak first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-night-situation",
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-speaks-quietly-and-holds-out-the-phone",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} speaks quietly and holds out the phone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": ["name"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-night-situation",
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again"
       ]
     }
   ]
