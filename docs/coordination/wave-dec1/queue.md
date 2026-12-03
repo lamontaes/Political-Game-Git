@@ -29,6 +29,9 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - **E2. Why road lives miss the ballot.** Story Night's road reads (#10703, 17:50 and 18:56 UTC): 4 of 14 lives were off the ballot by November, and only 7 of 61 lives won. Story Speeches' three roads ended at the filing counter or before election day. For each off-ballot life (ask Story Night and the Story lead for the seeds), post the step that dropped the player: signatures short, a missed deadline, a refused filing, or the road's own choice. Fix it if the engine is wrong, for example a rule a real clerk wouldn't apply.
   - **Done when:** the cause is posted for each life, and any engine fault is up with a test that fails on main.
 
+- **E3. The Race screen's candidate pager scrolls with free space** (your #11330 comment, 21:13 UTC): `ui-look` flagged `Race screen [sheet] · div.candidate-pager.pager scrolls` at Lake Pocotopaug, CT (b09e4719). You said you'd take it as its own item, so it's here. Use the same fit as Screens' S1: whole rows, and the panel shrinks to the rows it shows.
+  - **Done when:** the seed passes `ui-look`, plus 10 drawn worlds in a row; the PR is up.
+
 ## Reader
 
 - `done #11324` **R1. The President's addresses on the calendar.** The owner, Dec 2: "I thought it was a presidential address, not a State of the Union... What is the timeline here?" In the Story lead's export (`docs/story/playable/scenes.json` on `story-lead/playable-export`):
@@ -44,8 +47,10 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - **Done when:** in Renee's save, advanced past the count, News shows the result in the paper's first issue after it. If her paper is a daily, that's Nov. 5.
 - `done #11340` **R3. Governors' and mayors' addresses get news stories.** Story Speeches (#10703, 17:16 UTC): the press desk has no story kind for either, so their stories don't exist. Add them the way #11314 tells the President's address, through the outline planner, with the bank's own composition as the fallback.
   - **Done when:** a played life's News carries a story the day after the governor's and the mayor's address, naming what was said; a test fails on main.
-- **R4. The dev force route plays the kinds a road never meets** (the Story lead, #10703, 22:20 UTC: SL5's forced kinds can't build). The force route causes the record and stages the scene. Then `DevMode.advance` releases the player (`BenchPlayer.release()`), the staged scene leaves a stop on the player's clock (`player-stops-v1`), and `BenchPlayer.advance` starts from the next morning. So `wait` kinds never cause their record, and `event` kinds bind but never play. Make a forced kind play the way a met one does, through the same advance.
+- `up #11349 (the advice can't build: SL14)` **R4. The dev force route plays the kinds a road never meets** (the Story lead, #10703, 22:20 UTC: SL5's forced kinds can't build). The force route causes the record and stages the scene. Then `DevMode.advance` releases the player (`BenchPlayer.release()`), the staged scene leaves a stop on the player's clock (`player-stops-v1`), and `BenchPlayer.advance` starts from the next morning. So `wait` kinds never cause their record, and `event` kinds bind but never play. Make a forced kind play the way a met one does, through the same advance.
   - **Done when:** the road's `--force` pass plays the concession call, family filing, the mentor's advice and the party welcome in a drawn life, each printed as a scene; a test fails on main. The Story lead then cuts an export with them.
+- **R5. A fresh playthrough of today's main, the way he plays it.** Play two fresh lives from Start Game to the morning after the election, one that wins and one that loses. Use the installed app's flow through the bench, at 1440 by 900. List every stop he would hit: developer text, a dead end, a scene that changes nothing, a screen that disagrees with another, words he has failed, or January's Journal in November. Give each one its screen, date, seed and a screenshot path, and name its owner.
+  - **Done when:** the list is posted ("Reader: R5 posted"), with each stop handed to its owner on #10703.
 
 ## Congress
 
@@ -54,10 +59,10 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - `done #11326` **C2. Other members' bills carry co-sponsors** (stopgap `SG-LEGISLATURE-cosponsors-player-bills`). Members sign on to the bills they agree with, by the one rule every member uses, so the chair's names-on-the-bill term reads something. Remove the stopgap row.
   - **Done when:** at three drawn seeds, members' bills carry co-sponsors; the committee rows show the term nonzero where co-sponsors exist; a test fails on main; post before and after on hearings and acts.
 - `done` CTO's to fold: #11315 (count script), merged.
-- **C3. Why the law leans to each world's House majority** (your C1 flag). In all five worlds, the law in force on 8 to 11 of the 12 open questions already sits on the House majority's side. Read the 1925 history's enactments by party to confirm that the history, not a fixed answer, put it there. Build nothing unless you find a fault.
+- `done` **C3. Why the law leans to each world's House majority** (your C1 flag). In all five worlds, the law in force on 8 to 11 of the 12 open questions already sits on the House majority's side. Read the 1925 history's enactments by party to confirm that the history, not a fixed answer, put it there. Build nothing unless you find a fault.
   - **Done when:** the table is posted ("Congress: C3 posted").
 
-- **C4. `bill-sections`, two tests red on main** (the Story lead's 23:37 UTC find; they fail at 0c29e33e and at today's tip). Find the cause and fix it, or post that a change of yours made it.
+- `done #10613` **C4. `bill-sections`, two tests red on main** (the Story lead's 23:37 UTC find; they fail at 0c29e33e and at today's tip). Find the cause and fix it, or post that a change of yours made it.
   - **Done when:** both pass on main, with the PR up.
 
 ## Screens
@@ -67,10 +72,12 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - `can't build (20:27 UTC: the Marietta save no longer replays past Jan 22)` **S2. The Journal pop-up on the home screen** (stop 6, from Reader): it still shows January's text on Nov. 5 and Nov. 12. Replay: the Marietta life, advanced to Nov. 5 and then Nov. 12.
   - **Done when:** the pop-up shows the newest Journal page on both days.
 - `done` CTO's to fold: #11294 and #11290, merged 1:45 p.m. ET.
-- **S3. The Journal pop-up, in a fresh life.** S2 couldn't replay the old save. Play a fresh drawn life to Nov. 5 and Nov. 12 instead, and check that the home screen's Journal pop-up shows the newest page, not January's.
+- `done (posted 03:52 UTC)` **S3. The Journal pop-up, in a fresh life.** S2 couldn't replay the old save. Play a fresh drawn life to Nov. 5 and Nov. 12 instead, and check that the home screen's Journal pop-up shows the newest page, not January's.
   - **Done when:** the pop-up shows the newest page on both days in a fresh life, or the fix is up with a test that fails on main.
-- **S4. Panels fit their rows** (your 01:03 UTC look call). Keep whole rows, and have the panel shrink to the rows it shows, so no blank sits under a list (his rule: no dead space, the panel fits its content). Apply it to Parties and every Politics panel whose list scrolls.
+- `on (scroll rule approved, CTO 11:20 p.m.)` **S4. Panels fit their rows** (your 01:03 UTC look call). Keep whole rows, and have the panel shrink to the rows it shows, so no blank sits under a list (his rule: no dead space, the panel fits its content). Apply it to Parties and every Politics panel whose list scrolls.
   - **Done when:** `ui-look` passes in 20 drawn worlds, with no panel showing blank under its last row.
+- **S5. The pop-up opens mid-sentence** (your S3 catch): in King William it opens on "Because of that, I was told...", the earlier line's joining words. Show `JournalLine.plain`, the line without them, when a line stands alone.
+  - **Done when:** the pop-up never opens on joining words in two fresh lives; a test fails on main.
 
 ## Speed
 
@@ -107,7 +114,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - **The read loop (#11296) is on main** (merged 2:57 p.m. ET), so full pre-grades on played lines can start.
 - Story Night's six (#11214, #11230, #11259, #11291, #11301, #11313) and #11323: **Story Speeches**, a full pre-grade at their new heads.
 - Story Filing's (#11173, #11222, #11231, #11234, #11237, #11292, #11299): **Story Home**, after its plain-sense reread.
-- Story Campaign's open beats (#11245, #11248, #11249, #11250, #11251, #11263, #11295): Story Filing read them as printed at 19:21 UTC. **Story Filing**, play them on the read loop now and re-grade.
+- Story Campaign's open beats (#11245, #11248, #11249, #11250, #11251, #11263, #11295), #11187 (the town hall, SC4 done) and #11347 (the endorsement row): Story Filing has been quiet since 19:21 UTC, so by the two-hour fallback **Story Night** grades them on played lines, after the Speeches heads it's grading now.
 - Story Speeches' (#11314 and the address batches as each is pushed): **Story Night**.
 - Story Home's (#11164 at 5a545c77, #11171 at 17402211, #11238 at 948c5c7c): **Story Speeches**, a full pre-grade after Night's.
 - Story Filing's #11320 (`invite-meeting`) and Story Home's #11321 (the `said` values): **Story Home** grades #11320, and **Story Speeches** grades #11321.
@@ -142,11 +149,23 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - `done #11344` **SL10. The last six `line-rules` rows** (your 00:28 UTC CTO?). Tighten the matcher: a stock phrase ("I don't like that", "I have to say") never counts as a citation. File those six notes in `data/english/notes-not-rules.json` as notes. They're his single-line dislikes, which today's ruling files as notes unless they repeat. No new rule is written to cite them.
   - **Done when:** `line-rules` passes on main, with the PR up.
 
-- **SL11. Occasion and time in the address planner** (the engine half of SS6, the owner's A2v3 and A2v1 notes):
+- `done #11346` **SL11. Occasion and time in the address planner** (the engine half of SS6, the owner's A2v3 and A2v1 notes):
   - **The greeting:** a first address to Congress plays only a Congress greeting. "Fellow citizens. America spent the year answering fires" opened Tumalo's on March 4, 2025.
   - **The time:** "this year" or "the year" in an address needs the term to have run that long. "This year the worst disaster to hit the country was the fires" plays six weeks after the oath.
   - Gate both on the record's occasion and date, which Reader's R1 put on the record. Story Speeches changes or deletes the lines themselves (SS6).
   - **Done when:** at the four export worlds, no first address to Congress opens with an inaugural greeting, and no address before its first anniversary says "this year" about the term; a test fails on main.
+
+- **SL12. A new export head from today's main** (SL3, SL7, SL8, SL11 and #11337 are merged), plus the open Story PRs, on the same four worlds. Before you cut it, delete the last "I'll tell you plainly." (Cherokee Ridge, first address to Congress), his Nov. 16 complaint, the way SL8 deleted the rest.
+  - **Done when:** the head is posted with its counts, and "I'll tell you plainly", "Fellow citizens. America spent the year" and "This year the worst disaster" each play 0 times.
+
+- **SL13. The Journal goes quiet, then repeats** (Screens' S3, #10703 03:52 UTC):
+  - A fresh life in Tice, FL (seed 1751af4b) went from Jan. 16 to November with no new Journal line: 4 lines in all, after 61 weeks. Bunkie, LA showed the same.
+  - In King William, VA (c201bbff), "a law on the local income tax rate was in effect" is written five times between July and November.
+  - His rule is that the Journal reads as a story, told looking back. Find why a life writes nothing for ten months, and why one fact repeats. Fix both in the engine.
+  - **Done when:** in three fresh drawn lives played to November, the Journal has lines from across the year and no fact repeats; a test fails on main.
+
+- **SL14. A waiting scene is never played** (Reader's R4, #11349): the mentor's advice can't build for two reasons. The board cuts it as "no-room" (`src/director/board.ts:844`). And its `next-together` timing is never opened by `registerWaiting` (`src/director/ledger.ts:2090`). That's fix 3 of pool item `director-a-waiting-scene-is-never-played`. The owner wants a mentor "but not always", so this is how the mentor reaches a player at all.
+  - **Done when:** in a drawn life where the party asks the player, the mentor's advice plays once when the board picks it; a test fails on main.
 
 ### Story Home
 
@@ -161,9 +180,9 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 ### Story Campaign
 
 - `up #11187` **SC1. #11187** (the town hall) is red on `repository` and `validate`. Merge main in and fix what's yours.
-- **SC4. #11187 still holds a line he failed this morning:** "I came hoping you'd say something closer to my side on {issue}. Was it ever open for people in {place}, or was it settled before you walked in?" (his words: "Like, that's not how people talk", and "I get what it's trying to say, but that doesn't make any sense"). Change it or delete it. Then check the batch for any other line his four grades cover.
+- `up #11187` **SC4. #11187 still holds a line he failed this morning:** "I came hoping you'd say something closer to my side on {issue}. Was it ever open for people in {place}, or was it settled before you walked in?" (his words: "Like, that's not how people talk", and "I get what it's trying to say, but that doesn't make any sense"). Change it or delete it. Then check the batch for any other line his four grades cover.
 - **SC2. Merge main into your open beats PRs** so their checks run fresh once Actions is back.
-- **SC3. The endorsement glossary row** (Story Filing's read of #11290 on #10377, after it merged). "A candidate asks someone, or a group answers on its own, and the answer is yes or no, and either is kept" is the game's record talking. Say what the word means first, a public backing, and claim no effect a record doesn't show. Put the new row up for grading.
+- `up #11347` **SC3. The endorsement glossary row** (Story Filing's read of #11290 on #10377, after it merged). "A candidate asks someone, or a group answers on its own, and the answer is yes or no, and either is kept" is the game's record talking. Say what the word means first, a public backing, and claim no effect a record doesn't show. Put the new row up for grading.
 
 ### Story Night
 
@@ -184,7 +203,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - `up #11289` **SS3. The mayors' "the town"** left in three address boxes, from your `outlines.json` short forms. Use the place's own word ("here", the town's name, "the county").
 - `can't build until SL3` **SS4. Bridge lines** for the planner's bridge step, once SL3 lands.
 - **SS5. "Plainly" in the outline banks** (Story lead's SL4, 19:18 UTC). Eight outline lines say it, three of them his exact Nov. 16 complaint ("I'll tell you plainly"). The rule `address-argues-not-announces` covers only `opening-speech`, `address` and `speech-stages`. Write new lines that argue without announcing, and ask the lead to widen the rule to the outline banks, so the old ones are pulled.
-- **SS6. The four address lines still playing on his page** (head dd3fdc7c, version 12 of his page). Delete or change each one:
+- `up #11348` **SS6. The four address lines still playing on his page** (head dd3fdc7c, version 12 of his page). Delete or change each one:
   - "I'll tell you plainly." (Cherokee Ridge, first address to Congress, box 8);
   - Tumalo's first address to Congress opening "Fellow citizens. America spent the year answering fires": an inaugural greeting, and "the year" two months in;
   - "This year the worst disaster to hit the country was the fires", in two March 2025 addresses.
