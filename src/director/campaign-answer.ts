@@ -6,7 +6,11 @@
  * (words-campaign-asks-spoken-by-trait). The answer itself is the ask's own
  * recorded answer; this only words it.
  */
-import { ELECTIONS_MODULE_ID } from "../core2/modules/elections";
+import {
+  ELECTIONS_MODULE_ID,
+  filingOf,
+  filingsInContest,
+} from "../core2/modules/elections";
 import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import { coreAPI } from "../core2/state";
 import { officeSaid } from "./cause-facts";
@@ -76,13 +80,6 @@ export function campaignAnswer(
   };
 }
 
-interface FilingRow {
-  readonly id: string;
-  readonly personId: string;
-  readonly contestId: string;
-  readonly status: string;
-}
-
 /** The office and the rival of the filing a campaign ask is made for; nothing where no filing is named. */
 function raceFacts(
   core: Readonly<CoreState>,
@@ -90,9 +87,8 @@ function raceFacts(
   playerId: PersonId,
 ): Record<string, { text: string; sourceRecordIds: string[] }> {
   if (!filingId || !core.modules.has(ELECTIONS_MODULE_ID)) return {};
-  const elections = coreAPI(core as CoreState).moduleState(ELECTIONS_MODULE_ID);
-  const filing = elections.table("filings").get(filingId) as unknown as
-    FilingRow | undefined;
+  const api = coreAPI(core as CoreState);
+  const filing = filingOf(api, filingId);
   if (!filing) return {};
   const facts: Record<string, { text: string; sourceRecordIds: string[] }> = {};
   const office = officeSaid(core, { contestId: filing.contestId });
@@ -101,11 +97,7 @@ function raceFacts(
       text: office.text,
       sourceRecordIds: [filing.id, filing.contestId],
     };
-  const rival = (
-    elections
-      .table("filings")
-      .query("byContest", [filing.contestId]) as unknown as FilingRow[]
-  )
+  const rival = filingsInContest(api, filing.contestId)
     .filter(
       (row) =>
         row.personId !== playerId &&
