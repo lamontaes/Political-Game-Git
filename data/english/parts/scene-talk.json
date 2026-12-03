@@ -101611,6 +101611,2110 @@
         "a-winner-waits-by-the-phone-for-a-concession",
         "concession-night-situation"
       ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-show-up-i-d-rather-help-someone-who-came-and-asked-than-read-about-a-candid",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll show up. I'd rather help someone who came and asked than read about a candidate for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-agree.put-me-down-doesn-t-get-visited-enough-and-i-ll-do-some-of-the-visiting",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Put me down. {place} doesn't get visited enough, and I'll do some of the visiting.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-can-give-you-weekends-i-don-t-have-much-but-i-ll-give-that-to-the-race-for",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I can give you weekends. I don't have much, but I'll give that to the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.count-me-in-i-want-to-see-how-a-campaign-for-works-from-the-inside",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Count me in. I want to see how a campaign for {office} works from the inside.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "curious"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-help-but-tell-me-what-you-re-asking-people-about-for-before-i-go-out-to-mee",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll help, but tell me what you're asking people about for {office} before I go out to meet a single one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-i-know-a-lot-of-people-in-and-i-ll-tell-them-why-you-re-running-for",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes. I know a lot of people in {place}, and I'll tell them why you're running for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "glad"
+    },
+    {
+      "key": "scene-talk.reply-agree.of-course-a-friend-asks-i-show-up-tell-me-when-and-where-for-the-race-for",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Of course. A friend asks, I show up. Tell me when and where for the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-friend", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-agree.you-didn-t-have-to-ask-twice-put-me-on-the-list-for-the-phones-and-the-streets-o",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You didn't have to ask twice. Put me on the list for the phones and the streets of {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-friend"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-do-it-i-d-just-like-the-easy-streets-of-first",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll do it. I'd just like the easy streets of {place} first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-friend"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-i-believe-in-you-and-the-race-for-should-hear-it-from-someone-who-knows-you",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes. I believe in you, and the race for {office} should hear it from someone who knows you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-friend", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-m-in-don-t-tell-anyone-in-i-m-good-at-this-or-they-ll-hand-me-the-hard-streets",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'm in. Don't tell anyone in {place} I'm good at this, or they'll hand me the hard streets.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-friend"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "glad"
+    },
+    {
+      "key": "scene-talk.reply-agree.whatever-you-need-i-ll-bring-a-friend-or-two-from",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Whatever you need. I'll bring a friend or two from {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-friend"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-help-this-once-we-disagree-on-plenty-but-the-race-for-needs-more-people-inv",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll help, this once. We disagree on plenty, but the race for {office} needs more people involved.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-rival", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.fine-don-t-read-it-as-a-vote-read-it-as-someone-who-wants-the-race-against-to-be",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fine. Don't read it as a vote. Read it as someone who wants the race against {rival} to be decent.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-rival", "rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-walk-a-route-for-you-we-ll-argue-about-everything-else-later-out-loud-in-fr",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll walk a route for you. We'll argue about everything else later, out loud, in front of {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-do-it-for-one-reason-is-better-when-a-race-is-fought-face-to-face",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll do it for one reason: {place} is better when a race is fought face to face.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-agree.put-me-down-and-don-t-make-it-awkward-we-ll-disagree-out-loud-again-once-is-in-t",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Put me down, and don't make it awkward. We'll disagree out loud again once {rival} is in the room.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-rival", "rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-m-not-doing-it-for-you-i-m-doing-it-because-i-d-want-someone-to-do-the-same-fo",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'm not doing it for you. I'm doing it because I'd want someone to do the same for me in a race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-rival", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-i-d-say-yes-if-i-could-keep-the-hours-and-i-can-t-promise-them-this-seas",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't. I'd say yes if I could keep the hours, and I can't promise them this season in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "solemn"
+    },
+    {
+      "key": "scene-talk.reply-decline.not-this-time-i-don-t-give-my-time-to-a-campaign-for-i-haven-t-read-up-on-yet",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Not this time. I don't give my time to a campaign for {office} I haven't read up on yet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-m-not-a-door-to-door-person-i-d-do-you-more-harm-than-good-with-the-neighbors",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'm not a door-to-door person. I'd do you more harm than good with the neighbors in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "anxious"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-stay-out-of-every-race-this-year-including-the-one-for-so-please-don",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather stay out of every race this year, including the one for {office}, so please don't take it as a no to you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-keep-my-weekends-for-family-if-that-changes-i-ll-find-you-in",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I keep my weekends for family. If that changes, I'll find you in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-decline.ask-me-closer-to-the-election-i-ll-know-more-about-the-race-for-by-then",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Ask me closer to the election. I'll know more about the race for {office} by then.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-wish-i-could-i-d-be-no-good-to-you-stretched-this-thin-and-the-race-for-needs",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I wish I could. I'd be no good to you stretched this thin, and the race for {office} needs someone who isn't.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-friend", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-decline.you-know-i-d-say-yes-if-i-could-i-can-t-give-the-race-for-the-hours-it-needs-and",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "You know I'd say yes if I could. I can't give the race for {office} the hours it needs, and I won't give it half.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-friend", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-decline.not-right-now-ask-me-again-when-the-week-s-easier-and-i-ll-say-yes-here-in",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Not right now. Ask me again when the week's easier and I'll say yes, here in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-friend"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "anxious"
+    },
+    {
+      "key": "scene-talk.reply-decline.you-need-someone-who-shows-up-that-isn-t-me-this-month-and-i-d-rather-say-it-tha",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "You need someone who shows up. That isn't me this month, and I'd rather say it than let down the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-friend", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-give-you-a-phone-call-and-a-vote-just-not-my-evenings-in",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can give you a phone call and a vote, just not my evenings in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-friend"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-m-sorry-it-isn-t-you-or-the-race-for-i-ve-run-out-of-room-for-anything-else-th",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'm sorry. It isn't you or the race for {office}. I've run out of room for anything else this month.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-friend", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "solemn"
+    },
+    {
+      "key": "scene-talk.reply-decline.no-you-ll-have-to-find-your-volunteers-for-among-people-who-agree-with-you",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "No. You'll have to find your volunteers for {office} among people who agree with you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-rival", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-won-t-i-d-be-handing-out-your-pamphlets-and-arguing-with-them-in-the-same-brea",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I won't. I'd be handing out your pamphlets and arguing with them in the same breath, in front of {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-decline.ask-someone-else-i-m-not-going-to-knock-on-doors-in-for-a-platform-i-d-vote-agai",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Ask someone else. I'm not going to knock on doors in {place} for a platform I'd vote against.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-decline.no-will-hear-from-me-on-this-race-but-not-on-your-side-of-it",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "No. {place} will hear from me on this race, but not on your side of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-decline.that-s-not-going-to-happen-i-ll-see-you-and-at-the-debate-instead",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "That's not going to happen. I'll see you and {rival} at the debate instead.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-rival", "rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-decline.you-know-my-answer-i-don-t-help-people-i-plan-to-argue-with-in-public-about",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "You know my answer. I don't help people I plan to argue with in public about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "volunteer",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-rival", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "volunteer"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.you-have-my-endorsement-i-ve-listened-to-enough-candidates-for-and-you-answered",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You have my endorsement. I've listened to enough candidates for {office}, and you answered.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-agree.use-my-name-people-in-should-hear-it-from-someone-who-tells-them-straight",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Use my name. People in {place} should hear it from someone who tells them straight.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-back-you-you-asked-instead-of-assuming-and-that-counts-for-something-in-the",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll back you. You asked instead of assuming, and that counts for something in the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "curious"
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-say-so-could-use-a-candidate-who-listens-and-i-think-you-do",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes, say so. {place} could use a candidate who listens, and I think you do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-put-my-name-beside-yours-for-and-i-ll-tell-anyone-who-asks-why",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll put my name beside yours for {office}, and I'll tell anyone who asks why.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-agree.go-ahead-and-list-me-i-d-rather-be-on-record-for-you-in-the-race-for-than-watch",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Go ahead and list me. I'd rather be on record for you in the race for {office} than watch from the side.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-agree.proudly-i-ve-watched-you-work-and-i-d-tell-anyone-running-or-voting-for-the-same",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Proudly. I've watched you work, and I'd tell anyone running or voting for {office} the same.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-friend", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-agree.you-ve-got-it-i-ll-tell-people-at-the-table-in-why-i-m-for-you",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You've got it. I'll tell people at the table in {place} why I'm for you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-friend"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-agree.use-my-name-any-way-that-helps-in-i-d-put-it-on-a-sign-if-you-asked",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Use my name any way that helps in {place}. I'd put it on a sign if you asked.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-friend"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "glad"
+    },
+    {
+      "key": "scene-talk.reply-agree.of-course-i-d-be-insulted-if-you-hadn-t-asked-and-so-would-half-of",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Of course. I'd be insulted if you hadn't asked, and so would half of {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-friend"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-m-with-you-and-i-ll-say-it-where-it-counts-in-the-race-for",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'm with you, and I'll say it where it counts in the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-friend", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-agree.you-ve-earned-it-don-t-make-or-me-regret-saying-so",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You've earned it. Don't make {place} or me regret saying so.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-friend"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-agree.fine-i-disagree-with-you-on-a-lot-but-you-ve-been-straight-with-and-i-ll-say-so",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fine. I disagree with you on a lot, but you've been straight with {place}, and I'll say so.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.use-it-i-d-rather-be-a-surprise-on-your-list-than-a-footnote-on-s",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Use it. I'd rather be a surprise on your list than an afterthought on {rival}'s.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-rival", "rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.make-it-count-i-don-t-give-this-to-people-i-agree-with-so-it-s-worth-more-in-a-r",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Make it count. I don't give this to people I agree with, so it's worth more in a race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-rival", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-put-my-name-down-just-don-t-expect-me-to-say-it-twice-in",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll put my name down. Just don't expect me to say it twice in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-say-so-people-in-should-know-that-even-rivals-can-agree-on-someone-s-charact",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes, say so. People in {place} should know that even rivals can agree on someone's character.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.you-have-it-for-the-reason-you-d-least-expect-you-ve-never-lied-to-me-and-the-ra",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You have it, for the reason you'd least expect: you've never lied to me, and the race with {rival} should know that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "requiresFacts": ["tie-rival", "rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-m-staying-out-of-this-one-i-tell-every-candidate-for-who-asks-the-same-thing",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'm staying out of this one. I tell every candidate for {office} who asks the same thing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-don-t-endorse-it-isn-t-about-you-i-like-to-vote-in-without-a-name-on-the-recor",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I don't endorse. It isn't about you. I like to vote in {place} without a name on the record.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-decline.not-this-time-i-haven-t-heard-enough-from-you-yet-on-to-put-my-name-behind-it",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Not this time. I haven't heard enough from you yet on {office} to put my name behind it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-decline.keep-me-out-of-it-i-d-rather-judge-you-without-my-name-in-the-way",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Keep me out of it. I'd rather {place} judge you without my name in the way.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-need-to-see-how-you-handle-the-race-for-first-ask-me-again-in-a-few-weeks",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I need to see how you handle the race for {office} first. Ask me again in a few weeks.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-ll-vote-for-who-i-think-is-best-for-and-leave-the-endorsing-to-people-who-do-i",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'll vote for who I think is best for {office} and leave the endorsing to people who do it for a living.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["office"],
+          "excludesFacts": ["tie-friend", "tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-and-it-s-hard-to-say-to-you-my-name-on-a-race-changes-how-people-in-see",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't, and it's hard to say to you. My name on a race changes how people in {place} see me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-friend"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-decline.not-yet-you-know-i-m-for-you-in-private-i-m-just-not-ready-to-say-it-in-public-i",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Not yet. You know I'm for you in private. I'm just not ready to say it in public in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-friend"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "curious"
+    },
+    {
+      "key": "scene-talk.reply-decline.sorry-a-friend-s-name-on-a-list-isn-t-worth-much-unless-i-mean-it-and-i-haven-t",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Sorry. A friend's name on a list isn't worth much unless I mean it, and I haven't made up my mind about the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-friend", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-decline.ask-me-after-the-next-forum-i-want-to-hear-you-answer-the-hard-ones-for-before-i",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Ask me after the next forum. I want to hear you answer the hard ones for {office} before I stand behind you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-friend", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-decline.you-know-how-i-feel-about-you-i-don-t-put-my-name-on-any-race-in-and-i-m-not-sta",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "You know how I feel about you. I don't put my name on any race in {place}, and I'm not starting now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-friend"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.reply-decline.give-me-until-i-ve-seen-i-d-hate-to-say-yes-and-then-wish-i-d-waited",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Give me until I've seen {rival}. I'd hate to say yes and then wish I'd waited.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-friend", "rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "anxious"
+    },
+    {
+      "key": "scene-talk.reply-decline.no-i-m-not-going-to-hand-you-my-name-to-use-in",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "No. I'm not going to hand you my name to use in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-decline.not-a-chance-you-d-put-it-on-a-flyer-and-i-d-have-to-explain-it-around-for-a-yea",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Not a chance. You'd put it on a flyer and I'd have to explain it around {place} for a year.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "braced"
+    },
+    {
+      "key": "scene-talk.reply-decline.ask-someone-who-agrees-with-you-my-name-wouldn-t-fit-on-your-side-of-the-paper-a",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Ask someone who agrees with you. My name wouldn't fit on your side of the paper against {rival}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-rival", "rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-decline.no-we-re-on-opposite-sides-of-the-race-for-and-i-d-like-it-to-stay-clear",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "No. We're on opposite sides of the race for {office}, and I'd like it to stay clear.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-rival", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-won-t-and-i-won-t-pretend-otherwise-i-want-to-know-where-i-stand",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I won't, and I won't pretend otherwise. I want {place} to know where I stand.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-rival"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.reply-decline.don-t-take-this-personally-but-i-won-t-help-you-win-when-i-m-hoping-you-lose",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Don't take this personally, but I won't help you win {office} when I'm hoping you lose.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "campaign-answer",
+          "key": "endorse",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "requiresFacts": ["tie-rival", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the campaign asks)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "endorse"
+      },
+      "elements": [
+        "volunteer-comes-in-out-of-character",
+        "door-lets-a-candidate-meet-neighbors"
+      ],
+      "bearing": "braced"
     }
   ]
 }
