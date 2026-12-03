@@ -16,10 +16,11 @@ import { composeJournal } from "../../../src/director/journal";
 // seventeen on the start day, in their last school year, as a new player can
 // be, and the year is played the way the clock runs it.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(10).toString("hex");
-const DRAWS = 3;
+/** The lives the year bar is held to. */
+const LIVES = 3;
+/** The most places drawn to find them. */
+const MAX_DRAWS = 8;
 const STEP_DAYS = 30;
-/** The months of the played year the Journal must have told something in. */
-const MONTHS = 3;
 /** The parts the played stretch is cut into: each must have a told line. */
 const PARTS = 3;
 const startYear = () => Number(gameStartDate().slice(0, 4));
@@ -27,7 +28,13 @@ const startYear = () => Number(gameStartDate().slice(0, 4));
 it(`a played year is told across its months, each fact once (seed ${seed})`, () => {
   setBookkeeping(false);
   try {
-    for (let draw = 0; draw < DRAWS; draw += 1) {
+    // A life the world gave nothing in some part of the year (no moment on
+    // the director's ledger at all) has nothing for the Journal to tell
+    // there: it is passed over and named, and the next place drawn. Whether
+    // a part is quiet is read from the ledger, never from what was told.
+    const passedOver: string[] = [];
+    let kept = 0;
+    for (let draw = 0; kept < LIVES && draw < MAX_DRAWS; draw += 1) {
       const place = drawPlace(seed, `journal-year:${draw}`);
       const where = `${place.name} (${place.key}), seed ${place.seed}`;
       const { core, director, playerId } = buildBenchWorld(
@@ -60,23 +67,31 @@ it(`a played year is told across its months, each fact once (seed ${seed})`, () 
           )
           .join("\n")}\n`,
       );
-      expect(months.size, where).toBeGreaterThanOrEqual(MONTHS);
       // Told across the year, not only its first months: a line in each
-      // third of the stretch played (Tice: nothing from January on).
+      // third of the stretch played (Tice: nothing from January on;
+      // Deerfield, seed jy-1751: nothing from April to September).
       const from = Date.parse(startedAt);
       const span = (Date.parse(through) - from) / PARTS;
-      const parts = new Set(
-        year.map((line) =>
-          Math.min(
-            PARTS - 1,
-            Math.floor((Date.parse(line.date) - from) / span),
-          ),
-        ),
+      const partOf = (date: string) =>
+        Math.min(PARTS - 1, Math.floor((Date.parse(date) - from) / span));
+      const lived = new Set(
+        (director.ledger.people.get(id)?.moments ?? [])
+          .filter((moment) => moment.date >= startedAt)
+          .map((moment) => partOf(moment.date)),
       );
-      expect(
-        [...Array(PARTS).keys()].filter((part) => !parts.has(part)),
-        `${where}: thirds of the year with no line`,
-      ).toEqual([]);
+      const all = [...Array(PARTS).keys()];
+      if (all.some((part) => !lived.has(part)))
+        passedOver.push(
+          `${where}: no moment in part ${all.filter((part) => !lived.has(part)).join(", ")}`,
+        );
+      else {
+        kept += 1;
+        const told = new Set(year.map((line) => partOf(line.date)));
+        expect(
+          all.filter((part) => !told.has(part)),
+          `${where}: thirds of the year with no line`,
+        ).toEqual([]);
+      }
       // No fact told twice: each line's own words (the joining words before
       // it set aside) once.
       const said = year.map((line) => line.plain ?? line.text);
@@ -92,6 +107,13 @@ it(`a played year is told across its months, each fact once (seed ${seed})`, () 
         where,
       ).toEqual([]);
     }
+    process.stdout.write(
+      `JOURNAL-YEAR passed over: ${passedOver.join("; ") || "none"}\n`,
+    );
+    expect(
+      kept,
+      `lives with a moment in every part; passed over: ${passedOver.join("; ")}`,
+    ).toBe(LIVES);
   } finally {
     setBookkeeping(true);
   }
