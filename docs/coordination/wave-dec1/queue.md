@@ -47,8 +47,12 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - **Done when:** in Renee's save, advanced past the count, News shows the result in the paper's first issue after it. If her paper is a daily, that's Nov. 5.
 - `done #11340` **R3. Governors' and mayors' addresses get news stories.** Story Speeches (#10703, 17:16 UTC): the press desk has no story kind for either, so their stories don't exist. Add them the way #11314 tells the President's address, through the outline planner, with the bank's own composition as the fallback.
   - **Done when:** a played life's News carries a story the day after the governor's and the mayor's address, naming what was said; a test fails on main.
-- **R4. The dev force route plays the kinds a road never meets** (the Story lead, #10703, 22:20 UTC: SL5's forced kinds can't build). The force route causes the record and stages the scene. Then `DevMode.advance` releases the player (`BenchPlayer.release()`), the staged scene leaves a stop on the player's clock (`player-stops-v1`), and `BenchPlayer.advance` starts from the next morning. So `wait` kinds never cause their record, and `event` kinds bind but never play. Make a forced kind play the way a met one does, through the same advance.
+- `done #11349 (the advice: SL14)` **R4. The dev force route plays the kinds a road never meets** (the Story lead, #10703, 22:20 UTC: SL5's forced kinds can't build). The force route causes the record and stages the scene. Then `DevMode.advance` releases the player (`BenchPlayer.release()`), the staged scene leaves a stop on the player's clock (`player-stops-v1`), and `BenchPlayer.advance` starts from the next morning. So `wait` kinds never cause their record, and `event` kinds bind but never play. Make a forced kind play the way a met one does, through the same advance.
   - **Done when:** the road's `--force` pass plays the concession call, family filing, the mentor's advice and the party welcome in a drawn life, each printed as a scene; a test fails on main. The Story lead then cuts an export with them.
+- **R5. A fresh playthrough of today's main, the way he plays it.** Play two fresh lives from Start Game to the morning after the election, one that wins and one that loses. Use the installed app's flow through the bench, at 1440 by 900. List every stop he would hit: developer text, a dead end, a scene that changes nothing, a screen that disagrees with another, words he has failed, or January's Journal in November. Give each one its screen, date, seed and a screenshot path, and name its owner.
+  - **Done when:** the list is posted ("Reader: R5 posted"), with each stop handed to its owner on #10703.
+- **R6. The President's address reaches the news ten months late** (the Story lead, #10703, 05:19 UTC): in road-1 at Tumalo, OR, the March 4, 2025 address reached the news screen only on Jan. 9, 2026. R2, R3 and R1b are merged now, so first check it on today's main. If it's still late, find why the federal address misses the next issue when the governor's and mayor's no longer do.
+  - **Done when:** at road-1 and two drawn lives, the first address to Congress is in the news the day after it's given; a test fails on main if it was still late, or you post that it's fixed on main.
 
 ## Congress
 
@@ -60,7 +64,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - `done` **C3. Why the law leans to each world's House majority** (your C1 flag). In all five worlds, the law in force on 8 to 11 of the 12 open questions already sits on the House majority's side. Read the 1925 history's enactments by party to confirm that the history, not a fixed answer, put it there. Build nothing unless you find a fault.
   - **Done when:** the table is posted ("Congress: C3 posted").
 
-- `can't build (03:53 UTC: Story's #10613 holds the fix; the CTO folds it)` **C4. `bill-sections`, two tests red on main** (the Story lead's 23:37 UTC find; they fail at 0c29e33e and at today's tip). Find the cause and fix it, or post that a change of yours made it.
+- `done #10613` **C4. `bill-sections`, two tests red on main** (the Story lead's 23:37 UTC find; they fail at 0c29e33e and at today's tip). Find the cause and fix it, or post that a change of yours made it.
   - **Done when:** both pass on main, with the PR up.
 
 ## Screens
@@ -161,6 +165,9 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - In King William, VA (c201bbff), "a law on the local income tax rate was in effect" is written five times between July and November.
   - His rule is that the Journal reads as a story, told looking back. Find why a life writes nothing for ten months, and why one fact repeats. Fix both in the engine.
   - **Done when:** in three fresh drawn lives played to November, the Journal has lines from across the year and no fact repeats; a test fails on main.
+
+- **SL14. A waiting scene is never played** (Reader's R4, #11349): the mentor's advice can't build for two reasons. The board cuts it as "no-room" (`src/director/board.ts:844`). And its `next-together` timing is never opened by `registerWaiting` (`src/director/ledger.ts:2090`). That's fix 3 of pool item `director-a-waiting-scene-is-never-played`. The owner wants a mentor "but not always", so this is how the mentor reaches a player at all.
+  - **Done when:** in a drawn life where the party asks the player, the mentor's advice plays once when the board picks it; a test fails on main.
 
 ### Story Home
 
