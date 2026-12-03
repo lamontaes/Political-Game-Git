@@ -50,8 +50,8 @@
     "purpose": "what the bill does, as a noun phrase from the bill catalog",
     "count": "the vote count in words and figures (\"3 to 2\")",
     "body-word": "the body the governor reports to, said as people say it after 'the' (\"legislature\"), from the speech's facts",
-    "nation": "the country as a national speaker names it (speech-outlines.json nationWords: \"America\"), for the national kinds only",
-    "realm-name": "the state, as the speech names it, from the speech's facts"
+    "nation": "the country as a national speaker names it (speech-outlines.json nationWords), for the national kinds only",
+    "realm-name": "the state or town, as the speech names it, from the speech's facts"
   },
   "maxWords": 30,
   "parts": [
@@ -5868,6 +5868,713 @@
       "author": "the stand-and-close writer",
       "date": "2026-11-24",
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
+    },
+    {
+      "key": "outline-theme.acknowledge.dv-some-of-you-in-nation-will-think-i-m-wrong-about-this-and-you-may-be-r",
+      "move": "acknowledge",
+      "kind": "spoken",
+      "text": "Some of you in {nation} will think I'm wrong about this, and you may be right about parts of it.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "pledge"],
+      "lean": ["personality-v1:facet-humble", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-point-opens-on-a-contrast"]
+    },
+    {
+      "key": "outline-theme.acknowledge.dv-i-won-t-pretend-the-other-side-has-nothing-to-say-in-nation-or-anywher",
+      "move": "acknowledge",
+      "kind": "spoken",
+      "text": "I won't pretend the other side has nothing to say, in {nation} or anywhere else.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "pledge"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-mediating"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-point-opens-on-a-contrast"]
+    },
+    {
+      "key": "outline-theme.acknowledge.dv-people-who-d-other-side-are-not-my-enemies-and-i-ll-treat-them-that-wa",
+      "move": "acknowledge",
+      "kind": "spoken",
+      "text": "People who'd {other-side} are not my enemies, and I'll treat them that way.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "pledge"],
+      "lean": ["personality-v1:facet-polite", "personality-v1:facet-forgiving"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-point-opens-on-a-contrast"]
+    },
+    {
+      "key": "outline-theme.acknowledge.dv-i-ve-weighed-what-it-would-mean-to-other-side-and-i-still-land-here",
+      "move": "acknowledge",
+      "kind": "spoken",
+      "text": "I've weighed what it would mean to {other-side}, and I still land here.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "pledge"],
+      "lean": ["personality-v1:facet-analytical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-point-opens-on-a-contrast"]
+    },
+    {
+      "key": "outline-theme.acknowledge.dv-those-who-d-other-side-love-nation-as-much-as-i-do",
+      "move": "acknowledge",
+      "kind": "spoken",
+      "text": "Those who'd {other-side} love {nation} as much as I do.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": ["other-side", "nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": ["other-side", "nation"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "pledge"],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-point-opens-on-a-contrast"]
+    },
+    {
+      "key": "outline-theme.long-view.dv-this-won-t-be-settled-in-a-season-and-nation-has-never-needed-it-to-be",
+      "move": "long-view",
+      "kind": "spoken",
+      "text": "This won't be settled in a season, and {nation} has never needed it to be.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "pledge"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-persistent"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.long-view.dv-nothing-about-this-happens-in-a-day-and-i-d-rather-nation-hear-that-fr",
+      "move": "long-view",
+      "kind": "spoken",
+      "text": "Nothing about this happens in a day, and I'd rather {nation} hear that from me now.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "pledge"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.long-view.dv-the-work-on-this-will-outlast-this-speech-and-nation-will-still-be-at-",
+      "move": "long-view",
+      "kind": "spoken",
+      "text": "The work on this will outlast this speech, and {nation} will still be at it long after I'm gone.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "pledge"],
+      "lean": [
+        "personality-v1:facet-humble",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.long-view.dv-a-child-born-today-in-nation-will-live-with-what-we-choose-here",
+      "move": "long-view",
+      "kind": "spoken",
+      "text": "A child born today in {nation} will live with what we choose here.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "pledge"],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.long-view.dv-a-country-gets-this-right-slowly-and-gets-it-wrong-in-a-hurry-and-nati",
+      "move": "long-view",
+      "kind": "spoken",
+      "text": "A country gets this right slowly and gets it wrong in a hurry, and {nation} should choose the slow way.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "pledge"],
+      "lean": ["personality-v1:facet-analytical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.pledge.dv-i-ll-push-to-to-from-the-first-week-not-the-last",
+      "move": "pledge",
+      "kind": "spoken",
+      "text": "I'll push to {to} from the first week, not the last.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
+          "excludesFacts": ["stance-against"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
+          "excludesFacts": ["stance-against"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "answer", "today", "contrast"],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-persistent"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.pledge.dv-so-i-ll-work-to-to-and-i-ll-tell-nation-where-it-stands-as-i-go",
+      "move": "pledge",
+      "kind": "spoken",
+      "text": "So I'll work to {to}, and I'll tell {nation} where it stands as I go.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "nation", "stance-for", "law-not-in-force"],
+          "excludesFacts": ["stance-against"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "nation", "stance-for", "law-not-in-force"],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "answer", "today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.pledge.dv-i-ll-work-with-anyone-willing-to-to-whatever-their-party",
+      "move": "pledge",
+      "kind": "spoken",
+      "text": "I'll work with anyone willing to {to}, whatever their party.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
+          "excludesFacts": ["stance-against"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
+          "excludesFacts": ["stance-against"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
+          "excludesFacts": ["stance-against"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "answer", "today", "contrast"],
+      "lean": [
+        "personality-v1:facet-mediating",
+        "personality-v1:facet-friendly"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.pledge.dv-send-me-a-bill-to-to-and-i-ll-explain-the-veto-in-plain-words",
+      "move": "pledge",
+      "kind": "spoken",
+      "text": "Send me a bill to {to}, and I'll explain the veto in plain words.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
+          "excludesFacts": ["stance-for"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
+          "excludesFacts": ["stance-for"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "answer", "today", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-assertive"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.pledge.dv-i-ll-stand-in-the-way-of-any-bill-to-to-and-i-ll-say-why-each-time",
+      "move": "pledge",
+      "kind": "spoken",
+      "text": "I'll stand in the way of any bill to {to}, and I'll say why each time.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
+          "excludesFacts": ["stance-for"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
+          "excludesFacts": ["stance-for"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "answer", "today", "contrast"],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-persistent"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.pledge.dv-if-anyone-tries-to-to-on-my-watch-they-ll-hear-from-me-first",
+      "move": "pledge",
+      "kind": "spoken",
+      "text": "If anyone tries to {to} on my watch, they'll hear from me first.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
+          "excludesFacts": ["stance-for"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
+          "excludesFacts": ["stance-for"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
+          "excludesFacts": ["stance-for"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "answer", "today", "contrast"],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-competitive"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.stand-reason.dv-i-hold-that-because-belief",
+      "move": "stand-reason",
+      "kind": "spoken",
+      "text": "I hold that because {belief}.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "stand-reason",
+          "tie": "stand",
+          "requiresFacts": ["belief"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "stand-reason",
+          "tie": "stand",
+          "requiresFacts": ["belief"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "stand-reason",
+          "tie": "stand",
+          "requiresFacts": ["belief"]
+        }
+      ],
+      "after": ["stand", "contrast"],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.stand-reason.dv-and-the-reason-is-plain-belief",
+      "move": "stand-reason",
+      "kind": "spoken",
+      "text": "And the reason is plain: {belief}.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "stand-reason",
+          "tie": "stand",
+          "requiresFacts": ["belief"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "stand-reason",
+          "tie": "stand",
+          "requiresFacts": ["belief"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "stand-reason",
+          "tie": "stand",
+          "requiresFacts": ["belief"]
+        }
+      ],
+      "after": ["stand", "contrast"],
+      "lean": ["personality-v1:facet-practical", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.stand-reason.dv-i-d-put-it-this-way-belief",
+      "move": "stand-reason",
+      "kind": "spoken",
+      "text": "I'd put it this way: {belief}.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "stand-reason",
+          "tie": "stand",
+          "requiresFacts": ["belief"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "stand-reason",
+          "tie": "stand",
+          "requiresFacts": ["belief"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "stand-reason",
+          "tie": "stand",
+          "requiresFacts": ["belief"]
+        }
+      ],
+      "after": ["stand", "contrast"],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-friendly"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.acknowledge.dv-i-won-t-pretend-the-other-side-has-nothing-to-say-here-in-realm-name-o",
+      "move": "acknowledge",
+      "kind": "spoken",
+      "text": "I won't pretend the other side has nothing to say, here in {realm-name} or anywhere else.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "pledge"],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-mediating"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-point-opens-on-a-contrast"]
+    },
+    {
+      "key": "outline-theme.acknowledge.dv-some-of-you-in-realm-name-will-think-i-m-wrong-about-this-and-you-may-",
+      "move": "acknowledge",
+      "kind": "spoken",
+      "text": "Some of you in {realm-name} will think I'm wrong about this, and you may be right about parts of it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "pledge"],
+      "lean": ["personality-v1:facet-humble", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-point-opens-on-a-contrast"]
+    },
+    {
+      "key": "outline-theme.long-view.dv-this-won-t-be-settled-in-a-session-and-realm-name-has-never-needed-it-",
+      "move": "long-view",
+      "kind": "spoken",
+      "text": "This won't be settled in a session, and {realm-name} has never needed it to be.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "pledge"],
+      "lean": ["personality-v1:facet-calm", "personality-v1:facet-persistent"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.long-view.dv-a-child-born-in-realm-name-today-will-live-with-what-we-choose-here",
+      "move": "long-view",
+      "kind": "spoken",
+      "text": "A child born in {realm-name} today will live with what we choose here.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "pledge"],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.long-view.dv-getting-this-right-will-take-longer-than-my-term-in-realm-name-and-i-d",
+      "move": "long-view",
+      "kind": "spoken",
+      "text": "Getting this right will take longer than my term in {realm-name}, and I'd rather say so now.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "after": ["stand", "stand-reason", "pledge"],
+      "lean": ["personality-v1:facet-humble", "personality-v1:facet-blunt"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
     },
     {
       "key": "outline-theme.stand.fed-raise-federal-minimum-wage-for-not-nobody-who-works-a-full-day-in-should-still-be-poor-that-is-",

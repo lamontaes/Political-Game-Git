@@ -11111,6 +11111,773 @@
       "elements": [
         "mayor-tours-the-departments"
       ]
+    },
+    {
+      "key": "outline-local.acknowledge.dv-not-everyone-in-realm-name-will-agree-with-me-on-this-and-i-want-to-he",
+      "move": "acknowledge",
+      "kind": "spoken",
+      "text": "Not everyone in {realm-name} will agree with me on this, and I want to hear from those who don't.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge"
+      ],
+      "lean": [
+        "personality-v1:facet-humble",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.acknowledge.dv-i-understand-why-people-would-other-side-and-i-don-t-think-less-of-the",
+      "move": "acknowledge",
+      "kind": "spoken",
+      "text": "I understand why people would {other-side}, and I don't think less of them for it.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "other-side"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "other-side"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge"
+      ],
+      "lean": [
+        "personality-v1:facet-polite",
+        "personality-v1:facet-forgiving"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.acknowledge.dv-i-ve-listened-to-the-other-side-realm-name-and-i-still-end-up-here",
+      "move": "acknowledge",
+      "kind": "spoken",
+      "text": "I've listened to the other side, {realm-name}, and I still end up here.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge"
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-calm"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.acknowledge.dv-some-of-you-will-push-back-on-this-realm-name-and-you-should",
+      "move": "acknowledge",
+      "kind": "spoken",
+      "text": "Some of you will push back on this, {realm-name}, and you should.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge"
+      ],
+      "lean": [
+        "personality-v1:facet-blunt",
+        "personality-v1:facet-friendly"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "stump-own-record-as-evidence"
+      ]
+    },
+    {
+      "key": "outline-local.acknowledge.dv-people-who-d-other-side-want-what-s-best-for-realm-name-too",
+      "move": "acknowledge",
+      "kind": "spoken",
+      "text": "People who'd {other-side} want what's best for {realm-name} too.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "other-side",
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "acknowledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "other-side",
+            "realm-name"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge"
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.long-view.dv-one-year-won-t-settle-this-in-realm-name-and-i-won-t-claim-it-will",
+      "move": "long-view",
+      "kind": "spoken",
+      "text": "One year won't settle this in {realm-name}, and I won't claim it will.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge"
+      ],
+      "lean": [
+        "personality-v1:facet-calm",
+        "personality-v1:facet-humble"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.long-view.dv-the-work-on-this-is-slow-and-the-people-of-realm-name-deserve-to-hear-",
+      "move": "long-view",
+      "kind": "spoken",
+      "text": "The work on this is slow, and the people of {realm-name} deserve to hear that from me.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge"
+      ],
+      "lean": [
+        "personality-v1:facet-blunt",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.long-view.dv-what-we-do-on-this-will-still-be-showing-up-in-realm-name-years-from-n",
+      "move": "long-view",
+      "kind": "spoken",
+      "text": "What we do on this will still be showing up in {realm-name} years from now.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge"
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.long-view.dv-a-town-gets-this-right-a-little-at-a-time-and-realm-name-is-no-differe",
+      "move": "long-view",
+      "kind": "spoken",
+      "text": "A town gets this right a little at a time, and {realm-name} is no different.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge"
+      ],
+      "lean": [
+        "personality-v1:facet-calm",
+        "personality-v1:facet-persistent"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.long-view.dv-some-of-this-i-won-t-see-finished-and-i-m-fine-with-that-if-realm-name",
+      "move": "long-view",
+      "kind": "spoken",
+      "text": "Some of this I won't see finished, and I'm fine with that if {realm-name} gets there.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "long-view",
+          "tie": "stand",
+          "requiresFacts": [
+            "realm-name"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "pledge"
+      ],
+      "lean": [
+        "personality-v1:facet-humble",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.pledge.dv-i-ll-keep-pushing-to-to-at-every-meeting-of-body-name",
+      "move": "pledge",
+      "kind": "spoken",
+      "text": "I'll keep pushing to {to} at every meeting of {body-name}.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "to",
+            "body-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": [
+            "stance-against"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "to",
+            "body-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": [
+            "stance-against"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "answer",
+        "today",
+        "contrast"
+      ],
+      "lean": [
+        "personality-v1:facet-persistent",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.pledge.dv-i-ll-work-with-anyone-in-realm-name-willing-to-to-whatever-side-they-s",
+      "move": "pledge",
+      "kind": "spoken",
+      "text": "I'll work with anyone in {realm-name} willing to {to}, whatever side they started on.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "to",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": [
+            "stance-against"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "to",
+            "realm-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": [
+            "stance-against"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "answer",
+        "today",
+        "contrast"
+      ],
+      "lean": [
+        "personality-v1:facet-mediating",
+        "personality-v1:facet-friendly"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.pledge.dv-bring-me-a-plan-to-to-and-i-ll-take-it-to-body-name-myself",
+      "move": "pledge",
+      "kind": "spoken",
+      "text": "Bring me a plan to {to}, and I'll take it to {body-name} myself.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "to",
+            "body-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": [
+            "stance-against"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "to",
+            "body-name",
+            "stance-for",
+            "law-not-in-force"
+          ],
+          "excludesFacts": [
+            "stance-against"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "answer",
+        "today",
+        "contrast"
+      ],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.pledge.dv-a-plan-to-to-will-have-to-get-past-me-first-and-i-ll-explain-why-every",
+      "move": "pledge",
+      "kind": "spoken",
+      "text": "A plan to {to} will have to get past me first, and I'll explain why every time it comes up.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "to",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": [
+            "stance-for"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "to",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": [
+            "stance-for"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "answer",
+        "today",
+        "contrast"
+      ],
+      "lean": [
+        "personality-v1:facet-blunt",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "mayor-tours-the-departments"
+      ]
+    },
+    {
+      "key": "outline-local.pledge.dv-i-ll-vote-no-on-anything-that-would-to-and-i-ll-say-so-before-the-meet",
+      "move": "pledge",
+      "kind": "spoken",
+      "text": "I'll vote no on anything that would {to}, and I'll say so before the meeting, not after.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "to",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": [
+            "stance-for"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "pledge",
+          "tie": "stand",
+          "requiresFacts": [
+            "to",
+            "stance-against",
+            "law-not-in-force"
+          ],
+          "excludesFacts": [
+            "stance-for"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "stand-reason",
+        "answer",
+        "today",
+        "contrast"
+      ],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "state-of-the-city-situation"
+      ]
+    },
+    {
+      "key": "outline-local.stand-reason.dv-i-hold-that-because-belief",
+      "move": "stand-reason",
+      "kind": "spoken",
+      "text": "I hold that because {belief}.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand-reason",
+          "tie": "stand",
+          "requiresFacts": [
+            "belief"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand-reason",
+          "tie": "stand",
+          "requiresFacts": [
+            "belief"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "contrast"
+      ],
+      "lean": [
+        "personality-v1:facet-blunt",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "stump-own-record-as-evidence"
+      ]
+    },
+    {
+      "key": "outline-local.stand-reason.dv-the-reason-is-plain-belief",
+      "move": "stand-reason",
+      "kind": "spoken",
+      "text": "The reason is plain: {belief}.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand-reason",
+          "tie": "stand",
+          "requiresFacts": [
+            "belief"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand-reason",
+          "tie": "stand",
+          "requiresFacts": [
+            "belief"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "contrast"
+      ],
+      "lean": [
+        "personality-v1:facet-practical",
+        "personality-v1:facet-calm"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "stump-own-record-as-evidence"
+      ]
+    },
+    {
+      "key": "outline-local.stand-reason.dv-here-is-how-i-see-it-belief",
+      "move": "stand-reason",
+      "kind": "spoken",
+      "text": "Here is how I see it: {belief}.",
+      "uses": [
+        {
+          "subject": "town-address",
+          "role": "stand-reason",
+          "tie": "stand",
+          "requiresFacts": [
+            "belief"
+          ]
+        },
+        {
+          "subject": "campaign-speech",
+          "role": "stand-reason",
+          "tie": "stand",
+          "requiresFacts": [
+            "belief"
+          ]
+        }
+      ],
+      "after": [
+        "stand",
+        "contrast"
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-friendly"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "stump-own-record-as-evidence"
+      ]
     }
   ]
 }
