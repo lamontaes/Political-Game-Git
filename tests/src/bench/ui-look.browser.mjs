@@ -219,6 +219,24 @@ async function selfTest() {
   <p>Filed June 21, 2026</p><p>Filing closes June 22, 2026</p><p>HB 2</p><p>HB 3 in the House</p>
   <h2 style="width:140px;font-size:28px;line-height:1.4">A long headline that wraps</h2>
   <div style="position:relative;width:300px;height:60px"><img src="${picture("1c1a17")}" style="width:300px;height:60px;display:block"><h2 style="position:absolute;left:0;right:0;bottom:0;margin:0;color:#d6bd84">A title</h2></div>
+</section>
+<section id="short" style="max-height:300px;height:200px;overflow:hidden">
+  <div style="height:80px;overflow:auto"><p style="margin:0;height:40px">row one</p><p style="margin:0;height:40px">row two</p><p style="margin:0;height:40px">row three</p></div>
+</section>
+<section id="shortok" style="max-height:300px;height:280px;overflow:hidden">
+  <div style="height:80px;overflow:auto"><p style="margin:0;height:40px">row one</p><p style="margin:0;height:40px">row two</p><p style="margin:0;height:40px">row three</p></div>
+</section>
+<section id="blank">
+  <div style="height:100px;overflow:auto"><p style="margin:0;height:70px">row one</p><p style="margin:0;height:70px">row two</p><p style="margin:0;height:70px">row three</p></div>
+</section>
+<section id="blankok">
+  <div style="height:140px;overflow:auto"><p style="margin:0;height:70px">row one</p><p style="margin:0;height:70px">row two</p><p style="margin:0;height:70px">row three</p></div>
+</section>
+<section id="tall" style="height:300px">
+  <div style="height:80px;overflow:auto"><p style="margin:0;height:40px">row one</p><p style="margin:0;height:40px">row two</p><p style="margin:0;height:40px">row three</p></div>
+</section>
+<section id="tallok" style="height:80px">
+  <div style="height:80px;overflow:auto"><p style="margin:0;height:40px">row one</p><p style="margin:0;height:40px">row two</p><p style="margin:0;height:40px">row three</p></div>
 </section></body>`);
   const got = async (sel) => ({
     clipped: (await own.evaluate(scanClipped, sel)).length,
@@ -230,7 +248,32 @@ async function selfTest() {
   });
   const bad = await got("#bad");
   const ok = await got("#ok");
+  const scroll = async (sel) =>
+    (await own.evaluate(scanScrollers, sel)).filter((row) => !row.full).length;
+  const blanks = async (sel) => (await own.evaluate(scanBlank, sel)).length;
+  const lists = {
+    // A panel 100 pixels short of its tallest, with a list that has a 40 pixel row to show: free room.
+    freeRoom: await scroll("#short"),
+    // Short by 20, less than the next 40 pixel row: nothing fits, so the list is as tall as it can be.
+    noRowFits: await scroll("#shortok"),
+    blankUnderRow: await blanks("#blank"),
+    wholeRows: await blanks("#blankok"),
+    blankUnderPanel: await blanks("#tall"),
+    panelFitsRows: await blanks("#tallok"),
+  };
   await own.context().close();
+  assert.deepEqual(
+    lists,
+    {
+      freeRoom: 1,
+      noRowFits: 0,
+      blankUnderRow: 1,
+      wholeRows: 0,
+      blankUnderPanel: 1,
+      panelFitsRows: 0,
+    },
+    "a scroll rule or the blank scan misses its planted case or fails its twin",
+  );
   assert.equal(bad.clipped, 1, "the planted cut line is not found");
   assert.equal(
     bad.repeated,
