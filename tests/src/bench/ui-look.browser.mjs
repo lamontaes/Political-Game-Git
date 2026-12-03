@@ -9,6 +9,8 @@
 //     inset shadow fails (the Nov 5 tab rails are allowed by name).
 //   guard B (scroll with free space): a panel, or anything in it, that scrolls while the
 //     panel is shorter than the height the screen allows it fails.
+//   guard B2 (blank under a list, S4): a list that scrolls ends on its last whole row, and its
+//     panel ends under its content, with no more than a gap of blank under either.
 //   guard C (text clipped at a box's edge): a line cut by its scroller's or panel's edge.
 //   guard D (one fact shown twice): the same exact date or record number in two places of a panel.
 //   guard E (headline leading): a title that wraps with a line height under 1.3.
@@ -25,6 +27,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { fileWhenFilingOpens, startLife } from "../../support/start-life.mjs";
 import {
+  scanBlank,
   scanBoxes,
   scanClipped,
   scanLeading,
@@ -42,6 +45,7 @@ const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const KINDS = {
   box: "BOX IN BOX",
   scroll: "SCROLL WITH FREE SPACE",
+  blank: "BLANK UNDER A LIST",
   clipped: "TEXT CUT AT A BOX EDGE",
   repeated: "ONE FACT SHOWN TWICE",
   leading: "HEADLINE LEADING UNDER 1.3",
@@ -306,6 +310,15 @@ async function scan(menu) {
       if (!row.full)
         tally("scroll", `${menu} [${id}]`, `${row.selector} scrolls`);
     const where = `${menu} [${id}]`;
+    // The Politics menus are the ruling's scope (S4); the other menus' blank is listed in the pull
+    // request, not hidden by a baseline.
+    for (const row of menu.startsWith("politics")
+      ? await page.evaluate(scanBlank, selector)
+      : []) {
+      if (process.env.UI_LOOK_DEBUG)
+        console.log(`blank ${where} ${row.selector} ${row.where} ${row.blank}`);
+      tally("blank", where, `${row.selector} blank ${row.where}`);
+    }
     // Keyed by the menu alone: which scroller cuts a row depends on how the world's words wrap.
     for (const row of await page.evaluate(scanClipped, selector)) {
       tally("clipped", where, "a line of text is cut at a box's edge");
