@@ -147167,10 +147167,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-reason.job-offer-no-hard-feelings-about-position-i-only-wish-i-knew-whether-it-was-the-pay-or-the",
+      "key": "scene-talk.continue-reason.job-offer-no-hard-feelings-about-position-i-only-wish-i-knew-whether-it-was-the-money-or-t",
       "move": "continue-reason",
       "kind": "spoken",
-      "text": "No hard feelings about {position}. I only wish I knew whether it was the {pay} or the work.",
+      "text": "No hard feelings about {position}. I only wish I knew whether it was the money or the work.",
       "uses": [
         {
           "subject": "scene",
@@ -147250,7 +147250,7 @@
           "role": "asked",
           "purpose": "job-offer",
           "key": "favor-asked",
-          "after": "scene-talk.continue-reason.job-offer-no-hard-feelings-about-position-i-only-wish-i-knew-whether-it-was-the-pay-or-the",
+          "after": "scene-talk.continue-reason.job-offer-no-hard-feelings-about-position-i-only-wish-i-knew-whether-it-was-the-money-or-t",
           "beat": "reason"
         }
       ],
@@ -147290,7 +147290,7 @@
           "role": "asked",
           "purpose": "job-offer",
           "key": "favor-asked",
-          "after": "scene-talk.continue-reason.job-offer-no-hard-feelings-about-position-i-only-wish-i-knew-whether-it-was-the-pay-or-the",
+          "after": "scene-talk.continue-reason.job-offer-no-hard-feelings-about-position-i-only-wish-i-knew-whether-it-was-the-money-or-t",
           "beat": "reason"
         }
       ],
@@ -147519,10 +147519,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-counter.job-offer-what-if-i-held-the-job-open-until-deadline-and-you-told-me-what-would-change-you",
+      "key": "scene-talk.continue-counter.job-offer-what-would-change-your-answer-on-position-tell-me-and-i-ll-see-what-i-can-do",
       "move": "continue-counter",
       "kind": "spoken",
-      "text": "What if I held the job open until {deadline}, and you told me what would change your answer?",
+      "text": "What would change your answer on {position}? Tell me, and I'll see what I can do.",
       "uses": [
         {
           "subject": "scene",
@@ -147580,10 +147580,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.job-offer-holding-it-that-long-is-generous-i-ll-think-about-what-i-d-need",
+      "key": "scene-talk.reply-agree.job-offer-a-little-more-pay-would-do-it-i-ll-tell-you-the-number-i-d-need",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Holding it that long is generous. I'll think about what I'd need.",
+      "text": "A little more pay would do it. I'll tell you the number I'd need.",
       "uses": [
         {
           "subject": "scene",
@@ -147592,7 +147592,7 @@
           "role": "asked",
           "purpose": "job-offer",
           "key": "favor-asked",
-          "after": "scene-talk.continue-counter.job-offer-what-if-i-held-the-job-open-until-deadline-and-you-told-me-what-would-change-you",
+          "after": "scene-talk.continue-counter.job-offer-what-would-change-your-answer-on-position-tell-me-and-i-ll-see-what-i-can-do",
           "beat": "counter"
         }
       ],
@@ -147662,7 +147662,7 @@
           "role": "asked",
           "purpose": "job-offer",
           "key": "favor-asked",
-          "after": "scene-talk.continue-counter.job-offer-what-if-i-held-the-job-open-until-deadline-and-you-told-me-what-would-change-you",
+          "after": "scene-talk.continue-counter.job-offer-what-would-change-your-answer-on-position-tell-me-and-i-ll-see-what-i-can-do",
           "beat": "counter"
         }
       ],
@@ -147930,10 +147930,10 @@
       ]
     },
     {
-      "key": "scene-talk.state-request.job-offer-i-came-to-you-before-about-this-and-now-it-s-real-position-at-employer-pay-an-ho",
+      "key": "scene-talk.state-request.job-offer-it-s-a-real-offer-now-position-at-employer-i-d-like-your-answer-when-you-re-read",
       "move": "state-request",
       "kind": "spoken",
-      "text": "I came to you before about this, and now it's real: {position} at {employer}, {pay} an hour.",
+      "text": "It's a real offer now: {position} at {employer}. I'd like your answer when you're ready.",
       "uses": [
         {
           "subject": "scene",
