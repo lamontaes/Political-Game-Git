@@ -310,6 +310,23 @@ it(`the party's mentor is still cast in the advice scene, once (seed ${seed})`, 
         JSON.stringify(row),
         `${where}: cast with the party's mentor`,
       ).toContain(mentorId);
+      // A meeting with that mentor is the plain talk unless the advice scene has words to play:
+      // a scene that waits on someone plays in place of the talk (Reader R9, #11360), and a scene
+      // with no lines (the outcome is a journal line) never takes the talk.
+      const meet = await ask(
+        "POST",
+        `/api/talk/open?${q({ otherId: mentorId })}`,
+      );
+      if (advice[0]!.outcome === "journal-line")
+        expect(
+          meet.sceneMomentId,
+          `${where}: a meeting with the party's mentor opened a scene with no lines`,
+        ).toBeUndefined();
+      expect(
+        (meet.lines ?? []).length + (meet.sceneMomentId ? 1 : 0),
+        `${where}: the meeting opened nothing to say`,
+      ).toBeGreaterThan(0);
+      await ask("POST", "/api/talk/leave");
       if (advice[0]!.outcome === "scene-now") {
         // With lines in the bank the scene stops the day: its words are read as the play page reads them.
         const story = await ask(
