@@ -272,9 +272,9 @@
     }
   },
   "slotAgain": {
-    "about": "Once a line in a scene has said an office or a seat in full, every later line of that scene says it short (the CTO, Dec 2, on Story Home's grade of the clerk's lines: \"county commissioner in District 1\" three times in four lines; the owner, Nov 12: \"saying the full name every time. There needs to be pronouns and titles\"). By the slot the line fills; words only, the scene composer reads them (src/director/scene-talk.ts). The town said once is \"the town\" after (the CTO, Dec 2, 04:22), and the opponent their surname (\"{surname}\": the last word of the name the record gives, without what they are). A payment said once is \"it\" after (Story Home, Dec 2: the missed payment named in every line of a quarrel). The nation's name said its budget's worth of times in an address is \"the country\" after (the outline planner, for the slots outlines.json shortWhenSpent names).",
-    "office": "the seat",
-    "seat": "the seat",
+    "about": "Once a line in a scene has said an office or a seat in full, every later line of that scene says it short (the CTO, Dec 2, on Story Home's grade of the clerk's lines: \"county commissioner in District 1\" three times in four lines; the owner, Nov 12: \"saying the full name every time. There needs to be pronouns and titles\"). By the slot the line fills; words only, the scene composer reads them (src/director/scene-talk.ts). The town said once is \"the town\" after (the CTO, Dec 2, 04:22), and the opponent their surname (\"{surname}\": the last word of the name the record gives, without what they are). A payment said once is \"it\" after (Story Home, Dec 2: the missed payment named in every line of a quarrel). The nation's name said its budget's worth of times in an address is \"the country\" after (the outline planner, for the slots outlines.json shortWhenSpent names). Said again, an office is said the way people say it, by the seat words' `again` rows (seat-words.json, `seatAgain`: \"the council seat\", \"the mayor's job\"), else \"the race\"; a place keeps its name (the CTO, Dec 2, 11:10: \"a place said again is 'here' or the town's name, never 'the town'\"). A slot said again at the end of a phrase (`tails`: the words before it, then the sentence's mark) drops the phrase, or says what the row gives (\"in Millbrook.\" is \"here.\"): the CTO, Dec 2, 11:10, \"a slot said again in a tail phrase drops the phrase\" (\"It's still a no to Tumalo Register on the seat\"). A slot after one of `wordsBefore` (\"as {office}\") is said as a title, so it keeps its full words (\"what you'd do first as the commission seat\", the Story lead's read of the export, Dec 2). An issue said once is \"it\" after, and a line that names it twice says \"it\" the second time; the asker said once in full is their given name after, and always to their face (Story Speeches' grades, Dec 2: \"a higher minimum wage\" nine times in one scene, \"How many hours a week can you give, Pat Rivera?\").",
+    "office": "the race",
+    "seat": "the race",
     "nation": "the country",
     "nounsAfter": [
       "debate",
@@ -298,8 +298,40 @@
       "post",
       "vote"
     ],
-    "place": "the town",
+    "wordsBefore": ["as"],
+    "place": "{same}",
     "opponent": "{surname}",
-    "payment": "it"
+    "issue": "it",
+    "name": "{given}",
+    "payment": "it",
+    "tails": {
+      "office": [
+        {
+          "after": ["on", "for", "over"],
+          "say": ""
+        }
+      ],
+      "seat": [
+        {
+          "after": ["on", "for", "over"],
+          "say": ""
+        }
+      ],
+      "place": [
+        {
+          "after": ["in", "to", "at"],
+          "say": "here"
+        },
+        {
+          "after": ["around"],
+          "say": "around here"
+        }
+      ]
+    }
+  },
+  "honorifics": {
+    "about": "The title someone the speaker knows but is not close to is said by, with their surname (owner, Dec 2: \"Sam or Mr. Ortiz or Senator Ortiz\"), by the pronoun on their record; someone with no he or she on record keeps their full name.",
+    "he": "Mr.",
+    "she": "Ms."
   }
 }

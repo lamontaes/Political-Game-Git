@@ -1165,6 +1165,21 @@ export interface CoreModule {
     countedFollowers: number;
   } | null;
   /**
+   * What the world's tellers add to the President's address on the day it is
+   * given (the story director composes what was said): the facts the one
+   * `joint-address` record carries and the people who watched it with the
+   * player. The federal engine writes the record; a teller adds to it, so an
+   * address is one record whichever engine tells it (Reader R1b, Dec 2).
+   */
+  addressTelling?(
+    core: CoreState,
+    presidentId: string,
+    recordId: string,
+  ): {
+    readonly facts: Readonly<Record<string, string>>;
+    readonly witnessIds: readonly string[];
+  } | null;
+  /**
    * The engine's own opening records, run once by the world builder right
    * after it installs the engine into a world (the builder holds the list of
    * engines and the stage each opens in; an engine does not install itself).

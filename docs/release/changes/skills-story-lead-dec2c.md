@@ -3,4 +3,4 @@ id: skills-story-lead-dec2c
 impact: none
 ---
 
-A corrected skill note for the Story lead (Dec 2); nothing a player sees.
+Three gotcha lines in words-engine from the Story lead's Dec 2 work: grades of lines in open PRs, said-again forms, and asks no scene stages.

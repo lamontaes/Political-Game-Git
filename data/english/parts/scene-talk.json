@@ -100620,37 +100620,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-answer.then-call-the-ones-who-matter-most-and-send-word-through-the-rest-nobody-from-of",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "Then call the ones who matter most, and send word through the rest. Nobody from {office} will care how it reached them.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "concession-call",
-          "key": "loss",
-          "after": "scene-talk.reply-ask.what-if-some-of-them-have-already-gone-home-from-office-do-i-call-them-one-by-on",
-          "beat": "condition",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
-        "key": "loss"
-      },
-      "elements": [
-        "concession-thanks-the-ones-who-worked",
-        "concession-night-situation"
-      ]
-    },
-    {
       "key": "scene-talk.reply-decline.i-can-t-face-them-yet-tell-them-i-ll-thank-every-one-of-them-in-place-this-week",
       "move": "reply-decline",
       "kind": "spoken",

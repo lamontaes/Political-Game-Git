@@ -89,6 +89,17 @@ case $mode in
       url=$(git -C "$main" remote get-url origin)
       git clone --quiet --shared --no-checkout "$main" "$dir"
       git -C "$dir" remote set-url origin "$url"
+      # A main checkout that is a partial clone (blob:none) shares no blob it
+      # never fetched; the copy fetches such a blob from origin on demand only
+      # when it is a partial clone too. Without this a merge or `git show`
+      # of an older bank file fails "unable to read blob object" (Story lead,
+      # Dec 2, merging open pull requests into a copy).
+      filter=$(git -C "$main" config --get remote.origin.partialclonefilter || true)
+      if [[ -n $filter ]]; then
+        git -C "$dir" config extensions.partialClone origin
+        git -C "$dir" config remote.origin.promisor true
+        git -C "$dir" config remote.origin.partialclonefilter "$filter"
+      fi
       patterns | git -C "$dir" sparse-checkout set --no-cone --stdin
       git -C "$dir" checkout --quiet -B "$branch" "$start"
     fi
