@@ -37,7 +37,6 @@
  * reads saved lives and runs the rules without playing.
  */
 import { randomUUID } from "node:crypto";
-import { stableHash } from "../../src/core2/kernel/ids";
 import {
   existsSync,
   mkdirSync,
@@ -74,8 +73,6 @@ import {
 } from "../../src/english/composed-text";
 import { pronounFor } from "../../src/english/move-fit";
 import { beatsAllowed } from "../../src/director/scene-talk";
-import { faceOf } from "../../src/bench/scene";
-import { roleWord } from "../../src/bench/card";
 import { drawPlace } from "../core2-year/place";
 import { addDays, makeIsoDate } from "../../src/core2/kernel/dates";
 import { frameOf } from "../sameness/skeleton";
@@ -98,8 +95,6 @@ const OFFICE_DAY = "core2-office-day-v1";
 const MEETING_HOLD = "office-day.meeting";
 /** The days played at home before the road starts (`--road`). */
 const ROAD_DAYS = 3;
-/** The most stages the player's speech is built over. */
-const MOST_SPEECH_STAGES = 12;
 /** How much of a refusal's message a stuck step keeps. */
 const ERROR_WORDS = 160;
 /** The days between doors outings while the petition can be filled. */
@@ -107,16 +102,6 @@ const CANVASS_EVERY_DAYS = 7;
 /** The day after filing opens, when that day's asks to run are written. */
 const DAY_AFTER_OPENING = 1;
 /** The most days one jump goes toward the election, so each night is read before the next. */
-/** How long the force pass runs before the life is saved with what it reached (two 60-minute lives saved nothing, Dec 2). */
-const FORCE_MINUTES = 45;
-/** Kinds forced before the rest, when the life never met them. */
-const FORCE_FIRST: readonly string[] = [
-  "race-lost",
-  "race-won",
-  "family-filing",
-  "filing",
-  "advice",
-];
 const NIGHTS_EVERY_DAYS = 30;
 /** The days after election day the road waits for the night's returns. */
 const NIGHT_DAYS = 3;
@@ -131,17 +116,10 @@ export interface Draw {
 
 type Json = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
-async function ask(
-  method: string,
-  route: string,
-  payload?: Json,
-): Promise<Json | null> {
-  const reply = await benchRequest(
-    method,
-    new URL(route, "http://bench"),
-    { developer: true },
-    payload ? JSON.stringify(payload) : "",
-  );
+async function ask(method: string, route: string): Promise<Json | null> {
+  const reply = await benchRequest(method, new URL(route, "http://bench"), {
+    developer: true,
+  });
   const body = JSON.parse(String(reply.body)) as Json | null;
   if (reply.status !== 200)
     throw new Error(
@@ -179,13 +157,6 @@ export interface PlayedScene {
   /** What the reply route answered (the reply's record, its ending and beat). */
   readonly record: Json | null;
   readonly tree: Json | null;
-  /** Forced through dev mode after the road (`--force`), by the kind forced. */
-  readonly forced?: string;
-  /** On the road: who asks, the lines before the first reply, the narration and the staging (place, backdrop, people with their busts). */
-  readonly askerId?: string;
-  readonly opening?: readonly Json[];
-  readonly narration?: readonly Json[];
-  readonly stage?: Json;
 }
 
 /** How far the road went, and how the player came to run. */
@@ -205,12 +176,6 @@ export interface RoadRecord {
 /** A life played: its composed texts, and on the road its scenes and steps. */
 export type PlayedLife = ComposedSample & {
   readonly draw: Draw;
-  /** The player's own speeches as built: each stage's offered parts and the pick. */
-  readonly speechBuilds?: readonly Json[];
-  /** The kinds forced after the road, each with how many scenes it played (`--force`). */
-  readonly forced?: readonly string[];
-  /** The player as the life began: their name and birth date. */
-  readonly player?: { readonly name: string; readonly birthDate: string };
   readonly scenes: readonly PlayedScene[];
   readonly road?: RoadRecord;
 };
@@ -232,11 +197,7 @@ export function fewestReplies(node: Json | null | undefined): number {
 export async function playLife(
   draw: Draw,
   days: number,
-  options: {
-    road?: boolean;
-    force?: boolean;
-    yesTo?: readonly string[];
-  } = {},
+  options: { road?: boolean } = {},
 ): Promise<PlayedLife> {
   const life = (await ask(
     "POST",
@@ -247,19 +208,10 @@ export async function playLife(
   const core = world.core!;
   const texts: ComposedText[] = [];
   const scenes: PlayedScene[] = [];
-  /** The player's own speeches: each stage's offered parts, the one picked, and the speech given. */
-  const speechBuilds: Json[] = [];
   /** A yes to an ask to run, said in a scene on the road. */
   let askedBy: string | undefined;
   /** The reply played at a turn: by turn, but on the road the first ask to run is taken up. */
   const replyOn = (replies: Json[], turn: number, purpose: string) => {
-    // A purpose the run says yes to (`--yes-to`): its first agreeing reply.
-    if (options.yesTo?.includes(purpose)) {
-      const yes = replies.findIndex((reply) =>
-        /agree|accept/.test(String(reply.line.move)),
-      );
-      if (yes >= 0) return yes;
-    }
     if (options.road && purpose === "ask-to-run" && !askedBy) {
       const yes = replies.findIndex((reply) =>
         /agree/.test(String(reply.line.move)),
@@ -316,8 +268,6 @@ export async function playLife(
     parts: readonly string[],
     presentIds: readonly string[],
     proof = false,
-    /** The record's own day and occasion, where it has them (Reader, Dec 2: not the day the road saw the news). */
-    record: { readonly date?: string; readonly occasion?: string } = {},
   ) => {
     if (spoken.has(id)) return;
     spoken.add(id);
@@ -334,8 +284,6 @@ export async function playLife(
         presentIds,
         ownPlaces: ownPlacesOf(kind),
         ...(proof ? { proof } : {}),
-        ...(record.date ? { date: record.date } : {}),
-        ...(record.occasion ? { occasion: record.occasion } : {}),
       },
     );
   };
@@ -491,39 +439,6 @@ export async function playLife(
         })),
         record,
         tree: options.road ? (talk.tree as Json) : null,
-        ...(options.road
-          ? {
-              askerId: String(talk.askerId),
-              opening: (talk.opening as Json[]).map((line) => ({
-                text: line.text,
-                role: line.role,
-                move: line.move,
-                speakerId: line.speakerId ?? talk.askerId,
-                parts: line.parts,
-              })),
-              narration: (story.narration ?? []) as Json[],
-              stage: {
-                place: story.place,
-                backdrop: story.backdrop,
-                people: story.people,
-              },
-              // Everyone who speaks, staged in the room or heard (a call, a
-              // letter): who they are to the player and their bust, by the
-              // talk box's own reads.
-              cast: [
-                ...new Set(
-                  said
-                    .map((line) => line.speakerId ?? talk.askerId)
-                    .filter((id) => id && id !== me)
-                    .map(String),
-                ),
-              ].map((id) => ({
-                id,
-                role: roleWord(core, me, id) ?? null,
-                bust: faceOf(core, id, String(story.place ?? ""))?.bust ?? null,
-              })),
-            }
-          : {}),
       });
       texts.push({
         id: `scene:${date()}:${texts.length}`,
@@ -589,7 +504,9 @@ export async function playLife(
       const facts = (row.facts ?? {}) as Json;
       if (
         // The President's address to Congress is its own record kind
-        // (`joint-address`, the first-year address and the State of the Union).
+        // (`joint-address`: the first-year address and the State of the
+        // Union), so the road reads it with the other addresses (Story
+        // Night, Dec 3: no State of the Union reached a screen on the road).
         /^((president|governor|mayor)\.address|joint-address)$/.test(kind) &&
         saidOf(facts as Record<string, unknown>).length
       )
@@ -599,16 +516,6 @@ export async function playLife(
           String(facts[ADDRESS_FACT.speaker] ?? ""),
           addressPartsOf(facts as Record<string, unknown>),
           [me],
-          false,
-          {
-            // The day the engine recorded it, which its id carries
-            // (`president.address:2025-03-04`); a row's own date may be the
-            // day the news showed it.
-            date: /\d{4}-\d{2}-\d{2}/.exec(String(row.id))?.[0],
-            ...(typeof facts[ADDRESS_FACT.kind] === "string"
-              ? { occasion: String(facts[ADDRESS_FACT.kind]) }
-              : {}),
-          },
         );
     }
     const story = rows.find(
@@ -852,15 +759,12 @@ export async function playLife(
       }
       const counter: Json = { said: [], offered: [] };
       const screens: ComposedScreen[] = [];
-      // Each screen of the counter's talk and the choice taken, for the page.
-      const steps: { lines: Json[]; choices: Json[]; picked: number }[] = [];
       let visit = (view?.visit ?? view) as Json | null;
       let shown = 0;
       const record = () => {
         const lines = ((visit?.lines ?? []) as Json[]).slice(shown);
         shown = (visit?.lines ?? []).length;
         const choices = (visit?.choices ?? []) as Json[];
-        steps.push({ lines, choices, picked: -1 });
         counter.said.push(...lines.map((line) => String(line.text)));
         counter.offered.push(choices.map((choice) => String(choice.text)));
         screens.push({
@@ -882,7 +786,6 @@ export async function playLife(
           choices.find((row) => row.action?.kind === "file") ??
           choices.find((row) => row.action?.kind === "say");
         if (!choice) break;
-        steps.at(-1)!.picked = choices.indexOf(choice);
         const filing = choice.action?.kind === "file";
         visit = await ask(
           "POST",
@@ -894,62 +797,6 @@ export async function playLife(
         }
       }
       await ask("POST", "/api/filing/leave").catch(() => null);
-      // The counter as a scene for the page: the path played, each choice
-      // offered a branch, the ones not taken ending there (the clerk's talk
-      // is a visit, not a composed tree; Story Home, Dec 2: its lines never
-      // reached the export).
-      const spoken = steps.filter((step) => step.lines.length);
-      if (spoken.length) {
-        // The visit ends at the last screen, filed; a choice not taken ends there.
-        let tree: Json | null = null;
-        const notTaken = (): Json => ({
-          lines: [],
-          replies: [],
-          end: { outcome: "not-taken" },
-        });
-        for (const step of [...spoken].reverse())
-          tree = {
-            ...(tree ? {} : { end: { outcome: "filed" } }),
-            lines: step.lines.map((line) => ({
-              text: String(line.text),
-              role: line.speakerId === me ? "asked" : "asker",
-              speakerId: line.speakerId ?? null,
-              parts: line.parts ?? (line.key ? [line.key] : []),
-            })),
-            replies: step.choices.map((choice, at) => ({
-              line: { text: String(choice.text), move: "say", role: "asked" },
-              next: at === step.picked && tree ? tree : notTaken(),
-            })),
-          };
-        const clerkIds = [
-          ...new Set(
-            spoken
-              .flatMap((step) => step.lines.map((line) => line.speakerId))
-              .filter((id) => id && id !== me)
-              .map(String),
-          ),
-        ];
-        scenes.push({
-          momentId: `filing-counter:${date()}`,
-          typeKey: "filing-counter",
-          purpose: "filing-counter",
-          date: date(),
-          path: spoken.map((step) => step.picked),
-          lines: spoken.flatMap((step) => step.lines),
-          record: null,
-          tree,
-          ...(clerkIds[0] ? { askerId: clerkIds[0] } : {}),
-          opening: [],
-          narration: [],
-          stage: {
-            cast: clerkIds.map((id) => ({
-              id,
-              role: roleWord(core, me, id) ?? null,
-              bust: faceOf(core, id, "")?.bust ?? null,
-            })),
-          },
-        });
-      }
       if (screens.some((screen) => screen.lines.length))
         texts.push({
           id: `scene:${date()}:${texts.length}`,
@@ -971,48 +818,6 @@ export async function playLife(
     }
     out.wayIn = askedBy ?? "counter";
     if (await filed()) reach("filed");
-    // The player's own speech, built from the parts offered at each stage
-    // (one per turn, as replies are picked) and given once after filing.
-    const speechFiling = await myFiling();
-    if (speechFiling) {
-      let view = await ask("POST", "/api/campaign/speech/begin").catch(
-        () => null,
-      );
-      const stages: Json[] = [];
-      for (
-        let turn = 0;
-        view && !view.done && turn < MOST_SPEECH_STAGES;
-        turn += 1
-      ) {
-        const choices = (view.choices ?? []) as Json[];
-        if (!choices.length) break;
-        const pick = choices[turn % choices.length]!;
-        stages.push({
-          stage: pick.stage,
-          offered: choices.map((row) => ({ key: row.key, text: row.text })),
-          picked: pick.key,
-        });
-        view = await ask(
-          "POST",
-          `/api/campaign/speech/pick?${new URLSearchParams({ key: String(pick.key) })}`,
-        ).catch(() => null);
-      }
-      if (view?.done) {
-        const given = await ask(
-          "POST",
-          `/api/campaign/speech/give?${new URLSearchParams({ filingId: speechFiling, venue: "" })}`,
-        ).catch(() => null);
-        const parts = ((view.picked ?? []) as Json[]).map((row) =>
-          String(row.text),
-        );
-        addSpeech("speech", `player-speech:${date()}`, me, parts, [me]);
-        speechBuilds.push({
-          date: date(),
-          stages,
-          text: given?.text ?? parts.join(" "),
-        });
-      }
-    }
     if (
       !(await runTo(
         String(race.electionDate),
@@ -1054,66 +859,6 @@ export async function playLife(
     return out;
   };
   const road = options.road ? await playRoad() : undefined;
-  // Every scene kind dev mode can force that the life never met, forced
-  // through the game's own control one at a time and played, marked forced
-  // (CTO, Dec 2: every kind that can fire, for the owner's Scene Player).
-  const forced: string[] = [];
-  if (options.force) {
-    const listed = await ask("GET", "/api/dev/scene-trace/types").catch(
-      () => null,
-    );
-    const met = new Set(scenes.map((scene) => scene.typeKey));
-    const unmet = ((listed?.types ?? []) as Json[]).filter(
-      (type) => type.forceable && type.purpose && !met.has(type.key),
-    );
-    // Each life starts at its own place in the list, so three lives cover
-    // different kinds when the pass runs out of time.
-    const start = unmet.length
-      ? Number.parseInt(stableHash(draw.seed).slice(0, 8), 16) % unmet.length
-      : 0;
-    const rotated = [...unmet.slice(start), ...unmet.slice(0, start)];
-    // The kinds the owner's page asked for first (CTO, Dec 2: election
-    // night's other scenes, the clerk's counter, family filing, the mentor,
-    // the concession call), then the rest from this life's place.
-    const first = (type: Json) =>
-      FORCE_FIRST.includes(String(type.key)) ? 0 : 1;
-    const only = (process.env.FORCE_KINDS ?? "").split(",").filter(Boolean);
-    const toForce = [...rotated]
-      .sort((a, b) => first(a) - first(b))
-      // `FORCE_KINDS=a,b` forces only those (a check of the pass itself).
-      .filter((type) => !only.length || only.includes(String(type.key)));
-    const until = Date.now() + FORCE_MINUTES * 60_000;
-    for (const [at, type] of toForce.entries()) {
-      if (Date.now() > until) {
-        forced.push(
-          `time: ${toForce.length - at} kinds not reached in ${FORCE_MINUTES} minutes`,
-        );
-        break;
-      }
-      // One line a kind, so a long force pass shows how far it has come.
-      process.stderr.write(
-        `force ${at + 1}/${toForce.length} ${type.key} ${new Date().toISOString().slice(11, 19)}\n`,
-      );
-      const before = scenes.length;
-      const caused = await ask("POST", "/api/dev/scene-trace/force", {
-        typeKey: type.key,
-      }).catch(() => null);
-      if (!caused) {
-        forced.push(`${type.key}: refused`);
-        continue;
-      }
-      process.stderr.write(
-        `forced ${type.key}: staged ${caused.staged} recipe ${caused.recipe ?? "-"} ${caused.reason ?? ""}\n`,
-      );
-      const open = world.player?.packet as Json | undefined;
-      if (open?.kind === "stop") await drive({ packet: open });
-      const next = await ask("POST", "/api/advance?mode=day").catch(() => null);
-      if (next) await drive(next);
-      for (const scene of scenes.slice(before))
-        (scene as { forced?: string }).forced = type.key;
-      forced.push(`${type.key}: ${scenes.length - before} played`);
-    }
-  }
   // A governor's or mayor's address the window did not reach: composed from
   // this world's records through the one function that records it, a proof.
   for (const level of ["state", "town"] as const) {
@@ -1144,12 +889,6 @@ export async function playLife(
     }));
   return {
     draw,
-    speechBuilds,
-    ...(options.force ? { forced } : {}),
-    player: {
-      name: `${player.givenName} ${player.familyName}`,
-      birthDate: String(player.birthDate),
-    },
     scenes,
     ...(road ? { road } : {}),
     place: String(life.placeName),
@@ -1269,8 +1008,6 @@ function args(argv: readonly string[]) {
   let write = false;
   let check = false;
   let road = false;
-  let force = false;
-  const yesTo: string[] = [];
   let save: string | undefined;
   let from: string | undefined;
   let print: string | undefined;
@@ -1285,8 +1022,6 @@ function args(argv: readonly string[]) {
     else if (flag === "--write-baseline") write = true;
     else if (flag === "--check") check = true;
     else if (flag === "--road") road = true;
-    else if (flag === "--force") force = true;
-    else if (flag === "--yes-to") yesTo.push(next());
     else if (flag === "--save") save = next();
     else if (flag === "--from") from = next();
     else if (flag === "--print") print = next();
@@ -1300,8 +1035,6 @@ function args(argv: readonly string[]) {
     write,
     check,
     road,
-    force,
-    yesTo,
     save,
     from,
     print,
@@ -1361,11 +1094,7 @@ async function main() {
     const started = Date.now();
     const sample =
       saved.get(draw.seed) ??
-      (await playLife(draw, days, {
-        road: options.road,
-        force: options.force,
-        yesTo: options.yesTo,
-      }));
+      (await playLife(draw, days, { road: options.road }));
     if (options.save && !saved.has(draw.seed)) {
       mkdirSync(options.save, { recursive: true });
       writeFileSync(
