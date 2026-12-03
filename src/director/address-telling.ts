@@ -193,7 +193,10 @@ function otherSide(facts: Facts): Facts {
       : to.text
     : inForce
       ? `repeal ${law.text}`
-      : `block ${about.text}`;
+      : // The question's own words for the other side ("say no to…"), never
+        // a made-up "block {about}" (owner, Dec 2, on "block a cap on consumer
+        // loan interest": "so specific and informal and not inaugural").
+        (facts["other-words"]?.text ?? `block ${about.text}`);
   return { "other-side": fact(other, about.sourceRecordIds) };
 }
 
