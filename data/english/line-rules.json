@@ -6419,31 +6419,6 @@
         "check": ["speaker-said-first"],
         "applies": ["scene"]
       }
-    },
-    {
-      "id": "no-office-or-not",
-      "says": "A line never says a person does something \"{office} or not\": the seat is not a condition a speech is said under, and a plain person would not say it.",
-      "judges": "line",
-      "from": [
-        {
-          "date": "2026-12-02",
-          "words": "\"...don't let it slip past the room before you do, the seat or not.\" played as a line that dangles and means nothing.",
-          "via": "Story Speeches' 21:26 UTC played read of Story Night's batch, #10703; the CTO's 10:32 p.m. ET sweep: 'Change it.'"
-        }
-      ],
-      "status": "enforced",
-      "note": "The CTO's 10:32 p.m. ET sweep on #10703 asked for the 'the seat or not' chain line to change. The rule pulls the old line; its replacement says \"don't let anyone in {place} hear it before you tell them.\"",
-      "test": {
-        "kind": "patterns",
-        "patterns": ["\\{office\\} or not\\b"]
-      },
-      "catches": [
-        "Tomorrow, then, and don't let it slip past the room before you do, {office} or not."
-      ],
-      "spares": [
-        "Tomorrow, then, and don't let anyone in {place} hear it before you tell them.",
-        "Whether you win or not, thank them."
-      ]
     }
   ]
 }
