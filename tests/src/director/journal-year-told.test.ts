@@ -52,7 +52,10 @@ it(`a played year is told across its months, each fact once (seed ${seed})`, () 
       const months = new Set(year.map((line) => line.date.slice(0, 7)));
       process.stdout.write(
         `JOURNAL-YEAR ${where}: ${year.length} lines in ${months.size} months\n${year
-          .map((line) => `  ${line.date} ${line.text}`)
+          .map(
+            (line) =>
+              `  ${line.date} ${line.text} [${line.momentIds.join(", ")}]`,
+          )
           .join("\n")}\n`,
       );
       expect(months.size, where).toBeGreaterThanOrEqual(MONTHS);
@@ -61,6 +64,13 @@ it(`a played year is told across its months, each fact once (seed ${seed})`, () 
       const said = year.map((line) => line.plain ?? line.text);
       expect(
         said.filter((text, at) => said.indexOf(text) !== at),
+        where,
+      ).toEqual([]);
+      // And no moment told on two lines, whatever words each drew (a line
+      // also cites the records it follows from, so the moments are the key).
+      const cited = year.flatMap((line) => line.momentIds);
+      expect(
+        cited.filter((id, at) => cited.indexOf(id) !== at),
         where,
       ).toEqual([]);
     }
