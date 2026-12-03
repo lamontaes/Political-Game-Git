@@ -185119,6 +185119,1915 @@
         "reporter-seeks-an-unscheduled-interview"
       ],
       "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-accept.people-remember-who-said-that-today-and-it-s-more-than-most-winners-of-office-gi",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "People remember who said that today, and it's more than most winners of {office} give them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.that-i-know-not-everyone-in-place-was-with-me-and-i-ll-earn-their-vote-next-time",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-the-right-order-for-office-the-room-hears-the-volunteers-first-and-the-ot",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's the right order for {office}. The room hears the volunteers first and the other side second.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-m-going-to-thank-the-volunteers-first-and-then-everyone-in-place-who-voted-the",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.it-s-enough-that-nobody-has-a-reason-to-argue-say-it-plainly-and-let-the-count-f",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It's enough that nobody has a reason to argue. Say it plainly and let the count for {office} do the rest.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.is-lead-votes-enough-that-nobody-will-argue-with-it",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-answer.then-i-ll-say-it-plainly-and-i-won-t-say-more-than-the-count-for-office-does",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Then I'll say it plainly, and I won't say more than the count for {office} does.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.it-s-enough-that-nobody-has-a-reason-to-argue-say-it-plainly-and-let-the-count-f",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-m-telling-the-room-every-vote-counted-and-that-the-work-for-office-is-for",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'm telling the room every vote counted, and that the work for {office} is for everyone, whoever gave me their vote.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.it-s-enough-that-nobody-has-a-reason-to-argue-say-it-plainly-and-let-the-count-f",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-apologize.you-re-right-i-ll-thank-the-room-and-leave-that-word-out-of-the-office-speech",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "You're right. I'll thank the room and leave that word out of the {office} speech.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-warn.a-win-by-lead-votes-is-a-win-not-a-mandate-the-people-who-lost-today-are-still-y",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "contrite",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "apologize",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.right-plain-and-no-more-than-the-count-for-office-says",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Right. Plain, and no more than the count for {office} says.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.then-i-ll-say-it-plainly-and-i-won-t-say-more-than-the-count-for-office-does",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-covers-everyone-who-voted-in-office-whichever-way",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That covers everyone who voted in {office}, whichever way.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.then-i-m-telling-the-room-every-vote-counted-and-that-the-work-for-office-is-for",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.they-ll-remember-it-a-story-like-that-gets-told-for-years-and-the-race-for-offic",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "They'll remember it. A story like that gets told for years, and the race for {office} will be in it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.i-ll-say-it-everyone-in-place-who-stayed-home-today-should-know-what-one-vote-di",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-honest-and-it-ll-land-nobody-in-that-room-will-mistake-you-for-a-winner-w",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's honest, and it'll land. Nobody in that room will mistake you for a winner who doesn't know it, not for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-m-going-to-tell-place-it-was-one-vote-and-that-it-could-have-gone-the-other-wa",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-answer.then-i-ll-say-i-won-office-on-the-count-we-have-and-that-the-count-has-the-last",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Then I'll say I won {office} on the count we have, and that the count has the last word.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.opponent-can-ask-don-t-promise-anything-today-that-you-d-have-to-take-back",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-ll-tell-the-room-office-was-close-enough-that-every-one-of-them-can-say-t",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'll tell the room {office} was close enough that every one of them can say they mattered.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.opponent-can-ask-don-t-promise-anything-today-that-you-d-have-to-take-back",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-apologize.you-re-right-i-ll-thank-the-room-and-say-the-count-for-office-has-the-last-word",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "You're right. I'll thank the room and say the count for {office} has the last word.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-warn.say-it-softly-opponent-s-people-will-hear-a-gloat-and-the-count-isn-t-certified",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "contrite",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "apologize",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.one-vote-is-a-story-and-you-told-it-straight-about-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "One vote is a story, and you told it straight about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.then-i-ll-say-i-won-office-on-the-count-we-have-and-that-the-count-has-the-last",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.nobody-in-the-room-will-take-that-for-a-gloat-office-stays-a-close-one",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Nobody in the room will take that for a gloat. {office} stays a close one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.then-i-ll-tell-the-room-office-was-close-enough-that-every-one-of-them-can-say-t",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-leaves-opponent-the-way-open-and-keeps-you-honest-about-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That leaves {opponent} the way open and keeps you honest about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.then-i-ll-say-i-won-and-that-a-recount-is-opponent-s-right",
+          "requiresFacts": [
+            "opponent",
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.fine-the-clerk-will-do-the-counting-for-office-and-you-ve-said-so",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fine. The clerk will do the counting for {office}, and you've said so.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.then-i-ll-thank-the-volunteers-and-leave-the-count-for-office-to-the-clerk",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation",
+        "a-winner-waits-by-the-phone-for-a-concession"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-a-line-people-will-believe-it-s-honest-about-office-and-it-s-modest",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's a line people will believe. It's honest about {office}, and it's modest.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.i-say-it-was-luck-and-i-ll-work-for-place-like-i-won-it-by-a-hundred-votes",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-fair-to-both-sides-and-it-ll-sound-that-way-to-everyone-in-the-room-and-t",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair to both sides, and it'll sound that way to everyone in the room, and to {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-ll-tell-place-the-law-settled-it-and-that-both-of-us-have-people-who-deserve-a",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.say-you-know-how-it-feels-then-ask-them-to-give-you-the-first-year-in-office-bef",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Say you know how it feels. Then ask them to give you the first year in {office} before deciding anything.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.what-do-i-say-to-opponent-s-people-they-lost-on-a-drawing",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-answer.then-i-ll-say-it-to-their-faces-and-i-ll-ask-for-the-year-in-office",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Then I'll say it to their faces, and I'll ask for the year in {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.say-you-know-how-it-feels-then-ask-them-to-give-you-the-first-year-in-office-bef",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-ll-tell-them-i-know-it-could-have-gone-either-way-and-i-ll-earn-office",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'll tell them I know it could have gone either way, and I'll earn {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.say-you-know-how-it-feels-then-ask-them-to-give-you-the-first-year-in-office-bef",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-apologize.you-re-right-i-ll-say-the-law-settled-office-and-leave-the-gloating-out",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "You're right. I'll say the law settled {office} and leave the gloating out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-warn.you-won-office-by-a-drawing-if-you-gloat-half-the-room-will-say-the-law-won-it-n",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "contrite",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "apologize",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.yes-people-will-hear-that-you-know-how-the-drawing-for-office-landed",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Yes. People will hear that you know how the drawing for {office} landed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.then-i-ll-say-it-to-their-faces-and-i-ll-ask-for-the-year-in-office",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-the-humble-way-to-say-it-and-it-fits-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's the humble way to say it, and it fits {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.then-i-ll-tell-them-i-know-it-could-have-gone-either-way-and-i-ll-earn-office",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-warn.careful-everyone-in-place-is-listening-too",
+      "move": "follow-warn",
+      "kind": "spoken",
+      "text": "Careful. Everyone in {place} is listening too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-boast.best-place-knew-who-was-fighting-for-them-i-ll-say-that",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "warn",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-ll-say-it-plainly-the-places-that-backed-me-for-office-came-out-and-the-o",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'll say it plainly: the places that backed me for {office} came out, and the others will get my time too.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.i-can-t-say-about-the-volunteers-best-place-is-where-the-count-went-your-way-by",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.best-place-will-hear-that-and-so-will-everyone-else",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "{best-place} will hear that, and so will everyone else.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.then-i-ll-thank-best-place-for-the-vote-whoever-worked-it",
+          "requiresFacts": [
+            "best-place"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.the-places-that-backed-you-and-the-ones-that-didn-t-will-both-hear-that-for-offi",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "The places that backed you and the ones that didn't will both hear that for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.then-i-ll-say-it-plainly-the-places-that-backed-me-for-office-came-out-and-the-o",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-puts-the-credit-where-it-belongs-the-volunteers-will-hear-that-and-so-will",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That puts the credit where it belongs. The volunteers will hear that, and so will {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.that-the-people-in-place-who-stayed-with-us-all-the-way-are-why-it-came-out-wide",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-a-humble-line-for-office-and-it-ll-sound-like-one",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's a humble line for {office}, and it'll sound like one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-ll-tell-place-the-poll-got-it-wrong-and-i-m-glad-it-did-i-won-t-take-that-for",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.leave-the-poll-out-of-the-speech-talk-about-the-people-who-voted-for-office-and",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Leave the poll out of the speech. Talk about the people who voted for {office}, and let the count speak for the rest.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.do-i-mention-the-poll-to-place-or-does-that-sound-like-gloating",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
+      "move": "follow-warn",
+      "kind": "spoken",
+      "text": "Keep the poll out of it. Saying you beat it tells the other side of {office} they were wrong to believe it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-boast.we-beat-our-own-poll-i-ll-tell-place-nobody-counts-us-out-anymore",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "warn",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-answer.then-i-ll-leave-the-poll-out-and-talk-about-the-people-who-showed-up-for-office",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Then I'll leave the poll out and talk about the people who showed up for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.leave-the-poll-out-of-the-speech-talk-about-the-people-who-voted-for-office-and",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-apologize.you-re-right-i-ll-say-what-the-voters-did-for-office-and-leave-the-poll-out",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "You're right. I'll say what the voters did for {office} and leave the poll out.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "contrite",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "apologize",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-keeps-the-speech-about-the-voters-in-the-race-for-office-not-the-poll",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That keeps the speech about the voters in the race for {office}, not the poll.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.then-i-ll-leave-the-poll-out-and-talk-about-the-people-who-showed-up-for-office",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.exactly-the-volunteers-will-hear-that-and-so-will-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Exactly. The volunteers will hear that, and so will {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.then-i-ll-thank-the-volunteers-and-let-the-count-for-office-say-the-rest",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.we-d-rather-hear-it-in-front-of-the-room-than-in-the-car-afterward-that-s-what-o",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "We'd rather hear it in front of the room than in the car afterward. That's what {office} was for.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.i-ll-say-every-one-of-you-you-gave-up-the-most-for-office",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-enough-for-us-go-on-and-thank-them-like-you-mean-it-for-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's enough for us. Go on, and thank them like you mean it for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-m-going-to-say-your-names-and-then-i-m-going-to-say-there-s-work-in-place-i-ca",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.say-them-we-d-rather-hear-it-in-front-of-the-room-than-in-the-car-afterward-and",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Say them. We'd rather hear it in front of the room than in the car afterward, and that's the whole of {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-ask.do-you-want-me-to-say-them-in-front-of-place-or-would-you-rather-it-was-just-us",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-warn.keep-it-about-everyone-in-the-race-for-office-not-just-us-there-are-people-on-bo",
+      "move": "follow-warn",
+      "kind": "spoken",
+      "text": "Keep it about everyone in the race for {office}, not just us. There are people on both sides listening.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-boast.i-did-this-for-all-of-you-and-i-want-all-of-place-to-know-it",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "warn",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-answer.then-i-ll-say-them-first-before-i-thank-anyone-else-for-office",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Then I'll say them first, before I thank anyone else for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.say-them-we-d-rather-hear-it-in-front-of-the-room-than-in-the-car-afterward-and",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-ll-say-your-names-and-thank-you-for-it-and-then-i-ll-thank-the-room-and-p",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'll say your names and thank you for it, and then I'll thank the room and {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.say-them-we-d-rather-hear-it-in-front-of-the-room-than-in-the-car-afterward-and",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-apologize.you-re-right-i-ll-thank-you-at-home-and-the-room-from-the-stage-for-office",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "You're right. I'll thank you at home and the room from the stage for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-warn.keep-it-about-everyone-in-the-race-for-office-not-just-us-there-are-people-on-bo",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "contrite",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "apologize",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.they-ll-hear-their-names-from-you-first-and-the-rest-of-the-room-in-place-second",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "They'll hear their names from you first, and the rest of the room in {place} second.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.then-i-ll-say-them-first-before-i-thank-anyone-else-for-office",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-the-right-order-and-it-ll-mean-something-at-home-when-the-race-for-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's the right order, and it'll mean something at home when the race for {office} is over.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.then-i-ll-say-your-names-and-thank-you-for-it-and-then-i-ll-thank-the-room-and-p",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.volunteers-first-and-then-everyone-else-that-s-the-order-people-want-to-hear-for",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Volunteers first, and then everyone else. That's the order people want to hear for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.my-volunteers-by-name-first-then-everyone-in-place-who-gave-me-a-hearing",
+          "requiresFacts": [
+            "place",
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-will-land-it-s-generous-and-it-says-something-about-how-you-ll-serve-in-off",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That will land. It's generous, and it says something about how you'll serve in {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-m-going-to-start-with-the-other-candidates-they-stood-up-in-front-of-place-and",
+          "requiresFacts": [
+            "place",
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-apologize.you-re-right-i-ll-leave-the-doubters-out-and-thank-the-room-and-place",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "You're right. I'll leave the doubters out and thank the room and {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-warn.don-t-make-the-speech-about-who-doubted-you-the-room-is-made-of-the-people-who-v",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "bearing": "contrite",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "apologize",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.opponent-s-name-early-and-you-thank-them-as-a-winner-of-office-should",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "{opponent}'s name early, and you thank them as a winner of {office} should.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.then-i-ll-say-opponent-s-name-early-and-mean-it",
+          "requiresFacts": [
+            "opponent",
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-opponent-first-and-your-volunteers-right-after-people-will-remember-it",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then {opponent} first, and your volunteers right after. People will remember it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.then-i-ll-thank-opponent-first-and-the-volunteers-right-after",
+          "requiresFacts": [
+            "opponent"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-the-right-size-for-office-a-start-and-not-a-finish",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's the right size for {office}: a start, and not a finish.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.a-win-we-earned-and-a-start-not-a-finish-place-has-a-lot-of-work-ahead",
+          "requiresFacts": [
+            "place",
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-honest-and-it-ll-get-quoted-tomorrow-everyone-in-place-will-hear-it",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's honest, and it'll get quoted tomorrow. Everyone in {place} will hear it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.i-m-going-to-say-the-work-starts-tomorrow-and-that-lead-votes-is-where-i-begin-n",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-answer.then-i-ll-leave-the-number-out-and-talk-about-office",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Then I'll leave the number out and talk about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.leave-lead-votes-to-the-count-people-read-the-number-themselves-and-saying-it-so",
+          "requiresFacts": [
+            "place",
+            "office"
+          ]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-i-ll-thank-the-people-who-voted-for-office-and-let-the-count-speak",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then I'll thank the people who voted for {office}, and let the count speak.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.leave-lead-votes-to-the-count-people-read-the-number-themselves-and-saying-it-so",
+          "requiresFacts": [
+            "place",
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-apologize.fair-enough-i-ll-call-office-a-win-and-leave-the-verdict-to-someone-else",
+      "move": "reply-apologize",
+      "kind": "spoken",
+      "text": "Fair enough. I'll call {office} a win and leave the verdict to someone else.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "apologize",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-warn.careful-lead-votes-is-a-win-and-some-of-the-room-didn-t-vote-for-you-say-it-like",
+          "requiresFacts": [
+            "place",
+            "office"
+          ]
+        }
+      ],
+      "bearing": "contrite",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "apologize",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.leave-the-number-alone-and-let-the-people-in-place-speak-for-themselves",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Leave the number alone and let the people in {place} speak for themselves.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.then-i-ll-leave-the-number-out-and-talk-about-office",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.thank-them-and-let-the-count-for-office-say-the-rest",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Thank them, and let the count for {office} say the rest.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.then-i-ll-thank-the-people-who-voted-for-office-and-let-the-count-speak",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-answer.then-i-ll-look-for-you-in-the-crowd-when-i-thank-them-for-office",
+      "move": "reply-answer",
+      "kind": "spoken",
+      "text": "Then I'll look for you in the crowd when I thank them for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.we-re-staying-if-we-leave-you-ll-see-our-faces-in-the-crowd-and-lose-your-place",
+          "requiresFacts": [
+            "place",
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.they-ll-spot-you-in-the-room-and-that-s-all-they-want-from-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "They'll spot you in the room, and that's all they want from {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.then-i-ll-look-for-you-in-the-crowd-when-i-thank-them-for-office",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.they-hear-it-first-and-the-room-second-that-s-the-order-for-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "They hear it first, and the room second. That's the order for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.then-you-ll-hear-it-first-and-i-ll-say-it-again-for-office",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "honor"
+      },
+      "elements": [
+        "victory-night-situation"
+      ]
     }
   ]
 }

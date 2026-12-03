@@ -2,7 +2,7 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7560,
+  "judged": 7431,
   "no": {
     "0d240j5aggs": {
       "keys": [
@@ -18,12 +18,26 @@
       ],
       "why": "The reply gloats about the odds and does not address what to say to those who voted the other way."
     },
+    "0hhlqhm6dgw": {
+      "keys": [
+        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
+        "scene-talk.reply-apologize.fair-enough-i-won-t-say-anything-about-opponent-that-i-can-t-take-back"
+      ],
+      "why": "poll advice not about opponent"
+    },
     "0hj1vb18b54": {
       "keys": [
         "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
         "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
       ],
       "why": "The line before is about the poll timing and never raises calling or thanking workers."
+    },
+    "0jay4acx7gx": {
+      "keys": [
+        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
+        "scene-talk.reply-answer.i-want-to-thank-everyone-in-place-first-then-i-ll-think-about-what-s-next"
+      ],
+      "why": "does not address the poll advice"
     },
     "0m3v4xsj57q": {
       "keys": [
@@ -46,6 +60,13 @@
       ],
       "why": "The reply says there is nothing to wait for and to dial, but the line before warned that calling forfeits the recount, so it answers nothing raised."
     },
+    "0zlvfzelo4j": {
+      "keys": [
+        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
+        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
+      ],
+      "why": "gloats at doubters, ignores advice"
+    },
     "1524b77vnvj": {
       "keys": [
         "scene-talk.follow-answer.worse-than-our-poll-had-it-it-wasnt-close",
@@ -66,6 +87,13 @@
         "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
       ],
       "why": "The reply gloats about the odds and does not answer the family asking about saying their names."
+    },
+    "1gpj40n4dvd": {
+      "keys": [
+        "scene-talk.follow-warn.keep-it-about-everyone-in-the-race-for-office-not-just-us-there-are-people-on-bo",
+        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
+      ],
+      "why": "us-focused, contradicts advice"
     },
     "1iw2p8ew08x": {
       "keys": [
@@ -88,12 +116,26 @@
       ],
       "why": "The line before gives a vote detail and does not push a call, so Not yet answers nothing asked."
     },
+    "1nhs2rkxxr3": {
+      "keys": [
+        "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-of-office-they-w",
+        "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
+      ],
+      "why": "opponent line cut does not follow poll advice"
+    },
     "1yl45mnadg8": {
       "keys": [
         "scene-talk.state-ask.that-s-lead-votes-ahead-who-do-you-thank-first",
         "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
       ],
       "why": "The reply does not answer who to thank first."
+    },
+    "24lb17pv0pt": {
+      "keys": [
+        "scene-talk.follow-warn.careful-everyone-in-place-is-listening-too",
+        "scene-talk.reply-answer.i-want-to-thank-everyone-in-place-first-then-i-ll-think-about-what-s-next"
+      ],
+      "why": "Does not answer the warning to be careful; it changes the subject to thanks, and 'then I'll think about what's next' hangs off nothing that was said."
     },
     "28vfr5i79qf": {
       "keys": [
@@ -102,12 +144,26 @@
       ],
       "why": "The line before only gives a vote detail and never raises calling, so refusing to call until thanking workers answers nothing."
     },
+    "2a7jmfrmz1e": {
+      "keys": [
+        "scene-talk.follow-warn.careful-everyone-in-place-is-listening-too",
+        "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
+      ],
+      "why": "Ignores the warning and brags; it also invents a history (nobody gave us a chance) and a 'we'. The second sentence does not follow from the first as an answer."
+    },
     "2at1r5iqink": {
       "keys": [
         "scene-talk.follow-warn.keep-the-poll-out-of-it-saying-you-beat-it-tells-the-other-side-in-place-they-we",
         "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
       ],
       "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
+    },
+    "2fog8xkff6h": {
+      "keys": [
+        "scene-talk.follow-answer.say-you-know-how-it-feels-then-ask-them-to-give-you-the-first-year-in-office-bef",
+        "scene-talk.reply-answer.i-want-to-thank-everyone-in-place-first-then-i-ll-think-about-what-s-next"
+      ],
+      "why": "does not engage with asking for the first year"
     },
     "00ag6ws2vvi": {
       "keys": [
@@ -2336,5 +2392,5 @@
       "why": "The rival complains the player has said too little ('still waiting for you to say something'), so confessing 'I said more than I should have' contradicts the earlier line."
     }
   },
-  "yesHash": "0u987eyw0rt"
+  "yesHash": "1iemftadtee"
 }
