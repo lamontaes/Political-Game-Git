@@ -2,7 +2,7 @@
 id: story-lead-other-asks-leave-the-party-ask
 impact: patch
 section: Fixed
-title: A retiring officeholder's ask no longer keeps your party from asking you to run
+title: Your party calls you back when someone else asked you to run that day
 ---
 
-When a retiring officeholder or a residents' group asked you to run, your party skipped you for every seat it was looking to fill that day. Now your party can still ask you the same day. You get one ask a day from officeholders and groups, and you answer each ask in its own scene.
+When a retiring officeholder or a residents' group asked you to run, your party skipped you for every seat it was looking to fill. Now your party calls you back the next day while filing is open. An ask you can't answer in a scene of its own never reaches you.
