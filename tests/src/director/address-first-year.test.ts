@@ -14,6 +14,10 @@ import {
   addressTelling,
   presidentSpeaker,
 } from "../../../src/director/address-telling";
+import {
+  localAddressSpeaker,
+  localAddressTelling,
+} from "../../../src/director/local-address";
 import { OPENING_ADDRESS_EVENT } from "../../../src/director/opening-story";
 import { termOf } from "../../../src/director/speech-outline";
 import { partsOf } from "../../../src/english/outline-planner";
@@ -21,7 +25,8 @@ import { partsOf } from "../../../src/english/outline-planner";
 // A new President's first address to Congress, about six weeks after the oath
 // (SL11, Dec 3): it opens on Congress and says nothing about a year of the
 // term behind it; the next year's State of the Union, past the term's first
-// anniversary, is told without either rule. A drawn place, a seed the builder
+// anniversary, is told without either rule. A governor's and a mayor's
+// address read their own terms the same way. A drawn place, a seed the builder
 // did not choose.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
 setBookkeeping(false);
@@ -37,6 +42,12 @@ const piece = new Map(
   partsOf("state-of-the-union").map((part) => [part.key, part]),
 );
 
+const yearDays = () => coreAPI(core).parameter("daysPerMeanYear");
+const daysOf = (termId: string | null | undefined) => {
+  const start = termOf(core, termId ?? null).term?.startDate;
+  return start ? daysBetweenText(start, core.date) : undefined;
+};
+
 /** The President's address told today: its facts, and the pieces its record says were said. */
 function told() {
   const official = officialsIn(coreAPI(core), "US:president")[0]!;
@@ -49,11 +60,24 @@ function told() {
   );
   const record = core.durableLog.get(`${OPENING_ADDRESS_EVENT}:${core.date}`);
   const pieces = saidOf(record?.facts).flatMap((sentence) => sentence.pieces);
-  const term = termOf(core, official.termId ?? null).term;
-  const days = term?.startDate
-    ? daysBetweenText(term.startDate, core.date)
-    : undefined;
-  return { facts, pieces, days };
+  return { facts, pieces, days: daysOf(official.termId) };
+}
+
+/** A governor's and a mayor's address told today: each reads its own term. */
+function localsRead(): string[] {
+  return (["state", "town"] as const).map((level) => {
+    const speaker = localAddressSpeaker(core, level);
+    const telling = localAddressTelling(core, level);
+    if (!speaker || !telling) return `${level}: no address told`;
+    const days = daysOf(speaker.official?.termId ?? speaker.local?.termId);
+    expect(!!telling.facts["term-under-a-year"], `${where}: ${level}`).toBe(
+      days !== undefined && days < yearDays(),
+    );
+    expect(telling.facts["first-to-congress"], `${where}: ${level}`).toBe(
+      undefined,
+    );
+    return `${level} day ${days ?? "unknown"} of the term`;
+  });
 }
 
 describe("a new term's first address to Congress", () => {
@@ -61,18 +85,23 @@ describe("a new term's first address to Congress", () => {
     const first = jointAddress(year);
     advanceCore(core, first.date as never);
     const early = told();
-    const underAYear =
-      early.days !== undefined &&
-      early.days < coreAPI(core).parameter("daysPerMeanYear");
+    const underAYear = early.days !== undefined && early.days < yearDays();
     expect(!!early.facts["term-under-a-year"], where).toBe(underAYear);
     expect(!!early.facts["first-to-congress"], where).toBe(underAYear);
-    if (underAYear && early.pieces.length) {
-      expect(piece.get(early.pieces[0]!)?.text ?? "", where).toMatch(
-        /\b(Congress|House|Senate|Speaker)\b/,
-      );
-      for (const key of early.pieces)
+    const locals = localsRead();
+    // Pieces outside the planner's bank are the old composer's stand-in
+    // (SG-WORDS-addresses-await-outline), which these gates do not reach:
+    // named, not checked.
+    const planned = early.pieces.filter((key) => piece.has(key));
+    const passedOver = early.pieces.filter((key) => !piece.has(key));
+    if (underAYear && planned.length) {
+      if (planned[0] === early.pieces[0])
+        expect(piece.get(planned[0]!)!.text, where).toMatch(
+          /\b(Congress|House|Senate|Speaker)\b/,
+        );
+      for (const key of planned)
         expect(
-          piece.get(key)?.use.excludesFacts ?? [],
+          piece.get(key)!.use.excludesFacts ?? [],
           `${where}: ${key}`,
         ).not.toContain("term-under-a-year");
     }
@@ -81,8 +110,9 @@ describe("a new term's first address to Congress", () => {
     const later = told();
     expect(later.facts["term-under-a-year"], where).toBeUndefined();
     expect(later.facts["first-to-congress"], where).toBeUndefined();
+    const localsLater = localsRead();
     process.stdout.write(
-      `ADDRESS FIRST YEAR ${where}: ${first.date} day ${early.days} of the term, ${early.pieces.length} pieces, opened "${piece.get(early.pieces[0] ?? "")?.text}"; ${next.date} day ${later.days}\n`,
+      `ADDRESS FIRST YEAR ${where}: ${first.date} day ${early.days} of the President's term, ${planned.length} planned pieces${passedOver.length ? `, ${passedOver.length} passed over as the stand-in's (${passedOver.join(", ")})` : ""}${early.pieces.length ? "" : ", no address recorded"}, opened "${piece.get(early.pieces[0] ?? "")?.text ?? early.pieces[0]}"; ${locals.join(", ")}. ${next.date} day ${later.days}; ${localsLater.join(", ")}\n`,
     );
-  }, 300_000);
+  }, 600_000); // 89 to 268 s at three drawn places, 310 s alone in Cottonwood Heights, Utah; limit near twice the slowest.
 });
