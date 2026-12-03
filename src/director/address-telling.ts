@@ -20,6 +20,7 @@ import {
 } from "../core2/modules/officials";
 import { P } from "../core2/parameters";
 import { coreAPI } from "../core2/state";
+import { daysBetweenText } from "../core2/kernel/dates";
 import { termLeft } from "./address-story";
 import type { CoreState, PersonId, PersonState } from "../core2/types";
 import type {
@@ -114,10 +115,27 @@ export function addressFacts(
   // carry them.
   // A local speaker's term is the one their seat's record holds.
   const termId = official?.termId ?? speaker.local?.termId;
-  if (!facts["term-left"] && termId)
-    Object.assign(facts, termLeft(core, termOf(core, termId)));
+  const { term } = termOf(core, termId ?? null);
+  if (!facts["term-left"] && term)
+    Object.assign(facts, termLeft(core, { term }));
   // A local speaker (a mayor, a candidate) never speaks for the nation.
   const national = !speaker.local && outlineOf(kind).level === "federal";
+  // A term not yet a year old has no year behind it to look back on: the
+  // planner's gates (outlines.json) refuse a piece that says "this year" about
+  // it (SL11; the address of 2025-03-04, six weeks after the oath, said "This
+  // year the worst disaster to hit the country was the fires"). The inaugural
+  // is the term's first day and has its own pieces.
+  const underAYear =
+    kind !== "inaugural" &&
+    !!term?.startDate &&
+    daysBetweenText(term.startDate, core.date) <
+      coreAPI(core).parameter("daysPerMeanYear");
+  if (term && underAYear) facts["term-under-a-year"] = fact("yes", [term.id]);
+  // A national address in a term's first year is the new President's first
+  // address to Congress, not a State of the Union: it greets Congress (the
+  // planner's gates keep only a greeting that names it).
+  if (national && term && underAYear)
+    facts["first-to-congress"] = fact("yes", [occasionId, term.id]);
   // The country by name, for a blessing or a send-off: a national address only.
   if (national) {
     facts.nation = fact(THEME.nationWords.nation, ids);
@@ -193,7 +211,10 @@ function otherSide(facts: Facts): Facts {
       : to.text
     : inForce
       ? `repeal ${law.text}`
-      : `block ${about.text}`;
+      : // The question's own words for the other side ("say no to…"), never
+        // a made-up "block {about}" (owner, Dec 2, on "block a cap on consumer
+        // loan interest": "so specific and informal and not inaugural").
+        (facts["other-words"]?.text ?? `block ${about.text}`);
   return { "other-side": fact(other, about.sourceRecordIds) };
 }
 
@@ -251,7 +272,10 @@ function asOpening(
     pieces: row.pieces,
     values: {
       ...Object.fromEntries(
-        row.facts.map((key) => [key, facts[key]?.text ?? ""]),
+        row.facts.map((key) => [
+          key,
+          row.said?.[key] ?? facts[key]?.text ?? "",
+        ]),
       ),
       ...(onStand ? { about: about.text, to: to.text } : {}),
     },

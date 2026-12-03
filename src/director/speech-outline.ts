@@ -67,6 +67,7 @@ import openingData from "./data/opening-story.json" with { type: "json" };
 import {
   NAMED_QUESTIONS,
   questionAbout,
+  questionSaid,
   questionFamily,
   questionFigures,
   questionNumber,
@@ -838,11 +839,27 @@ export function standFacts(
   const sideWords = questionSide(stand.question, side);
   return {
     about: fact(questionAbout(stand.question)!, ...asked),
+    // The subject as people say it, taking no side ("foreign aid", where
+    // `about` is "more foreign aid"): for a line that names the question
+    // without arguing it (the owner, Dec 2, on an inaugural against foreign
+    // aid whose hope said "On more foreign aid, there is more going right").
+    ...(questionSaid(stand.question)
+      ? { said: fact(questionSaid(stand.question)!, ...asked) }
+      : {}),
     to: fact(questionTo(stand.question)!, ...asked),
     ...(questionLaw(stand.question)
       ? { "law-name": fact(questionLaw(stand.question)!, ...asked) }
       : {}),
     ...(sideWords ? { side: fact(sideWords, ...asked) } : {}),
+    // The other side's own words, for the stand that says what it wants done.
+    ...(questionSide(stand.question, side === "for" ? "against" : "for")
+      ? {
+          "other-words": fact(
+            questionSide(stand.question, side === "for" ? "against" : "for")!,
+            ...asked,
+          ),
+        }
+      : {}),
     [stand.stance > P.zero ? "stance-for" : "stance-against"]: fact(
       "yes",
       ...asked,
@@ -3066,17 +3083,25 @@ function spanAgrees(topic: string, facts: Facts): boolean {
   return true;
 }
 
-/** The speaker's serving term by its id, with its end, from the offices engine. */
+/** The speaker's serving term by its id, with its start and end, from the offices engine. */
 export function termOf(
   core: CoreState,
   termId: string | null,
-): { term?: { id: string; endDate: string } } {
+): { term?: { id: string; endDate: string; startDate?: string } } {
   if (!termId || !core.modules.has(OFFICES_MODULE_ID)) return {};
   const row = coreAPI(core)
     .moduleState(OFFICES_MODULE_ID)
     .table("terms")
-    .get(termId) as { endDate?: string } | undefined;
-  return row?.endDate ? { term: { id: termId, endDate: row.endDate } } : {};
+    .get(termId) as { endDate?: string; startDate?: string } | undefined;
+  return row?.endDate
+    ? {
+        term: {
+          id: termId,
+          endDate: row.endDate,
+          ...(row.startDate ? { startDate: row.startDate } : {}),
+        },
+      }
+    : {};
 }
 
 /** An office row's kind, from the offices engine. */

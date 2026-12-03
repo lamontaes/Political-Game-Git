@@ -913,6 +913,31 @@ function districtPartOfCounty(api: CoreAPI, contest: ContestRow): number {
 }
 
 /**
+ * What a candidate's petition for a contest will be asked, before anyone files:
+ * the count this world's clerk checks (`petitionNeededHere`) by the law of the
+ * side they would file on (`filingSideFor`), the same read `openFilingPetition`
+ * makes when the filing opens. Zero where the law asks no signatures. The
+ * clerk's counter and the board read it, so neither keeps its own count.
+ */
+export function petitionAskedOf(
+  api: CoreAPI,
+  contestId: string,
+  party: string | null,
+): number | null {
+  const contest = api
+    .moduleState(ELECTIONS_MODULE_ID)
+    .table("contests")
+    .get(contestId) as unknown as ContestRow | undefined;
+  if (!contest) return null;
+  const rule = filingRulesFor(
+    api,
+    contest,
+    filingSideFor(api, contest, party),
+  ).petition;
+  return petitionNeededHere(api, contest, rule, party);
+}
+
+/**
  * The signatures a petition needs in this world: the number the race's own
  * law sets for the race's own electorate (owner, Nov 14). A town race reads
  * the town's voters, and its petition asks no more names than the town has.
@@ -2627,6 +2652,10 @@ export function holdPrimary(
     .get(contestId) as unknown as ContestRow;
   // A running mate's office is nominated with its governor's ticket.
   if (filledByTickets(api, contest)) return { votes: {}, namedVotes: 0 };
+  // A district that elects several members holds one primary for them all
+  // (`atLargeGroup`), counted once as its first seat's contest.
+  if (atLargeGroup(api, contest)[0]!.id !== contest.id)
+    return { votes: {}, namedVotes: 0 };
   const counted = countPrimary(api, contest);
   formTickets(api, contest, "primary");
   return counted;
@@ -2640,7 +2669,12 @@ function countPrimary(
   readonly namedVotes: number;
 } {
   const contestId = contest.id;
-  const filings = ballot(api, contestId);
+  // A district that elects several members: one primary, one field, each
+  // party nominating as many as the district has seats (`atLargeGroup`).
+  const group = atLargeGroup(api, contest);
+  const seats = group.length;
+  if (seats > 1) api.stopgap("SG-GOV-seat-designation-block");
+  const filings = group.flatMap((row) => ballot(api, row.id));
   const parties = partiesHere(api);
   const method = parties[0]?.nominationMethod ?? "party-primary";
   const access = parties[0]?.voterAccess ?? "";
@@ -2691,13 +2725,15 @@ function countPrimary(
       // The player's ballot is the player's own (`castBallot`): counted only
       // where they chose a candidate in this field.
       if (voter.id === (api.state as CoreState).playerId) {
-        const chosen = (
-          table(api, "chosen").get(`${contestId}|${voter.id}`) as unknown as
-            { candidateId: string | null } | undefined
-        )?.candidateId;
-        if (chosen && field.some((f) => f.personId === chosen)) {
-          votes[chosen] = (votes[chosen] ?? 0) + 1;
-          namedVotes += 1;
+        for (const row of group) {
+          const chosen = (
+            table(api, "chosen").get(`${row.id}|${voter.id}`) as unknown as
+              { candidateId: string | null } | undefined
+          )?.candidateId;
+          if (chosen && field.some((f) => f.personId === chosen)) {
+            votes[chosen] = (votes[chosen] ?? 0) + 1;
+            namedVotes += 1;
+          }
         }
         continue;
       }
@@ -2818,7 +2854,8 @@ function countPrimary(
       .table("filings")
       .put({ ...filing, status: "withdrawn" } as unknown as ModuleRow);
   };
-  const advancing = method === "top-two" ? 2 : method === "top-four" ? 4 : 0;
+  const advancing =
+    (method === "top-two" ? 2 : method === "top-four" ? 4 : 0) * seats;
   if (advancing) {
     countNamed(filings, named);
     countCounted(filings, counted);
@@ -2870,15 +2907,16 @@ function countPrimary(
             (votes[b.personId] ?? 0) - (votes[a.personId] ?? 0) ||
             a.personId.localeCompare(b.personId),
         );
-      // An exact tie at the top eliminates no one (the law's tie rule is
-      // applied by the officials, not modeled yet); a sole name has no one to eliminate.
+      // An exact tie at the cut eliminates no one (the law's tie rule is
+      // applied by the officials, not modeled yet); a party with no more names
+      // than seats has no one to eliminate. The party nominates one per seat.
       if (
-        ranked.length < 2 ||
-        (votes[ranked[0]!.personId] ?? 0) === (votes[ranked[1]!.personId] ?? 0)
+        ranked.length <= seats ||
+        (votes[ranked[seats - 1]!.personId] ?? 0) ===
+          (votes[ranked[seats]!.personId] ?? 0)
       )
         continue;
-      const winner = ranked[0]!;
-      field.filter((f) => f !== winner).forEach(lose);
+      ranked.slice(seats).forEach(lose);
     }
   }
   // Votes are whole: a record standing for many voters counts them at its
@@ -4316,7 +4354,9 @@ export function holdElection(api: CoreAPI, contestId: string): ResultRow {
   countedVoted = Math.round(countedVoted * scale);
   countedEligible = Math.round(countedEligible * scale);
   // The rest of the race's electorate, place by place, on the same engine.
-  const places = racePlaces(api, contest, filings, {
+  // The race's wider electorate is read from its first seat's contest, like
+  // every other part of the count, so each seat's count agrees.
+  const places = racePlaces(api, counting, filings, {
     named: named.length,
     counted: countedEligible,
   });

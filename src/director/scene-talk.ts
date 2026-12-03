@@ -23,10 +23,12 @@
  * asker's lines as the choices and the one asked answers from where they
  * stand (the arc's `asks`). One numbering and one ending decider serve both.
  */
+import { SAID_AS_DATA } from "../english/said-as";
 import { traitLean } from "../core2/choice";
 import { decisionKinds } from "../core2/trait-decision-table";
 import { P } from "../core2/parameters";
 import { stableHash } from "../core2/kernel/ids";
+import { seatAgain } from "../english/journal-words";
 import type { CoreState, PersonId } from "../core2/types";
 import arcsFile from "./data/purpose-arcs.json" with { type: "json" };
 import { variantArc, variantFamilies } from "./arc-variant";
@@ -36,6 +38,7 @@ import rulesFile from "./data/scene-talk-rules.json" with { type: "json" };
 import {
   factsSetBy,
   pieceAnswers,
+  pieceText,
   sceneMoveFits,
   sceneMovesWritten,
   wordSceneMove,
@@ -1871,6 +1874,9 @@ export function composeSceneTalk(
     }
     return found;
   };
+  // What each line said on a path, by its piece: an office said once is said
+  // short after (said-as.json slotAgain).
+  const textOfPiece = new Map<string, Set<string>>();
   const render = (
     use: FitUse,
     speakerId: PersonId,
@@ -1879,15 +1885,33 @@ export function composeSceneTalk(
     said: ReadonlySet<string>,
     onlyTagged = false,
     given: typeof facts = facts,
+    // The lines said on the path, where `said` also holds options offered
+    // and not picked: only what was said counts as an office said in full.
+    spoken: ReadonlySet<string> = said,
   ): SceneTalkLine | null => {
-    const known = given === facts ? heard(said) : given;
+    const full = given === facts ? heard(said) : given;
+    const again = saidAgain(full, spoken, textOfPiece);
+    // Said to their face, the asker is called by their given name, as the
+    // one speaking to them would (#11305's rule, a person said by how the
+    // speaker knows them; Story Speeches, Dec 2: "How many hours a week can
+    // you give, Pat Rivera?").
+    const known =
+      speakerId !== cast.askerId && again.name && asker.givenName
+        ? {
+            ...again,
+            name: {
+              text: asker.givenName,
+              sourceRecordIds: again.name.sourceRecordIds,
+            },
+          }
+        : again;
     // The English engine picks and words the piece; the director only says
     // which move this is, who says it and what it answers.
     // A talk does not close two branches on the same words while another close
     // fits: the closes already said anywhere in this talk are shown (the
     // English engine leaves a shown piece out while an unseen one fits).
     const closing = use.step === "close";
-    const worded = wordSceneMove({
+    let worded = wordSceneMove({
       move: use,
       facts: known,
       seed: core.seed,
@@ -1903,6 +1927,38 @@ export function composeSceneTalk(
           }
         : options,
     });
+    // A piece that says the slot as part of a name ("the {office} debate")
+    // keeps its full words: the short form fits only where it stands alone.
+    if (
+      known !== full &&
+      worded &&
+      "pieceKey" in worded &&
+      [worded.pieceKey, ...(worded.pieceKeys ?? [])].some((key) =>
+        saysAttributively(
+          (
+            options as { parts?: readonly { key: string; text: string }[] }
+          ).parts?.find((row) => row.key === key)?.text ?? pieceText(key),
+          known,
+          full,
+        ),
+      )
+    )
+      worded = wordSceneMove({
+        move: use,
+        facts: full,
+        seed: core.seed,
+        speakerId,
+        traits,
+        momentKey: `${scene}:${moment}`,
+        said,
+        tagged: onlyTagged,
+        options: closing
+          ? {
+              ...options,
+              shown: new Set([...(options?.shown ?? []), ...closesSaid]),
+            }
+          : options,
+      });
     if (worded && "pieceKey" in worded && closing)
       closesSaid.add(worded.pieceKey);
     if (!worded) return null;
@@ -1910,6 +1966,11 @@ export function composeSceneTalk(
       unusedGap = worded.unused;
       return null;
     }
+    // Every wording a piece was said in is kept: a short one said on another
+    // branch never hides the full one.
+    let texts = textOfPiece.get(worded.pieceKey);
+    if (!texts) textOfPiece.set(worded.pieceKey, (texts = new Set()));
+    texts.add(worded.text);
     // A reaction is told, not said ("Ryan Wagner grumbles something and
     // heads for the door"): the narrator speaks it.
     const role = use.move === "react" ? "narrator" : use.role;
@@ -3277,6 +3338,7 @@ export function composeSceneTalk(
         seen,
         tagged,
         heard(path.said),
+        path.said,
       );
       return line && inBeat.beat ? { ...line, beat: inBeat.beat } : line;
     };
@@ -3588,6 +3650,127 @@ export function composeSceneTalk(
     ledChoices,
     ledBranch,
   });
+}
+
+/** The short form of a slot once a scene has said it in full (data/english/said-as.json `slotAgain`). */
+const SLOT_AGAIN_ROW = (
+  SAID_AS_DATA as unknown as {
+    slotAgain: Record<string, unknown>;
+  }
+).slotAgain;
+const SLOT_AGAIN = Object.fromEntries(
+  Object.entries(SLOT_AGAIN_ROW).filter((row): row is [string, string] => {
+    const [slot, short] = row;
+    return slot !== "about" && typeof short === "string";
+  }),
+);
+/** A slot's short form that keeps the slot's own words ("{same}": a place keeps its name). */
+const SAME = "{same}";
+/** The phrases a slot said again drops, or says otherwise, where they end a sentence. */
+const TAILS = (SLOT_AGAIN_ROW.tails ?? {}) as Readonly<
+  Record<
+    string,
+    readonly { readonly after: readonly string[]; readonly say: string }[]
+  >
+>;
+const OFFICE_SLOTS: ReadonlySet<string> = new Set(["office", "seat"]);
+/** The nouns a slot names something longer with ("the {office} debate"): the slot keeps its full words before them. */
+const NOUNS_AFTER = (SLOT_AGAIN_ROW.nounsAfter ?? []) as readonly string[];
+/** The words a slot is said as a title after ("as {office}"): the slot keeps its full words after them. */
+const WORDS_BEFORE = (SLOT_AGAIN_ROW.wordsBefore ?? []) as readonly string[];
+
+/**
+ * Whether a piece says a slot that is said short here as part of a longer
+ * name: an article right before it ("the {office} debate"), a word right
+ * after it ("{office} race"), or a title's word before it ("as {office}").
+ */
+export function saysAttributively(
+  template: string | undefined,
+  known: Readonly<Record<string, Fact>>,
+  full: Readonly<Record<string, Fact>>,
+): boolean {
+  if (!template) return false;
+  return Object.keys(SLOT_AGAIN).some(
+    (slot) =>
+      known[slot]?.text !== full[slot]?.text &&
+      new RegExp(
+        `\\b(?:[Tt]he|[Aa]n?|${WORDS_BEFORE.join("|")})\\s+\\{${slot}\\}|\\{${slot}\\}\\s+(?:${NOUNS_AFTER.join("|")})\\b`,
+      ).test(template),
+  );
+}
+
+/**
+ * The facts with each slot a line on this path has already said in full
+ * (its words in an earlier line's text) said short instead (the CTO, Dec 2:
+ * an office is said in full once in a scene, then "the seat"); the records it
+ * cites stay the same.
+ */
+function saidAgain(
+  facts: Readonly<Record<string, Fact>>,
+  said: ReadonlySet<string>,
+  textOfPiece: ReadonlyMap<string, ReadonlySet<string>>,
+): Readonly<Record<string, Fact>> {
+  return shortAfterSaid(
+    facts,
+    [...said].flatMap((piece) => [...(textOfPiece.get(piece) ?? [])]),
+  );
+}
+
+/**
+ * The facts with each office or seat slot whose full words are already in one
+ * of the texts said (`said-as.json` slotAgain) said short instead, the
+ * records it cites the same. The one rule the scene composer and the filing
+ * counter's own lines both read.
+ */
+export function shortAfterSaid(
+  facts: Readonly<Record<string, Fact>>,
+  texts: readonly string[],
+): Readonly<Record<string, Fact>> {
+  let out: Record<string, Fact> | null = null;
+  for (const [slot, again] of Object.entries(SLOT_AGAIN)) {
+    const fact = facts[slot];
+    if (!fact?.text) continue;
+    const short = shortFormOf(slot, again, fact);
+    const tails = TAILS[slot];
+    const said = (text: string) =>
+      text.includes(fact.text) || (!!fact.bare && text.includes(fact.bare));
+    if (!texts.some(said)) {
+      // Not said yet: a line that names it twice says it in full once, then
+      // short (Story Speeches, Dec 2: the issue twice in one line).
+      if (short !== fact.text) {
+        out ??= { ...facts };
+        out[slot] = { ...fact, repeat: short };
+      }
+      continue;
+    }
+    if (fact.text === short && !tails) continue;
+    out ??= { ...facts };
+    const { bare, ...rest } = fact;
+    out[slot] = {
+      ...(short === fact.text ? fact : rest),
+      text: short,
+      ...(tails ? { tails } : {}),
+    };
+    void bare;
+  }
+  return out ?? facts;
+}
+
+/**
+ * The words a slot is said by once it has been said in full: a person by
+ * their surname or given name (the last or first word of their name, without
+ * the appositive that says what they are), an office by the seat words, else
+ * the row's own words.
+ */
+function shortFormOf(slot: string, again: string, fact: Fact): string {
+  if (again === SAME) return fact.text;
+  if (OFFICE_SLOTS.has(slot)) return seatAgain(fact.text) ?? again;
+  const name = (fact.bare ?? fact.text.split(",").at(zero)!.trim()).split(
+    /\s+/,
+  );
+  return again
+    .replace("{surname}", name.at(-one)!)
+    .replace("{given}", name.at(zero)!);
 }
 
 /**
