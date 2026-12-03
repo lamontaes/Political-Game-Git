@@ -105519,7 +105519,7 @@
       "key": "scene-talk.follow-press.would-you-think-about-it-the-meeting-is-on-day-and-you-can-still-change-your-min",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Would you think about it? The meeting is on {day}, and you can still change your mind.",
+      "text": "Would you think about it? You can still change your mind any time before {day}.",
       "uses": [
         {
           "subject": "scene",
@@ -106414,7 +106414,7 @@
       "key": "scene-talk.close-warn.don-t-wait-too-long-the-meeting-is-on-day",
       "move": "close-warn",
       "kind": "spoken",
-      "text": "Don't wait too long. The meeting is on {day}.",
+      "text": "Don't wait too long to decide. There isn't much time before {day}.",
       "uses": [
         {
           "subject": "scene",

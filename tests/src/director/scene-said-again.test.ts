@@ -344,6 +344,75 @@ describe("an office said once in a scene", () => {
     expect(all).toContain("It is behind us.");
   });
 
+  it("says a day once, then drops 'on' it at a phrase's end or says 'then'", () => {
+    const parts: BankPart[] = [
+      part(
+        "narrate-5",
+        "narrate",
+        "narrate",
+        "narrator" as never,
+        "{name} stops by after supper.",
+      ),
+      part(
+        "state-5",
+        "state",
+        "request",
+        "asker",
+        "We meet on {day}. Will you come?",
+      ),
+      part(
+        "agree-5",
+        "reply",
+        "agree",
+        "asked",
+        "I'll be there on {day}.",
+        "request",
+      ),
+      part(
+        "decline-5",
+        "reply",
+        "decline",
+        "asked",
+        "I can't make it on {day}, and I'm sorry.",
+        "request",
+      ),
+      part(
+        "thank-5",
+        "follow",
+        "thank",
+        "asker",
+        "Good. I'll look for you.",
+        "agree",
+      ),
+      part(
+        "accept-5",
+        "follow",
+        "accept",
+        "asker",
+        "Call me before {day} if you change your mind.",
+        "decline",
+      ),
+    ];
+    const result = composeSceneTalk(
+      core,
+      director,
+      { askerId, askedId },
+      type,
+      {
+        ...facts,
+        day: { text: "March 20", sourceRecordIds: ["test:day"] },
+      },
+      {},
+      { ...HELD, parts },
+    );
+    if (result.kind !== "composed") throw new Error(result.reason);
+    expect(result.talk.state.text).toContain("March 20");
+    const all = lines(result.talk.tree);
+    expect(all).toContain("I'll be there.");
+    expect(all).toContain("I can't make it, and I'm sorry.");
+    expect(all).toContain("Call me before then if you change your mind.");
+  });
+
   it("says an issue once, then 'it' (the second time in one line too), and calls the asker by their given name to their face", () => {
     const parts: BankPart[] = [
       part(
