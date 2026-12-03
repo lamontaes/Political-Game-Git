@@ -60233,31 +60233,6 @@
       }
     },
     {
-      "key": "scene-talk.reply-agree.i-do",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "I do.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "requiresFacts": ["you-back"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "agree",
-        "key": "arrival"
-      }
-    },
-    {
       "key": "scene-talk.reply-agree.yes-let-s-talk",
       "move": "reply-agree",
       "kind": "spoken",
