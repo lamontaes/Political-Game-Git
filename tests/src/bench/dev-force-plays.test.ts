@@ -24,13 +24,12 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { benchRequest, benchWorld } from "../../../src/bench/handler";
 
-const KINDS = [
-  "return",
-  "party-welcome",
-  "family-filing",
-  "race-lost",
-] as const;
+// A family filing needs a life with another adult at home whose stake in the race the records
+// give (about one place in five held it across the seeds run), so it draws on its own, further.
+const KINDS = ["return", "party-welcome", "race-lost"] as const;
+const FAMILY = ["family-filing"] as const;
 const MOST_DRAWS = Number(process.env.R4_DRAWS ?? 14);
+const MOST_FAMILY_DRAWS = Number(process.env.R4_FAMILY_DRAWS ?? 36);
 const SEED = process.env.R4_SEED ?? randomBytes(8).toString("hex");
 
 interface Packet {
@@ -76,12 +75,16 @@ const ask = async (
 };
 const q = (o: Record<string, string>) => new URLSearchParams(o).toString();
 
-it("a forced kind plays through the player's own advance: the concession call, family filing and the party welcome", async () => {
+async function playKinds(
+  kinds: readonly string[],
+  mostDraws: number,
+  purpose: string,
+): Promise<void> {
   setBookkeeping(false);
   const played = new Map<string, string>();
   const passedOver: string[] = [];
-  for (let draw = 0; draw < MOST_DRAWS && played.size < KINDS.length; draw++) {
-    const place = drawPlace(draw === 0 ? SEED : `${SEED}:${draw}`, "r4");
+  for (let draw = 0; draw < mostDraws && played.size < kinds.length; draw++) {
+    const place = drawPlace(draw === 0 ? SEED : `${SEED}:${draw}`, purpose);
     const where = `${place.name} (${place.key}), world seed ${place.seed}`;
     expect(
       (
@@ -106,7 +109,7 @@ it("a forced kind plays through the player's own advance: the concession call, f
           `/api/resume?${q({ kind: "stop", pauseId: packet.pauseId ?? "" })}`,
         )
       ).json?.packet;
-    for (const kind of KINDS) {
+    for (const kind of kinds) {
       if (played.has(kind)) continue;
       if (kind === "family-filing") {
         // The relative who asks is cast from the household's other adults (the stake is read from
@@ -202,10 +205,18 @@ it("a forced kind plays through the player's own advance: the concession call, f
     }
   }
   process.stdout.write(
-    `forced kinds played (R4_SEED=${SEED}):\n${KINDS.map((kind) => `  ${kind}: ${played.get(kind) ?? "NOT PLAYED"}`).join("\n")}\npassed over:\n${passedOver.map((line) => `  ${line}`).join("\n")}\n`,
+    `forced kinds played (R4_SEED=${SEED}):\n${kinds.map((kind) => `  ${kind}: ${played.get(kind) ?? "NOT PLAYED"}`).join("\n")}\npassed over:\n${passedOver.map((line) => `  ${line}`).join("\n")}\n`,
   );
   expect(
-    KINDS.filter((kind) => !played.has(kind)),
-    `kinds never played in ${MOST_DRAWS} drawn places (R4_SEED=${SEED}); passed over:\n${passedOver.join("\n")}`,
+    kinds.filter((kind) => !played.has(kind)),
+    `kinds never played in ${mostDraws} drawn places (R4_SEED=${SEED}); passed over:\n${passedOver.join("\n")}`,
   ).toEqual([]);
+}
+
+it("a forced kind plays through the player's own advance: the concession call and the party welcome", async () => {
+  await playKinds(KINDS, MOST_DRAWS, "r4");
 }, 1_800_000);
+
+it("a forced family filing plays through the player's own advance", async () => {
+  await playKinds(FAMILY, MOST_FAMILY_DRAWS, "r4-family");
+}, 2_700_000);
