@@ -112,10 +112,12 @@ it(`a job's mentor is never cast in the advice scene (seed ${seed})`, async () =
       }
       const api = coreAPI(core());
       const made: { id: string; mentor: PersonId; seniority: string }[] = [];
-      [
-        ["1", mentors[0]!],
-        ["0.57", mentors[1]!],
-      ].forEach(([seniority, mentor]) => {
+      for (const [seniority, mentor] of [
+        // The director tells a mentorship at most once in 30 days (`minDaysApart` in director.json), so
+        // the second is written a month after the first.
+        ["0.57", mentors[0]!],
+        ["1", mentors[1]!],
+      ]) {
         const recordId = `${WORK_MENTORSHIP}:${me}:${mentor}:${core().date}`;
         // As `reviewMentorship` writes it: the tie (a coworker tie, the mentorship's first hours)
         // and the record naming the new hire and the mentor.
@@ -153,10 +155,11 @@ it(`a job's mentor is never cast in the advice scene (seed ${seed})`, async () =
           mentor: mentor as PersonId,
           seniority: seniority as string,
         });
-      });
-      // Three days on, so a scene that stops the day, one that waits to be met and the board's
-      // pick among them have each had their chance.
-      for (let n = 0; n < 3; n += 1) await dayPassingStops();
+        // Days on, so a scene that stops the day, one that waits to be met and the board's pick
+        // among them have each had their chance.
+        for (let n = 0; n < (seniority === "0.57" ? 33 : 3); n += 1)
+          await dayPassingStops();
+      }
       const book = benchWorld().director!.ledger.people.get(me)!;
       const problems: string[] = [];
       for (const row of made) {
