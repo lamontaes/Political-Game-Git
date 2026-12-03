@@ -135,6 +135,7 @@ export interface JournalRows {
   metRelations?: JournalWords["metRelations"];
   countWords: JournalWords["countWords"];
   manyTimes: string;
+  seasonWords?: JournalWords["seasonWords"];
   billForms?: JournalWords["billForms"];
   lines: readonly RowShape[];
   firstTitle: JournalWords["firstTitle"];
@@ -166,6 +167,8 @@ export interface JournalWords {
   metRelations?: readonly string[];
   countWords: readonly string[];
   manyTimes: string;
+  /** The season each month is in, January first, as the person says it ("summer"). */
+  seasonWords?: readonly string[];
   /** The word a bill's form goes by before its number ("Ordinance 2027-3"). */
   billForms?: Readonly<Record<string, string>>;
   lines: readonly JournalWordRow[];

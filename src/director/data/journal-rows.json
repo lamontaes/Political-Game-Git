@@ -77,6 +77,20 @@
     "ten times"
   ],
   "manyTimes": "many times",
+  "seasonWords": [
+    "winter",
+    "winter",
+    "spring",
+    "spring",
+    "spring",
+    "summer",
+    "summer",
+    "summer",
+    "fall",
+    "fall",
+    "fall",
+    "winter"
+  ],
   "possessive": {
     "journal": "my",
     "scene": "your"
@@ -203,9 +217,13 @@
       "kindPrefix": "event:family.contact",
       "turn": false,
       "entry": "story",
-      "oncePer": "other",
+      "oncePer": "other+season-of",
       "stageFact": "kept",
-      "stageWords": { "yes": "\\bkept\\b", "no": "\\ba letter\\b" }
+      "stageWords": {
+        "first": "\\ba letter\\b",
+        "again": "\\bagain\\b",
+        "through": "\\bkept\\b"
+      }
     },
     {
       "kindPrefix": "contact:",

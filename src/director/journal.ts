@@ -46,6 +46,7 @@ import {
   wordJournalLine,
   type Fact,
   type JournalMove,
+  JOURNAL_WORDS,
   type JournalWords,
   type MemoirField,
 } from "../english/journal-words";
@@ -92,6 +93,8 @@ const TIME_FACTS = new Set(["age", "span", "when", "held"]);
 const rewordings = P.two * P.two * P.two;
 const zero = P.zero;
 const one = P.one;
+/** A letter's own record id begins with its kind. */
+const KIN_LETTER_RECORD = `${KIN_LETTER.slice(KIN_LETTER.indexOf(":") + one)}:`;
 
 export interface JournalLine {
   id: string;
@@ -1255,24 +1258,56 @@ export function composeJournal(
           sourceRecordIds: [moment.causeId, school.schoolId],
         };
     }
-    // A relative's letters: the first from each is told (the row's oncePer),
-    // with whether more came from them after it, so the line sums up the run
-    // without counting it (journal-writer, rule 3: "Repeated things are
+    // A relative's letters, told a season at a time (the row's oncePer is
+    // the relative and the season): the first from them as a letter, and
+    // each later season as one line that sums up that season's letters
+    // without counting them (journal-writer, rule 3: "Repeated things are
     // summarized, never counted"; Tice, Florida, seed 1751af4b: eight
-    // letters in ten months and no line of them).
+    // letters in ten months and no line of them; Deerfield, Massachusetts,
+    // seed jy-1751: one line in March, then nothing until October).
     if (moment.causeKind === KIN_LETTER) {
       const from = moment.counterpartIds.join(",");
       const through = options.through ?? core.date;
-      const more = book.moments.some(
-        (later) =>
-          later.causeKind === KIN_LETTER &&
-          later.date > moment.date &&
-          later.date <= through &&
-          later.counterpartIds.join(",") === from,
+      const seasons = (words ?? JOURNAL_WORDS).seasonWords ?? [];
+      // The season a day falls in, by its month's word; a season that runs
+      // over the new year (December into January) is the next year's.
+      const seasonOf = (date: string) => {
+        const [yearText, monthText] = date.split("-");
+        const month = Number(monthText);
+        const year =
+          Number(yearText) +
+          (month === seasons.length && seasons.at(-one) === seasons[zero]
+            ? one
+            : zero);
+        return { word: seasons[month - one], key: `${year}` };
+      };
+      const season = seasonOf(moment.date);
+      const letters = book.moments.filter(
+        (letter) =>
+          letter.causeKind === KIN_LETTER &&
+          letter.date <= through &&
+          letter.counterpartIds.join(",") === from,
       );
+      const first = !letters.some((letter) => letter.date < moment.date);
+      const thisSeason = letters.filter((letter) => {
+        const other = seasonOf(letter.date);
+        return other.word === season.word && other.key === season.key;
+      });
+      if (season.word) {
+        facts.season = {
+          text: season.word,
+          sourceRecordIds: [moment.causeId],
+        };
+        facts["season-of"] = {
+          text: `${season.word} ${season.key}`,
+          sourceRecordIds: [moment.causeId],
+        };
+      }
       facts.kept = {
-        text: more ? "yes" : "no",
-        sourceRecordIds: [moment.causeId],
+        text: first ? "first" : thisSeason.length > one ? "through" : "again",
+        sourceRecordIds: first
+          ? [moment.causeId]
+          : thisSeason.map((letter) => letter.causeId),
       };
     }
     if (moment.causeKind === "work:opening") {
@@ -2444,26 +2479,37 @@ function linkLines(
       // are joined by the time between them.
       const work = (ids: readonly string[]) =>
         ids.some((id) => id.startsWith(PAST_WORK_PREFIX));
+      const letters = (ids: readonly string[]) =>
+        ids.some((id) => id.startsWith(KIN_LETTER_RECORD));
       const working =
         work(line.sourceRecordIds) && work(earlier.sourceRecordIds);
+      // Two lines of letters are one correspondence: a letter does not
+      // cause the next season's, whatever the ledger links (Bradford, New
+      // Hampshire, seed jy-1751: "As a result, my uncle wrote to me again
+      // that fall"). They are joined by the time between them.
+      const writing =
+        letters(line.sourceRecordIds) && letters(earlier.sourceRecordIds);
       // A record the line before already cites as its own reason ("when my
       // daughter was born, I left ...") is the same event told twice, never
       // its effect: the later telling joins by time.
       const toldBefore = (name: string) =>
         line.sourceRecordIds.includes(name) &&
         earlier.sourceRecordIds.includes(name);
-      const shared = working
-        ? []
-        : line.sourceRecordIds.flatMap((id) =>
-            [...namesOf(core, id)]
-              .filter((name) => theirs.has(name) && !toldBefore(name))
-              .flatMap((name) => [theirs.get(name)!, id]),
-          );
-      const echoed = line.momentIds.some((id) =>
-        moments
-          .get(id)
-          ?.echoes.some((echo) => earlier.momentIds.includes(echo.earlierId)),
-      );
+      const shared =
+        working || writing
+          ? []
+          : line.sourceRecordIds.flatMap((id) =>
+              [...namesOf(core, id)]
+                .filter((name) => theirs.has(name) && !toldBefore(name))
+                .flatMap((name) => [theirs.get(name)!, id]),
+            );
+      const echoed =
+        !writing &&
+        line.momentIds.some((id) =>
+          moments
+            .get(id)
+            ?.echoes.some((echo) => earlier.momentIds.includes(echo.earlierId)),
+        );
       const mood = moodOf(moments.get(line.momentIds[zero] ?? ""));
       const felt =
         mood !== zero &&

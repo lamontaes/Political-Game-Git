@@ -16,10 +16,12 @@ import { composeJournal } from "../../../src/director/journal";
 // seventeen on the start day, in their last school year, as a new player can
 // be, and the year is played the way the clock runs it.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(10).toString("hex");
-const DRAWS = 2;
+const DRAWS = 3;
 const STEP_DAYS = 30;
 /** The months of the played year the Journal must have told something in. */
 const MONTHS = 3;
+/** The parts the played stretch is cut into: each must have a told line. */
+const PARTS = 3;
 const startYear = () => Number(gameStartDate().slice(0, 4));
 
 it(`a played year is told across its months, each fact once (seed ${seed})`, () => {
@@ -59,6 +61,22 @@ it(`a played year is told across its months, each fact once (seed ${seed})`, () 
           .join("\n")}\n`,
       );
       expect(months.size, where).toBeGreaterThanOrEqual(MONTHS);
+      // Told across the year, not only its first months: a line in each
+      // third of the stretch played (Tice: nothing from January on).
+      const from = Date.parse(startedAt);
+      const span = (Date.parse(through) - from) / PARTS;
+      const parts = new Set(
+        year.map((line) =>
+          Math.min(
+            PARTS - 1,
+            Math.floor((Date.parse(line.date) - from) / span),
+          ),
+        ),
+      );
+      expect(
+        [...Array(PARTS).keys()].filter((part) => !parts.has(part)),
+        `${where}: thirds of the year with no line`,
+      ).toEqual([]);
       // No fact told twice: each line's own words (the joining words before
       // it set aside) once.
       const said = year.map((line) => line.plain ?? line.text);
