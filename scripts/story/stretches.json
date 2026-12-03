@@ -1,0 +1,42 @@
+{
+  "about": "Which stretch of the road from Start Game to election night each scene purpose belongs to, for the playable export (scripts/story/export-playable.ts; CTO, Dec 2: home, ways-in, filing, campaign, election-night). A purpose not listed is home.",
+  "otherwise": "home",
+  "stretches": {
+    "ways-in": [
+      "ask-to-run",
+      "group-asks",
+      "successor-asks",
+      "party-welcome",
+      "mentor-advice",
+      "join-cause"
+    ],
+    "filing": [
+      "filing-petition",
+      "filing-counter",
+      "petition-short",
+      "filing-clerk",
+      "ask-signature",
+      "family-filing"
+    ],
+    "campaign": [
+      "offer-to-run",
+      "offer-help",
+      "invite-interview",
+      "invite-debate",
+      "rival-word",
+      "ask-support",
+      "ask-endorsement",
+      "donor-ask",
+      "rally-word",
+      "speech-afterward"
+    ],
+    "election-night": [
+      "concession-call",
+      "victory-night",
+      "race-lost",
+      "race-won",
+      "family-loss",
+      "returns-call"
+    ]
+  }
+}
