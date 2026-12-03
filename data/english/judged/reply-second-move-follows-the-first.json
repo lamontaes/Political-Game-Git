@@ -2,7 +2,7 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7426,
+  "judged": 7500,
   "no": {
     "0d240j5aggs": {
       "keys": [
@@ -87,6 +87,20 @@
         "scene-talk.reply-refuse.not-yet-i-m-not-calling-opponent-until-the-count-is-certain"
       ],
       "why": "The line before gives a vote detail and does not push a call, so Not yet answers nothing asked."
+    },
+    "1p5uc4tsyw9": {
+      "keys": [
+        "scene-talk.state-tell.opponent-s-people-stood-on-my-porch-and-told-me-opponent-is-against-about-i-ve-b",
+        "scene-talk.reply-thank.i-m-glad-you-told-me-i-d-want-to-hear-about-issue-before-it-reaches-the-newspape"
+      ],
+      "why": "Neighbor is puzzled that opponent opposes {about}; reply ignores that and talks generically of issue/newspaper."
+    },
+    "1wfysfxubn4": {
+      "keys": [
+        "scene-talk.state-tell.opponent-s-campaign-is-talking-about-issue-everywhere-it-reached-me",
+        "scene-talk.reply-thank.i-m-glad-you-told-me-i-d-want-to-hear-about-issue-before-it-reaches-the-newspape"
+      ],
+      "why": "Neighbor says it is already everywhere; 'before it reaches the newspaper' doesn't fit."
     },
     "1yl45mnadg8": {
       "keys": [
@@ -2392,5 +2406,5 @@
       "why": "The rival complains the player has said too little ('still waiting for you to say something'), so confessing 'I said more than I should have' contradicts the earlier line."
     }
   },
-  "yesHash": "1q6yiozu1n4"
+  "yesHash": "2gnyikbgygl"
 }
