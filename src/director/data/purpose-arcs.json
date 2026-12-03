@@ -4179,6 +4179,43 @@
           "when": {}
         }
       ]
+    },
+    "invite-meeting": {
+      "state": "request",
+      "replies": ["ask", "agree", "decline"],
+      "follow": {
+        "ask": ["answer"],
+        "agree": ["thank"],
+        "decline": ["press", "accept"]
+      },
+      "again": {
+        "answer": ["agree", "decline"],
+        "press": ["agree", "decline"]
+      },
+      "endings": [
+        {
+          "id": "going",
+          "label": "You'll go to the meeting",
+          "keeps": "promise",
+          "when": {
+            "reply": ["agree"]
+          }
+        },
+        {
+          "id": "staying-home",
+          "label": "You stay home",
+          "keeps": "none",
+          "when": {
+            "reply": ["decline"]
+          }
+        },
+        {
+          "id": "left-there",
+          "label": "Left it there",
+          "keeps": "none",
+          "when": {}
+        }
+      ]
     }
   },
   "beats": {
@@ -4258,7 +4295,8 @@
         "celebration-ask": "low",
         "group-asks": "high",
         "successor-asks": "high"
-      }
+      },
+      "invite-meeting": "low"
     }
   },
   "outcomes": {
