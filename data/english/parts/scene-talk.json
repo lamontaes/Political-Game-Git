@@ -232589,6 +232589,99 @@
         "every-candidate-is-asked-the-same-questions"
       ],
       "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-last-precinct-is-up-on-the-screen-name-puts-a-hand-on-your-shoulder-and-wait",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "The last precinct is up on the screen. {name} puts a hand on your shoulder and waits.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": [
+            "name"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-night-situation",
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-comes-over-with-the-phone-and-waits-for-you-to-speak-first",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} comes over with the phone and waits for you to speak first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": [
+            "name"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-night-situation",
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-speaks-quietly-and-holds-out-the-phone",
+      "move": "narrate-narrate",
+      "kind": "spoken",
+      "text": "{name} speaks quietly and holds out the phone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "concession-call",
+          "key": "loss",
+          "requiresFacts": [
+            "name"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Night (W4)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "loss"
+      },
+      "elements": [
+        "concession-night-situation",
+        "after-a-bad-loss-the-spouse-is-asked-before-running-again"
+      ]
     }
   ]
 }
