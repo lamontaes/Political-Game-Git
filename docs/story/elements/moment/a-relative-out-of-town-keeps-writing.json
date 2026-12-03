@@ -1,0 +1,32 @@
+{
+  "id": "a-relative-out-of-town-keeps-writing",
+  "kind": "moment",
+  "summary": "A relative who lives out of town keeps in touch by letter, once or for good.",
+  "realLife": "Pew Research Center's 2006 family survey found that 56 percent of adults with a parent in the same town see or talk to them every day, against 22 percent with a parent out of town; distance moves contact from visits to calls and letters.",
+  "sources": [
+    "https://www.pewresearch.org/wp-content/uploads/sites/3/2010/10/FamilyBonds.pdf"
+  ],
+  "fits": ["journal", "home"],
+  "slots": ["{other}"],
+  "gates": [
+    "A relative living elsewhere wrote to the person (the kin-contact engine's family.contact record)."
+  ],
+  "weights": [],
+  "usedBy": [],
+  "issues": [],
+  "inGame": "the kin-contact engine writes family.contact; the Journal tells the first letter from each relative, as kept up when more letters follow.",
+  "turns": [
+    {
+      "turn": "kept",
+      "pulledBy": "The same relative writes again later.",
+      "what": "Tell the first letter as the start of letters that kept coming.",
+      "writesBack": "The relative is told once."
+    },
+    {
+      "turn": "once",
+      "pulledBy": "No later letter from that relative.",
+      "what": "Tell the one letter.",
+      "writesBack": "The relative is told once."
+    }
+  ]
+}

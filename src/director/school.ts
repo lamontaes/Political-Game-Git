@@ -15,6 +15,7 @@ import {
   type AttendedRow,
   type HistoryEvent,
 } from "../core2/past";
+import { P } from "../core2/parameters";
 import { coreAPI } from "../core2/state";
 import type { CoreState, PersonId } from "../core2/types";
 import type { QueuedRecord } from "./circumstance";
@@ -128,7 +129,7 @@ export function schoolResult(
   if (now) return { passed, schoolId: now, personId };
   const last = schoolsAttended(core, personId)
     .filter((row) => row.stage === "high" && row.date <= event.date)
-    .at(-1);
+    .at(-P.one);
   return {
     passed,
     schoolId: last?.schoolId,
