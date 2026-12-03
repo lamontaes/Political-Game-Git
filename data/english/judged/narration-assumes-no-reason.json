@@ -2,7 +2,7 @@
   "schema": "english-judged/2",
   "rule": "narration-assumes-no-reason",
   "rubric": "Narration never gives the player a reason or a history they were not given (why they came, what forms they carry).",
-  "judged": 346,
+  "judged": 350,
   "no": {},
-  "yesHash": "1elq7nygfp4"
+  "yesHash": "0lx2l3s9vd6"
 }

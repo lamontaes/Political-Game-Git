@@ -219271,6 +219271,2696 @@
         "door-count-is-how-people-measure-effort",
         "canvasser-checks-who-answered-against-the-walk-list"
       ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-comes-by-with-a-folder-under-one-arm-they-speak-for-a-group-of-residents-an",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{name} comes by with a folder under one arm. They speak for a group of residents, and they have been waiting to catch you at home.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.there-s-a-knock-name-who-speaks-for-the-residents-group-stands-on-the-step",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "There's a knock. {name}, who speaks for the residents' group, stands on the step.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-sits-at-the-table-and-sets-down-a-short-list-of-names-yours-is-on-it",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{name} sits at the table and sets down a short list of names. Yours is on it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-stops-by-they-speak-for-a-group-of-residents",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{name} stops by. They speak for a group of residents.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.open-greet.have-you-got-a-minute-it-s-about-office-and-it-s-from-a-few-of-us-in-place",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Have you got a minute? It's about {office}, and it's from a few of us in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "greet",
+        "key": "run-asked"
+      },
+      "bearing": "warm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.open-greet.sorry-to-come-by-like-this-we-ve-been-talking-about-office-and-your-name-came-up",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Sorry to come by like this. We've been talking about {office}, and your name came up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "greet",
+        "key": "run-asked"
+      },
+      "bearing": "plain",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.open-greet.i-ll-be-quick-a-group-of-us-in-place-has-something-to-ask-you-about-office",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "I'll be quick. A group of us in {place} has something to ask you about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "greet",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.we-ve-been-going-to-the-meetings-in-place-for-a-year-and-the-seat-for-office-has",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "We've been going to the meetings in {place} for a year, and the seat for {office} hasn't heard us once. Somebody from our group should be on the ballot. We'd like it to be you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "run-asked"
+      },
+      "bearing": "firm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.your-name-came-up-at-our-last-meeting-in-place-we-think-office-needs-someone-lik",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Your name came up at our last meeting in {place}. We think {office} needs someone like you, and we'd stand behind you. Would you run?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "run-asked"
+      },
+      "bearing": "warm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.nobody-has-filed-for-office-yet-and-our-group-in-place-would-rather-pick-our-own",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Nobody has filed for {office} yet, and our group in {place} would rather pick our own person than wait. Will you think about running?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "run-asked"
+      },
+      "bearing": "plain",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.we-asked-each-other-who-in-place-could-do-office-your-name-was-the-one-nobody-ar",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "We asked each other who in {place} could do {office}. Your name was the one nobody argued about. Would you run for it?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.who-else-did-the-group-talk-about-for-office-and-why-me-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who else did the group talk about for {office}, and why me, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "run-asked"
+      },
+      "bearing": "curious",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-would-the-group-expect-from-me-if-i-won-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would the group expect from me if I won {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "run-asked"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-does-the-group-do-for-someone-who-runs-for-office-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What does the group do for someone who runs for {office} in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "run-asked"
+      },
+      "bearing": "nervous",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.if-the-group-stands-behind-me-i-ll-run-for-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "If the group stands behind me, I'll run for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "run-asked"
+      },
+      "bearing": "firm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-didn-t-expect-it-name-but-yes-put-my-name-down-for-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I didn't expect it, {name}, but yes. Put my name down for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "run-asked"
+      },
+      "bearing": "warm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-ll-do-it-place-could-use-somebody-who-listens-and-i-d-like-to-try-for-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'll do it. {place} could use somebody who listens, and I'd like to try for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-m-glad-you-thought-of-me-name-but-i-can-t-run-for-office",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'm glad you thought of me, {name}, but I can't run for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "run-asked"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.not-me-name-ask-someone-else-in-place-for-office",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Not me, {name}. Ask someone else in {place} for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name",
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "run-asked"
+      },
+      "bearing": "firm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-run-for-office-this-time-i-hope-the-group-finds-someone",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't run for {office} this time. I hope the group finds someone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "run-asked"
+      },
+      "bearing": "steady",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.a-few-names-came-up-you-re-the-one-most-of-us-would-vote-for-and-you-d-answer-th",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A few names came up. You're the one most of us would vote for, and you'd answer the questions we've been asking about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "after": "scene-talk.reply-ask.who-else-did-the-group-talk-about-for-office-and-why-me-name",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "run-asked"
+      },
+      "bearing": "plain",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.honestly-you-re-the-one-nobody-in-place-argued-about-that-counts-for-a-lot-on-of",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Honestly, you're the one nobody in {place} argued about. That counts for a lot on {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "after": "scene-talk.reply-ask.who-else-did-the-group-talk-about-for-office-and-why-me-name",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.nothing-but-your-word-the-group-helps-with-the-papers-and-with-knocking-on-doors",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Nothing but your word. The group helps with the papers and with knocking on doors, and nobody will tell you what to say about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "after": "scene-talk.reply-ask.what-would-the-group-expect-from-me-if-i-won-office",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.to-keep-listening-that-s-all-we-ve-ever-wanted-from-office",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "To keep listening. That's all we've ever wanted from {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "after": "scene-talk.reply-ask.what-would-the-group-expect-from-me-if-i-won-office",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "run-asked"
+      },
+      "bearing": "plain",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.we-d-stand-behind-you-the-whole-way-in-place-we-can-t-pay-for-it-but-we-can-show",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "We'd stand behind you the whole way in {place}. We can't pay for it, but we can show up.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "after": "scene-talk.reply-ask.what-does-the-group-do-for-someone-who-runs-for-office-in-place",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "run-asked"
+      },
+      "bearing": "warm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.doors-signatures-and-rides-to-the-polls-for-office-that-s-what-a-group-like-ours",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Doors, signatures and rides to the polls for {office}. That's what a group like ours can do.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "after": "scene-talk.reply-ask.what-does-the-group-do-for-someone-who-runs-for-office-in-place",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "run-asked"
+      },
+      "bearing": "plain",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-the-group-will-be-glad-and-i-ll-tell-them-tonight-about-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. The group will be glad, and I'll tell them tonight about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "after": "agree",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "run-asked"
+      },
+      "bearing": "warm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-we-ll-get-the-papers-for-office-done-together",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. We'll get the papers for {office} done together.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "after": "agree",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.could-you-think-about-it-for-a-day-the-filing-for-office-won-t-wait-long",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Could you think about it for a day? The filing for {office} won't wait long.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "after": "decline",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "run-asked"
+      },
+      "bearing": "firm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.we-d-stand-behind-you-in-place-can-you-tell-us-what-would-change-your-mind-about",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "We'd stand behind you in {place}. Can you tell us what would change your mind about {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "after": "decline",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "run-asked"
+      },
+      "bearing": "hopeful",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-understand-we-ll-ask-someone-else-in-place-for-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I understand. We'll ask someone else in {place} for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "after": "decline",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-fair-thank-you-for-hearing-us-out-about-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair. Thank you for hearing us out about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "after": "decline",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "run-asked"
+      },
+      "bearing": "plain",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.close-accept.then-we-ll-find-someone-else-for-office-thank-you-for-your-time",
+      "move": "close-accept",
+      "kind": "spoken",
+      "text": "Then we'll find someone else for {office}. Thank you for your time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "outcome": "refused",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.close-accept.we-ll-keep-looking-in-place-it-was-worth-asking",
+      "move": "close-accept",
+      "kind": "spoken",
+      "text": "We'll keep looking in {place}. It was worth asking.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "outcome": "refused",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "run-asked"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.close-press.call-me-when-you-ve-decided-about-office-so-the-group-isn-t-left-waiting-in-plac",
+      "move": "close-press",
+      "kind": "spoken",
+      "text": "Call me when you've decided about {office}, so the group isn't left waiting in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "press",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "outcome": "open",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.close-press.think-it-over-the-door-to-the-group-stays-open-for-office",
+      "move": "close-press",
+      "kind": "spoken",
+      "text": "Think it over. The door to the group stays open for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "press",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "outcome": "open",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "run-asked"
+      },
+      "bearing": "hopeful",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.close-thank.good-the-group-will-be-behind-you-in-place",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Good. The group will be behind you in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "outcome": "resolved",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.close-promise.we-ll-be-at-your-side-for-office-i-promise",
+      "move": "close-promise",
+      "kind": "spoken",
+      "text": "We'll be at your side for {office}, I promise.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "outcome": "resolved",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "run-asked"
+      },
+      "bearing": "warm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.close-promise.you-won-t-be-doing-this-alone-in-place",
+      "move": "close-promise",
+      "kind": "spoken",
+      "text": "You won't be doing this alone in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "outcome": "resolved",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "run-asked"
+      },
+      "bearing": "firm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.close-warn.i-d-decide-soon-about-office-filing-closes-and-so-does-the-group-s-patience",
+      "move": "close-warn",
+      "kind": "spoken",
+      "text": "I'd decide soon about {office}. Filing closes, and so does the group's patience.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "outcome": "open",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "warn",
+        "key": "run-asked"
+      },
+      "bearing": "firm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-comes-by-they-hold-the-seat-now-and-they-ve-been-meaning-to-talk-to-you-for",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{name} comes by. They hold the seat now, and they've been meaning to talk to you for a while.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.the-outgoing-member-name-is-at-your-door-with-their-coat-still-on",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "The outgoing member, {name}, is at your door with their coat still on.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-sits-across-from-you-they-ve-worked-the-seat-a-long-time-and-tonight-it-loo",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{name} sits across from you. They've worked the seat a long time, and tonight it looks like they came to hand it on.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-comes-to-your-door-it-is-about-their-own-seat",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{name} comes to your door. It is about their own seat.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.open-greet.have-you-got-a-few-minutes-it-s-about-office-and-who-sits-in-it-after-me",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Have you got a few minutes? It's about {office}, and who sits in it after me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "greet",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.open-greet.i-ll-say-it-plainly-i-m-leaving-office-and-i-came-to-ask-you-something",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "I'll say it plainly. I'm leaving {office}, and I came to ask you something.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "greet",
+        "key": "run-asked"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.open-greet.thanks-for-letting-me-in-this-is-about-office",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Thanks for letting me in. This is about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "greet",
+        "key": "run-asked"
+      },
+      "bearing": "plain",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.i-m-not-running-again-for-office-and-i-d-like-it-to-be-you-you-know-place-and-pe",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I'm not running again for {office}, and I'd like it to be you. You know {place}, and people trust you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "run-asked"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.nobody-has-filed-to-follow-me-in-office-i-d-rather-hand-it-to-someone-i-know-wou",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Nobody has filed to follow me in {office}. I'd rather hand it to someone I know. Would you run?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.i-ve-held-office-long-enough-to-know-who-could-do-it-i-think-it-s-you-and-i-d-ba",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I've held {office} long enough to know who could do it. I think it's you, and I'd back you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "run-asked"
+      },
+      "bearing": "firm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.i-won-t-be-on-the-ballot-for-office-i-ve-thought-about-who-should-be-and-i-keep",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I won't be on the ballot for {office}. I've thought about who should be, and I keep coming back to you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "run-asked"
+      },
+      "bearing": "plain",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.why-me-name-and-not-someone-who-s-been-at-the-meetings-longer",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Why me, {name}, and not someone who's been at the meetings longer?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "run-asked"
+      },
+      "bearing": "curious",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-would-the-job-of-office-take-from-me",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would the job of {office} take from me?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "run-asked"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-did-office-cost-you-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What did {office} cost you, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "run-asked"
+      },
+      "bearing": "nervous",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.if-you-ll-back-me-name-i-ll-run-for-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "If you'll back me, {name}, I'll run for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "run-asked"
+      },
+      "bearing": "firm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.i-d-be-honored-i-ll-run-for-office-in-place",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'd be honored. I'll run for {office} in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "run-asked"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-i-ll-file-for-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes. I'll file for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-m-flattered-name-but-i-can-t-run-for-office",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'm flattered, {name}, but I can't run for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "run-asked"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.it-s-not-for-me-name-ask-someone-else-in-place",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "It's not for me, {name}. Ask someone else in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "name",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "run-asked"
+      },
+      "bearing": "firm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-take-office-on-i-m-sorry",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't take {office} on. I'm sorry.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "run-asked"
+      },
+      "bearing": "steady",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.because-you-listen-i-ve-watched-you-in-place-and-i-can-say-the-same-of-very-few",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Because you listen. I've watched you in {place}, and I can say the same of very few people.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "after": "scene-talk.reply-ask.why-me-name-and-not-someone-who-s-been-at-the-meetings-longer",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.because-people-in-place-will-tell-you-the-truth-about-office-and-that-s-most-of",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Because people in {place} will tell you the truth about {office}, and that's most of it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "after": "scene-talk.reply-ask.why-me-name-and-not-someone-who-s-been-at-the-meetings-longer",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "run-asked"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.evenings-mostly-and-patience-with-people-who-disagree-with-you-in-place-it-s-a-l",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Evenings, mostly, and patience with people who disagree with you in {place}. It's a lot, and it isn't hard to learn.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "after": "scene-talk.reply-ask.what-would-the-job-of-office-take-from-me",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "run-asked"
+      },
+      "bearing": "plain",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.more-than-you-think-and-less-than-you-fear-office-gives-most-of-it-back",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "More than you think and less than you fear. {office} gives most of it back.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "after": "scene-talk.reply-ask.what-would-the-job-of-office-take-from-me",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.a-lot-of-evenings-it-also-gave-me-a-reason-to-know-everyone-in-place-and-i-d-do",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A lot of evenings. It also gave me a reason to know everyone in {place}, and I'd do {office} again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "after": "scene-talk.reply-ask.what-did-office-cost-you-name",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "run-asked"
+      },
+      "bearing": "plain",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-answer.my-weekends-some-of-the-time-but-it-s-the-work-i-m-proudest-of-in-place",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "My weekends, some of the time. But it's the work I'm proudest of in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "after": "scene-talk.reply-ask.what-did-office-cost-you-name",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "run-asked"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-i-ll-tell-people-i-m-backing-you-for-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I'll tell people I'm backing you for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "after": "agree",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "run-asked"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-i-ll-walk-you-through-what-office-is-really-like-before-you-file",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. I'll walk you through what {office} is really like before you file.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "after": "agree",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.think-about-it-a-few-days-the-filing-for-office-is-close",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Think about it a few days. The filing for {office} is close.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "after": "decline",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "run-asked"
+      },
+      "bearing": "firm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.i-wouldn-t-ask-if-i-thought-you-couldn-t-will-you-at-least-think-about-office",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I wouldn't ask if I thought you couldn't. Will you at least think about {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "after": "decline",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "run-asked"
+      },
+      "bearing": "hopeful",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-understand-i-ll-ask-around-place-for-someone-else",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I understand. I'll ask around {place} for someone else.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "after": "decline",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-fair-thank-you-for-hearing-me-out-about-office",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair. Thank you for hearing me out about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "after": "decline",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "run-asked"
+      },
+      "bearing": "plain",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.close-accept.then-i-ll-keep-looking-for-who-follows-me-in-office-thank-you",
+      "move": "close-accept",
+      "kind": "spoken",
+      "text": "Then I'll keep looking for who follows me in {office}. Thank you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "outcome": "refused",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.close-accept.i-ll-find-someone-else-in-place-it-was-worth-asking",
+      "move": "close-accept",
+      "kind": "spoken",
+      "text": "I'll find someone else in {place}. It was worth asking.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "outcome": "refused",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "run-asked"
+      },
+      "bearing": "guarded",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.close-press.call-me-when-you-ve-decided-about-office-i-ll-hold-off-asking-anyone-else-for-a",
+      "move": "close-press",
+      "kind": "spoken",
+      "text": "Call me when you've decided about {office}. I'll hold off asking anyone else for a few days.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "press",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "outcome": "open",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.close-press.sleep-on-it-the-offer-for-office-stands",
+      "move": "close-press",
+      "kind": "spoken",
+      "text": "Sleep on it. The offer for {office} stands.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "press",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "outcome": "open",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "run-asked"
+      },
+      "bearing": "hopeful",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.close-thank.thank-you-office-will-be-in-good-hands-in-place",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Thank you. {office} will be in good hands in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "outcome": "resolved",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "run-asked"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.close-thank.good-i-ll-help-you-get-started-on-office-in-place",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Good. I'll help you get started on {office} in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "outcome": "resolved",
+          "requiresFacts": [
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.close-promise.i-ll-stand-with-you-through-office-i-promise",
+      "move": "close-promise",
+      "kind": "spoken",
+      "text": "I'll stand with you through {office}, I promise.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "outcome": "resolved",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "run-asked"
+      },
+      "bearing": "warm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.close-promise.call-me-whenever-you-need-a-hand-in-place",
+      "move": "close-promise",
+      "kind": "spoken",
+      "text": "Call me whenever you need a hand in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "outcome": "resolved",
+          "requiresFacts": [
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "run-asked"
+      },
+      "bearing": "firm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.close-warn.don-t-wait-long-on-office-filing-closes-and-i-ll-have-to-ask-someone-else",
+      "move": "close-warn",
+      "kind": "spoken",
+      "text": "Don't wait long on {office}. Filing closes, and I'll have to ask someone else.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "warn",
+          "role": "asker",
+          "purpose": "successor-asks",
+          "key": "run-asked",
+          "outcome": "open",
+          "requiresFacts": [
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "warn",
+        "key": "run-asked"
+      },
+      "bearing": "firm",
+      "elements": [
+        "a-mentor-gives-the-newcomer-a-person-to-ask"
+      ]
+    },
+    {
+      "key": "scene-talk.open-greet.nominator-put-your-name-forward-at-our-meeting-and-i-said-i-d-come-ask-it-s-abou",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "{nominator} put your name forward at our meeting, and I said I'd come ask. It's about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "nominator",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "greet",
+        "key": "run-asked"
+      },
+      "bearing": "warm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.open-greet.sorry-to-come-by-like-this-nominator-gave-us-your-name-for-office-and-the-rest-o",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "Sorry to come by like this. {nominator} gave us your name for {office}, and the rest of us agreed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "nominator",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "greet",
+        "key": "run-asked"
+      },
+      "bearing": "plain",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.open-greet.i-ll-be-quick-nominator-said-you-d-be-the-one-to-ask-about-office-in-place",
+      "move": "open-greet",
+      "kind": "spoken",
+      "text": "I'll be quick. {nominator} said you'd be the one to ask about {office} in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "open",
+          "move": "greet",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "nominator",
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "greet",
+        "key": "run-asked"
+      },
+      "bearing": "calm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.our-group-stands-on-issue-and-nobody-on-the-ballot-for-office-says-it-the-way-we",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Our group stands on {issue}, and nobody on the ballot for {office} says it the way we would. {nominator} named you, and we'd like you to run.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "issue",
+            "nominator",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "run-asked"
+      },
+      "bearing": "firm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.a-lot-of-us-in-place-care-about-issue-when-nominator-put-your-name-up-for-office",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "A lot of us in {place} care about {issue}. When {nominator} put your name up for {office}, nobody asked for a second name.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "issue",
+            "nominator",
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "run-asked"
+      },
+      "bearing": "warm",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
+    },
+    {
+      "key": "scene-talk.state-request.we-keep-coming-back-to-issue-in-place-and-office-is-where-it-gets-decided-will-y",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "We keep coming back to {issue} in {place}, and {office} is where it gets decided. Will you run, the way {nominator} said you might?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "purpose": "group-asks",
+          "key": "run-asked",
+          "requiresFacts": [
+            "issue",
+            "nominator",
+            "office",
+            "place"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: someone put your name in)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "run-asked"
+      },
+      "bearing": "plain",
+      "elements": [
+        "asked-by-someone-already-involved-the-volunteer-says-yes"
+      ]
     }
   ]
 }
