@@ -101611,6 +101611,2310 @@
         "a-winner-waits-by-the-phone-for-a-concession",
         "concession-night-situation"
       ]
+    },
+    {
+      "key": "scene-talk.continue-condition.then-i-have-one-condition-for-office-nights-child-is-sick-you-re-home-whatever-i",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Then I have one condition for {office}. Nights {child} is sick, you're home, whatever is on the calendar. Can you do that?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child", "office"],
+          "after": "comfort"
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child", "office"],
+          "after": "apologize"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "condition", "key": "news-received" },
+      "bearing": "firm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.continue-condition.then-let-s-say-it-out-loud-one-night-a-week-is-child-s-no-meetings-for-office-no",
+      "move": "continue-condition",
+      "kind": "spoken",
+      "text": "Then let's say it out loud: one night a week is {child}'s, no meetings for {office}, no calls. Is that alright?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child", "office"],
+          "after": "comfort"
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "condition",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child", "office"],
+          "after": "apologize"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "condition", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-nights-child-is-sick-i-m-home-no-matter-what-the-race-wants",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes. Nights {child} is sick, I'm home, no matter what the race wants.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-condition.then-i-have-one-condition-for-office-nights-child-is-sick-you-re-home-whatever-i"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-condition.then-let-s-say-it-out-loud-one-night-a-week-is-child-s-no-meetings-for-office-no"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "news-received" },
+      "bearing": "firm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-fair-one-night-a-week-is-child-s",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's fair. One night a week is {child}'s.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-condition.then-i-have-one-condition-for-office-nights-child-is-sick-you-re-home-whatever-i"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-condition.then-let-s-say-it-out-loud-one-night-a-week-is-child-s-no-meetings-for-office-no"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "news-received" },
+      "bearing": "warm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.i-can-do-that-most-weeks-can-we-say-two-weeks-a-month-and-i-make-it-up-on-weeken",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "I can do that most weeks. Can we say two weeks a month, and I make it up on weekends for {child}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-condition.then-i-have-one-condition-for-office-nights-child-is-sick-you-re-home-whatever-i"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-condition.then-let-s-say-it-out-loud-one-night-a-week-is-child-s-no-meetings-for-office-no"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "bargain", "key": "news-received" },
+      "bearing": "steady",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.reply-bargain.let-me-keep-a-standing-night-for-child-and-be-flexible-on-the-others",
+      "move": "reply-bargain",
+      "kind": "spoken",
+      "text": "Let me keep a standing night for {child} and be flexible on the others.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-condition.then-i-have-one-condition-for-office-nights-child-is-sick-you-re-home-whatever-i"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "bargain",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-condition.then-let-s-say-it-out-loud-one-night-a-week-is-child-s-no-meetings-for-office-no"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "bargain", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-counts-as-sick-though-with-office-at-stake",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What counts as sick, though, with {office} at stake?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-condition.then-i-have-one-condition-for-office-nights-child-is-sick-you-re-home-whatever-i"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-condition.then-let-s-say-it-out-loud-one-night-a-week-is-child-s-no-meetings-for-office-no"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "news-received" },
+      "bearing": "curious",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.reply-ask.and-if-a-meeting-for-the-race-falls-on-child-s-night",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "And if a meeting for the race falls on {child}'s night?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-condition.then-i-have-one-condition-for-office-nights-child-is-sick-you-re-home-whatever-i"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-condition.then-let-s-say-it-out-loud-one-night-a-week-is-child-s-no-meetings-for-office-no"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "news-received" },
+      "bearing": "nervous",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-can-t-promise-that-for-office-some-weeks-it-won-t-work",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I can't promise that for {office}. Some weeks it won't work.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-condition.then-i-have-one-condition-for-office-nights-child-is-sick-you-re-home-whatever-i"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-condition.then-let-s-say-it-out-loud-one-night-a-week-is-child-s-no-meetings-for-office-no"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "news-received" },
+      "bearing": "guarded",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-won-t-promise-child-a-night-i-might-have-to-break",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I won't promise {child} a night I might have to break.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-condition.then-i-have-one-condition-for-office-nights-child-is-sick-you-re-home-whatever-i"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-condition.then-let-s-say-it-out-loud-one-night-a-week-is-child-s-no-meetings-for-office-no"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "news-received" },
+      "bearing": "firm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-that-s-what-i-needed-to-hear-before-office-starts",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. That's what I needed to hear before {office} starts.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-agree.yes-nights-child-is-sick-i-m-home-no-matter-what-the-race-wants"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-agree.that-s-fair-one-night-a-week-is-child-s"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "news-received" },
+      "bearing": "warm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.follow-thank.then-i-can-live-with-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then I can live with {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-agree.yes-nights-child-is-sick-i-m-home-no-matter-what-the-race-wants"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-agree.that-s-fair-one-night-a-week-is-child-s"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.follow-accept.two-weeks-a-month-and-the-weekends-for-child-i-ll-take-that",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Two weeks a month and the weekends for {child}. I'll take that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-bargain.i-can-do-that-most-weeks-can-we-say-two-weeks-a-month-and-i-make-it-up-on-weeken"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-bargain.let-me-keep-a-standing-night-for-child-and-be-flexible-on-the-others"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.follow-accept.a-standing-night-and-flexibility-that-s-a-deal-with-child-first",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "A standing night and flexibility. That's a deal, with {child} first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-bargain.i-can-do-that-most-weeks-can-we-say-two-weeks-a-month-and-i-make-it-up-on-weeken"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-bargain.let-me-keep-a-standing-night-for-child-and-be-flexible-on-the-others"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "news-received" },
+      "bearing": "plain",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.follow-answer.a-fever-school-calling-or-a-bad-day-not-a-late-meeting-for-office",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "A fever, school calling, or a bad day. Not a late meeting for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.what-counts-as-sick-though-with-office-at-stake"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.and-if-a-meeting-for-the-race-falls-on-child-s-night"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "news-received" },
+      "bearing": "plain",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.follow-answer.then-the-meeting-moves-or-you-send-someone-child-doesn-t",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Then the meeting moves, or you send someone. {child} doesn't.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-ask.what-counts-as-sick-though-with-office-at-stake"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-ask.and-if-a-meeting-for-the-race-falls-on-child-s-night"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-i-ll-plan-around-not-having-you-and-you-ll-hear-it-from-me-when-it-hurts-wi",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then I'll plan around not having you, and you'll hear it from me when it hurts, with {child} in the room.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-decline.i-can-t-promise-that-for-office-some-weeks-it-won-t-work"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-decline.i-won-t-promise-child-a-night-i-might-have-to-break"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.follow-accept.all-right-i-d-rather-know-now-about-office-than-find-out-later",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "All right. I'd rather know now about {office} than find out later.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-can-t-promise-that-for-office-some-weeks-it-won-t-work"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "condition",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-decline.i-won-t-promise-child-a-night-i-might-have-to-break"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "news-received" },
+      "bearing": "guarded",
+      "elements": ["family-agreement-decides-whether-politics-can-be-spoken"]
+    },
+    {
+      "key": "scene-talk.continue-worry.i-m-worried-about-what-people-will-say-about-child-at-school-once-office-is-in-t",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "I'm worried about what people will say about {child} at school once {office} is in the paper.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child", "office"],
+          "after": "comfort"
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child", "office"],
+          "after": "apologize"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "worry", "key": "news-received" },
+      "bearing": "guarded",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.continue-worry.what-worries-me-is-you-office-takes-everything-and-you-ll-be-too-tired-for-child",
+      "move": "continue-worry",
+      "kind": "spoken",
+      "text": "What worries me is you. {office} takes everything, and you'll be too tired for {child} before March.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child", "office"],
+          "after": "comfort"
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "worry",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child", "office"],
+          "after": "apologize"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "worry", "key": "news-received" },
+      "bearing": "warm",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.reply-comfort.i-ll-watch-for-it-child-won-t-hear-anything-from-me-but-that-we-re-fine",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "I'll watch for it. {child} won't hear anything from me but that we're fine.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-worry.i-m-worried-about-what-people-will-say-about-child-at-school-once-office-is-in-t"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-worry.what-worries-me-is-you-office-takes-everything-and-you-ll-be-too-tired-for-child"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "news-received" },
+      "bearing": "warm",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.reply-comfort.we-ll-tell-child-the-truth-about-the-race-plainly-before-anyone-else-does",
+      "move": "reply-comfort",
+      "kind": "spoken",
+      "text": "We'll tell {child} the truth about the race, plainly, before anyone else does.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-worry.i-m-worried-about-what-people-will-say-about-child-at-school-once-office-is-in-t"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-worry.what-worries-me-is-you-office-takes-everything-and-you-ll-be-too-tired-for-child"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.reply-promise.i-promise-child-won-t-carry-the-race-to-school",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "I promise {child} won't carry the race to school.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-worry.i-m-worried-about-what-people-will-say-about-child-at-school-once-office-is-in-t"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-worry.what-worries-me-is-you-office-takes-everything-and-you-ll-be-too-tired-for-child"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "news-received" },
+      "bearing": "firm",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.reply-promise.if-it-s-too-much-for-child-i-ll-stop-i-mean-that",
+      "move": "reply-promise",
+      "kind": "spoken",
+      "text": "If it's too much for {child}, I'll stop. I mean that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-worry.i-m-worried-about-what-people-will-say-about-child-at-school-once-office-is-in-t"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-worry.what-worries-me-is-you-office-takes-everything-and-you-ll-be-too-tired-for-child"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "news-received" },
+      "bearing": "steady",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.reply-tell.honestly-i-worry-about-that-too-with-office-coming",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Honestly, I worry about that too, with {office} coming.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.i-m-worried-about-what-people-will-say-about-child-at-school-once-office-is-in-t"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.what-worries-me-is-you-office-takes-everything-and-you-ll-be-too-tired-for-child"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "tell", "key": "news-received" },
+      "bearing": "nervous",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-haven-t-figured-out-what-to-tell-child-yet",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I haven't figured out what to tell {child} yet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-worry.i-m-worried-about-what-people-will-say-about-child-at-school-once-office-is-in-t"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-worry.what-worries-me-is-you-office-takes-everything-and-you-ll-be-too-tired-for-child"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "tell", "key": "news-received" },
+      "bearing": "guarded",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-think-you-re-borrowing-trouble-about-child-and-the-race",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I think you're borrowing trouble about {child} and the race.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-worry.i-m-worried-about-what-people-will-say-about-child-at-school-once-office-is-in-t"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-worry.what-worries-me-is-you-office-takes-everything-and-you-ll-be-too-tired-for-child"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "disagree", "key": "news-received" },
+      "bearing": "firm",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.people-in-town-won-t-care-about-office-as-much-as-you-think",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "People in town won't care about {office} as much as you think.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.i-m-worried-about-what-people-will-say-about-child-at-school-once-office-is-in-t"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-worry.what-worries-me-is-you-office-takes-everything-and-you-ll-be-too-tired-for-child"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "disagree", "key": "news-received" },
+      "bearing": "guarded",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-i-just-needed-child-to-hear-it-from-us",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. I just needed {child} to hear it from us.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-comfort.i-ll-watch-for-it-child-won-t-hear-anything-from-me-but-that-we-re-fine"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-comfort.we-ll-tell-child-the-truth-about-the-race-plainly-before-anyone-else-does"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "news-received" },
+      "bearing": "warm",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.follow-thank.that-helps-we-ll-tell-child-together-about-the-race",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That helps. We'll tell {child} together about the race.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-comfort.i-ll-watch-for-it-child-won-t-hear-anything-from-me-but-that-we-re-fine"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-comfort.we-ll-tell-child-the-truth-about-the-race-plainly-before-anyone-else-does"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.follow-thank.i-ll-hold-you-to-that-for-child-s-sake",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I'll hold you to that, for {child}'s sake.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-promise.i-promise-child-won-t-carry-the-race-to-school"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-promise.if-it-s-too-much-for-child-i-ll-stop-i-mean-that"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "news-received" },
+      "bearing": "warm",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.follow-thank.then-i-can-sleep-thank-you-for-saying-it-about-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then I can sleep. Thank you for saying it about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-promise.i-promise-child-won-t-carry-the-race-to-school"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-promise.if-it-s-too-much-for-child-i-ll-stop-i-mean-that"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.follow-comfort.then-we-re-worried-together-we-ll-tell-child-about-the-race-together",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Then we're worried together. We'll tell {child} about the race together.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-tell.honestly-i-worry-about-that-too-with-office-coming"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-tell.i-haven-t-figured-out-what-to-tell-child-yet"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "news-received" },
+      "bearing": "warm",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.follow-comfort.nobody-knows-what-to-tell-a-child-about-this-we-ll-find-the-words-for-child",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Nobody knows what to tell a child about this. We'll find the words for {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-tell.honestly-i-worry-about-that-too-with-office-coming"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-tell.i-haven-t-figured-out-what-to-tell-child-yet"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.follow-confront.maybe-but-child-is-the-one-who-ll-hear-it-on-the-playground-about-the-race-not-y",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "Maybe. But {child} is the one who'll hear it on the playground about the race, not you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-disagree.i-think-you-re-borrowing-trouble-about-child-and-the-race"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-disagree.people-in-town-won-t-care-about-office-as-much-as-you-think"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "confront", "key": "news-received" },
+      "bearing": "firm",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.follow-confront.i-hope-so-if-i-m-right-don-t-wave-it-off-for-child",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "I hope so. If I'm right, don't wave it off for {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-disagree.i-think-you-re-borrowing-trouble-about-child-and-the-race"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "worry",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-disagree.people-in-town-won-t-care-about-office-as-much-as-you-think"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "confront", "key": "news-received" },
+      "bearing": "plain",
+      "elements": ["former-governor-says-the-family-cannot-take-the-exposure"]
+    },
+    {
+      "key": "scene-talk.continue-suggest.sit-child-down-before-the-paper-does-and-tell-them-what-office-means-i-ll-be-the",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Sit {child} down before the paper does and tell them what {office} means. I'll be there.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child", "office"],
+          "after": "comfort"
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child", "office"],
+          "after": "apologize"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "suggest", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.continue-suggest.let-s-call-child-s-teacher-before-the-first-meeting-for-office-better-they-hear",
+      "move": "continue-suggest",
+      "kind": "spoken",
+      "text": "Let's call {child}'s teacher before the first meeting for {office}. Better they hear it from us.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child", "office"],
+          "after": "comfort"
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "suggest",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child", "office"],
+          "after": "apologize"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "suggest", "key": "news-received" },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-a-good-idea-we-ll-tell-child-this-week-about-the-race",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's a good idea. We'll tell {child} this week about the race.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-suggest.sit-child-down-before-the-paper-does-and-tell-them-what-office-means-i-ll-be-the"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-suggest.let-s-call-child-s-teacher-before-the-first-meeting-for-office-better-they-hear"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-agree.yes-i-ll-call-the-school-about-child-on-monday",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Yes. I'll call the school about {child} on Monday.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-suggest.sit-child-down-before-the-paper-does-and-tell-them-what-office-means-i-ll-be-the"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-suggest.let-s-call-child-s-teacher-before-the-first-meeting-for-office-better-they-hear"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "agree", "key": "news-received" },
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-should-i-say-to-child-about-the-race",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What should I say to {child} about the race?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-suggest.sit-child-down-before-the-paper-does-and-tell-them-what-office-means-i-ll-be-the"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-suggest.let-s-call-child-s-teacher-before-the-first-meeting-for-office-better-they-hear"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "news-received" },
+      "bearing": "curious",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.do-you-think-child-will-understand-what-the-race-is",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Do you think {child} will understand what the race is?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-suggest.sit-child-down-before-the-paper-does-and-tell-them-what-office-means-i-ll-be-the"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-suggest.let-s-call-child-s-teacher-before-the-first-meeting-for-office-better-they-hear"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "news-received" },
+      "bearing": "nervous",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-wait-on-child-until-the-race-is-real",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather wait on {child} until the race is real.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-suggest.sit-child-down-before-the-paper-does-and-tell-them-what-office-means-i-ll-be-the"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-suggest.let-s-call-child-s-teacher-before-the-first-meeting-for-office-better-they-hear"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "news-received" },
+      "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-decline.i-don-t-want-to-make-child-part-of-the-race-yet",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I don't want to make {child} part of the race yet.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-suggest.sit-child-down-before-the-paper-does-and-tell-them-what-office-means-i-ll-be-the"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-suggest.let-s-call-child-s-teacher-before-the-first-meeting-for-office-better-they-hear"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "decline", "key": "news-received" },
+      "bearing": "firm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-i-ll-be-next-to-you-when-you-tell-child-about-the-race",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. I'll be next to you when you tell {child} about the race.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-agree.that-s-a-good-idea-we-ll-tell-child-this-week-about-the-race"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-agree.yes-i-ll-call-the-school-about-child-on-monday"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "news-received" },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.good-a-call-about-child-and-the-race-now-saves-us-a-worse-one-later",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Good. A call about {child} and the race now saves us a worse one later.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-agree.that-s-a-good-idea-we-ll-tell-child-this-week-about-the-race"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-agree.yes-i-ll-call-the-school-about-child-on-monday"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.that-you-re-running-for-the-race-that-it-takes-some-evenings-and-that-child-stil",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "That you're running for the race, that it takes some evenings, and that {child} still comes first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-ask.what-should-i-say-to-child-about-the-race"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-ask.do-you-think-child-will-understand-what-the-race-is"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "news-received" },
+      "bearing": "plain",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.probably-better-than-we-think-kids-hear-more-than-we-say-about-office",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Probably better than we think. Kids hear more than we say about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.what-should-i-say-to-child-about-the-race"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-ask.do-you-think-child-will-understand-what-the-race-is"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.all-right-but-before-it-s-in-the-paper-child-should-hear-it-from-us",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "All right. But before it's in the paper, {child} should hear it from us.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-decline.i-d-rather-wait-on-child-until-the-race-is-real"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-decline.i-don-t-want-to-make-child-part-of-the-race-yet"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.your-call-about-child-i-d-still-do-it-before-the-first-meeting-for-the-race",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Your call about {child}. I'd still do it before the first meeting for the race.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-decline.i-d-rather-wait-on-child-until-the-race-is-real"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "suggest",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-decline.i-don-t-want-to-make-child-part-of-the-race-yet"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "accept", "key": "news-received" },
+      "bearing": "plain",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.continue-story.when-my-sister-ran-for-office-in-her-town-the-hard-part-was-never-the-money-it-w",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "When my sister ran for {office} in her town, the hard part was never the money. It was that her kids went to bed hearing her on the phone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["office"],
+          "after": "comfort"
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["office"],
+          "after": "apologize"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "story", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.continue-story.the-families-who-get-through-a-run-like-office-had-a-rule-nobody-talks-about-the",
+      "move": "continue-story",
+      "kind": "spoken",
+      "text": "The families who get through a run like {office} had a rule: nobody talks about the race at the table. {child} should get to eat dinner in peace.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child", "office"],
+          "after": "comfort"
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "story",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child", "office"],
+          "after": "apologize"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "story", "key": "news-received" },
+      "bearing": "warm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-did-her-kids-do-about-it-and-would-that-work-for-child",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What did her kids do about it, and would that work for {child}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-story.when-my-sister-ran-for-office-in-her-town-the-hard-part-was-never-the-money-it-w"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-story.the-families-who-get-through-a-run-like-office-had-a-rule-nobody-talks-about-the"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "news-received" },
+      "bearing": "curious",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.reply-ask.is-that-a-rule-we-can-really-keep-for-child",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Is that a rule we can really keep for {child}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-story.when-my-sister-ran-for-office-in-her-town-the-hard-part-was-never-the-money-it-w"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-story.the-families-who-get-through-a-run-like-office-had-a-rule-nobody-talks-about-the"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "news-received" },
+      "bearing": "guarded",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.reply-tell.then-child-gets-dinner-without-the-race-i-can-do-that",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Then {child} gets dinner without the race. I can do that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-story.when-my-sister-ran-for-office-in-her-town-the-hard-part-was-never-the-money-it-w"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-story.the-families-who-get-through-a-run-like-office-had-a-rule-nobody-talks-about-the"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "tell", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ll-keep-the-phone-off-at-bedtime-for-child",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'll keep the phone off at bedtime for {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-story.when-my-sister-ran-for-office-in-her-town-the-hard-part-was-never-the-money-it-w"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-story.the-families-who-get-through-a-run-like-office-had-a-rule-nobody-talks-about-the"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "tell", "key": "news-received" },
+      "bearing": "steady",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-remember-it-for-child",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you for telling me. I'll remember it for {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-story.when-my-sister-ran-for-office-in-her-town-the-hard-part-was-never-the-money-it-w"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.continue-story.the-families-who-get-through-a-run-like-office-had-a-rule-nobody-talks-about-the"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "news-received" },
+      "bearing": "warm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.reply-thank.that-s-good-to-know-before-office-starts",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That's good to know before {office} starts.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.when-my-sister-ran-for-office-in-her-town-the-hard-part-was-never-the-money-it-w"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.continue-story.the-families-who-get-through-a-run-like-office-had-a-rule-nobody-talks-about-the"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "thank", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.follow-answer.they-learned-to-say-goodnight-early-it-helped-child-s-age-more-than-any-speech-a",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "They learned to say goodnight early. It helped {child}'s age more than any speech about the race.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-ask.what-did-her-kids-do-about-it-and-would-that-work-for-child"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-ask.is-that-a-rule-we-can-really-keep-for-child"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "news-received" },
+      "bearing": "plain",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.follow-answer.mostly-yes-tell-child-when-the-phone-is-the-job-and-when-it-s-family",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Mostly, yes. Tell {child} when the phone is the job, and when it's family.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-ask.what-did-her-kids-do-about-it-and-would-that-work-for-child"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-ask.is-that-a-rule-we-can-really-keep-for-child"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "answer", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.follow-comfort.thank-you-that-s-the-part-child-will-remember-about-the-race",
+      "move": "follow-comfort",
+      "kind": "spoken",
+      "text": "Thank you. That's the part {child} will remember about the race.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-tell.then-child-gets-dinner-without-the-race-i-can-do-that"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "comfort",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-tell.i-ll-keep-the-phone-off-at-bedtime-for-child"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "comfort", "key": "news-received" },
+      "bearing": "warm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.follow-ask.what-s-one-thing-you-ll-keep-off-the-calendar-for-child",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What's one thing you'll keep off the calendar for {child}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-tell.then-child-gets-dinner-without-the-race-i-can-do-that"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-tell.i-ll-keep-the-phone-off-at-bedtime-for-child"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "ask", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.follow-promise.i-ll-remind-you-when-office-gets-loud",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll remind you when {office} gets loud.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-remember-it-for-child"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["office"],
+          "after": "scene-talk.reply-thank.that-s-good-to-know-before-office-starts"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "news-received" },
+      "bearing": "calm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
+    },
+    {
+      "key": "scene-talk.follow-promise.tell-me-if-i-forget-what-i-said-about-child",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Tell me if I forget what I said about {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-thank.thank-you-for-telling-me-i-ll-remember-it-for-child"
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "family-filing",
+          "key": "news-received",
+          "beat": "story",
+          "requiresFacts": ["child"],
+          "after": "scene-talk.reply-thank.that-s-good-to-know-before-office-starts"
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (while filing: the household's talk goes on)",
+      "date": "2026-12-02",
+      "tag": { "move": "promise", "key": "news-received" },
+      "bearing": "warm",
+      "elements": ["home-equity-is-the-savings-and-the-race-uses-it-up"]
     }
   ]
 }
