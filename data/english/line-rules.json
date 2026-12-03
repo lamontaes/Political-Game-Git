@@ -51,14 +51,9 @@
       "failsBuild": true,
       "test": {
         "kind": "patterns",
-        "patterns": [
-          "\\btalk(?: to you)? soon\\b"
-        ]
+        "patterns": ["\\btalk(?: to you)? soon\\b"]
       },
-      "catches": [
-        "Talk to you soon.",
-        "Okay, talk soon."
-      ]
+      "catches": ["Talk to you soon.", "Okay, talk soon."]
     },
     {
       "id": "no-must-for-have-to",
@@ -79,9 +74,7 @@
       "failsBuild": true,
       "test": {
         "kind": "patterns",
-        "patterns": [
-          "\\bmust\\b(?! have\\b)"
-        ]
+        "patterns": ["\\bmust\\b(?! have\\b)"]
       },
       "applies": {
         "banks": [
@@ -96,12 +89,8 @@
           "speech-stages"
         ]
       },
-      "catches": [
-        "I must lock up."
-      ],
-      "spares": [
-        "They must have lost the message."
-      ]
+      "catches": ["I must lock up."],
+      "spares": ["They must have lost the message."]
     },
     {
       "id": "no-thats-settled",
@@ -117,9 +106,7 @@
       "failsBuild": true,
       "test": {
         "kind": "patterns",
-        "patterns": [
-          "\\b(?:that's|that is|it's|it is) settled\\b"
-        ]
+        "patterns": ["\\b(?:that's|that is|it's|it is) settled\\b"]
       },
       "applies": {
         "banks": [
@@ -134,10 +121,7 @@
           "speech-stages"
         ]
       },
-      "catches": [
-        "Then that's settled.",
-        "That's settled."
-      ]
+      "catches": ["Then that's settled.", "That's settled."]
     },
     {
       "id": "no-insider-words",
@@ -190,10 +174,7 @@
       "failsBuild": true,
       "test": {
         "kind": "patterns",
-        "patterns": [
-          "\\bthe doors\\b",
-          "\\bgaps\\b|\\b(?:your|the) gap\\b"
-        ]
+        "patterns": ["\\bthe doors\\b", "\\bgaps\\b|\\b(?:your|the) gap\\b"]
       },
       "applies": {
         "banks": [
@@ -208,10 +189,7 @@
           "speech-stages"
         ]
       },
-      "catches": [
-        "I'll be at the doors.",
-        "Where are your gaps?"
-      ]
+      "catches": ["I'll be at the doors.", "Where are your gaps?"]
     },
     {
       "id": "no-day-or-place-in-narration",
@@ -282,14 +260,8 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "narration-not-opening-on-the-clock-or-date"
-        ],
-        "applies": [
-          "talk:home",
-          "talk:town",
-          "scene"
-        ]
+        "check": ["narration-not-opening-on-the-clock-or-date"],
+        "applies": ["talk:home", "talk:town", "scene"]
       }
     },
     {
@@ -342,16 +314,10 @@
         ]
       },
       "applies": {
-        "banks": [
-          "scene-words"
-        ]
+        "banks": ["scene-words"]
       },
-      "catches": [
-        "It's {weekday}, and {name} calls."
-      ],
-      "spares": [
-        "{name} catches you on the steps."
-      ]
+      "catches": ["It's {weekday}, and {name} calls."],
+      "spares": ["{name} catches you on the steps."]
     },
     {
       "id": "no-year-in-speech",
@@ -376,9 +342,7 @@
       "failsBuild": true,
       "test": {
         "kind": "patterns",
-        "patterns": [
-          "\\b(?:19|20)\\d\\d\\b"
-        ]
+        "patterns": ["\\b(?:19|20)\\d\\d\\b"]
       },
       "applies": {
         "banks": [
@@ -393,9 +357,7 @@
           "speech-stages"
         ]
       },
-      "catches": [
-        "The vote was in 2025."
-      ]
+      "catches": ["The vote was in 2025."]
     },
     {
       "id": "no-quiet-weekday",
@@ -422,13 +384,9 @@
       "failsBuild": true,
       "test": {
         "kind": "patterns",
-        "patterns": [
-          "\\bquiet \\{weekday\\}"
-        ]
+        "patterns": ["\\bquiet \\{weekday\\}"]
       },
-      "catches": [
-        "A quiet {weekday} at the office."
-      ]
+      "catches": ["A quiet {weekday} at the office."]
     },
     {
       "id": "no-bare-yes-or-no-reply",
@@ -454,20 +412,13 @@
       "failsBuild": true,
       "test": {
         "kind": "patterns",
-        "patterns": [
-          "^(?:yes|no|yeah|nope)[.!]?$"
-        ]
+        "patterns": ["^(?:yes|no|yeah|nope)[.!]?$"]
       },
       "applies": {
         "moves": "^(?!news-answer)(?:(?:reply|answer)|.*-(?:reply|answer)(?:-|$))"
       },
-      "catches": [
-        "Yes.",
-        "Nope!"
-      ],
-      "spares": [
-        "Yes. Put me down for it."
-      ]
+      "catches": ["Yes.", "Nope!"],
+      "spares": ["Yes. Put me down for it."]
     },
     {
       "id": "no-placing-narration",
@@ -761,15 +712,8 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": [
-          "scene-talk",
-          "conversation",
-          "bring-it-up",
-          "hearing"
-        ],
-        "kinds": [
-          "spoken"
-        ]
+        "banks": ["scene-talk", "conversation", "bring-it-up", "hearing"],
+        "kinds": ["spoken"]
       },
       "catches": [
         "I need a few days.",
@@ -949,14 +893,9 @@
       "status": "enforced",
       "test": {
         "kind": "patterns",
-        "patterns": [
-          "^(?:what do you think|what does that mean)\\?$"
-        ]
+        "patterns": ["^(?:what do you think|what does that mean)\\?$"]
       },
-      "catches": [
-        "What does that mean?",
-        "What do you think?"
-      ],
+      "catches": ["What does that mean?", "What do you think?"],
       "spares": [
         "What do you think about that?",
         "What does that mean for us, though?",
@@ -1116,10 +1055,7 @@
           "[a-z], you know[.!?]?$"
         ]
       },
-      "catches": [
-        "Well, it's a start.",
-        "You can't win this, you know."
-      ],
+      "catches": ["Well, it's a start.", "You can't win this, you know."],
       "spares": [
         "So far one voter has heard from you.",
         "Look at what we have done together.",
@@ -1143,20 +1079,13 @@
       "status": "sample",
       "test": {
         "kind": "phrases",
-        "phrases": [
-          "moving forward",
-          "at the end of the day",
-          "I hear you"
-        ]
+        "phrases": ["moving forward", "at the end of the day", "I hear you"]
       },
       "catches": [
         "I hear you. The answer is still no.",
         "Moving forward, we will listen."
       ],
-      "spares": [
-        "I hear the radio from here.",
-        "The day ended early."
-      ],
+      "spares": ["I hear the radio from here.", "The day ended early."],
       "note": "Sample, not enforced: the three phrases come from the rule's own sentence and the research, not from his recorded words (his one note here, \"You're right, I shouldn't have said that\", is already held by rejected-by-voice). \"I hear you\" opens some replies on purpose, so the lines go in his next sample and none is pulled."
     },
     {
@@ -1247,9 +1176,7 @@
       ],
       "sets": "every",
       "applies": {
-        "banks": [
-          "scene-talk"
-        ],
+        "banks": ["scene-talk"],
         "moves": "^(?:state|follow|continue)-(?:request|press|plea|confront|bargain|warn)$"
       },
       "note": "Read as a set (Words lead, Nov 14, ruling-many.md): one agreeable reply is fine as long as another reply offered pushes back, deflects or raises the stakes. Each set of two or more replies to a request, press, plea, confront, bargain or warning is judged together; threats are escalation-can-be-answered-in-kind's."
@@ -1313,9 +1240,7 @@
       "status": "sample",
       "test": {
         "kind": "patterns",
-        "patterns": [
-          "\\bi'm not going to talk about (?:that|it)\\b"
-        ]
+        "patterns": ["\\bi'm not going to talk about (?:that|it)\\b"]
       },
       "spares": [
         "No comment.",
@@ -1363,17 +1288,11 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": [
-          "scene-talk"
-        ],
+        "banks": ["scene-talk"],
         "moves": "^(?:state|reply|follow|continue)-.*(?:promise|refuse|threaten)"
       },
-      "catches": [
-        "I really need this one."
-      ],
-      "spares": [
-        "I wish I could, but I can't."
-      ],
+      "catches": ["I really need this one."],
+      "spares": ["I wish I could, but I can't."],
       "note": "A sample judged on scene paths (words machine part 3, Words lead's ruling of Nov 14): when a promise, refusal or threat is made, has the scene so far named what is promised, to whom and why? A reply that promises is judged with the ask before it. A \"no\" is a gap for the Words lead to write, never a bar or a pull."
     },
     {
@@ -1469,9 +1388,7 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": [
-          "scene-talk"
-        ],
+        "banks": ["scene-talk"],
         "moves": "^state-(?:plea|bargain|offer)$|^(?:reply|follow|continue)-offer$"
       },
       "catches": [
@@ -2245,9 +2162,7 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": [
-          "scene-talk"
-        ],
+        "banks": ["scene-talk"],
         "uses": {
           "has": {
             "purpose": "press-comment"
@@ -2533,9 +2448,7 @@
       },
       "applies": [
         {
-          "banks": [
-            "scene-talk"
-          ],
+          "banks": ["scene-talk"],
           "uses": {
             "has": {
               "step": "^(open|state)$",
@@ -2547,9 +2460,7 @@
           }
         },
         {
-          "banks": [
-            "conversation"
-          ],
+          "banks": ["conversation"],
           "uses": {
             "has": {
               "role": "^(open|opener|raise)$"
@@ -2657,10 +2568,7 @@
           "Remember this conversation"
         ]
       },
-      "catches": [
-        "I'd think hard about that.",
-        "Remember this conversation."
-      ],
+      "catches": ["I'd think hard about that.", "Remember this conversation."],
       "spares": [
         "I'm not doing this in a hallway.",
         "You'll need friends after this vote. I won't be one.",
@@ -2846,9 +2754,7 @@
       "test": {
         "kind": "place"
       },
-      "spares": [
-        "Why me? We've never met."
-      ]
+      "spares": ["Why me? We've never met."]
     },
     {
       "id": "vary-the-shape",
@@ -3186,10 +3092,7 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": [
-          "opening-speech",
-          "speech-stages"
-        ]
+        "banks": ["opening-speech", "speech-stages"]
       },
       "catches": [
         "I see you, governors. I see you.",
@@ -3311,9 +3214,7 @@
       "status": "enforced",
       "test": {
         "kind": "patterns",
-        "patterns": [
-          "\\bafford an? (?:yes|no)\\b"
-        ]
+        "patterns": ["\\bafford an? (?:yes|no)\\b"]
       },
       "applies": {
         "uses": {
@@ -3419,9 +3320,7 @@
       },
       "sets": "variants",
       "applies": {
-        "banks": [
-          "scene-talk"
-        ]
+        "banks": ["scene-talk"]
       }
     },
     {
@@ -3483,20 +3382,10 @@
         ]
       },
       "applies": {
-        "kinds": [
-          "spoken"
-        ]
+        "kinds": ["spoken"]
       },
-      "catches": [
-        "Alright. Yes.",
-        "Deal. Yes.",
-        "All right. Yes."
-      ],
-      "spares": [
-        "Alright.",
-        "Then, yes.",
-        "Yes, I will."
-      ]
+      "catches": ["Alright. Yes.", "Deal. Yes.", "All right. Yes."],
+      "spares": ["Alright.", "Then, yes.", "Yes, I will."]
     },
     {
       "id": "every-line-gives-its-context",
@@ -3637,28 +3526,18 @@
       "status": "enforced",
       "test": {
         "kind": "patterns",
-        "patterns": [
-          "\\{(?:cushion|savings)\\}"
-        ]
+        "patterns": ["\\{(?:cushion|savings)\\}"]
       },
       "applies": {
-        "banks": [
-          "scene-talk",
-          "conversation",
-          "bring-it-up"
-        ],
-        "kinds": [
-          "spoken"
-        ],
+        "banks": ["scene-talk", "conversation", "bring-it-up"],
+        "kinds": ["spoken"],
         "moves": "^(?!narrate)"
       },
       "catches": [
         "You filed, and we have {cushion} saved.",
         "Our savings cover {cushion} of what the paychecks don't, and the race runs {remaining}. How do we pay for the rest?"
       ],
-      "spares": [
-        "Can we even afford this?"
-      ]
+      "spares": ["Can we even afford this?"]
     },
     {
       "id": "alright-in-dialogue",
@@ -3674,16 +3553,10 @@
       "status": "sample",
       "test": {
         "kind": "patterns",
-        "patterns": [
-          "\\ball right\\b"
-        ]
+        "patterns": ["\\ball right\\b"]
       },
-      "catches": [
-        "All right, let's go."
-      ],
-      "spares": [
-        "Alright, let's go."
-      ]
+      "catches": ["All right, let's go."],
+      "spares": ["Alright, let's go."]
     },
     {
       "id": "never-offer-what-the-player-cannot-do",
@@ -3808,9 +3681,7 @@
         "My name's on your next bill as a co-sponsor. That's real.",
         "Your district's money stays in the budget. That's what I've got."
       ],
-      "spares": [
-        "That's real progress."
-      ]
+      "spares": ["That's real progress."]
     },
     {
       "id": "no-this-town",
@@ -3825,16 +3696,10 @@
       "status": "enforced",
       "test": {
         "kind": "phrases",
-        "phrases": [
-          "this town"
-        ]
+        "phrases": ["this town"]
       },
-      "catches": [
-        "Let's not pretend that this town is fine."
-      ],
-      "spares": [
-        "Let's not pretend that Lexington is fine."
-      ]
+      "catches": ["Let's not pretend that this town is fine."],
+      "spares": ["Let's not pretend that Lexington is fine."]
     },
     {
       "id": "no-developer-words",
@@ -3966,15 +3831,9 @@
       "status": "enforced",
       "test": {
         "kind": "phrases",
-        "phrases": [
-          "fictional",
-          "this world",
-          "not a preference"
-        ]
+        "phrases": ["fictional", "this world", "not a preference"]
       },
-      "catches": [
-        "This is a fictional town."
-      ]
+      "catches": ["This is a fictional town."]
     },
     {
       "id": "no-thank-you-so-much",
@@ -3990,23 +3849,13 @@
       "status": "enforced",
       "test": {
         "kind": "phrases",
-        "phrases": [
-          "Thank you so much"
-        ]
+        "phrases": ["Thank you so much"]
       },
       "applies": {
-        "banks": [
-          "opening-speech",
-          "speech-stages",
-          "address"
-        ]
+        "banks": ["opening-speech", "speech-stages", "address"]
       },
-      "catches": [
-        "Thank you so much."
-      ],
-      "spares": [
-        "Thank you very much."
-      ]
+      "catches": ["Thank you so much."],
+      "spares": ["Thank you very much."]
     },
     {
       "id": "no-bill-code-as-headline-subject",
@@ -4026,18 +3875,13 @@
         ]
       },
       "applies": {
-        "banks": [
-          "headlines",
-          "news"
-        ]
+        "banks": ["headlines", "news"]
       },
       "catches": [
         "HR1 clears the health committee.",
         "S 22 stalls in the senate."
       ],
-      "spares": [
-        "The clean water bill clears the health committee."
-      ]
+      "spares": ["The clean water bill clears the health committee."]
     },
     {
       "id": "rejected-by-voice",
@@ -4615,16 +4459,10 @@
         ]
       },
       "applies": {
-        "banks": [
-          "journal"
-        ]
+        "banks": ["journal"]
       },
-      "catches": [
-        "After {span} out of work, I went back to work."
-      ],
-      "spares": [
-        "I found work again."
-      ]
+      "catches": ["After {span} out of work, I went back to work."],
+      "spares": ["I found work again."]
     },
     {
       "id": "journal-names-no-feeling",
@@ -4653,9 +4491,7 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": [
-          "journal"
-        ]
+        "banks": ["journal"]
       }
     },
     {
@@ -4691,9 +4527,7 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": [
-          "scene-talk"
-        ],
+        "banks": ["scene-talk"],
         "uses": {
           "has": {
             "role": "^asked$",
@@ -4701,9 +4535,7 @@
           }
         }
       },
-      "catches": [
-        "I see."
-      ],
+      "catches": ["I see."],
       "note": "His record (Nov 1): after \"File for this office\" the player was shown saying \"I see.\" The spare is the Words lead's, not a line he liked: offered \"Need help moving?\" and spoken as \"Need help moving?\". No liked player line restates its offered reply. Verdicts: 7 yes, 0 no.",
       "spares": [
         {
@@ -4746,9 +4578,7 @@
             "subject": "scene",
             "role": "asker",
             "purpose": "filing-clerk",
-            "excludesFacts": [
-              "body"
-            ]
+            "excludesFacts": ["body"]
           }
         }
       ],
@@ -4769,9 +4599,7 @@
             "subject": "scene",
             "role": "asker",
             "purpose": "filing-clerk",
-            "requiresFacts": [
-              "body"
-            ]
+            "requiresFacts": ["body"]
           }
         }
       ]
@@ -4848,9 +4676,7 @@
       },
       "applies": [
         {
-          "banks": [
-            "scene-talk"
-          ],
+          "banks": ["scene-talk"],
           "moves": "^narrate-",
           "uses": {
             "lacks": {
@@ -4859,12 +4685,8 @@
           }
         },
         {
-          "banks": [
-            "scene-talk"
-          ],
-          "kinds": [
-            "written"
-          ],
+          "banks": ["scene-talk"],
+          "kinds": ["written"],
           "uses": {
             "lacks": {
               "purpose": "^(?:ask-signature|ask-support|press-comment|ask-to-serve)$"
@@ -4872,12 +4694,8 @@
           }
         }
       ],
-      "catches": [
-        "You've come to ask about running for {office}."
-      ],
-      "spares": [
-        "{name} looks up from the counter."
-      ]
+      "catches": ["You've come to ask about running for {office}."],
+      "spares": ["{name} looks up from the counter."]
     },
     {
       "id": "traits-read-as-plain-sentences",
@@ -4904,14 +4722,9 @@
         ]
       },
       "applies": {
-        "banks": [
-          "person-history"
-        ]
+        "banks": ["person-history"]
       },
-      "catches": [
-        "Keeping commitments: neither, much.",
-        "Neither, much"
-      ],
+      "catches": ["Keeping commitments: neither, much.", "Neither, much"],
       "spares": [
         "You think things through before you act.",
         "They keep to themselves.",
@@ -4945,19 +4758,13 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": [
-          "scene-talk"
-        ],
+        "banks": ["scene-talk"],
         "moves": "^reply-",
         "text": "[.!?][\"')]*\\s+\\S"
       },
       "note": "Judged as an exchange (words-machine part 3, Nov 14): only replies of two sentences or more have a second move; each is judged after each line it can answer, since whether its second move follows from its first can lean on what was asked. A \"no\" pair bars the reply after that line only.",
-      "catches": [
-        "I'm from Washington. Have you talked to Omar?"
-      ],
-      "spares": [
-        "I'm from Washington. What about you?"
-      ]
+      "catches": ["I'm from Washington. Have you talked to Omar?"],
+      "spares": ["I'm from Washington. What about you?"]
     },
     {
       "id": "many-variants-of-the-same-meaning",
@@ -5139,10 +4946,7 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": [
-          "opening-speech",
-          "speech-stages"
-        ]
+        "banks": ["opening-speech", "speech-stages"]
       },
       "note": "Read whole, not by bank line (Words lead, Nov 14, 9133/ruling-many.md: the plan's speech reader). scripts/words/speech-sheets.ts composes, in pinned played worlds, the President's opening address, the governor's and the local head's address, a town member's campaign speech and the speech the player builds in steps, through the game's own composers; `npm run words:review` gives each to a fresh reviewer with planted speeches. The verdicts are a report for the speeches' owners, not a store: a composed speech is not a bank piece, so no saved verdict could be kept true to the bank."
     },
@@ -5162,14 +4966,10 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": [
-          "scene-talk"
-        ],
+        "banks": ["scene-talk"],
         "moves": "^reply-lie$"
       },
-      "catches": [
-        "Not here."
-      ],
+      "catches": ["Not here."],
       "note": "Stays awaiting-test: no lie in the banks is about where the speaker is from, so there is nothing to judge or spare until one exists. Verdicts kept (81 yes, 0 no on observed pairs), which say nothing yet."
     },
     {
@@ -5187,9 +4987,7 @@
       "status": "enforced",
       "test": {
         "kind": "patterns",
-        "patterns": [
-          "^(?:do |did )?(?:you )?remember \\{school\\}"
-        ]
+        "patterns": ["^(?:do |did )?(?:you )?remember \\{school\\}"]
       },
       "applies": {
         "uses": {
@@ -5218,9 +5016,7 @@
           "use": {
             "subject": "shared-school",
             "role": "raise",
-            "requiresFacts": [
-              "long-ago"
-            ]
+            "requiresFacts": ["long-ago"]
           }
         },
         {
@@ -5266,9 +5062,7 @@
       },
       "sets": "later",
       "applies": {
-        "banks": [
-          "scene-talk"
-        ]
+        "banks": ["scene-talk"]
       }
     },
     {
@@ -5288,9 +5082,7 @@
       },
       "sets": "every",
       "applies": {
-        "banks": [
-          "scene-talk"
-        ]
+        "banks": ["scene-talk"]
       }
     },
     {
@@ -5310,9 +5102,7 @@
       },
       "sets": "every",
       "applies": {
-        "banks": [
-          "scene-talk"
-        ],
+        "banks": ["scene-talk"],
         "moves": "^(?:state|follow|continue)-(?:confront|threaten)$"
       }
     },
@@ -5361,9 +5151,7 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": [
-          "scene-talk"
-        ],
+        "banks": ["scene-talk"],
         "moves": "promise",
         "uses": {
           "has": {
@@ -5393,15 +5181,8 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "pronoun-fits-the-person"
-        ],
-        "applies": [
-          "talk:home",
-          "talk:town",
-          "scene",
-          "narration"
-        ]
+        "check": ["pronoun-fits-the-person"],
+        "applies": ["talk:home", "talk:town", "scene", "narration"]
       }
     },
     {
@@ -5426,10 +5207,7 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": [
-          "opening-speech",
-          "speech-stages"
-        ]
+        "banks": ["opening-speech", "speech-stages"]
       }
     },
     {
@@ -5446,15 +5224,9 @@
       "status": "enforced",
       "test": {
         "kind": "patterns",
-        "patterns": [
-          "\\b[a-z]{2,}in['’](?![a-z])",
-          "\\bya['’]ll\\b"
-        ]
+        "patterns": ["\\b[a-z]{2,}in['’](?![a-z])", "\\bya['’]ll\\b"]
       },
-      "catches": [
-        "I'm goin' to the store.",
-        "Ya'll come back now."
-      ],
+      "catches": ["I'm goin' to the store.", "Ya'll come back now."],
       "spares": [
         "Y'all come on in.",
         "Would you like pop or soda?",
@@ -5496,9 +5268,7 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": [
-          "bring-it-up"
-        ]
+        "banks": ["bring-it-up"]
       }
     },
     {
@@ -5522,14 +5292,10 @@
       },
       "applies": [
         {
-          "banks": [
-            "scene-words"
-          ]
+          "banks": ["scene-words"]
         },
         {
-          "banks": [
-            "scene-talk"
-          ],
+          "banks": ["scene-talk"],
           "uses": {
             "has": {
               "role": "^narrator$"
@@ -5647,22 +5413,12 @@
       "status": "enforced",
       "test": {
         "kind": "patterns",
-        "patterns": [
-          "^lie[.!]?$",
-          "^lie to [a-z{}-]+[.!]?$"
-        ]
+        "patterns": ["^lie[.!]?$", "^lie to [a-z{}-]+[.!]?$"]
       },
       "applies": {
-        "banks": [
-          "choice-names",
-          "conversation",
-          "scene-talk"
-        ]
+        "banks": ["choice-names", "conversation", "scene-talk"]
       },
-      "catches": [
-        "Lie.",
-        "Lie to {name}."
-      ],
+      "catches": ["Lie.", "Lie to {name}."],
       "spares": [
         "I'd rather lose the argument with you than lie to you. No.",
         "Then who's lying?",
@@ -5705,14 +5461,8 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "speech-names-no-stray-place"
-        ],
-        "applies": [
-          "speech:president",
-          "speech:governor",
-          "speech:mayor"
-        ]
+        "check": ["speech-names-no-stray-place"],
+        "applies": ["speech:president", "speech:governor", "speech:mayor"]
       }
     },
     {
@@ -5737,9 +5487,7 @@
         "kind": "judged"
       },
       "applies": {
-        "banks": [
-          "scene-talk"
-        ],
+        "banks": ["scene-talk"],
         "moves": "apologize|deflect|stall",
         "uses": {
           "has": {
@@ -5773,10 +5521,7 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "subject-budget",
-          "point-made-once"
-        ],
+        "check": ["subject-budget", "point-made-once"],
         "applies": [
           "speech:president",
           "speech:governor",
@@ -5830,9 +5575,7 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "ask-said-once"
-        ],
+        "check": ["ask-said-once"],
         "applies": [
           "speech:president",
           "speech:governor",
@@ -5995,11 +5738,7 @@
           "not-asked-after-while-present",
           "housemate-does-not-ask-known-fact"
         ],
-        "applies": [
-          "talk:home",
-          "talk:town",
-          "scene"
-        ]
+        "applies": ["talk:home", "talk:town", "scene"]
       }
     },
     {
@@ -6017,14 +5756,8 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "no-echo-between-speakers"
-        ],
-        "applies": [
-          "talk:home",
-          "talk:town",
-          "scene"
-        ]
+        "check": ["no-echo-between-speakers"],
+        "applies": ["talk:home", "talk:town", "scene"]
       }
     },
     {
@@ -6052,12 +5785,7 @@
           "no-daily-subject-loop",
           "vote-month-on-calendar"
         ],
-        "applies": [
-          "talk:home",
-          "talk:town",
-          "scene",
-          "narration"
-        ]
+        "applies": ["talk:home", "talk:town", "scene", "narration"]
       }
     },
     {
@@ -6075,15 +5803,8 @@
       "status": "enforced",
       "test": {
         "kind": "composed",
-        "check": [
-          "no-non-reply",
-          "answer-adds-something"
-        ],
-        "applies": [
-          "talk:home",
-          "talk:town",
-          "scene"
-        ]
+        "check": ["no-non-reply", "answer-adds-something"],
+        "applies": ["talk:home", "talk:town", "scene"]
       }
     },
     {
@@ -6101,14 +5822,8 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "reason-fits-the-side"
-        ],
-        "applies": [
-          "talk:home",
-          "talk:town",
-          "scene"
-        ]
+        "check": ["reason-fits-the-side"],
+        "applies": ["talk:home", "talk:town", "scene"]
       }
     },
     {
@@ -6143,13 +5858,8 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "note-stands-alone"
-        ],
-        "applies": [
-          "journal:note",
-          "news:toast"
-        ]
+        "check": ["note-stands-alone"],
+        "applies": ["journal:note", "news:toast"]
       }
     },
     {
@@ -6182,9 +5892,7 @@
           "scene-words",
           "choice-names"
         ],
-        "kinds": [
-          "spoken"
-        ]
+        "kinds": ["spoken"]
       },
       "catches": [
         "Across the country, unemployment is {unemployment-rate} percent.",
@@ -6216,14 +5924,8 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "no-figure-in-talk"
-        ],
-        "applies": [
-          "talk:home",
-          "talk:town",
-          "scene"
-        ]
+        "check": ["no-figure-in-talk"],
+        "applies": ["talk:home", "talk:town", "scene"]
       }
     },
     {
@@ -6249,14 +5951,8 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "no-catalog-name-in-speech"
-        ],
-        "applies": [
-          "talk:home",
-          "talk:town",
-          "scene"
-        ]
+        "check": ["no-catalog-name-in-speech"],
+        "applies": ["talk:home", "talk:town", "scene"]
       }
     },
     {
@@ -6381,10 +6077,7 @@
         "The ad valorem assessment was promulgated pursuant to the ordinance.",
         "We must secure the appropriation before the fiscal year lapses, colleagues."
       ],
-      "spares": [
-        "I cut your property taxes.",
-        "It's on the mayor's desk."
-      ],
+      "spares": ["I cut your property taxes.", "It's on the mayor's desk."],
       "applies": [
         {
           "banks": [
@@ -6429,13 +6122,8 @@
           "\\b(?:o[u]ght|r[a]ther|p[e]rhaps|i[n]deed|q[u]ite)\\b.*\\b(?:o[u]ght|r[a]ther|p[e]rhaps|i[n]deed|q[u]ite)\\b"
         ]
       },
-      "catches": [
-        "We'll talk about it properly.",
-        "Let's sort it out."
-      ],
-      "spares": [
-        "We'll talk about it right."
-      ],
+      "catches": ["We'll talk about it properly.", "Let's sort it out."],
+      "spares": ["We'll talk about it right."],
       "applies": [
         {
           "banks": [
@@ -6484,9 +6172,7 @@
           "^Then let's call it a trade\\. What do I get on \\{bill\\} that I didn't get last time\\?$"
         ],
         "applies": {
-          "banks": [
-            "scene-talk"
-          ]
+          "banks": ["scene-talk"]
         }
       },
       "catches": [
@@ -6535,11 +6221,7 @@
         ]
       },
       "applies": {
-        "banks": [
-          "opening-speech",
-          "address",
-          "speech-stages"
-        ]
+        "banks": ["opening-speech", "address", "speech-stages"]
       },
       "catches": [
         "With the Vice President here, I'll tell you plainly: things are looking up.",
@@ -6567,14 +6249,8 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "name-check-does-work"
-        ],
-        "applies": [
-          "speech:president",
-          "speech:governor",
-          "speech:mayor"
-        ]
+        "check": ["name-check-does-work"],
+        "applies": ["speech:president", "speech:governor", "speech:mayor"]
       }
     },
     {
@@ -6591,14 +6267,8 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "close-names-the-body"
-        ],
-        "applies": [
-          "speech:president",
-          "speech:governor",
-          "speech:mayor"
-        ]
+        "check": ["close-names-the-body"],
+        "applies": ["speech:president", "speech:governor", "speech:mayor"]
       }
     },
     {
@@ -6616,9 +6286,7 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "no-capital-after-comma"
-        ],
+        "check": ["no-capital-after-comma"],
         "applies": [
           "speech:president",
           "speech:governor",
@@ -6647,12 +6315,8 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "scene-goes-on-when-it-matters"
-        ],
-        "applies": [
-          "scene"
-        ]
+        "check": ["scene-goes-on-when-it-matters"],
+        "applies": ["scene"]
       }
     },
     {
@@ -6670,14 +6334,8 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "reply-as-long-as-graded-good"
-        ],
-        "applies": [
-          "talk:home",
-          "talk:town",
-          "scene"
-        ]
+        "check": ["reply-as-long-as-graded-good"],
+        "applies": ["talk:home", "talk:town", "scene"]
       }
     },
     {
@@ -6695,14 +6353,8 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "no-bare-yes-or-no"
-        ],
-        "applies": [
-          "talk:home",
-          "talk:town",
-          "scene"
-        ]
+        "check": ["no-bare-yes-or-no"],
+        "applies": ["talk:home", "talk:town", "scene"]
       }
     },
     {
@@ -6719,9 +6371,7 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "sentence-connects"
-        ],
+        "check": ["sentence-connects"],
         "applies": [
           "talk:home",
           "talk:town",
@@ -6747,14 +6397,8 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "address-parts-in-range"
-        ],
-        "applies": [
-          "speech:president",
-          "speech:governor",
-          "speech:mayor"
-        ]
+        "check": ["address-parts-in-range"],
+        "applies": ["speech:president", "speech:governor", "speech:mayor"]
       }
     },
     {
@@ -6772,12 +6416,8 @@
       "status": "sample",
       "test": {
         "kind": "composed",
-        "check": [
-          "speaker-said-first"
-        ],
-        "applies": [
-          "scene"
-        ]
+        "check": ["speaker-said-first"],
+        "applies": ["scene"]
       }
     },
     {
