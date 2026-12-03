@@ -14,6 +14,21 @@ import type { CoreAPI, CoreState, PersonId, PersonState } from "../types";
 
 export const WORK_MENTORSHIP = "work.mentorship-formed";
 
+/** The opening fills its jobs over its first weeks: the first reviews only learn who works where. */
+const LEARNING_DAYS = 45;
+
+/**
+ * The day the mentors' review starts reading hires (a hire before it is the opening's own filling):
+ * `LEARNING_DAYS` after its first review. Null until that first review has run.
+ */
+export function mentorshipLearningEnds(api: CoreAPI): string | null {
+  const opened = api
+    .moduleState("partnerships")
+    .table("state")
+    .get("mentorship:opened") as unknown as { openedAt: string } | undefined;
+  return opened ? addDays(makeIsoDate(opened.openedAt), LEARNING_DAYS) : null;
+}
+
 export function reviewMentorship(api: CoreAPI): void {
   const core = api.state as CoreState;
   const p = (key: string) => api.parameter(key);
@@ -29,7 +44,8 @@ export function reviewMentorship(api: CoreAPI): void {
   ).openedAt;
   // The opening fills its jobs over its first weeks: the first two reviews
   // only learn who works where.
-  const learning = first || core.date < addDays(makeIsoDate(opened), 45);
+  const learning =
+    first || core.date < addDays(makeIsoDate(opened), LEARNING_DAYS);
   const byOrg = new Map<string, PersonState[]>();
   const hires: PersonState[] = [];
   for (const person of core.people.values()) {

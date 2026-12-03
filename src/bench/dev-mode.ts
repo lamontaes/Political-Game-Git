@@ -129,6 +129,7 @@ import {
   jobOffersFor,
   layOffWorker,
 } from "../core2/modules/jobs";
+import { mentorshipLearningEnds } from "../core2/modules/mentorship";
 import { fileForOffice, joinPartyAs } from "./government";
 import { partiesHere, partyTie } from "../core2/elections-reads";
 import { leaveJobAs } from "./openings";
@@ -1574,7 +1575,9 @@ export class DevMode {
       // until its cause record comes, or nothing (no engine writes its cause yet).
       const state = !recipe
         ? ("none" as const)
-        : ["wait", "moment", "apply", "file", "hire", "contest"].includes(recipe)
+        : ["wait", "moment", "apply", "file", "hire", "contest"].includes(
+              recipe,
+            )
           ? ("waits" as const)
           : ("plays" as const);
       return { key: type.key, causeRecords, recipe, state };
@@ -1797,12 +1800,23 @@ export class DevMode {
       // the town's openings and takes the offer that comes, then the world runs until an elder
       // coworker takes them on.
       if (!player) throw new Error("There is no player to run the world for.");
-      if (player.jobId)
-        throw new Error(
-          "They have a job: a mentor takes in someone new at work.",
-        );
       const cap = input.cap ?? 366;
       let days = 0;
+      // The mentors' review reads only the hires made after it has learned who works where (the
+      // opening's own filling is not a hire); the world runs on the player's clock until then.
+      for (
+        ;
+        days < cap &&
+        (mentorshipLearningEnds(this.api) ?? "9999-12-31") > this.core.date;
+        days++
+      )
+        this.playerDay(scene.key, since);
+      // A mentor takes in someone new, so a player at work leaves that job first, by the Leave work
+      // control's own call, and the world runs until it ends.
+      let left: ReturnType<DevMode["forceQuit"]> | undefined;
+      if (player.jobId) left = this.forceQuit(player.id);
+      for (; days < cap && this.core.people.get(player.id)?.jobId; days++)
+        this.playerDay(scene.key, since);
       while (days < cap && !this.core.people.get(player.id)?.jobId) {
         for (const row of openingsView(this.core, player.id).openings)
           if (!row.applied) applyForOpening(this.api, row.recordId);
@@ -1814,12 +1828,16 @@ export class DevMode {
       }
       if (!this.core.people.get(player.id)?.jobId)
         throw new Error("No one hired the player in the time given.");
-      return reached({
+      // The partnerships engine reads new hires at its monthly review, so the mentor's welcome comes
+      // within about a month and a half of the hire, and when the two are next together.
+      return {
         recipe: scene.recipe,
         personId: player.id,
         causeRecords: scene.causeRecords,
         hiredAfter: days,
-      });
+        ...(left ? { left: left.quit } : {}),
+        ...this.reachScene(scene.key, since, 75),
+      };
     }
     if (scene.recipe === "apply") {
       // The player applies for every opening in town they have not applied
@@ -1989,7 +2007,8 @@ export class DevMode {
           .slice(since)
           .filter(
             (row) =>
-              (row.outcome === "scene-waiting" || row.outcome === "scene-now") &&
+              (row.outcome === "scene-waiting" ||
+                row.outcome === "scene-now") &&
               row.bindings.some((bound) => bound.typeKey === typeKey),
           )
           .map((row) => row.momentId),
@@ -2001,8 +2020,7 @@ export class DevMode {
     if (player.pollingPlace) player.leavePolls();
     let packet =
       player.packet?.kind === "stop"
-        ? player.resume({ kind: "stop", pauseId: player.packet.pauseId })
-            .packet
+        ? player.resume({ kind: "stop", pauseId: player.packet.pauseId }).packet
         : player.advance("day").packet;
     // A held stop (a meeting to sit) keeps the clock: nothing here can answer it, so it is left.
     for (
