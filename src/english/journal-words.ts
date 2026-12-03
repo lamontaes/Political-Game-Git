@@ -648,6 +648,20 @@ export function memberOfBody(
 }
 
 /**
+ * A seat said again in a scene, after its full words (`seat-words.json`
+ * `again`: "the council seat", "the mayor's job"): the first row whose words
+ * the seat's own words hold, or null where none does.
+ */
+export function seatAgain(said: string): string | null {
+  const lower = said.toLowerCase();
+  return (
+    (seatWords.again as readonly { has: string; said: string }[]).find((row) =>
+      lower.includes(row.has),
+    )?.said ?? null
+  );
+}
+
+/**
  * A seat as people say it in a sentence (words in `data/english/seat-words.json`):
  * a seat on a body by the body, "the Mutual Village Council" the first time a
  * screen says it and "the council" after (`first: false`); a single office by

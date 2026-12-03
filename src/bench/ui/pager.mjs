@@ -31,6 +31,9 @@ export function pager({
     : `${rowHeight}px`;
   grid.style.gap = `${gap}px`;
   const box = el("div", { className: `pager ${className}` }, grid);
+  // Rows of a fixed height: a box that takes more room (growIntoRoom) takes it in whole rows, so no
+  // row is ever shown half.
+  if (!growRows) box.dataset.rowStep = String(rowHeight + gap);
   grid.replaceChildren(...items.map(render));
   const sizeBox = () => {
     // Rows that grow when their text wraps get the whole allowance, so a
