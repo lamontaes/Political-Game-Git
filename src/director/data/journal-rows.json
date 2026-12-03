@@ -200,6 +200,14 @@
       "entry": "setting"
     },
     {
+      "kindPrefix": "event:family.contact",
+      "turn": false,
+      "entry": "story",
+      "oncePer": "other",
+      "stageFact": "kept",
+      "stageWords": { "yes": "\\bkept\\b", "no": "\\ba letter\\b" }
+    },
+    {
       "kindPrefix": "contact:",
       "turn": false,
       "hasRepeatLine": true,
@@ -225,7 +233,8 @@
           "format": "lawName"
         }
       },
-      "entry": "story"
+      "entry": "story",
+      "oncePer": "law+topic"
     },
     {
       "kindPrefix": "event:life.death",
@@ -498,7 +507,8 @@
       "eventFacts": {
         "office": { "fact": "office", "format": "text" },
         "doors": { "fact": "doorsKnocked", "format": "count" }
-      }
+      },
+      "oncePer": "other+office"
     },
     {
       "kindPrefix": "event:petition-checked",

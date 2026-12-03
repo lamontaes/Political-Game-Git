@@ -2232,6 +2232,162 @@
       }
     },
     {
+      "key": "journal.kin-letter-kept.other-wrote-to-me-and-the-letters-kept-coming",
+      "move": "kin-letter-kept",
+      "kind": "spoken",
+      "text": "{other} wrote to me, and the letters kept coming.",
+      "uses": [
+        {
+          "move": "kin-letter-kept",
+          "subject": "kin",
+          "role": "letter",
+          "choice": "kept",
+          "journal": [
+            {
+              "kindPrefix": "event:family.contact",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead",
+      "date": "2026-12-03",
+      "tag": {
+        "move": "tell"
+      }
+    },
+    {
+      "key": "journal.kin-letter-kept.other-wrote-to-me-and-kept-writing-after-that",
+      "move": "kin-letter-kept",
+      "kind": "spoken",
+      "text": "{other} wrote to me, and kept writing after that.",
+      "uses": [
+        {
+          "move": "kin-letter-kept",
+          "subject": "kin",
+          "role": "letter",
+          "choice": "kept",
+          "journal": [
+            {
+              "kindPrefix": "event:family.contact",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead",
+      "date": "2026-12-03",
+      "tag": {
+        "move": "tell"
+      }
+    },
+    {
+      "key": "journal.kin-letter-kept.other-started-writing-to-me-and-kept-it-up",
+      "move": "kin-letter-kept",
+      "kind": "spoken",
+      "text": "{other} started writing to me, and kept it up.",
+      "uses": [
+        {
+          "move": "kin-letter-kept",
+          "subject": "kin",
+          "role": "letter",
+          "choice": "kept",
+          "journal": [
+            {
+              "kindPrefix": "event:family.contact",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead",
+      "date": "2026-12-03",
+      "tag": {
+        "move": "tell"
+      }
+    },
+    {
+      "key": "journal.kin-letter-once.other-sent-me-a-letter",
+      "move": "kin-letter-once",
+      "kind": "spoken",
+      "text": "{other} sent me a letter.",
+      "uses": [
+        {
+          "move": "kin-letter-once",
+          "subject": "kin",
+          "role": "letter",
+          "choice": "once",
+          "journal": [
+            {
+              "kindPrefix": "event:family.contact",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead",
+      "date": "2026-12-03",
+      "tag": {
+        "move": "tell"
+      }
+    },
+    {
+      "key": "journal.kin-letter-once.i-got-a-letter-from-other",
+      "move": "kin-letter-once",
+      "kind": "spoken",
+      "text": "I got a letter from {other}.",
+      "uses": [
+        {
+          "move": "kin-letter-once",
+          "subject": "kin",
+          "role": "letter",
+          "choice": "once",
+          "journal": [
+            {
+              "kindPrefix": "event:family.contact",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead",
+      "date": "2026-12-03",
+      "tag": {
+        "move": "tell"
+      }
+    },
+    {
+      "key": "journal.kin-letter-once.other-wrote-me-a-letter",
+      "move": "kin-letter-once",
+      "kind": "spoken",
+      "text": "{other} wrote me a letter.",
+      "uses": [
+        {
+          "move": "kin-letter-once",
+          "subject": "kin",
+          "role": "letter",
+          "choice": "once",
+          "journal": [
+            {
+              "kindPrefix": "event:family.contact",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead",
+      "date": "2026-12-03",
+      "tag": {
+        "move": "tell"
+      }
+    },
+    {
       "key": "journal.scene-line-favor-owed.i-owe-other-a-favor-now",
       "move": "scene-line-favor-owed",
       "kind": "spoken",

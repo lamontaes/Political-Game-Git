@@ -19,6 +19,7 @@ import {
   billTitleOf,
   billTitleSaid,
 } from "../english/bill-names";
+import { amountSubjectAt } from "../english/bill-sections";
 import { topicInSentence } from "../english/policy-names";
 import { laterRecordsOf, officePhrase } from "./journal-later";
 import type { CoreState, IsoDate, PersonId, PersonState } from "../core2/types";
@@ -79,6 +80,8 @@ import { OFFICE_ACT, OFFICE_DAY_MODULE_ID } from "../core2/modules/office-day";
 
 /** The school year's end, as the director keeps its moment. */
 const SCHOOL_FINISHED = "event:school.finished";
+/** A letter from a relative who lives elsewhere (the kin-contact record). */
+const KIN_LETTER = "event:family.contact";
 /** The id prefix of the past-work engine's records (src/core2/past-work.ts). */
 const PAST_WORK_PREFIX = "past-work:";
 /** The facts that say when, not what: two tellings differing only in these are one. */
@@ -244,8 +247,14 @@ export function lawTopic(
   const law = coreAPI(core as CoreState)
     .moduleState(LAWS_MODULE_ID)
     .table("laws")
-    .get(lawId) as unknown as LawRowInput | undefined;
-  const text = law ? topicInSentence(law.series) : null;
+    .get(lawId) as unknown as (LawRowInput & { level?: string }) | undefined;
+  // An amount is said at its own law's level, as the scenes say it: the
+  // federal income tax is "the federal income tax rate", never the bank's
+  // "the local income tax rate" (Bradford, New Hampshire, seed jy-1751).
+  const text = law
+    ? ((law.level ? amountSubjectAt(law.series, law.level) : undefined) ??
+      topicInSentence(law.series))
+    : null;
   return text ? { text, recordIds: [lawId] } : undefined;
 }
 
@@ -1079,6 +1088,18 @@ function officeActMoments(
     });
 }
 
+/**
+ * The key a row's `oncePer` names: one fact's text, or several facts' joined
+ * ("other+office"), a fact the record lacks counting as empty. A moment with
+ * none of them is not held to once.
+ */
+function onceKey(oncePer: string, facts: Facts): string | undefined {
+  const texts = oncePer.split("+").map((name) => facts[name]?.text);
+  return texts.some((text) => text !== undefined)
+    ? texts.map((text) => text ?? "").join("|")
+    : undefined;
+}
+
 export function composeJournal(
   core: Readonly<CoreState>,
   director: Director,
@@ -1233,6 +1254,26 @@ export function composeJournal(
           text: properName(school.name),
           sourceRecordIds: [moment.causeId, school.schoolId],
         };
+    }
+    // A relative's letters: the first from each is told (the row's oncePer),
+    // with whether more came from them after it, so the line sums up the run
+    // without counting it (journal-writer, rule 3: "Repeated things are
+    // summarized, never counted"; Tice, Florida, seed 1751af4b: eight
+    // letters in ten months and no line of them).
+    if (moment.causeKind === KIN_LETTER) {
+      const from = moment.counterpartIds.join(",");
+      const through = options.through ?? core.date;
+      const more = book.moments.some(
+        (later) =>
+          later.causeKind === KIN_LETTER &&
+          later.date > moment.date &&
+          later.date <= through &&
+          later.counterpartIds.join(",") === from,
+      );
+      facts.kept = {
+        text: more ? "yes" : "no",
+        sourceRecordIds: [moment.causeId],
+      };
     }
     if (moment.causeKind === "work:opening") {
       const employer = employerOf(person.jobId);
@@ -1766,15 +1807,20 @@ export function composeJournal(
       continue;
     const facts = factsFor(moment);
     if (!facts) continue;
-    const once = row.oncePer ? facts[row.oncePer]?.text : undefined;
-    if (once !== undefined) {
-      if (toldOnce.has(`${row.kindPrefix}|${once}`)) continue;
-      toldOnce.add(`${row.kindPrefix}|${once}`);
-    }
+    // A row told once per a fact, or per several joined by "+" (a volunteer's
+    // evenings in one race, "other+office"), holds that key once a line of it
+    // is told: a moment that finds no line leaves it for the next (Tice,
+    // Florida, seed 1751af4b: the school year's last day had no line and
+    // kept the next day's graduation untold; Tumalo, Oregon, seed road-1:
+    // "a volunteer knocked on 37 doors" told nine times in one race).
+    const key = row.oncePer ? onceKey(row.oncePer, facts) : undefined;
+    const once = key === undefined ? undefined : `${row.kindPrefix}|${key}`;
+    if (once !== undefined && toldOnce.has(once)) continue;
     const sourceIds = [moment.causeId];
     // A setting is where life happened, not something that happened: it
     // neither opens a chapter nor titles one.
     if (row.entry === "setting") {
+      if (once !== undefined) toldOnce.add(once);
       const employer = facts.employer?.sourceRecordIds.at(-one);
       if (employer) employerIds.push(employer);
       continue;
@@ -1950,6 +1996,7 @@ export function composeJournal(
       if (event && said?.includes(event.text.toLowerCase())) event = null;
     }
     if (!event) continue;
+    if (once !== undefined) toldOnce.add(once);
     // The same thing is told once in a beat: the same kind, the same people
     // and the same facts, whenever it happened.
     if (moment.beat) {

@@ -11,6 +11,7 @@ import {
   GRADUATION_RESULT,
   historyEvent,
   historyOf,
+  schoolsAttended,
   type AttendedRow,
   type HistoryEvent,
 } from "../core2/past";
@@ -100,22 +101,38 @@ export function graduationResults(
 
 /**
  * One graduation result by its id, as the school engine wrote it: whether
- * the senior passed and the school they attended. The Journal tells the
- * school year's end from it.
+ * the senior passed and the school they attended. The Journal and the home
+ * scenes tell the school year's end from it. The school is the one the engine
+ * has the senior at; once the year is over they have left it, and it is the
+ * last high school their school records name by that day, cited by
+ * `schoolRecordId` (Tice, Florida, seed 1751af4b: a graduation read in
+ * November named no school, so the Journal never told it).
  */
 export function schoolResult(
   core: Readonly<CoreState>,
   id: string,
 ):
-  | { passed: boolean; schoolId: string | undefined; personId: PersonId }
+  | {
+      passed: boolean;
+      schoolId: string | undefined;
+      schoolRecordId?: string;
+      personId: PersonId;
+    }
   | undefined {
   const event = historyEvent(core as CoreState, id);
   const [personId] = event?.personIds ?? [];
   if (!event || event.record !== GRADUATION_RESULT || !personId)
     return undefined;
+  const passed = event.facts?.passed === "yes";
+  const now = attendedSchool(core, personId)?.schoolId;
+  if (now) return { passed, schoolId: now, personId };
+  const last = schoolsAttended(core, personId)
+    .filter((row) => row.stage === "high" && row.date <= event.date)
+    .at(-1);
   return {
-    passed: event.facts?.passed === "yes",
-    schoolId: attendedSchool(core, personId)?.schoolId,
+    passed,
+    schoolId: last?.schoolId,
+    ...(last ? { schoolRecordId: last.recordId } : {}),
     personId,
   };
 }
