@@ -5,7 +5,7 @@
  * the President's did not: its record is the nation's, no local outlet's followers counted as
  * involved, and it waited behind town halls and laws for the week's first issue (Tumalo, Oregon,
  * seed road-1: given March 4, 2025, printed March 10). Places are drawn from all 56, played to the
- * calendar's address and the day after it, and a place with no local outlet is passed over by name.
+ * calendar's address and the day after it, and a place with no local issue that day is passed over by name.
  * Seed from GOLDEN_PATH_SEED (random when unset).
  */
 import { randomBytes } from "node:crypto";
@@ -48,17 +48,21 @@ it("a local paper prints the President's address the day after it is given", () 
       continue;
     }
     const api = coreAPI(core);
-    const outlets = api
-      .moduleState("core2-press-v1")
-      .table("outlets")
-      .rows() as unknown as Row[];
-    const local = outlets.filter((outlet) => outlet.tier === "local");
-    if (!local.length) {
-      passedOver.push(`${where}: no local outlet`);
+    advanceCore(core, day as never);
+    // The local outlets whose next issue falls the day after the address: an outlet that sits
+    // days later prints it then, and is no measure of the day after.
+    const next = addDays(makeIsoDate(day), 1);
+    const due = (
+      api
+        .moduleState("core2-press-v1")
+        .table("outlets")
+        .rows() as unknown as (Row & { nextIssue?: string })[]
+    ).filter((outlet) => outlet.tier === "local" && outlet.nextIssue === next);
+    if (!due.length) {
+      passedOver.push(`${where}: no local outlet has an issue on ${next}`);
       continue;
     }
-    advanceCore(core, day as never);
-    advanceCore(core, addDays(makeIsoDate(day), 1));
+    advanceCore(core, next);
     const printed = (
       api.moduleState("news").table("stories").rows() as unknown as Row[]
     ).filter(
@@ -66,21 +70,20 @@ it("a local paper prints the President's address the day after it is given", () 
         story.kind === "press.printed" &&
         String(story.facts.sourceRecordId) === `joint-address:${day}`,
     );
-    const localIds = new Set(local.map((outlet) => outlet.id));
-    const byLocal = printed.filter((story) =>
-      [...localIds].some((id) => story.id.startsWith(`printed:${id}:`)),
+    const byDue = printed.filter((story) =>
+      due.some((outlet) => story.id.startsWith(`printed:${outlet.id}:`)),
     );
     expect(
-      byLocal.length,
-      `${where}: ${local.length} local outlets, the address of ${day}, and by ${core.date} they printed it ${byLocal.length} times (all outlets: ${printed.length})`,
+      byDue.length,
+      `${where}: ${due.length} local outlets issue on ${next}, the day after the address of ${day}, and by ${core.date} they printed it ${byDue.length} times (all outlets: ${printed.length})`,
     ).toBeGreaterThan(0);
     expect(
-      byLocal.every((story) => story.date <= addDays(makeIsoDate(day), 1)),
-      `${where}: a local story dated after the day after the address: ${byLocal.map((story) => story.date).join(", ")}`,
+      byDue.every((story) => story.date <= next),
+      `${where}: a story dated after the day after the address: ${byDue.map((story) => story.date).join(", ")}`,
     ).toBe(true);
     checked += 1;
     process.stdout.write(
-      `ADDRESS NEXT DAY ${where}: given ${day}, ${byLocal.length} local stories by ${core.date}\n`,
+      `ADDRESS NEXT DAY ${where}: given ${day}, ${byDue.length} stories from ${due.length} local outlets with an issue on ${next}\n`,
     );
   }
   process.stdout.write(
