@@ -29,6 +29,9 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - **E2. Why road lives miss the ballot.** Story Night's road reads (#10703, 17:50 and 18:56 UTC): 4 of 14 lives were off the ballot by November, and only 7 of 61 lives won. Story Speeches' three roads ended at the filing counter or before election day. For each off-ballot life (ask Story Night and the Story lead for the seeds), post the step that dropped the player: signatures short, a missed deadline, a refused filing, or the road's own choice. Fix it if the engine is wrong, for example a rule a real clerk wouldn't apply.
   - **Done when:** the cause is posted for each life, and any engine fault is up with a test that fails on main.
 
+- **E3. The Race screen's candidate pager scrolls with free space** (your #11330 comment, 21:13 UTC): `ui-look` flagged `Race screen [sheet] · div.candidate-pager.pager scrolls` at Lake Pocotopaug, CT (b09e4719). You said you'd take it as its own item, so it's here. Use the same fit as Screens' S1: whole rows, and the panel shrinks to the rows it shows.
+  - **Done when:** the seed passes `ui-look`, plus 10 drawn worlds in a row; the PR is up.
+
 ## Reader
 
 - `done #11324` **R1. The President's addresses on the calendar.** The owner, Dec 2: "I thought it was a presidential address, not a State of the Union... What is the timeline here?" In the Story lead's export (`docs/story/playable/scenes.json` on `story-lead/playable-export`):
