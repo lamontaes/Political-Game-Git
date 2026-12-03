@@ -1374,7 +1374,8 @@ export function runDesk(
       .filter(
         (item) =>
           (item.kind === "election-result" ||
-            !!item.facts?.[ADDRESS_SPEAKER_FACT]) &&
+            (!!item.facts?.[ADDRESS_SPEAKER_FACT] &&
+              item.level !== "nation")) &&
           involved(item) > 0,
       )
       .map((item) => item.id),
