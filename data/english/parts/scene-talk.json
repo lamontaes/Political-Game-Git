@@ -102098,10 +102098,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-bargain.homecoming-together-works-as-long-as-you-start-and-i-stay-in-the-room",
+      "key": "scene-talk.reply-bargain.homecoming-i-ll-tell-child-with-you-as-long-as-you-start-and-i-stay-in-the-room",
       "move": "reply-bargain",
       "kind": "spoken",
-      "text": "Together works, as long as you start and I stay in the room.",
+      "text": "I'll tell {child} with you, as long as you start and I stay in the room.",
       "uses": [
         {
           "subject": "scene",
@@ -102510,10 +102510,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.homecoming-together-it-is-i-ll-start-and-you-ll-be-in-the-room-the-whole-time",
+      "key": "scene-talk.follow-accept.homecoming-agreed-i-ll-start-telling-child-and-you-ll-be-in-the-room-the-whole-time",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Together it is. I'll start, and you'll be in the room the whole time.",
+      "text": "Agreed. I'll start telling {child}, and you'll be in the room the whole time.",
       "uses": [
         {
           "subject": "scene",
@@ -102522,7 +102522,7 @@
           "role": "asker",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.reply-bargain.homecoming-together-works-as-long-as-you-start-and-i-stay-in-the-room",
+          "after": "scene-talk.reply-bargain.homecoming-i-ll-tell-child-with-you-as-long-as-you-start-and-i-stay-in-the-room",
           "beat": "condition",
           "requiresFacts": ["child"]
         }
@@ -104375,7 +104375,7 @@
           "key": "arrival",
           "after": "agree",
           "beat": "story",
-          "requiresFacts": ["you-back"]
+          "requiresFacts": ["asker-back"]
         }
       ],
       "bearing": "calm",
@@ -104405,7 +104405,8 @@
           "purpose": "homecoming",
           "key": "arrival",
           "after": "agree",
-          "beat": "story"
+          "beat": "story",
+          "requiresFacts": ["asker-back"]
         }
       ],
       "bearing": "tender",
