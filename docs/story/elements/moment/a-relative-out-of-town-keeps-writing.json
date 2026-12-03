@@ -13,7 +13,7 @@
   ],
   "weights": [],
   "usedBy": [],
-  "issues": [],
+  "issues": ["none"],
   "inGame": "the kin-contact engine writes family.contact; the Journal tells the first letter from each relative, as kept up when more letters follow.",
   "turns": [
     {
