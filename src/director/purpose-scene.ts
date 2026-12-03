@@ -698,8 +698,8 @@ function composeBinding(
     },
     first: { text: asked.givenName, sourceRecordIds: [askedId] },
     // Which record called the scene (`cause-<kind>`): one kind of scene can
-    // have several causes (an accusation: a justice record, or a paper's story
-    // of a bribe), and a line says the one that fired (Story Filing, Dec 2).
+    // have several causes (the mentor's advice: a work mentorship, or the
+    // party's ask), and a line says the one that fired (Story Filing, Dec 2).
     ...(record?.kind
       ? {
           [`cause-${record.kind}`]: {
