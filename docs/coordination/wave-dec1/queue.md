@@ -39,10 +39,10 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - **Done when:** a table of every President's address by date and occasion, at road-1, road-2, road-3 and both saves, matches that rule; a test fails on main and passes on your branch.
 - **R1b. One address, one record** (your 19:51 UTC CTO?). Each address after the oath is two records on the same day, the director's `president.address` and the federal engine's `joint-address`, and the press prints both. Keep the federal engine's record as the source, have the director read it, and print one story.
   - **Done when:** at the five seeds, each address has one record and one printed story; a test fails on main.
-- `up #11339` **R2. The morning-after paper carries the result** (his stop S52; the CTO's answer to your 15:40 CTO?: it's a gap, not by design).
+- `done #11339` **R2. The morning-after paper carries the result** (his stop S52; the CTO's answer to your 15:40 CTO?: it's a gap, not by design).
   - The result runs in the paper's first issue after the count, on the paper's own schedule. For a daily, that's the morning after.
   - **Done when:** in Renee's save, advanced past the count, News shows the result in the paper's first issue after it. If her paper is a daily, that's Nov. 5.
-- **R3. Governors' and mayors' addresses get news stories.** Story Speeches (#10703, 17:16 UTC): the press desk has no story kind for either, so their stories don't exist. Add them the way #11314 tells the President's address, through the outline planner, with the bank's own composition as the fallback.
+- `up #11340 (conflicts with main after #11339)` **R3. Governors' and mayors' addresses get news stories.** Story Speeches (#10703, 17:16 UTC): the press desk has no story kind for either, so their stories don't exist. Add them the way #11314 tells the President's address, through the outline planner, with the bank's own composition as the fallback.
   - **Done when:** a played life's News carries a story the day after the governor's and the mayor's address, naming what was said; a test fails on main.
 - **R4. The dev force route plays the kinds a road never meets** (the Story lead, #10703, 22:20 UTC: SL5's forced kinds can't build). The force route causes the record and stages the scene. Then `DevMode.advance` releases the player (`BenchPlayer.release()`), the staged scene leaves a stop on the player's clock (`player-stops-v1`), and `BenchPlayer.advance` starts from the next morning. So `wait` kinds never cause their record, and `event` kinds bind but never play. Make a forced kind play the way a met one does, through the same advance.
   - **Done when:** the road's `--force` pass plays the concession call, family filing, the mentor's advice and the party welcome in a drawn life, each printed as a scene; a test fails on main. The Story lead then cuts an export with them.
@@ -62,11 +62,15 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 
 ## Screens
 
-- **S1. Main's look check, red in about one drawn world in three.** Loop `ui-look` in drawn worlds until `politics > Government · div.members-pager.pager scrolls` and `politics > Bills · div.mx3col scrolls` reproduce, then fix both. Both are yours, from the pager and tab work.
+- `done #11343 #11342` **S1. Main's look check, red in about one drawn world in three.** Loop `ui-look` in drawn worlds until `politics > Government · div.members-pager.pager scrolls` and `politics > Bills · div.mx3col scrolls` reproduce, then fix both. Both are yours, from the pager and tab work.
   - **Done when:** 20 drawn worlds in a row pass `ui-look`, listed with their seeds.
-- **S2. The Journal pop-up on the home screen** (stop 6, from Reader): it still shows January's text on Nov. 5 and Nov. 12. Replay: the Marietta life, advanced to Nov. 5 and then Nov. 12.
+- `can't build (20:27 UTC: the Marietta save no longer replays past Jan 22)` **S2. The Journal pop-up on the home screen** (stop 6, from Reader): it still shows January's text on Nov. 5 and Nov. 12. Replay: the Marietta life, advanced to Nov. 5 and then Nov. 12.
   - **Done when:** the pop-up shows the newest Journal page on both days.
 - `done` CTO's to fold: #11294 and #11290, merged 1:45 p.m. ET.
+- **S3. The Journal pop-up, in a fresh life.** S2 couldn't replay the old save. Play a fresh drawn life to Nov. 5 and Nov. 12 instead, and check that the home screen's Journal pop-up shows the newest page, not January's.
+  - **Done when:** the pop-up shows the newest page on both days in a fresh life, or the fix is up with a test that fails on main.
+- **S4. Panels fit their rows** (your 01:03 UTC look call). Keep whole rows, and have the panel shrink to the rows it shows, so no blank sits under a list (his rule: no dead space, the panel fits its content). Apply it to Parties and every Politics panel whose list scrolls.
+  - **Done when:** `ui-look` passes in 20 drawn worlds, with no panel showing blank under its last row.
 
 ## Speed
 
@@ -132,8 +136,17 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - Where the fault is the engine's, fix that too. Then cut a new export head on the same three worlds.
   - **Done when:** his failed lines are gone from the banks, the head plays their replacements, and its post gives the count of lines that differ against f5cf77f6.
 
-- **SL9. Main's five reds in the words tests** (your 23:37 UTC post): `line-rules` ("the grade notes no rule cites"), `opening-speech-ties` and `mined/conversation-bank` are yours. Fix them at the cause, with the remove-or-change rule. `bill-sections` (two tests) goes to Congress as C4.
+- `done #11341 (6 line-rules rows left, see SL10)` **SL9. Main's five reds in the words tests** (your 23:37 UTC post): `line-rules` ("the grade notes no rule cites"), `opening-speech-ties` and `mined/conversation-bank` are yours. Fix them at the cause, with the remove-or-change rule. `bill-sections` (two tests) goes to Congress as C4.
   - **Done when:** the three pass on main, and the PR is up.
+
+- `done #11344` **SL10. The last six `line-rules` rows** (your 00:28 UTC CTO?). Tighten the matcher: a stock phrase ("I don't like that", "I have to say") never counts as a citation. File those six notes in `data/english/notes-not-rules.json` as notes. They're his single-line dislikes, which today's ruling files as notes unless they repeat. No new rule is written to cite them.
+  - **Done when:** `line-rules` passes on main, with the PR up.
+
+- **SL11. Occasion and time in the address planner** (the engine half of SS6, the owner's A2v3 and A2v1 notes):
+  - **The greeting:** a first address to Congress plays only a Congress greeting. "Fellow citizens. America spent the year answering fires" opened Tumalo's on March 4, 2025.
+  - **The time:** "this year" or "the year" in an address needs the term to have run that long. "This year the worst disaster to hit the country was the fires" plays six weeks after the oath.
+  - Gate both on the record's occasion and date, which Reader's R1 put on the record. Story Speeches changes or deletes the lines themselves (SS6).
+  - **Done when:** at the four export worlds, no first address to Congress opens with an inaugural greeting, and no address before its first anniversary says "this year" about the term; a test fails on main.
 
 ### Story Home
 

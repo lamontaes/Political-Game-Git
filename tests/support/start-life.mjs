@@ -269,6 +269,16 @@ export async function fileWhenFilingOpens(page, { maxWeeks = 104 } = {}) {
       // as a voter who does not stay would, and the week goes on.
       if (!res.ok && /polling place first/.test(JSON.stringify(body))) {
         await fetch("/api/polling-place/leave", { method: "POST" });
+        // Leaving can land the morning on a stop (a scene): the player takes it, as the page does
+        // (`resyncOpenStop`), or the next week is refused with "Answer the open choice or stop first".
+        let held = (await (await fetch("/api/title")).json()).life?.packet;
+        for (let stops = 0; held?.kind === "stop" && stops < 50; stops += 1) {
+          const next = await fetch(
+            `/api/resume?${new URLSearchParams({ pauseId: held.pauseId ?? "" })}`,
+            { method: "POST" },
+          );
+          held = (await next.json()).packet;
+        }
         return;
       }
       if (!res.ok)
