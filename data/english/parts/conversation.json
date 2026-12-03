@@ -37133,6 +37133,750 @@
       "author": "the talk at home writer",
       "date": "2026-11-24",
       "bearing": "calm"
+    },
+    {
+      "key": "conversation.interview-question-answer-plain.push-i-back-and-i-ll-say-it-again",
+      "move": "interview-question-answer-plain",
+      "kind": "spoken",
+      "text": "I'm for {about}, because the people it helps can't wait.",
+      "uses": [
+        {
+          "move": "interview-question-answer-plain",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "plain",
+          "stages": ["push"],
+          "requiresFacts": ["stance-for"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-plain.push-yes-i-stand-with-and-that-won-t-move",
+      "move": "interview-question-answer-plain",
+      "kind": "spoken",
+      "text": "I back {about}. The need is real, so I'd act.",
+      "uses": [
+        {
+          "move": "interview-question-answer-plain",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "plain",
+          "stages": ["push"],
+          "requiresFacts": ["stance-for"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-plain.push-i-stand-with-because-people-here-need-it",
+      "move": "interview-question-answer-plain",
+      "kind": "spoken",
+      "text": "I stand with {about}, because waiting costs people here.",
+      "uses": [
+        {
+          "move": "interview-question-answer-plain",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "plain",
+          "stages": ["push"],
+          "requiresFacts": ["stance-for"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-plain.push-my-answer-on-is-the-same-yes",
+      "move": "interview-question-answer-plain",
+      "kind": "spoken",
+      "text": "Yes on {about}. The people it reaches need it.",
+      "uses": [
+        {
+          "move": "interview-question-answer-plain",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "plain",
+          "stages": ["push"],
+          "requiresFacts": ["stance-for"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-plain.push-i-ve-thought-hard-about-and-i-m-for-it",
+      "move": "interview-question-answer-plain",
+      "kind": "spoken",
+      "text": "I weighed {about}. I side with the people it helps.",
+      "uses": [
+        {
+          "move": "interview-question-answer-plain",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "plain",
+          "stages": ["push"],
+          "requiresFacts": ["stance-for"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-plain.push-press-me-all-you-like-i-m-for",
+      "move": "interview-question-answer-plain",
+      "kind": "spoken",
+      "text": "Yes on {about}. I'd rather answer for doing it.",
+      "uses": [
+        {
+          "move": "interview-question-answer-plain",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "plain",
+          "stages": ["push"],
+          "requiresFacts": ["stance-for"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-plain.push-i-m-against-and-i-won-t-pretend-otherwise",
+      "move": "interview-question-answer-plain",
+      "kind": "spoken",
+      "text": "I'm against {about}. Those least able to pay carry it.",
+      "uses": [
+        {
+          "move": "interview-question-answer-plain",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "plain",
+          "stages": ["push"],
+          "requiresFacts": ["stance-against"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-plain.push-no-i-m-against-and-i-ll-say-why",
+      "move": "interview-question-answer-plain",
+      "kind": "spoken",
+      "text": "I'm against {about}. It won't deliver what it promises.",
+      "uses": [
+        {
+          "move": "interview-question-answer-plain",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "plain",
+          "stages": ["push"],
+          "requiresFacts": ["stance-against"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-plain.push-i-ve-weighed-and-come-down-against-it",
+      "move": "interview-question-answer-plain",
+      "kind": "spoken",
+      "text": "No on {about}. The risk outweighs the gain.",
+      "uses": [
+        {
+          "move": "interview-question-answer-plain",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "plain",
+          "stages": ["push"],
+          "requiresFacts": ["stance-against"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-plain.push-my-answer-on-hasn-t-changed-it-s-no",
+      "move": "interview-question-answer-plain",
+      "kind": "spoken",
+      "text": "My answer on {about} is no. It costs too much.",
+      "uses": [
+        {
+          "move": "interview-question-answer-plain",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "plain",
+          "stages": ["push"],
+          "requiresFacts": ["stance-against"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-plain.push-i-oppose-because-the-cost-is-too-high",
+      "move": "interview-question-answer-plain",
+      "kind": "spoken",
+      "text": "No on {about}. I won't promise what I can't deliver.",
+      "uses": [
+        {
+          "move": "interview-question-answer-plain",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "plain",
+          "stages": ["push"],
+          "requiresFacts": ["stance-against"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-plain.push-ask-me-ten-times-i-m-against",
+      "move": "interview-question-answer-plain",
+      "kind": "spoken",
+      "text": "I oppose {about}. It asks too much of too few.",
+      "uses": [
+        {
+          "move": "interview-question-answer-plain",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "plain",
+          "stages": ["push"],
+          "requiresFacts": ["stance-against"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-further.push-i-voted-for-and-i-d-do-it-again",
+      "move": "interview-question-answer-further",
+      "kind": "spoken",
+      "text": "I voted for {about}, and I'd do it again.",
+      "uses": [
+        {
+          "move": "interview-question-answer-further",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "further",
+          "stages": ["push"],
+          "requiresFacts": ["vote-for", "vote-same"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-further.push-my-vote-on-was-yes-i-stand-by-it",
+      "move": "interview-question-answer-further",
+      "kind": "spoken",
+      "text": "My vote on {about} was yes. I stand by it.",
+      "uses": [
+        {
+          "move": "interview-question-answer-further",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "further",
+          "stages": ["push"],
+          "requiresFacts": ["vote-for", "vote-same"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-further.push-i-stood-by-when-it-counted-that-s-my-record",
+      "move": "interview-question-answer-further",
+      "kind": "spoken",
+      "text": "I stood by {about} when it counted. That's my record.",
+      "uses": [
+        {
+          "move": "interview-question-answer-further",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "further",
+          "stages": ["push"],
+          "requiresFacts": ["vote-for", "vote-same"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-further.push-that-vote-on-was-mine-i-d-cast-it-again",
+      "move": "interview-question-answer-further",
+      "kind": "spoken",
+      "text": "That vote on {about} was mine. I'd cast it again.",
+      "uses": [
+        {
+          "move": "interview-question-answer-further",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "further",
+          "stages": ["push"],
+          "requiresFacts": ["vote-for", "vote-same"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-further.push-i-voted-against-and-i-d-do-it-again",
+      "move": "interview-question-answer-further",
+      "kind": "spoken",
+      "text": "I voted against {about}, and I'd do it again.",
+      "uses": [
+        {
+          "move": "interview-question-answer-further",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "further",
+          "stages": ["push"],
+          "requiresFacts": ["vote-against", "vote-same"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-further.push-my-vote-on-was-no-i-stand-by-it",
+      "move": "interview-question-answer-further",
+      "kind": "spoken",
+      "text": "My vote on {about} was no. I stand by it.",
+      "uses": [
+        {
+          "move": "interview-question-answer-further",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "further",
+          "stages": ["push"],
+          "requiresFacts": ["vote-against", "vote-same"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-further.push-i-said-no-on-when-it-counted-that-s-my-record",
+      "move": "interview-question-answer-further",
+      "kind": "spoken",
+      "text": "I said no on {about} when it counted.",
+      "uses": [
+        {
+          "move": "interview-question-answer-further",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "further",
+          "stages": ["push"],
+          "requiresFacts": ["vote-against", "vote-same"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-further.push-i-voted-for-then-i-see-it-differently-now",
+      "move": "interview-question-answer-further",
+      "kind": "spoken",
+      "text": "I voted for {about} then. I see it differently now.",
+      "uses": [
+        {
+          "move": "interview-question-answer-further",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "further",
+          "stages": ["push"],
+          "requiresFacts": ["vote-for", "vote-changed"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-further.push-that-vote-on-was-a-mistake-i-m-saying-so",
+      "move": "interview-question-answer-further",
+      "kind": "spoken",
+      "text": "That vote on {about} was a mistake. I'm saying so.",
+      "uses": [
+        {
+          "move": "interview-question-answer-further",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "further",
+          "stages": ["push"],
+          "requiresFacts": ["vote-for", "vote-changed"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-further.push-i-voted-against-then-i-ve-changed-my-mind",
+      "move": "interview-question-answer-further",
+      "kind": "spoken",
+      "text": "I voted against {about} then. I've changed my mind.",
+      "uses": [
+        {
+          "move": "interview-question-answer-further",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "further",
+          "stages": ["push"],
+          "requiresFacts": ["vote-against", "vote-changed"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-further.push-that-no-on-was-wrong-i-ll-say-it-plainly",
+      "move": "interview-question-answer-further",
+      "kind": "spoken",
+      "text": "That no on {about} was wrong. I'll say it plainly.",
+      "uses": [
+        {
+          "move": "interview-question-answer-further",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "further",
+          "stages": ["push"],
+          "requiresFacts": ["vote-against", "vote-changed"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-turn.push-says-no-on-i-say-yes",
+      "move": "interview-question-answer-turn",
+      "kind": "spoken",
+      "text": "{rival} says no on {about}. I say yes.",
+      "uses": [
+        {
+          "move": "interview-question-answer-turn",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "turn",
+          "stages": ["push"],
+          "requiresFacts": ["stance-for", "rival-against"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-turn.push-where-backs-away-from-i-ll-stand-firm",
+      "move": "interview-question-answer-turn",
+      "kind": "spoken",
+      "text": "Where {rival} backs away from {about}, I'll stand firm.",
+      "uses": [
+        {
+          "move": "interview-question-answer-turn",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "turn",
+          "stages": ["push"],
+          "requiresFacts": ["stance-for", "rival-against"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-turn.push-backs-i-don-t-and-i-ll-say-so",
+      "move": "interview-question-answer-turn",
+      "kind": "spoken",
+      "text": "{rival} backs {about}. I don't, and I'll say so.",
+      "uses": [
+        {
+          "move": "interview-question-answer-turn",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "turn",
+          "stages": ["push"],
+          "requiresFacts": ["stance-against", "rival-for"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-turn.push-i-part-ways-with-on-plainly",
+      "move": "interview-question-answer-turn",
+      "kind": "spoken",
+      "text": "I part ways with {rival} on {about}, plainly.",
+      "uses": [
+        {
+          "move": "interview-question-answer-turn",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "turn",
+          "stages": ["push"],
+          "requiresFacts": ["stance-against", "rival-for"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-brief.push-same-as-before-yes-on",
+      "move": "interview-question-answer-brief",
+      "kind": "spoken",
+      "text": "My answer is yes on {about}. That's all.",
+      "uses": [
+        {
+          "move": "interview-question-answer-brief",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "brief",
+          "stages": ["push"],
+          "requiresFacts": ["stance-for"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-brief.push-still-yes-nothing-s-changed-on",
+      "move": "interview-question-answer-brief",
+      "kind": "spoken",
+      "text": "Yes on {about}. I'll leave it at that.",
+      "uses": [
+        {
+          "move": "interview-question-answer-brief",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "brief",
+          "stages": ["push"],
+          "requiresFacts": ["stance-for"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-brief.push-same-as-before-no-on",
+      "move": "interview-question-answer-brief",
+      "kind": "spoken",
+      "text": "My answer is no on {about}. That's all.",
+      "uses": [
+        {
+          "move": "interview-question-answer-brief",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "brief",
+          "stages": ["push"],
+          "requiresFacts": ["stance-against"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
+    },
+    {
+      "key": "conversation.interview-question-answer-brief.push-still-no-nothing-s-changed-on",
+      "move": "interview-question-answer-brief",
+      "kind": "spoken",
+      "text": "No on {about}. I'll leave it at that.",
+      "uses": [
+        {
+          "move": "interview-question-answer-brief",
+          "subject": "interview-question",
+          "role": "answer",
+          "choice": "brief",
+          "stages": ["push"],
+          "requiresFacts": ["stance-against"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story Campaign (W3, the interview)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer"
+      },
+      "elements": ["sharp-answer-after-second-press"]
     }
   ]
 }
