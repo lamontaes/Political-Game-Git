@@ -4,6 +4,7 @@ import { expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
+import { addDaysText } from "../../../src/core2/kernel/dates";
 import { gameStartDate } from "../../../src/core2/game-start";
 import {
   advanceCore,
@@ -41,14 +42,22 @@ const SEED = process.env.PARTY_LEANER_SEED ?? randomBytes(10).toString("hex");
 const DRAWS = 3;
 /** The filing windows a place is waited through before it is passed over. */
 const WINDOWS = 3;
+/**
+ * The longest step of the wait, well under the 60 days a declined decision is
+ * kept past its race, so an ask's decision is read before it leaves.
+ */
+const STEP_DAYS = 30;
+const minDate = (a: string, b: string): string => (a < b ? a : b);
 
 it(`a party asks a resident who leans its way, who joins on filing (seed ${SEED})`, () => {
-  // Bookkeeping on: in play a declined decision leaves the table once its
-  // race is past keeping (`dropPastNonRunners`), and the test reads every
-  // ask's decision at the end of its wait, so it would look the same as one
-  // never weighed (Santa Rita, Guam, seed 4ea24146da696cf1f13f: a special
-  // election's ask written after that day's weighing).
-  setBookkeeping(true);
+  // In play a declined decision leaves the table once its race is past
+  // keeping (`dropPastNonRunners`, candidacyDecisionRetentionDays). The wait
+  // steps at most STEP_DAYS at a time and stops on the step an ask is written,
+  // so every ask's decision is read well inside that window, and one never
+  // weighed still shows as missing (Santa Rita, Guam, seed
+  // 4ea24146da696cf1f13f: a special election's ask written after that day's
+  // weighing).
+  setBookkeeping(false);
   const passed: string[] = [];
   for (let draw = 0; draw < DRAWS; draw += 1) {
     const seed = draw === 0 ? SEED : `${SEED}:${draw}`;
@@ -95,7 +104,8 @@ it(`a party asks a resident who leans its way, who joins on filing (seed ${SEED}
       .sort()
       .slice(0, WINDOWS);
     for (const date of opens) {
-      advanceCore(core, date);
+      while (core.date < date && !asks.length)
+        advanceCore(core, minDate(addDaysText(core.date, STEP_DAYS), date));
       if (asks.length) break;
     }
     process.stdout.write(
