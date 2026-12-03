@@ -53,6 +53,12 @@ interface SectionRow {
   readonly required?: boolean;
   /** Facts that must all hold for the section to be said. */
   readonly when?: readonly string[];
+  /**
+   * Facts any one of which leaves the section unsaid, required or not: a
+   * town head's occasion reports on the year, and a term not yet a year old
+   * has none behind it (SL11).
+   */
+  readonly skipWhen?: readonly string[];
   /** The section goes on in the paragraph before it instead of opening one. */
   readonly joins?: boolean;
   /** Where the picture is while the section is said (an address's camera); the caller reads it. */
@@ -817,6 +823,7 @@ function tellOnce(input: TellingInput, full: boolean): Told | null {
     if (section.point && !own) continue;
     const here = own ? { ...withoutPointFacts(facts), ...own } : facts;
     const knownHere: TellingInput = own ? { ...known, facts: here } : known;
+    if ((section.skipWhen ?? []).some((fact) => !!here[fact])) continue;
     if (!holds(here, section.when)) {
       if (section.required) return null;
       continue;

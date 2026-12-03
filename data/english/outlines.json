@@ -959,6 +959,7 @@
         {
           "name": "occasion",
           "required": true,
+          "skipWhen": ["term-under-a-year"],
           "joins": true,
           "camera": "occasion",
           "shapes": ["report-then-charge", "report-alone"]

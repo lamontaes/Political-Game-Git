@@ -13,12 +13,16 @@ import { saidOf } from "../../../src/director/address-render";
 import {
   addressTelling,
   presidentSpeaker,
+  toldSentences,
 } from "../../../src/director/address-telling";
 import {
   localAddressSpeaker,
   localAddressTelling,
 } from "../../../src/director/local-address";
-import { OPENING_ADDRESS_EVENT } from "../../../src/director/opening-story";
+import {
+  JOINT_ADDRESS_EVENT,
+  OPENING_ADDRESS_EVENT,
+} from "../../../src/director/opening-story";
 import { termOf } from "../../../src/director/speech-outline";
 import { partsOf } from "../../../src/english/outline-planner";
 
@@ -58,7 +62,8 @@ function told() {
     presidentSpeaker(president, official),
     `${OPENING_ADDRESS_EVENT}:${core.date}`,
   );
-  const record = core.durableLog.get(`${OPENING_ADDRESS_EVENT}:${core.date}`);
+  // The calendar's addresses are the federal engine's one record (#11345).
+  const record = core.durableLog.get(`${JOINT_ADDRESS_EVENT}:${core.date}`);
   const pieces = saidOf(record?.facts).flatMap((sentence) => sentence.pieces);
   return { facts, pieces, days: daysOf(official.termId) };
 }
@@ -76,6 +81,9 @@ function localsRead(): string[] {
     expect(telling.facts["first-to-congress"], `${where}: ${level}`).toBe(
       undefined,
     );
+    // The planner still tells it: a gate never leaves a required section
+    // unsaid, which would hand the address to the old composer's stand-in.
+    expect(toldSentences(telling), `${where}: ${level} told`).not.toBeNull();
     return `${level} day ${days ?? "unknown"} of the term`;
   });
 }
@@ -92,6 +100,11 @@ describe("a new term's first address to Congress", () => {
     // Pieces outside the planner's bank are the old composer's stand-in
     // (SG-WORDS-addresses-await-outline), which these gates do not reach:
     // named, not checked.
+    // The calendar sets the address today, so it is on the record.
+    expect(
+      early.pieces.length,
+      `${where}: the address's record`,
+    ).toBeGreaterThan(0);
     const planned = early.pieces.filter((key) => piece.has(key));
     const passedOver = early.pieces.filter((key) => !piece.has(key));
     if (underAYear && planned.length) {
