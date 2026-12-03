@@ -158,7 +158,41 @@ const OUTLINES = outlineData as unknown as {
     readonly pieceBase: { readonly value: number };
     readonly specificFloor: { readonly value: number };
   };
+  readonly gates?: { readonly rows: readonly GateRow[] };
 };
+
+/** A fact of a text's record that rules pieces out by their words (outlines.json `gates`). */
+interface GateRow {
+  readonly fact: string;
+  readonly subjects: readonly string[];
+  readonly move?: string;
+  readonly keepsWhen?: string;
+  readonly refusesWhen?: string;
+  readonly unless?: readonly string[];
+}
+
+const GATES = (OUTLINES.gates?.rows ?? []).map((row) => ({
+  ...row,
+  keeps: row.keepsWhen ? new RegExp(row.keepsWhen) : undefined,
+  refuses: row.refusesWhen ? new RegExp(row.refusesWhen, "i") : undefined,
+  ahead: row.unless?.length ? new RegExp(row.unless.join("|"), "i") : undefined,
+}));
+
+/** The gates' facts that rule a piece out where it is said in a kind of text. */
+function gatedBy(
+  kind: string,
+  part: { readonly move: string; readonly text: string },
+): readonly string[] {
+  return GATES.filter(
+    (gate) =>
+      gate.subjects.includes(kind) &&
+      (!gate.move || gate.move === part.move) &&
+      ((gate.keeps && !gate.keeps.test(part.text)) ||
+        (gate.refuses &&
+          gate.refuses.test(part.text) &&
+          !gate.ahead?.test(part.text))),
+  ).map((gate) => gate.fact);
+}
 
 /** Where a piece is said: the outline kind (`subject`) and the facts it needs there. */
 interface TellingUse {
@@ -288,11 +322,30 @@ export function outlineRow(kind: string): OutlineRow {
 export function partsOf(
   kind: string,
 ): readonly (TellingPart & { readonly use: TellingUse })[] {
-  return PARTS.flatMap((part) => {
+  const known = PARTS_OF.get(kind);
+  if (known) return known;
+  const parts = PARTS.flatMap((part) => {
     const use = part.uses.find((row) => row.subject === kind);
-    return use ? [{ ...part, use }] : [];
+    if (!use) return [];
+    const gated = gatedBy(kind, part);
+    return [
+      {
+        ...part,
+        use: gated.length
+          ? { ...use, excludesFacts: [...(use.excludesFacts ?? []), ...gated] }
+          : use,
+      },
+    ];
   });
+  PARTS_OF.set(kind, parts);
+  return parts;
 }
+
+/** Each kind's pieces as `partsOf` reads them, read once. */
+const PARTS_OF = new Map<
+  string,
+  readonly (TellingPart & { readonly use: TellingUse })[]
+>();
 
 /** The slots a piece's text says. */
 const slotsOf = (text: string) =>
