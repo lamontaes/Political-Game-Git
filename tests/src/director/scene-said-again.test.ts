@@ -413,14 +413,14 @@ describe("an office said once in a scene", () => {
     expect(all).toContain("Call me before then if you change your mind.");
   });
 
-  it("says a party once, then 'the party' wherever the line names it", () => {
+  it("says a party once in the talk, then 'the party' wherever the line names it, though the narrator named it first", () => {
     const parts: BankPart[] = [
       part(
         "narrate-6",
         "narrate",
         "narrate",
         "narrator" as never,
-        "{name} stops by after supper.",
+        "{name} from the {party} Party stops by after supper.",
       ),
       part(
         "state-6",

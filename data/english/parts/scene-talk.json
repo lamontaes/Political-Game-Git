@@ -106414,7 +106414,7 @@
       "key": "scene-talk.close-warn.don-t-wait-too-long-the-meeting-is-on-day",
       "move": "close-warn",
       "kind": "spoken",
-      "text": "Don't wait too long to decide. There isn't much time before {day}.",
+      "text": "Don't wait too long to decide. Let me know before {day}.",
       "uses": [
         {
           "subject": "scene",
