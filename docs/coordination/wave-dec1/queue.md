@@ -142,11 +142,14 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - `done #11344` **SL10. The last six `line-rules` rows** (your 00:28 UTC CTO?). Tighten the matcher: a stock phrase ("I don't like that", "I have to say") never counts as a citation. File those six notes in `data/english/notes-not-rules.json` as notes. They're his single-line dislikes, which today's ruling files as notes unless they repeat. No new rule is written to cite them.
   - **Done when:** `line-rules` passes on main, with the PR up.
 
-- **SL11. Occasion and time in the address planner** (the engine half of SS6, the owner's A2v3 and A2v1 notes):
+- `done #11346` **SL11. Occasion and time in the address planner** (the engine half of SS6, the owner's A2v3 and A2v1 notes):
   - **The greeting:** a first address to Congress plays only a Congress greeting. "Fellow citizens. America spent the year answering fires" opened Tumalo's on March 4, 2025.
   - **The time:** "this year" or "the year" in an address needs the term to have run that long. "This year the worst disaster to hit the country was the fires" plays six weeks after the oath.
   - Gate both on the record's occasion and date, which Reader's R1 put on the record. Story Speeches changes or deletes the lines themselves (SS6).
   - **Done when:** at the four export worlds, no first address to Congress opens with an inaugural greeting, and no address before its first anniversary says "this year" about the term; a test fails on main.
+
+- **SL12. A new export head from today's main** (SL3, SL7, SL8, SL11 and #11337 are merged), plus the open Story PRs, on the same four worlds. Before you cut it, delete the last "I'll tell you plainly." (Cherokee Ridge, first address to Congress), his Nov. 16 complaint, the way SL8 deleted the rest.
+  - **Done when:** the head is posted with its counts, and "I'll tell you plainly", "Fellow citizens. America spent the year" and "This year the worst disaster" each play 0 times.
 
 ### Story Home
 
