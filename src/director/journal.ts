@@ -2439,7 +2439,12 @@ export function composeJournal(
   const kept = chapters.filter((row) => row.lines.length > zero);
   // Every moment the entries tell, the ledger's and the history's, so a
   // line whose record the one before caused is joined by that cause.
-  linkLines(core, momentsById, kept);
+  linkLines(
+    core,
+    momentsById,
+    kept,
+    director.ledger.opening?.date ?? core.startedAt,
+  );
   // A line its records say came of the one before opens on that ("Because
   // of that, ..."); one after a month or more, on the time that passed
   // ("Three months later, ..."). Feeling and a short wait need no words.
@@ -2510,18 +2515,17 @@ function linkLines(
     }
   >,
   chapters: JournalChapter[],
+  playBegins: string,
 ): void {
   let before: JournalLine | undefined;
   for (const line of chapters.flatMap((chapter) => chapter.lines)) {
     // The first line of the life as it is played follows nothing: the line
-    // before it is the history before the start, a gap the player did not
+    // before it is the history before the first day of play (the years before
+    // the start, and the days the warm-up ran), a gap the player did not
     // live, and "that" would have nothing the player saw to point at
     // (Portis, Kansas, seed f924381a: "Seventeen years after that, I got a
     // letter from my brother.").
-    if (
-      before &&
-      !(before.date < core.startedAt && line.date >= core.startedAt)
-    ) {
+    if (before && !(before.date < playBegins && line.date >= playBegins)) {
       const earlier = before;
       const days = daysBetween(
         makeIsoDate(earlier.date),

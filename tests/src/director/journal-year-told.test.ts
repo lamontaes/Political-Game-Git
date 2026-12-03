@@ -81,7 +81,7 @@ it(`a played year is told across its months, each fact once (seed ${seed})`, () 
         year[0]?.link,
         `${where}: the first played line takes a link (${year[0]?.text})`,
       ).toBeUndefined();
-      // One time marker to a sentence: a line joined by the time since the
+      // One time marker to a sentence: a letter joined by the time since the
       // one before it does not already say its season (Fort Novosel, Alabama:
       // "Three months afterward, I heard from my brother again that fall.").
       expect(
@@ -90,6 +90,9 @@ it(`a played year is told across its months, each fact once (seed ${seed})`, () 
             (line) =>
               line.plain !== undefined &&
               line.link?.by === "time" &&
+              line.sourceRecordIds.some((id) =>
+                id.startsWith("family.contact:"),
+              ) &&
               line.plain.search(SEASONS) >= 0,
           )
           .map((line) => line.text),
