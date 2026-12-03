@@ -183867,6 +183867,1258 @@
       "elements": [
         "petition-struck-names-decide-it"
       ]
+    },
+    {
+      "key": "scene-talk.state-request.readers-of-keep-asking-about-the-race-for-will-you-sit-down-with-us",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Readers of {outlet} keep asking about the race for {office}. Will you sit down with us?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": [
+            "outlet",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.state-request.is-putting-the-same-questions-to-every-candidate-for-will-you-take-yours",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "{outlet} is putting the same questions to every candidate for {office}. Will you take yours?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": [
+            "outlet",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.state-request.we-d-like-an-hour-with-you-for-on-the-record-about-the-race-for",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "We'd like an hour with you for {outlet}, on the record, about the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": [
+            "outlet",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "firm"
+    },
+    {
+      "key": "scene-talk.state-request.i-m-calling-from-the-race-for-is-short-on-voices-and-yours-is-missing",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "I'm calling from {outlet}. The race for {office} is short on voices, and yours is missing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": [
+            "outlet",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.state-request.we-have-your-filed-platform-in-front-of-us-at-and-we-d-like-to-hear-you-say-it-w",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "We have your filed platform in front of us at {outlet}, and we'd like to hear you say it. Will you sit for an interview?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": [
+            "outlet",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.state-request.several-people-asked-us-where-you-stand-in-the-race-for-would-you-tell-in-your-o",
+      "move": "state-request",
+      "kind": "spoken",
+      "text": "Several people asked us where you stand in the race for {office}. Would you tell {outlet}, in your own words?",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "state",
+          "move": "request",
+          "role": "asker",
+          "requiresFacts": [
+            "outlet",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "request",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-answer.where-you-stand-on-what-the-race-for-will-decide-and-how-you-d-vote-on-it-each-a",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Where you stand on what the race for {office} will decide, and how you'd vote on it. Each answer runs in {outlet} in full.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "requiresFacts": [
+            "outlet",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-answer.your-filed-platform-point-by-point-if-a-point-is-thin-for-we-ll-ask-you-to-say-m",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Your filed platform, point by point. If a point is thin for {office}, we'll ask you to say more.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "requiresFacts": [
+            "outlet",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-answer.the-same-few-questions-we-put-to-the-other-candidates-for-then-one-that-s-only-y",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The same few questions we put to the other candidates for {office}, then one that's only yours.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "requiresFacts": [
+            "outlet",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-answer.the-questions-voters-write-to-about-what-changes-who-pays-and-what-you-d-do-firs",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The questions voters write to {outlet} about: what changes, who pays, and what you'd do first as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "requiresFacts": [
+            "outlet",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-answer.policy-mostly-and-one-question-on-where-you-differ-from-the-others-in-the-race-f",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Policy, mostly, and one question on where you differ from the others in the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "requiresFacts": [
+            "outlet",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-answer.what-you-d-do-if-you-won-and-why-voters-should-believe-it",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "What you'd do if you won {office}, and why voters should believe it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "requiresFacts": [
+            "outlet",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-fair-i-d-rather-s-readers-see-exactly-where-i-stand-than-guess",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's fair. I'd rather {outlet}'s readers see exactly where I stand than guess.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.follow-answer.where-you-stand-on-what-the-race-for-will-decide-and-how-you-d-vote-on-it-each-a",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-m-not-ready-to-put-every-one-of-those-in-print-for-yet-ask-me-again-closer-to",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'm not ready to put every one of those in print for {outlet} yet. Ask me again closer to the vote.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.follow-answer.where-you-stand-on-what-the-race-for-will-decide-and-how-you-d-vote-on-it-each-a",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.point-by-point-works-for-me-my-platform-is-on-file-and-i-ll-stand-behind-each-li",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Point by point works for me. My platform is on file, and I'll stand behind each line of it for {outlet}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.follow-answer.your-filed-platform-point-by-point-if-a-point-is-thin-for-we-ll-ask-you-to-say-m",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-decline.my-platform-speaks-for-itself-on-i-d-rather-not-go-through-it-line-by-line-for",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "My platform speaks for itself on {office}. I'd rather not go through it line by line for {outlet}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.follow-answer.your-filed-platform-point-by-point-if-a-point-is-thin-for-we-ll-ask-you-to-say-m",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.the-same-questions-for-everyone-is-fair-i-ll-sit-with-and-i-m-curious-what-the-o",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "The same questions for everyone is fair. I'll sit with {outlet}, and I'm curious what the one for me is.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.follow-answer.the-same-few-questions-we-put-to-the-other-candidates-for-then-one-that-s-only-y",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-decline.if-everyone-gets-the-same-questions-the-answers-will-be-in-without-me-i-ll-pass",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "If everyone gets the same questions, the answers will be in {outlet} without me. I'll pass this time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.follow-answer.the-same-few-questions-we-put-to-the-other-candidates-for-then-one-that-s-only-y",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.those-are-the-right-questions-i-ll-sit-down-and-give-straight-answers-on-each",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Those are the right questions. I'll sit down and give {outlet} straight answers on each.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.follow-answer.the-questions-voters-write-to-about-what-changes-who-pays-and-what-you-d-do-firs",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-decline.who-pays-is-a-question-i-can-t-answer-well-yet-let-me-finish-my-numbers-before-i",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Who pays is a question I can't answer well yet. Let me finish my numbers before I sit with {outlet}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.follow-answer.the-questions-voters-write-to-about-what-changes-who-pays-and-what-you-d-do-firs",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.i-m-glad-to-say-where-i-differ-that-s-what-s-readers-need-for-the-race-for",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "I'm glad to say where I differ. That's what {outlet}'s readers need for the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.follow-answer.policy-mostly-and-one-question-on-where-you-differ-from-the-others-in-the-race-f",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-decline.saying-where-i-differ-from-the-others-is-how-a-race-turns-personal-i-ll-skip-s-i",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Saying where I differ from the others is how a race turns personal. I'll skip {outlet}'s interview this time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.follow-answer.policy-mostly-and-one-question-on-where-you-differ-from-the-others-in-the-race-f",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.that-s-the-honest-question-i-ll-tell-what-i-d-do-first-and-why-you-can-hold-me-t",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That's the honest question. I'll tell {outlet} what I'd do first, and why you can hold me to it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.follow-answer.what-you-d-do-if-you-won-and-why-voters-should-believe-it",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-show-voters-what-i-d-do-on-than-tell-about-it-first",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather show voters what I'd do on {office} than tell {outlet} about it first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.follow-answer.what-you-d-do-if-you-won-and-why-voters-should-believe-it",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.follow-thank.thank-you-we-ll-sit-down-as-soon-as-you-re-ready-and-will-print-your-answers-as",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Thank you. We'll sit down as soon as you're ready, and {outlet} will print your answers as you give them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.good-the-questions-will-follow-your-platform-for-and-the-answers-will-run-in-as",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Okay. The questions will follow your platform for {office}, and the answers will run in {outlet} as given.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-thank.that-helps-s-readers-we-ll-sit-when-you-re-ready-and-the-race-for-will-have-your",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "That helps {outlet}'s readers. We'll sit when you're ready, and the race for {office} will have your voice in it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "after": "agree",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "warm"
+    },
+    {
+      "key": "scene-talk.follow-press.will-print-the-race-for-either-way-a-missing-answer-leaves-the-other-candidates",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "{outlet} will print the race for {office} either way. A missing answer leaves the other candidates to speak for you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "decline",
+          "requiresFacts": [
+            "outlet",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-press.i-understand-readers-of-will-still-look-for-you-in-the-story-and-an-empty-space",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I understand. Readers of {outlet} will still look for you in the story, and an empty space can read as a no.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "decline",
+          "requiresFacts": [
+            "outlet",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-press.other-candidates-answers-will-run-in-on-the-race-for-yours-would-sit-next-to-the",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Other candidates' answers will run in {outlet} on the race for {office}. Yours would sit next to them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "after": "decline",
+          "requiresFacts": [
+            "outlet",
+            "office"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.reply-agree.you-re-right-that-a-blank-looks-worse-i-ll-sit-with-and-i-ll-say-what-i-can",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "You're right that a blank looks worse. I'll sit with {outlet}, and I'll say what I can.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.follow-press.will-print-the-race-for-either-way-a-missing-answer-leaves-the-other-candidates",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-decline.let-print-what-it-wants-i-ll-answer-voters-directly-in-the-race-for",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "Let {outlet} print what it wants. I'll answer voters directly in the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.follow-press.will-print-the-race-for-either-way-a-missing-answer-leaves-the-other-candidates",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.an-empty-space-reads-as-a-no-and-i-don-t-want-that-fine-i-ll-sit-down-with",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "An empty space reads as a no, and I don't want that. Fine, I'll sit down with {outlet}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.follow-press.i-understand-readers-of-will-still-look-for-you-in-the-story-and-an-empty-space",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-decline.i-d-rather-be-read-as-a-no-than-as-half-an-answer-not-this-time",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "I'd rather be read as a no than as half an answer. Not this time, {outlet}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.follow-press.i-understand-readers-of-will-still-look-for-you-in-the-story-and-an-empty-space",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.reply-agree.next-to-the-others-is-where-i-want-to-be-i-ll-sit-with",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Next to the others is where I want to be. I'll sit with {outlet}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "after": "scene-talk.follow-press.other-candidates-answers-will-run-in-on-the-race-for-yours-would-sit-next-to-the",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "agree",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "steady"
+    },
+    {
+      "key": "scene-talk.reply-decline.my-platform-will-sit-next-to-theirs-and-my-own-words-are-on-file-that-s-enough-f",
+      "move": "reply-decline",
+      "kind": "spoken",
+      "text": "My platform will sit next to theirs, and my own words are on file. That's enough for {outlet} this time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "reply",
+          "move": "decline",
+          "role": "asked",
+          "after": "scene-talk.follow-press.other-candidates-answers-will-run-in-on-the-race-for-yours-would-sit-next-to-the",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "decline",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "guarded"
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-your-decision-will-keep-the-invitation-open-until-the-race-for-is-decided",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's your decision. {outlet} will keep the invitation open until the race for {office} is decided.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "decline",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-accept.understood-if-you-change-your-mind-before-will-find-the-time",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's your call. If you change your mind before {vote-day}, {outlet} will find the time.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "decline",
+          "requiresFacts": [
+            "outlet",
+            "vote-day"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "calm"
+    },
+    {
+      "key": "scene-talk.follow-accept.fine-will-say-that-you-were-asked-and-the-door-stays-open",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Fine. {outlet} will say that you were asked, and you can change your mind.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "invite-interview",
+          "key": "favor-asked",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "decline",
+          "requiresFacts": [
+            "outlet"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Campaign (W3, the invitation)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "favor-asked"
+      },
+      "elements": [
+        "every-candidate-is-asked-the-same-questions",
+        "reporter-seeks-an-unscheduled-interview"
+      ],
+      "bearing": "calm"
     }
   ]
 }
