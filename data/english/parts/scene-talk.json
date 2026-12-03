@@ -85840,32 +85840,6 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-turns-the-television-down-and-the-room-goes-quiet-around-you",
-      "move": "narrate-narrate",
-      "kind": "spoken",
-      "text": "{name} turns the television down, and the room goes quiet around you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "concession-call",
-          "key": "loss",
-          "step": "narrate",
-          "move": "narrate",
-          "role": "narrator",
-          "requiresFacts": ["name"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "narrate",
-        "key": "loss"
-      },
-      "elements": ["close-count-ends-in-a-concession"]
-    },
-    {
       "key": "scene-talk.open-greet.we-need-to-talk-about-the-call-to-opponent",
       "move": "open-greet",
       "kind": "spoken",
