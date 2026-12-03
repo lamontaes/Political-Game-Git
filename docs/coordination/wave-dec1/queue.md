@@ -17,10 +17,19 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 - The CTO marks items `up #N` and `done` at check-ins. "CTO's to fold" lines are the CTO's, never yours to wait on.
 - Merging is the CTO's job, never part of a Done when. When the CTO asks on #10703, fix your own open PRs: merge main in, or fix a red check that's yours.
 
-GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't push only to kick CI.
+**Story is out of usage** (owner, Dec. 3, about 2:55 p.m.: "story is essentially out of usage. i still have my usage on ultra"). Until it's back, four Ultra sessions finish Story's engine pieces, each first in its own section: E4, R7, S6 and C6.
+
+- Each is on its own `<role>/<item>` branch cut from the Story head it names. Never push to a Story branch.
+- Each new PR says in its body which Story PR it supersedes.
+- When Story returns, it reads these PRs before touching the same files.
 
 ## Elections
 
+- **E4, first: the meeting invitation's reply pairs** (Story's #11334, head `adf717df` on `story-lead/party-meeting-invite-scene`). Its `guards` is red on 13 reply pairs with no verdict (rule `reply-second-move-follows-the-first`). Cut `elections/e4` from that head.
+  - **Fold Story Home's 11 verdicts** (#10703, 15:52 UTC, the JSON in its post). Drop `23256vbinmt`, which the lead voided at 15:49 UTC.
+  - **Play the two new pairs, then judge them as played:** `0fqm9jbflwl` and `1qk3t782xky` (the lead's 15:49 UTC sheet). Run `composed.ts --road --seed road-1 --yes-to invite-meeting`, plus a drawn seed, and choose the decline and accept replies after "Would you think about it?". Use his plain-sense test first ("would a plain person know exactly what this means and say it out loud?"). Post each verdict with the line as it printed.
+  - A pair that fails is changed in place, never left behind a verdict.
+  - **Done when:** `guards` is green on your PR, which supersedes #11334, and you post "Elections: E4 up as #N" with the two played pairs quoted.
 - `done #11330` **E1. A win's news names the count and the other side.** Story Night's road read (#10703, 17:50 UTC): a win's story plays only the bare fallback, "Ella Sharpe takes Council member." The winner record the press desk reads has no `contested`, `atLarge`, `seat` or `winners` fact, so none of the 32 election-result pieces in the news bank can play. A one-vote win (121 to 120 in Demopolis, AL, five of six seats) reads like a landslide, and the returns line names only the top finisher before "You take it."
   - Add the facts where the result is recorded (the one history), not in the press desk.
   - **Worse, found since** (Story Night, #10703, 18:56 and 18:58 UTC): a winner's story can say the winner "came up short". Wallace SD (unopposed, "You won.") printed "Devon Yoder came up short in the race for Council member." Night's lead, not yet run: the road's story may come from `src/core2/past-news.ts`, which writes `election-result` with only `contestId`, `winnerId` and `winnerVotes`, or its `read.happened` is empty, so `day` is null. `printed-words.ts` `electionResult` sets the facts, so find which path the road's story takes. Ask Story Night for the `lives4` seeds.
@@ -29,11 +38,14 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - **E2. Why road lives miss the ballot.** Story Night's road reads (#10703, 17:50 and 18:56 UTC): 4 of 14 lives were off the ballot by November, and only 7 of 61 lives won. Story Speeches' three roads ended at the filing counter or before election day. For each off-ballot life (ask Story Night and the Story lead for the seeds), post the step that dropped the player: signatures short, a missed deadline, a refused filing, or the road's own choice. Fix it if the engine is wrong, for example a rule a real clerk wouldn't apply.
   - **Done when:** the cause is posted for each life, and any engine fault is up with a test that fails on main.
 
-- **E3. The Race screen's candidate pager scrolls with free space** (your #11330 comment, 21:13 UTC): `ui-look` flagged `Race screen [sheet] · div.candidate-pager.pager scrolls` at Lake Pocotopaug, CT (b09e4719). You said you'd take it as its own item, so it's here. Use the same fit as Screens' S1: whole rows, and the panel shrinks to the rows it shows.
+- `can't build (not reproduced at b09e4719; Screens' S4 run covers it)` **E3. The Race screen's candidate pager scrolls with free space** (your #11330 comment, 21:13 UTC): `ui-look` flagged `Race screen [sheet] · div.candidate-pager.pager scrolls` at Lake Pocotopaug, CT (b09e4719). You said you'd take it as its own item, so it's here. Use the same fit as Screens' S1: whole rows, and the panel shrinks to the rows it shows.
   - **Done when:** the seed passes `ui-look`, plus 10 drawn worlds in a row; the PR is up.
 
 ## Reader
 
+- **R7, first: the job mentor comes off the advice scene** (Story's #11355, head `84b8b272` on `story-lead/sl14`; CTO ruling, #10703, 15:56 UTC). His Nov. 24 rule is that jobs happen in the background, so only the party's mentor plays the mentor's advice. Cut `reader/r7` from that head.
+  - Find everything that reads the job mentorship record. The record stays: it still writes the tie between the two coworkers. Only its route into the advice scene goes.
+  - **Done when:** in a drawn life with a job mentorship, the advice scene never plays for it; in a drawn life where the party asks the player, the party mentor's advice still plays once; a test fails on #11355's head; and the PR, which supersedes #11355, is up.
 - `done #11324` **R1. The President's addresses on the calendar.** The owner, Dec 2: "I thought it was a presidential address, not a State of the Union... What is the timeline here?" In the Story lead's export (`docs/story/playable/scenes.json` on `story-lead/playable-export`):
   - Cherokee Ridge's first address to Congress plays May 16, 2025.
   - Tumalo has none in 2025, but has a "Fellow citizens" address on Jan. 9, 2026 and a State of the Union on March 2, 2026.
@@ -56,6 +68,10 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 
 ## Congress
 
+- **C6, first: Story Night's two graded PRs and its skills PR, made clean.** All three are mechanical: change no line's words, since the grades stand.
+  - **#11301** (`story-night/closes`) and **#11323** (`story-night/sn1`) conflict with main in `scene-talk.json`. For each, cut `congress/c6-closes` and `congress/c6-sn1` from its head. Take main's `scene-talk.json`, re-append that PR's own pieces exactly as they are, and check that the piece count equals main's plus the PR's.
+  - **#11353** (`skills/story-night-dec1`) has merge-conflict markers committed in both copies of `story-writer`, plus duplicated lines. On `congress/c6-skills`, remove the markers, keep one copy of each line, and keep both copies byte-identical.
+  - **Done when:** the three PRs are up and green, each superseding its Story PR, and you post "Congress: C6 up as #N, #N, #N".
 - `done` **C1. Close the hearing count by the law rows.** Trace the majority's short agenda (you found two questions where it wants the law changed) to the law rows in force at each of the five seeds. Build nothing unless the trace finds an engine fault.
   - **Done when:** the table is posted on #10703 ("Congress: C1 posted").
 - `done #11326` **C2. Other members' bills carry co-sponsors** (stopgap `SG-LEGISLATURE-cosponsors-player-bills`). Members sign on to the bills they agree with, by the one rule every member uses, so the chair's names-on-the-bill term reads something. Remove the stopgap row.
@@ -67,8 +83,16 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - `done #10613` **C4. `bill-sections`, two tests red on main** (the Story lead's 23:37 UTC find; they fail at 0c29e33e and at today's tip). Find the cause and fix it, or post that a change of yours made it.
   - **Done when:** both pass on main, with the PR up.
 
+- **C5. The player's first bill, played.** C1 to C4 counted the chambers the player watches. Now the player's own body. Play a drawn life that wins a council seat (draw until one wins, the way Reader's R4 drew for family filing), take the oath, file one bill on a question that council can change, and follow it to its vote. If it passes, follow it to the law in force and the effect it must have. Use the screens at 1440 by 900.
+  - **Done when:** the path is posted ("Congress: C5 posted") with each step's screen, date and seed; every stop he'd hit is handed to its owner on #10703; and any lawmaking fault in the engine is up with a test that fails on main.
+
 ## Screens
 
+- **S6, first: the Journal's joining words** (Story's #11352, head `ee4db68a` on `story-lead/journal-quiet`; Story Home's played grade, #10703, 15:52 UTC). Cut `screens/s6` from that head. In `journal.ts`:
+  - A life's first Journal line never takes an "after that" link. It also never counts out a gap the player didn't live, like "Seventeen years after that, I got a letter from my brother." in Portis, KS (seed `f924381a…`).
+  - One time marker per sentence. "Three months afterward, I heard from my brother again that fall." in Fort Novosel, AL has two.
+  - This sits beside your S5 (the pop-up's joining words), so do both from the same reading.
+  - **Done when:** in three fresh drawn lives played to November, no first line opens on a link and no sentence has two time markers; a test fails on #11352's head; and the PR, which supersedes #11352, is up.
 - `done #11343 #11342` **S1. Main's look check, red in about one drawn world in three.** Loop `ui-look` in drawn worlds until `politics > Government · div.members-pager.pager scrolls` and `politics > Bills · div.mx3col scrolls` reproduce, then fix both. Both are yours, from the pager and tab work.
   - **Done when:** 20 drawn worlds in a row pass `ui-look`, listed with their seeds.
 - `can't build (20:27 UTC: the Marietta save no longer replays past Jan 22)` **S2. The Journal pop-up on the home screen** (stop 6, from Reader): it still shows January's text on Nov. 5 and Nov. 12. Replay: the Marietta life, advanced to Nov. 5 and then Nov. 12.
@@ -94,8 +118,13 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - `done #11336 #11338` **SP5. Year 4 outside campaign work.** Profile year 4 at seed 79cd2d683232789e with campaign work set aside, and post the ten biggest costs, each with its file and line. Fix the ones that cut time without changing a result, proven with the records proof.
   - **Done when:** the profile is posted, and each fix is up with before and after on the same replay. If nothing can be cut, post that with the numbers.
 
-- **SP6. The voting calendar's count of places** (your SP5 profile, 20:53 UTC): `votingCalendarWork` (`src/core2/modules/voting.ts:1132`) is 20.0 s of year 4, with `countPlaces` and `ownMoves` (`src/core2/electorate.ts:1068` and `:1207`) at 12.8 s inside it. Find what it recounts that hasn't changed since the last count, and keep the result instead. That's the Oct 8 law: keep the result, not the reasoning.
+- `can't build (03:48 UTC: repeats worth at most 0.4 s)` **SP6. The voting calendar's count of places** (your SP5 profile, 20:53 UTC): `votingCalendarWork` (`src/core2/modules/voting.ts:1132`) is 20.0 s of year 4, with `countPlaces` and `ownMoves` (`src/core2/electorate.ts:1068` and `:1207`) at 12.8 s inside it. Find what it recounts that hasn't changed since the last count, and keep the result instead. That's the Oct 8 law: keep the result, not the reasoning.
   - **Done when:** the records proof is byte-identical at three drawn seeds, and the profiled seconds for the cut are posted before and after. The PR is up.
+
+- **SP7. The garbage collector, 13.1 s of year 4** (your SP5 table, row 3; the heap is 1.4 GB by the end of year 4). Profile the heap at seed 79cd2d683232789e: what is kept that nothing reads again, and which short-lived work makes the most garbage. Cut only what changes no result: keep the result, not the reasoning (Oct. 8).
+  - **Done when:** the records proof is byte-identical at three drawn seeds, and the GC seconds and the year-4 end heap are posted before and after on the same seed. The PR is up. If nothing can be cut, post "can't build" with the numbers.
+- **SP8. Rows 5 to 10 of your SP5 table, read for repeats:** `performPlanned` (`src/core2/life.ts:465`, 6.8 s), the press calendar (`press.ts:481`, 3.65 s), world legislating (`world-legislating.ts:1146`, 3.5 s), meetings (`meetings.ts:160`, 2.95 s), jobs (`jobs.ts:5773`, 2.3 s) and the office day (`office-day.ts:686`, 2.0 s). Use SP5's method: count the repeats, then cut only what's exact.
+  - **Done when:** each row is posted with its repeat count, and each cut is up with a byte-identical records proof at three drawn seeds and its profiled seconds before and after.
 
 ## Story (the Max account)
 
@@ -120,6 +149,7 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 - Story Speeches' (#11314 and the address batches as each is pushed): **Story Night**.
 - Story Home's (#11164 at 5a545c77, #11171 at 17402211, #11238 at 948c5c7c): **Story Speeches**, a full pre-grade after Night's.
 - Story Filing's #11320 (`invite-meeting`) and Story Home's #11321 (the `said` values): **Story Home** grades #11320, and **Story Speeches** grades #11321.
+- **Story Home, now** (CTO, Dec. 3): the Story lead's SL13 letter lines (#11352), the 2 changed `invite-meeting` lines on #11334 (SL16), after the 12 reply pairs on #11334 (the lead's 15:00 UTC post).
 
 ### Story lead
 
@@ -157,17 +187,22 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
   - Gate both on the record's occasion and date, which Reader's R1 put on the record. Story Speeches changes or deletes the lines themselves (SS6).
   - **Done when:** at the four export worlds, no first address to Congress opens with an inaugural greeting, and no address before its first anniversary says "this year" about the term; a test fails on main.
 
-- **SL12. A new export head from today's main** (SL3, SL7, SL8, SL11 and #11337 are merged), plus the open Story PRs, on the same four worlds. Before you cut it, delete the last "I'll tell you plainly." (Cherokee Ridge, first address to Congress), his Nov. 16 complaint, the way SL8 deleted the rest.
+- `done (posted 05:41 UTC, head 2c63b7f1)` **SL12. A new export head from today's main** (SL3, SL7, SL8, SL11 and #11337 are merged), plus the open Story PRs, on the same four worlds. Before you cut it, delete the last "I'll tell you plainly." (Cherokee Ridge, first address to Congress), his Nov. 16 complaint, the way SL8 deleted the rest.
   - **Done when:** the head is posted with its counts, and "I'll tell you plainly", "Fellow citizens. America spent the year" and "This year the worst disaster" each play 0 times.
 
-- **SL13. The Journal goes quiet, then repeats** (Screens' S3, #10703 03:52 UTC):
+- `up #11352` **SL13. The Journal goes quiet, then repeats** (Screens' S3, #10703 03:52 UTC):
   - A fresh life in Tice, FL (seed 1751af4b) went from Jan. 16 to November with no new Journal line: 4 lines in all, after 61 weeks. Bunkie, LA showed the same.
   - In King William, VA (c201bbff), "a law on the local income tax rate was in effect" is written five times between July and November.
   - His rule is that the Journal reads as a story, told looking back. Find why a life writes nothing for ten months, and why one fact repeats. Fix both in the engine.
   - **Done when:** in three fresh drawn lives played to November, the Journal has lines from across the year and no fact repeats; a test fails on main.
 
-- **SL14. A waiting scene is never played** (Reader's R4, #11349): the mentor's advice can't build for two reasons. The board cuts it as "no-room" (`src/director/board.ts:844`). And its `next-together` timing is never opened by `registerWaiting` (`src/director/ledger.ts:2090`). That's fix 3 of pool item `director-a-waiting-scene-is-never-played`. The owner wants a mentor "but not always", so this is how the mentor reaches a player at all.
+- `up #11355 #11356` **SL14. A waiting scene is never played** (Reader's R4, #11349): the mentor's advice can't build for two reasons. The board cuts it as "no-room" (`src/director/board.ts:844`). And its `next-together` timing is never opened by `registerWaiting` (`src/director/ledger.ts:2090`). That's fix 3 of pool item `director-a-waiting-scene-is-never-played`. The owner wants a mentor "but not always", so this is how the mentor reaches a player at all.
   - **Done when:** in a drawn life where the party asks the player, the mentor's advice plays once when the board picks it; a test fails on main.
+
+- `dropped (CTO, Dec. 3, 10:45 a.m.: jobs happen in the background, his Nov. 24 rule; only the party's mentor plays the advice scene)` **SL15. The job mentor's lines** (was SF3; Story Filing has been quiet since 19:21 UTC, Dec. 2). In #11355, write the job mentor's `mentor-advice` lines to the slots in your first SL14 post, beside #11299's party-mentor lines. Use his rules: plain speech, names by tie, no riddle lines. Story Home grades them on played lines.
+  - **Done when:** the lines are up for grading on #11355.
+- **SL16. #11334's two failed `invite-meeting` lines** (Story Home's played grade, 03:37 UTC). #11320 merged into your branch on Dec. 2, so change the 2 in place there. Then judge the 12 reply pairs `guards` flags, and fix the reading line in the PR body.
+  - **Done when:** both are changed, #11334's checks are green, and Story Home's re-grade is asked for.
 
 ### Story Home
 
@@ -176,8 +211,10 @@ GitHub Actions has been in an outage since about 11:58 a.m. ET, Dec 2. Don't pus
 
 ### Story Filing
 
-- `up #11320` **SF1. `invite-meeting` lines** on `story-lead/party-meeting-invite-scene` (the lead's 18:45 UTC post): the chair calls to invite the player to the meeting on `{day}`. Replies are ask, agree and decline; after a no, press or accept. With `guest`, the chair says anyone's welcome and going doesn't sign them up. Open the PR from that branch.
+- `done (merged into #11334's branch, Dec. 2)` **SF1. `invite-meeting` lines** on `story-lead/party-meeting-invite-scene` (the lead's 18:45 UTC post): the chair calls to invite the player to the meeting on `{day}`. Replies are ask, agree and decline; after a no, press or accept. With `guest`, the chair says anyone's welcome and going doesn't sign them up. Open the PR from that branch.
 - `done (printed read)` **SF2. Grade Story Campaign's beats** (above).
+
+- `dropped (see SL15)` **SF3. The mentor's advice, for both mentors** (the Story lead's SL14 posts, #10703 09:07 to 10:04 UTC). Extend #11299's `mentor-advice` lines to the job's mentor as well as the party's, to the slots in the lead's first SL14 post. Use his rules: plain speech, names by tie, no riddle lines. Put it up for grading. Story Home grades it on played lines once SL14 makes the scene play.
 
 ### Story Campaign
 
