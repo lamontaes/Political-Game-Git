@@ -66,7 +66,8 @@ it(`a national outlet's story of the President's address is read by name (${PLAC
       }[]
     ).filter(
       (story) =>
-        story.kind === "president.address" &&
+        (story.kind === "president.address" ||
+          story.kind === "joint-address") &&
         nationalOutlets.has(story.outletId),
     );
   let day = makeIsoDate(core.date);
