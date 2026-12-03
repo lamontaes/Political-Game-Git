@@ -899,7 +899,11 @@ async function renderJournalNote() {
         .flatMap((chapter) => chapter.lines)
         .find((earlier) => earlier.id === newest.link.earlierId)
     : undefined;
-  $("journal-line").textContent = lead?.text ? `${lead.text} ${line}` : line;
+  // The line that stands first in the pop-up stands alone, so it is shown without the words that
+  // joined it to a line the pop-up does not show ("Because of that, ...": S5, King William).
+  $("journal-line").textContent = lead?.text
+    ? `${lead.plain ?? lead.text} ${line}`
+    : (newest?.plain ?? line);
   // A new line is a toast: it holds, fades and goes, or goes at once on its close.
   if (!line) hideToast($("journal-note"));
   else if (line !== shownJournalLine) {
