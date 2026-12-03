@@ -1789,20 +1789,6 @@
       "causes": [
         {
           "match": {
-            "label": "feeling:event:work.mentorship-formed",
-            "selfNamed": true,
-            "counterpart": "some"
-          },
-          "causeEngine": "partnerships",
-          "causeRecord": "work.mentorship-formed",
-          "bind": {
-            "deciding": "subject",
-            "adviser": "counterpart"
-          },
-          "opener": "adviser"
-        },
-        {
-          "match": {
             "label": "circumstance:mentor-weighs-in"
           },
           "causeEngine": "circumstance",
