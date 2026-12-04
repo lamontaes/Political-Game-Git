@@ -49,7 +49,9 @@
     "law": "the bill or law by its name, never its number",
     "purpose": "what the bill does, as a noun phrase from the bill catalog",
     "count": "the vote count in words and figures (\"3 to 2\")",
-    "body-word": "the body the governor reports to, said as people say it after 'the' (\"legislature\"), from the speech's facts"
+    "body-word": "the body the governor reports to, said as people say it after 'the' (\"legislature\"), from the speech's facts",
+    "nation": "the country as a national speaker names it, for the national kinds only",
+    "realm-name": "the state or town, as the speech names it, from the speech's facts"
   },
   "maxWords": 30,
   "parts": [
@@ -5786,6 +5788,2542 @@
       "author": "the stand-and-close writer",
       "date": "2026-11-24",
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
+    },
+    {
+      "key": "outline-theme.history.sc-nat-nation-has-been-tested-before-and-each-time-it-found-a-way-t",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{nation} has been tested before, and each time it found a way through together.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.sc-nat-every-generation-in-nation-was-handed-a-hard-thing-and-asked",
+      "move": "history",
+      "kind": "spoken",
+      "text": "Every generation in {nation} was handed a hard thing and asked what it would do.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.sc-nat-the-story-of-nation-is-not-a-straight-line-and-the-hard-stre",
+      "move": "history",
+      "kind": "spoken",
+      "text": "The story of {nation} is not a straight line, and the hard stretches are part of it.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.sc-nat-nation-was-built-by-people-who-disagreed-and-still-made-room",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{nation} was built by people who disagreed and still made room for each other.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.sc-nat-nobody-who-came-before-us-in-nation-had-it-easy-and-they-bui",
+      "move": "history",
+      "kind": "spoken",
+      "text": "Nobody who came before us in {nation} had it easy, and they built it anyway.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.people.sc-nat-the-people-of-nation-are-the-reason-i-believe-any-of-this-ca",
+      "move": "people",
+      "kind": "spoken",
+      "text": "The people of {nation} are the reason I believe any of this can be done.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.sc-nat-behind-every-number-in-nation-is-someone-getting-up-in-the-m",
+      "move": "people",
+      "kind": "spoken",
+      "text": "Behind every number in {nation} is someone getting up in the morning to go to work.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.sc-nat-people-across-nation-ask-for-very-little-and-give-a-great-de",
+      "move": "people",
+      "kind": "spoken",
+      "text": "People across {nation} ask for very little and give a great deal.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.sc-nat-nation-is-its-people-the-ones-who-show-up-the-ones-who-help-",
+      "move": "people",
+      "kind": "spoken",
+      "text": "{nation} is its people: the ones who show up, the ones who help, and the ones who disagree with me.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.hope.sc-nat-i-believe-the-best-years-of-nation-are-still-ahead-of-us",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "I believe the best years of {nation} are still ahead of us.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.sc-nat-there-is-more-good-in-nation-than-the-news-lets-on",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "There is more good in {nation} than the news lets on.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.sc-nat-i-m-hopeful-about-nation-because-of-what-it-does-when-it-s-a",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "I'm hopeful about {nation}, because of what it does when it's asked.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.sc-nat-look-around-nation-and-you-ll-find-people-already-doing-the-",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "Look around {nation} and you'll find people already doing the work of getting better.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.families.sc-nat-to-every-family-in-nation-getting-by-on-less-than-you-d-like",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To every family in {nation} getting by on less than you'd like: I see you.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families.sc-nat-to-the-parents-in-nation-who-worry-about-what-comes-next-for",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the parents in {nation} who worry about what comes next for their kids: so do I.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families.sc-nat-to-the-families-in-nation-who-ve-had-a-hard-year-you-re-not-",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the families in {nation} who've had a hard year: you're not alone in it.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.history.sc-st-realm-name-has-been-tested-before-and-each-time-it-found-a-w",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{realm-name} has been tested before, and each time it found a way through together.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.sc-st-every-generation-in-realm-name-was-handed-a-hard-thing-and-a",
+      "move": "history",
+      "kind": "spoken",
+      "text": "Every generation in {realm-name} was handed a hard thing and asked what it would do.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.sc-st-the-story-of-realm-name-is-not-a-straight-line-and-the-hard-",
+      "move": "history",
+      "kind": "spoken",
+      "text": "The story of {realm-name} is not a straight line, and the hard stretches are part of it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.sc-st-realm-name-was-built-by-people-who-disagreed-and-still-made-",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{realm-name} was built by people who disagreed and still made room for each other.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.sc-st-nobody-who-came-before-us-in-realm-name-had-it-easy-and-they",
+      "move": "history",
+      "kind": "spoken",
+      "text": "Nobody who came before us in {realm-name} had it easy, and they built it anyway.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.people.sc-st-the-people-of-realm-name-are-the-reason-i-believe-any-of-thi",
+      "move": "people",
+      "kind": "spoken",
+      "text": "The people of {realm-name} are the reason I believe any of this can be done.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.sc-st-behind-every-number-in-realm-name-is-someone-getting-up-in-t",
+      "move": "people",
+      "kind": "spoken",
+      "text": "Behind every number in {realm-name} is someone getting up in the morning to go to work.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.sc-st-people-across-realm-name-ask-for-very-little-and-give-a-grea",
+      "move": "people",
+      "kind": "spoken",
+      "text": "People across {realm-name} ask for very little and give a great deal.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.sc-st-realm-name-is-its-people-the-ones-who-show-up-the-ones-who-h",
+      "move": "people",
+      "kind": "spoken",
+      "text": "{realm-name} is its people: the ones who show up, the ones who help, and the ones who disagree with me.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.hope.sc-st-i-believe-the-best-years-of-realm-name-are-still-ahead-of-us",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "I believe the best years of {realm-name} are still ahead of us.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.sc-st-there-is-more-good-in-realm-name-than-the-news-lets-on",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "There is more good in {realm-name} than the news lets on.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.sc-st-i-m-hopeful-about-realm-name-because-of-what-it-does-when-it",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "I'm hopeful about {realm-name}, because of what it does when it's asked.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.sc-st-look-around-realm-name-and-you-ll-find-people-already-doing-",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "Look around {realm-name} and you'll find people already doing the work of getting better.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.families.sc-st-to-every-family-in-realm-name-getting-by-on-less-than-you-d-",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To every family in {realm-name} getting by on less than you'd like: I see you.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families.sc-st-to-the-parents-in-realm-name-who-worry-about-what-comes-next",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the parents in {realm-name} who worry about what comes next for their kids: so do I.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families.sc-st-to-the-families-in-realm-name-who-ve-had-a-hard-year-you-re-",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the families in {realm-name} who've had a hard year: you're not alone in it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["realm-name"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.history.s3-n-crisis-nation-has-come-through-worse-than-this-and-it-did-it-by",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{nation} has come through worse than this, and it did it by sticking together when sticking together was hard.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.s3-n-crisis-there-have-been-years-when-nation-wondered-whether-it-wo",
+      "move": "history",
+      "kind": "spoken",
+      "text": "There have been years when {nation} wondered whether it would hold, and it held.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.s3-n-crisis-the-people-who-got-nation-through-its-hardest-years-were",
+      "move": "history",
+      "kind": "spoken",
+      "text": "The people who got {nation} through its hardest years were not famous, and most of them were not asking for thanks.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.people.s3-n-crisis-right-now-there-are-people-across-nation-who-are-tired-a",
+      "move": "people",
+      "kind": "spoken",
+      "text": "Right now there are people across {nation} who are tired and still showing up for work, for family, for neighbors.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.s3-n-crisis-the-people-of-nation-are-carrying-more-than-they-should-",
+      "move": "people",
+      "kind": "spoken",
+      "text": "The people of {nation} are carrying more than they should this year, and they haven't asked anyone to carry it for them.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.s3-n-crisis-look-at-who-is-holding-nation-together-in-a-bad-year-the",
+      "move": "people",
+      "kind": "spoken",
+      "text": "Look at who is holding {nation} together in a bad year: the nurses, the drivers, the neighbors with a spare room.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.hope.s3-n-crisis-a-bad-year-in-nation-does-not-decide-the-next-ten-and-an",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "A bad year in {nation} does not decide the next ten, and anyone who says it does is selling something.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.s3-n-crisis-i-see-nation-turning-toward-each-other-in-the-worst-of-i",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "I see {nation} turning toward each other in the worst of it, and that is where my hope starts.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.s3-n-crisis-hope-this-year-in-nation-is-a-small-stubborn-thing-and-i",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "Hope this year in {nation} is a small, stubborn thing, and it is the thing I'm counting on.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.families.s3-n-crisis-to-the-families-in-nation-who-have-lost-something-this-y",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the families in {nation} who have lost something this year, a job, a home, a person: I'm sorry, and I mean to do something about it.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families.s3-n-crisis-to-the-families-in-nation-doing-the-math-at-the-kitchen-",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the families in {nation} doing the math at the kitchen table on a Sunday night: this is for you.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families.s3-n-crisis-to-every-parent-in-nation-lying-awake-tonight-you-are-no",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To every parent in {nation} lying awake tonight: you are not the only one.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.history.s3-n-hopeful-nation-has-a-habit-of-getting-better-when-people-stop-wa",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{nation} has a habit of getting better when people stop waiting to be told to.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.s3-n-hopeful-the-best-chapters-of-nation-were-written-by-people-who-s",
+      "move": "history",
+      "kind": "spoken",
+      "text": "The best chapters of {nation} were written by people who started before they were sure.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.s3-n-hopeful-every-time-nation-has-made-room-for-more-people-at-the-t",
+      "move": "history",
+      "kind": "spoken",
+      "text": "Every time {nation} has made room for more people at the table, it has been stronger for it.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.people.s3-n-hopeful-the-people-of-nation-are-already-ahead-of-their-governme",
+      "move": "people",
+      "kind": "spoken",
+      "text": "The people of {nation} are already ahead of their government on a lot of this.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.s3-n-hopeful-there-are-people-in-every-corner-of-nation-quietly-doing",
+      "move": "people",
+      "kind": "spoken",
+      "text": "There are people in every corner of {nation} quietly doing more than their share.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.hope.s3-n-hopeful-nation-is-in-better-shape-than-the-headlines-let-on-and-",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "{nation} is in better shape than the headlines let on, and I'd like to say so out loud.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.s3-n-hopeful-i-think-nation-is-closer-to-a-good-year-than-it-looks",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "I think {nation} is closer to a good year than it looks.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.s3-n-hopeful-what-gives-me-hope-in-nation-is-how-many-people-want-the",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "What gives me hope in {nation} is how many people want the same ordinary things.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.families.s3-n-hopeful-to-the-families-in-nation-who-are-finally-getting-a-litt",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the families in {nation} who are finally getting a little room to breathe: keep it, and I'll help.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families.s3-n-hopeful-to-the-young-families-in-nation-starting-out-there-s-a-p",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the young families in {nation} starting out: there's a place for you here.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.history.s3-n-policy-nation-argues-about-a-lot-of-things-and-it-has-always-se",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{nation} argues about a lot of things, and it has always settled the biggest ones by arguing them out in the open.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.s3-n-policy-most-of-the-laws-nation-is-proudest-of-started-as-someon",
+      "move": "history",
+      "kind": "spoken",
+      "text": "Most of the laws {nation} is proudest of started as someone's unpopular idea.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.s3-n-policy-nation-has-changed-its-mind-before-and-it-has-usually-be",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{nation} has changed its mind before, and it has usually been right to.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.people.s3-n-policy-most-people-in-nation-don-t-follow-every-bill-and-they-s",
+      "move": "people",
+      "kind": "spoken",
+      "text": "Most people in {nation} don't follow every bill, and they shouldn't have to. They should be able to trust the ones who do.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.s3-n-policy-the-people-of-nation-want-to-know-what-a-law-will-do-for",
+      "move": "people",
+      "kind": "spoken",
+      "text": "The people of {nation} want to know what a law will do for them on Monday morning.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.s3-n-policy-people-in-nation-sort-out-their-problems-with-each-other",
+      "move": "people",
+      "kind": "spoken",
+      "text": "People in {nation} sort out their problems with each other long before anyone in office notices.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.hope.s3-n-policy-i-m-hopeful-about-the-work-in-front-of-nation-because-mo",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "I'm hopeful about the work in front of {nation} because most of it is practical and can be done.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.s3-n-policy-there-is-a-path-through-this-for-nation-and-it-runs-thro",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "There is a path through this for {nation}, and it runs through ordinary, good decisions.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.s3-n-policy-what-nation-needs-to-do-is-not-mysterious-and-i-m-hopefu",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "What {nation} needs to do is not mysterious, and I'm hopeful about that.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.families.s3-n-policy-to-the-families-in-nation-who-read-the-news-and-wonder-w",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the families in {nation} who read the news and wonder what any of it means for them: I'll tell you plainly.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families.s3-n-policy-to-every-household-in-nation-i-ll-try-to-explain-each-de",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To every household in {nation}: I'll try to explain each decision in words you'd use at your own table.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families.s3-n-policy-to-families-in-nation-with-a-question-about-what-s-comin",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To families in {nation} with a question about what's coming: ask, and I'll answer.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        },
+        {
+          "subject": "state-of-the-union",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["nation", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.history.s3-s-crisis-realm-name-has-come-through-worse-than-this-and-it-did-i",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{realm-name} has come through worse than this, and it did it by sticking together when sticking together was hard.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.s3-s-crisis-there-have-been-years-when-realm-name-wondered-whether-i",
+      "move": "history",
+      "kind": "spoken",
+      "text": "There have been years when {realm-name} wondered whether it would hold, and it held.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.s3-s-crisis-the-people-who-got-realm-name-through-its-hardest-years-",
+      "move": "history",
+      "kind": "spoken",
+      "text": "The people who got {realm-name} through its hardest years were not famous, and most of them were not asking for thanks.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.people.s3-s-crisis-right-now-there-are-people-across-realm-name-who-are-tir",
+      "move": "people",
+      "kind": "spoken",
+      "text": "Right now there are people across {realm-name} who are tired and still showing up for work, for family, for neighbors.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.s3-s-crisis-the-people-of-realm-name-are-carrying-more-than-they-sho",
+      "move": "people",
+      "kind": "spoken",
+      "text": "The people of {realm-name} are carrying more than they should this year, and they haven't asked anyone to carry it for them.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.s3-s-crisis-look-at-who-is-holding-realm-name-together-in-a-bad-year",
+      "move": "people",
+      "kind": "spoken",
+      "text": "Look at who is holding {realm-name} together in a bad year: the nurses, the drivers, the neighbors with a spare room.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.hope.s3-s-crisis-a-bad-year-in-realm-name-does-not-decide-the-next-ten-an",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "A bad year in {realm-name} does not decide the next ten, and anyone who says it does is selling something.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.s3-s-crisis-i-see-realm-name-turning-toward-each-other-in-the-worst-",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "I see {realm-name} turning toward each other in the worst of it, and that is where my hope starts.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.s3-s-crisis-hope-this-year-in-realm-name-is-a-small-stubborn-thing-a",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "Hope this year in {realm-name} is a small, stubborn thing, and it is the thing I'm counting on.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.families.s3-s-crisis-to-the-families-in-realm-name-who-have-lost-something-th",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the families in {realm-name} who have lost something this year, a job, a home, a person: I'm sorry, and I mean to do something about it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families.s3-s-crisis-to-the-families-in-realm-name-doing-the-math-at-the-kitc",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the families in {realm-name} doing the math at the kitchen table on a Sunday night: this is for you.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families.s3-s-crisis-to-every-parent-in-realm-name-lying-awake-tonight-you-ar",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To every parent in {realm-name} lying awake tonight: you are not the only one.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.history.s3-s-hopeful-realm-name-has-a-habit-of-getting-better-when-people-sto",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{realm-name} has a habit of getting better when people stop waiting to be told to.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.s3-s-hopeful-the-best-chapters-of-realm-name-were-written-by-people-w",
+      "move": "history",
+      "kind": "spoken",
+      "text": "The best chapters of {realm-name} were written by people who started before they were sure.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.s3-s-hopeful-every-time-realm-name-has-made-room-for-more-people-at-t",
+      "move": "history",
+      "kind": "spoken",
+      "text": "Every time {realm-name} has made room for more people at the table, it has been stronger for it.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.people.s3-s-hopeful-the-people-of-realm-name-are-already-ahead-of-their-gove",
+      "move": "people",
+      "kind": "spoken",
+      "text": "The people of {realm-name} are already ahead of their government on a lot of this.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.s3-s-hopeful-there-are-people-in-every-corner-of-realm-name-quietly-d",
+      "move": "people",
+      "kind": "spoken",
+      "text": "There are people in every corner of {realm-name} quietly doing more than their share.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.hope.s3-s-hopeful-realm-name-is-in-better-shape-than-the-headlines-let-on-",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "{realm-name} is in better shape than the headlines let on, and I'd like to say so out loud.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.s3-s-hopeful-i-think-realm-name-is-closer-to-a-good-year-than-it-look",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "I think {realm-name} is closer to a good year than it looks.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.s3-s-hopeful-what-gives-me-hope-in-realm-name-is-how-many-people-want",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "What gives me hope in {realm-name} is how many people want the same ordinary things.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.families.s3-s-hopeful-to-the-families-in-realm-name-who-are-finally-getting-a-",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the families in {realm-name} who are finally getting a little room to breathe: keep it, and I'll help.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families.s3-s-hopeful-to-the-young-families-in-realm-name-starting-out-there-s",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the young families in {realm-name} starting out: there's a place for you here.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-hopeful"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.history.s3-s-policy-realm-name-argues-about-a-lot-of-things-and-it-has-alway",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{realm-name} argues about a lot of things, and it has always settled the biggest ones by arguing them out in the open.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.s3-s-policy-most-of-the-laws-realm-name-is-proudest-of-started-as-so",
+      "move": "history",
+      "kind": "spoken",
+      "text": "Most of the laws {realm-name} is proudest of started as someone's unpopular idea.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.history.s3-s-policy-realm-name-has-changed-its-mind-before-and-it-has-usuall",
+      "move": "history",
+      "kind": "spoken",
+      "text": "{realm-name} has changed its mind before, and it has usually been right to.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "history",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-nostalgic"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.people.s3-s-policy-most-people-in-realm-name-don-t-follow-every-bill-and-th",
+      "move": "people",
+      "kind": "spoken",
+      "text": "Most people in {realm-name} don't follow every bill, and they shouldn't have to. They should be able to trust the ones who do.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.s3-s-policy-the-people-of-realm-name-want-to-know-what-a-law-will-do",
+      "move": "people",
+      "kind": "spoken",
+      "text": "The people of {realm-name} want to know what a law will do for them on Monday morning.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.people.s3-s-policy-people-in-realm-name-sort-out-their-problems-with-each-o",
+      "move": "people",
+      "kind": "spoken",
+      "text": "People in {realm-name} sort out their problems with each other long before anyone in office notices.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "people",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-tender-hearted"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-vows-as-we-will-promises"]
+    },
+    {
+      "key": "outline-theme.hope.s3-s-policy-i-m-hopeful-about-the-work-in-front-of-realm-name-becaus",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "I'm hopeful about the work in front of {realm-name} because most of it is practical and can be done.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.s3-s-policy-there-is-a-path-through-this-for-realm-name-and-it-runs-",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "There is a path through this for {realm-name}, and it runs through ordinary, good decisions.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.hope.s3-s-policy-what-realm-name-needs-to-do-is-not-mysterious-and-i-m-ho",
+      "move": "hope",
+      "kind": "spoken",
+      "text": "What {realm-name} needs to do is not mysterious, and I'm hopeful about that.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "hope",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-charming"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["sots-opens-with-a-claim-about-the-state"]
+    },
+    {
+      "key": "outline-theme.families.s3-s-policy-to-the-families-in-realm-name-who-read-the-news-and-wond",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To the families in {realm-name} who read the news and wonder what any of it means for them: I'll tell you plainly.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families.s3-s-policy-to-every-household-in-realm-name-i-ll-try-to-explain-eac",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To every household in {realm-name}: I'll try to explain each decision in words you'd use at your own table.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
+    },
+    {
+      "key": "outline-theme.families.s3-s-policy-to-families-in-realm-name-with-a-question-about-what-s-c",
+      "move": "families",
+      "kind": "spoken",
+      "text": "To families in {realm-name} with a question about what's coming: ask, and I'll answer.",
+      "uses": [
+        {
+          "subject": "state-of-the-state",
+          "role": "families",
+          "tie": "frame",
+          "requiresFacts": ["realm-name", "kind-policy"],
+          "excludesFacts": ["kind-crisis"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-tender-hearted",
+        "personality-v1:facet-comforting"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["opens-on-the-occasion"]
     }
   ]
 }
