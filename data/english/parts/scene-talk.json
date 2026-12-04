@@ -111622,38 +111622,10 @@
       ]
     },
     {
-      "key": "scene-talk.close-press.take-the-night-i-ll-be-here-in-place-tomorrow",
+      "key": "scene-talk.close-press.whatever-you-decide-i-m-staying-in-place",
       "move": "close-press",
       "kind": "spoken",
-      "text": "Take the night. I'll be here in {place} tomorrow.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "press",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story A, for SA3's slots",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "press",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.close-press.think-about-it-and-say-when-i-ll-be-here-in-place",
-      "move": "close-press",
-      "kind": "spoken",
-      "text": "Think about it, and say when. I'll be here in {place}.",
+      "text": "Whatever you decide, I'm staying in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -111789,37 +111761,6 @@
       "date": "2026-12-04",
       "tag": {
         "move": "press",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-accept.homecoming-we-ll-do-it-your-way-if-child-struggles-with-it-we-stop-and-rethink",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "We'll do it your way. If {child} struggles with it, we stop and rethink.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "decline",
-          "beat": "suggest",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story A, for SA3's slots",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "accept",
         "key": "arrival"
       },
       "elements": [
