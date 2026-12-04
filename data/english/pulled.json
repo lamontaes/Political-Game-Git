@@ -12,6 +12,9 @@
     ],
     "scene-talk.state-deliver-news.that-s-percent-percent-of-line-gone-i-run-it-and-i-don-t-see-how-it-keeps-going": [
       "no-figure-in-talk"
+    ],
+    "scene-talk.state-request.right-hand-up-please-and-repeat-each-line-after-me-it-won-t-take-long-and-place": [
+      "no-placing-narration"
     ]
   },
   "waiting": {},

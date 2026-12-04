@@ -107443,32 +107443,6 @@
       "elements": ["introduce-the-official-who-administers-the-oath"]
     },
     {
-      "key": "scene-talk.state-request.put-your-right-hand-up-and-we-ll-go-through-the-oath-you-take-as-office-it-s-sho",
-      "move": "state-request",
-      "kind": "spoken",
-      "text": "Put your right hand up, and we'll go through the oath you take as {office}. It's short, and I'll go slowly.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "request",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "request",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath", "oath-without-a-prompt-card"]
-    },
-    {
       "key": "scene-talk.state-request.raise-your-right-hand-and-repeat-after-me-this-is-the-oath-you-take-to-serve-as",
       "move": "state-request",
       "kind": "spoken",
@@ -107931,7 +107905,7 @@
           "role": "asked",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.follow-answer.nearly-the-same-the-constitution-part-is-identical-everywhere-and-the-job-part-i",
+          "after": "scene-talk.follow-answer.everyone-who-serves-in-place-swears-to-the-constitution-the-same-way-only-the-li",
           "requiresFacts": ["office", "place"]
         },
         {
@@ -107972,6 +107946,26 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.follow-answer.yes-everyone-who-takes-it-swears-to-the-constitution-first-and-to-the-job-after",
+          "requiresFacts": ["office", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.only-to-the-constitution-and-the-duties-of-the-job-the-voters-of-place-hold-you",
+          "requiresFacts": ["office", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.the-oath-is-to-the-constitution-and-to-doing-the-job-faithfully-in-place-you-ans",
           "requiresFacts": ["office", "place"]
         }
       ],
@@ -108966,6 +108960,28 @@
           "requiresFacts": ["office", "place"],
           "excludesFacts": ["address"],
           "after": "scene-talk.follow-answer.two-things-support-the-constitution-and-serve-place-faithfully-it-says-nothing-a"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["office", "place"],
+          "excludesFacts": ["address"],
+          "after": "scene-talk.follow-answer.only-to-the-constitution-and-the-duties-of-the-job-the-voters-of-place-hold-you"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["office", "place"],
+          "excludesFacts": ["address"],
+          "after": "scene-talk.follow-answer.the-oath-is-to-the-constitution-and-to-doing-the-job-faithfully-in-place-you-ans"
         }
       ],
       "bearing": "warm",
@@ -109113,10 +109129,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.follow-answer.nearly-the-same-the-constitution-part-is-identical-everywhere-and-the-job-part-i",
+      "key": "scene-talk.follow-answer.everyone-who-serves-in-place-swears-to-the-constitution-the-same-way-only-the-li",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Nearly the same. The Constitution part is identical everywhere, and the job part is about serving {place}.",
+      "text": "Everyone who serves in {place} swears to the Constitution the same way. Only the line about the job changes with the office.",
       "uses": [
         {
           "subject": "scene",
@@ -109592,7 +109608,7 @@
       "key": "scene-talk.reply-promise.understood-i-swear-it-and-the-oath-won-t-be-the-only-thing-holding-me-to-it-i-ll",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "Understood. I swear it, and the oath won't be the only thing holding me to it. I'll answer to anyone in {place} who asks how I did the job.",
+      "text": "Understood. I swear it, and the oath won't be the only thing holding me to it. I'll answer to anyone in {place} who asks how I did the job as {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -109602,7 +109618,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.follow-answer.the-wording-changes-a-little-from-office-to-office-but-every-one-of-them-promise",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office", "place"]
         },
         {
           "subject": "scene",
@@ -109612,7 +109628,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.follow-answer.a-little-the-constitution-part-is-the-same-everywhere-and-only-the-job-s-name-ch",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office", "place"]
         },
         {
           "subject": "scene",
@@ -109622,7 +109638,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.follow-answer.two-things-support-the-constitution-and-serve-place-faithfully-it-says-nothing-a",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office", "place"]
         },
         {
           "subject": "scene",
@@ -109632,7 +109648,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.follow-answer.it-s-short-you-promise-the-constitution-first-then-you-promise-to-serve-place-fa",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office", "place"]
         },
         {
           "subject": "scene",
@@ -109641,8 +109657,8 @@
           "role": "asked",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.follow-answer.nearly-the-same-the-constitution-part-is-identical-everywhere-and-the-job-part-i",
-          "requiresFacts": ["place"]
+          "after": "scene-talk.follow-answer.everyone-who-serves-in-place-swears-to-the-constitution-the-same-way-only-the-li",
+          "requiresFacts": ["office", "place"]
         },
         {
           "subject": "scene",
@@ -109652,7 +109668,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.follow-answer.mostly-the-name-of-the-job-the-promise-to-support-the-constitution-is-the-same-a",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office", "place"]
         },
         {
           "subject": "scene",
@@ -109662,7 +109678,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.follow-answer.two-promises-in-order-support-the-constitution-then-do-the-job-faithfully-as-off",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office", "place"]
         },
         {
           "subject": "scene",
@@ -109672,7 +109688,27 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.follow-answer.yes-everyone-who-takes-it-swears-to-the-constitution-first-and-to-the-job-after",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.only-to-the-constitution-and-the-duties-of-the-job-the-voters-of-place-hold-you",
+          "requiresFacts": ["office", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.the-oath-is-to-the-constitution-and-to-doing-the-job-faithfully-in-place-you-ans",
+          "requiresFacts": ["office", "place"]
         }
       ],
       "bearing": "warm",
@@ -109752,58 +109788,7 @@
           "role": "asked",
           "purpose": "swearing-in",
           "key": "honor",
-          "requiresFacts": ["office", "family-here", "place"],
-          "after": "scene-talk.state-request.put-your-right-hand-up-and-we-ll-go-through-the-oath-you-take-as-office-it-s-sho"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["office", "family-here", "place"],
-          "after": "scene-talk.state-request.raise-your-right-hand-and-repeat-after-me-this-is-the-oath-you-take-to-serve-as"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["office", "family-here", "place"],
-          "after": "scene-talk.state-request.i-ll-read-the-oath-a-line-at-a-time-and-you-say-each-line-back-raise-your-right"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["office", "family-here", "place"],
-          "after": "scene-talk.state-request.the-oath-is-short-raise-your-right-hand-and-say-it-after-me-and-you-ll-be-servin"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["office", "family-here", "place"],
-          "after": "scene-talk.state-request.i-ll-read-the-oath-once-through-and-then-you-say-it-back-with-your-right-hand-ra"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["office", "family-here", "place"],
-          "after": "scene-talk.state-request.right-hand-up-please-and-repeat-each-line-after-me-the-oath-you-take-as-office-w"
+          "requiresFacts": ["office", "family-here", "place"]
         }
       ],
       "bearing": "warm",
@@ -109880,10 +109865,10 @@
       "elements": ["introduce-the-official-who-administers-the-oath"]
     },
     {
-      "key": "scene-talk.open-greet.everyone-s-here-come-on-up-and-we-ll-get-you-sworn-in-as-office",
+      "key": "scene-talk.open-greet.everyone-s-here-come-on-up-and-we-ll-get-you-sworn-in-for-place",
       "move": "open-greet",
       "kind": "written",
-      "text": "Everyone's here. Come on up, and we'll get you sworn in as {office}.",
+      "text": "Everyone's here. Come on up, and we'll get you sworn in for {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -109892,7 +109877,7 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
@@ -109906,10 +109891,10 @@
       "elements": ["introduce-the-official-who-administers-the-oath"]
     },
     {
-      "key": "scene-talk.state-request.right-hand-up-please-and-repeat-each-line-after-me-the-oath-you-take-as-office-w",
+      "key": "scene-talk.state-request.right-hand-up-please-and-repeat-each-line-after-me-it-won-t-take-long-and-place",
       "move": "state-request",
       "kind": "written",
-      "text": "Right hand up, please, and repeat each line after me. The oath you take as {office} won't take long.",
+      "text": "Right hand up, please, and repeat each line after me. It won't take long, and {place} is waiting.",
       "uses": [
         {
           "subject": "scene",
@@ -109918,7 +109903,7 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "solemn",
@@ -110011,10 +109996,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.follow-congratulate.honestly-is-a-good-word-to-take-into-this-job-congratulations-and-welcome-to-pla",
+      "key": "scene-talk.follow-congratulate.honestly-is-a-good-word-to-take-into-this-job-in-place-congratulations",
       "move": "follow-congratulate",
       "kind": "written",
-      "text": "Honestly is a good word to take into this job. Congratulations, and welcome to {place}.",
+      "text": "Honestly is a good word to take into this job in {place}. Congratulations.",
       "uses": [
         {
           "subject": "scene",
@@ -110091,10 +110076,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.reply-promise.i-swear-to-support-the-constitution-and-i-ll-keep-listening-to-the-people-of-pla",
+      "key": "scene-talk.reply-promise.i-swear-to-support-the-constitution-and-as-office-i-ll-keep-listening-to-the-peo",
       "move": "reply-promise",
       "kind": "written",
-      "text": "I swear to support the Constitution, and I'll keep listening to the people of {place} after the applause is over.",
+      "text": "I swear to support the Constitution, and as {office} I'll keep listening to the people of {place} after the applause is over.",
       "uses": [
         {
           "subject": "scene",
@@ -110103,7 +110088,7 @@
           "role": "asked",
           "purpose": "swearing-in",
           "key": "honor",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["place", "office"]
         }
       ],
       "bearing": "warm",
@@ -110129,8 +110114,8 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.reply-promise.i-swear-to-support-the-constitution-and-i-ll-keep-listening-to-the-people-of-pla",
-          "requiresFacts": ["place"]
+          "after": "scene-talk.reply-promise.i-swear-to-support-the-constitution-and-as-office-i-ll-keep-listening-to-the-peo",
+          "requiresFacts": ["office", "place"]
         }
       ],
       "bearing": "steady",
