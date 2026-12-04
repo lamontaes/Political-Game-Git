@@ -2635,10 +2635,6 @@ async function showPerson(person) {
   if (!card) return;
   personOpener = opener;
   closeSheet();
-  // The page of the sheet it came from is dropped, as when a tab is left: it is not seen, and what
-  // stayed on it would still answer to the page's queries (Yigo, Guam, seed fee68eee: its leftover
-  // heading was measured in place of the card's own).
-  $("sheet-body").replaceChildren();
   $("person-name").textContent = card.name;
   $("person-facts").replaceChildren(card.node);
   show("person", true);
