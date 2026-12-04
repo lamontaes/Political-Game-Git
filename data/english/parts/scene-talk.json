@@ -108472,10 +108472,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-press.you-can-disagree-with-me-and-still-be-wrong-about-place-talk-to-someone-who-has",
+      "key": "scene-talk.follow-press.you-can-disagree-with-me-and-still-be-wrong-about-running-in-place-talk-to-someo",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "You can disagree with me and still be wrong about {place}. Talk to someone who has done it.",
+      "text": "You can disagree with me and still be wrong about running in {place}. Talk to someone who has done it.",
       "uses": [
         {
           "subject": "scene",
