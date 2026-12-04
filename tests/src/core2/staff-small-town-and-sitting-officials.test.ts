@@ -11,8 +11,10 @@ import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { postPayCapDaily } from "../../../src/core2/budgets-treasury";
 import { gameStartDate } from "../../../src/core2/game-start";
+import { placeLocalGovernmentUnits } from "../../../src/core2/gov-rules/local-governments";
 import { servingTermsOf, townSeats } from "../../../src/core2/modules/offices";
 import { employerOf, staffCandidates } from "../../../src/core2/modules/staff";
+import { corePlaceByKey } from "../../../src/core2/place-lookup";
 import { lineHourlyMinor } from "../../../src/core2/public-payroll";
 import { coreAPI, type CoreState } from "../../../src/core2/state";
 
@@ -22,7 +24,13 @@ afterAll(() => {
   setBookkeeping(before);
 });
 
-const MAX_DRAWS = 16;
+const MAX_DRAWS = 12;
+
+function isSmallTown(key: string): boolean {
+  const place = corePlaceByKey(key);
+  if (!place || place.population > 2000) return false;
+  return placeLocalGovernmentUnits(place).municipal.length > 0;
+}
 
 it("lists no staff for a small-town council member whose budget cannot pay an aide, and never lists sitting officials for a state legislator", () => {
   const passedOver: string[] = [];
@@ -30,7 +38,7 @@ it("lists no staff for a small-town council member whose budget cannot pay an ai
 
   for (let draw = 0; draw < MAX_DRAWS && !witnessed; draw += 1) {
     const placeSeed = draw === 0 ? baseSeed : `${baseSeed}:${draw}`;
-    const place = drawPlace(placeSeed, "o4-staff-candidates");
+    const place = drawPlace(placeSeed, "o4-staff-candidates", isSmallTown);
     const world = buildBenchWorld(placeSeed, gameStartDate(), {
       twoLevel: true,
       placeKey: place.key,
