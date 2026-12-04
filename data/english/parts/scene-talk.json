@@ -107406,7 +107406,8 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-ask.is-lead-votes-enough-that-nobody-will-argue-with-it",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["office"],
+          "excludesFacts": ["place"]
         }
       ],
       "bearing": "calm",
@@ -108068,10 +108069,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-tell.the-places-that-backed-me-for-office-came-out-and-the-others-will-get-my-time-to",
+      "key": "scene-talk.reply-tell.then-i-ll-tell-the-room-that-the-places-that-backed-me-for-office-came-out-and-t",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "The places that backed me for {office} came out, and the others will get my time too.",
+      "text": "Then I'll tell the room that the places that backed me for {office} came out, and the others will get my time too.",
       "uses": [
         {
           "subject": "scene",
@@ -108134,7 +108135,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-tell.the-places-that-backed-me-for-office-came-out-and-the-others-will-get-my-time-to",
+          "after": "scene-talk.reply-tell.then-i-ll-tell-the-room-that-the-places-that-backed-me-for-office-came-out-and-t",
           "requiresFacts": ["office"]
         }
       ],
