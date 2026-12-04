@@ -108135,10 +108135,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-name-that-gives-me-a-lot-to-think-about",
+      "key": "scene-talk.reply-thank.thank-you-name-i-m-glad-i-came-by",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you, {name}. That gives me a lot to think about.",
+      "text": "Thank you, {name}. I'm glad I came by.",
       "uses": [
         {
           "subject": "scene",
@@ -108172,10 +108172,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-thank.i-appreciate-you-telling-me-straight-name-i-ll-think-about-it",
+      "key": "scene-talk.reply-thank.i-appreciate-you-hearing-me-out-name-i-ll-think-about-it",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "I appreciate you telling me straight, {name}. I'll think about it.",
+      "text": "I appreciate you hearing me out, {name}. I'll think about it.",
       "uses": [
         {
           "subject": "scene",
