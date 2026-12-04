@@ -138,14 +138,15 @@ it("each seat of a drawn state's partisan board is its own century race, and the
         ).toBeGreaterThan(0);
       }
 
-      // Seats of one board no longer share one race: their results differ.
-      const shares = new Set(
-        century.map((c) => c.held!.races.at(-1)?.winnerShare),
+      // No two races of one board count alike (seats elected in the same year included): each
+      // seat's kept races are its own counts, so no winning share repeats across the board.
+      const shares = century.flatMap((c) =>
+        c.held!.races.map((race) => race.winnerShare),
       );
       expect(
-        shares.size,
-        `${at}: seats' last results all alike (shared race)`,
-      ).toBeGreaterThan(1);
+        new Set(shares).size,
+        `${at}: a winning share repeats across the board's seats (shared race)`,
+      ).toBe(shares.length);
     }
 
     witnessed = `${place.name} (${place.state}, ${placeSeed}): ${boards
