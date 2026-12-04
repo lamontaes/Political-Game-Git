@@ -111248,7 +111248,7 @@
       "key": "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "Your papers for {office} are in order. The petition needs just one name, and it's due {due}. Have you run a campaign before?",
+      "text": "Your papers for {office} are in order. The petition takes one voter's signature, and I need it by {due}. Have you run a campaign before?",
       "uses": [
         {
           "subject": "scene",
@@ -111275,7 +111275,7 @@
       "key": "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "You're on file for {office}. The petition is one signature, in by {due}. Have you run a campaign before?",
+      "text": "Your papers for {office} are in order. All the petition needs is a single voter's signature, in by {due}. Have you run a campaign before?",
       "uses": [
         {
           "subject": "scene",
@@ -111302,7 +111302,7 @@
       "key": "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-is-a-single-name-and-it-s-due-d",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "Your papers for {office} are in order. The petition is a single name, and it's due {due}.",
+      "text": "Your papers for {office} are in order. The petition takes one voter's signature, due {due}.",
       "uses": [
         {
           "subject": "scene",
@@ -111329,7 +111329,7 @@
       "key": "scene-talk.state-tell.you-re-on-file-for-office-one-signature-on-the-petition-by-due-and-i-ll-check-it",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "You're on file for {office}. One signature on the petition, by {due}, and I'll check it.",
+      "text": "Your papers for {office} are in order. One voter's signature on the petition by {due}, and I'll check it.",
       "uses": [
         {
           "subject": "scene",
@@ -111469,33 +111469,6 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-ask.no-this-is-my-first-campaign-in-place-where-do-i-even-start",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "No. This is my first run for {office}. Where do I even start?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "requiresFacts": ["first-filing", "office"],
-          "onlyWhen": ["experience-asked"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": {
-        "move": "ask",
-        "key": "filed"
-      },
-      "bearing": "curious",
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
       "key": "scene-talk.follow-answer.most-of-it-is-doors-and-money-doors-because-every-name-on-your-petition-is-a-nei",
       "move": "follow-answer",
       "kind": "spoken",
@@ -111510,7 +111483,7 @@
           "key": "filed",
           "after": "ask",
           "requiresFacts": ["first-filing", "outlet", "office"],
-          "excludesFacts": ["no-petition"]
+          "excludesFacts": ["no-petition", "one-signature"]
         }
       ],
       "origin": "authored",
@@ -111565,7 +111538,7 @@
           "key": "filed",
           "after": "ask",
           "requiresFacts": ["first-filing", "office", "place"],
-          "excludesFacts": ["no-petition", "outlet"]
+          "excludesFacts": ["no-petition", "one-signature", "outlet"]
         }
       ],
       "origin": "authored",
@@ -111634,37 +111607,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-thank.good-then-i-ll-leave-the-campaign-to-you-and-keep-to-the-papers-for-office",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "Good. Then I'll leave the campaign for {office} to you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "after": "agree",
-          "requiresFacts": ["first-filing", "office"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": {
-        "move": "thank",
-        "key": "filed"
-      },
-      "bearing": "warm",
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
       "key": "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed",
       "move": "reply-confront",
       "kind": "spoken",
-      "text": "Is that your business? I came to run for {office}, not to be quizzed.",
+      "text": "Is that your business? I'm here to file for {office}, not to be quizzed.",
       "uses": [
         {
           "subject": "scene",
