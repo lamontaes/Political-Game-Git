@@ -807,7 +807,8 @@ export async function playLife(
           choices.find((row) => row.action?.kind === "say");
         if (!choice) break;
         const filing = choice.action?.kind === "file";
-        visit = await ask(
+        // The route answers with the visit inside, as the open route does.
+        const reply: Json | null = await ask(
           "POST",
           `/api/filing/choose?${new URLSearchParams({ key: String(choice.key) })}`,
         ).catch((error: unknown) => {
@@ -815,6 +816,7 @@ export async function playLife(
           counter.chooseError = String(error).slice(0, ERROR_WORDS);
           return null;
         });
+        visit = (reply?.visit ?? reply) as Json | null;
         if (filing) {
           record();
           break;
