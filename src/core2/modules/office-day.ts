@@ -2012,6 +2012,10 @@ export function officeJobsOf(api: CoreAPI, personId: string): OfficeJobRow[] {
   if (!pay) return local;
   const seen = new Set(local.map((row) => row.officeId));
   const extra: OfficeJobRow[] = [];
+  const jobs = (api.state as CoreState).jobs;
+  const payJob = jobs.get(pay.jobId);
+  const fullTime = pay.jobId.startsWith("job:office:");
+  const weeklyHours = payJob ? Math.round(payJob.hoursDaily * 5) : 0;
   for (const term of servingTermsOf(api, personId)) {
     const office = officeById(api, term.officeId);
     if (!office || seen.has(office.id)) continue;
@@ -2024,8 +2028,8 @@ export function officeJobsOf(api: CoreAPI, personId: string): OfficeJobRow[] {
       seatId: term.seatId,
       title: office.title,
       annualMinor: pay.annualMinor,
-      weeklyHours: 0,
-      fullTime: true,
+      weeklyHours,
+      fullTime,
       payerId: pay.payerId,
       jobId: pay.jobId,
       paidFrom: pay.paidFrom,

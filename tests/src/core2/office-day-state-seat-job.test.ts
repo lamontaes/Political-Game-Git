@@ -14,6 +14,7 @@ import {
   OFFICE_DAY_MODULE_ID,
   officeJobsOf,
 } from "../../../src/core2/modules/office-day";
+import { officialPayOf } from "../../../src/core2/modules/official-pay";
 import { townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI, type CoreState } from "../../../src/core2/state";
 
@@ -53,6 +54,15 @@ it("shows a State Representative their seat, pay from official-pay, and staff wi
     }
 
     const holderId = seat.holder.personId;
+    const pay = officialPayOf(api, holderId);
+    expect(
+      pay,
+      `${place.name} (${placeSeed}): officialPayOf missing`,
+    ).toBeDefined();
+    const payJob = core.jobs.get(pay!.jobId);
+    const expectedFullTime = pay!.jobId.startsWith("job:office:");
+    const expectedWeeklyHours = payJob ? Math.round(payJob.hoursDaily * 5) : 0;
+
     const jobs = officeJobsOf(api, holderId);
     expect(
       jobs.length,
@@ -60,6 +70,14 @@ it("shows a State Representative their seat, pay from official-pay, and staff wi
     ).toBeGreaterThan(0);
     expect(jobs[0]!.officeId).toBe(seat.office.id);
     expect(jobs[0]!.title).toBe(seat.office.title);
+    expect(
+      jobs[0]!.fullTime,
+      `${place.name} (${placeSeed}): fullTime must follow pay.jobId (${pay!.jobId})`,
+    ).toBe(expectedFullTime);
+    expect(
+      jobs[0]!.weeklyHours,
+      `${place.name} (${placeSeed}): weeklyHours must follow job record (${pay!.jobId})`,
+    ).toBe(expectedWeeklyHours);
 
     // No duplicate row written into the local officeJobs table (no second payroll).
     const storedLocal = api
@@ -78,12 +96,23 @@ it("shows a State Representative their seat, pay from official-pay, and staff wi
     ).toBeGreaterThan(0);
     expect(view.jobs[0]!.title).toBe(seat.office.title);
     expect(view.jobs[0]!.annualMinor).toBeGreaterThanOrEqual(0);
+    expect(view.jobs[0]!.fullTime).toBe(expectedFullTime);
+    expect(view.jobs[0]!.weeklyHours).toBe(expectedWeeklyHours);
     expect(
       view.aides.candidates.length,
       `${place.name} (${placeSeed}): officeView.aides.candidates empty for ${seat.office.title}`,
     ).toBeGreaterThan(0);
+    // The seat's other officeView reads: stop switches and nextMeeting.
+    expect(
+      view.stops.some((s) => s.key === "floor"),
+      `${place.name} (${placeSeed}): state legislator missing floor stop switch`,
+    ).toBe(true);
+    expect(
+      view.jobs[0]!.nextMeeting === null ||
+        typeof view.jobs[0]!.nextMeeting === "string",
+    ).toBe(true);
 
-    witnessed = `${place.name} (seed ${placeSeed}): ${view.jobs[0]!.title} (${holderId}), pay=${view.jobs[0]!.annualMinor} minor/yr, payer=${view.jobs[0]!.payer}, staff candidates=${view.aides.candidates.length}`;
+    witnessed = `${place.name} (seed ${placeSeed}): ${view.jobs[0]!.title} (${holderId}), pay=${view.jobs[0]!.annualMinor} minor/yr, payer=${view.jobs[0]!.payer}, fullTime=${view.jobs[0]!.fullTime} (jobId=${pay!.jobId}), weeklyHours=${view.jobs[0]!.weeklyHours}, staff candidates=${view.aides.candidates.length}, stops=[${view.stops.map((s) => `${s.key}:${s.on}`).join(",")}], stopsBody=${view.stopsBody ?? "null"}, nextMeeting=${view.jobs[0]!.nextMeeting ?? "null"}`;
   }
 
   process.stdout.write(
