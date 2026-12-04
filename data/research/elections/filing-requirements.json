@@ -9,7 +9,8 @@
     "offeredIn2026": "false when the office is not on the regular 2026 ballot; the rules still describe its next regular filing",
     "deadline2026": "the 2026-cycle deadline from Ballotpedia's 2026 table (party side) or the FEC 2026 calendar via party-nomination-rules-2026.json (county rows)",
     "minimumAgeByOffice": "an office of the family whose own law sets another age: the upper chamber's (kind legislature-upper) where it asks more than the lower chamber's minimumAge; read by filingRulesFor",
-    "minimumAgeByOfficeCitation": "the section that gives each chamber's age, beside the by-office age"
+    "minimumAgeByOfficeCitation": "the section that gives each chamber's age, beside the by-office age",
+    "minimumAgeCitation": "the section that gives the minimum age, where the row's source page does not"
   },
   "places": {
     "US-AK": {
@@ -1352,7 +1353,7 @@
         "feeInLieuOfSignatures": false,
         "petitionInLieuOfFee": false,
         "partyCandidateVsIndependent": "No fee. Party-endorsed candidates need no petition; challengers petition with party members' signatures. Petitioning candidates file with town registrars then the Secretary of the State.",
-        "minimumAge": 21,
+        "minimumAge": 18,
         "residency": "state resident; district resident",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "Primary petitions to town registrars 63 days before the primary; unaffiliated petitions 90 days before the general (same rule as statewide offices)",
@@ -1360,10 +1361,12 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Connecticut",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
+          "https://portal.ct.gov/SOTS/Election-Services/Candidate-Information/Candidate-Qualifications"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "minimumAgeCitation": "Conn. Const. Art. III, secs. 3 and 4 (senator and representative: at least 18 and an elector of the district), as the Secretary of the State's candidate-qualifications page states them"
       },
       "countyOffice": {
         "office": "County commission / board member",
