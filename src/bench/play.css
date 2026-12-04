@@ -2684,6 +2684,11 @@ body:not(.dev) .dev-only {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  /* A card with more than the panel shows (a long life story) scrolls here, never off the foot.
+     The box reaches into the panel's bottom padding, as the card's text always did, so a card
+     that fits stays still. */
+  overflow-y: auto;
+  margin-bottom: -20px;
 }
 #person-facts .screen-lede {
   margin: 0;
@@ -4817,7 +4822,8 @@ details.entry[open] {
 
 /* The person card as a strip screen: no side figure, the screen carries its own bust and name. */
 #person.dossier {
-  display: block;
+  display: flex;
+  flex-direction: column;
   height: auto;
   max-height: calc(var(--vh) - 2 * var(--gutter));
   width: min(1180px, calc(var(--vw) - 2 * var(--gutter)));

@@ -1,10 +1,10 @@
-/* global process, URL, console, document */
+/* global process, URL, console, document, getComputedStyle */
 // The person card opened from Politics stands as the People card does: the bust in its own column
 // and the name beside it, not under it (S8, Dec 3; Yigo, Guam, seed fee68eee: the card's column was
 // 320 px for a 440 px bust, so the bust slid under the name and its column scrolled sideways).
 // Draws up to six places, opens up to six names on Politics > Government, and checks each card's geometry:
-// the name beside the bust and no sideways scroll. How far a long story runs past the panel is
-// printed, not held: main already runs past it (S8's "Seen").
+// the name beside the bust and no sideways scroll, and the card's body ends inside the panel, scrolling
+// when its story is longer than it shows (S11). What each card holds beyond its panel is printed.
 // BENCH_SEED replays one world. Run against a fresh bench: node tests/src/bench/person-card-politics.browser.mjs
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -81,22 +81,35 @@ try {
           bust: box("#person .mxbust"),
           name: box("#person .strip-name"),
           sideways: left.scrollWidth - left.clientWidth,
-          // How far any column of the card runs past the foot of its panel.
-          past: Math.max(
-            ...[
-              ...document.querySelectorAll(
-                "#person .strip-screen, #person .mx3left, #person .mx3main, #person .mx3col",
+          // The card's body ends inside the panel, and a story longer than it shows scrolls there.
+          body: (() => {
+            const facts = document.querySelector("#person-facts");
+            return {
+              over: Math.round(
+                facts.getBoundingClientRect().bottom - panel.bottom,
               ),
-            ].map((n) => n.getBoundingClientRect().bottom - panel.bottom),
-          ),
+              longer: facts.scrollHeight - facts.clientHeight,
+              scrolls: ["auto", "scroll"].includes(
+                getComputedStyle(facts).overflowY,
+              ),
+            };
+          })(),
         };
       });
       console.log(
-        `Seed: ${life.seed} Place: ${life.placeName}; ${geometry.who}: bust right ${Math.round(geometry.bust.right)}, name left ${Math.round(geometry.name.left)}, past the panel ${Math.round(geometry.past)}`,
+        `Seed: ${life.seed} Place: ${life.placeName}; ${geometry.who}: bust right ${Math.round(geometry.bust.right)}, name left ${Math.round(geometry.name.left)}, the body runs ${geometry.body.over} px past the panel and holds ${geometry.body.longer} px more than it shows`,
       );
       assert.ok(
         geometry.name.left >= geometry.bust.right - 1,
         `${where}: ${geometry.who}'s name starts at ${Math.round(geometry.name.left)}, under the bust that ends at ${Math.round(geometry.bust.right)}`,
+      );
+      assert.ok(
+        geometry.body.over <= 1,
+        `${where}: ${geometry.who}'s card body runs ${geometry.body.over} px past the panel`,
+      );
+      assert.ok(
+        geometry.body.longer <= 1 || geometry.body.scrolls,
+        `${where}: ${geometry.who}'s card holds ${geometry.body.longer} px more than it shows and does not scroll`,
       );
       assert.ok(
         geometry.sideways <= 1,
