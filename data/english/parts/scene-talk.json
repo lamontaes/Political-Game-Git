@@ -107573,10 +107573,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.state-tell.i-won-t-tell-you-to-run-in-place-and-i-won-t-tell-you-not-to-i-ll-tell-you-what",
+      "key": "scene-talk.state-tell.i-won-t-tell-you-to-run-in-place-and-i-won-t-tell-you-not-to-i-will-say-the-part",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "I won't tell you to run in {place}, and I won't tell you not to. I'll tell you what the party left out when they asked you.",
+      "text": "I won't tell you to run in {place}, and I won't tell you not to. I will say the party left out how much of your life a seat takes.",
       "uses": [
         {
           "subject": "scene",
@@ -107599,10 +107599,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-ask.what-did-the-party-leave-out-name",
+      "key": "scene-talk.reply-ask.what-else-did-they-leave-out-name",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What did the party leave out, {name}?",
+      "text": "What else did they leave out, {name}?",
       "uses": [
         {
           "subject": "scene",
@@ -107611,7 +107611,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.state-tell.i-won-t-tell-you-to-run-in-place-and-i-won-t-tell-you-not-to-i-ll-tell-you-what",
+          "after": "scene-talk.state-tell.i-won-t-tell-you-to-run-in-place-and-i-won-t-tell-you-not-to-i-will-say-the-part",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -107786,7 +107786,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-ask.what-did-the-party-leave-out-name",
+          "after": "scene-talk.reply-ask.what-else-did-they-leave-out-name",
           "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
@@ -107813,7 +107813,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-ask.what-did-the-party-leave-out-name",
+          "after": "scene-talk.reply-ask.what-else-did-they-leave-out-name",
           "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
@@ -108432,33 +108432,6 @@
         "key": "routine"
       },
       "bearing": "firm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.follow-press.ask-me-anything-you-like-about-running-for-office-and-then-disagree-if-you-still",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "Ask me anything you like about running for {office}, and then disagree if you still want to.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "disagree",
-          "requiresFacts": ["cause-party-asked", "office"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "press",
-        "key": "routine"
-      },
-      "bearing": "plain",
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
@@ -109209,36 +109182,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.close-promise.place-will-still-be-here-tomorrow-whatever-you-decide",
+      "key": "scene-talk.close-promise.i-ll-be-here-if-you-want-to-talk-about-running-for-office-again",
       "move": "close-promise",
       "kind": "spoken",
-      "text": "{place} will still be here tomorrow, whatever you decide.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "promise",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "requiresFacts": ["cause-party-asked", "place"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "promise",
-        "key": "routine"
-      },
-      "bearing": "calm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.close-promise.take-your-time-i-ll-be-here-if-you-want-to-talk-about-running-for-office-again",
-      "move": "close-promise",
-      "kind": "spoken",
-      "text": "Take your time. I'll be here if you want to talk about running for {office} again.",
+      "text": "I'll be here if you want to talk about running for {office} again.",
       "uses": [
         {
           "subject": "scene",
