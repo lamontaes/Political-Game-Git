@@ -111989,10 +111989,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.all-right-yes-i-ve-run-before-so-the-walk-through-for-office-can-be-short",
+      "key": "scene-talk.reply-agree.alright-yes-i-ve-run-before-so-the-walk-through-for-office-can-be-short",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "All right. Yes, I've run before, so the walk-through for {office} can be short.",
+      "text": "Alright. Yes, I've run before, so the walk-through for {office} can be short.",
       "uses": [
         {
           "subject": "scene",
@@ -112292,10 +112292,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.all-right-then-i-ll-have-to-be-the-best-candidate-on-vote-day",
+      "key": "scene-talk.reply-agree.alright-then-i-ll-have-to-be-the-best-candidate-on-vote-day",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "All right. Then I'll have to be the best candidate on {vote-day}.",
+      "text": "Alright. Then I'll have to be the best candidate on {vote-day}.",
       "uses": [
         {
           "subject": "scene",
