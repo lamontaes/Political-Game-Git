@@ -323,10 +323,18 @@ function worded(
 }
 
 /**
- * The person's own newest race as the paper tells it, from the count's public
- * record: who won or lost the race for which office, and against whom.
+ * What the paper's election story says about the race itself, not about who
+ * won it: a loss is told with these (the seats of a race for several, who took
+ * them and the office's body) and keeps its own name, office and opponent.
  */
-export function wordOwnResult(
+const RACE_FACTS = new Set(["atLarge", "winners", "lasts", "seats", "body"]);
+
+/**
+ * The facts the paper tells a person's own newest race from, win or loss: their
+ * own name, office and opponent, and for a race the count's reader can read,
+ * the race's facts (a win's whole story, a loss's seats and who took them).
+ */
+export function ownResultFacts(
   core: CoreState,
   race: NonNullable<ReturnType<typeof ownRace>>,
   personId: string,
@@ -356,9 +364,12 @@ export function wordOwnResult(
   };
   // A win is told as the paper tells the same count (printed-words'
   // election story): the votes to the runner-up, the seats of an at-large
-  // race and who took them, all read from the count's own record. The
-  // hand-built facts above (name, office, opponent) are what a loss keeps
-  // and what a count the paper cannot read falls back to.
+  // race and who took them, all read from the count's own record. A loss is
+  // told from the same reader, so a race for several seats says so for the
+  // person who lost it as it does for one who won; only what speaks for the
+  // winner (their name, that they won, the count they won by) is left out.
+  // The hand-built facts above (name, office, opponent) are what a loss keeps
+  // as its own and what a count the paper cannot read falls back to.
   const told = race.won
     ? printedFacts(core, {
         id: `own:${record.id}`,
@@ -371,6 +382,37 @@ export function wordOwnResult(
         },
       })
     : null;
+  if (!race.won && race.rival) {
+    const paper = printedFacts(core, {
+      id: `own:${record.id}`,
+      kind: "press.printed",
+      date: core.date,
+      facts: {
+        sourceRecordId: record.id,
+        winnerId: race.rival.id,
+      },
+    });
+    // Only a race for several seats: a loss in a race for one seat is told
+    // as it was.
+    if (paper?.facts.atLarge)
+      for (const [key, fact] of Object.entries(paper.facts))
+        if (RACE_FACTS.has(key)) facts[key] = fact;
+  }
+  return { record, facts, told };
+}
+
+/**
+ * The person's own newest race as the paper tells it, from the count's public
+ * record: who won or lost the race for which office, and against whom.
+ */
+export function wordOwnResult(
+  core: CoreState,
+  race: NonNullable<ReturnType<typeof ownRace>>,
+  personId: string,
+) {
+  const own = ownResultFacts(core, race, personId);
+  if (!own) return null;
+  const { record, facts, told } = own;
   const story =
     (told &&
       worded(core, record.id, told.kind, personId, told.facts, told.turn)) ||
