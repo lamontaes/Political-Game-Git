@@ -94,6 +94,8 @@ interface ResearchChamber {
 interface ResearchExecutive {
   readonly key: string;
   readonly title: string;
+  readonly seats?: number;
+  readonly staggered?: boolean;
   readonly termYears?: number;
   readonly nextRegularElectionYear?: number;
   /** The first day of the office's first term, for an office created after the game opens. */
@@ -561,13 +563,46 @@ function statewidePartyOf(stateKey: string, key: string): string | null {
   return row.party;
 }
 
-/** A state's statewide elected office (the governor or another executive) with its one seat. */
+/** A state's statewide elected office (the governor, another executive, or a multi-seat board) with its seats. */
 function executiveOffice(
   stateKey: string,
   date: string,
   executive: ResearchExecutive,
 ): OfficeWithSeats {
   const id = `office:${stateKey}:${executive.key}`;
+  const count = Math.max(1, executive.seats ?? 1);
+  const termYears = executive.termYears ?? 4;
+  const startYear = Number(date.slice(0, 4));
+  const staggered = count > 1 && executive.staggered === true;
+  // The research's next election, as of its own date, moved to the
+  // first one of the same cycle not before the start. A staggered
+  // multi-seat board holds elections every two years across its seats.
+  const nextElectionYear = executive.nextRegularElectionYear
+    ? firstCycleYear(
+        executive.nextRegularElectionYear,
+        staggered ? 2 : termYears,
+        startYear,
+      )
+    : undefined;
+  const party =
+    executive.key === "governor"
+      ? (governorParty.get(stateKey) ?? null)
+      : statewidePartyOf(stateKey, executive.key);
+  const cycles = Math.max(1, Math.floor(termYears / 2));
+  const seats: SeatInput[] = Array.from({ length: count }, (_, index) => ({
+    id:
+      count === 1
+        ? `seat:${stateKey}:${executive.key}`
+        : `seat:${stateKey}:${executive.key}:${index}`,
+    officeId: id,
+    district: null,
+    index,
+    coversTown: true,
+    ...(staggered && nextElectionYear !== undefined
+      ? { electionYear: nextElectionYear + (index % cycles) * 2 }
+      : {}),
+    party,
+  }));
   return {
     office: {
       id,
@@ -576,19 +611,12 @@ function executiveOffice(
       governmentName: stateNameOf(stateKey),
       kind: executive.key,
       title: executive.title,
-      seats: 1,
-      termYears: executive.termYears ?? null,
-      // The research's next election, as of its own date, moved to the
-      // first one of the same cycle not before the start.
-      ...(executive.nextRegularElectionYear
-        ? {
-            nextElectionYear: firstCycleYear(
-              executive.nextRegularElectionYear,
-              executive.termYears ?? 4,
-              Number(date.slice(0, 4)),
-            ),
-          }
+      seats: count,
+      ...(executive.staggered !== undefined
+        ? { staggered: executive.staggered }
         : {}),
+      termYears: executive.termYears ?? null,
+      ...(nextElectionYear !== undefined ? { nextElectionYear } : {}),
       elected: true,
       districted: false,
       coversTown: true,
@@ -604,19 +632,7 @@ function executiveOffice(
         estimate: true,
       }),
     },
-    seats: [
-      {
-        id: `seat:${stateKey}:${executive.key}`,
-        officeId: id,
-        district: null,
-        index: 0,
-        coversTown: true,
-        party:
-          executive.key === "governor"
-            ? (governorParty.get(stateKey) ?? null)
-            : statewidePartyOf(stateKey, executive.key),
-      },
-    ],
+    seats,
   };
 }
 
