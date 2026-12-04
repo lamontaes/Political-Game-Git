@@ -7,7 +7,6 @@ import { makeButton, buttonRow } from "./button.mjs";
 import {
   stripBoard,
   stripSection,
-  moneyFigure,
   dotRows,
   introText,
   nameLink,
@@ -16,6 +15,8 @@ import {
 import { moneyWords, dateWords } from "../../english/plain-words.mjs";
 import { speechCard, debateCard, platformCard } from "./campaign-acts.mjs";
 import { pager } from "./pager.mjs";
+import { factRow } from "./list-row.mjs";
+import { campaignPage } from "./campaign-head.mjs";
 
 /**
  * A sentence with each candidate's name in it opening their card (owner, Dec 1, P40: "it won't let
@@ -495,7 +496,9 @@ export async function campaignParts(ctx, keep = null) {
         return b;
       },
     );
-    part.tab = stripBoard({
+    // The race across the top (the 2026-11-04 campaign board mock): its office, the day it is
+    // decided and the money raised, so the board says which race it is before anything else.
+    const board = stripBoard({
       className: "campaign-board",
       columns: [
         [
@@ -521,12 +524,8 @@ export async function campaignParts(ctx, keep = null) {
           stripSection(
             2,
             labelsC.money,
-            moneyFigure(moneyWords(campaign.raisedMinor)),
             dotRows([
-              {
-                label: labelsC.raised,
-                value: moneyWords(campaign.raisedMinor),
-              },
+              // Raised stands in the header strip, large.
               { label: labelsC.spent, value: moneyWords(campaign.spentMinor) },
               { label: labelsC.volunteers, value: String(campaign.volunteers) },
               { label: labelsC.doors, value: String(campaign.doors) },
@@ -640,6 +639,20 @@ export async function campaignParts(ctx, keep = null) {
           buttonRow(more),
         ],
       ],
+    });
+    part.tab = campaignPage({
+      title: contest?.title ?? "",
+      facts: contest?.electionDate
+        ? [
+            factRow(
+              ctx.controls.localRaces.electionDay,
+              dateWords(contest.electionDate),
+            ),
+          ]
+        : [],
+      raisedLabel: labelsC.raised,
+      raised: moneyWords(campaign.raisedMinor),
+      board,
     });
     parts.push(part);
   }

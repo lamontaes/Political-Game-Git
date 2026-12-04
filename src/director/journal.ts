@@ -19,6 +19,7 @@ import {
   billTitleOf,
   billTitleSaid,
 } from "../english/bill-names";
+import { amountSubjectAt } from "../english/bill-sections";
 import { topicInSentence } from "../english/policy-names";
 import { laterRecordsOf, officePhrase } from "./journal-later";
 import type { CoreState, IsoDate, PersonId, PersonState } from "../core2/types";
@@ -45,6 +46,7 @@ import {
   wordJournalLine,
   type Fact,
   type JournalMove,
+  JOURNAL_WORDS,
   type JournalWords,
   type MemoirField,
 } from "../english/journal-words";
@@ -79,6 +81,8 @@ import { OFFICE_ACT, OFFICE_DAY_MODULE_ID } from "../core2/modules/office-day";
 
 /** The school year's end, as the director keeps its moment. */
 const SCHOOL_FINISHED = "event:school.finished";
+/** A letter from a relative who lives elsewhere (the kin-contact record). */
+const KIN_LETTER = "event:family.contact";
 /** The id prefix of the past-work engine's records (src/core2/past-work.ts). */
 const PAST_WORK_PREFIX = "past-work:";
 /** The facts that say when, not what: two tellings differing only in these are one. */
@@ -89,6 +93,8 @@ const TIME_FACTS = new Set(["age", "span", "when", "held"]);
 const rewordings = P.two * P.two * P.two;
 const zero = P.zero;
 const one = P.one;
+/** A letter's own record id begins with its kind. */
+const KIN_LETTER_RECORD = `${KIN_LETTER.slice(KIN_LETTER.indexOf(":") + one)}:`;
 
 export interface JournalLine {
   id: string;
@@ -244,8 +250,14 @@ export function lawTopic(
   const law = coreAPI(core as CoreState)
     .moduleState(LAWS_MODULE_ID)
     .table("laws")
-    .get(lawId) as unknown as LawRowInput | undefined;
-  const text = law ? topicInSentence(law.series) : null;
+    .get(lawId) as unknown as (LawRowInput & { level?: string }) | undefined;
+  // An amount is said at its own law's level, as the scenes say it: the
+  // federal income tax is "the federal income tax rate", never the bank's
+  // "the local income tax rate" (Bradford, New Hampshire, seed jy-1751).
+  const text = law
+    ? ((law.level ? amountSubjectAt(law.series, law.level) : undefined) ??
+      topicInSentence(law.series))
+    : null;
   return text ? { text, recordIds: [lawId] } : undefined;
 }
 
@@ -1079,6 +1091,18 @@ function officeActMoments(
     });
 }
 
+/**
+ * The key a row's `oncePer` names: one fact's text, or several facts' joined
+ * ("other+office"), a fact the record lacks counting as empty. A moment with
+ * none of them is not held to once.
+ */
+function onceKey(oncePer: string, facts: Facts): string | undefined {
+  const texts = oncePer.split("+").map((name) => facts[name]?.text);
+  return texts.some((text) => text !== undefined)
+    ? texts.map((text) => text ?? "").join("|")
+    : undefined;
+}
+
 export function composeJournal(
   core: Readonly<CoreState>,
   director: Director,
@@ -1233,6 +1257,67 @@ export function composeJournal(
           text: properName(school.name),
           sourceRecordIds: [moment.causeId, school.schoolId],
         };
+    }
+    // A relative's letters, told a season at a time (the row's oncePer is
+    // the relative and the season): the first from them as a letter, and
+    // each later season as one line that sums up that season's letters
+    // without counting them (journal-writer, rule 3: "Repeated things are
+    // summarized, never counted"; Tice, Florida, seed 1751af4b: eight
+    // letters in ten months and no line of them; Deerfield, Massachusetts,
+    // seed jy-1751: one line in March, then nothing until October).
+    if (moment.causeKind === KIN_LETTER) {
+      const from = moment.counterpartIds.join(",");
+      const through = options.through ?? core.date;
+      // One season table for every place (SG-DIRECTOR-journal-seasons-one-table).
+      const seasons = (words ?? JOURNAL_WORDS).seasonWords ?? [];
+      // The season a day falls in, by its month's word; a season that runs
+      // over the new year (December into January) is the next year's.
+      const seasonOf = (date: string) => {
+        const [yearText, monthText] = date.split("-");
+        const month = Number(monthText);
+        const year =
+          Number(yearText) +
+          (month === seasons.length && seasons.at(-one) === seasons[zero]
+            ? one
+            : zero);
+        return { word: seasons[month - one], key: `${year}` };
+      };
+      const season = seasonOf(moment.date);
+      const letters = book.moments.filter(
+        (letter) =>
+          letter.causeKind === KIN_LETTER &&
+          letter.date <= through &&
+          letter.counterpartIds.join(",") === from,
+      );
+      const first = !letters.some((letter) => letter.date < moment.date);
+      const thisSeason = letters.filter((letter) => {
+        const other = seasonOf(letter.date);
+        return other.word === season.word && other.key === season.key;
+      });
+      if (season.word) {
+        facts.season = {
+          text: season.word,
+          sourceRecordIds: [moment.causeId],
+        };
+        facts["season-of"] = {
+          text: `${season.word} ${season.key}`,
+          sourceRecordIds: [moment.causeId],
+        };
+      }
+      // A season still running when the Journal is read is not yet a
+      // season of letters, however many have come.
+      const now = seasonOf(through);
+      const running = now.word === season.word && now.key === season.key;
+      facts.kept = {
+        text: first
+          ? "first"
+          : thisSeason.length > one && !running
+            ? "through"
+            : "again",
+        sourceRecordIds: first
+          ? [moment.causeId]
+          : thisSeason.map((letter) => letter.causeId),
+      };
     }
     if (moment.causeKind === "work:opening") {
       const employer = employerOf(person.jobId);
@@ -1696,6 +1781,8 @@ export function composeJournal(
   let chapterKind: string | undefined;
   const toldOnce = new Set<string>();
   const beatEntries = new Map<string, JournalLine>();
+  // The wordings a run's row has told each person in (row.wordOnce).
+  const wordings = new Map<string, Set<string>>();
   // What each beat has told already, by its facts: the same parent going to
   // the same employer is told once.
   const beatTold = new Map<string, Set<string>>();
@@ -1766,15 +1853,20 @@ export function composeJournal(
       continue;
     const facts = factsFor(moment);
     if (!facts) continue;
-    const once = row.oncePer ? facts[row.oncePer]?.text : undefined;
-    if (once !== undefined) {
-      if (toldOnce.has(`${row.kindPrefix}|${once}`)) continue;
-      toldOnce.add(`${row.kindPrefix}|${once}`);
-    }
+    // A row told once per a fact, or per several joined by "+" (a volunteer's
+    // evenings in one race, "other+office"), holds that key once a line of it
+    // is told: a moment that finds no line leaves it for the next (Tice,
+    // Florida, seed 1751af4b: the school year's last day had no line and
+    // kept the next day's graduation untold; Tumalo, Oregon, seed road-1:
+    // "a volunteer knocked on 37 doors" told nine times in one race).
+    const key = row.oncePer ? onceKey(row.oncePer, facts) : undefined;
+    const once = key === undefined ? undefined : `${row.kindPrefix}|${key}`;
+    if (once !== undefined && toldOnce.has(once)) continue;
     const sourceIds = [moment.causeId];
     // A setting is where life happened, not something that happened: it
     // neither opens a chapter nor titles one.
     if (row.entry === "setting") {
+      if (once !== undefined) toldOnce.add(once);
       const employer = facts.employer?.sourceRecordIds.at(-one);
       if (employer) employerIds.push(employer);
       continue;
@@ -1913,6 +2005,23 @@ export function composeJournal(
           sourceIds,
         );
     else {
+      const wordedFor = row.wordOnce
+        ? `${row.kindPrefix}|${subjectOf(moment) ?? ""}`
+        : undefined;
+      // A run's first told line is told as its start, though it began
+      // before the Journal does (Tumalo, Oregon, seed road-1: "My
+      // grandmother wrote again in the winter." with no letter before it).
+      if (
+        wordedFor !== undefined &&
+        row.firstToldStage &&
+        row.stageFact &&
+        facts[row.stageFact] &&
+        !wordings.has(wordedFor)
+      )
+        facts[row.stageFact] = {
+          text: row.firstToldStage,
+          sourceRecordIds: [moment.causeId],
+        };
       const wordLine = (key: string) =>
         render(
           {
@@ -1935,21 +2044,43 @@ export function composeJournal(
         );
       event = wordLine(moment.id);
       // Two tellings in one entry never read the same: a sentence the beat
-      // has said already takes another wording.
+      // has said already takes another wording. A row that sums up a run
+      // (a relative's letters, a season at a time) never tells one person
+      // in a wording it used for them before, whatever its facts: once its
+      // wordings are spent the run has been told (Goochland, Virginia, seed
+      // c69da5e842: "My sister kept writing to me all summer." then "... all
+      // fall.").
       const said = moment.beat
         ? beatEntries.get(moment.beat)?.text.toLowerCase()
         : undefined;
+
+      const shapeOf = (text: string) =>
+        Object.entries(facts).reduce(
+          (shape, [key, fact]) =>
+            fact.text
+              ? shape.split(fact.text.toLowerCase()).join(`{${key}}`)
+              : shape,
+          text.toLowerCase(),
+        );
+      const repeats = (text: string) =>
+        !!said?.includes(text.toLowerCase()) ||
+        (wordedFor !== undefined &&
+          !!wordings.get(wordedFor)?.has(shapeOf(text)));
       for (
         let again = one;
-        event &&
-        said?.includes(event.text.toLowerCase()) &&
-        again <= rewordings;
+        event && repeats(event.text) && again <= rewordings;
         again += one
       )
         event = wordLine(`${moment.id}:again:${again}`);
-      if (event && said?.includes(event.text.toLowerCase())) event = null;
+      if (event && repeats(event.text)) event = null;
+      if (event && wordedFor !== undefined)
+        wordings.set(
+          wordedFor,
+          (wordings.get(wordedFor) ?? new Set()).add(shapeOf(event.text)),
+        );
     }
     if (!event) continue;
+    if (once !== undefined) toldOnce.add(once);
     // The same thing is told once in a beat: the same kind, the same people
     // and the same facts, whenever it happened.
     if (moment.beat) {
@@ -2308,7 +2439,12 @@ export function composeJournal(
   const kept = chapters.filter((row) => row.lines.length > zero);
   // Every moment the entries tell, the ledger's and the history's, so a
   // line whose record the one before caused is joined by that cause.
-  linkLines(core, momentsById, kept);
+  linkLines(
+    core,
+    momentsById,
+    kept,
+    director.ledger.opening?.date ?? core.startedAt,
+  );
   // A line its records say came of the one before opens on that ("Because
   // of that, ..."); one after a month or more, on the time that passed
   // ("Three months later, ..."). Feeling and a short wait need no words.
@@ -2317,7 +2453,15 @@ export function composeJournal(
     const facts = lineFacts.get(line.id);
     if (!link || !facts || framed.has(line.id)) continue;
     const span = spanSaid(link.days);
-    const later = link.by === "time" && span !== spanSaid(zero);
+    // A line that already says its season ("... again that fall") has its
+    // time: the span before it would be a second time marker in one
+    // sentence (Fort Novosel, Alabama: "Three months afterward, I heard from
+    // my brother again that fall.").
+    const season = facts.season?.text;
+    const saysSeason =
+      season !== undefined &&
+      new RegExp(`\\b${season}\\b`, "i").test(line.text);
+    const later = link.by === "time" && span !== spanSaid(zero) && !saysSeason;
     if (link.by !== "cause" && !later) continue;
     const frame = render(
       {
@@ -2371,10 +2515,17 @@ function linkLines(
     }
   >,
   chapters: JournalChapter[],
+  playBegins: string,
 ): void {
   let before: JournalLine | undefined;
   for (const line of chapters.flatMap((chapter) => chapter.lines)) {
-    if (before) {
+    // The first line of the life as it is played follows nothing: the line
+    // before it is the history before the first day of play (the years before
+    // the start, and the days the warm-up ran), a gap the player did not
+    // live, and "that" would have nothing the player saw to point at
+    // (Portis, Kansas, seed f924381a: "Seventeen years after that, I got a
+    // letter from my brother.").
+    if (before && !(before.date < playBegins && line.date >= playBegins)) {
       const earlier = before;
       const days = daysBetween(
         makeIsoDate(earlier.date),
@@ -2397,26 +2548,37 @@ function linkLines(
       // are joined by the time between them.
       const work = (ids: readonly string[]) =>
         ids.some((id) => id.startsWith(PAST_WORK_PREFIX));
+      const letters = (ids: readonly string[]) =>
+        ids.some((id) => id.startsWith(KIN_LETTER_RECORD));
       const working =
         work(line.sourceRecordIds) && work(earlier.sourceRecordIds);
+      // Two lines of letters are one correspondence: a letter does not
+      // cause the next season's, whatever the ledger links (Bradford, New
+      // Hampshire, seed jy-1751: "As a result, my uncle wrote to me again
+      // that fall"). They are joined by the time between them.
+      const writing =
+        letters(line.sourceRecordIds) && letters(earlier.sourceRecordIds);
       // A record the line before already cites as its own reason ("when my
       // daughter was born, I left ...") is the same event told twice, never
       // its effect: the later telling joins by time.
       const toldBefore = (name: string) =>
         line.sourceRecordIds.includes(name) &&
         earlier.sourceRecordIds.includes(name);
-      const shared = working
-        ? []
-        : line.sourceRecordIds.flatMap((id) =>
-            [...namesOf(core, id)]
-              .filter((name) => theirs.has(name) && !toldBefore(name))
-              .flatMap((name) => [theirs.get(name)!, id]),
-          );
-      const echoed = line.momentIds.some((id) =>
-        moments
-          .get(id)
-          ?.echoes.some((echo) => earlier.momentIds.includes(echo.earlierId)),
-      );
+      const shared =
+        working || writing
+          ? []
+          : line.sourceRecordIds.flatMap((id) =>
+              [...namesOf(core, id)]
+                .filter((name) => theirs.has(name) && !toldBefore(name))
+                .flatMap((name) => [theirs.get(name)!, id]),
+            );
+      const echoed =
+        !writing &&
+        line.momentIds.some((id) =>
+          moments
+            .get(id)
+            ?.echoes.some((echo) => earlier.momentIds.includes(echo.earlierId)),
+        );
       const mood = moodOf(moments.get(line.momentIds[zero] ?? ""));
       const felt =
         mood !== zero &&
