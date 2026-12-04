@@ -3159,60 +3159,6 @@
       "elements": ["concession-congratulates-by-a-call-mentioned-in-passing"]
     },
     {
-      "key": "scene-talk.follow-plea.please-for-everyone-who-worked-on-office-make-the-call",
-      "move": "follow-plea",
-      "kind": "spoken",
-      "text": "Please, for everyone who worked on the race for {office}, make the call.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "plea",
-          "role": "asker",
-          "purpose": "concession-call",
-          "key": "loss",
-          "after": ["refuse"],
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "plea",
-        "key": "loss"
-      },
-      "elements": ["concession-night-situation"]
-    },
-    {
-      "key": "scene-talk.follow-plea.i-know-it-hurts-please-call-opponent",
-      "move": "follow-plea",
-      "kind": "spoken",
-      "text": "I know it hurts. Please call {opponent}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "plea",
-          "role": "asker",
-          "purpose": "concession-call",
-          "key": "loss",
-          "after": ["refuse"],
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "plea",
-        "key": "loss"
-      },
-      "elements": ["concession-night-situation"]
-    },
-    {
       "key": "scene-talk.close-thank.thank-you-for-calling-opponent-it-was-a-gracious-thing-to-do",
       "move": "close-thank",
       "kind": "spoken",
@@ -3975,7 +3921,17 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": ["answer", "tell"],
+          "after": "answer",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "tell",
           "requiresFacts": ["place"]
         }
       ],
