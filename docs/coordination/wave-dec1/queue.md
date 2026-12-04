@@ -63,6 +63,7 @@ Each row says whether a ruling on record decided it or it is a bridge. What the 
 8. **Story A's SA7, how to turn the sameness gate green** (Story A, #10703, 06:15 UTC: red in all five kinds since the gate came in, and only more differently built lines can fix it). **Bridge.** Grepped the rulings sources for "sameness"; the owner's words rule, as `docs/coordination/refactor/story-split-2026-11-26.md:21` gives it, makes the gate one of a part's tests, and the CTO's 10:20 p.m. line sets the batch rule while main is red. Nothing decides adding lines across five kinds, and the Drive search for "sameness gate" found nothing on point. Tonight is one pilot, SA7a (the Inaugural send-off frame). For the CTO: the other four kinds, and whether to regenerate the gate's inputs, which predate the `said` fact (Story A, 06:14 UTC).
 9. **SA6's sameness numbers** (#11398, Story A, 06:14 UTC). On the committed inputs they match main, because its two lines can't play there. On fresh rows its pair rate is 9.0% against main's 8.6%. By the CTO's 10:20 rule a batch that changes lines is no worse than main on the same inputs, which it meets. For the CTO: whether fresh rows count. Congress grades it meanwhile.
 10. **Who changes E8's confront reply "Is that your business?"** (the deputy's 1:20 a.m. post and E8's line below gave it two writers). **Bridge.** E8's line below says "Story B rewrites the ones still in it (SB5)", and the CTO's 11:03 p.m. line says the reply is "changed in place to fit everywhere it plays, or deleted". The 1:20 a.m. post took the first option for Elections while Story B rewrote it in SB5. So at 1:38 a.m. ET the deputy took the second option for E8, so the line has one writer: Elections deletes its version on `elections/e8` if `tests/src/bench/filing-counter-petition.test.ts` still passes without it (`:150` asks the clerk's first round for 3 or more replies), and SB5 brings Story B's two rewrites. If the test fails without it, the reply stays as it is at `188b6139` until the deputy answers the failure, and that answer becomes a row here. For the CTO: confirm.
+11. **Which won lives count for a check that needs a win** (Story A, #10703, 06:33 UTC, asking for the seeds of contested wins). **Decided on record, not a bridge:** C5's line below, "Play a drawn life that wins a council seat (draw until one wins ...)". A won life counts when its place was drawn, not chosen. For each seed replayed, the post says how its place was picked and names the lives passed over. Congress's concession-call line below treats `road-1` apart from "one drawn seed", so each seed says which it is.
 
 ## Elections
 
@@ -282,7 +283,7 @@ Each row says whether a ruling on record decided it or it is a bridge. What the 
 - `done (posted 04:26 UTC: one exact cut, about 0.3 s, under the 0.4 s bar; no PR, the branch stays)` **SP8. Rows 5 to 10 of your SP5 table, read for repeats:** `performPlanned` (`src/core2/life.ts:465`, 6.8 s), the press calendar (`press.ts:481`, 3.65 s), world legislating (`world-legislating.ts:1146`, 3.5 s), meetings (`meetings.ts:160`, 2.95 s), jobs (`jobs.ts:5773`, 2.3 s) and the office day (`office-day.ts:686`, 2.0 s). Use SP5's method: count the repeats, then cut only what's exact.
   - **Done when:** each row is posted with its repeat count, and each cut is up with a byte-identical records proof at three drawn seeds and its profiled seconds before and after.
 
-- **SP13, after SP11's C7 read: re-cut #10370 from main** (deputy CTO, Dec. 4, 1:15 a.m. ET; #10370 is red on main at `PURCHASE_REACH_SEED=32b1d041bff89718`, 05:55 UTC). Its test moved to `tests/src/core2/purchase-tax-counted-reach.test.ts`. On `speed/sp13` from main, carry #10370's change (hold the sales-tax reach to the most counted people the town had on any day of the window, as its body traces: staff hires turn counted households into full people) into that file, with its release note. Open it as a draft whose body names #10370 as superseded, the red seed, and a second drawn seed it passes at. It merges after the CTO's line on #10377 (overnight row 5).
+- `up #11401 (draft, 06:32 UTC; waits on the CTO's test-change line)` **SP13, after SP11's C7 read: re-cut #10370 from main** (deputy CTO, Dec. 4, 1:15 a.m. ET; #10370 is red on main at `PURCHASE_REACH_SEED=32b1d041bff89718`, 05:55 UTC). Its test moved to `tests/src/core2/purchase-tax-counted-reach.test.ts`. On `speed/sp13` from main, carry #10370's change (hold the sales-tax reach to the most counted people the town had on any day of the window, as its body traces: staff hires turn counted households into full people) into that file, with its release note. Open it as a draft whose body names #10370 as superseded, the red seed, and a second drawn seed it passes at. It merges after the CTO's line on #10377 (overnight row 5).
   - **Done when:** "Speed: SP13 up as #N" (draft).
 - **SP14, read first: `dev-scene.test.ts` times out** (deputy CTO, Dec. 4, 1:30 a.m. ET; Congress on #11380, 06:20 UTC: 280 s at Gulfport, FL, seed `48bc3321f9b5e311`, 546 s in CI, and red on a clean main too, by its report). Run it on main at that seed and post its time and where the time goes, with the file and line. If a step repeats work, cut it with a byte-identical records proof (the `speed-work` skill). Never raise the timeout: that's a test change, which waits for the CTO.
   - **Done when:** "Speed: SP14 posted" with the time on main and the cause, and the fix up if there's an exact cut.
@@ -462,6 +463,7 @@ The deputy CTO's old-PR triage, Dec. 3 (#10703, 02:49 and 03:08 UTC). Each line 
   - #10340, a check first: a story a housemate opens a talk on isn't recorded as told to the player. `src/director/conversation.ts:6025` records it only on the "brought" path. Re-cut it if that's still wrong.
   - #10404, with `story-lead/dev-force-plays` and Story B's `swearing-in` row, read together against C11's change to the same file: dev mode's force builds each scene's cause for its own world's player, and `scene-force-map.json` still has a `justice.released` row with empty facts.
   - #10480's guard in `src/director/purpose-scene.ts`, an engine-only director fix, once its engine part (Elections, above) is on main.
+  - #9685: part B of pool item `director-cap-on-scene-repeats`: delete the director's season cap and the player-ask exemptions (part A is on main). The cap moved from `scheduling.ts` to `src/director/board.ts` (the `season-cap` reason at `:72`, `seasonFull` and `pressedByPlayer` at `:221` and `:328-349`), and `scripts/dialogue-batch/cap-year.ts:35` and `scripts/words/bribe-walk.ts:370` still read `seasonCap`, so it's re-cut onto `board.ts`.
 - **Screens:**
   - #11134, the person card port, with S8.
   - #9853: the campaign board names your race, its election day and the money raised, re-cut onto main's rebuilt board.
@@ -471,8 +473,13 @@ The deputy CTO's old-PR triage, Dec. 3 (#10703, 02:49 and 03:08 UTC). Each line 
   - #10374: each government's officers under its own name, with titles as written (main files them under one `whoRuns` section, `play.mjs:5025`, and lowercases every relation, `strips.mjs:199`). Check whether the 134 names run together on the State Representative's page at Excelsior, MN have the same cause.
   - #10398: the town's officers on the town's tab, the county's on the county's.
   - #10406, a check first: does M0-05 still fail when a town opens with nobody aged 17 or 18 and no player is given? `src/bench/progress.ts` keeps the strict filter. Re-cut it if so.
+  - #10600: a long name in a bill's row wraps in its column instead of scrolling it sideways (`src/bench/play.css:3519-3524`).
+  - #10612: the player's own line is a row of its own in every talk, with face and name (main has only `.talk-lines .history.mine`, `play.css:2135`).
+  - #9790: a bill's dev card keeps room for the bill (`src/bench/ui/dev-bill-card.mjs:47`), and a territory's Senate is named by its body. Its two pictures stay out of Git (`AGENTS.md`, proof images).
 - **World (Neon), once its numbered items are built:** #10279's last piece: `priceLevel` (`src/core2/modules/counted-moves.ts:194`) reads each state's newest price level from a fixed table, a pin under his Nov. 16 rule. Read the world's own prices instead.
+  - #9796: a state's term is read from the country tier's kept months. `src/core2/term-read.ts:21` and `:255` still read `stateFigures` from the regional table (pool item `term-read-state-figures-from-the-tier`, open).
 - **The session that holds Jobs** (none runs now): #10088's fixed list of 38 kinds in `town-workplaces.ts`, which `OWNER-DECISIONS.md` line 895 calls a defect. Towns open with the businesses their own economy holds, never one of each kind from a typed list. Re-cut from main; #10088 closes.
+  - #9662: health premiums come out of each paycheck, full and counted. Main's coverage module was rewritten since (`src/core2/modules/coverage.ts`), so it's rebuilt there, with a played-world proof.
 - **When the Story account is back:**
   - #9840: address lines.
   - #10606: asked-before lines.
@@ -493,6 +500,10 @@ The deputy CTO's old-PR triage, Dec. 3 (#10703, 02:49 and 03:08 UTC). Each line 
   - #10483: the study committee's news lede says "most members favor the bill" whatever the members said (`news.json:14294`).
   - #10489: the floor debate's lines know the chamber (`floor-debate-facts.ts:128`). It's stacked on #10158.
   - **The Codex writers' review drafts** (deputy CTO, Dec. 4, 12:45 a.m. ET, read against main: none of their lines is in a bank on main; each writes a file under `docs/story/review/`). The held hearing: #10426, and #10473 with its `legislature.ts` and `purpose-arcs.json` change. The study committee: #10437, with its `purpose-scene.ts` facts. The party chair's invitation: #10439. The hearing witness: #10441 and #10449. A resident on a law in force: #10452, #10454 and #10464. Floor questions: #10494. Floor debates: a bottle deposit, #10505, with its `floor-debate-facts.ts`, `legislature.ts` and `purpose-scene.ts` code first; a union fee, #10578; rent stabilization, #10589.
+  - #9125: a township head's address says the place and board as people name them (pool item `words-address-place-and-board-said-as-the-place-names-them`, open). Main keeps two rules for it (`placeOfBody`, `src/core2/offices-local.ts:48`; `realmOfForm`, `src/director/local-address.ts:131`). Its test pins three towns, so its re-cut draws them.
+  - #9706's open part: the central bank's titles come from `said-as.json` (`src/bench/printed-words.ts:542` types "Federal Reserve governor"). Its other part, deleting the unread address forms, is on main.
+  - #10618's open part: a fee-level bill says its percent is of today's fee (`valueWords`, `src/english/bill-sections.ts:146-165`, says a bare percent). Its bill rows landed with #10613.
+  - The split stack's children #10689, #10695 and #10702, on #10683, #10684 and #10686 (none of them on main), re-cut from main when the split resumes.
   - Reader's R5 "for Story" list (#10703, 03:28 UTC): the Journal repeats at Whitehall and Danby, a council candidate asked about handgun ages and power-plant carbon, and the day-one lines.
 
 **The PRs these lines carry** (CTO, Dec. 3, 11:07 p.m. ET, read from GitHub): each PR's branch and head, and its state (updated by the deputy, Dec. 4, 1:40 a.m. ET). A PR closes with the triage comment once its line above is on main; its branch stays.
@@ -588,6 +599,18 @@ The deputy CTO's old-PR triage, Dec. 3 (#10703, 02:49 and 03:08 UTC). Each line 
 | #11139 | `claude/pt-box-red-budget-amend`                | `c200c158bd` | open   |
 | #11146 | `claude/pensive-shannon-swjz95-chair`           | `e52ecd6040` | open   |
 | #11182 | `story-speeches/local-frame`                    | `64338231e1` | open   |
+| #9125  | `claude/project-thread-wjcxk1`                  | `68c3dfdb81` | open   |
+| #9662  | `claude/project-thread-ciu8bz-deduct`           | `f55141bd19` | open   |
+| #9685  | `claude/project-thread-5xxtfa-cap-b`            | `4d11f44fc7` | open   |
+| #9706  | `claude/project-thread-lcf812-words-b2b`        | `4adcf6b838` | open   |
+| #9790  | `claude/screens-bill-dev-panel`                 | `d2b5fe7b95` | open   |
+| #9796  | `claude/project-thread-78e8u3`                  | `eaa85ee725` | open   |
+| #10600 | `claude/pt-bills-mx3col-width`                  | `778437aa12` | open   |
+| #10612 | `claude/pt-talk-player-row`                     | `c9de2f8a30` | open   |
+| #10618 | `story/words-fee-unit`                          | `506e9d80ec` | open   |
+| #10689 | `claude/pensive-shannon-swjz95-dates`           | `be8e338059` | open   |
+| #10695 | `claude/pensive-shannon-swjz95-doors`           | `aa1a3ba8ca` | open   |
+| #10702 | `claude/pensive-shannon-swjz95-w6-bring-it-up`  | `7dd04419f0` | open   |
 | #10426 | `codex/writer-b-held-dialogue`                  | `cbbc8ac426` | closed |
 | #10437 | `codex/writer-b-study-dialogue`                 | `c888c937d0` | closed |
 | #10439 | `codex/writer-b-off-year-party`                 | `5adcf33a1e` | closed |
