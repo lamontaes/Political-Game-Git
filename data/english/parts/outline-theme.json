@@ -5963,7 +5963,7 @@
       "key": "outline-theme.send-off.inaugural-the-vice-president-and-i-owe-these-jobs-to-the-people-who-vo",
       "move": "send-off",
       "kind": "spoken",
-      "text": "{the-vice-president} and I owe these jobs to the people who voted last fall, and to the ones who didn't, we owe the same effort.",
+      "text": "{the-vice-president} and I owe these jobs to the people who voted last fall, and we owe the same effort to the ones who didn't.",
       "uses": [
         {
           "subject": "inaugural",
@@ -6056,20 +6056,16 @@
       "elements": ["sotu-close-looks-ahead"]
     },
     {
-      "key": "outline-theme.send-off.inaugural-the-campaign-is-over-i-took-the-oath-and-the-rest-is-work-th",
+      "key": "outline-theme.send-off.inaugural-the-campaign-is-over-and-the-rest-is-work-the-vice-president",
       "move": "send-off",
       "kind": "spoken",
-      "text": "The campaign is over, I took the oath, and the rest is work {the-vice-president} and I will do in the open.",
+      "text": "The campaign is over, and the rest is work {the-vice-president} and I will do in the open.",
       "uses": [
         {
           "subject": "inaugural",
           "role": "send-off",
           "tie": "frame",
-          "requiresFacts": [
-            "the-vice-president",
-            "took-oath",
-            "elected-last-fall"
-          ],
+          "requiresFacts": ["the-vice-president", "elected-last-fall"],
           "excludesFacts": []
         }
       ],
