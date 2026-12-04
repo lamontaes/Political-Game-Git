@@ -367,6 +367,24 @@ function plain(value) {
   });
   return unnamed ? null : named;
 }
+/**
+ * The rows of a section that grows with the world (the people a law reached) stand in a box inside
+ * the page that gives rows back until the sheet fits and ends on a whole row, never a page that
+ * scrolls the sheet (owner, Oct 29: "The main menu shouldn't really be scrolling. It should be
+ * things inside."; `fitPagers` fits it with the sheet's other lists).
+ */
+function boxedList(nodes) {
+  return pager({
+    items: nodes,
+    render: (node) => node,
+    rows: Math.max(200, viewHeight() - 288),
+    columns: 1,
+    rowHeight: 1,
+    gap: 0,
+    growRows: true,
+    className: "law-rows",
+  });
+}
 /** One labeled line; a value that can't be put in a reader's words hides the line. */
 function row(label, value) {
   return factRow(termLabel(label), plain(value));
@@ -5486,7 +5504,7 @@ const sheets = {
             .map((o) => row(o.name, roundedMoney(o.amountMinor))),
         ];
       });
-      return [stripSection(5, w.title, ...nodes)];
+      return [stripSection(5, w.title, boxedList(nodes))];
     };
     // One law's page: what is in force at each level and since when, the statute, the
     // measure that enacted it, what is coming, what changed, what it did and how members voted.
@@ -5913,32 +5931,6 @@ function growIntoRoom(box) {
   }
   box.style.maxHeight = `${Math.ceil(next)}px`;
 }
-/**
- * A sheet whose body still scrolls once its lists are cut to whole rows (a page beside them runs taller
- * than the room: the Issues sheet with a law that reached many people) ends at the foot of its lowest
- * list's last whole row, so no blank under that row is left at the sheet's foot (the CTO's Dec 2 ruling:
- * "have the panel shrink to the rows it shows"). The room under that row is less than one more row: the
- * list was cut to whole rows against it, so the body gives up no row.
- */
-function cutBodyToRows(root) {
-  const body = $("sheet-body");
-  body.style.maxHeight = "";
-  if (!body.contains(root) || body.scrollHeight - body.clientHeight <= 1)
-    return;
-  let foot = 0;
-  for (const box of body.querySelectorAll(".pager")) {
-    // A list the room holds entire, or one inside a split screen (its column beside has its own
-    // slack), is not what the body ends at.
-    if (box.closest(".split-body") || box.scrollHeight - box.clientHeight <= 1)
-      continue;
-    foot = Math.max(foot, box.getBoundingClientRect().bottom);
-  }
-  const { top, bottom } = body.getBoundingClientRect();
-  // A list's foot past the body's own is under the scroll, not a row the body ends on.
-  if (!foot || foot >= bottom - 1) return;
-  const pad = parseFloat(getComputedStyle(body).paddingBottom) || 0;
-  body.style.maxHeight = `${Math.ceil((foot - top) / uiScale() + pad)}px`;
-}
 function fitPagersNow(root, waits = 30) {
   window.requestAnimationFrame(() => {
     // A screen fitted as it is built waits for the sheet to mount it.
@@ -5948,7 +5940,6 @@ function fitPagersNow(root, waits = 30) {
     }
     // A fit starts from the sheet as its content leaves it; a list that still scrolls asks again below.
     $("sheet").style.minHeight = "";
-    $("sheet-body").style.maxHeight = "";
     const over = (node) => node && node.scrollHeight > node.clientHeight + 1;
     for (const box of root.querySelectorAll(".pager")) {
       if (!box.setRows) continue;
@@ -5978,13 +5969,9 @@ function fitPagersNow(root, waits = 30) {
       // for the room again then.
       if (!box.dataset.grows) {
         box.dataset.grows = "";
-        box.addEventListener("pagerfit", () => {
-          growIntoRoom(box);
-          cutBodyToRows(root);
-        });
+        box.addEventListener("pagerfit", () => growIntoRoom(box));
       }
     }
-    cutBodyToRows(root);
     // The News list is a capped list, not a pager: it takes the room the same way.
     for (const list of root.querySelectorAll(".news-list")) growIntoRoom(list);
     // A side still past its foot: its list of recent votes keeps the newest
