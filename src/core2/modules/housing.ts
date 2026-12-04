@@ -28,6 +28,7 @@ import {
   daysBetweenText,
   makeIsoDate,
 } from "../kernel/dates";
+import { stableHash } from "../kernel/ids";
 import countyNeighbors from "../data/housing/county-neighbors.json" with { type: "json" };
 import { decisionLean } from "../trait-decisions";
 import evictionSteps from "../../../data/research/housing/eviction-steps-2026.json" with { type: "json" };
@@ -857,11 +858,31 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
     .sort((a, b) => a - b);
   const renterMedianScale =
     renterScales[Math.floor(renterScales.length / 2)] || 1;
+  const latestDueDay = housingMacroParameter("kinBirthdayLatestDayOfMonth");
+  const leaseDueDay = (householdId: string): number =>
+    (parseInt(
+      stableHash(`${input.seed}:lease-due:${householdId}`).slice(0, 8),
+      16,
+    ) %
+      latestDueDay) +
+    1;
+  const dueMonth = dueAt.slice(0, "YYYY-MM".length);
   for (const row of households) {
     if (rank.get(row.id)! < owners) continue;
     // Every renter owes rent, with or without income of its own (owner, Oct 14): a household its group's money or its own cash can't carry falls behind like any other.
     const scale = incomeScale(row.income) / renterMedianScale;
-    const amountMinor = Math.round(medianRent * 100 * scale);
+    const spread =
+      housingMacroParameter("one") +
+      housingWorldOffset(
+        input.seed,
+        `rent:${row.id}`,
+        "housingWorldRentValueSpreadShare",
+      );
+    const amountMinor = Math.round(medianRent * 100 * scale * spread);
+    const dueDay = leaseDueDay(row.id);
+    const leaseDueAt = makeIsoDate(
+      `${dueMonth}-${String(dueDay).padStart(2, "0")}`,
+    );
     dwellings.push([row.id, "rent", amountMinor]);
     if (!row.counted)
       leases.push({
@@ -871,7 +892,7 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
         payeeId: landlordId,
         kind: LEASE_KIND,
         amountMinor,
-        dueAt: makeIsoDate(dueAt),
+        dueAt: leaseDueAt,
         periodMonths: 1,
         accruesArrears: true,
         source,
@@ -888,8 +909,8 @@ function withHousingAt(input: CoreInput, town: Town): CoreInput {
         residentsId: account.accountId,
         placeId: town.placeId,
         amountMinor,
-        firstAt: makeIsoDate(dueAt),
-        cadence: { kind: "months", every: 1, day: 1 },
+        firstAt: leaseDueAt,
+        cadence: { kind: "months", every: 1, day: dueDay },
         salesReceipt: false,
         marketAdjusted: false,
         source,
@@ -1887,27 +1908,59 @@ function gracePeriods(api: CoreAPI): ReadonlySet<number> {
   return graces;
 }
 
+/** Distinct due days of the month (1..28) held by open leases and counted rent flows. */
+function leaseDueDays(api: CoreAPI): ReadonlySet<number> {
+  const c = core(api);
+  const latest = housingMacroParameter("kinBirthdayLatestDayOfMonth");
+  const days = new Set<number>([1]);
+  for (const [id, row] of c.finance.contracts) {
+    if (!id.startsWith("lease:") || row.endedAt) continue;
+    const day = Number(row.dueAt.slice(8, 10));
+    if (day >= 1 && day <= latest) days.add(day);
+  }
+  const rt = residentsRuntime(c);
+  if (rt)
+    for (const flow of rt.flows.values()) {
+      if (!flow.id.startsWith("rent:") || flow.endedAt) continue;
+      const day = flow.cadence.kind === "months" ? flow.cadence.day : 1;
+      if (day >= 1 && day <= latest) days.add(day);
+    }
+  return days;
+}
+
 /**
- * Schedules a month's late-rent reviews: rent falls due on the 1st, so each
- * grace period's leases are weighed the day after it ends (a 5-day grace on
- * the 7th, none on the 2nd).
+ * Schedules a month's late-rent reviews: each lease falls due on its own day
+ * of the month, so each grace period's leases are weighed the day after their
+ * grace period ends.
  */
 function scheduleArrearsReviews(
   api: CoreAPI,
   monthFirst: ReturnType<typeof makeIsoDate>,
 ): void {
   const calendar = api.moduleCalendar(HOUSING_MODULE_ID);
-  for (const grace of gracePeriods(api)) {
-    const date = addDays(monthFirst, grace + 1);
-    const key = `arrears:${grace}:${date}`;
-    if (date <= api.state.date || calendar.get(key)) continue;
-    schedule(api, key, date, ARREARS_REVIEW, "housing:state");
-  }
+  const monthPrefix = monthFirst.slice(0, "YYYY-MM".length);
+  const days = leaseDueDays(api);
+  for (const grace of gracePeriods(api))
+    for (const day of days) {
+      const dueDate = makeIsoDate(
+        `${monthPrefix}-${String(day).padStart(2, "0")}`,
+      );
+      const date = addDays(dueDate, grace + 1);
+      const key = `arrears:${grace}:${date}`;
+      if (date <= api.state.date || calendar.get(key)) continue;
+      schedule(api, key, date, ARREARS_REVIEW, "housing:state");
+    }
 }
 
-/** Weighs the late rent of the leases under one grace period: each household settles what it can, then the landlord weighs the leases past their grace. */
+/** Weighs the late rent of the leases under one grace period whose due day falls (grace + 1) days before today: each household settles what it can, then the landlord weighs the leases past their grace. */
 function reviewArrears(api: CoreAPI, grace: number): void {
   const c = core(api);
+  const latest = housingMacroParameter("kinBirthdayLatestDayOfMonth");
+  const reviewDueDay = Number(
+    addDays(makeIsoDate(c.date), -(grace + 1)).slice(8, 10),
+  );
+  const matchesDueDay = (day: number) =>
+    day === reviewDueDay || (reviewDueDay === 1 && day > latest);
   // A household behind on rent weighs settling part of it from its spare cash before the landlord weighs the lease.
   for (const [id, row] of [...c.finance.contracts].sort((a, b) =>
     a[0].localeCompare(b[0]),
@@ -1917,6 +1970,7 @@ function reviewArrears(api: CoreAPI, grace: number): void {
       !row.endedAt &&
       row.arrearsMinor > 0 &&
       row.householdId &&
+      matchesDueDay(Number(row.dueAt.slice(8, 10))) &&
       householdSteps(api, row.householdId)?.gracePeriodDays === grace
     ) {
       const settled = settleArrears(api, id, "arrears-settled");
@@ -1939,7 +1993,8 @@ function reviewArrears(api: CoreAPI, grace: number): void {
       !id.startsWith("lease:") ||
       row.endedAt ||
       row.arrearsMinor <= 0 ||
-      !row.firstUnpaidAt
+      !row.firstUnpaidAt ||
+      !matchesDueDay(Number(row.dueAt.slice(8, 10)))
     )
       continue;
     if (store(api).table("cases").query("openByLease", [id, true]).length)
@@ -1971,6 +2026,7 @@ function reviewArrears(api: CoreAPI, grace: number): void {
     steps(api).gracePeriodDays === grace
       ? c.placeMetadata?.housingTown
       : undefined;
+  const rt = town ? residentsRuntime(c) : undefined;
   const counted = new Map(
     (town
       ? countedLate(
@@ -1979,7 +2035,11 @@ function reviewArrears(api: CoreAPI, grace: number): void {
           (leaseId) =>
             store(api).table("cases").query("openByLease", [leaseId, true])
               .length > 0,
-        )
+        ).filter((row) => {
+          const flow = rt?.flows.get(row.leaseId);
+          const day = flow?.cadence.kind === "months" ? flow.cadence.day : 1;
+          return matchesDueDay(day);
+        })
       : []
     ).map((row) => [row.leaseId, row]),
   );
