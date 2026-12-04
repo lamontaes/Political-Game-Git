@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import controls from "../../../src/bench/data/controls.json";
-import { storyText } from "../../../src/bench/ui/newspaper.mjs";
+import { storyHeadline, storyText } from "../../../src/bench/ui/newspaper.mjs";
 
 const none = controls.news.noStoryText;
 
@@ -51,15 +51,24 @@ for (const seed of ["news-reader-a", "news-reader-b"]) {
         ctx,
       ).toEqual(["Not H.", "H"]);
     });
-    it("drops a first paragraph that repeats the headline the page really prints (a story with no headline of its own)", () => {
-      // The page prints `headlineOf(story)`; a story with no headline and no lede is headed by
-      // its first paragraph, so that paragraph is not said again under it.
-      const headed = (told: { paragraphs?: string[] }) =>
-        told.paragraphs?.[0] ?? "";
+    it("drops a first line that repeats the headline the page prints, for a story with no headline of its own", () => {
+      // The page prints `storyHeadline(story)`: the headline, else the lede, else the newscast's
+      // first line. A story with only a broadcast is headed by its first spoken line, so the body
+      // does not open on it again.
+      const first = `Tonight in ${place.name}.`;
       expect(
-        storyText({ paragraphs: ["First.", "Second."] }, none, headed),
+        storyText({ broadcast: [{ text: first }, { text: "Second." }] }, none),
         ctx,
       ).toEqual(["Second."]);
+      expect(storyHeadline({ broadcast: [{ text: first }] }), ctx).toBe(first);
+      // A broadcast whose first line is not the headline is read whole.
+      expect(
+        storyText(
+          { headline: "H", broadcast: [{ text: first }, { text: "Second." }] },
+          none,
+        ),
+        ctx,
+      ).toEqual([first, "Second."]);
     });
     it("reads a broadcast", () => {
       expect(

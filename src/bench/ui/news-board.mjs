@@ -73,7 +73,7 @@ export function newsBoard({
     const stories = outlet.stories;
     // Every story is a headline in the list at the left and opens at the right when clicked
     // (owner, Nov 16: "News stories open on click"). The page opens on its fullest story.
-    const told = (story) => storyText(story, "", headlineOf);
+    const told = (story) => storyText(story, "");
     const lead =
       stories.find((story) => story.id === opened) ??
       stories.reduce(
@@ -124,7 +124,7 @@ export function newsBoard({
           el(
             "div",
             { className: "news-text" },
-            ...storyText(lead, labels.noStoryText, headlineOf).map((text) =>
+            ...storyText(lead, labels.noStoryText).map((text) =>
               el("p", { className: "intro", textContent: text }),
             ),
           ),
