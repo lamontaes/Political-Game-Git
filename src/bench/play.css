@@ -3195,8 +3195,18 @@ body:not(.dev) .dev-only {
 .roster-screen.people > .roster-page .strip-screen {
   grid-template-columns: 1fr;
 }
-.roster-screen.people > .roster-page .strip-screen:has(.mxbust) {
+/* The bust column is the bust's own width wherever the card stands: a card opened from Politics
+   (#person) too, whose 320 px default left the 440 px bust under the name and scrolling sideways
+   (Yigo, Guam, seed fee68eee). */
+.roster-screen.people > .roster-page .strip-screen:has(.mxbust),
+#person .strip-screen:has(.mxbust) {
   grid-template-columns: var(--card-bust) minmax(0, 1fr);
+}
+/* Beside the 440 px bust the card's two columns are narrower than they were over the old 320 px
+   one, so the second, where the people and the story go, takes the larger share and a story runs
+   no longer than it did. */
+#person .strip-screen.name-beside .mx3cols:not(.one) {
+  grid-template-columns: minmax(0, 0.68fr) minmax(0, 1fr);
 }
 /* The approved person card (pl-people): the bust at the left, the name over
    two columns of sections beside it, so no half of the card stands empty. */
