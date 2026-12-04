@@ -107313,99 +107313,6 @@
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
     {
-      "key": "scene-talk.continue-condition.homecoming-before-i-come-in-i-want-to-be-the-one-who-tells-child-not-you-and-not-anyone-els",
-      "move": "continue-condition",
-      "kind": "spoken",
-      "text": "Before I come in: I want to be the one who tells {child}. Not you, and not anyone else.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "condition",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "agree",
-          "beat": "condition",
-          "requiresFacts": ["asker-back", "child"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "condition",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.continue-condition.homecoming-before-we-go-any-further-i-d-like-to-be-the-one-who-tells-child-can-you-give-me",
-      "move": "continue-condition",
-      "kind": "spoken",
-      "text": "Before we go any further, I'd like to be the one who tells {child}. Can you give me that?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "condition",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "agree",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "condition",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.continue-condition.homecoming-one-condition-and-it-s-small-don-t-let-child-hear-about-this-from-anyone-but-us",
-      "move": "continue-condition",
-      "kind": "spoken",
-      "text": "One condition, and it's small: don't let {child} hear about this from anyone but us.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "condition",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "agree",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "condition",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.continue-condition.homecoming-i-ll-pay-my-way-once-i-m-working-i-only-need-you-to-give-me-the-time-to-find-som",
       "move": "continue-condition",
       "kind": "spoken",
@@ -107491,112 +107398,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "condition",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-agree.homecoming-fair-enough-it-should-come-from-you-and-i-ll-stay-close-by",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Fair enough. It should come from you, and I'll stay close by.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-before-i-come-in-i-want-to-be-the-one-who-tells-child-not-you-and-not-anyone-els",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-before-we-go-any-further-i-d-like-to-be-the-one-who-tells-child-can-you-give-me",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-one-condition-and-it-s-small-don-t-let-child-hear-about-this-from-anyone-but-us",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "agree",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-agree.homecoming-understood-in-your-position-i-d-want-the-same-thing-and-i-mean-that",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Understood. In your position I'd want the same thing, and I mean that.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-before-i-come-in-i-want-to-be-the-one-who-tells-child-not-you-and-not-anyone-els",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-before-we-go-any-further-i-d-like-to-be-the-one-who-tells-child-can-you-give-me",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-one-condition-and-it-s-small-don-t-let-child-hear-about-this-from-anyone-but-us",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "agree",
         "key": "arrival"
       },
       "elements": [
@@ -107835,74 +107636,11 @@
       ]
     },
     {
-      "key": "scene-talk.reply-decline.homecoming-promising-now-is-too-soon-i-d-like-to-see-how-this-goes-first",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "Promising now is too soon. I'd like to see how this goes first.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-before-i-come-in-i-want-to-be-the-one-who-tells-child-not-you-and-not-anyone-els",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-before-we-go-any-further-i-d-like-to-be-the-one-who-tells-child-can-you-give-me",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-one-condition-and-it-s-small-don-t-let-child-hear-about-this-from-anyone-but-us",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "decline",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.reply-decline.homecoming-not-yet-ask-me-again-once-things-are-quiet-and-we-ve-both-slept-on-it",
       "move": "reply-decline",
       "kind": "spoken",
       "text": "Not yet. Ask me again once things are quiet and we've both slept on it.",
       "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-one-condition-and-it-s-small-don-t-let-child-hear-about-this-from-anyone-but-us",
-          "beat": "condition"
-        },
         {
           "subject": "scene",
           "step": "reply",
@@ -111336,37 +111074,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.homecoming-fine-but-everyone-will-ask-me-how-this-is-going-what-do-i-tell-them",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "Fine, but everyone will ask me how this is going. What do I tell them?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "decline",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "press",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.follow-accept.homecoming-we-ll-try-it-your-way-if-it-goes-badly-we-adjust",
       "move": "follow-accept",
       "kind": "spoken",
@@ -111876,37 +111583,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "decline",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-agree.homecoming-tell-them-we-re-taking-a-few-weeks-to-settle-in-with-child-and-i-ll-back-you-up",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Tell them we're taking a few weeks to settle in with {child}, and I'll back you up.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "press",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "agree",
         "key": "arrival"
       },
       "elements": [
