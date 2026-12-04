@@ -2,15 +2,8 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7576,
+  "judged": 7563,
   "no": {
-    "07cm6oetlx2": {
-      "keys": [
-        "scene-talk.follow-answer.a-little-the-constitution-part-is-the-same-everywhere-and-only-the-job-s-name-ch",
-        "scene-talk.reply-promise.understood-i-ll-answer-to-anyone-in-place-who-asks-how-i-did-the-job-as-office-a"
-      ],
-      "why": "FIRST says the job part means serving the place, but SECOND pledges accountability to anyone who asks, which is a different matter."
-    },
     "0d240j5aggs": {
       "keys": [
         "scene-talk.state-ask.best-place-gave-you-your-biggest-share-today-are-you-going-there-first",
@@ -38,13 +31,6 @@
         "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
       ],
       "why": "The line before never raised anything about the opponent, so cutting a line about the opponent has no antecedent."
-    },
-    "0mr169uxm1m": {
-      "keys": [
-        "scene-talk.follow-answer.two-promises-in-order-support-the-constitution-then-do-the-job-faithfully-as-off",
-        "scene-talk.reply-promise.understood-i-ll-answer-to-anyone-in-place-who-asks-how-i-did-the-job-as-office-a"
-      ],
-      "why": "FIRST says the oath dictates no decisions, and SECOND pledges accountability to askers, which is a different point."
     },
     "0rrw8a9elcq": {
       "keys": [
@@ -74,13 +60,6 @@
       ],
       "why": "The line before explains the poll and does not push a call, so Not yet answers nothing asked."
     },
-    "17qvpos996a": {
-      "keys": [
-        "scene-talk.state-request.right-hand-up-please-and-say-each-line-back-to-me-it-s-a-short-one-and-it-s-all",
-        "scene-talk.reply-ask.does-this-oath-change-from-one-office-to-the-next-i-want-to-know-what-i-m-saying"
-      ],
-      "why": "FIRST says nothing about the oath changing between offices, and the player does not do what was asked."
-    },
     "1deste8kses": {
       "keys": [
         "scene-talk.state-ask.before-you-go-out-the-family-wants-to-know-if-you-ll-say-their-names-when-you-th",
@@ -94,13 +73,6 @@
         "scene-talk.reply-agree.then-theres-nothing-to-wait-for-dial-it"
       ],
       "why": "The line before advises what to say to the opponent, and the reply jumps to dialing as if a wait had been discussed."
-    },
-    "1jm7dk0f8qk": {
-      "keys": [
-        "scene-talk.follow-answer.yes-everyone-who-takes-it-swears-to-the-constitution-first-and-to-the-job-after",
-        "scene-talk.reply-promise.understood-i-ll-answer-to-anyone-in-place-who-asks-how-i-did-the-job-as-office-a"
-      ],
-      "why": "FIRST says the job is serving the place, but SECOND pledges to answer to anyone who asks, which is not prompted."
     },
     "1jp401xk031": {
       "keys": [
@@ -116,27 +88,6 @@
       ],
       "why": "The line before gives a vote detail and does not push a call, so Not yet answers nothing asked."
     },
-    "1og2uiuuz51": {
-      "keys": [
-        "scene-talk.state-request.right-hand-up-please-and-say-each-line-back-to-me-it-s-a-short-one-and-it-s-all",
-        "scene-talk.reply-promise.i-swear-to-support-the-constitution-and-i-m-glad-my-family-is-here-to-hear-it-th"
-      ],
-      "why": "The aside about family giving up evenings has no hook in FIRST, which mentioned only the short oath and {place}."
-    },
-    "1px2oiu5vdd": {
-      "keys": [
-        "scene-talk.follow-answer.the-wording-changes-a-little-from-office-to-office-but-every-one-of-them-promise",
-        "scene-talk.reply-promise.understood-i-ll-answer-to-anyone-in-place-who-asks-how-i-did-the-job-as-office-a"
-      ],
-      "why": "FIRST talks about wording and faithful service, not accountability, so SECOND's pledge to answer to askers is not prompted."
-    },
-    "1rqgjvlkp3p": {
-      "keys": [
-        "scene-talk.follow-answer.it-s-short-you-promise-the-constitution-first-then-you-promise-to-serve-place-fa",
-        "scene-talk.reply-promise.understood-i-ll-answer-to-anyone-in-place-who-asks-how-i-did-the-job-as-office-a"
-      ],
-      "why": "FIRST says serve faithfully and by the law, but SECOND pledges to answer to anyone who asks, which FIRST never raised."
-    },
     "1yl45mnadg8": {
       "keys": [
         "scene-talk.state-ask.that-s-lead-votes-ahead-who-do-you-thank-first",
@@ -144,33 +95,12 @@
       ],
       "why": "The reply does not answer who to thank first."
     },
-    "247zv1f7wjv": {
-      "keys": [
-        "scene-talk.follow-answer.mostly-the-name-of-the-job-the-promise-to-support-the-constitution-is-the-same-a",
-        "scene-talk.reply-promise.understood-i-ll-answer-to-anyone-in-place-who-asks-how-i-did-the-job-as-office-a"
-      ],
-      "why": "FIRST says the rest is about serving the place, but SECOND pledges accountability to askers, which was not raised."
-    },
-    "26thfddq04e": {
-      "keys": [
-        "scene-talk.follow-answer.two-things-support-the-constitution-and-serve-place-faithfully-it-says-nothing-a",
-        "scene-talk.reply-promise.understood-i-ll-answer-to-anyone-in-place-who-asks-how-i-did-the-job-as-office-a"
-      ],
-      "why": "FIRST never mentions answering to anyone, so SECOND's pledge to answer to anyone who asks comes from nowhere."
-    },
     "28vfr5i79qf": {
       "keys": [
         "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
         "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
       ],
       "why": "The line before only gives a vote detail and never raises calling, so refusing to call until thanking workers answers nothing."
-    },
-    "29jqfaw6yjv": {
-      "keys": [
-        "scene-talk.follow-answer.everyone-who-serves-in-place-swears-to-the-constitution-the-same-way-only-the-li",
-        "scene-talk.reply-promise.understood-i-ll-answer-to-anyone-in-place-who-asks-how-i-did-the-job-as-office-a"
-      ],
-      "why": "FIRST is about the oath being uniform across offices, so SECOND's accountability pledge answers something not said."
     },
     "2at1r5iqink": {
       "keys": [
@@ -180,5 +110,5 @@
       "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
     }
   },
-  "yesHash": "0tneegd2vts"
+  "yesHash": "1bunmr698x1"
 }

@@ -109617,86 +109617,6 @@
           "role": "asked",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.follow-answer.the-wording-changes-a-little-from-office-to-office-but-every-one-of-them-promise",
-          "requiresFacts": ["office", "place"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.a-little-the-constitution-part-is-the-same-everywhere-and-only-the-job-s-name-ch",
-          "requiresFacts": ["office", "place"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.two-things-support-the-constitution-and-serve-place-faithfully-it-says-nothing-a",
-          "requiresFacts": ["office", "place"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.it-s-short-you-promise-the-constitution-first-then-you-promise-to-serve-place-fa",
-          "requiresFacts": ["office", "place"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.everyone-who-serves-in-place-swears-to-the-constitution-the-same-way-only-the-li",
-          "requiresFacts": ["office", "place"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.mostly-the-name-of-the-job-the-promise-to-support-the-constitution-is-the-same-a",
-          "requiresFacts": ["office", "place"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.two-promises-in-order-support-the-constitution-then-do-the-job-faithfully-as-off",
-          "requiresFacts": ["office", "place"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.yes-everyone-who-takes-it-swears-to-the-constitution-first-and-to-the-job-after",
-          "requiresFacts": ["office", "place"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
           "after": "scene-talk.follow-answer.only-to-the-constitution-and-the-duties-of-the-job-the-voters-of-place-hold-you",
           "requiresFacts": ["office", "place"]
         },
@@ -109889,32 +109809,6 @@
         "key": "honor"
       },
       "elements": ["introduce-the-official-who-administers-the-oath"]
-    },
-    {
-      "key": "scene-talk.state-request.right-hand-up-please-and-say-each-line-back-to-me-it-s-a-short-one-and-it-s-all",
-      "move": "state-request",
-      "kind": "written",
-      "text": "Right hand up, please, and say each line back to me. It's a short one, and it's all {place} asks of you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "request",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "solemn",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "request",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath", "oath-without-a-prompt-card"]
     },
     {
       "key": "scene-talk.reply-agree.i-do-i-ll-support-the-constitution-and-obey-the-laws-and-i-ll-serve-as-office-as",
