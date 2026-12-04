@@ -1243,18 +1243,17 @@ export function runDesk(
     // Mexico, seed 2f279bff0762b7f00275).
     if (sittingVote(item))
       return followers.length + ctx.countedFollowers(outlet);
-    // An address an official gives a state or a town (a governor's, a
-    // mayor's, a board chair's) is the business of every follower of a local
-    // outlet, named or counted, as a town body's vote is (the test is the
-    // record's level, not a place): it printed days late behind town halls
-    // and laws, six for a governor's and fourteen for a mayor's (Marietta,
-    // Ohio, seed 1117fda4-bda6-451d-b6af-caf93261e250). The record carries
-    // its speaker (the director writes it, `address:speaker`).
-    if (
-      item.facts?.[ADDRESS_SPEAKER_FACT] &&
-      item.level !== "nation" &&
-      outlet.tier !== "national"
-    )
+    // An address an official gives a nation, a state or a town (the
+    // President's, a governor's, a mayor's, a board chair's) is the business
+    // of every follower of a local outlet, named or counted, as a town body's
+    // vote is (the test is that the record carries its speaker, not a level
+    // or a place): it printed days late behind town halls and laws, six for a
+    // governor's and fourteen for a mayor's (Marietta, Ohio, seed
+    // 1117fda4-bda6-451d-b6af-caf93261e250), and the President's first
+    // address to Congress waited for the next week's first issue (Tumalo,
+    // Oregon, March 4, 2025, seed road-1: printed March 10). The record
+    // carries its speaker (the director writes it, `address:speaker`).
+    if (item.facts?.[ADDRESS_SPEAKER_FACT] && outlet.tier !== "national")
       return followers.length + ctx.countedFollowers(outlet);
     // A budget the executive signs or vetoes binds the whole town as much as
     // a law in force: every follower, named or counted, is involved.
