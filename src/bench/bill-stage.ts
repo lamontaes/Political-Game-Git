@@ -13,6 +13,7 @@ import {
   billJurisdiction,
   billOf,
   billReach,
+  billSession,
   bodyOf,
   holdOverride,
   overridePending,
@@ -122,17 +123,22 @@ function reasonsOf(
 /** The side a member has told the player they lean to: from the stake the player learned. */
 export type ToldSide = "for" | "against" | "open";
 
+/** A body's own name (the House of Representatives, a council), else its office's title. */
+function bodyNameOf(api: ReturnType<typeof coreAPI>, id: string): string {
+  return (
+    bodyOf(api, id)?.bodyName ??
+    (officeById(api, id) as { title?: string } | undefined)?.title ??
+    ""
+  );
+}
+
 /** `asId`: whose word-of-members to read (the player by default; a screen for another seat passes theirs). */
 export function billStage(core: CoreState, billId: string, asId?: string) {
   if (!core.modules.has(LEGISLATURE)) throw new Error("No bills on record.");
   const api = coreAPI(core);
   const bill = billById(api, billId) as unknown as BillRow | undefined;
   if (!bill) throw new Error("That bill is not before any body.");
-  // A body's own name (the House of Representatives, a council), else its office's title.
-  const title = (id: string) =>
-    bodyOf(api, id)?.bodyName ??
-    (officeById(api, id) as { title?: string } | undefined)?.title ??
-    "";
+  const title = (id: string) => bodyNameOf(api, id);
   const you =
     asId ?? snapshotExplicitControlV1(core).personId ?? core.playerId ?? "";
   // The player's own name leads a roll, so a long roll still shows where they voted.
@@ -546,41 +552,53 @@ export function followedBills(core: CoreState, asId?: string) {
     ),
   );
   const rows = allBills(api) as unknown as BillRow[];
-  return (
-    rows
-      // The state's and Congress's bills, and the bills of the place's own council and county board:
-      // a bill is followed when its body is a legislature or its law reaches the player's place.
-      .filter(
-        (bill) =>
-          higher(bill.bodyOfficeId) ||
-          reachesTown(api, billJurisdiction(api, bill)),
-      )
-      .sort(
-        (a, b) =>
-          b.introduced.localeCompare(a.introduced) || a.id.localeCompare(b.id),
-      )
-      .map((bill) => {
-        const stage = billStage(core, bill.id, asId);
-        return {
-          id: bill.id,
-          number: spokenDesignation(bill.number, bill.form.kind),
-          title: billPaper(core, bill.id).title,
-          sponsor: stage.sponsor,
-          stage: stage.stage,
-          status: stage.status,
-          floor: stage.floor.map((c) => ({
-            chamberTitle: c.chamberTitle,
-            result: c.result,
-          })),
-          mine: [...stage.floor, ...stage.override].flatMap((c) =>
-            [...c.yes, ...c.no, ...c.other]
-              .filter((v) => mine.has(v.memberId))
-              .map((v) => ({ ...v, chamberTitle: c.chamberTitle })),
-          ),
-          reachesYou: reachesTown(api, billJurisdiction(api, bill)),
-        };
-      })
-  );
+  // A body restarts its numbers each session, so one body can hold two bills with one number
+  // ("HB 3" of this session and of the last): the row says which session when its number and
+  // body would otherwise read as one bill.
+  const sameLabel = new Map<string, number>();
+  const labelOf = (bill: BillRow) =>
+    `${bill.number}|${bodyNameOf(api, bill.bodyOfficeId)}`;
+  const followed = rows
+    // The state's and Congress's bills, and the bills of the place's own council and county board:
+    // a bill is followed when its body is a legislature or its law reaches the player's place.
+    .filter(
+      (bill) =>
+        higher(bill.bodyOfficeId) ||
+        reachesTown(api, billJurisdiction(api, bill)),
+    );
+  for (const bill of followed)
+    sameLabel.set(labelOf(bill), (sameLabel.get(labelOf(bill)) ?? 0) + 1);
+  return followed
+    .sort(
+      (a, b) =>
+        b.introduced.localeCompare(a.introduced) || a.id.localeCompare(b.id),
+    )
+    .map((bill) => {
+      const stage = billStage(core, bill.id, asId);
+      return {
+        id: bill.id,
+        number: spokenDesignation(bill.number, bill.form.kind),
+        // The body that has the bill: two bodies number their own ordinances alike.
+        body: bodyNameOf(api, bill.bodyOfficeId),
+        ...(sameLabel.get(labelOf(bill))! > 1
+          ? { session: billSession(api, bill) }
+          : {}),
+        title: billPaper(core, bill.id).title,
+        sponsor: stage.sponsor,
+        stage: stage.stage,
+        status: stage.status,
+        floor: stage.floor.map((c) => ({
+          chamberTitle: c.chamberTitle,
+          result: c.result,
+        })),
+        mine: [...stage.floor, ...stage.override].flatMap((c) =>
+          [...c.yes, ...c.no, ...c.other]
+            .filter((v) => mine.has(v.memberId))
+            .map((v) => ({ ...v, chamberTitle: c.chamberTitle })),
+        ),
+        reachesYou: reachesTown(api, billJurisdiction(api, bill)),
+      };
+    });
 }
 
 /**

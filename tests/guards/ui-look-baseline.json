@@ -14,12 +14,6 @@
     }
   },
   "scroll": {
-    "Creator [front]": {
-      "#cr-states scrolls": 1
-    },
-    "politics > Elections [sheet]": {
-      "nav.pick-list.roster scrolls": 1
-    },
     "politics > Issues [sheet]": {
       "nav.pick-list.roster scrolls": 1,
       "div.pager.roster-pages scrolls": 1
@@ -28,23 +22,8 @@
       "nav.pick-list.roster scrolls": 1,
       "div.pager.roster-pages scrolls": 1
     },
-    "Race screen [sheet]": {
-      "nav.pick-list.roster scrolls": 1
-    },
-    "politics > Parties [sheet]": {
-      "div.pager scrolls": 1
-    },
     "politics > Budgets [sheet]": {
       "div.bsdepts.pager scrolls": 1
-    },
-    "travel [sheet]": {
-      "div.travel-left scrolls": 1
-    },
-    "politics [sheet]": {
-      "div.members-pager.pager scrolls": 1
-    },
-    "politics > Government [sheet]": {
-      "div.members-pager.pager scrolls": 1
     }
   },
   "clipped": {
@@ -229,9 +208,7 @@
     },
     "Person card from People [sheet]": {
       "h2.heading wraps under 1.3 leading": 1,
-      "h3.pick-head.sechead wraps under 1.3 leading": 1,
-      "h3.sechead wraps under 1.3 leading": 1,
-      "h2.strip-name wraps under 1.3 leading": 1
+      "h3.pick-head.sechead wraps under 1.3 leading": 1
     },
     "Campaign board [sheet]": {
       "h2.heading wraps under 1.3 leading": 1,

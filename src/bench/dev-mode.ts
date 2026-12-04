@@ -124,6 +124,8 @@ import { corePlaceByJurisdictionId } from "../core2/place-lookup";
 import type { EntityId } from "../core2/kernel/brands";
 import { isDemoted, residentsRuntime } from "../core2/modules/residents";
 import { applyForOpening, layOffWorker } from "../core2/modules/jobs";
+import { fileForOffice, joinPartyAs } from "./government";
+import { partiesHere, partyTie } from "../core2/elections-reads";
 import {
   beginSeriousIllness,
   COVERAGE_MODULE_ID,
@@ -176,6 +178,20 @@ const SCENE_RECIPES: Readonly<Record<string, string>> = {
   // An offer comes only to a player who applied (owner, Nov 16): apply for the
   // town's openings each day, the Openings screen's own call, until one calls.
   "job-offered": "apply",
+  // The player's own acts, through the doors the play screens use: a filing is the Races screen's
+  // file, a party's welcome is the Parties screen's join.
+  "candidate-filed": "file",
+  "party-joined": "join-party",
+};
+
+/**
+ * Types whose cause is a race's result against the player. The count writes it, never dev mode (a
+ * forced loss would be a record no count made): the player files for a seat through the Races
+ * screen's own call and the world runs to the count, so the scene comes only if the votes lose it.
+ */
+const COUNT_RECIPES: Readonly<Record<string, string>> = {
+  "race-lost": "contest",
+  "family-loss": "contest",
 };
 
 export const DEV_MODE = "dev-mode";
@@ -1515,6 +1531,7 @@ export class DevMode {
       // runs the world until an engine writes the record naming the player; `moment` runs it until the
       // director's own ledger holds a moment that `causeMatches` reads as one of the type's causes.
       const recipe =
+        COUNT_RECIPES[type.key] ??
         causeRecords.map((kind) => SCENE_RECIPES[kind]).find(Boolean) ??
         (tagged.length
           ? "wait"
@@ -1525,7 +1542,7 @@ export class DevMode {
       // until its cause record comes, or nothing (no engine writes its cause yet).
       const state = !recipe
         ? ("none" as const)
-        : recipe === "wait" || recipe === "moment" || recipe === "apply"
+        : ["wait", "moment", "apply", "file", "contest"].includes(recipe)
           ? ("waits" as const)
           : ("plays" as const);
       return { key: type.key, causeRecords, recipe, state };
@@ -1656,14 +1673,93 @@ export class DevMode {
       if (!this.director) throw new Error("There is no director to stage it.");
       this.director.preferSetting(input.typeKey, input.where);
     }
+    // Where the player's list of staged scenes stands, so the scene this brings about is told from
+    // the ones before it, and the player's own clock plays it (see `reachScene`).
+    const since =
+      this.director?.ledger.people.get(player?.id as PersonId)?.schedule
+        .length ?? 0;
+    const reached = <T extends object>(out: T) => ({
+      ...out,
+      ...this.reachScene(scene.key, since),
+    });
     if (scene.recipe === "moment") {
       if (!player) throw new Error("There is no player to run the world for.");
-      const ran = this.runUntil({ scene: scene.key, cap: input.cap ?? 366 });
-      return {
+      const ran = this.runUntil({
+        scene: scene.key,
+        cap: input.cap ?? 366,
+        onPlayerClock: true,
+      });
+      return reached({
         recipe: scene.recipe,
         personId: player.id,
         causeRecords: scene.causeRecords,
         ran,
+      });
+    }
+    if (scene.recipe === "join-party") {
+      // The Parties screen's own join: the player signs with a party they are not in, and its chair
+      // greets them at the party's office (the record the welcome is told from).
+      if (!player) throw new Error("There is no player to run the world for.");
+      const held = partyTie(this.api, player.id)?.partyId;
+      const parties = partiesHere(this.api);
+      const party = parties.find((row) => row.id !== held) ?? parties[0];
+      if (!party) throw new Error("No party here to join.");
+      const view = joinPartyAs(this.core, player.id, party.id);
+      return reached({
+        recipe: scene.recipe,
+        personId: player.id,
+        causeRecords: scene.causeRecords,
+        joined: view?.member?.name ?? party.name,
+      });
+    }
+    if (scene.recipe === "file" || scene.recipe === "contest") {
+      // The Races screen's own file: the first race the player may file for and the clerk takes. None
+      // open to them today, the world runs on their clock until one is. A race's result (`contest`) is
+      // then the count's own, so the scene comes only if the votes lose it.
+      if (!player) throw new Error("There is no player to run the world for.");
+      const cap = input.cap ?? 400;
+      let days = 0;
+      let filing: { contestId: string; status: string } | undefined;
+      while (!filing && days < cap) {
+        for (const contest of playerContests(this.api)) {
+          try {
+            const row = fileForOffice(this.core, player.id, contest.id);
+            if (
+              ["on-ballot", "announced", "petitioning"].includes(row.status)
+            ) {
+              filing = { contestId: contest.id, status: row.status };
+              break;
+            }
+          } catch {
+            // A seat they may not file for today (the clerk's bar): the next one.
+          }
+        }
+        if (filing) break;
+        for (let week = 0; week < 7 && days < cap; week++, days++)
+          this.playerDay("", since);
+      }
+      if (!filing)
+        throw new Error(
+          "No race opens to the player in the time given: they are too young, live apart or the filing windows are shut.",
+        );
+      if (scene.recipe === "file") {
+        return reached({
+          recipe: scene.recipe,
+          personId: player.id,
+          causeRecords: scene.causeRecords,
+          filed: filing,
+        });
+      }
+      let open = false;
+      for (let run = 0; run < cap && !open; run++)
+        open = this.playerDay(scene.key, since);
+      return {
+        recipe: scene.recipe,
+        personId: player.id,
+        causeRecords: scene.causeRecords,
+        filed: filing,
+        opened: open,
+        ...(open ? {} : this.notOpened(scene.key, since)),
       };
     }
     if (scene.recipe === "apply") {
@@ -1686,17 +1782,18 @@ export class DevMode {
           person: player.id,
           scene: scene.key,
           days: 1,
+          onPlayerClock: true,
         });
         days += ran.days;
         if (ran.reason === "event") break;
       }
-      return {
+      return reached({
         recipe: scene.recipe,
         personId: player.id,
         causeRecords: scene.causeRecords,
         applied,
         ran: { ...ran!, from, days },
-      };
+      });
     }
     if (scene.recipe === "wait") {
       // The cause is a record an engine writes on its own schedule: run the world until one names the
@@ -1709,13 +1806,14 @@ export class DevMode {
         person: player.id,
         scene: scene.key,
         cap: input.cap ?? 366,
+        onPlayerClock: true,
       });
-      return {
+      return reached({
         recipe: scene.recipe,
         personId: player.id,
         causeRecords: scene.causeRecords,
         ran,
-      };
+      });
     }
     const circle = player
       ? [...player.familyIds, ...player.knownIds].filter(
@@ -1744,11 +1842,107 @@ export class DevMode {
     const out = this.forceIllness(personId);
     // An illness is the player's own where the type is about them, or one at home's where the type is
     // about the one who comes to them (a care visit), so the scene follows from it.
-    return {
+    return reached({
       ...out,
       recipe: scene.recipe,
       personId,
       causeRecords: scene.causeRecords,
+    });
+  }
+
+  /**
+   * One day of the player's own clock for a forced scene, the same clock a met scene is reached on
+   * (`BenchPlayer.advance`), so the stop the director leaves for the scene is reached and not left
+   * behind a released clock. A stop for another scene is answered (passed over, as dev mode's own runs
+   * pass the player's stops); a stop for a scene of `typeKey` staged since `since` is left open as the
+   * clock's packet, for the play screen to play. True when that stop is open. With no one on the
+   * clock (a bench with no player) the world takes the day on its own clock and nothing opens.
+   */
+  private playerDay(typeKey: string, since: number): boolean {
+    const player = this.player;
+    const book = player?.personId
+      ? this.director?.ledger.people.get(player.personId as PersonId)
+      : undefined;
+    if (!player?.personId || !book) {
+      this.advance(addDays(makeIsoDate(this.core.date), 1));
+      return false;
+    }
+    const ours = () =>
+      new Set(
+        book.schedule
+          .slice(since)
+          .filter(
+            (row) =>
+              (row.outcome === "scene-waiting" ||
+                row.outcome === "scene-now") &&
+              row.bindings.some((bound) => bound.typeKey === typeKey),
+          )
+          .map((row) => row.momentId),
+      );
+    const opens = (packet: typeof player.packet) =>
+      packet?.kind === "stop" &&
+      packet.stop.modules.some((stop) => ours().has(stop.recordId));
+    if (opens(player.packet)) return true;
+    if (player.pollingPlace) player.leavePolls();
+    let packet =
+      player.packet?.kind === "stop"
+        ? player.resume({ kind: "stop", pauseId: player.packet.pauseId }).packet
+        : player.advance("day").packet;
+    // A held stop (a meeting to sit) keeps the clock: nothing here can answer it, so it is left.
+    for (
+      let guard = 0;
+      guard < 20 && packet.kind === "stop" && !opens(packet);
+      guard++
+    ) {
+      if (packet.stop.modules.some((stop) => stop.hold)) break;
+      this.passedScenes.push(
+        ...packet.stop.modules.map((stop) => stop.recordId),
+      );
+      packet = player.resume({ kind: "stop", pauseId: packet.pauseId }).packet;
+    }
+    return opens(packet);
+  }
+
+  /** Scenes the player's clock passed on the way to a forced one, for the route to say. */
+  private passedScenes: string[] = [];
+
+  /** Why a forced scene did not open: the scene closed as a journal line (with its reason), or none was staged. */
+  private notOpened(typeKey: string, since: number) {
+    const book = this.director?.ledger.people.get(
+      this.player?.personId as PersonId,
+    );
+    const entry = book?.schedule
+      .slice(since)
+      .find((row) => row.bindings.some((bound) => bound.typeKey === typeKey));
+    return {
+      why: !entry
+        ? "none staged"
+        : entry.outcome === "journal-line"
+          ? `closed as a journal line: ${entry.closed ?? "no reason kept"}`
+          : `${entry.outcome}`,
+    };
+  }
+
+  /**
+   * After a scene's cause is brought about: the player's own clock goes a day at a time until the stop
+   * the director left for a scene of the type is open (`playerDay`), the way a met scene is reached.
+   * The stop is left open as the clock's packet. Says whether it opened, how many days it took, what
+   * scenes the clock passed on the way, and, when it did not open, why.
+   */
+  reachScene(typeKey: string, since: number, cap = 7) {
+    if (!this.player?.personId) return { opened: false, days: 0 };
+    this.passedScenes = [];
+    let days = 0;
+    let opened = false;
+    while (!opened && days < cap) {
+      opened = this.playerDay(typeKey, since);
+      days += 1;
+    }
+    return {
+      opened,
+      days,
+      ...(this.passedScenes.length ? { passed: [...this.passedScenes] } : {}),
+      ...(opened ? {} : this.notOpened(typeKey, since)),
     };
   }
 
@@ -2249,6 +2443,11 @@ export class DevMode {
     where?: "mine" | "anywhere";
     /** Stop only on this bill (its passing or failing) or this law row (its taking effect). */
     subject?: string;
+    /**
+     * Play each day on the player's own clock (`playerDay`) and stop as soon as the stop for a scene of
+     * `scene` is open, as a forced scene is reached; the dev clock, which releases the player, otherwise.
+     */
+    onPlayerClock?: boolean;
   }) {
     const cap = Math.max(1, Math.min(input.cap ?? 366, 3660));
     const limit = Math.min(input.days ?? cap, cap);
@@ -2367,6 +2566,9 @@ export class DevMode {
       return out;
     };
     const sceneBefore = sceneCount();
+    const scheduleBefore =
+      this.director?.ledger.people.get(this.player?.personId as PersonId)
+        ?.schedule.length ?? 0;
     const before = count();
     const from = this.core.date;
     let days = 0;
@@ -2390,8 +2592,14 @@ export class DevMode {
       };
     while (days < limit) {
       if (input.defeat?.length) this.voteDown(input.defeat, defeated);
-      this.advance(addDays(makeIsoDate(this.core.date), 1));
+      const open = input.onPlayerClock
+        ? this.playerDay(input.scene ?? "", scheduleBefore)
+        : (this.advance(addDays(makeIsoDate(this.core.date), 1)), false);
       days += 1;
+      if (open) {
+        reason = "event";
+        break;
+      }
       if (sceneType) {
         const found = causeMoment();
         if (found) {

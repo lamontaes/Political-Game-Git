@@ -8,14 +8,13 @@ import { jointAddress } from "../../../src/core2/office-day-federal-calendar";
 import { ADDRESS_FACT } from "../../../src/director/opening-facts";
 import { addressPartsOf } from "../../../src/director/address-render";
 import { ADDRESS_KINDS } from "../../../src/director/address-kind";
-import { OPENING_ADDRESS_EVENT } from "../../../src/director/opening-story";
 
 // The President's address to Congress comes each year, on the day the federal
 // calendar sets it (owner, Nov 8: "In a ten-year run no two addresses read
 // alike"). One world, pinned (Murrells Inlet, South Carolina, seed
 // c06017d36de4270f, first drawn from all 56 places; pinned-tests), is played to
-// the first year's joint address; the address is recorded as the public event
-// the opening is, with what it said, its kind and the President.
+// the first year's joint address; the address is recorded on the federal engine's one
+// record of the address (`joint-address`), told by the director, with what it said, its kind and the President.
 const seed = process.env.GOLDEN_PATH_SEED ?? "c06017d36de4270f";
 setBookkeeping(false);
 const place = drawPlace(`${seed}:0`, "yearly-address");
@@ -29,11 +28,9 @@ const date = jointAddress(Number(core.date.slice(0, 4))).date;
 
 describe("the President's address each year", () => {
   it("is recorded on the day the calendar sets it, as a public record the news carries", () => {
-    expect(core.eventIds.has(`${OPENING_ADDRESS_EVENT}:${date}`), where).toBe(
-      false,
-    );
+    const id = `joint-address:${date}`;
+    expect(core.eventIds.has(id), where).toBe(false);
     advanceCore(core, date);
-    const id = `${OPENING_ADDRESS_EVENT}:${date}`;
     expect(core.eventIds.has(id), where).toBe(true);
     const event = core.durableLog.get(id)!;
     expect(event.publicRecord, where).toBe(true);

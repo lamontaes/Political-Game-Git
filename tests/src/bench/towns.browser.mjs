@@ -1,24 +1,43 @@
-/* global process, console, document, getComputedStyle */
-// The creator's town list in a real browser, on the bench (npm run bench): in
-// Texas and in one state drawn from the whole place list, the list must reach
-// every town, each row must show a population and no two rows may read the
-// same. Set BENCH_PORT for a server not on 3000; screenshots go to
-// docs/reports/towns-2026-10-25/.
+/* global process, console, document, getComputedStyle, URL */
+// The creator's typed town search in a real browser, on the bench (npm run bench). Two typed
+// searches on a drawn seed: (1) a town name the records repeat inside one state, typed with that
+// state ("Midway, Arkansas"): every row of that name shows a population and its own "in <county>"
+// line, so no two rows read the same; (2) a state's name alone, drawn from all 56 places: the
+// plate offers at most six rows, none scrolls, each shows a population, no two read the same,
+// they read in the creator's own font, and choosing one names the town with its state. Set
+// BENCH_PORT for a server not on 3000; screenshots go to test-results/proof/typed-towns/.
 import assert from "node:assert/strict";
 import { createHash, randomBytes } from "node:crypto";
 import { mkdirSync, readFileSync } from "node:fs";
 import { chromium } from "playwright";
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
-const out = process.env.BENCH_SCREENSHOT_DIR ?? "docs/reports/towns-2026-10-25";
+const out =
+  process.env.BENCH_SCREENSHOT_DIR ?? "test-results/proof/typed-towns";
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(16).toString("hex");
 mkdirSync(out, { recursive: true });
-const rows = (file) => JSON.parse(readFileSync(file, "utf8")).rows;
-const localities = rows("src/core2/data/places/localities.json");
-const territories = rows("src/core2/data/places/territory-places.json");
-// The towns the records hold for a state, counted without the app's code.
-const recorded = (usps) =>
-  localities.filter((row) => row[2] === usps).length +
-  territories.filter((row) => row[2] === usps).length;
+const localities = JSON.parse(
+  readFileSync("src/core2/data/places/localities.json", "utf8"),
+).rows;
+// The (state, name) pairs the records repeat, counted without the app's code.
+const seen = new Map();
+for (const [, name, usps] of localities) {
+  const at = `${usps}|${name}`;
+  seen.set(at, (seen.get(at) ?? 0) + 1);
+}
+const repeated = [...seen]
+  .filter(([, count]) => count > 1)
+  .map(([at]) => at.split("|"))
+  .sort((a, b) => a.join("|").localeCompare(b.join("|")));
+const drawFrom = (list, purpose) =>
+  list[
+    parseInt(
+      createHash("sha256")
+        .update(`${seed}:${purpose}`)
+        .digest("hex")
+        .slice(0, 8),
+      16,
+    ) % list.length
+  ];
 
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
@@ -28,104 +47,142 @@ page.setDefaultTimeout(60000);
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 const failures = [];
+/** Types a search and reads the plate: each row's words, the font it reads in, whether it scrolls. */
+async function typed(text) {
+  const asked = page.waitForResponse((r) => {
+    const url = new URL(r.url());
+    return (
+      url.pathname === "/api/creator/places" &&
+      url.searchParams.get("q") === text
+    );
+  });
+  await page.locator("#cr-town-search").fill(text);
+  await asked;
+  await page.locator("#cr-towns button").first().waitFor();
+  return page.evaluate(() => {
+    const fontOf = (node) => {
+      const s = getComputedStyle(node);
+      return `${s.fontFamily} ${s.fontSize} ${s.textTransform}`;
+    };
+    const plate = document.getElementById("cr-towns");
+    return {
+      rows: [...plate.querySelectorAll("button")].map((b) => ({
+        name: b.querySelector(".town-name")?.textContent.trim() ?? "",
+        count: b.querySelector(".town-count")?.textContent.trim() ?? "",
+        county: b.querySelector(".town-county")?.textContent.trim() ?? "",
+        fonts: [...b.querySelectorAll("span, small")].map(fontOf),
+      })),
+      scrolls: plate.scrollHeight > plate.clientHeight + 1,
+      gender: fontOf(document.querySelector("[data-gender]")),
+    };
+  });
+}
+/** The words a row reads as, as a player sees them. */
+const words = (row) =>
+  [row.name, row.count, row.county].filter(Boolean).join(" ");
+
 try {
   const states = await (
     await page.request.get(`${base}/api/creator/states`)
   ).json();
-  const draw = createHash("sha256")
-    .update(`${seed}:towns-browser`)
-    .digest("hex");
-  const drawn = states[parseInt(draw.slice(0, 8), 16) % states.length];
-  console.log("Drawn state:", drawn.name, "seed:", seed);
-  for (const state of [states.find((row) => row.key === "US-TX"), drawn]) {
-    try {
-      await page.goto(`${base}/play`);
-      await page.locator("#new-life").click();
-      await page.locator("#new-advanced").click();
-      await page.locator("#seed").fill(seed);
-      await page.locator("#front-close").click();
-      await page.locator("#new-start").click();
-      await page.locator("#cr-screen:not([hidden])").waitFor();
-      await page.locator("[data-gender=male]").click();
-      await page.locator("#cr-given").fill("Test");
-      await page.locator("#cr-family").fill("Person");
-      await page.waitForFunction(
-        () => document.getElementById("cr-given").value,
+  const stateName = (usps) =>
+    states.find((row) => row.key === `US-${usps}`)?.name;
+  const [dupState, dupTown] = drawFrom(repeated, "towns-browser-repeat");
+  const drawn = drawFrom(states, "towns-browser-state");
+  console.log(
+    `Repeated name: ${dupTown}, ${stateName(dupState)}; drawn state: ${drawn.name}; seed: ${seed}`,
+  );
+  await page.goto(`${base}/play`);
+  await page.locator("#new-life").click();
+  await page.locator("#new-advanced").click();
+  await page.locator("#seed").fill(seed);
+  await page.locator("#front-close").click();
+  await page.locator("#new-start").click();
+  await page.locator("#cr-screen:not([hidden])").waitFor();
+  await page.locator("[data-gender=male]").click();
+  await page.locator("#cr-given").fill("Test");
+  await page.locator("#cr-family").fill("Person");
+
+  try {
+    const label = `${dupTown}, ${stateName(dupState)}`;
+    const plate = await typed(label);
+    await page.screenshot({ path: `${out}/repeated-name.png` });
+    console.log(
+      `${label}: ${plate.rows.length} rows: ${plate.rows.map(words).join(" | ")}`,
+    );
+    assert.ok(
+      plate.rows.filter((row) => row.name === label).length >= 2,
+      `${label}: the records repeat this name, but the plate offers it once`,
+    );
+    for (const row of plate.rows.filter((r) => r.name === label))
+      assert.match(
+        row.county,
+        /^in .+/,
+        `${label}: a repeated name with no county line: ${words(row)}`,
       );
-      // The state buttons' font, which the town list must read in.
-      const fontOf = (node) => {
-        const s = getComputedStyle(node);
-        return `${s.fontFamily} ${s.fontSize} ${s.fontWeight} ${s.textTransform}`;
-      };
-      const stateFont = await page
-        .locator(`[data-testid="state-${state.key}"]`)
-        .evaluate(fontOf);
-      // The states page; the search brings this one onto the first page.
-      await page.locator("#cr-state-search").fill(state.name);
-      await page.locator(`[data-testid="state-${state.key}"]`).click();
-      await page.locator("#cr-towns button").first().waitFor();
-      await page.waitForTimeout(1500);
-      // Every row's words, the ones below the fold included.
-      const texts = await page
-        .locator("#cr-towns button")
-        .evaluateAll((all) =>
-          all.map((b) =>
-            [...b.querySelectorAll("span, small")]
-              .map((part) => part.textContent.trim())
-              .join(" "),
-          ),
-        );
-      // To the end of the list, by scrolling its box.
-      await page
-        .locator("#cr-towns")
-        .evaluate((box) => box.scrollTo(0, box.scrollHeight));
-      await page.screenshot({
-        path: `${out}/${state.key}-end-of-list.png`,
-      });
-      const townFonts = await page
-        .locator("#cr-towns button")
-        .first()
-        .evaluate(
-          (b, f) =>
-            [...b.children].map((child) =>
-              new Function(`return ${f}`)()(child),
-            ),
-          fontOf.toString(),
-        );
-      console.log(
-        `${state.name}: states ${stateFont}; town rows ${townFonts.join(" | ")}`,
+    for (const row of plate.rows)
+      assert.match(
+        row.count,
+        /\d[\d,]* \S+$/,
+        `${label}: no count on ${words(row)}`,
+      );
+    const dupes = plate.rows
+      .map(words)
+      .filter((t, i, all) => all.indexOf(t) !== i);
+    assert.equal(
+      dupes.length,
+      0,
+      `${label}: rows read the same: ${dupes.join(" | ")}`,
+    );
+    console.log(`PASS ${label}`);
+  } catch (error) {
+    failures.push(error.message);
+    console.log("FAIL", error.message);
+  }
+
+  try {
+    await page.locator("#cr-town-search").fill("");
+    const plate = await typed(drawn.name);
+    await page.screenshot({ path: `${out}/${drawn.key}-plate.png` });
+    console.log(
+      `${drawn.name}: ${plate.rows.length} rows, first "${words(plate.rows[0])}"`,
+    );
+    assert.ok(
+      plate.rows.length >= 1 && plate.rows.length <= 6,
+      `${drawn.name}: the plate offers ${plate.rows.length} rows`,
+    );
+    assert.ok(!plate.scrolls, `${drawn.name}: the town plate scrolls`);
+    for (const row of plate.rows) {
+      assert.match(
+        row.count,
+        /\d[\d,]* \S+$/,
+        `${drawn.name}: no count on ${words(row)}`,
       );
       assert.ok(
-        townFonts.length && townFonts.every((font) => font === stateFont),
-        `${state.name}: the town list is not in the state buttons' font`,
+        row.fonts.length && row.fonts.every((font) => font === plate.gender),
+        `${drawn.name}: the town rows are not in the creator's own font: ${row.fonts.join(" | ")} against ${plate.gender}`,
       );
-      const usps = state.key.slice(3);
-      console.log(
-        `${state.name}: ${texts.length} rows, last "${texts.at(-1)}"`,
-      );
-      assert.equal(
-        texts.length,
-        recorded(usps),
-        `${state.name}: the list holds ${texts.length} of ${recorded(usps)} towns`,
-      );
-      // The count, then for a same-named town its own "in <county>" line.
-      const noCount = texts.filter((t) => !/\d[\d,]* \S+( in .+)?$/.test(t));
-      assert.equal(
-        noCount.length,
-        0,
-        `${state.name}: no count on ${noCount.slice(0, 3).join(" | ")}`,
-      );
-      const same = texts.filter((t, i) => texts.indexOf(t) !== i);
-      assert.equal(
-        same.length,
-        0,
-        `${state.name}: rows read the same: ${same.slice(0, 3).join(" | ")}`,
-      );
-      console.log(`PASS ${state.name}`);
-    } catch (error) {
-      failures.push(error.message);
-      console.log("FAIL", error.message);
     }
+    const dupes = plate.rows
+      .map(words)
+      .filter((t, i, all) => all.indexOf(t) !== i);
+    assert.equal(
+      dupes.length,
+      0,
+      `${drawn.name}: rows read the same: ${dupes.join(" | ")}`,
+    );
+    // Choosing a row fills the town and its state.
+    await page.locator("#cr-towns button").first().click();
+    const chosen = await page.locator("#cr-place-summary-name").innerText();
+    assert.equal(
+      chosen,
+      plate.rows[0].name,
+      `${drawn.name}: choosing "${words(plate.rows[0])}" left "${chosen}" for the place`,
+    );
+    console.log(`PASS ${drawn.name}`);
+  } catch (error) {
+    failures.push(error.message);
+    console.log("FAIL", error.message);
   }
   assert.deepEqual(errors, [], `page errors: ${errors.join(" | ")}`);
   assert.deepEqual(failures, [], failures.join("\n"));

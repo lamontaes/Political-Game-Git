@@ -1,0 +1,151 @@
+{
+  "batch": "2026-12-02-owner-this-or-that",
+  "note": "The owner's this-or-that cards on the Scene Player, Dec 2, 2026, about 10:50 a.m. (data version 2 of the page), verbatim in OWNER-DECISIONS.md. Q6 and Q8 are left out: he could not judge them without the scene around them, so they are not failures (CTO, 16:00 UTC). Parts are the bank pieces that said each line, found in the export's second head (780d832d) and the scratch tree's banks; a line from the record (a belief, a law's name) has no piece of its own. The rule no-announced-reason in data/english/line-rules.json is from Q9 and Q10. Reread with the advisor (Story lead, SL4): three grades with no fault in his words no longer name a piece, and his pass on the inaugural's \"best chapters\" sentence is added.",
+  "grades": [
+    {
+      "i": 0,
+      "grade": "bad",
+      "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
+      "line": "A man who ran four times before he won once. He said the calls started the week after the first loss, and none of them were about the Wray City Council.",
+      "note": "Q1, neither sounds real: \"They're both really wordy and don't make a ton of sense.\" Shown without the line it answers (\"Who told you that?\"), so not a no-context rule (CTO, f2ea90fd).",
+      "parts": [
+        "scene-talk.follow-answer.a-man-who-ran-four-times-before-he-won-once-he-said-the-calls-started-the-week-a"
+      ]
+    },
+    {
+      "i": 1,
+      "grade": "bad",
+      "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
+      "line": "Then call the ones who matter most, and send word through the rest. Nobody from the Flagler Board of Trustees will care how it reached them.",
+      "note": "Q1, neither sounds real: \"sounds more real, but it's still not great... That's more natural, except reached. I don't like that.\"",
+      "parts": [
+        "scene-talk.follow-answer.then-call-the-ones-who-matter-most-and-send-word-through-the-rest-nobody-from-of"
+      ]
+    },
+    {
+      "i": 2,
+      "grade": "good",
+      "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
+      "line": "People ask me whether we should keep the law restricting abortion.",
+      "note": "Q2, clicked A: \"That's fine... The first sentence is good.\" The second (\"I would, since every life deserves protection, born and unborn\") \"feels like a word or two off.\"",
+      "parts": [
+        "outline-theme.question.inaugural-people-ask-me-whether-we-should-keep"
+      ]
+    },
+    {
+      "i": 3,
+      "grade": "bad",
+      "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
+      "line": "Put plainly, here is how I see it: No worker can be made to pay union dues to keep a job. I'm for the right-to-work rules, and that doesn't change.",
+      "note": "Q3, he clicked the other line (B).",
+      "parts": []
+    },
+    {
+      "i": 4,
+      "grade": "good",
+      "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
+      "line": "To the people who voted for the other party: the next four years are yours as much as mine. Find out who your member of the legislature is, and what committee they sit on.",
+      "note": "Q3, clicked B: \"definitely more natural, a little wordy on the second sentence.\"",
+      "parts": [
+        "outline-call.address-to.state-of-the-union-to-the-people-who-voted-for-the-other-party-the-next-are-you"
+      ]
+    },
+    {
+      "i": 5,
+      "grade": "bad",
+      "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
+      "line": "Vice President Alex Jones, and all of you who came to this room tonight. Wages in this country have been climbing for four years. When I asked people what kept them up at night, they told me about what work pays.",
+      "note": "Q4, neither sounds real: \"terrible.\"",
+      "parts": [
+        "outline-call.report.state-of-the-union-wages-in-this-country-have-been-climbing-for",
+        "outline-call.charge.inaugural-when-i-asked-people-what-kept-them-up-at-night-they-told-me-about"
+      ]
+    },
+    {
+      "i": 6,
+      "grade": "bad",
+      "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
+      "line": "Members of Congress, Vice President Johnny Gonzalez, and everyone watching at home. A good part of what went wrong in America this year is mine to own, and I own it. Most of what I have to say today is about wages.",
+      "note": "Q4, neither sounds real: \"A good part of what went wrong in America is mine to own, and I own it, That is out of place. Most of what I have to say today is about wages. Why is it so specific?\"",
+      "parts": [
+        "outline-call.report.w2-a-good-part-of-what-went-wrong-in-nation-this",
+        "outline-call.charge.inaugural-most-of-what-i-have-to-say-today-is-about"
+      ]
+    },
+    {
+      "i": 7,
+      "grade": "good",
+      "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
+      "line": "That's what I needed to hear. Make the call to Sandra Henry, and then we'll go home.",
+      "note": "Q5: \"That's fine, but I've graded something like this 1,000 times, these concession calls.\" Fine as a line; the call needs variety in what is said (CTO, 16:00 UTC).",
+      "parts": [
+        "scene-talk.follow-thank.that-s-what-i-needed-to-hear-make-the-call-to-opponent-and-then-we-ll-go-home"
+      ]
+    },
+    {
+      "i": 8,
+      "grade": "bad",
+      "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
+      "line": "Neighbors and friends from across Kanawha County, welcome. Nothing took more of my time this year than the budget.",
+      "note": "Q7: \"First sentence, fine.\" His way: \"This year as mayor, I spent my time on 3 main things... and most importantly, the budget.\" A concept for the opening, not a line to paste (CTO). No fault named in the line: the card asked for his own way, and his version is a concept (the Story lead's reread with the advisor, Dec 2).",
+      "parts": []
+    },
+    {
+      "i": 9,
+      "grade": "bad",
+      "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
+      "line": "For four years, everything on the shelf has cost a little more than it should, and families have felt it.",
+      "note": "Q9: \"A little more. I don't like that. And families have felt it. I don't like that.\"",
+      "parts": [
+        "outline-call.run.spoken-for-everything-on-the-shelf-has-cost-a-little-more-than-it-should-and"
+      ]
+    },
+    {
+      "i": 10,
+      "grade": "bad",
+      "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
+      "line": "You cannot talk about America this year without talking about the disaster first. Here's the question in front of us: do we raise the federal minimum wage? I say no, and here's why: the states can set a wage that fits what living there costs.",
+      "note": "Q9: \"Disaster and the minimum wage? I'm confused... I say no, and here's why. No, I hate that... The states can set a wage that fits what living there costs. No, I don't like that.\" The rule no-announced-reason; an address doesn't jump topics in one box (Story Speeches). Graded against the \"here's why\" piece only: \"the disaster\" was his confusion at the topic jump, not a fault of the bridge line (CTO, f2ea90fd).",
+      "parts": ["outline-theme.answer.inaugural-i-say-no-and-here-s-why"]
+    },
+    {
+      "i": 11,
+      "grade": "bad",
+      "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
+      "line": "In Spring City, Kaitlyn Lloyd earns the least of anyone in town, and still gets up and goes to work. I want to raise the federal minimum wage, because a full day's work ought to pay enough to live on.",
+      "note": "Q10, he clicked the other line (B). He picked the other line; no fault named in this one, so no piece carries the grade.",
+      "parts": []
+    },
+    {
+      "i": 12,
+      "grade": "good",
+      "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
+      "line": "You'll hear plenty of folks in Washington say we ought to raise the federal minimum wage.",
+      "note": "Q10, clicked B: \"number 2 sounds more real. You'll hear plenty of folks in Washington say we ought to raise the federal minimum wage. I like that part.\"",
+      "parts": [
+        "outline-theme.contrast.inaugural-you-ll-hear-plenty-of-folks-in-washington-say-we-ought-to"
+      ]
+    },
+    {
+      "i": 13,
+      "grade": "bad",
+      "by": "owner (spoken, Dec 2, 2026, the this-or-that cards on the Scene Player), recorded by the CTO in OWNER-DECISIONS.md (a80e138f, corrected f2ea90fd) and on #10703 at 16:00 UTC",
+      "line": "I disagree, and here's why: the states can set a wage that fits what living there costs.",
+      "note": "Q10: \"Saying, I disagree and here's why. I hate that. That keeps popping up... The states can set a living wage. That's just another statement.\" The rule no-announced-reason.",
+      "parts": ["outline-theme.stand.inaugural-i-disagree-and-here-s-why"]
+    },
+    {
+      "i": 14,
+      "grade": "good",
+      "by": "owner (spoken, Dec 2, 2026, playing the President's inaugural on the Scene Player, A2v1 box 3), recorded in docs/coordination/wave-dec1/notes/2026-12-02-scene-player-addresses.md",
+      "line": "The best chapters of America were written by people who started before they were sure.",
+      "note": "A2v1 box 3: \"Okay, I kind of like that, except that gives courage. It seems a little dangling.\" The pass is the first sentence; \"That gives courage\" is the dangling part.",
+      "parts": [],
+      "pendingPart": {
+        "key": "outline-theme.history.s3-n-hopeful-the-best-chapters-of-nation-were-written-by-people-who-s",
+        "pr": 11227,
+        "why": "The piece is in open PR #11227, not yet on main; it moves to parts when #11227 merges."
+      }
+    }
+  ]
+}

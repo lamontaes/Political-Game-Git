@@ -57,6 +57,7 @@ import {
 import { addDays, daysBetweenText, makeIsoDate } from "../core2/kernel/dates";
 import { dayAhead, inNextMonth } from "../english/day-words";
 import { P, parameter } from "../core2/parameters";
+import { ENCOUNTERS, meetAtMeeting } from "../core2/modules/people";
 import { dayParts, sceneMinute } from "./day-part";
 import {
   corePlaceByJurisdictionId,
@@ -136,6 +137,7 @@ import {
   composeSceneTalk,
   lastAnswerAlong,
   playedNode,
+  replyRecordEnding,
   type AskStanding,
   type PurposeType,
   type SceneTalk,
@@ -695,6 +697,17 @@ function composeBinding(
       sourceRecordIds: [askerId],
     },
     first: { text: asked.givenName, sourceRecordIds: [askedId] },
+    // Which record called the scene (`cause-<kind>`): one kind of scene can
+    // have several causes (the mentor's advice: a work mentorship, or the
+    // party's ask), and a line says the one that fired (Story Filing, Dec 2).
+    ...(record?.kind
+      ? {
+          [`cause-${record.kind}`]: {
+            text: "yes",
+            sourceRecordIds: [moment.causeId],
+          },
+        }
+      : {}),
   };
   const town = corePlaceByJurisdictionId(asked.placeId as never);
   if (town)
@@ -1848,6 +1861,21 @@ function composeBinding(
       text: asker.givenName,
       sourceRecordIds: passed.refusedBefore,
     };
+  // What an earlier scene's last beat left between them (purpose-arcs.json
+  // `beats.leaves`): `left-condition` where the asked took up the condition
+  // then, `turned-down-condition` where they did not, and so on.
+  for (const [leaves, row] of Object.entries(passed.left)) {
+    if (row.taken.length)
+      facts[`left-${leaves}`] = {
+        text: asker.givenName,
+        sourceRecordIds: row.taken,
+      };
+    if (row.turnedDown.length)
+      facts[`turned-down-${leaves}`] = {
+        text: asker.givenName,
+        sourceRecordIds: row.turnedDown,
+      };
+  }
   // A committee trade coming due on the floor (legislature.ts
   // recordPromises): the member promised their vote, and the lines about a
   // promised vote need it.
@@ -2150,6 +2178,24 @@ function composeBinding(
       text: said.party.replace(/\s+party$/i, ""),
       sourceRecordIds: [moment.causeId],
     };
+
+  // A party's meeting invitation (parties' party-meeting-invited): the party
+  // by its name, the meeting's day as a person says it, and, for a player
+  // with no party who leans its way, that they would come as a guest.
+  if (record?.kind === "party-meeting-invited") {
+    if (typeof said.party === "string")
+      facts.party = {
+        text: said.party.replace(/\s+party$/i, ""),
+        sourceRecordIds: [moment.causeId],
+      };
+    if (typeof said.meetingDate === "string")
+      facts.day = {
+        text: spokenDate(said.meetingDate, core.date),
+        sourceRecordIds: [moment.causeId],
+      };
+    if (said.member === "no")
+      facts.guest = { text: "yes", sourceRecordIds: [moment.causeId] };
+  }
 
   // Joining a party: the party the record names, by its name.
   if (type.purpose === "party-welcome" && typeof said.party === "string") {
@@ -3631,6 +3677,9 @@ export function endingStrainHours(
     : row.value;
 }
 
+/** Settings where the two are apart: a letter or a call (situation-types.json `settings`). */
+const APART_SETTINGS: ReadonlySet<string> = new Set(["letter", "phone"]);
+
 /**
  * The player's reply in a scene with a purpose, by its path through the tree
  * (the index of each reply chosen, from the first). The reply is a record of
@@ -3683,7 +3732,11 @@ export function replyInScene(
       : undefined;
   const answer = reached?.lines.find((row) => row.role === "asker");
   const filingId = scene.cause.facts.filingId;
+  // A reply said inside a beat answers the beat (a worry, a condition), not
+  // the ask: what the ask's own reply does to the world is left to it.
+  const toAsk = !line.beat;
   const enlists =
+    toAsk &&
     !!stakeKind &&
     !!filingId &&
     line.move === "request" &&
@@ -3697,7 +3750,7 @@ export function replyInScene(
     (row) => row.key === "stake-worked" || row.key === "stake-gave",
   );
   const backing =
-    lossPart && line.move === "promise" && answer
+    toAsk && lossPart && line.move === "promise" && answer
       ? rulesFile.familyStakes.behindMoves.includes(answer.move)
         ? "behind"
         : rulesFile.familyStakes.doubtMoves.includes(answer.move)
@@ -3713,7 +3766,11 @@ export function replyInScene(
   // is written on its record for the engines that read it, and a tie it
   // strains is written to closeness (the plan, section 3: "Each 'keeps'
   // becomes a write to the engine that owns it").
-  const ending = reached?.end?.ending;
+  // Where the answer opens a beat, the purpose has settled on this reply, and
+  // its ending is written here; an end past a beat writes only what the beat
+  // left (purpose-arcs.json `beats`), so every reader of the ending sees it
+  // once, on the reply that settled it.
+  const { ending, beat: beatLeft } = replyRecordEnding(reached);
   const aboutQuestion = scene.facts.find((row) => row.key === "about");
   // The concession call: conceding, or refusing to that night, is marked on
   // the reply for the press to put on the public record.
@@ -3739,13 +3796,30 @@ export function replyInScene(
       typeKey: scene.typeKey,
       causeId: scene.cause.id,
       ...(scene.variant ? { variant: scene.variant.variant } : {}),
-      move: theirs ?? line.move,
+      // A reply inside a beat keeps its move apart (`beatMove`), so no
+      // engine that answers the ask by the reply's move (a candidacy, an
+      // offer, an endorsement) reads a turned-down condition as a no.
+      ...(toAsk ? { move: theirs ?? line.move } : { beatMove: line.move }),
       ...(theirs ? { asked: line.move } : {}),
       line: line.text,
       ...(stakeKind ? { stake: stakeKind } : {}),
       ...(enlists && filingId ? { enlisted: filingId } : {}),
       ...(backing ? { backing } : {}),
       ...(ending ? { ending: ending.id, keeps: ending.keeps } : {}),
+      // What the last beat of the scene left (purpose-arcs.json `beats`):
+      // a condition, a worry, a suggestion, a reason, a counter-offer or a
+      // story, and whether the player took it up; the relation reader gives
+      // it to the next scene between the two (relation-facts.ts).
+      ...(beatLeft
+        ? {
+            beat: beatLeft.move,
+            leaves: beatLeft.leaves,
+            beatTaken: beatLeft.taken ? "yes" : "no",
+          }
+        : {}),
+      // A reply inside a beat answers the beat, not the purpose: the relation
+      // reader does not count it as help or a refusal of the ask.
+      ...(line.beat ? { inBeat: line.beat } : {}),
       // A promise a record can settle: its kind and its tie, from the
       // ending's row in src/director/data/promise-endings.json (promises.ts). stopgapId:
       // SG-WORDS-favor-promise-keeps-unread (endings with no row yet)
@@ -3769,6 +3843,27 @@ export function replyInScene(
     },
   });
   entry.replies = [...(entry.replies ?? []), id];
+  // Talking with someone in a scene is meeting them (CTO, Dec 3, on SL14:
+  // "the same door as meetAtMeeting, so it's one rule"): the player and the
+  // other side of the scene know each other by name, and the first tie holds
+  // the scene's time together, an exchange's minutes for each reply said. A
+  // party's chair met at the welcome is then someone the player knows.
+  // A scene played by letter or phone is not in one place, so it meets no
+  // one (the settings situation-types.json describes as between two apart).
+  const otherId = scene.askerId === personId ? scene.askedId : scene.askerId;
+  const settingKind = entry.bindings.find(
+    (row) => row.typeKey === scene.typeKey,
+  )?.setting.kind;
+  if (otherId !== personId && !APART_SETTINGS.has(settingKind ?? ""))
+    meetAtMeeting(
+      coreAPI(core),
+      personId,
+      [otherId],
+      core.people.get(personId)!.placeId,
+      `${id}:met`,
+      ENCOUNTERS.causes.metInTalk,
+      (conversationRules.minutesPerExchange * path.length) / P.minutesPerHour,
+    );
   // A yes to come to a meeting with a friend: the player is marked to attend
   // it (the calendar's own mark) and the friend is written onto it, so the
   // meeting's record says who came (promises.ts settles the promise on it).
@@ -3880,7 +3975,7 @@ export function replyInScene(
       undefined,
       { cause: `scene-ending:${ending!.keeps}`, sourceId: id },
     );
-  if (stakeKind && line.move === "deflect")
+  if (toAsk && stakeKind && line.move === "deflect")
     coreAPI(core).relationship(
       scene.askedId,
       scene.askerId,

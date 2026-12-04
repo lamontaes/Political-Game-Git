@@ -7,6 +7,8 @@ import {
   donationAsksFor,
   askToVolunteer,
   campaignFor,
+  contestPositions,
+  setPlatformStand,
   petitionAsksAtDoors,
   signaturesToGather,
   commissionPoll,
@@ -17,6 +19,7 @@ import {
   freeMinor,
   hireCirculators,
   circulatorsCanWork,
+  reachablePeople,
   statementSpeechId,
   type CauseRow,
 } from "../core2/modules/campaigns";
@@ -24,6 +27,7 @@ import type { Stance } from "../core2/campaign-data";
 import {
   campaignDayChoices,
   raceLive,
+  campaignLog,
   contestStanding,
   takeCampaignDayChoice,
   whyNotToday,
@@ -184,6 +188,8 @@ export function campaignView(core: CoreState, personId: string) {
               electionDate: contest.electionDate,
             }
           : null,
+        // The questions this seat takes up: the Platform page's rows.
+        stands: contest ? contestPositions(api, contest) : [],
         campaign: {
           ...campaign,
           volunteers: volunteersApart(campaign).length,
@@ -205,6 +211,8 @@ export function campaignView(core: CoreState, personId: string) {
           })),
         },
         polls: polls.slice(-3),
+        // Each day's acts and what they did, read from the campaign's cause rows.
+        log: campaignLog(api, filing.id),
         petition: petitionView(api, filing.id),
         // What the contest turns on: each candidate's acts and how the people they reached came to feel.
         causes,
@@ -243,6 +251,11 @@ export function campaignView(core: CoreState, personId: string) {
               hours: choice.hours,
               available: choice.available,
               ...(outletId ? { outletId } : {}),
+              // The hall an event or a forum rents, priced before it is booked
+              // (P49, P73a): the price the day's choice already holds.
+              ...(choice.kind === "event" || choice.kind === "forum"
+                ? { hallMinor: choice.facts.venuePriceMinor }
+                : {}),
               ...(why ? { why } : {}),
             },
           ];
@@ -637,6 +650,25 @@ const summary = (causes: readonly CauseRow[]) => ({
   causes: causes.slice(0, 20),
 });
 
+/** The player sets or takes off one stand on their platform (the Platform page): 1 for, -1 against, 0 none. */
+export function setPlatform(
+  core: CoreState,
+  personId: string,
+  input: { filingId: string; question: string; position: number },
+) {
+  const api = coreAPI(core);
+  if (campaignFor(api, input.filingId).candidateId !== personId)
+    throw new Error("That is not your campaign.");
+  if (![-1, 0, 1].includes(input.position))
+    throw new Error("A stand is for, against or none.");
+  return setPlatformStand(
+    api,
+    input.filingId,
+    input.question,
+    input.position as -1 | 0 | 1,
+  );
+}
+
 /** One campaign act, done by the player, answered by each person reached. */
 export function campaignAct(
   core: CoreState,
@@ -655,10 +687,16 @@ export function campaignAct(
   // Asking someone is dealing with them: a person the candidate knows who is
   // in the counts is filled in now (two-level rule), and an id no record
   // holds any longer is not asked.
-  const asked = () =>
-    [...(core.people.get(personId)?.knownIds ?? [])]
+  // The people the campaign can ask are the ones it can reach (`reachablePeople`):
+  // never a reporter or a rival in the race, and nobody once the race is decided.
+  const asked = () => {
+    const reachable = new Set(reachablePeople(api, campaign));
+    return [...(core.people.get(personId)?.knownIds ?? [])]
       .sort()
-      .filter((id) => personOrFillIn(core, id) !== undefined);
+      .filter(
+        (id) => reachable.has(id) && personOrFillIn(core, id) !== undefined,
+      );
+  };
   switch (input.kind) {
     case "volunteer": {
       const answers = asked().map((id) => {

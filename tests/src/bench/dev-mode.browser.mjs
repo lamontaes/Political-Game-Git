@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { startLife } from "../../support/start-life.mjs";
+import { choose, menuNamed } from "../../support/choice.mjs";
 
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER ?? "/usr/bin/chromium",
@@ -205,9 +206,10 @@ try {
     // The sheet redraws after the pass; a pick made on the old panel is lost, so pick again until
     // the redrawn panel shows the yes-or-no controls.
     for (let attempt = 1; ; attempt += 1) {
-      await page.locator('select[aria-label="Law"]').selectOption({
-        value: "us-policy-positions:business-commerce.cap-consumer-loan-rates",
-      });
+      await choose(
+        menuNamed(page, "Law"),
+        "us-policy-positions:business-commerce.cap-consumer-loan-rates",
+      );
       const shown = await page
         .locator('[data-testid="dev-repeal"]')
         .waitFor({ state: "visible", timeout: 3000 })
@@ -219,7 +221,7 @@ try {
         "the yes-or-no controls show once a law is picked",
       );
     }
-    await page.locator('select[aria-label="Answer"]').waitFor();
+    await menuNamed(page, "Answer").waitFor();
     await page.locator('[data-testid="dev-petition"]').waitFor();
     // The chair is cast to hear the bill, and the bill is passed again through it.
     // (set in one step: the sheet may still be redrawing from the last pass)
@@ -232,9 +234,7 @@ try {
       true,
     );
     // The official's answer is picked: takes.
-    await page
-      .locator('select[aria-label="Official\'s answer"]')
-      .selectOption({ value: "takes" });
+    await choose(menuNamed(page, "Official's answer"), "takes");
     await page.locator('[data-testid="dev-bribe"]').click();
     await page.waitForFunction(
       () => document.querySelector(".dev-bribe .option-status")?.textContent,

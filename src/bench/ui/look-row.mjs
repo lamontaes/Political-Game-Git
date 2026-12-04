@@ -31,8 +31,8 @@ function pictureButton(row, option, onPick, picture) {
   return b;
 }
 
-/** A row of swatches or pictures, with the chosen one's name after. */
-function optionRow(row, onPick, picture) {
+/** A row of swatches or pictures, with the chosen one's name straight after the last of them. */
+function optionRow(row, onPick, picture, lock) {
   const pictures = row.options.some((option) => option.face);
   const buttons = row.options.map((option) =>
     option.face
@@ -42,10 +42,16 @@ function optionRow(row, onPick, picture) {
   const line = el(
     "div",
     { className: `look-row ${pictures ? "picture-row" : "swatch-row"}` },
+    ...(lock ? [lock(row)] : []),
     el("span", { className: "label", textContent: row.label }),
-    el("span", { className: pictures ? "pictures" : "swatches" }, ...buttons),
+    el(
+      "span",
+      { className: pictures ? "pictures" : "swatches" },
+      ...buttons,
+      el("span", { className: "look-value", textContent: row.value }),
+    ),
   );
-  line.append(el("span", { className: "look-value", textContent: row.value }));
+  if (lock) line.classList.add("has-lock");
   return line;
 }
 
@@ -69,12 +75,12 @@ function stepRow(row, onMove, arrowLabel) {
 /**
  * One row. A row with `options` is the creator's: swatches and pictures, `onPick(rowId, optionId)`;
  * `picture(option)` draws a picture's face (the screen passes the one face part, ui/face.mjs).
- * Any other row is a stepper that changes one value (dev Run's days): arrows either side of it,
+ * `lock(row)` (the creator's) draws the row's lock before its name. Any other row is a stepper that changes one value (dev Run's days): arrows either side of it,
  * `onMove(rowId, by)` and `arrowLabel(by, row)`.
  */
-export function lookRow(row, { onPick, onMove, arrowLabel, picture }) {
+export function lookRow(row, { onPick, onMove, arrowLabel, picture, lock }) {
   const line = row.options
-    ? optionRow(row, onPick, picture)
+    ? optionRow(row, onPick, picture, lock)
     : stepRow(row, onMove, arrowLabel);
   line.dataset.testid = `engine-appearance-${row.id}`;
   return line;
