@@ -2191,13 +2191,13 @@
   {
     "id": "SG-GOV-statewide-board-century-and-stagger",
     "kind": "faked-mechanic",
-    "file": "src/core2/modules/offices.ts",
-    "line": 1762,
-    "whatItFakes": "Multi-seat statewide boards (13 boards in state-offices.json) skip the single-seat electorate-century executive lookup in pastTerms and electionBehind (deriving per-seat careers and prior shares from seat.id instead of the 1925 century run), and offices-state.ts assigns staggered seat election years by seat index mod (termYears / 2) because state-offices.json records only staggered: true without per-seat cycle classes.",
-    "why": "electorate-century.ts currently keys every statewide executive by ${stateKey}:executive:${office.kind} (one century seat per board), so seats of a multi-seat board elected in the same year collided on the same century winnerShare; state-offices.json has no per-seat cycle class array yet.",
+    "file": "src/core2/offices-state.ts",
+    "line": 593,
+    "whatItFakes": "offices-state.ts assigns the staggered seats of a multi-seat statewide board (13 boards in state-offices.json) their election years by seat index mod (termYears / 2), because state-offices.json records only staggered: true without per-seat cycle classes. The century reads the same years from the seat rows (electorate-century.ts statewideExecutives), so it follows whatever this assigns.",
+    "why": "state-offices.json has no per-seat cycle class array yet, so a board whose classes are unequal (a seat of five, a term of six) is staggered by an even rotation, not by the real classes.",
     "addedBy": "Offices (Neon)",
     "addedAt": "2026-12-04",
-    "replacement": "E26: electorate-century.ts keys each seat of a multi-seat statewide board by seat id (removing the skip in offices.ts), and state-offices.json carries per-seat cycle classes where staggered boards have unequal classes.",
+    "replacement": "state-offices.json carries per-seat cycle classes where staggered boards have unequal classes, and executiveOffice reads them in place of the index rotation.",
     "status": "open"
   }
 ]
