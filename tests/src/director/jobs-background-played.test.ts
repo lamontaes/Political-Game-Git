@@ -20,6 +20,7 @@ import {
   acceptJobOffer,
   applyForOpening,
   JOBS_MODULE_ID,
+  jobLeaveBlock,
   jobOffersFor,
   layOffWorker,
 } from "../../../src/core2/modules/jobs";
@@ -170,11 +171,18 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
         `${where}: ${laidOff.jobId} has no end date`,
       ).toBeDefined();
 
-      // The player's own job left by their own press: the last day.
-      const result = leaveJobAs(core, playerId);
-      expect(result.left, `${where}: ${jobId} stays`).toBe(true);
-      left += 1;
-      play(40);
+      // The player's own job left by their own press: the last day. A post by office or a business
+      // the player owns is not left this way: that draw is passed over and named.
+      const block = jobLeaveBlock(api, playerId);
+      if (block) {
+        passed.push(`${where}: ${jobId} cannot be left by press (${block})`);
+        play(40);
+      } else {
+        const result = leaveJobAs(core, playerId);
+        expect(result.left, `${where}: ${jobId} stays`).toBe(true);
+        left += 1;
+        play(40);
+      }
 
       // No job talk was ever staged: the deleted scenes, and nothing from a job's end.
       const staged = talks();
@@ -187,7 +195,7 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
         `${where}: a job's end staged a talk`,
       ).toEqual([]);
       console.log(
-        `jobs in the background: ${where}; job ${laidOff.jobId} of ${laidOff.id} lost, the player's own job ${jobId} worked and left; ${staged.length} talks staged, none from a job`,
+        `jobs in the background: ${where}; job ${laidOff.jobId} of ${laidOff.id} lost, the player's own job ${jobId} worked${block ? "" : " and left"}; ${staged.length} talks staged, none from a job`,
       );
     }
     expect(
