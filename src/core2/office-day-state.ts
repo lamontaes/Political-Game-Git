@@ -741,6 +741,30 @@ export type StateChoice =
       readonly byRule?: boolean;
     };
 
+/** Short engine key for a state act's detail (never JSON or typed English); full choice and reasons live in `results`. */
+function stateActDetail(chosen: StateChoice): string {
+  switch (chosen.kind) {
+    case "attend":
+      return chosen.attend ? "attend:yes" : "attend:no";
+    case "office-hours":
+      return chosen.hold ? "office-hours:yes" : "office-hours:no";
+    case "clemency":
+      return chosen.grant ? "clemency:yes" : "clemency:no";
+    case "order":
+      return chosen.issue === false
+        ? "order:no"
+        : chosen.revoke
+          ? "order:revoke"
+          : "order:yes";
+    case "appointment":
+      return chosen.leave ? "appointment:no" : "appointment:yes";
+    case "address":
+      return "address";
+    case "budget":
+      return "budget";
+  }
+}
+
 /** What an entry came to: who chose, what, and the records it wrote. */
 export interface StateEntryResult {
   readonly id: string;
@@ -1218,7 +1242,7 @@ export function actOn(
     how: choice ? "did" : "own-choice",
     recordId: entry.id,
     position: null,
-    detail: JSON.stringify({ choice: chosen, recordIds, reasons }),
+    detail: stateActDetail(chosen),
   });
   releaseHold(api, entry.id);
   table(api, "entries").remove(entry.id);
