@@ -407,3 +407,33 @@ it(`a winner is called exactly where someone was left out of the cut (seed ${see
     `AT LARGE RELATIONSHIP ${where}: ${lines.join(" | ")}; passed over ${passedOver.length ? passedOver.join("; ") : "none"}\n`,
   );
 }, 900_000);
+
+/**
+ * A race with several seats hands the call's wording the extra facts `seats`, `winners` and
+ * `several` (S50). The bank's pieces that name no such fact must still fit, so the call is told
+ * as before until Story writes a piece that reads them.
+ */
+it("the night's call still has its line when the race has several seats", () => {
+  const fact = (text: string) => ({
+    text,
+    sourceRecordIds: ["election-result:x"],
+  });
+  const moment = {
+    key: "p:c:call",
+    worldSeed: "seed",
+    recordIds: ["election-result:x"],
+  };
+  const one = {
+    winner: fact("Ann Lee"),
+    office: fact("Council member"),
+    cast: fact("2,571"),
+  };
+  const several = {
+    ...one,
+    seats: fact("3"),
+    winners: fact("Ann Lee, Bo Chen and Cy Diaz"),
+    several: fact("yes"),
+  };
+  expect(electionDayLine("returns-call", one, moment)).not.toBeNull();
+  expect(electionDayLine("returns-call", several, moment)).not.toBeNull();
+});
