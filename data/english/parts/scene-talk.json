@@ -111739,36 +111739,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.homecoming-and-when-it-gets-hard-for-child-that-s-when-i-ll-need-to-hear-it-again",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "And when it gets hard for {child}? That's when I'll need to hear it again.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "promise",
-          "beat": "worry"
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story A, for SA3's slots",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "press",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.follow-accept.homecoming-then-we-ll-go-your-way-i-only-ask-that-we-check-in-about-child-after-a-week",
       "move": "follow-accept",
       "kind": "spoken",
