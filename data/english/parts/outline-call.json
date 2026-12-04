@@ -5584,16 +5584,16 @@
       "elements": ["ask-of-listeners-comes-last"]
     },
     {
-      "key": "outline-call.send-off.state-of-the-union-i-ll-write-to-the-chairs-of-the-committees-that-handle-this",
+      "key": "outline-call.send-off.state-of-the-union-i-ll-write-to-the-chairs-of-the-committees-that-handle-said",
       "move": "send-off",
       "kind": "spoken",
-      "text": "I'll write to the chairs of the committees that would take up a bill to {to} this week.",
+      "text": "I'll write to the chairs of the committees that handle {said} this week.",
       "uses": [
         {
           "subject": "state-of-the-union",
           "role": "send-off",
           "tie": "frame",
-          "requiresFacts": ["to", "told-theme"],
+          "requiresFacts": ["said", "told-theme"],
           "excludesFacts": []
         }
       ],
@@ -5610,13 +5610,13 @@
       "key": "outline-call.send-off.state-of-the-union-tomorrow-i-ll-ask-the-leaders-of-both-parties-in-congress-fo",
       "move": "send-off",
       "kind": "spoken",
-      "text": "Tomorrow I'll ask the leaders of both parties in Congress for time to talk about whether to {to}.",
+      "text": "Tomorrow I'll ask the leaders of both parties in Congress for time to talk about {said}.",
       "uses": [
         {
           "subject": "state-of-the-union",
           "role": "send-off",
           "tie": "frame",
-          "requiresFacts": ["to", "told-theme"],
+          "requiresFacts": ["said", "told-theme"],
           "excludesFacts": []
         }
       ],
