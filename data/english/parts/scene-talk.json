@@ -107494,10 +107494,10 @@
       ]
     },
     {
-      "key": "scene-talk.continue-condition.homecoming-you-can-come-back-but-not-on-the-old-terms-i-need-to-hear-you-ll-be-here-for-chi",
+      "key": "scene-talk.continue-condition.homecoming-now-that-you-re-home-i-need-to-hear-you-ll-be-here-for-child",
       "move": "continue-condition",
       "kind": "spoken",
-      "text": "You can come back, but not on the old terms. I need to hear you'll be here for {child}.",
+      "text": "Now that you're home, I need to hear you'll be here for {child}.",
       "uses": [
         {
           "subject": "scene",
@@ -107674,7 +107674,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-you-can-come-back-but-not-on-the-old-terms-i-need-to-hear-you-ll-be-here-for-chi",
+          "after": "scene-talk.continue-condition.homecoming-now-that-you-re-home-i-need-to-hear-you-ll-be-here-for-child",
           "beat": "condition",
           "requiresFacts": ["child"]
         }
@@ -107715,7 +107715,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-you-can-come-back-but-not-on-the-old-terms-i-need-to-hear-you-ll-be-here-for-chi",
+          "after": "scene-talk.continue-condition.homecoming-now-that-you-re-home-i-need-to-hear-you-ll-be-here-for-child",
           "beat": "condition"
         }
       ],
@@ -107793,70 +107793,6 @@
       ]
     },
     {
-      "key": "scene-talk.reply-bargain.homecoming-i-ll-tell-child-with-you-as-long-as-you-start-and-i-stay-in-the-room",
-      "move": "reply-bargain",
-      "kind": "spoken",
-      "text": "I'll tell {child} with you, as long as you start and I stay in the room.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "bargain",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-before-i-come-in-i-want-to-be-the-one-who-tells-child-not-you-and-not-anyone-els",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "bargain",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-before-we-go-any-further-i-d-like-to-be-the-one-who-tells-child-can-you-give-me",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "bargain",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-one-condition-and-it-s-small-don-t-let-child-hear-about-this-from-anyone-but-us",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "bargain",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-you-can-come-back-but-not-on-the-old-terms-i-need-to-hear-you-ll-be-here-for-chi",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "bargain",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.reply-bargain.homecoming-one-week-to-settle-in-then-we-sit-down-and-set-the-rules-together",
       "move": "reply-bargain",
       "kind": "spoken",
@@ -107899,70 +107835,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "bargain",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-ask.homecoming-if-the-question-reaches-me-first-what-should-i-say",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "If the question reaches me first, what should I say?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-before-i-come-in-i-want-to-be-the-one-who-tells-child-not-you-and-not-anyone-els",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-before-we-go-any-further-i-d-like-to-be-the-one-who-tells-child-can-you-give-me",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-one-condition-and-it-s-small-don-t-let-child-hear-about-this-from-anyone-but-us",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-you-can-come-back-but-not-on-the-old-terms-i-need-to-hear-you-ll-be-here-for-chi",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "curious",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "ask",
         "key": "arrival"
       },
       "elements": [
@@ -108106,7 +107978,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-you-can-come-back-but-not-on-the-old-terms-i-need-to-hear-you-ll-be-here-for-chi",
+          "after": "scene-talk.continue-condition.homecoming-now-that-you-re-home-i-need-to-hear-you-ll-be-here-for-child",
           "beat": "condition",
           "requiresFacts": ["child"]
         }
@@ -108157,7 +108029,7 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-you-can-come-back-but-not-on-the-old-terms-i-need-to-hear-you-ll-be-here-for-chi",
+          "after": "scene-talk.continue-condition.homecoming-now-that-you-re-home-i-need-to-hear-you-ll-be-here-for-child",
           "beat": "condition"
         }
       ],
@@ -108205,37 +108077,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-accept.homecoming-agreed-i-ll-start-telling-child-and-you-ll-be-in-the-room-the-whole-time",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Agreed. I'll start telling {child}, and you'll be in the room the whole time.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.reply-bargain.homecoming-i-ll-tell-child-with-you-as-long-as-you-start-and-i-stay-in-the-room",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.follow-accept.homecoming-a-week-is-fair-i-ll-hold-you-to-the-rules-and-so-can-you",
       "move": "follow-accept",
       "kind": "spoken",
@@ -108258,37 +108099,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "accept",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-answer.homecoming-say-i-m-home-and-not-going-anywhere-then-let-the-questions-come",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "Say I'm home and not going anywhere. Then let the questions come.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.reply-ask.homecoming-if-the-question-reaches-me-first-what-should-i-say",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "answer",
         "key": "arrival"
       },
       "elements": [
@@ -109428,37 +109238,6 @@
       ]
     },
     {
-      "key": "scene-talk.continue-suggest.homecoming-maybe-you-should-sleep-on-it-and-we-ll-decide-over-breakfast-what-to-tell-people",
-      "move": "continue-suggest",
-      "kind": "spoken",
-      "text": "Maybe you should sleep on it, and we'll decide over breakfast what to tell people in {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "suggest",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "agree",
-          "beat": "suggest",
-          "requiresFacts": ["you-back"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "suggest",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.reply-agree.homecoming-slowly-is-right-they-can-ask-for-more",
       "move": "reply-agree",
       "kind": "spoken",
@@ -109549,36 +109328,6 @@
         }
       ],
       "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "agree",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-agree.homecoming-sleep-on-it-we-ll-work-out-breakfast-tomorrow",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Sleep on it. We'll work out breakfast tomorrow.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-suggest.homecoming-maybe-you-should-sleep-on-it-and-we-ll-decide-over-breakfast-what-to-tell-people",
-          "beat": "suggest"
-        }
-      ],
-      "bearing": "warm",
       "origin": "authored",
       "author": "Story Home",
       "date": "2026-12-02",
@@ -111431,68 +111180,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.homecoming-between-family-that-means-more-than-the-words-thank-you",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "Between family, that means more than the words. Thank you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "agree",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-accept.homecoming-alright-i-ll-take-the-no-and-ask-another-way",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Alright. I'll take the no, and ask another way.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "decline",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.follow-thank.homecoming-that-means-a-great-deal-to-me-coming-from-you",
       "move": "follow-thank",
       "kind": "spoken",
@@ -112283,37 +111970,6 @@
         "key": "arrival"
       },
       "elements": ["a-text-asking-if-you-want-to-talk"]
-    },
-    {
-      "key": "scene-talk.reply-decline.homecoming-i-d-rather-settle-it-now-waiting-until-morning-will-only-make-it-harder",
-      "move": "reply-decline",
-      "kind": "spoken",
-      "text": "I'd rather settle it now. Waiting until morning will only make it harder.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-suggest.homecoming-maybe-you-should-sleep-on-it-and-we-ll-decide-over-breakfast-what-to-tell-people",
-          "beat": "suggest",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "decline",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
     },
     {
       "key": "scene-talk.reply-decline.homecoming-i-don-t-want-to-hide-for-a-week-staying-quiet-makes-it-feel-like-a-secret",
