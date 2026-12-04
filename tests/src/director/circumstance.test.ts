@@ -119,10 +119,14 @@ function playYear(
   director.watch(core, personId);
   const book = director.ledger.people.get(personId)!;
   const fired: Fired[] = [];
+  // A stop that comes back (below) names the same moments again: a scene is opened once.
+  const opened = new Set<string>();
   const open = (momentId: string) => {
+    if (opened.has(momentId)) return;
     const entry = book.schedule.find((row) => row.momentId === momentId);
     const moment = book.momentsById.get(momentId);
     if (!entry || !moment?.label.startsWith("circumstance:")) return;
+    opened.add(momentId);
     const record = core.durableLog.get(moment.causeId);
     // A cause is a logged record, or a core record read directly (a job, a
     // household member, a school year's result, a door the campaign knocked).
