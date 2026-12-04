@@ -24,33 +24,27 @@ import type { PersonId } from "../../core2/types";
 import type { PurposeType } from "../../director/scene-talk";
 import type { DevView } from "../dev-views";
 import { forceLegislatureScene } from "../dev-force-legislature";
+import { forceEvent, OWN_RECIPES } from "../dev-force-event";
 import forceMap from "./scene-force-map.json";
 
-/** How each situation type can be forced, measured by scripts/words/force-all-probe.mts: a record of its cause kind that the director stages from, or the reason that takes its module's own writer. */
+/**
+ * How each situation type can be forced, measured by scripts/words/force-all-probe.mts: a record of
+ * its cause kind that the director stages from (built for the player at the force, dev-force-event.ts),
+ * or the reason that takes its module's own writer. The recipes that cause a cause through an engine's
+ * own function (`OWN_RECIPES`) are never overridden by the map.
+ */
 const FORCE = (
   forceMap as {
     types: Record<
       string,
       {
         how: "event" | "writer" | "legislature";
-        kind?: string;
-        facts?: Record<string, string>;
         reason?: string;
         recipe?: string;
       }
     >;
   }
 ).types;
-/** The recipes that already cause a cause through an engine's own function: the map never overrides them. */
-const OWN_RECIPES = [
-  "death",
-  "illness",
-  "layoff",
-  "quit",
-  "file",
-  "join-party",
-  "contest",
-];
 
 const MOMENTS = 20;
 
@@ -90,7 +84,7 @@ const view: DevView = {
       "no-player": "There is no player to bring it about for",
     },
     legislature:
-      "Brought about through the legislature's own writers; where you hold no seat, you take the town's seat in the state house first (the governorship, for the desk)",
+      "Brought about through the legislature's own writers; where you hold no seat, you take the town's seat in the state house first (the governorship, for the desk); the oath is the day you take that seat",
     stagedNow: "Staged on the next day",
     notStagedNow:
       "Written, but the director did not stage it in this world: see the held-back reasons",
@@ -153,10 +147,9 @@ const view: DevView = {
         // A type a record of its cause kind stages is forced at once; the rest name why they are not.
         const byEvent =
           way?.how === "event" &&
-          !OWN_RECIPES.includes(scene.recipe ?? "") &&
-          scene.state !== "none";
+          !OWN_RECIPES.includes(scene.recipe ?? "");
         // A type the legislature's own writers bring about is forced at once too.
-        const byWriter = way?.how === "legislature" && scene.state !== "none";
+        const byWriter = way?.how === "legislature";
         return {
           key: scene.key,
           why:
@@ -170,7 +163,7 @@ const view: DevView = {
           causeRecords: scene.causeRecords,
           recipe: byEvent ? "event" : byWriter ? "legislature" : scene.recipe,
           state: byEvent || byWriter ? "plays" : scene.state,
-          forceable: scene.state !== "none",
+          forceable: scene.state !== "none" || byEvent || byWriter,
           staged: staged.get(scene.key)?.count ?? 0,
           lastStaged: staged.get(scene.key)?.last ?? null,
           heldBack: staged.get(scene.key)?.heldBack ?? 0,
@@ -241,33 +234,28 @@ const view: DevView = {
       const way = FORCE[typeKey];
       const own = mode.scenes().find((row) => row.key === typeKey);
       const playerId = mode.core.playerId as PersonId | undefined;
-      if (
+      const type = SITUATION_LIBRARY.types.find((row) => row.key === typeKey);
+      const eventId = `dev-force:${typeKey}:${mode.core.date}`;
+      const event =
         way?.how === "event" &&
-        way.kind &&
+        type &&
         playerId &&
         mode.director &&
         !OWN_RECIPES.includes(own?.recipe ?? "")
-      ) {
+          ? forceEvent(
+              mode.core,
+              type,
+              playerId,
+              eventId,
+              `Dev mode forced ${typeKey}`,
+            )
+          : undefined;
+      if (event && playerId && mode.director) {
         // The cause as a record of its kind naming the player, entered through the core's one event
         // entry; the director measures it at the day's end and stages it as it would any moment.
         const book = mode.director.ledger.people.get(playerId);
         const seen = book?.schedule.length ?? 0;
-        const eventId = `dev-force:${typeKey}:${mode.core.date}`;
-        const player = mode.core.people.get(playerId)!;
-        applyCoreEvent(mode.core, {
-          id: eventId,
-          date: mode.core.date,
-          kind: way.kind,
-          personIds: [playerId],
-          witnessIds: [],
-          placeId: player.placeId,
-          facts: { ...way.facts },
-          source: {
-            tag: "ESTIMATED",
-            citation: `Dev mode forced ${typeKey}`,
-            asOf: mode.core.date,
-          },
-        } as never);
+        applyCoreEvent(mode.core, event as never);
         // The scene is reached on the player's own clock, the one a met scene is reached on, so the
         // stop the director leaves for it is open for the play screen; with no one on the clock the
         // world takes the day and the scene is staged only.

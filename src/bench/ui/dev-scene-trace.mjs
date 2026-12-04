@@ -32,7 +32,7 @@ async function types({ labels, send }) {
           const done = await send("scene-trace/force", { typeKey: row.key });
           // A recipe that could not run here says why; a staged scene names the record it came from.
           button.textContent = done.why
-            ? labels.reasons[done.why]
+            ? (labels.reasons[done.why] ?? done.why)
             : done.staged === undefined
               ? labels.forced
               : `${labels.forced}; ${done.staged ? labels.stagedNow : labels.notStagedNow}${done.staged && done.causeRecords?.length ? `; ${labels.cause} ${done.causeRecords.join(", ")}` : ""}`;

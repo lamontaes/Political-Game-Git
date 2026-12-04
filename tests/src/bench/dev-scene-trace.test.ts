@@ -145,7 +145,12 @@ it("the scene trace lists every scene, ties its lines and marks a forced scene (
     mapped.filter((row) => row.recipe === "event").length,
     `${where}: types forced by a record of their cause kind`,
   ).toBeGreaterThan(10);
-  expect(mapped.find((row) => row.key === "date")?.why).toBe("journal-line");
+  // The type `date` was the one named here until the map was measured on the player's own world, where
+  // a record of its cause stages it; a type only its module's writer can force still names why.
+  expect(
+    mapped.some((row) => row.why === "journal-line"),
+    `${where}: a type only a writer can force names why`,
+  ).toBe(true);
   expect(byKey.has("return")).toBe(true);
   const event = await ask("POST", "scene-trace/force", { typeKey: "return" });
   expect(event.status, `${where}: ${JSON.stringify(event.value)}`).toBe(200);
