@@ -4936,10 +4936,10 @@
       "elements": ["mayor-tours-the-departments"]
     },
     {
-      "key": "outline-local.families.s2-think-of-the-kitchen-table-where-about-is-a-worry-and-you-ll",
+      "key": "outline-local.families.s2-think-of-the-kitchen-table-where-about-is-a-worry",
       "move": "families",
       "kind": "spoken",
-      "text": "Think of the kitchen table where {about} is a worry, and you'll know why I'm saying this.",
+      "text": "Think of the kitchen table where {about} is a worry.",
       "uses": [
         {
           "subject": "town-address",
@@ -5215,35 +5215,6 @@
       "move": "people-meaning",
       "kind": "spoken",
       "text": "They deserve better.",
-      "uses": [
-        {
-          "subject": "town-address",
-          "role": "people-meaning",
-          "tie": "frame",
-          "requiresFacts": []
-        },
-        {
-          "subject": "campaign-speech",
-          "role": "people-meaning",
-          "tie": "frame",
-          "requiresFacts": []
-        }
-      ],
-      "after": ["people"],
-      "lean": [
-        "personality-v1:facet-duty-bound",
-        "personality-v1:facet-humble"
-      ],
-      "origin": "authored",
-      "author": "Story Speeches",
-      "date": "2026-12-02",
-      "elements": ["mayor-tours-the-departments"]
-    },
-    {
-      "key": "outline-local.people-meaning.s2-that-s-my-reason",
-      "move": "people-meaning",
-      "kind": "spoken",
-      "text": "That's my reason.",
       "uses": [
         {
           "subject": "town-address",
