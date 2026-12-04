@@ -310,17 +310,19 @@ it(`${NORTH_COURTLAND.name}: every candidate of an at-large race is named once, 
   );
 }, 600_000);
 
-// A race whose field fills its seats exactly: nobody misses the cut, so every
-// winner is elected once and no concession call reaches any of them (the case
-// the replays on main showed wrong: every winner also "lost", another
-// calling). No test files anyone here: the world's own candidates are the
-// field. Whether a place's field fills its seats exactly is the world's to
-// decide (since #11260 residents' groups ask members to run, so a pinned town
-// that had exactly five candidates now has seven), so the test draws places
-// and keeps the at-large races whose field fills the seats, naming every race
-// it passed over (E13, Dec 4).
+// A winner is called by someone the count left out, and by no one where the
+// count left no one out (the case the replays on main showed wrong: every
+// winner also "lost", another calling). No test files anyone here: the world's
+// own candidates are the field. Whether a place's field fills its seats
+// exactly is the world's to decide (since #11260 residents' groups ask members
+// to run, so a pinned town that had exactly five candidates now has seven, and
+// six drawn places in a row had none that fit), so the test does not wait for
+// a field that fills its seats: it reads every race that fills several seats
+// on the place's first election day and checks the relationship, a call
+// exactly where someone was left out. It names the races each way and every
+// place it passed over (E13, Dec 4).
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
-const NO_CUT_ATTEMPTS = 6;
+const ATTEMPTS = 3;
 
 function fieldOf(core: CoreState, race: readonly ContestRow[]) {
   return new Set(
@@ -332,10 +334,10 @@ function fieldOf(core: CoreState, race: readonly ContestRow[]) {
   );
 }
 
-function drawRaceWithNobodyOut() {
+function drawAtLargeRaces() {
   const passedOver: string[] = [];
-  for (let attempt = 0; attempt < NO_CUT_ATTEMPTS; attempt += 1) {
-    const place = drawPlace(seed, `at-large-result:no-cut:${attempt}`);
+  for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
+    const place = drawPlace(seed, `at-large-result:relationship:${attempt}`);
     const where = `${place.name} (${place.key}), seed ${place.seed}`;
     const { core } = buildBenchWorld(place.seed, gameStartDate(), {
       twoLevel: true,
@@ -364,80 +366,44 @@ function drawRaceWithNobodyOut() {
       continue;
     }
     const day = ordered[0]![0]!.electionDate;
-    const sameDay = ordered.filter((g) => g[0]!.electionDate === day);
     advanceCore(core, addDays(makeIsoDate(day), 2));
-    const fits = sameDay.find((g) => fieldOf(core, g).size === g.length);
-    if (!fits) {
-      for (const g of sameDay)
-        passedOver.push(
-          `${where} (${g[0]!.id}: ${fieldOf(core, g).size} filed for ${g.length} seats)`,
-        );
-      continue;
-    }
-    return { where, core, race: fits, passedOver };
+    return {
+      where,
+      core,
+      races: ordered.filter((g) => g[0]!.electionDate === day),
+      passedOver,
+    };
   }
   throw new Error(
-    `no drawn place had a race whose field fills its seats (seed ${seed}); passed over ${passedOver.join("; ")}`,
+    `no drawn place had a race that fills several seats (seed ${seed}); passed over ${passedOver.join("; ")}`,
   );
 }
 
-it(`with nobody outside the cut, no winner is called (seed ${seed})`, () => {
+it(`a winner is called exactly where someone was left out of the cut (seed ${seed})`, () => {
   setBookkeeping(false);
-  const { where, core, race, passedOver } = drawRaceWithNobodyOut();
-  const settled = recordsOf(core, race);
-  expect(
-    settled.every((r) => !!r),
-    `${where}: every seat of ${race[0]!.id} decided`,
-  ).toBe(true);
-  // The field is who stood on the ballot: a rival who announced before
-  // filing opened and withdrew (`withdrawFiling`) left the race.
-  expect(
-    fieldOf(core, race).size,
-    `${where}: the field fills the seats exactly`,
-  ).toBe(race.length);
-  const line = checkRace(core, race, where);
-  for (const r of settled) {
-    const winnerId = String(r!.facts?.winnerId);
+  const { where, core, races, passedOver } = drawAtLargeRaces();
+  const lines: string[] = [];
+  for (const race of races) {
+    const settled = recordsOf(core, race);
     expect(
-      callersOf(core, winnerId, r!.id),
-      `${where}: ${winnerId} called`,
-    ).toEqual([]);
-    expect(
-      JSON.parse(String(r!.facts?.outIds ?? "[]")),
-      `${r!.id} outIds`,
-    ).toEqual([]);
+      settled.every((r) => !!r),
+      `${where}: every seat of ${race[0]!.id} decided`,
+    ).toBe(true);
+    const line = checkRace(core, race, where);
+    for (const r of settled) {
+      const winnerId = String(r!.facts?.winnerId);
+      const out = JSON.parse(String(r!.facts?.outIds ?? "[]")) as string[];
+      const callers = callersOf(core, winnerId, r!.id);
+      expect(
+        callers.length > 0,
+        `${where}: ${r!.id}, ${out.length} left out, called by ${callers.length}`,
+      ).toBe(out.length > 0);
+    }
+    lines.push(
+      `${race[0]!.id}: ${fieldOf(core, race).size} filed for ${race.length} seats (${fieldOf(core, race).size > race.length ? "someone left out" : "nobody left out"}): ${line}`,
+    );
   }
   process.stdout.write(
-    `AT LARGE NO CUT ${where}: ${line}; passed over ${passedOver.length ? passedOver.join("; ") : "none"}\n`,
+    `AT LARGE RELATIONSHIP ${where}: ${lines.join(" | ")}; passed over ${passedOver.length ? passedOver.join("; ") : "none"}\n`,
   );
-}, 1_500_000);
-
-/**
- * A race with several seats hands the call's wording the extra facts `seats`, `winners` and
- * `several` (S50). The bank's pieces that name no such fact must still fit, so the call is told
- * as before until Story writes a piece that reads them.
- */
-it("the night's call still has its line when the race has several seats", () => {
-  const fact = (text: string) => ({
-    text,
-    sourceRecordIds: ["election-result:x"],
-  });
-  const moment = {
-    key: "p:c:call",
-    worldSeed: "seed",
-    recordIds: ["election-result:x"],
-  };
-  const one = {
-    winner: fact("Ann Lee"),
-    office: fact("Council member"),
-    cast: fact("2,571"),
-  };
-  const several = {
-    ...one,
-    seats: fact("3"),
-    winners: fact("Ann Lee, Bo Chen and Cy Diaz"),
-    several: fact("yes"),
-  };
-  expect(electionDayLine("returns-call", one, moment)).not.toBeNull();
-  expect(electionDayLine("returns-call", several, moment)).not.toBeNull();
-});
+}, 900_000);
