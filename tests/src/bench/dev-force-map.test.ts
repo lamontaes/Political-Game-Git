@@ -29,7 +29,11 @@ import { OWN_RECIPES } from "../../../src/bench/dev-force-event";
 import { DevMode } from "../../../src/bench/dev-mode";
 import { devViewList, loadDevViews } from "../../../src/bench/dev-views";
 import forceMap from "../../../src/bench/dev-views/scene-force-map.json" with { type: "json" };
-import { buildBenchWorld, OPENING_WARMUP_DAYS } from "../../../src/bench/world";
+import {
+  buildBenchWorld,
+  NoPlayerHereError,
+  OPENING_WARMUP_DAYS,
+} from "../../../src/bench/world";
 
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
 const ROWS = (
@@ -51,14 +55,39 @@ it(`every scene on dev mode's force map can be forced, seed ${seed}`, async () =
   await loadDevViews();
   const labels = devViewList().find((view) => view.name === "scene-trace")!
     .labels as { reasons: Record<string, string>; unreachable: string };
-  const place = drawPlace(seed, "dev-force-map");
-  const where = `${place.name} (${place.key}), world seed ${place.seed}`;
+  // A place where every adult lives in group quarters has no household for the player, so no game
+  // opens there: it is passed over and named, and the next draw is tried.
+  const passed: string[] = [];
+  let drawn:
+    { where: string; world: ReturnType<typeof buildBenchWorld> } | undefined;
+  for (let tries = 0; tries < 8 && !drawn; tries++) {
+    const drawSeed = tries ? `${seed}:${tries}` : seed;
+    const place = drawPlace(drawSeed, "dev-force-map");
+    const at = `${place.name} (${place.key}), world seed ${place.seed}`;
+    try {
+      drawn = {
+        where: at,
+        world: buildBenchWorld(place.seed, gameStartDate(), {
+          twoLevel: true,
+          placeKey: place.key,
+          warmUpDays: OPENING_WARMUP_DAYS,
+        }),
+      };
+    } catch (error) {
+      if (!(error instanceof NoPlayerHereError)) throw error;
+      passed.push(`${at}: every adult in group quarters`);
+      process.stdout.write(`passed over ${passed.at(-1)}\n`);
+    }
+  }
+  if (!drawn)
+    throw new Error(
+      `no place with a home for the player: ${passed.join("; ")}`,
+    );
+  const { world } = drawn;
+  const where = passed.length
+    ? `${drawn.where} (passed over ${passed.length})`
+    : drawn.where;
   process.stdout.write(`${where}\n`);
-  const world = buildBenchWorld(place.seed, gameStartDate(), {
-    twoLevel: true,
-    placeKey: place.key,
-    warmUpDays: OPENING_WARMUP_DAYS,
-  });
   const recipes = new Map(
     new DevMode(world.core, world.director, undefined, world.placeId)
       .scenes()
