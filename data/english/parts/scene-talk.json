@@ -111527,10 +111527,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-ask.no-this-is-my-first-campaign-in-place-where-do-i-even-start",
+      "key": "scene-talk.reply-ask.no-this-is-my-first-campaign-where-do-i-even-start-in-a-race-for-office",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "No. This is my first campaign, and it's for {office}. Where do I even start?",
+      "text": "No. This is my first campaign. Where do I even start in a race for {office}?",
       "uses": [
         {
           "subject": "scene",
@@ -111544,7 +111544,7 @@
         }
       ],
       "origin": "authored",
-      "author": "Story Filing (the filing counter)",
+      "author": "Story B (SB5, rewritten in place)",
       "date": "2026-12-01",
       "tag": {
         "move": "ask",
@@ -111925,7 +111925,12 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+          "requiresFacts": [
+            "repeat-filing",
+            "no-petition",
+            "office",
+            "vote-day"
+          ],
           "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
@@ -111952,7 +111957,12 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"],
+          "requiresFacts": [
+            "repeat-filing",
+            "no-petition",
+            "office",
+            "vote-day"
+          ],
           "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
@@ -111994,10 +112004,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-confront.if-nothing-else-is-asked-of-me-what-keeps-a-hundred-people-from-filing-for-offic",
+      "key": "scene-talk.reply-confront.if-it-takes-that-little-what-keeps-a-hundred-people-from-filing-for-office",
       "move": "reply-confront",
       "kind": "spoken",
-      "text": "If nothing else is asked of me, what keeps a hundred people from filing for {office}?",
+      "text": "If it takes that little, what keeps a hundred people from filing for {office}?",
       "uses": [
         {
           "subject": "scene",
@@ -112145,7 +112155,7 @@
           "role": "asker",
           "purpose": "filing-petition",
           "key": "filed",
-          "after": "scene-talk.reply-confront.if-nothing-else-is-asked-of-me-what-keeps-a-hundred-people-from-filing-for-offic",
+          "after": "scene-talk.reply-confront.if-it-takes-that-little-what-keeps-a-hundred-people-from-filing-for-office",
           "requiresFacts": [
             "repeat-filing",
             "no-petition",
