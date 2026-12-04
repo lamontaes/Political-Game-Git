@@ -6031,16 +6031,16 @@
       "elements": ["sots-opens-with-a-claim-about-the-state"]
     },
     {
-      "key": "outline-call.report.state-of-the-state-realmname-has-a-law-on-the-books-that-this-years",
+      "key": "outline-call.report.state-of-the-state-realmname-already-has-lawname",
       "move": "report",
       "kind": "spoken",
-      "text": "{realm-name} has a law on the books that this year's work comes back to.",
+      "text": "{realm-name} already has {law-name}.",
       "uses": [
         {
           "subject": "state-of-the-state",
           "role": "report",
           "tie": "record",
-          "requiresFacts": ["realm-name", "law-in-force"],
+          "requiresFacts": ["realm-name", "law-in-force", "law-name"],
           "excludesFacts": []
         }
       ],
@@ -11458,10 +11458,10 @@
       "after": ["greeting"]
     },
     {
-      "key": "outline-call.oath.w2-i-intend-to-be-judged-on-the-oath-for-every",
+      "key": "outline-call.oath.w2-judge-me-on-the-oath-for-every-day-of-the-next",
       "move": "oath",
       "kind": "spoken",
-      "text": "I intend to be judged on the oath for every day of the next {term-left}, and on nothing softer.",
+      "text": "Judge me on the oath for every day of the next {term-left}, and on nothing softer.",
       "uses": [
         {
           "subject": "inaugural",
@@ -12046,10 +12046,10 @@
       "date": "2026-11-24"
     },
     {
-      "key": "outline-call.send-off.w2-whatever-tomorrow-brings-nation-i-intend-to-meet-it-with",
+      "key": "outline-call.send-off.w2-whatever-tomorrow-brings-nation-i-ll-meet-it-with",
       "move": "send-off",
       "kind": "spoken",
-      "text": "Whatever tomorrow brings {nation}, I intend to meet it with all of you.",
+      "text": "Whatever tomorrow brings {nation}, I'll meet it with all of you.",
       "uses": [
         {
           "subject": "state-of-the-union",
