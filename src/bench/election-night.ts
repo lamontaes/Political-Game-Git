@@ -384,6 +384,14 @@ export function electionNight(core: CoreState, personId: string) {
       {
         [race.mine.won ? "won" : "lost"]: fact("yes", recordId),
         ...(winner ? { winner } : {}),
+        // A race of several seats: the one name the lines carry is only one of the winners.
+        ...(several
+          ? {
+              several: fact("yes", recordId),
+              seats: fact(count(seatedNames.length), recordId),
+              office,
+            }
+          : {}),
       },
       moment("mine"),
     );
