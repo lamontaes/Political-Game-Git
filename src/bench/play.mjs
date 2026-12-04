@@ -4328,6 +4328,15 @@ const sheets = {
           )
             .replace("{required}", cannotFile.required)
             .replace("{actual}", cannotFile.actual)
+            // The day an unmet minimum age is met, from the clerk's own check
+            // (`cannotFile.metOn`, always set when that rule fails); the other
+            // rules' lines have no slot for it.
+            .replace(
+              "{day}",
+              cannotFile.metOn
+                ? dateWords(cannotFile.metOn, { year: today() })
+                : "",
+            )
         : null;
       const fileButton = makeButton({ textContent: labels.fileForIt });
       fileButton.dataset.testid = "file-for-it";
