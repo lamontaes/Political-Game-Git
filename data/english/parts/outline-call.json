@@ -6011,26 +6011,6 @@
       "elements": ["sots-opens-with-a-claim-about-the-state"]
     },
     {
-      "key": "outline-call.report.state-of-the-state-realmname-has-a-law-that-this-years-work-rests-on",
-      "move": "report",
-      "kind": "spoken",
-      "text": "{realm-name} has a law that this year's work rests on.",
-      "uses": [
-        {
-          "subject": "state-of-the-state",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["realm-name", "law-in-force"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["sots-opens-with-a-claim-about-the-state"]
-    },
-    {
       "key": "outline-call.greeting.sotu-thevicepresident-members-of-congress-and-my-fellow-americans",
       "move": "greeting",
       "kind": "spoken",
@@ -11401,7 +11381,7 @@
       "key": "outline-call.oath.w2-judge-me-on-the-oath-for-every-day-of-the-next",
       "move": "oath",
       "kind": "spoken",
-      "text": "Judge me on the oath for every day of the next {term-left}, and on nothing softer.",
+      "text": "Judge me on the oath for every day of the next {term-left}.",
       "uses": [
         {
           "subject": "inaugural",
