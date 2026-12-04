@@ -2618,15 +2618,17 @@ function markLife(node) {
 }
 /**
  * A card never runs past its panel (owner's menu rule; CTO, Nov 18). The life
- * story sits under the bust; when it does not fit there it moves to the card's
- * second column, which has the room, and stays under the bust when the panel
- * holds it either way.
+ * story sits under the bust; when it is longer than the room there it moves to
+ * the card's second column, which has more, and stays under the bust when it
+ * fits. Either way a story longer than its section scrolls inside it.
  */
 function fitLifeStory(facts) {
   const life = facts.querySelector('[data-life="1"]');
   if (!life || life.closest(".mx3col")) return;
-  const panel = $("person").getBoundingClientRect();
-  if (life.getBoundingClientRect().bottom <= panel.bottom - 8) return;
+  // The card is bounded by its panel, so the story scrolls inside its own section when it is
+  // longer than the room under the bust: it goes to the second column instead, which has more.
+  const body = life.querySelector(".secbody");
+  if (!body || body.scrollHeight <= body.clientHeight + 1) return;
   const columns = facts.querySelectorAll(".mx3col");
   const target = columns[columns.length - 1];
   if (target) target.append(life);

@@ -2684,11 +2684,21 @@ body:not(.dev) .dev-only {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  /* A card with more than the panel shows (a long life story) scrolls here, never off the foot.
-     The box reaches into the panel's bottom padding, as the card's text always did, so a card
-     that fits stays still. */
-  overflow-y: auto;
-  margin-bottom: -20px;
+}
+/* The card is bounded by its panel, as the People card is (owner on People, Nov 16): a long story
+   scrolls inside its own column and the name and bust stay put. The menu itself never scrolls
+   as a page (owner, Oct 29 and Nov 8). */
+#person-facts {
+  overflow: hidden;
+}
+#person .mx3left > .mxbust {
+  flex-shrink: 0;
+}
+#person-facts > .strip-screen {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: stretch;
+  grid-template-rows: minmax(0, 1fr);
 }
 #person-facts .screen-lede {
   margin: 0;
