@@ -83,6 +83,7 @@ const roundedMoney = (minor) => moneyWords(minor, { rounded: true });
 const leanWord = (label) =>
   controls.leanWords?.[label === "not-sure" ? "notSure" : label] ?? "";
 import { newsBoard } from "./ui/news-board.mjs";
+import { storyHeadline } from "./ui/newspaper.mjs";
 import { openingTab } from "./ui/news-open.mjs";
 import { peopleScreen } from "./ui/people-screen.mjs";
 import { ballotPaper } from "./ui/ballot-paper.mjs";
@@ -548,9 +549,6 @@ $("talk").addEventListener(
  * That night's news at home, as a toast top right: it stays until the player opens
  * or closes it, and the story stays in News either way.
  */
-/** A story's headline as every news surface says it: its headline, else its lede, else the newscast's first line. */
-const storyHeadline = (story) =>
-  story.headline ?? story.lede ?? story.broadcast?.[0]?.text ?? "";
 /**
  * A story's photo: the painted place its own record is about (the room of the
  * body that acted, the business, the home), chosen on the server; none when
@@ -1708,6 +1706,9 @@ function atThePolls(scene) {
       scene = value;
       setBackdrop(scene.backdrop);
       drawHere(scene);
+      // A mark redraws the paper: it stays scrolled where the voter was.
+      const scrolled =
+        $("ballot").querySelector(".ballot-sheet")?.scrollTop ?? 0;
       $("ballot").replaceChildren(
         ballotPaper({
           contests: scene.contests,
@@ -1743,6 +1744,8 @@ function atThePolls(scene) {
           },
         }),
       );
+      const sheet = $("ballot").querySelector(".ballot-sheet");
+      if (sheet) sheet.scrollTop = scrolled;
     };
     const finish = () => {
       show("ballot", false);
