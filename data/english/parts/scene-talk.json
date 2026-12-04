@@ -107573,10 +107573,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.state-tell.i-won-t-tell-you-to-run-for-office-and-i-won-t-tell-you-not-to-i-will-say-the-pa",
+      "key": "scene-talk.state-tell.i-won-t-tell-you-to-run-for-office-and-i-won-t-tell-you-not-to-i-will-say-it-tak",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "I won't tell you to run for {office}, and I won't tell you not to. I will say the party left out how much of your life it takes.",
+      "text": "I won't tell you to run for {office}, and I won't tell you not to. I will say it takes more of your life than most people expect.",
       "uses": [
         {
           "subject": "scene",
@@ -107599,10 +107599,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-ask.what-else-did-they-leave-out-name",
+      "key": "scene-talk.reply-ask.what-do-you-mean-by-that-name",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What else did they leave out, {name}?",
+      "text": "What do you mean by that, {name}?",
       "uses": [
         {
           "subject": "scene",
@@ -107611,7 +107611,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.state-tell.i-won-t-tell-you-to-run-for-office-and-i-won-t-tell-you-not-to-i-will-say-the-pa",
+          "after": "scene-talk.state-tell.i-won-t-tell-you-to-run-for-office-and-i-won-t-tell-you-not-to-i-will-say-it-tak",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -107774,10 +107774,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.they-left-out-the-money-the-party-helps-but-you-ll-be-paying-your-own-way-until",
+      "key": "scene-talk.follow-answer.money-for-one-a-race-for-office-costs-more-than-people-expect-and-a-lot-of-it-co",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "They left out the money. The party helps, but you'll be paying your own way until {office} is decided.",
+      "text": "Money, for one. A race for {office} costs more than people expect, and a lot of it comes out of your own pocket.",
       "uses": [
         {
           "subject": "scene",
@@ -107786,7 +107786,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-ask.what-else-did-they-leave-out-name",
+          "after": "scene-talk.reply-ask.what-do-you-mean-by-that-name",
           "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
@@ -107801,10 +107801,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.they-left-out-how-public-it-is-everyone-in-place-will-have-an-opinion-about-your",
+      "key": "scene-talk.follow-answer.how-public-it-is-for-another-everyone-in-place-will-have-an-opinion-about-your-j",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "They left out how public it is. Everyone in {place} will have an opinion about your job and your past.",
+      "text": "How public it is, for another. Everyone in {place} will have an opinion about your job and your past.",
       "uses": [
         {
           "subject": "scene",
@@ -107813,7 +107813,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-ask.what-else-did-they-leave-out-name",
+          "after": "scene-talk.reply-ask.what-do-you-mean-by-that-name",
           "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
@@ -107828,10 +107828,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-weeks-of-doors-and-meetings-and-no-way-to-know-h",
+      "key": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-right-up-to-the-vote-you-have-no-way-to-know-how",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "The hardest part is the waiting. Weeks of doors and meetings, and no way to know how {office} will turn out.",
+      "text": "The hardest part is the waiting. Right up to the vote you have no way to know how {office} will turn out.",
       "uses": [
         {
           "subject": "scene",
@@ -107882,10 +107882,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.in-your-place-i-d-write-down-what-you-d-say-about-office-when-place-asks-in-a-ba",
+      "key": "scene-talk.follow-answer.in-your-place-i-d-write-down-what-you-d-say-about-office-to-anyone-who-asks-in-a",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "In your place I'd write down what you'd say about {office} when {place} asks. In a bad month you'll want it on paper.",
+      "text": "In your place I'd write down what you'd say about {office} to anyone who asks. In a bad month you'll want it on paper.",
       "uses": [
         {
           "subject": "scene",
@@ -107936,10 +107936,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.mostly-evenings-at-first-once-you-re-out-knocking-on-doors-in-place-count-on-wee",
+      "key": "scene-talk.follow-answer.mostly-evenings-at-first-once-the-race-for-office-is-under-way-count-on-weekends",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Mostly evenings, at first. Once you're out knocking on doors in {place}, count on weekends too.",
+      "text": "Mostly evenings, at first. Once the race for {office} is under way, count on weekends too.",
       "uses": [
         {
           "subject": "scene",
@@ -107949,7 +107949,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.how-much-of-my-time-would-it-take-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -107990,10 +107990,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.talk-to-someone-who-lost-a-race-not-only-someone-who-won-somebody-in-place-knows",
+      "key": "scene-talk.follow-answer.talk-to-someone-who-has-run-for-office-and-lost-not-only-someone-who-won-they-ll",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Talk to someone who lost a race, not only someone who won. Somebody in {place} knows one, and they'll tell you what it took.",
+      "text": "Talk to someone who has run for {office} and lost, not only someone who won. They'll tell you what it took.",
       "uses": [
         {
           "subject": "scene",
@@ -108003,7 +108003,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.who-should-i-talk-to-before-i-decide-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108017,10 +108017,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.talk-to-someone-who-has-run-before-somebody-in-place-knows-one-and-they-ll-tell",
+      "key": "scene-talk.follow-answer.talk-to-someone-who-has-run-for-office-before-they-ll-tell-you-what-surprised-th",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Talk to someone who has run before. Somebody in {place} knows one, and they'll tell you what surprised them most.",
+      "text": "Talk to someone who has run for {office} before. They'll tell you what surprised them most.",
       "uses": [
         {
           "subject": "scene",
@@ -108030,7 +108030,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.who-should-i-talk-to-before-i-decide-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108798,7 +108798,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.they-left-out-the-money-the-party-helps-but-you-ll-be-paying-your-own-way-until",
+          "after": "scene-talk.follow-answer.money-for-one-a-race-for-office-costs-more-than-people-expect-and-a-lot-of-it-co",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108808,7 +108808,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.they-left-out-how-public-it-is-everyone-in-place-will-have-an-opinion-about-your",
+          "after": "scene-talk.follow-answer.how-public-it-is-for-another-everyone-in-place-will-have-an-opinion-about-your-j",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108818,7 +108818,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-weeks-of-doors-and-meetings-and-no-way-to-know-h",
+          "after": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-right-up-to-the-vote-you-have-no-way-to-know-how",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108838,7 +108838,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.mostly-evenings-at-first-once-you-re-out-knocking-on-doors-in-place-count-on-wee",
+          "after": "scene-talk.follow-answer.mostly-evenings-at-first-once-the-race-for-office-is-under-way-count-on-weekends",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108902,7 +108902,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.they-left-out-the-money-the-party-helps-but-you-ll-be-paying-your-own-way-until",
+          "after": "scene-talk.follow-answer.money-for-one-a-race-for-office-costs-more-than-people-expect-and-a-lot-of-it-co",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108912,7 +108912,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.mostly-evenings-at-first-once-you-re-out-knocking-on-doors-in-place-count-on-wee",
+          "after": "scene-talk.follow-answer.mostly-evenings-at-first-once-the-race-for-office-is-under-way-count-on-weekends",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108949,7 +108949,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.they-left-out-the-money-the-party-helps-but-you-ll-be-paying-your-own-way-until",
+          "after": "scene-talk.follow-answer.money-for-one-a-race-for-office-costs-more-than-people-expect-and-a-lot-of-it-co",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108959,7 +108959,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.they-left-out-how-public-it-is-everyone-in-place-will-have-an-opinion-about-your",
+          "after": "scene-talk.follow-answer.how-public-it-is-for-another-everyone-in-place-will-have-an-opinion-about-your-j",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108969,7 +108969,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-weeks-of-doors-and-meetings-and-no-way-to-know-h",
+          "after": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-right-up-to-the-vote-you-have-no-way-to-know-how",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108979,7 +108979,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.mostly-evenings-at-first-once-you-re-out-knocking-on-doors-in-place-count-on-wee",
+          "after": "scene-talk.follow-answer.mostly-evenings-at-first-once-the-race-for-office-is-under-way-count-on-weekends",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108999,7 +108999,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.in-your-place-i-d-write-down-what-you-d-say-about-office-when-place-asks-in-a-ba",
+          "after": "scene-talk.follow-answer.in-your-place-i-d-write-down-what-you-d-say-about-office-to-anyone-who-asks-in-a",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -109036,7 +109036,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-weeks-of-doors-and-meetings-and-no-way-to-know-h",
+          "after": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-right-up-to-the-vote-you-have-no-way-to-know-how",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -109046,7 +109046,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.in-your-place-i-d-write-down-what-you-d-say-about-office-when-place-asks-in-a-ba",
+          "after": "scene-talk.follow-answer.in-your-place-i-d-write-down-what-you-d-say-about-office-to-anyone-who-asks-in-a",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
