@@ -1209,6 +1209,45 @@ export function outsideRevenueMonthly(
   return Math.round(annual / treasuryParameter("monthsPerYear"));
 }
 
+/**
+ * The share of a revenue line the government's own payers fund: a property, sales, income or payroll line's
+ * town share (`townShareOf`). The rest of that line, and every other line, is paid at plan from outside by
+ * `outsideRevenueMonthly`, the named installments and the country tier.
+ */
+export function payerShareOfLine(
+  api: CoreAPI,
+  gov: GovernmentRow,
+  line: string,
+): number {
+  return TOWN_PAID_LINES.has(line) ? townShareOf(api, gov) : 0;
+}
+
+/**
+ * What a treasury was paid at plan between two dates: the monthly outside stand-in, each named installment
+ * (the outside's part and the part the town's own payers credited toward it) and the tier's payments, each
+ * recorded where it was paid. What a treasury collected over the same months, less this, is what its own
+ * payers sent.
+ */
+export function paidAtPlanMinor(
+  api: CoreAPI,
+  gov: GovernmentRow,
+  from: string,
+  to: string,
+): number {
+  let paid = 0;
+  for (const m of treasuryMonthsOf(api, gov.id))
+    if (m.date >= from && m.date < to) paid += m.revenueFromOutsideMinor;
+  for (const t of table(api, "taxPayments").query("byGovernment", [
+    gov.id,
+  ]) as unknown as {
+    date: string;
+    amountMinor: number;
+    townPaidMinor: number;
+  }[])
+    if (t.date >= from && t.date < to) paid += t.amountMinor + t.townPaidMinor;
+  return paid;
+}
+
 /** Revenue lines a treasury in the game pays as aid, by payee level. */
 export function aidedLines(
   api: CoreAPI,
