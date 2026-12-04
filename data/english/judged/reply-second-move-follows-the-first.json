@@ -2,7 +2,7 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7531,
+  "judged": 7527,
   "no": {
     "0d240j5aggs": {
       "keys": [
@@ -24,6 +24,13 @@
         "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
       ],
       "why": "The line before is about the poll timing and never raises calling or thanking workers."
+    },
+    "0kbnlszxgub": {
+      "keys": [
+        "scene-talk.follow-press.ask-me-anything-you-like-about-running-for-office-and-then-disagree-if-you-still",
+        "scene-talk.reply-thank.i-appreciate-you-telling-me-straight-name-i-ll-think-about-it"
+      ],
+      "why": "The mentor only invited questions and said nothing blunt, so thanking Hailey for 'telling me straight' thanks them for something they did not say."
     },
     "0m3v4xsj57q": {
       "keys": [
@@ -110,5 +117,5 @@
       "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
     }
   },
-  "yesHash": "1t5cmde73l6"
+  "yesHash": "267jvgeq9nw"
 }
