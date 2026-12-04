@@ -320,8 +320,74 @@ describe("kin structure from one household", () => {
       );
     });
     expect(minorOnlyDirect.map((h) => h.id)).toEqual([]);
+
+    // Verify the teen co-parent branch ran: a minor (< adultAge) with a child
+    // keeps their drawn age and lives in the same household as their own adult parent.
+    const teenCoParents = kin.people.filter(
+      (person) =>
+        age(person.birthDate) < adultAge &&
+        kin.relations.some(
+          (row) =>
+            row.otherId === person.id &&
+            row.relation === OPENING_KIN.relations.otherParent,
+        ),
+    );
+    expect(teenCoParents.length).toBeGreaterThan(0);
+    for (const teen of teenCoParents) {
+      const teenParents = kin.relations
+        .filter(
+          (row) =>
+            row.personId === teen.id &&
+            row.relation === OPENING_KIN.relations.parent,
+        )
+        .map((row) => kinById.get(row.otherId))
+        .filter((m): m is NonNullable<typeof m> => Boolean(m));
+      expect(
+        teenParents.some(
+          (parent) =>
+            parent.householdId === teen.householdId &&
+            age(parent.birthDate) >= adultAge,
+        ),
+        `teen co-parent ${teen.id} lives with their own adult parent`,
+      ).toBe(true);
+    }
+
+    // Verify the aunt/uncle guardian branch ran: an orphaned minor sibling
+    // (no living parent) lives in the same household as an adult aunt/uncle
+    // who is directly related to that minor.
+    const orphanedMinorsWithGuardian = kin.people.filter((person) => {
+      if (age(person.birthDate) >= adultAge) return false;
+      const hasParent = kin.relations.some(
+        (row) =>
+          row.personId === person.id &&
+          row.relation === OPENING_KIN.relations.parent,
+      );
+      if (hasParent) return false;
+      const household = kin.households.find((h) => h.id === person.householdId);
+      if (!household) return false;
+      return household.memberIds.some((otherId) => {
+        const other = kinById.get(otherId);
+        return (
+          other &&
+          age(other.birthDate) >= adultAge &&
+          kin.relations.some(
+            (row) =>
+              row.personId === person.id &&
+              row.otherId === other.id &&
+              row.relation === OPENING_KIN.relations.auntUncle,
+          ) &&
+          kin.relations.some(
+            (row) =>
+              row.personId === other.id &&
+              row.otherId === person.id &&
+              row.relation === OPENING_KIN.relations.nieceNephew,
+          )
+        );
+      });
+    });
+    expect(orphanedMinorsWithGuardian.length).toBeGreaterThan(0);
     process.stdout.write(
-      `opening-kin minor-household check passed in 3 drawn places: ${places.join("; ")}\n`,
+      `opening-kin minor-household check passed in 3 drawn places: ${places.join("; ")}; teen co-parents with parent: ${teenCoParents.length} (e.g. ${teenCoParents[0]!.id}); orphaned minors with aunt/uncle: ${orphanedMinorsWithGuardian.length} (e.g. ${orphanedMinorsWithGuardian[0]!.id})\n`,
     );
   }, 90_000);
 });

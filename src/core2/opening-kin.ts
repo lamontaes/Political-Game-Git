@@ -469,7 +469,6 @@ function kinOfOrigins(house: KinHousehold) {
     stayed,
     yearsBetween,
   } = house;
-  let householdAdultKinHome: Home | undefined;
   adults.forEach((adult, index) => {
     const r = rng.fork(`origin:${index}`);
     const birthYear = yearOfDate(adult.birthDate);
@@ -610,9 +609,8 @@ function kinOfOrigins(house: KinHousehold) {
       : parents[0]
         ? homeOf(parents[0])
         : undefined;
-    if (minorParentHome && !householdAdultKinHome)
-      householdAdultKinHome = minorParentHome;
     let adultSiblingHome: Home | undefined;
+    let guardian: KinPerson | undefined;
     const siblingNames = adult.givenName ? [adult.givenName] : [];
     for (let j = p("one"); j <= sibship; j += p("one")) {
       if (j === order) continue;
@@ -633,13 +631,14 @@ function kinOfOrigins(house: KinHousehold) {
         )
       )
         continue;
-      // A minor sibling lives with a living parent, an older adult sibling, or
-      // another adult relative already made for this household. If neither
-      // parent nor an older adult sibling survived, they live with a living
-      // adult aunt or uncle rather than alone or being dropped.
+      // A minor sibling lives with a living parent or an older adult sibling.
+      // If neither survived, they live with a living adult aunt or uncle in
+      // parentsHome rather than alone or being dropped.
       const siblingAge = ageAt(birthDate);
       let minorHome =
-        minorParentHome ?? adultSiblingHome ?? householdAdultKinHome;
+        minorParentHome ??
+        adultSiblingHome ??
+        (guardian ? parentsHome : undefined);
       if (siblingAge < adultAge && !minorHome) {
         const gr = r.fork("guardian");
         const guardianGender = drawnGender(gr.fork("identity"));
@@ -647,7 +646,7 @@ function kinOfOrigins(house: KinHousehold) {
           dateInYear(gr, birthYear - Math.round(motherAge)),
           oldestBirth,
         );
-        const guardian = makePerson(
+        guardian = makePerson(
           `origin:${index}:guardian`,
           guardianGender,
           guardianBirth,
@@ -655,7 +654,6 @@ function kinOfOrigins(house: KinHousehold) {
           parentsHome,
         );
         relate(guardian, adult, R.auntUncle, R.nieceNephew);
-        householdAdultKinHome = parentsHome;
         minorHome = parentsHome;
       }
       const sibling = makePerson(
@@ -673,10 +671,10 @@ function kinOfOrigins(house: KinHousehold) {
             ),
         siblingNames,
       );
-      if (siblingAge >= adultAge) {
-        if (!adultSiblingHome) adultSiblingHome = homeOf(sibling);
-        if (!householdAdultKinHome) householdAdultKinHome = homeOf(sibling);
-      }
+      if (siblingAge >= adultAge && !adultSiblingHome)
+        adultSiblingHome = homeOf(sibling);
+      if (guardian && siblingAge < adultAge && minorHome === parentsHome)
+        relate(guardian, sibling, R.auntUncle, R.nieceNephew);
       siblingNames.push(sibling.givenName);
       relate(sibling, adult, R.sibling, R.sibling);
       for (const child of children)
@@ -785,7 +783,7 @@ function kinElsewhere(house: KinHousehold) {
         );
         const guardian = makePerson(
           `${unit.key}:other-parent:parent`,
-          FEMALE,
+          drawnGender(or.fork("parent-identity")),
           parentBirth,
           otherParent.familyName,
           home,
