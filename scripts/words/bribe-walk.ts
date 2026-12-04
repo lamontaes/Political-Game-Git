@@ -225,8 +225,8 @@ const probes = (
       typeKey,
       `${head}, a probe copy for another draw (${n + 1})`,
     );
-    // A probe is not a scene the director staged: it leaves the schedule so the season's count
-    // (and every later scene) is the engine's own.
+    // A probe is not a scene the director staged: it leaves the schedule so the engine's own
+    // count (and every later scene) is untouched.
     book.schedule.splice(book.schedule.indexOf(copy), 1);
     book.momentsById.delete(momentId);
     core.durableLog.delete(id);
@@ -367,9 +367,6 @@ const offerers = (memberId: PersonId, sitting: readonly PersonId[]) => {
   );
   return list;
 };
-// Asks made before a season passes, and the season in days (director.json: seasonCap of six in 91 days).
-const SEASON_ASKS = 5;
-const SEASON_DAYS = 92;
 const STAKES = [200_000, 30_000_000, 500_000_000, 5_000_000_000];
 /** The ways a scene may end, in turn: most are handed back, some are taken, reported or put off. */
 const ENDINGS = [
@@ -418,9 +415,6 @@ const variety = (
   const played = new Set<string>();
   let failures = 0;
   for (const [at, who] of asks.entries()) {
-    // The director stages a kind of scene only so often in a season (seasonCap in director.json,
-    // six in 91 days), so a season passes after every five asks.
-    if (at && at % SEASON_ASKS === 0) day(SEASON_DAYS);
     const subject = next();
     if (!subject) continue;
     const owners = ownersOf?.(subject) ?? [];

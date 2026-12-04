@@ -38,7 +38,6 @@ const view: DevView = {
       "journal-line": "A journal line",
     },
     reasons: {
-      "season-cap": "The scene's season was full",
       "nothing-changed": "Nothing had changed since it last played",
       "nothing-to-ask": "There was nothing to ask that the game can settle",
     },
@@ -53,7 +52,6 @@ const view: DevView = {
       yields: "It gives way to another scene of the same cause",
       "contest-passed": "Its race has had its election day",
       "not-allowed": "The player's filter leaves it out",
-      "season-cap": "The scene's season was full",
       "nothing-changed": "Nothing had changed since it last played",
       "nothing-to-ask": "There was nothing to ask that the game can settle",
       "not-received": "Its receive rule refuses this cast",
