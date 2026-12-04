@@ -100510,7 +100510,7 @@
       "key": "scene-talk.follow-accept.the-screen-stays-off-tomorrow-then-and-don-t-let-it-slip-past-the-room-before-yo",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "I can't stop the count in {place} from going public, but the screen in here stays off until you've told your people. Tomorrow, then.",
+      "text": "I can keep the screen off in here tonight. The count for {office} is public, though, so some of them will see it before you get to them. Don't make them wait long.",
       "uses": [
         {
           "subject": "scene",
@@ -100520,8 +100520,7 @@
           "purpose": "concession-call",
           "key": "loss",
           "after": "scene-talk.reply-bargain.i-ll-tell-them-tomorrow-in-person-one-table-at-a-time-if-you-keep-the-screen-off",
-          "beat": "condition",
-          "requiresFacts": ["place"]
+          "beat": "condition"
         }
       ],
       "bearing": "calm",
