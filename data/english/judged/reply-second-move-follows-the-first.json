@@ -2,14 +2,42 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7558,
+  "judged": 7515,
   "no": {
+    "02jlo45g8qh": {
+      "keys": [
+        "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-the-race-itself-is-ne",
+        "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
+      ],
+      "why": "Clerk asked nothing; the reply objects to being quizzed when no question was asked."
+    },
+    "04ifrzxqfqr": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-there-s-no-petition-to-carry-so-the-next-date-that-cou",
+        "scene-talk.reply-ask.no-this-is-my-first-campaign-in-place-where-do-i-even-start"
+      ],
+      "why": "Clerk asked nothing; the reply's opening 'No.' answers no question."
+    },
+    "08vu7xh1rcd": {
+      "keys": [
+        "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-signatures-names-and-they",
+        "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
+      ],
+      "why": "Clerk asked nothing; the reply objects to being quizzed when no question was asked."
+    },
     "0d240j5aggs": {
       "keys": [
         "scene-talk.state-ask.best-place-gave-you-your-biggest-share-today-are-you-going-there-first",
         "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
       ],
       "why": "The reply gloats about the odds and does not answer whether to go to the best place first."
+    },
+    "0dwc60wcp4f": {
+      "keys": [
+        "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-i-need-them-by-due",
+        "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
+      ],
+      "why": "Clerk asked nothing; 'Is that your business?' answers a question that was never put, so 'not to be quizzed' makes no sense."
     },
     "0eeuuqzpaud": {
       "keys": [
@@ -18,12 +46,40 @@
       ],
       "why": "The reply gloats about the odds and does not address what to say to those who voted the other way."
     },
+    "0gthnyfti4e": {
+      "keys": [
+        "scene-talk.state-tell.filing-for-office-is-done-no-signatures-are-asked-here-so-what-s-left-is-the-cam",
+        "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
+      ],
+      "why": "Clerk asked nothing; the reply objects to being quizzed when no question was asked."
+    },
+    "0ha4miorsu4": {
+      "keys": [
+        "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-i-need-them-by-due",
+        "scene-talk.reply-ask.no-this-is-my-first-campaign-in-place-where-do-i-even-start"
+      ],
+      "why": "Clerk asked nothing; the reply's opening 'No.' answers no question."
+    },
     "0hj1vb18b54": {
       "keys": [
         "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
         "scene-talk.reply-refuse.i-won-t-call-opponent-until-i-ve-thanked-the-people-who-worked-for-me"
       ],
       "why": "The line before is about the poll timing and never raises calling or thanking workers."
+    },
+    "0j9l8cn7lvl": {
+      "keys": [
+        "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-the-race-itself-is-ne",
+        "scene-talk.reply-ask.no-this-is-my-first-campaign-in-place-where-do-i-even-start"
+      ],
+      "why": "Clerk asked nothing; the reply's opening 'No.' answers no question."
+    },
+    "0ki9h329pmx": {
+      "keys": [
+        "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-is-a-single-name-and-it-s-due-d",
+        "scene-talk.reply-ask.no-this-is-my-first-campaign-in-place-where-do-i-even-start"
+      ],
+      "why": "Clerk asked nothing; the reply's opening 'No.' answers no question."
     },
     "0m3v4xsj57q": {
       "keys": [
@@ -39,12 +95,47 @@
       ],
       "why": "The line before reports the count and never raises calling or the workers."
     },
+    "0xr8yrbgbyy": {
+      "keys": [
+        "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-signatures-names-and-they",
+        "scene-talk.reply-ask.no-this-is-my-first-campaign-in-place-where-do-i-even-start"
+      ],
+      "why": "Clerk asked nothing; the reply's opening 'No.' answers no question."
+    },
     "0xypwr6lc9q": {
       "keys": [
         "scene-talk.follow-answer.a-call-is-a-courtesy-and-a-recount-is-your-right-but-once-you-say-you-lost-the-r",
         "scene-talk.reply-agree.then-theres-nothing-to-wait-for-dial-it"
       ],
       "why": "The reply says there is nothing to wait for and to dial, but the line before warned that calling forfeits the recount, so it answers nothing raised."
+    },
+    "0y5mhpyc9en": {
+      "keys": [
+        "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-is-a-single-name-and-it-s-due-d",
+        "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
+      ],
+      "why": "Clerk asked nothing; the reply objects to being quizzed when no question was asked."
+    },
+    "0y9uurl19z9": {
+      "keys": [
+        "scene-talk.state-tell.filing-for-office-is-done-no-signatures-are-asked-here-so-what-s-left-is-the-cam",
+        "scene-talk.reply-ask.no-this-is-my-first-campaign-in-place-where-do-i-even-start"
+      ],
+      "why": "Clerk asked nothing; the reply's opening 'No.' answers no question."
+    },
+    "11re5gae6a7": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-there-s-no-petition-to-carry-so-the-next-date-that-cou",
+        "scene-talk.reply-agree.yes-i-ve-run-before-and-i-know-what-a-race-in-place-takes"
+      ],
+      "why": "The clerk asked nothing, so 'Yes' has nothing to answer and 'I've run before' comes out of nowhere."
+    },
+    "11xgc207fxi": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-one-signature-on-the-petition-by-due-and-i-ll-check-it",
+        "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
+      ],
+      "why": "Clerk asked nothing; the reply objects to being quizzed when no question was asked."
     },
     "1524b77vnvj": {
       "keys": [
@@ -88,12 +179,40 @@
       ],
       "why": "The line before gives a vote detail and does not push a call, so Not yet answers nothing asked."
     },
+    "1stm2ec7uy2": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-there-s-no-petition-to-carry-so-the-next-date-that-cou",
+        "scene-talk.reply-ask.no-i-haven-t-run-a-campaign-before-can-you-walk-me-through-what-a-race-in-place"
+      ],
+      "why": "It denies something nobody asked about, so the opening does not respond to the clerk's line."
+    },
+    "1xjsdek4lag": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-there-s-no-petition-to-carry-so-the-next-date-that-cou",
+        "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
+      ],
+      "why": "Clerk asked nothing; the reply objects to being quizzed when no question was asked."
+    },
     "1yl45mnadg8": {
       "keys": [
         "scene-talk.state-ask.that-s-lead-votes-ahead-who-do-you-thank-first",
         "scene-talk.reply-boast.nobody-gave-us-a-chance-against-opponent-look-at-us-now"
       ],
       "why": "The reply does not answer who to thank first."
+    },
+    "21fgva7syvo": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due",
+        "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed"
+      ],
+      "why": "Clerk asked nothing; the reply objects to being quizzed when no question was asked."
+    },
+    "221hvptt7ji": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-one-signature-on-the-petition-by-due-and-i-ll-check-it",
+        "scene-talk.reply-ask.no-this-is-my-first-campaign-in-place-where-do-i-even-start"
+      ],
+      "why": "Clerk asked nothing; the reply's opening 'No.' answers no question."
     },
     "28vfr5i79qf": {
       "keys": [
@@ -108,7 +227,14 @@
         "scene-talk.reply-apologize.you-re-right-i-ll-cut-the-line-about-opponent"
       ],
       "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
+    },
+    "2b7tjues45f": {
+      "keys": [
+        "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due",
+        "scene-talk.reply-ask.no-this-is-my-first-campaign-in-place-where-do-i-even-start"
+      ],
+      "why": "Clerk asked nothing; the reply's opening 'No.' answers no question."
     }
   },
-  "yesHash": "1e4m29r7r7m"
+  "yesHash": "0tuytyk2drw"
 }
