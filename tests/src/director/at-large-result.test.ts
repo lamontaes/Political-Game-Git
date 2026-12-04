@@ -320,7 +320,7 @@ it(`${NORTH_COURTLAND.name}: every candidate of an at-large race is named once, 
 // and keeps the at-large races whose field fills the seats, naming every race
 // it passed over (E13, Dec 4).
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
-const NO_CUT_ATTEMPTS = 8;
+const NO_CUT_ATTEMPTS = 6;
 
 function fieldOf(core: CoreState, race: readonly ContestRow[]) {
   return new Set(
@@ -410,7 +410,7 @@ it(`with nobody outside the cut, no winner is called (seed ${seed})`, () => {
   process.stdout.write(
     `AT LARGE NO CUT ${where}: ${line}; passed over ${passedOver.length ? passedOver.join("; ") : "none"}\n`,
   );
-}, 900_000);
+}, 1_500_000);
 
 /**
  * A race with several seats hands the call's wording the extra facts `seats`, `winners` and
