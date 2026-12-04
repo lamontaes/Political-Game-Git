@@ -2,7 +2,7 @@
 id: story-a-sa2
 impact: patch
 section: Changed
-title: Three victory-night replies no longer announce plain speech
+title: Victory-night replies no longer announce plain speech
 ---
 
-Three victory-night lines that told the room they would speak "plainly" now just say what the speaker will do, so the talk argues its point instead of announcing how it is spoken.
+A victory-night chain that could not play in a town with a known place is gone, along with four warnings and answers that did not fit the replies after them. The lines that told the room they would speak "plainly" now just say what the speaker will do.
