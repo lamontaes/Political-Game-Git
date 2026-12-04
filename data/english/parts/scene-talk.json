@@ -108417,37 +108417,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.homecoming-i-hear-you-but-the-question-will-reach-me-before-your-answer-does-what-do-i-say",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "I hear you. But the question will reach me before your answer does. What do I say?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "decline",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "press",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.continue-worry.homecoming-i-keep-thinking-about-how-child-will-look-at-me-i-don-t-know-what-i-ll-see",
       "move": "continue-worry",
       "kind": "spoken",
