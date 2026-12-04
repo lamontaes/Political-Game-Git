@@ -103,3 +103,5 @@ Read each file here when its moment comes:
 
 - `references/lessons.md`: when you take the role over, or a pass goes wrong in a way this page does not cover.
 - `references/prompt.md`: when you start or hand over the CTO session.
+- `references/deputy-checkin.md`: when you run as the deputy CTO, the 30-minute crew check-in (owner, Dec 3), with `docs/coordination/CTO-HANDOFF-2026-12-03.md` read first.
+- `scripts/pr-sweep.py`: step 5 of that check-in, the read of every open PR (needs `gh`).
