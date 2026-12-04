@@ -11,7 +11,7 @@ claimed-by:
 pr:
 after:
 blocked-on:
-lead: elections
+lead: director
 model: sonnet
 effort: medium
 root: none
