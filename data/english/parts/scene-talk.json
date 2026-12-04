@@ -111739,10 +111739,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.mostly-the-campaign-talk-to-voters-in-place-raise-what-you-need-and-come-see-me",
+      "key": "scene-talk.follow-answer.mostly-the-campaign-talk-to-voters-in-place-and-raise-what-you-need",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Mostly the campaign: talk to voters in {place}, raise what you need, and come see me if your filing changes.",
+      "text": "Mostly the campaign: talk to voters in {place} and raise what you need.",
       "uses": [
         {
           "subject": "scene",
@@ -112231,34 +112231,6 @@
       "date": "2026-12-04",
       "tag": {
         "move": "refuse",
-        "key": "filed"
-      },
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
-      "key": "scene-talk.follow-thank.then-you-re-all-set-come-back-if-the-filing-changes-and-good-luck-in-place",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "Then you're all set. Come back if the filing changes, and good luck in {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "after": "agree",
-          "requiresFacts": ["repeat-filing", "no-petition", "place"],
-          "excludesFacts": ["first-filing", "signatures", "one-signature"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story B (SB5, second round)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "thank",
         "key": "filed"
       },
       "elements": ["filing-at-the-clerks-counter"]
