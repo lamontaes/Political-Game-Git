@@ -5584,10 +5584,10 @@
       "elements": ["ask-of-listeners-comes-last"]
     },
     {
-      "key": "outline-call.send-off.state-of-the-union-this-week-i-ll-write-to-the-chairs-of-the-committees-that-ha",
+      "key": "outline-call.send-off.state-of-the-union-within-the-week-i-ll-write-to-the-chairs-of-the-committees-t",
       "move": "send-off",
       "kind": "spoken",
-      "text": "This week I'll write to the chairs of the committees that handle {said}.",
+      "text": "Within the week I'll write to the chairs of the committees that handle {said}.",
       "uses": [
         {
           "subject": "state-of-the-union",
