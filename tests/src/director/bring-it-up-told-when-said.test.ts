@@ -13,7 +13,7 @@
 import { randomBytes } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import { buildBenchWorld } from "../../../src/bench/world";
+import { buildBenchWorld, NoPlayerHereError } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
@@ -56,11 +56,20 @@ describe("a printed story a talk says", () => {
     for (let draw = 0; draw < MAX_DRAWS && seen.length < WITNESSES; draw += 1) {
       const place = drawPlace(`${BASE}:${draw}`, "told-when-said");
       const where = `${place.name} (${place.key}), seed ${place.seed}`;
-      const { core, director, playerId } = buildBenchWorld(
-        place.seed,
-        gameStartDate(),
-        { twoLevel: true, placeKey: place.key },
-      );
+      // A place where every adult lives in group quarters has no household for the player: it is
+      // passed over and named.
+      let built: ReturnType<typeof buildBenchWorld>;
+      try {
+        built = buildBenchWorld(place.seed, gameStartDate(), {
+          twoLevel: true,
+          placeKey: place.key,
+        });
+      } catch (error) {
+        if (!(error instanceof NoPlayerHereError)) throw error;
+        passed.push(`${where}: every adult in group quarters`);
+        continue;
+      }
+      const { core, director, playerId } = built;
       const me = playerId as PersonId;
       const api = coreAPI(core);
       advanceCore(core, addDays(makeIsoDate(core.date), 1));
