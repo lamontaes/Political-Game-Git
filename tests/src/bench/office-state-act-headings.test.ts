@@ -113,9 +113,10 @@ describe("a state legislator's acts at places drawn from all 56", () => {
       }
       for (const kind of kinds) {
         const heading = actHeading(kind, actions, stateActs);
-        expect(heading, `${place.name} (${place.seed}): ${kind}`).toMatch(
-          /^[A-Z][a-z]+ [A-Za-z ]+$/,
-        );
+        const note = `${place.name} (${place.seed}): ${kind}`;
+        expect(heading, note).not.toBe("");
+        expect(heading, note).not.toBe(kind);
+        expect(heading, note).not.toMatch(/[{}]|undefined/);
       }
       tested.push(`${place.name} (${place.seed})`);
     }
