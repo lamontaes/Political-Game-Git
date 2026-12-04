@@ -51,6 +51,16 @@ for (const seed of ["news-reader-a", "news-reader-b"]) {
         ctx,
       ).toEqual(["Not H.", "H"]);
     });
+    it("drops a first paragraph that repeats the headline the page really prints (a story with no headline of its own)", () => {
+      // The page prints `headlineOf(story)`; a story with no headline and no lede is headed by
+      // its first paragraph, so that paragraph is not said again under it.
+      const headed = (told: { paragraphs?: string[] }) =>
+        told.paragraphs?.[0] ?? "";
+      expect(
+        storyText({ paragraphs: ["First.", "Second."] }, none, headed),
+        ctx,
+      ).toEqual(["Second."]);
+    });
     it("reads a broadcast", () => {
       expect(
         storyText({ headline: "H", broadcast: [{ text: "Tonight." }] }, none),

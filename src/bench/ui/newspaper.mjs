@@ -19,11 +19,15 @@ export function editionDate(stories, today) {
  * the air (a newscast); else its lede when that is not the headline again; else the worded
  * reason it has none (`none`). Never throws on a bare story.
  */
-export function storyText(story, none) {
-  // The page prints the story's headline, or its lede where it has none
-  // (`storyHeadline` in play.mjs), above this text, so a body that opens on
-  // those same words does not say them a second time.
-  const headed = story.headline ?? story.lede;
+export function storyText(
+  story,
+  none,
+  headlineOf = (told) => told.headline ?? told.lede,
+) {
+  // The page prints the story's headline (`headlineOf`, the one every news
+  // surface uses) above this text, so a body that opens on those same words
+  // does not say them a second time.
+  const headed = headlineOf(story);
   const printed = (story.paragraphs ?? []).filter(
     (text, index) => !(index === 0 && text === headed),
   );
