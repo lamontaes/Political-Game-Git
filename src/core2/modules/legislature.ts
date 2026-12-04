@@ -1903,7 +1903,15 @@ export function provisionStance(
         };
   const map = provision.series ? seriesQuestion[provision.series] : undefined;
   if (!map || !provision.series) return null;
-  const current = currentAmount(api, provision.series, level, jurisdiction);
+  // A township or county body may keep no row of its own for a rate the
+  // town is billed by (a property tax rate the county levies): the change is
+  // weighed against the rate the town's people live under, not against none.
+  const own = currentAmount(api, provision.series, level, jurisdiction);
+  const current =
+    own ??
+    (level === "city" && jurisdiction
+      ? currentAmount(api, provision.series, level)
+      : null);
   const direction = current === null ? 1 : Math.sign(provision.value - current);
   return direction === 0
     ? null
