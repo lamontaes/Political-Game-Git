@@ -270,6 +270,7 @@
         "tests/src/core2/party-mentor.test.ts",
         "tests/src/core2/party-strength.test.ts",
         "tests/src/core2/petition-filing.test.ts",
+        "tests/src/core2/petition-none-asked-no-check.test.ts",
         "tests/src/core2/petition-signature-retention.test.ts",
         "tests/src/core2/petition-statewide.test.ts",
         "tests/src/core2/petition-target.test.ts",
