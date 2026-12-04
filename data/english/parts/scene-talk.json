@@ -108180,10 +108180,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-for-giving-me-the-oath-i-do-solemnly-swear-to-support-the-constitution",
+      "key": "scene-talk.reply-thank.thank-you-for-being-here-for-this-i-do-solemnly-swear-to-support-the-constitutio",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for giving me the oath. I do solemnly swear to support the Constitution and serve as {office} faithfully.",
+      "text": "Thank you for being here for this. I do solemnly swear to support the Constitution and serve as {office} faithfully.",
       "uses": [
         {
           "subject": "scene",
@@ -108336,32 +108336,6 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.reply-ask.do-i-repeat-the-whole-oath-after-you-or-just-say-that-i-swear-to-it-before-i-ser",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "Do I repeat the whole oath after you, or just say that I swear to it, before I serve as {office}?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "curious",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "ask",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath", "oath-without-a-prompt-card"]
-    },
-    {
       "key": "scene-talk.reply-ask.what-does-the-oath-ask-of-me-once-i-m-serving-as-office",
       "move": "reply-ask",
       "kind": "spoken",
@@ -108438,59 +108412,6 @@
         "key": "honor"
       },
       "elements": ["pattern-b41-the-oath", "peaceful-transfer-named"]
-    },
-    {
-      "key": "scene-talk.reply-ask.after-the-oath-do-i-speak-right-away-or-does-someone-introduce-me-as-office",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "After the oath, do I speak right away, or does someone introduce me as {office}?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["office", "address"]
-        }
-      ],
-      "bearing": "curious",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "ask",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath", "pattern-b50-the-promise-on-day-one"]
-    },
-    {
-      "key": "scene-talk.follow-answer.repeat-it-after-me-a-line-at-a-time-it-s-short-and-i-ll-go-slowly-so-it-s-said-r",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "Repeat it after me, a line at a time. It's short, and I'll go slowly, so it's said right for {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.reply-ask.do-i-repeat-the-whole-oath-after-you-or-just-say-that-i-swear-to-it-before-i-ser",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "answer",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath", "oath-without-a-prompt-card"]
     },
     {
       "key": "scene-talk.follow-answer.that-you-support-the-constitution-and-do-the-job-faithfully-it-doesn-t-tell-you",
@@ -108572,33 +108493,6 @@
         "key": "honor"
       },
       "elements": ["pattern-b41-the-oath", "peaceful-transfer-named"]
-    },
-    {
-      "key": "scene-talk.follow-answer.right-after-the-oath-you-speak-i-ll-step-aside-once-you-ve-said-it-and-the-floor",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "Right after the oath, you speak. I'll step aside once you've said it, and the floor is yours as {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.reply-ask.after-the-oath-do-i-speak-right-away-or-does-someone-introduce-me-as-office",
-          "requiresFacts": ["office", "address"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "answer",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath", "pattern-b50-the-promise-on-day-one"]
     },
     {
       "key": "scene-talk.reply-agree.that-s-clear-i-do-solemnly-swear-that-i-will-support-the-constitution-and-faithf",
