@@ -111458,7 +111458,7 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["first-filing", "office"],
+          "requiresFacts": ["first-filing", "office", "experience-asked"],
           "onlyWhen": ["experience-asked"]
         }
       ],
@@ -111485,7 +111485,7 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["first-filing", "office"],
+          "requiresFacts": ["first-filing", "office", "experience-asked"],
           "onlyWhen": ["experience-asked"]
         }
       ],
