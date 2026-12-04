@@ -37,14 +37,32 @@ export function forceCause(type: SituationType) {
   return { cause, kind };
 }
 
-/** The first living person the player knows, who stands in a record as anyone else it names. */
-export function forceCircle(core: CoreState, playerId: PersonId) {
+/**
+ * Whoever stands in a record as anyone else it names: the first living person the player knows, or,
+ * where a life has met no one yet, the first living person of the player's own town. A type whose
+ * counterpart comes from outside the home ("apart", scheduling.ts) takes one who does not live with
+ * the player, so a housemate named in the record is not refused the scene.
+ */
+export function forceCircle(
+  core: CoreState,
+  playerId: PersonId,
+  counterpart: "any" | "apart" = "any",
+) {
   const player = core.people.get(playerId);
-  return player
-    ? [...player.familyIds, ...player.knownIds].find(
-        (id) => id !== playerId && core.people.get(id)?.alive,
-      )
-    : undefined;
+  if (!player) return undefined;
+  const fits = (id: PersonId) => {
+    const person = core.people.get(id);
+    return (
+      id !== playerId &&
+      !!person?.alive &&
+      (counterpart === "any" || person.householdId !== player.householdId)
+    );
+  };
+  const known = [...player.familyIds, ...player.knownIds].find(fits);
+  if (known) return known;
+  for (const person of core.people.values())
+    if (person.placeId === player.placeId && fits(person.id)) return person.id;
+  return undefined;
 }
 
 /** The record that forces `type` for `playerId`, today, with the id given; undefined where its cause is no record. */
@@ -58,7 +76,7 @@ export function forceEvent(
   const found = forceCause(type);
   const player = core.people.get(playerId);
   if (!found?.kind || !player) return undefined;
-  const other = forceCircle(core, playerId);
+  const other = forceCircle(core, playerId, type.receive?.counterpart);
   const facts: Record<string, string> = {};
   for (const want of found.cause.match?.causeFacts ?? []) {
     if (want.absent) continue;

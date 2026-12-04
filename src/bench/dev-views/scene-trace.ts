@@ -147,9 +147,10 @@ const view: DevView = {
         // A type a record of its cause kind stages is forced at once; the rest name why they are not.
         const byEvent =
           way?.how === "event" &&
-          !OWN_RECIPES.includes(scene.recipe ?? "");
+          !OWN_RECIPES.includes(scene.recipe ?? "") &&
+          scene.state !== "none";
         // A type the legislature's own writers bring about is forced at once too.
-        const byWriter = way?.how === "legislature";
+        const byWriter = way?.how === "legislature" && scene.state !== "none";
         return {
           key: scene.key,
           why:
@@ -163,7 +164,7 @@ const view: DevView = {
           causeRecords: scene.causeRecords,
           recipe: byEvent ? "event" : byWriter ? "legislature" : scene.recipe,
           state: byEvent || byWriter ? "plays" : scene.state,
-          forceable: scene.state !== "none" || byEvent || byWriter,
+          forceable: scene.state !== "none",
           staged: staged.get(scene.key)?.count ?? 0,
           lastStaged: staged.get(scene.key)?.last ?? null,
           heldBack: staged.get(scene.key)?.heldBack ?? 0,

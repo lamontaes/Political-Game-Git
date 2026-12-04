@@ -12,7 +12,9 @@
  *    (POST scene-trace/force) and stages on the next day.
  * The legislature's rows are forced by tests/src/bench/dev-force-legislature.test.ts.
  * Seen red on Nov 24 at Warrenton, Virginia (5183136): the map named the probe world's player in its
- * records, so nine of its eighteen types made only a journal line in any other world.
+ * records, so nine of its eighteen types made only a journal line in any other world. Seen again at
+ * Henniker, New Hampshire (3335460), seed ff4e4b84161e9730bc31cd4a208146bb5e297e39: a record naming a
+ * housemate where the type's counterpart must live elsewhere ("apart") left 14 of 31 types unstaged.
  */
 import { randomBytes } from "node:crypto";
 import type { IncomingMessage } from "node:http";
