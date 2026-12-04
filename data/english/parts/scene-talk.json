@@ -111800,10 +111800,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-confront.does-it-matter-if-i-ve-run-before-i-m-here-to-file-for-office",
+      "key": "scene-talk.reply-confront.what-does-that-have-to-do-with-filing-for-office",
       "move": "reply-confront",
       "kind": "spoken",
-      "text": "Does it matter if I've run before? I'm here to file for {office}.",
+      "text": "What does that have to do with filing for {office}?",
       "uses": [
         {
           "subject": "scene",
@@ -111817,7 +111817,7 @@
         }
       ],
       "origin": "authored",
-      "author": "Elections (E8; Story to rewrite or replace)",
+      "author": "Story B (SB5, rewritten in place)",
       "date": "2026-12-04",
       "tag": {
         "move": "confront",
@@ -111827,10 +111827,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed",
+      "key": "scene-talk.reply-confront.do-i-have-to-answer-that-to-file-for-office",
       "move": "reply-confront",
       "kind": "spoken",
-      "text": "Is that your business? I'm here to file for {office}, not to be quizzed.",
+      "text": "Do I have to answer that to file for {office}?",
       "uses": [
         {
           "subject": "scene",
@@ -111844,13 +111844,541 @@
         }
       ],
       "origin": "authored",
-      "author": "Elections (E8; Story to rewrite or replace)",
+      "author": "Story B (SB5, rewritten in place)",
       "date": "2026-12-04",
       "tag": {
         "move": "confront",
         "key": "filed"
       },
       "bearing": "firm",
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.understood-then-i-ll-get-to-work-on-the-race-for-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Understood. Then I'll get to work on the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "agree",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.good-i-ll-plan-the-campaign-around-vote-day",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Good. I'll plan the campaign around {vote-day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "agree",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.that-works-i-ve-done-this-before-so-i-know-where-to-start-for-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "That works. I've done this before, so I know where to start for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "agree",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-ask.is-there-anything-else-i-have-to-hand-in-for-office-before-vote-day",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Is there anything else I have to hand in for {office} before {vote-day}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": [
+            "repeat-filing",
+            "no-petition",
+            "office",
+            "vote-day"
+          ]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "ask",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-ask.when-will-my-name-be-on-the-ballot-for-office",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "When will my name be on the ballot for {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "ask",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-do-i-do-between-now-and-vote-day",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What do I do between now and {vote-day}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"]
+        }
+      ],
+      "bearing": "curious",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "ask",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-confront.no-petition-at-all-that-seems-too-easy-for-office",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "No petition at all? That seems too easy for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "confront",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-confront.if-nothing-else-is-asked-of-me-what-keeps-a-hundred-people-from-filing-for-offic",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "If nothing else is asked of me, what keeps a hundred people from filing for {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+        }
+      ],
+      "bearing": "firm",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "confront",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.not-for-the-filing-it-s-in-and-nothing-more-is-asked-of-you-for-office",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Not for the filing. It's in, and nothing more is asked of you for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "scene-talk.reply-ask.is-there-anything-else-i-have-to-hand-in-for-office-before-vote-day",
+          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "answer",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.once-the-filing-period-closes-and-the-list-is-checked-the-ballot-is-set-you-re-o",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Once the filing period closes and the list is checked, the ballot is set. You're on the list for {office} now.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "scene-talk.reply-ask.when-will-my-name-be-on-the-ballot-for-office",
+          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "answer",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-can-t-tell-you-that-i-keep-the-filings-and-the-weeks-before-vote-day-are-the-c",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I can't tell you that. I keep the filings, and the weeks before {vote-day} are the campaign's.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "scene-talk.reply-ask.what-do-i-do-between-now-and-vote-day",
+          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "answer",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-refuse.that-s-how-it-s-set-for-office-here-i-don-t-make-the-rules-i-keep-the-filings",
+      "move": "follow-refuse",
+      "kind": "spoken",
+      "text": "That's how it's set for {office} here. I don't make the rules, I keep the filings.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "refuse",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "scene-talk.reply-confront.no-petition-at-all-that-seems-too-easy-for-office",
+          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "refuse",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-refuse.anyone-who-meets-the-requirements-can-file-for-office-and-the-voters-decide-on-v",
+      "move": "follow-refuse",
+      "kind": "spoken",
+      "text": "Anyone who meets the requirements can file for {office}, and the voters decide on {vote-day}. I don't pick between them.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "refuse",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "scene-talk.reply-confront.if-nothing-else-is-asked-of-me-what-keeps-a-hundred-people-from-filing-for-offic",
+          "requiresFacts": [
+            "repeat-filing",
+            "no-petition",
+            "office",
+            "vote-day"
+          ]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "refuse",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.fair-enough-i-ll-make-the-most-of-the-time-before-vote-day",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "Fair enough. I'll make the most of the time before {vote-day}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "refuse",
+          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "agree",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.all-right-then-i-ll-start-on-the-race-for-office",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "All right. Then I'll start on the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "refuse",
+          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "agree",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-thank.then-the-papers-for-office-are-in-order-and-the-rest-is-up-to-you",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then the papers for {office} are in order, and the rest is up to you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "agree",
+          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "thank",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-thank.then-you-re-set-good-luck-in-the-race-for-office",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then you're set. Good luck in the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "agree",
+          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "thank",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-refuse.it-s-only-a-question-you-can-file-without-answering-and-the-papers-for-office-go",
+      "move": "follow-refuse",
+      "kind": "spoken",
+      "text": "It's only a question. You can file without answering, and the papers for {office} go in either way.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "refuse",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "scene-talk.reply-confront.what-does-that-have-to-do-with-filing-for-office",
+          "requiresFacts": ["first-filing", "office"],
+          "onlyWhen": ["experience-asked"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "refuse",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "scene-talk.reply-confront.do-i-have-to-answer-that-to-file-for-office",
+          "requiresFacts": ["first-filing", "office"],
+          "onlyWhen": ["experience-asked"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "refuse",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.follow-refuse.no-you-don-t-have-to-i-ask-first-time-candidates-so-i-know-how-much-to-explain-a",
+      "move": "follow-refuse",
+      "kind": "spoken",
+      "text": "No, you don't have to. I ask first-time candidates so I know how much to explain, and your papers for {office} go in regardless.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "refuse",
+          "role": "asker",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "scene-talk.reply-confront.do-i-have-to-answer-that-to-file-for-office",
+          "requiresFacts": ["first-filing", "office"],
+          "onlyWhen": ["experience-asked"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB5, the repeat filing)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "refuse",
+        "key": "filed"
+      },
       "elements": ["filing-at-the-clerks-counter"]
     }
   ]
