@@ -141,7 +141,12 @@ import { decisionFromScores, scoreOffers } from "../choice";
 import { decisionKinds } from "../trait-decision-table";
 import { discretionaryHours } from "./work";
 import { COMMITTEES, committeeForSection } from "../legislature-committees";
-import { addDays, daysBetweenText, makeIsoDate } from "../kernel/dates";
+import {
+  addDays,
+  addDaysText,
+  daysBetweenText,
+  makeIsoDate,
+} from "../kernel/dates";
 import {
   bodyNumbering,
   designation,
@@ -2459,7 +2464,23 @@ export function billSections(
         : p.kind === "policy-question"
           ? p.question
           : undefined;
-    const inForce = billValueInForce(api, p, billJurisdiction(api, bill));
+    const jurisdiction = billJurisdiction(api, bill);
+    // A card read after the bill became law shows the law it replaced: while
+    // the row in force is this bill's own (each dated step of a phase-in is
+    // one), read the day before it took effect.
+    let inForce = billValueInForce(api, p, jurisdiction);
+    for (
+      let steps = 0;
+      inForce.row?.terms?.enactedByBill === bill.id &&
+      steps <= bill.provisions.length;
+      steps += 1
+    )
+      inForce = billValueInForce(
+        api,
+        p,
+        jurisdiction,
+        addDaysText(inForce.row.effectiveDate, -1),
+      );
     const row = inForce.row;
     const earlier = series ? madeBy.get(series) : undefined;
     const schedules = row?.terms?.schedules;
