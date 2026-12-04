@@ -16,7 +16,6 @@ import { leaveJobAs, openingsView } from "../../../src/bench/openings";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
-import { advanceCore } from "../../../src/core2/life";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import {
   acceptJobOffer,
@@ -91,7 +90,7 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
             if (!row.applied) applyForOpening(api, row.recordId);
           const offer = jobOffersFor(api, playerId)[0];
           if (offer && acceptJobOffer(api, offer.id)) return player.jobId;
-          advanceCore(core, addDays(makeIsoDate(core.date), 7));
+          play(7);
         }
         return undefined;
       };
