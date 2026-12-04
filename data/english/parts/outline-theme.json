@@ -1043,10 +1043,10 @@
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
-      "key": "outline-theme.stand.inaugural-i-ll-keep-as-long-as-i-m-here",
+      "key": "outline-theme.stand.inaugural-i-stand-behind",
       "move": "stand",
       "kind": "spoken",
-      "text": "I'll keep {law-name} as long as I'm here.",
+      "text": "I stand behind {law-name}.",
       "uses": [
         {
           "subject": "inaugural",
