@@ -14,12 +14,19 @@ export function editionDate(stories, today) {
 }
 
 /**
- * The lines a story's page holds, whatever the record kept: its printed paragraphs; else the
- * words spoken on the air (a newscast); else its lede when that is not the headline again;
- * else the worded reason it has none (`none`). Never throws on a bare story.
+ * The lines a story's page holds, whatever the record kept: its printed paragraphs (less a
+ * first one that only repeats the headline, or the lede that stands in for one); else the words spoken on
+ * the air (a newscast); else its lede when that is not the headline again; else the worded
+ * reason it has none (`none`). Never throws on a bare story.
  */
 export function storyText(story, none) {
-  const printed = story.paragraphs ?? [];
+  // The page prints the story's headline, or its lede where it has none
+  // (`storyHeadline` in play.mjs), above this text, so a body that opens on
+  // those same words does not say them a second time.
+  const headed = story.headline ?? story.lede;
+  const printed = (story.paragraphs ?? []).filter(
+    (text, index) => !(index === 0 && text === headed),
+  );
   if (printed.length) return printed;
   const spoken = (story.broadcast ?? []).map((line) => line.text);
   if (spoken.length) return spoken;

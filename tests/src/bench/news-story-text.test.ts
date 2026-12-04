@@ -29,6 +29,28 @@ for (const seed of ["news-reader-a", "news-reader-b"]) {
         none,
       ]);
     });
+    it("does not print a first paragraph that only repeats the headline (the lede stands in for one)", () => {
+      const lede = `${place.name}: the race for council member is decided.`;
+      expect(
+        storyText(
+          { lede, paragraphs: [lede, "The count was 61 to 12."] },
+          none,
+        ),
+        ctx,
+      ).toEqual(["The count was 61 to 12."]);
+      expect(
+        storyText(
+          { headline: lede, lede, paragraphs: [lede, "A second line."] },
+          none,
+        ),
+        ctx,
+      ).toEqual(["A second line."]);
+      // A paragraph that is not the headline's words stays, and so does a repeat later in the text.
+      expect(
+        storyText({ headline: "H", paragraphs: ["Not H.", "H"] }, none),
+        ctx,
+      ).toEqual(["Not H.", "H"]);
+    });
     it("reads a broadcast", () => {
       expect(
         storyText({ headline: "H", broadcast: [{ text: "Tonight." }] }, none),
