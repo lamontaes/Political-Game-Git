@@ -107781,33 +107781,6 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.follow-answer.that-you-support-the-constitution-and-do-the-job-faithfully-it-doesn-t-tell-you",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "That you support the Constitution and do the job faithfully. It doesn't tell you how to vote. It's a promise to use the office honestly and by the law, and it covers everything you do as {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.reply-ask.what-does-the-oath-ask-of-me-once-i-m-serving-as-office",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story B (SB1, after the grade)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "answer",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath"]
-    },
-    {
       "key": "scene-talk.follow-answer.the-wording-changes-a-little-from-office-to-office-but-every-one-of-them-promise",
       "move": "follow-answer",
       "kind": "spoken",
@@ -107916,10 +107889,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.reply-promise.i-swear-it-i-ll-serve-as-office-the-way-the-oath-says-for-everyone-in-place-incl",
+      "key": "scene-talk.reply-promise.understood-i-swear-it-and-i-ll-serve-as-office-the-way-the-oath-says-for-everyon",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "I swear it. I'll serve as {office} the way the oath says, for everyone in {place}, including the ones who didn't vote for me.",
+      "text": "Understood. I swear it, and I'll serve as {office} the way the oath says, for everyone in {place}, including the ones who didn't vote for me.",
       "uses": [
         {
           "subject": "scene",
@@ -107928,7 +107901,7 @@
           "role": "asked",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.follow-answer.that-you-support-the-constitution-and-do-the-job-faithfully-it-doesn-t-tell-you",
+          "after": "scene-talk.follow-answer.the-wording-changes-a-little-from-office-to-office-but-every-one-of-them-promise",
           "requiresFacts": ["office", "place"]
         },
         {
@@ -107938,7 +107911,27 @@
           "role": "asked",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.follow-answer.the-wording-changes-a-little-from-office-to-office-but-every-one-of-them-promise",
+          "after": "scene-talk.follow-answer.two-things-support-the-constitution-and-serve-place-faithfully-it-says-nothing-a",
+          "requiresFacts": ["office", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.it-s-short-you-promise-the-constitution-first-then-you-promise-to-serve-place-fa",
+          "requiresFacts": ["office", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "promise",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.follow-answer.close-to-it-the-constitution-part-is-the-same-everywhere-and-the-job-part-names",
           "requiresFacts": ["office", "place"]
         }
       ],
@@ -108024,6 +108017,16 @@
           "key": "honor",
           "after": "scene-talk.continue-offer.before-you-sit-down-would-you-like-to-say-a-few-words-to-place",
           "requiresFacts": ["place", "address"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.continue-offer.some-of-the-people-here-came-to-hear-you-would-you-say-a-few-words-about-place-b",
+          "requiresFacts": ["place", "address"]
         }
       ],
       "bearing": "steady",
@@ -108061,6 +108064,16 @@
           "key": "honor",
           "after": "scene-talk.continue-offer.before-you-sit-down-would-you-like-to-say-a-few-words-to-place",
           "requiresFacts": ["place", "address"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "comfort",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.continue-offer.some-of-the-people-here-came-to-hear-you-would-you-say-a-few-words-about-place-b",
+          "requiresFacts": ["place", "address"]
         }
       ],
       "bearing": "warm",
@@ -108087,6 +108100,26 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.continue-offer.you-don-t-have-to-speak-but-everyone-here-would-like-to-hear-from-you-about-plac",
+          "requiresFacts": ["office", "address"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.continue-offer.before-you-sit-down-would-you-like-to-say-a-few-words-to-place",
+          "requiresFacts": ["office", "address"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "offer",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.continue-offer.some-of-the-people-here-came-to-hear-you-would-you-say-a-few-words-about-place-b",
           "requiresFacts": ["office", "address"]
         }
       ],
@@ -108464,7 +108497,7 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.reply-promise.i-swear-it-i-ll-serve-as-office-the-way-the-oath-says-for-everyone-in-place-incl",
+          "after": "scene-talk.reply-promise.understood-i-swear-it-and-i-ll-serve-as-office-the-way-the-oath-says-for-everyon",
           "requiresFacts": ["office", "place"]
         }
       ],
@@ -108777,6 +108810,29 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
+          "after": "agree",
+          "requiresFacts": ["place", "address"],
+          "onlyWhen": ["colleagues-here"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "offer",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "promise",
+          "requiresFacts": ["place", "address"],
+          "onlyWhen": ["colleagues-here"]
+        },
+        {
+          "subject": "scene",
+          "step": "continue",
+          "move": "offer",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "thank",
           "requiresFacts": ["place", "address"],
           "onlyWhen": ["colleagues-here"]
         }
@@ -108805,11 +108861,27 @@
           "purpose": "swearing-in",
           "key": "honor",
           "requiresFacts": ["place", "address"],
-          "after": [
-            "scene-talk.continue-offer.you-don-t-have-to-speak-but-everyone-here-would-like-to-hear-from-you-about-plac",
-            "scene-talk.continue-offer.before-you-sit-down-would-you-like-to-say-a-few-words-to-place",
-            "scene-talk.continue-offer.some-of-the-people-here-came-to-hear-you-would-you-say-a-few-words-about-place-b"
-          ]
+          "after": "scene-talk.continue-offer.you-don-t-have-to-speak-but-everyone-here-would-like-to-hear-from-you-about-plac"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["place", "address"],
+          "after": "scene-talk.continue-offer.before-you-sit-down-would-you-like-to-say-a-few-words-to-place"
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "requiresFacts": ["place", "address"],
+          "after": "scene-talk.continue-offer.some-of-the-people-here-came-to-hear-you-would-you-say-a-few-words-about-place-b"
         }
       ],
       "bearing": "steady",
