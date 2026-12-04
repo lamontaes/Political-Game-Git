@@ -126,12 +126,25 @@ function reachElectionMorning(barPlayer: boolean): void {
       const refused: string[] = [];
       for (const contest of races) {
         try {
-          fileForOffice(core, me, contest.id);
+          // The call's own answer: a refusal comes back as a status, it does
+          // not throw. A refused filing is no ballot and never a pass; the
+          // next race is tried, then the next place.
+          const answer = fileForOffice(core, me, contest.id);
+          if (answer.status === "refused") {
+            refused.push(
+              `refused on ${answer.unmet.map((u) => u.rule).join(", ") || "its checks"}`,
+            );
+            continue;
+          }
           gatherSignatures(core, `filing:${contest.id}:${me}`);
           if (onBallotOn(core, me, contest.electionDate)) {
             filed = { id: contest.id, date: contest.electionDate };
             break;
           }
+          // Filed but short of what the petition needs, not on the ballot.
+          refused.push(
+            `filed (${answer.status}), not on the ballot after signatures`,
+          );
         } catch (error) {
           // The player may not enter this race: the next one.
           refused.push(String(error instanceof Error ? error.message : error));
@@ -139,7 +152,7 @@ function reachElectionMorning(barPlayer: boolean): void {
       }
       if (!filed) {
         passedOver.push(
-          `${where}: no race the player could file for and stand in (${races.length} open; first refusal: ${refused[0] ?? "none, not on the ballot after filing"})`,
+          `${where}: no race the player could file for and stand in (${races.length} open; first reason: ${refused[0] ?? "none"})`,
         );
         continue;
       }
