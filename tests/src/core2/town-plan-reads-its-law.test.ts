@@ -19,6 +19,9 @@ import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import {
   aidRevenueLines,
+  paidAtPlanMinor,
+  payerShareOfLine,
+  townShareOf,
   treasuryMonthsOf,
   treasuryMonthsPerYear,
 } from "../../../src/core2/budgets-treasury";
@@ -141,13 +144,37 @@ describe("a town's plan reads what its law raised", () => {
           (a, m) => a + m.collectedMinor - m.borrowedMinor - m.aidReceivedMinor,
           0,
         );
-        const ratio =
-          taken / own(baseBudget(api, town, firstWhole - 1).revenueMinor);
         const base = baseBudget(api, town, firstWhole).revenueMinor;
+        // The plan is what the treasury took in, line class by line class: the lines it is paid at plan (the
+        // outside stand-in and the named installments) follow what it was paid, and the property, sales,
+        // income and payroll lines follow what the town's own payers sent. A plan that scaled every line by one
+        // ratio would carry the payers' shortfall into the lines nobody underpaid.
+        if (!(townShareOf(api, town) === 1)) {
+          passed.push(`${where}: the government covers more than the town`);
+          continue;
+        }
+        const paidAtPlan = paidAtPlanMinor(
+          api,
+          town,
+          `${firstWhole - 1}-${town.fiscalYearStart}`,
+          `${firstWhole}-${town.fiscalYearStart}`,
+        );
+        const lines = Object.keys(plan.revenueMinor).filter(
+          (line) => !aidRevenueLines().has(line),
+        );
+        const payerLines = lines.filter(
+          (line) => payerShareOfLine(api, town, line) > 0,
+        );
+        const planned = (set: readonly string[]) =>
+          set.reduce((a, line) => a + (plan.revenueMinor[line] ?? 0), 0);
         expect(
-          plan.revenueMinor["propertyTax"],
-          `${where}: ${firstWhole} property tax line`,
-        ).toBe(Math.round((base["propertyTax"] ?? 0) * ratio));
+          Math.abs(planned(lines) - taken),
+          `${where}: the ${firstWhole} plan totals what the treasury took in`,
+        ).toBeLessThanOrEqual(lines.length);
+        expect(
+          Math.abs(planned(payerLines) - (taken - paidAtPlan)),
+          `${where}: the ${firstWhole} property and sales lines (${planned(payerLines)}) are what the town's payers sent (${taken - paidAtPlan} of ${taken}, ${paidAtPlan} paid at plan)`,
+        ).toBeLessThanOrEqual(lines.length);
         // The town's spending carries by the same ratio, as a state's and a county's do: what it collected over
         // the plan it spent against, in every line alike.
         const before = budgetsOf(api, town.id).find(
