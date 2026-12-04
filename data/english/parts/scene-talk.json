@@ -107313,10 +107313,10 @@
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
     },
     {
-      "key": "scene-talk.reply-disagree.i-m-your-side-bill-the-people-i-answer-to-would-feel-it-before-you-did",
+      "key": "scene-talk.reply-disagree.i-m-your-side-bill-i-d-rather-tell-you-to-your-face-than-have-you-hear-it-from-someone-else",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "I'm {your-side} {bill}. The people I answer to would feel it before you did.",
+      "text": "I'm {your-side} {bill}. I'd rather tell you to your face than have you hear it from someone else.",
       "uses": [
         {
           "subject": "scene",
