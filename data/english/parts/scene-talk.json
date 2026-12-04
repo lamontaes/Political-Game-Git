@@ -48571,7 +48571,7 @@
           "move": "agree",
           "role": "asked",
           "requiresFacts": ["office"],
-          "excludesFacts": ["experience-asked", "no-petition"]
+          "excludesFacts": ["experience-asked", "no-petition", "one-signature"]
         }
       ],
       "bearing": "calm",
@@ -111157,7 +111157,7 @@
       "key": "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "A petition for {office} takes {signatures} voters' names, and I need them by {due}. Do you know how to run a campaign?",
+      "text": "A petition for {office} takes {signatures} voters' names, and I need them by {due}. Have you run a campaign before?",
       "uses": [
         {
           "subject": "scene",
@@ -111216,7 +111216,7 @@
       "key": "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "You're on file for {office}, and there's no petition to carry. The next vote is {vote-day}. Have you done this before?",
+      "text": "You're on file for {office}, and there's no petition to carry. The next vote is {vote-day}. Have you run a campaign before?",
       "uses": [
         {
           "subject": "scene",
@@ -111275,7 +111275,7 @@
       "key": "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "You're on file for {office}. The petition is one signature, in by {due}. Have you done this before?",
+      "text": "You're on file for {office}. The petition is one signature, in by {due}. Have you run a campaign before?",
       "uses": [
         {
           "subject": "scene",
@@ -111387,7 +111387,7 @@
       "key": "scene-talk.state-tell.you-re-on-file-for-office-there-s-no-petition-to-carry-so-the-next-date-that-cou",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "You're on file for {office}. There's no petition to carry, so the next vote is {vote-day}.",
+      "text": "You're on file for {office}, there's no petition to carry, and the next vote is {vote-day}.",
       "uses": [
         {
           "subject": "scene",
@@ -111415,37 +111415,6 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.state-tell.that-s-office-in-no-names-to-collect-for-it-the-vote-is-vote-day-and-everything",
-      "move": "state-tell",
-      "kind": "spoken",
-      "text": "That's {office} in. No names to collect for it; the vote is {vote-day}, and everything until then is up to you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "tell",
-          "role": "asker",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "requiresFacts": [
-            "office",
-            "no-petition",
-            "vote-day",
-            "repeat-filing"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": {
-        "move": "tell",
-        "key": "filed"
-      },
-      "bearing": "warm",
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
       "key": "scene-talk.reply-agree.yes-i-ve-run-before-and-i-know-what-a-race-in-place-takes",
       "move": "reply-agree",
       "kind": "spoken",
@@ -111470,60 +111439,6 @@
         "key": "filed"
       },
       "bearing": "firm",
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
-      "key": "scene-talk.reply-agree.i-have-so-i-ll-skip-the-lesson-a-race-in-place-is-one-i-understand",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "I have, so I'll skip the lesson. I know what a race for {office} takes.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "requiresFacts": ["first-filing", "office"],
-          "onlyWhen": ["experience-asked"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": {
-        "move": "agree",
-        "key": "filed"
-      },
-      "bearing": "calm",
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
-      "key": "scene-talk.reply-agree.yes-i-have-i-know-what-a-run-in-place-asks-of-a-person",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Yes, I have. I know what a run for {office} asks of a person.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "requiresFacts": ["first-filing", "office"],
-          "onlyWhen": ["experience-asked"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": {
-        "move": "agree",
-        "key": "filed"
-      },
-      "bearing": "steady",
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
@@ -111557,7 +111472,7 @@
       "key": "scene-talk.reply-ask.no-this-is-my-first-campaign-in-place-where-do-i-even-start",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "No. This is my first campaign, and it's for {office}. Where do I even start?",
+      "text": "No. This is my first run for {office}. Where do I even start?",
       "uses": [
         {
           "subject": "scene",
@@ -111581,64 +111496,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-ask.not-really-i-ve-never-run-for-anything-in-place-what-should-i-know",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "Not really. I've never run for anything. What should I know about {office}?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "requiresFacts": ["first-filing", "office"],
-          "onlyWhen": ["experience-asked"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": {
-        "move": "ask",
-        "key": "filed"
-      },
-      "bearing": "plain",
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
-      "key": "scene-talk.reply-ask.no-and-i-d-rather-hear-it-from-you-now-than-find-it-out-the-hard-way-in-place",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "No, and I'd rather hear it from you now than find it out the hard way in the race for {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "requiresFacts": ["first-filing", "office"],
-          "onlyWhen": ["experience-asked"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": {
-        "move": "ask",
-        "key": "filed"
-      },
-      "bearing": "guarded",
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
       "key": "scene-talk.follow-answer.most-of-it-is-doors-and-money-doors-because-every-name-on-your-petition-is-a-nei",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Most of it is door knocking and money. Door knocking, because every name on your petition is a neighbor who opened a door. Money, because ads in the {outlet}, signs and gas all cost something. And the paper sends a reporter to the race, so know why you're in it.",
+      "text": "Most of it is door knocking and money. Knocking on doors is how you get the names, and money buys the ads in the {outlet}.",
       "uses": [
         {
           "subject": "scene",
@@ -111666,7 +111527,7 @@
       "key": "scene-talk.follow-answer.two-things-carry-a-campaign-doors-and-money-you-knock-until-people-know-your-nam",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Two things carry a campaign: door knocking and money. You knock until people know your name, and you pay for what you can't knock on, like ads in the {outlet}. The paper will also cover the race, and what they print is what most voters see.",
+      "text": "Two things carry a campaign: knocking on doors and money. You knock until people know your name, and money buys the ads in the {outlet}.",
       "uses": [
         {
           "subject": "scene",
@@ -111721,7 +111582,7 @@
       "key": "scene-talk.follow-answer.doors-and-money-doors-are-where-your-signatures-come-from-and-money-is-what-pays",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Door knocking and money. Door knocking is where your signatures come from, and money is what pays for the rest of the run. Start with the neighbors in {place}.",
+      "text": "Door knocking and money. Knocking on doors is where your support comes from, and money is what pays for the rest of the run. Start with the neighbors in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -111732,7 +111593,7 @@
           "key": "filed",
           "after": "ask",
           "requiresFacts": ["first-filing", "office", "place"],
-          "excludesFacts": ["no-petition", "outlet"]
+          "excludesFacts": ["outlet"]
         }
       ],
       "origin": "authored",
@@ -111749,7 +111610,7 @@
       "key": "scene-talk.follow-thank.then-you-know-more-than-most-who-stand-at-this-counter-i-ll-keep-to-the-papers-f",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Then you know more than most who stand at this counter. I'll see to the papers for {office}, and the rest is yours.",
+      "text": "Then you know more than most who stand at this counter. The rest of the race for {office} is yours.",
       "uses": [
         {
           "subject": "scene",
@@ -111776,7 +111637,7 @@
       "key": "scene-talk.follow-thank.good-then-i-ll-leave-the-campaign-to-you-and-keep-to-the-papers-for-office",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Then I'll leave the campaign to you and see to the papers for {office}.",
+      "text": "Good. Then I'll leave the campaign for {office} to you.",
       "uses": [
         {
           "subject": "scene",
@@ -111800,37 +111661,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-confront.does-it-matter-if-i-ve-run-before-i-m-here-to-file-for-office",
-      "move": "reply-confront",
-      "kind": "spoken",
-      "text": "Does it matter if I've run before? I'm here to file for {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "confront",
-          "role": "asked",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "requiresFacts": ["first-filing", "office"],
-          "onlyWhen": ["experience-asked"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Elections (E8; Story to rewrite or replace)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "confront",
-        "key": "filed"
-      },
-      "bearing": "firm",
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
       "key": "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed",
       "move": "reply-confront",
       "kind": "spoken",
-      "text": "Is that your business? I'm here to file for {office}, not to be quizzed.",
+      "text": "Is that your business? I came to run for {office}, not to be quizzed.",
       "uses": [
         {
           "subject": "scene",
