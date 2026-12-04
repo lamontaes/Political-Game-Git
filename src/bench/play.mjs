@@ -1,4 +1,4 @@
-/* global document, fetch, getComputedStyle, URLSearchParams, setTimeout, setInterval, clearInterval, window, localStorage, ResizeObserver, MutationObserver, Image */
+/* global document, fetch, getComputedStyle, NodeFilter, requestAnimationFrame, URLSearchParams, setTimeout, setInterval, clearInterval, window, localStorage, ResizeObserver, MutationObserver, Image */
 // The game screen on the new core: one scene, the player card, the menus.
 // Words on screen are record data, engine text and control names only.
 import { makeButton, buttonRow } from "./ui/button.mjs";
@@ -2633,6 +2633,44 @@ function fitLifeStory(facts) {
   const target = columns[columns.length - 1];
   if (target) target.append(life);
 }
+/**
+ * A story that scrolls in its section ends on its last whole line, the way a list ends on its last
+ * whole row (the CTO's Dec 2 ruling): the box is cut back to the foot of the last line it shows
+ * whole, so no line is half under the box's edge.
+ */
+function endStoryOnWholeLine(facts) {
+  const body = facts.querySelector('[data-life="1"] .secbody');
+  if (!body) return;
+  body.style.maxHeight = "";
+  body.scrollTop = 0;
+  const room = body.clientHeight;
+  if (body.scrollHeight <= room + 1) return;
+  const top = body.getBoundingClientRect().top + body.clientTop;
+  const lines = [];
+  const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+    if (!t.nodeValue.trim()) continue;
+    const range = document.createRange();
+    range.selectNodeContents(t);
+    for (const line of range.getClientRects())
+      if (line.height > 4) lines.push([line.top - top, line.bottom - top]);
+  }
+  // The foot moves up to the top of any line it would cut; a line shares its row with taller
+  // ones (a bold word, a larger face), so the cut is checked again until no line straddles it.
+  let foot = room;
+  for (let moved = true; moved;) {
+    moved = false;
+    for (const [from, to] of lines)
+      if (from < foot - 0.5 && to > foot + 2.5) {
+        foot = from;
+        moved = true;
+      }
+  }
+  // Nothing whole fits (a very short box): leave the box as the card made it.
+  if (foot < 40 || foot >= room) return;
+  const height = parseFloat(getComputedStyle(body).height);
+  body.style.maxHeight = `${height - (room - Math.floor(foot))}px`;
+}
 async function showPerson(person) {
   const request = ++personRequest;
   const opener = document.activeElement;
@@ -2645,6 +2683,10 @@ async function showPerson(person) {
   show("person", true);
   fitLifeStory($("person-facts"));
   $("game").classList.add("person-open");
+  // The card settles into its panel a frame after it opens, so the story's foot is set then.
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => endStoryOnWholeLine($("person-facts"))),
+  );
   $("person-close").focus();
 }
 $("person-close").addEventListener("click", closePerson);
