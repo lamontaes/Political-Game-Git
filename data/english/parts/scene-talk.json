@@ -110272,7 +110272,7 @@
       "key": "scene-talk.reply-ask.what-happens-once-you-ve-taken-my-papers-for-seat",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What happens once you've taken my papers for {seat}?",
+      "text": "What happens once you've taken my papers, {clerk}?",
       "uses": [
         {
           "subject": "scene",
@@ -110281,7 +110281,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["seat"]
+          "requiresFacts": ["clerk"]
         }
       ],
       "origin": "authored",
@@ -110298,7 +110298,7 @@
       "key": "scene-talk.reply-ask.is-there-anything-that-would-keep-me-off-the-ballot-for-seat",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Is there anything that would keep me off the ballot for {seat}?",
+      "text": "Is there anything that would keep me off the {general} ballot?",
       "uses": [
         {
           "subject": "scene",
@@ -110307,7 +110307,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["seat"]
+          "requiresFacts": ["general"]
         }
       ],
       "origin": "authored",
@@ -110513,7 +110513,7 @@
       "key": "scene-talk.reply-ask.do-i-need-to-be-in-a-party-to-file-for-seat",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Do I need to be in a party to file for {seat}?",
+      "text": "Do I need to be in a party to be on the {general} ballot?",
       "uses": [
         {
           "subject": "scene",
@@ -110522,7 +110522,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["seat"]
+          "requiresFacts": ["general"]
         }
       ],
       "origin": "authored",
@@ -110539,7 +110539,7 @@
       "key": "scene-talk.reply-ask.if-i-want-a-party-behind-me-for-seat-who-do-i-see",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "If I want a party behind me for {seat}, who do I see?",
+      "text": "If I want a party behind me for {general}, who do I see?",
       "uses": [
         {
           "subject": "scene",
@@ -110548,7 +110548,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["seat"]
+          "requiresFacts": ["general"]
         }
       ],
       "origin": "authored",
@@ -110565,7 +110565,7 @@
       "key": "scene-talk.reply-ask.can-i-file-for-seat-on-my-own-or-does-a-party-have-to-back-me",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Can I file for {seat} on my own, or does a party have to back me?",
+      "text": "Can I file on my own, {clerk}, or does a party have to back me?",
       "uses": [
         {
           "subject": "scene",
@@ -110574,7 +110574,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["seat"]
+          "requiresFacts": ["clerk"]
         }
       ],
       "origin": "authored",
@@ -110834,7 +110834,7 @@
       "key": "scene-talk.reply-confront.is-seat-even-worth-running-for",
       "move": "reply-confront",
       "kind": "spoken",
-      "text": "Is {seat} even worth running for?",
+      "text": "Is the {term}-year term even worth the trouble of running?",
       "uses": [
         {
           "subject": "scene",
@@ -110843,7 +110843,7 @@
           "role": "asked",
           "purpose": "filing-clerk",
           "key": "routine",
-          "requiresFacts": ["seat"]
+          "requiresFacts": ["term"]
         }
       ],
       "origin": "authored",
@@ -111248,7 +111248,7 @@
       "key": "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "Your papers for {office} are in order. The petition takes one voter's signature, and I need it by {due}. Have you run a campaign before?",
+      "text": "Your papers for {office} are in order. The petition takes one voter's signature, and I need it by {due}. While you're here, have you run a campaign before?",
       "uses": [
         {
           "subject": "scene",
@@ -111275,7 +111275,7 @@
       "key": "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "Your papers for {office} are in order. All the petition needs is a single voter's signature, in by {due}. Have you run a campaign before?",
+      "text": "Your papers for {office} are in order. All the petition needs is a single voter's signature, in by {due}. One more thing: have you run a campaign before?",
       "uses": [
         {
           "subject": "scene",
