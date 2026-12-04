@@ -299,7 +299,17 @@ describe("kin structure from one household", () => {
         ),
       ],
     }));
-    const kin = buildOpeningKin(youngAdults, options);
+    const youngFathers = Array.from({ length: 10 }, (_, idx) => ({
+      id: `young-dad-${idx}`,
+      stableKey: `young-dad-${idx}`,
+      couple: false,
+      countyId: "county",
+      members: [
+        member(`dad-${idx}`, "adult", "2002-06-15", "male"),
+        member(`baby-${idx}`, "child", "2020-08-15", "female"),
+      ],
+    }));
+    const kin = buildOpeningKin([...youngAdults, ...youngFathers], options);
     const kinById = new Map(kin.people.map((person) => [person.id, person]));
     const minorOnlyDirect = kin.households.filter((household) => {
       const members = household.memberIds

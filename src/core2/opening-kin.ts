@@ -728,6 +728,12 @@ function kinElsewhere(house: KinHousehold) {
       );
       for (const child of unit.here)
         birthDate = parentBornBefore(birthDate, child.birthDate);
+      // An outside-town co-parent lives in a household of their own, so never under adult age.
+      if (ageAt(birthDate) < adultAge) {
+        birthDate = afterYears(startedAt, -adultAge);
+        while (ageAt(birthDate) < adultAge)
+          birthDate = addDays(birthDate, -p("one"));
+      }
       if (
         !survives(
           or,
