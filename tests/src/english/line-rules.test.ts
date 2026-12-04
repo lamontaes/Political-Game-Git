@@ -634,6 +634,41 @@ describe("the grade notes no rule cites", () => {
     );
   });
 
+  it("every rule a note or a reason names is in data/english/line-rules.json", () => {
+    // A note said "the rule no-announced-reason" for three notes while no such
+    // rule existed, so his complaint was closed by a rule nobody built (Dec 2).
+    // Every hyphenated id after "rule" in a reason, a note or a stock phrase's
+    // why, in this file and in the graded files, must be a rule that is there.
+    const ids = new Set(rules.map((rule) => rule.id));
+    const named = /\brules?\s+`?([a-z][a-z0-9]*(?:-[a-z0-9]+)+)`?/gi;
+    const texts: { where: string; text: string }[] = [
+      ...reasons.notes.flatMap((row) => [
+        { where: `notes-not-rules ${row.key}`, text: row.reason },
+        { where: `notes-not-rules ${row.key}`, text: row.note },
+      ]),
+      ...(reasons.stockPhrases ?? []).map((row) => ({
+        where: `notes-not-rules stock "${row.words}"`,
+        text: row.why,
+      })),
+      ...files.flatMap((file) =>
+        file.grades.map((grade) => ({
+          where: `${file.file} ${grade.key ?? grade.parts?.[0] ?? "a grade"}`,
+          text: String(grade.note ?? ""),
+        })),
+      ),
+    ];
+    const missing = texts.flatMap(({ where, text }) =>
+      [...text.matchAll(named)]
+        .map((found) => found[1]!)
+        .filter((id) => !ids.has(id.toLowerCase()))
+        .map(
+          (id) =>
+            `${where} names the rule ${id}, which is not in line-rules.json`,
+        ),
+    );
+    expect(missing).toEqual([]);
+  });
+
   it("a reason is not just 'other' and is not shared by every note", () => {
     const reasonsText = reasons.notes.map((row) => row.reason);
     expect(reasonsText.filter((r) => /^other\b/i.test(r))).toEqual([]);

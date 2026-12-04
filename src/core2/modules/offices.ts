@@ -9,6 +9,9 @@ import type {
   PreStartWindow,
 } from "../past-module";
 import { incompatibleOffices } from "../office-incompatibility";
+
+/** The law that two offices cannot be held together; the elections engine reads it for who may stand for both (E6). */
+export { incompatibleOffices };
 import {
   historyOf,
   PRIOR_ELECTION,
