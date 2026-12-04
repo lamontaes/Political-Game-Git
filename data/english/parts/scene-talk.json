@@ -107311,33 +107311,6 @@
       },
       "bearing": "firm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
-    },
-    {
-      "key": "scene-talk.reply-disagree.i-m-your-side-bill-i-d-rather-tell-you-to-your-face-than-have-you-hear-it-from-someone-else",
-      "move": "reply-disagree",
-      "kind": "spoken",
-      "text": "I'm {your-side} {bill}. I'd rather tell you to your face than have you hear it from someone else.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "donor-ask",
-          "key": "favor-asked",
-          "requiresFacts": ["stand-apart", "donor-bill", "your-side"],
-          "setsFacts": ["turned-down"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story A",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "disagree",
-        "key": "favor-asked"
-      },
-      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     }
   ]
 }
