@@ -1602,11 +1602,12 @@ function arrivals(
 }
 
 /**
- * Each counted place's working-age people without an open job, as a share in
- * points, against the counted places' together (working-age people
- * weighted): above zero where work is scarcer than in the places around it.
+ * Each counted place's working-age people without work (neither an open job
+ * row nor a share of the household's unplaced workers), as a share in points,
+ * against the counted places' together (working-age people weighted): above
+ * zero where work is scarcer than in the places around it.
  */
-function withoutWorkPoints(
+export function withoutWorkPoints(
   residents: ResidentsRuntime,
   date: string,
 ): Map<PlaceId, number> {
@@ -1624,10 +1625,14 @@ function withoutWorkPoints(
       if (a >= from && a < below) n++;
     }
     if (!n) continue;
+    const withoutWork = Math.max(
+      0,
+      openWorkers(residents, h, date) - (h.unplacedWorkers ?? 0),
+    );
     working.set(h.placeId, (working.get(h.placeId) ?? 0) + n * weight);
     without.set(
       h.placeId,
-      (without.get(h.placeId) ?? 0) + openWorkers(residents, h, date) * weight,
+      (without.get(h.placeId) ?? 0) + withoutWork * weight,
     );
   }
   let all = 0,
