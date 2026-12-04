@@ -810,7 +810,11 @@ export async function playLife(
         visit = await ask(
           "POST",
           `/api/filing/choose?${new URLSearchParams({ key: String(choice.key) })}`,
-        ).catch(() => null);
+        ).catch((error: unknown) => {
+          // The counter's own refusal of a choice stays on the record.
+          counter.chooseError = String(error).slice(0, ERROR_WORDS);
+          return null;
+        });
         if (filing) {
           record();
           break;
