@@ -109025,10 +109025,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-disagree.i-don-t-think-the-cost-will-be-that-high-name",
+      "key": "scene-talk.reply-disagree.i-don-t-think-it-will-be-as-much-as-you-say-name",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "I don't think the cost will be that high, {name}.",
+      "text": "I don't think it will be as much as you say, {name}.",
       "uses": [
         {
           "subject": "scene",
