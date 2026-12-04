@@ -107877,37 +107877,6 @@
       ]
     },
     {
-      "key": "scene-talk.continue-worry.homecoming-i-keep-wondering-how-child-will-take-this-i-don-t-know-what-to-expect",
-      "move": "continue-worry",
-      "kind": "spoken",
-      "text": "I keep wondering how {child} will take this. I don't know what to expect.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "worry",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "agree",
-          "beat": "worry",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "nervous",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "worry",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.continue-worry.homecoming-i-m-not-sure-how-to-start-with-child-after-away-i-m-scared-i-ll-say-it-wrong",
       "move": "continue-worry",
       "kind": "spoken",
@@ -108177,17 +108146,6 @@
           "role": "asked",
           "purpose": "homecoming",
           "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-keep-wondering-how-child-will-take-this-i-don-t-know-what-to-expect",
-          "beat": "worry",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
           "after": "scene-talk.continue-worry.homecoming-i-m-not-sure-how-to-start-with-child-after-away-i-m-scared-i-ll-say-it-wrong",
           "beat": "worry",
           "requiresFacts": ["child"]
@@ -108298,86 +108256,6 @@
       ]
     },
     {
-      "key": "scene-talk.reply-tell.homecoming-i-was-afraid-too-the-whole-way-over-i-m-still-glad-you-came",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "I was afraid too, the whole way over. I'm still glad you came.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-keep-thinking-about-how-child-will-look-at-me-i-don-t-know-what-i-ll-see",
-          "beat": "worry"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-keep-wondering-how-child-will-take-this-i-don-t-know-what-to-expect",
-          "beat": "worry"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-m-not-sure-how-to-start-with-child-after-away-i-m-scared-i-ll-say-it-wrong",
-          "beat": "worry"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-m-afraid-child-has-stopped-waiting-for-me-to-come-back",
-          "beat": "worry"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-don-t-know-how-people-in-place-will-take-me-after-away",
-          "beat": "worry"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-don-t-know-how-to-be-in-this-house-anymore-it-isn-t-mine-the-way-it-was-before",
-          "beat": "worry"
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "tell",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.reply-tell.homecoming-i-m-afraid-sometimes-too-i-said-yes-anyway",
       "move": "reply-tell",
       "kind": "spoken",
@@ -108442,70 +108320,6 @@
           "key": "arrival",
           "after": "scene-talk.continue-worry.homecoming-i-don-t-know-how-to-be-in-this-house-anymore-it-isn-t-mine-the-way-it-was-before",
           "beat": "worry"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "disagree",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.reply-disagree.homecoming-you-don-t-know-that-yet-let-them-show-you-first",
-      "move": "reply-disagree",
-      "kind": "spoken",
-      "text": "You don't know that yet. Let them show you first.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-keep-thinking-about-how-child-will-look-at-me-i-don-t-know-what-i-ll-see",
-          "beat": "worry",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-keep-wondering-how-child-will-take-this-i-don-t-know-what-to-expect",
-          "beat": "worry",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-m-not-sure-how-to-start-with-child-after-away-i-m-scared-i-ll-say-it-wrong",
-          "beat": "worry",
-          "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-worry.homecoming-i-m-afraid-child-has-stopped-waiting-for-me-to-come-back",
-          "beat": "worry",
-          "requiresFacts": ["child"]
         }
       ],
       "bearing": "calm",
@@ -111614,93 +111428,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "agree",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.close-press.whatever-you-decide-i-m-staying-in-place",
-      "move": "close-press",
-      "kind": "spoken",
-      "text": "Whatever you decide, I'm staying in {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "press",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival"
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story A, for SA3's slots",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "press",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-confront.homecoming-you-can-tell-me-i-m-wrong-just-don-t-tell-me-nothing-happened",
-      "move": "follow-confront",
-      "kind": "spoken",
-      "text": "You can tell me I'm wrong. Just don't tell me nothing happened.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "confront",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "disagree",
-          "beat": "worry"
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story A, for SA3's slots",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "confront",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
-      "key": "scene-talk.close-thank.thank-you-for-coming-back-to-place-the-house-was-quiet",
-      "move": "close-thank",
-      "kind": "spoken",
-      "text": "Thank you for coming back to {place}. The house was quiet.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "requiresFacts": ["you-back"]
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "Story A, for SA3's slots",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "thank",
         "key": "arrival"
       },
       "elements": [
