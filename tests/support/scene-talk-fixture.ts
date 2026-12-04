@@ -94,6 +94,7 @@ export const facts: Record<string, Fact> = {
   chair: fact("Lee Ortiz"),
   office: fact("county commissioner"),
   place: fact("the town"),
+  day: fact("Thursday"),
   money: fact("$500"),
   outlet: fact("the Courier"),
   story: fact("the groundwater vote"),
