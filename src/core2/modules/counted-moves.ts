@@ -1509,7 +1509,18 @@ function arrivals(
           (band < 0 || byBand[b]! > byBand[band]!)
         )
           band = b;
-      const shapes = band < 0 ? here.all : here.byBand[band]!;
+      const allShapes = band < 0 ? here.all : here.byBand[band]!;
+      // Prefer a household whose members are all in age bands still due, so
+      // an arrival does not deepen an already over-drawn age band.
+      const fitting = allShapes.filter((h) =>
+        store
+          .countedMembers(h)
+          .every(
+            (m) =>
+              byBand[coarseIndex(ageOn(store.born[m]!, date), adultAge)]! > 0,
+          ),
+      );
+      const shapes = fitting.length ? fitting : allShapes;
       // The origin most due at that age, else at any age.
       let origin: string | undefined;
       let most = 0;
