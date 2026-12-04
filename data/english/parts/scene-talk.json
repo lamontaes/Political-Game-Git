@@ -109891,10 +109891,10 @@
       "elements": ["introduce-the-official-who-administers-the-oath"]
     },
     {
-      "key": "scene-talk.state-request.right-hand-up-please-and-repeat-each-line-after-me-it-won-t-take-long-and-place",
+      "key": "scene-talk.state-request.right-hand-up-please-and-repeat-each-line-after-me-it-won-t-take-long-and-then-t",
       "move": "state-request",
       "kind": "written",
-      "text": "Right hand up, please, and repeat each line after me. It won't take long, and {place} is waiting.",
+      "text": "Right hand up, please, and repeat each line after me. It won't take long, and then the work in {place} comes next.",
       "uses": [
         {
           "subject": "scene",

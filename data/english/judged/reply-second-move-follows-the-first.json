@@ -95,6 +95,13 @@
       ],
       "why": "The reply does not answer who to thank first."
     },
+    "1z876m6aid1": {
+      "keys": [
+        "scene-talk.state-request.right-hand-up-please-and-repeat-each-line-after-me-it-won-t-take-long-and-then-t",
+        "scene-talk.reply-ask.does-this-oath-change-from-one-office-to-the-next-i-want-to-know-what-i-m-saying"
+      ],
+      "why": "FIRST asked for the oath to be repeated and said nothing about wording varying by office, so the question about change between offices answers nothing and stalls the ceremony."
+    },
     "28vfr5i79qf": {
       "keys": [
         "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
@@ -110,5 +117,5 @@
       "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
     }
   },
-  "yesHash": "2fxl4zp7f1q"
+  "yesHash": "1bs8soa3r1z"
 }
