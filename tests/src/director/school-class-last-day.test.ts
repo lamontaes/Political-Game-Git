@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { writeFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { drawPlace } from "../../../scripts/core2-year/place";
@@ -137,6 +138,12 @@ it(`a life started at 18 in this year's class reaches the last school day with c
     ).toBeGreaterThan(0);
     reached.push(where);
   }
+  // The places reached and passed over, for the pull request body: SCENE_LOG=<file>.
+  if (process.env.SCENE_LOG)
+    writeFileSync(
+      process.env.SCENE_LOG,
+      `seed ${seed}\nreached:\n${reached.join("\n")}\npassed over:\n${passedOver.join("\n")}\n`,
+    );
   expect(reached.length, `places passed over: ${passedOver.join("; ")}`).toBe(
     PLACES,
   );
