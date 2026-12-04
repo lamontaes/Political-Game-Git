@@ -93,6 +93,23 @@ export function readRequirements(
   ).places[stateKey]?.[family];
 }
 
+/**
+ * The minimum age one office asks, where its own law sets one (a state's upper
+ * chamber beside its lower chamber's, a Northern Marianas Mayor beside its
+ * council's), else the family row's. The clerk reads it for a filing and the
+ * seating reads it for a holder: one age per office.
+ */
+export function minimumAgeForOffice(
+  stateKey: string,
+  family: OfficeFamily,
+  officeKind: string,
+): number {
+  return (
+    readRequirements(stateKey, family)?.minimumAgeByOffice?.[officeKind] ??
+    filingRequirements(stateKey, family).minimumAge
+  );
+}
+
 /** What one place requires to file for one family of offices. */
 export function filingRequirements(
   stateKey: string,
@@ -273,10 +290,10 @@ export function filingRulesFor(
       : undefined) ?? contest.family;
   const kind = contest.officeId.slice(contest.officeId.lastIndexOf(":") + 1);
   const familyRules = filingRequirements(town(api).stateKey, family, side);
-  const ownAge = readRequirements(town(api).stateKey, family)
-    ?.minimumAgeByOffice?.[kind];
-  const stateRules =
-    ownAge === undefined ? familyRules : { ...familyRules, minimumAge: ownAge };
+  const stateRules = {
+    ...familyRules,
+    minimumAge: minimumAgeForOffice(town(api).stateKey, family, kind),
+  };
   // A Senate or presidential candidate meets the Constitution's age, which a
   // state's age for its own statewide offices cannot lower.
   const federal = (
