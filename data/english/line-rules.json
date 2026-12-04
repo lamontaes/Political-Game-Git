@@ -6457,7 +6457,8 @@
           "outline-call",
           "outline",
           "opening-speech",
-          "speech-stages"
+          "speech-stages",
+          "scene-talk"
         ]
       },
       "catches": [
@@ -6467,7 +6468,8 @@
         "I'm against it, and I'll tell you why: the states can set a wage that fits.",
         "I'm against it, and I'll say why: the states can set a wage that fits.",
         "Here's the reason: the states can set a wage that fits what living there costs.",
-        "Here is my reason: {belief}."
+        "Here is my reason: {belief}.",
+        "I see {bill} differently, and I'll tell you why."
       ],
       "spares": [
         "That's why I'm pushing to {to}.",
@@ -6476,7 +6478,7 @@
         "I can't tell you why it works, but it does.",
         "The reason is the cost: the states know what living there costs."
       ],
-      "note": "Dec 2 (Story lead SL8, #11335) deleted the two lines he failed; nothing stopped the turn from being written again (CTO, wave queue E5). The detector reads the announcement in his words (\"here's why\", \"here is why\") and, since E9 (Dec 4), the same turn in other words (\"and I'll tell you why\", \"and I'll say why\", \"here's the reason\", \"here is my reason\", and the two between them), once SA1 had changed or deleted the seven lines that said it (no line on main matches the new patterns). A consequence (\"That's why I'm pushing to...\", \"Which is why...\") or a reason stated as a fact (\"The reason is the cost\") is plain speech and passes.",
+      "note": "Dec 2 (Story lead SL8, #11335) deleted the two lines he failed; nothing stopped the turn from being written again (CTO, wave queue E5). The detector reads the announcement in his words (\"here's why\", \"here is why\") and, since E9 (Dec 4), the same turn in other words (\"and I'll tell you why\", \"and I'll say why\", \"here's the reason\", \"here is my reason\", and the two between them), once SA1 had changed or deleted the seven lines that said it (no line on main matches the new patterns). The rule reads the speeches' banks and the scene-talk bank, where SA1's reply to a disagreement was (CTO, wave queue overnight row 20). A consequence (\"That's why I'm pushing to...\", \"Which is why...\") or a reason stated as a fact (\"The reason is the cost\") is plain speech and passes.",
       "failsBuild": true
     }
   ]
