@@ -1,3 +1,4 @@
+---
 id: congress-bill-card-before
 impact: patch
 section: Fixed
