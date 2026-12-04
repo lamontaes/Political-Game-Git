@@ -1619,16 +1619,20 @@ export function withoutWorkPoints(
   for (const h of store.liveHouseholds()) {
     if (h.quarters) continue;
     const weight = store.weightOf(h);
+    const held = new Set(
+      h.jobs.filter((j) => j.endsAt === undefined).map((j) => j.personId),
+    );
     let n = 0;
+    let free = 0;
     for (const m of store.countedMembers(h)) {
       const a = ageOn(store.born[m]!, date);
-      if (a >= from && a < below) n++;
+      if (a >= from && a < below) {
+        n++;
+        if (!held.has(store.ids[m]!)) free++;
+      }
     }
     if (!n) continue;
-    const withoutWork = Math.max(
-      0,
-      openWorkers(residents, h, date) - (h.unplacedWorkers ?? 0),
-    );
+    const withoutWork = free - (h.unplacedWorkers ?? 0);
     working.set(h.placeId, (working.get(h.placeId) ?? 0) + n * weight);
     without.set(
       h.placeId,
