@@ -20,6 +20,8 @@ import {
   LEGISLATURE_MODULE_ID,
   billJurisdiction,
   chambersOf,
+  members,
+  memberKey,
   type BillRow,
   type CommitteeRecord,
 } from "../../src/core2/modules/legislature";
@@ -27,6 +29,7 @@ import {
   RECORD_MODULE_ID,
   type VoteRecordRow,
 } from "../../src/core2/modules/record";
+import { officialOf } from "../../src/core2/modules/officials";
 import { legislativeSessionsOf } from "../../src/core2/modules/world-legislating";
 
 setBookkeeping(false);
@@ -170,6 +173,17 @@ function count(jurisdiction: string) {
   return {
     sessions: sessions.length,
     filings: sessions.reduce((a, s) => a + s.filings.length, 0),
+    // What the members filed on, by question and direction (the question's own id after its prefix).
+    filedOn: Object.fromEntries(
+      [
+        ...sessions
+          .flatMap((s) => s.filings)
+          .reduce((m, f) => {
+            const key = `${f.question.split(":")[1] ?? f.question} ${f.direction > 0 ? "+" : "-"}`;
+            return m.set(key, (m.get(key) ?? 0) + 1);
+          }, new Map<string, number>()),
+      ].sort(),
+    ),
     filingsIntroduced: sessions.reduce(
       (a, s) => a + s.filings.filter((f) => f.billId).length,
       0,
@@ -200,13 +214,14 @@ if (process.env.DETAIL) {
         JSON.stringify({
           j: jurisdiction,
           n: b.number,
+          cosponsors: b.cosponsors?.length ?? 0,
           q: [
             ...new Set(
               b.provisions.map((p) => p.question ?? p.series ?? p.kind),
             ),
           ],
           intro: b.introduced,
-          sponsor: api.state.people.get(b.sponsorId)?.party ?? "?",
+          sponsor: officialOf(api, b.sponsorId)?.party ?? "?",
           deals: b.deals.map(
             (d) =>
               `${d.stage ?? "?"} ${d.kind} ${d.status ?? "accepted"} ${short(d.chamber ?? "")} support ${d.reasons?.support.before ?? "?"}->${d.reasons?.support.after ?? "?"}`,
@@ -231,7 +246,7 @@ if (process.env.DETAIL) {
             .filter((c) => c.billId === b.id)
             .map(
               (c) =>
-                `${short(c.chamber)} heard=${c.heard} reported=${c.reported} ${c.yes}-${c.no} chair ${api.state.people.get(c.chairId)?.party ?? "?"} position ${c.chairReasons.position.total.toFixed(2)} trait ${c.chairReasons.hearingTrait.toFixed(2)} cosponsors ${(c.chairReasons.cosponsorPull ?? 0).toFixed(2)}`,
+                `${short(c.chamber)} heard=${c.heard} reported=${c.reported} ${c.yes}-${c.no} chair ${officialOf(api, c.chairId)?.party ?? "?"} position ${c.chairReasons.position.total.toFixed(2)} trait ${c.chairReasons.hearingTrait.toFixed(2)} cosponsors ${(c.chairReasons.cosponsorPull ?? 0).toFixed(2)}`,
             ),
         }),
       );
@@ -246,6 +261,19 @@ console.log(
     years: Number(yearsArg),
     seconds,
     congress: count("US"),
+    seats: Object.fromEntries(
+      ["us-house", "us-senate"].map((body) => [
+        body,
+        members(api, `federal:${body}`).reduce<Record<string, number>>(
+          (acc, t) => {
+            const party = officialOf(api, memberKey(t))?.party ?? "?";
+            acc[party] = (acc[party] ?? 0) + 1;
+            return acc;
+          },
+          {},
+        ),
+      ]),
+    ),
     state: { jurisdiction: place.state, ...count(place.state) },
   }),
 );

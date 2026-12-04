@@ -20,7 +20,7 @@ import { mountRail } from "./ui/rail.mjs";
 import { chamberHeader } from "./ui/chamber.mjs";
 import { personCard } from "./ui/person-card.mjs";
 import { dateList } from "./ui/date-list.mjs";
-import { pager } from "./ui/pager.mjs";
+import { pager, wholeRowsWithin } from "./ui/pager.mjs";
 import { counterReplies } from "./ui/counter-picks.mjs";
 import {
   ALL,
@@ -169,6 +169,8 @@ let clockAt;
 const today = () => clockAt?.date ?? me.date;
 let talk;
 let openTab;
+// The tab whose screen the sheet body holds now (undefined while the sheet is closed or empty).
+let sheetBodyTab;
 let busy = false;
 
 // What the moved screen builders reach in this page (scripts/screens/split-client.mjs).
@@ -897,7 +899,11 @@ async function renderJournalNote() {
         .flatMap((chapter) => chapter.lines)
         .find((earlier) => earlier.id === newest.link.earlierId)
     : undefined;
-  $("journal-line").textContent = lead?.text ? `${lead.text} ${line}` : line;
+  // The line that stands first in the pop-up stands alone, so it is shown without the words that
+  // joined it to a line the pop-up does not show ("Because of that, ...": S5, King William).
+  $("journal-line").textContent = lead?.text
+    ? `${lead.plain ?? lead.text} ${line}`
+    : (newest?.plain ?? line);
   // A new line is a toast: it holds, fades and goes, or goes at once on its close.
   if (!line) hideToast($("journal-note"));
   else if (line !== shownJournalLine) {
@@ -1903,6 +1909,11 @@ async function talkTo(otherId, momentId) {
   const opened = await post(
     `/api/talk/open?otherId=${encodeURIComponent(otherId)}${occasion}`,
   );
+  // A scene that waited for the two of you to meet plays in place of the talk.
+  if (opened?.sceneMomentId) {
+    await showStory(opened.sceneMomentId);
+    return;
+  }
   renderTalk(opened);
   // Nothing to say opens no box (the server answers none): the room is handed
   // back, as after a talk's end.
@@ -2659,6 +2670,8 @@ async function visit(organizationId) {
   $("card-place").textContent = v.name;
   // The visit's hour moved the clock: the card shows the new time.
   if (v.packet) renderPacket(v.packet);
+  // Someone here was waited on by a scene: it plays now.
+  if (v.sceneMomentId) await showStory(v.sceneMomentId);
 }
 
 // ---- Go home from a place: the trip back, then the room the day has you in ----
@@ -5076,6 +5089,7 @@ const sheets = {
           $("sheet-body").replaceChildren(node);
           // A government page with only its main column (a town with only a mayor) is as wide
           // as what it holds; one with a side column takes the window.
+          $("sheet").style.minHeight = "";
           $("sheet").classList.toggle(
             "fits",
             node.classList.contains("single"),
@@ -5471,14 +5485,21 @@ const sheets = {
     // One law's page: what is in force at each level and since when, the statute, the
     // measure that enacted it, what is coming, what changed, what it did and how members voted.
     const lawPage = async (law) => {
-      const inForce = law.levels
-        .filter((l) => l.row)
-        .flatMap((l) => [
+      // Levels that began the same day say it once, after the last of them; otherwise each says its own.
+      const held = law.levels.filter((l) => l.row);
+      const oneDay =
+        held.length > 1 &&
+        new Set(held.map((l) => l.row.effectiveDate)).size === 1 &&
+        held[0].row.effectiveDate;
+      const inForce = [
+        ...held.flatMap((l) => [
           row(setBy(l.level), lawText(law, l.row.value, l.row.unit)),
-          ...(l.row.effectiveDate
+          ...(l.row.effectiveDate && !oneDay
             ? [row(labels.since, dateWords(l.row.effectiveDate))]
             : []),
-        ]);
+        ]),
+        ...(oneDay ? [row(labels.since, dateWords(oneDay))] : []),
+      ];
       const statutes = law.levels
         .filter((l) => l.row?.terms?.cite)
         .map((l) => row(labels.statute, l.row.terms.cite));
@@ -5699,6 +5720,15 @@ async function openSheet(tab) {
   if (fromRail)
     tab = (politicsLast.for === me?.id && politicsLast.tab) || "government";
   openTab = tab;
+  // A tab switched to shows nothing of the tab it left while it loads: what stayed on the page would
+  // still be clickable under the new tab's name. The panel keeps its size, so it does not jump.
+  if (sheetBodyTab && sheetBodyTab !== tab) {
+    const box = $("sheet").getBoundingClientRect();
+    $("sheet").style.minHeight = `${box.height / uiScale()}px`;
+    $("sheet").style.minWidth = `${box.width / uiScale()}px`;
+    $("sheet-body").replaceChildren();
+    sheetBodyTab = undefined;
+  }
   if (tab !== "news") newsShowing = null;
   if (tab === "news") {
     markNews(true);
@@ -5796,6 +5826,7 @@ async function openSheet(tab) {
       tab === "news",
   );
   $("sheet-body").replaceChildren(...body);
+  sheetBodyTab = tab;
   $("sheet-body").classList.remove("place-view", "compact", "tight");
   $("sheet-body").classList.toggle(
     "cols",
@@ -5805,6 +5836,8 @@ async function openSheet(tab) {
   // the calendar, the people web and two-column readers fill the window.
   // A screen that ends under its content fits; one that flows in columns or
   // lays its sections out in a grid (Politics, Budgets) takes the window.
+  $("sheet").style.minHeight = "";
+  $("sheet").style.minWidth = "";
   $("sheet").classList.toggle(
     "fits",
     !["calendar", "people", "watch", "bills"].includes(tab) &&
@@ -5837,18 +5870,42 @@ function fitPagers(root) {
   fitPagersNow(root);
 }
 /**
- * A list that still scrolls takes the room a whole row, or a cap, could not use (owner, Nov 23: no
- * scroller "when there's ample dead space"): a sheet that ends under its content stops at its
- * tallest height, so the list's box grows by what is left of it instead of leaving a gap under it.
+ * A list that still scrolls takes the whole rows the room holds, and no more (owner, Nov 23: no
+ * scroller "when there's ample dead space"; the CTO's Dec 2 ruling: whole rows, and the panel fits
+ * the rows it shows): the box grows by what room is left, cut back to the last whole row, so the
+ * panel ends under that row with no blank beneath it.
  */
 function growIntoRoom(box) {
   const sheet = $("sheet");
   const tallest = parseFloat(getComputedStyle(sheet).maxHeight);
   if (!Number.isFinite(tallest)) return;
   const hidden = box.scrollHeight - box.clientHeight;
-  const room = tallest - sheet.getBoundingClientRect().height / uiScale();
-  if (hidden <= 1 || room <= 1) return;
-  box.style.maxHeight = `${box.clientHeight + Math.min(hidden, Math.floor(room))}px`;
+  // The sheet's own room, and the room its column leaves under it where the column beside is taller
+  // (Government's members beside a long side): growing there never makes the sheet taller.
+  const body = box.closest(".split-body");
+  const part = box.closest(".split-main, .split-side");
+  const slack =
+    body && part
+      ? (Math.min(
+          body.getBoundingClientRect().bottom,
+          $("sheet-body").getBoundingClientRect().bottom,
+        ) -
+          part.getBoundingClientRect().bottom) /
+        uiScale()
+      : 0;
+  const room =
+    Math.max(0, tallest - sheet.getBoundingClientRect().height / uiScale()) +
+    Math.max(0, slack);
+  if (hidden <= 1) return;
+  let next = box.clientHeight + Math.max(0, Math.min(hidden, Math.floor(room)));
+  // Rows are taken whole: the foot of the box never cuts one, and a box that scrolls ends on the
+  // last row it shows, so no blank sits under it, even when that gives a row back to the panel. A
+  // list the room holds entire is left whole. The panel is then as tall as those rows.
+  if (next < box.scrollHeight - 1) {
+    const whole = wholeRowsWithin(box, next);
+    if (whole.height > 0) next = whole.height;
+  }
+  box.style.maxHeight = `${Math.ceil(next)}px`;
 }
 function fitPagersNow(root, waits = 30) {
   window.requestAnimationFrame(() => {
@@ -5857,6 +5914,8 @@ function fitPagersNow(root, waits = 30) {
       if (waits > 0) fitPagersNow(root, waits - 1);
       return;
     }
+    // A fit starts from the sheet as its content leaves it; a list that still scrolls asks again below.
+    $("sheet").style.minHeight = "";
     const over = (node) => node && node.scrollHeight > node.clientHeight + 1;
     for (const box of root.querySelectorAll(".pager")) {
       if (!box.setRows) continue;
@@ -5930,6 +5989,7 @@ void controlsReady.then(() => {
 });
 function closeSheet() {
   openTab = undefined;
+  sheetBodyTab = undefined;
   newsShowing = null;
   show("tip", false);
   for (const b of document.querySelectorAll("[data-tab]"))
@@ -5938,6 +5998,10 @@ function closeSheet() {
   $("game").classList.remove("sheet-open");
 }
 $("sheet-close").addEventListener("click", closeSheet);
+// A roster screen's next page is fitted like a sheet just opened (its lists, the panel's height).
+$("sheet-body").addEventListener("roster-page", (event) =>
+  fitPagers(event.target),
+);
 document.addEventListener("fullscreenchange", () => {
   const checkbox = document.querySelector('[data-testid="options-fullscreen"]');
   if (checkbox) checkbox.checked = Boolean(document.fullscreenElement);
