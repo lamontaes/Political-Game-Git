@@ -94312,33 +94312,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-ask.is-lead-votes-enough-that-nobody-will-argue-with-it",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "Is {lead} votes enough that nobody will argue with it?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.state-ask.you-won-by-lead-votes-what-do-you-say-to-the-people-who-voted-the-other-way",
-          "requiresFacts": ["lead"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "ask",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
       "key": "scene-talk.reply-boast.lead-votes-tells-place-what-it-wants-i-ll-say-it-s-a-mandate",
       "move": "reply-boast",
       "kind": "spoken",
@@ -97014,33 +96987,6 @@
       "date": "2026-12-02",
       "tag": {
         "move": "answer",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.reply-disagree.no-i-want-the-room-to-hear-lead-votes-from-me-so-nobody-can-say-i-hid-it",
-      "move": "reply-disagree",
-      "kind": "spoken",
-      "text": "No. I want the room to hear {lead} votes from me, so nobody can say I hid it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.follow-answer.leave-lead-votes-to-the-count-people-read-the-number-themselves-and-saying-it-so",
-          "requiresFacts": ["lead"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story A (SA2)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "disagree",
         "key": "honor"
       },
       "elements": ["victory-night-situation"]
