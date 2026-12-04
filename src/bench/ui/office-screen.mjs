@@ -17,7 +17,8 @@ import { line, labeled } from "./text.mjs";
 /**
  * A department-head meeting's row: the hours the engine kept as a number, said
  * by count to the nearest half hour, and the head's name from the record
- * (`withName`, empty when the record holds none).
+ * (`withName`, empty when the record holds none). The controls file keeps
+ * the duration as a lowercase phrase; the row's first letter is capitalized here.
  */
 export function meetRowWords(meet, act) {
   const m = meet ?? {};
@@ -28,9 +29,11 @@ export function meetRowWords(meet, act) {
       : hours === 1
         ? m.one
         : (m.many ?? "").replace("{hours}", String(hours));
-  return (act.withName ? m.withName : m.withoutName)
+  const said = (act.withName ? m.withName : m.withoutName)
     .replace("{duration}", duration)
     .replace("{name}", act.withName ?? "");
+  // The lines are phrases ("an hour"); the row starts with a capital.
+  return said.charAt(0).toUpperCase() + said.slice(1);
 }
 
 export async function officeParts(ctx) {

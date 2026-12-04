@@ -587,8 +587,8 @@
     "ownChoice": "Decided for me",
     "adjourned": "Cast when you adjourned",
     "meet": {
-      "half": "Half an hour",
-      "one": "An hour",
+      "half": "half an hour",
+      "one": "an hour",
       "many": "{hours} hours",
       "withName": "{duration} with {name}",
       "withoutName": "{duration} with a department head"
