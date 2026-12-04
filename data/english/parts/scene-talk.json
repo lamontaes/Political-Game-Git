@@ -107443,10 +107443,10 @@
       "elements": ["introduce-the-official-who-administers-the-oath"]
     },
     {
-      "key": "scene-talk.state-request.put-your-right-hand-up-and-we-ll-go-through-the-oath-for-office-together-it-s-sh",
+      "key": "scene-talk.state-request.put-your-right-hand-up-and-we-ll-go-through-the-oath-you-take-as-office-it-s-sho",
       "move": "state-request",
       "kind": "spoken",
-      "text": "Put your right hand up, and we'll go through the oath for {office} together. It's short, and I'll go slowly.",
+      "text": "Put your right hand up, and we'll go through the oath you take as {office}. It's short, and I'll go slowly.",
       "uses": [
         {
           "subject": "scene",
@@ -109753,7 +109753,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "requiresFacts": ["office", "family-here", "place"],
-          "after": "scene-talk.state-request.put-your-right-hand-up-and-we-ll-go-through-the-oath-for-office-together-it-s-sh"
+          "after": "scene-talk.state-request.put-your-right-hand-up-and-we-ll-go-through-the-oath-you-take-as-office-it-s-sho"
         },
         {
           "subject": "scene",
@@ -109803,7 +109803,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "requiresFacts": ["office", "family-here", "place"],
-          "after": "scene-talk.state-request.right-hand-up-please-and-repeat-each-line-after-me-the-oath-for-office-won-t-tak"
+          "after": "scene-talk.state-request.right-hand-up-please-and-repeat-each-line-after-me-the-oath-you-take-as-office-w"
         }
       ],
       "bearing": "warm",
@@ -109906,10 +109906,10 @@
       "elements": ["introduce-the-official-who-administers-the-oath"]
     },
     {
-      "key": "scene-talk.state-request.right-hand-up-please-and-repeat-each-line-after-me-the-oath-for-office-won-t-tak",
+      "key": "scene-talk.state-request.right-hand-up-please-and-repeat-each-line-after-me-the-oath-you-take-as-office-w",
       "move": "state-request",
       "kind": "written",
-      "text": "Right hand up, please, and repeat each line after me. The oath for {office} won't take long.",
+      "text": "Right hand up, please, and repeat each line after me. The oath you take as {office} won't take long.",
       "uses": [
         {
           "subject": "scene",
@@ -109985,10 +109985,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.reply-agree.i-m-ready-i-swear-to-support-the-constitution-and-to-carry-out-the-duties-of-off",
+      "key": "scene-talk.reply-agree.i-m-ready-i-swear-to-support-the-constitution-and-to-carry-out-my-duties-as-offi",
       "move": "reply-agree",
       "kind": "written",
-      "text": "I'm ready. I swear to support the Constitution and to carry out the duties of {office} honestly.",
+      "text": "I'm ready. I swear to support the Constitution and to carry out my duties as {office} honestly.",
       "uses": [
         {
           "subject": "scene",
@@ -110023,7 +110023,7 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.reply-agree.i-m-ready-i-swear-to-support-the-constitution-and-to-carry-out-the-duties-of-off",
+          "after": "scene-talk.reply-agree.i-m-ready-i-swear-to-support-the-constitution-and-to-carry-out-my-duties-as-offi",
           "requiresFacts": ["place"]
         }
       ],
