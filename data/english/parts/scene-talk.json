@@ -107041,33 +107041,6 @@
       },
       "bearing": "firm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
-    },
-    {
-      "key": "scene-talk.follow-accept.volunteers-first-and-then-everyone-else-that-s-the-order-people-want-to-hear-for",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Volunteers first, and then everyone else. That's the order people want to hear for {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-answer.my-volunteers-by-name-first-then-everyone-in-place-who-gave-me-a-hearing",
-          "requiresFacts": ["place", "office"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
     }
   ]
 }
