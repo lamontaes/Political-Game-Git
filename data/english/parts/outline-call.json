@@ -4852,27 +4852,6 @@
       "elements": ["opens-on-the-occasion"]
     },
     {
-      "key": "outline-call.report.state-of-the-union-this-year-the-worst-disaster-to-hit-the-country-was-the",
-      "move": "report",
-      "kind": "spoken",
-      "text": "This year the worst disaster to hit the country was the {the-disaster}.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["the-disaster"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["greeting"],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["opens-on-the-occasion"]
-    },
-    {
       "key": "outline-call.report.state-of-the-union-families-across-the-country-are-still-recovering-from-the",
       "move": "report",
       "kind": "spoken",
@@ -6315,26 +6294,6 @@
       "date": "2026-11-24",
       "after": ["greeting"],
       "elements": ["opens-on-the-occasion"]
-    },
-    {
-      "key": "outline-call.report.sotu-nation-spent-the-year-answering-thedisaster-and-the-answer-isnt",
-      "move": "report",
-      "kind": "spoken",
-      "text": "{nation} spent the year answering {the-disaster}, and the answer isn't finished.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "report",
-          "tie": "record",
-          "requiresFacts": ["nation", "the-disaster"],
-          "excludesFacts": []
-        }
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "after": ["greeting"],
-      "elements": ["sotu-opens-on-a-shared-trouble"]
     },
     {
       "key": "outline-call.report.sotu-these-have-been-hard-years-for-a-lot-of-people",
