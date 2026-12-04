@@ -107443,10 +107443,10 @@
       "elements": ["introduce-the-official-who-administers-the-oath"]
     },
     {
-      "key": "scene-talk.state-request.put-your-right-hand-up-and-we-ll-go-through-the-oath-together-it-s-short-and-i-l",
+      "key": "scene-talk.state-request.put-your-right-hand-up-and-we-ll-go-through-the-oath-for-office-together-it-s-sh",
       "move": "state-request",
       "kind": "spoken",
-      "text": "Put your right hand up, and we'll go through the oath together. It's short, and I'll go slowly.",
+      "text": "Put your right hand up, and we'll go through the oath for {office} together. It's short, and I'll go slowly.",
       "uses": [
         {
           "subject": "scene",
@@ -107455,7 +107455,7 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "requiresFacts": []
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "warm",
@@ -109753,7 +109753,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "requiresFacts": ["office", "family-here", "place"],
-          "after": "scene-talk.state-request.put-your-right-hand-up-and-we-ll-go-through-the-oath-together-it-s-short-and-i-l"
+          "after": "scene-talk.state-request.put-your-right-hand-up-and-we-ll-go-through-the-oath-for-office-together-it-s-sh"
         },
         {
           "subject": "scene",
@@ -109803,7 +109803,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "requiresFacts": ["office", "family-here", "place"],
-          "after": "scene-talk.state-request.right-hand-up-please-and-repeat-each-line-after-me-it-won-t-take-long"
+          "after": "scene-talk.state-request.right-hand-up-please-and-repeat-each-line-after-me-the-oath-for-office-won-t-tak"
         }
       ],
       "bearing": "warm",
@@ -109854,10 +109854,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.open-greet.congratulations-step-up-here-and-we-ll-make-it-official",
+      "key": "scene-talk.open-greet.congratulations-step-up-here-and-we-ll-make-it-official-for-place",
       "move": "open-greet",
       "kind": "written",
-      "text": "Congratulations. Step up here, and we'll make it official.",
+      "text": "Congratulations. Step up here, and we'll make it official for {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -109866,7 +109866,7 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "requiresFacts": []
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
@@ -109880,10 +109880,10 @@
       "elements": ["introduce-the-official-who-administers-the-oath"]
     },
     {
-      "key": "scene-talk.open-greet.everyone-s-here-come-on-up-and-we-ll-get-you-sworn-in",
+      "key": "scene-talk.open-greet.everyone-s-here-come-on-up-and-we-ll-get-you-sworn-in-as-office",
       "move": "open-greet",
       "kind": "written",
-      "text": "Everyone's here. Come on up, and we'll get you sworn in.",
+      "text": "Everyone's here. Come on up, and we'll get you sworn in as {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -109892,7 +109892,7 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "requiresFacts": []
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "warm",
@@ -109906,10 +109906,10 @@
       "elements": ["introduce-the-official-who-administers-the-oath"]
     },
     {
-      "key": "scene-talk.state-request.right-hand-up-please-and-repeat-each-line-after-me-it-won-t-take-long",
+      "key": "scene-talk.state-request.right-hand-up-please-and-repeat-each-line-after-me-the-oath-for-office-won-t-tak",
       "move": "state-request",
       "kind": "written",
-      "text": "Right hand up, please, and repeat each line after me. It won't take long.",
+      "text": "Right hand up, please, and repeat each line after me. The oath for {office} won't take long.",
       "uses": [
         {
           "subject": "scene",
@@ -109918,7 +109918,7 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "requiresFacts": []
+          "requiresFacts": ["office"]
         }
       ],
       "bearing": "solemn",
@@ -110011,10 +110011,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.follow-congratulate.honestly-is-a-good-word-to-take-into-this-job-congratulations-and-welcome",
+      "key": "scene-talk.follow-congratulate.honestly-is-a-good-word-to-take-into-this-job-congratulations-and-welcome-to-pla",
       "move": "follow-congratulate",
       "kind": "written",
-      "text": "Honestly is a good word to take into this job. Congratulations, and welcome.",
+      "text": "Honestly is a good word to take into this job. Congratulations, and welcome to {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -110024,7 +110024,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-agree.i-m-ready-i-swear-to-support-the-constitution-and-to-carry-out-the-duties-of-off",
-          "requiresFacts": []
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "steady",
@@ -110064,10 +110064,10 @@
       "elements": ["pattern-b41-the-oath", "pattern-b50-the-promise-on-day-one"]
     },
     {
-      "key": "scene-talk.follow-congratulate.the-unglamorous-work-is-most-of-the-job-and-now-you-ve-said-you-ll-do-it-you-re",
+      "key": "scene-talk.follow-congratulate.the-unglamorous-work-is-most-of-the-job-in-place-and-now-you-ve-said-you-ll-do-i",
       "move": "follow-congratulate",
       "kind": "written",
-      "text": "The unglamorous work is most of the job, and now you've said you'll do it. You're sworn in.",
+      "text": "The unglamorous work is most of the job in {place}, and now you've said you'll do it. You're sworn in.",
       "uses": [
         {
           "subject": "scene",
@@ -110077,7 +110077,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-promise.i-swear-to-support-the-constitution-and-i-promise-place-i-ll-show-up-for-the-ung",
-          "requiresFacts": []
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "steady",
@@ -110144,10 +110144,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.reply-ask.do-i-swear-to-the-voters-as-well-or-only-to-the-constitution",
+      "key": "scene-talk.reply-ask.do-i-swear-to-the-voters-of-place-as-well-or-only-to-the-constitution",
       "move": "reply-ask",
       "kind": "written",
-      "text": "Do I swear to the voters as well, or only to the Constitution?",
+      "text": "Do I swear to the voters of {place} as well, or only to the Constitution?",
       "uses": [
         {
           "subject": "scene",
@@ -110156,7 +110156,7 @@
           "role": "asked",
           "purpose": "swearing-in",
           "key": "honor",
-          "requiresFacts": []
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "curious",
@@ -110170,10 +110170,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.follow-answer.only-to-the-constitution-and-the-duties-of-the-job-the-voters-hold-you-to-the-re",
+      "key": "scene-talk.follow-answer.only-to-the-constitution-and-the-duties-of-the-job-the-voters-of-place-hold-you",
       "move": "follow-answer",
       "kind": "written",
-      "text": "Only to the Constitution and the duties of the job. The voters hold you to the rest at the next election.",
+      "text": "Only to the Constitution and the duties of the job. The voters of {place} hold you to the rest at the next election.",
       "uses": [
         {
           "subject": "scene",
@@ -110182,8 +110182,8 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.reply-ask.do-i-swear-to-the-voters-as-well-or-only-to-the-constitution",
-          "requiresFacts": []
+          "after": "scene-talk.reply-ask.do-i-swear-to-the-voters-of-place-as-well-or-only-to-the-constitution",
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "steady",
@@ -110197,10 +110197,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.follow-answer.the-oath-is-to-the-constitution-and-to-doing-the-job-faithfully-you-answer-to-th",
+      "key": "scene-talk.follow-answer.the-oath-is-to-the-constitution-and-to-doing-the-job-faithfully-in-place-you-ans",
       "move": "follow-answer",
       "kind": "written",
-      "text": "The oath is to the Constitution and to doing the job faithfully. You answer to the voters through your votes and your record.",
+      "text": "The oath is to the Constitution and to doing the job faithfully. In {place}, you answer to the voters through your votes and your record.",
       "uses": [
         {
           "subject": "scene",
@@ -110209,8 +110209,8 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.reply-ask.do-i-swear-to-the-voters-as-well-or-only-to-the-constitution",
-          "requiresFacts": []
+          "after": "scene-talk.reply-ask.do-i-swear-to-the-voters-of-place-as-well-or-only-to-the-constitution",
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "steady",
@@ -110723,10 +110723,10 @@
       "elements": ["pattern-b50-the-promise-on-day-one"]
     },
     {
-      "key": "scene-talk.follow-thank.alright-you-can-say-it-from-right-where-you-re-standing",
+      "key": "scene-talk.follow-thank.alright-you-can-say-it-to-place-from-right-where-you-re-standing",
       "move": "follow-thank",
       "kind": "written",
-      "text": "Alright. You can say it from right where you're standing.",
+      "text": "Alright. You can say it to {place} from right where you're standing.",
       "uses": [
         {
           "subject": "scene",
@@ -110736,7 +110736,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-tell.yes-i-ll-say-that-i-took-this-job-to-be-held-to-account-and-that-place-should-do",
-          "requiresFacts": ["address"]
+          "requiresFacts": ["place", "address"]
         },
         {
           "subject": "scene",
@@ -110746,7 +110746,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-tell.yes-i-ll-say-i-ll-be-at-every-meeting-in-place-including-the-dull-ones-and-that",
-          "requiresFacts": ["address"]
+          "requiresFacts": ["place", "address"]
         },
         {
           "subject": "scene",
@@ -110756,7 +110756,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-tell.yes-i-ll-say-what-i-plan-to-do-first-and-that-i-ll-report-back-on-it-in-place-be",
-          "requiresFacts": ["address"]
+          "requiresFacts": ["place", "address"]
         },
         {
           "subject": "scene",
@@ -110766,7 +110766,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-tell.yes-i-ll-say-i-don-t-have-every-answer-yet-and-that-i-plan-to-ask-place-before-i",
-          "requiresFacts": ["address"]
+          "requiresFacts": ["place", "address"]
         }
       ],
       "bearing": "steady",
@@ -110780,10 +110780,10 @@
       "elements": ["pattern-b50-the-promise-on-day-one"]
     },
     {
-      "key": "scene-talk.follow-thank.they-ll-hear-that-as-a-start-go-ahead-whenever-you-re-ready",
+      "key": "scene-talk.follow-thank.place-will-hear-that-as-a-start-go-ahead-whenever-you-re-ready",
       "move": "follow-thank",
       "kind": "written",
-      "text": "They'll hear that as a start. Go ahead whenever you're ready.",
+      "text": "{place} will hear that as a start. Go ahead whenever you're ready.",
       "uses": [
         {
           "subject": "scene",
@@ -110793,7 +110793,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-comfort.yes-i-ll-say-place-has-plenty-worth-keeping-and-that-i-ll-protect-that-before-i",
-          "requiresFacts": ["address"]
+          "requiresFacts": ["place", "address"]
         },
         {
           "subject": "scene",
@@ -110803,7 +110803,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-comfort.yes-i-ll-say-i-know-place-is-watching-and-that-i-d-rather-earn-trust-slowly-than",
-          "requiresFacts": ["address"]
+          "requiresFacts": ["place", "address"]
         },
         {
           "subject": "scene",
@@ -110813,7 +110813,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-comfort.yes-i-ll-say-i-know-the-people-of-place-have-heard-promises-before-and-that-i-ll",
-          "requiresFacts": ["address"]
+          "requiresFacts": ["place", "address"]
         },
         {
           "subject": "scene",
@@ -110823,7 +110823,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-comfort.yes-i-ll-say-nobody-here-has-to-agree-with-me-to-be-heard-and-that-i-ll-start-by",
-          "requiresFacts": ["address"]
+          "requiresFacts": ["place", "address"]
         }
       ],
       "bearing": "steady",
@@ -110894,10 +110894,10 @@
       "elements": ["pattern-b50-the-promise-on-day-one"]
     },
     {
-      "key": "scene-talk.follow-accept.people-will-hold-you-to-that-go-ahead-and-say-it",
+      "key": "scene-talk.follow-accept.people-in-place-will-hold-you-to-that-go-ahead-and-say-it",
       "move": "follow-accept",
       "kind": "written",
-      "text": "People will hold you to that. Go ahead and say it.",
+      "text": "People in {place} will hold you to that. Go ahead and say it.",
       "uses": [
         {
           "subject": "scene",
@@ -110907,7 +110907,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-offer.i-ll-offer-to-meet-with-anyone-here-before-my-first-decision-as-office-whatever",
-          "requiresFacts": ["address"]
+          "requiresFacts": ["place", "address"]
         },
         {
           "subject": "scene",
@@ -110917,7 +110917,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-offer.i-ll-offer-to-hold-open-hours-for-anyone-in-place-who-wants-to-bring-me-a-proble",
-          "requiresFacts": ["address"]
+          "requiresFacts": ["place", "address"]
         },
         {
           "subject": "scene",
@@ -110927,7 +110927,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-offer.i-ll-offer-my-number-to-anyone-in-place-who-wants-to-talk-before-a-vote-starting",
-          "requiresFacts": ["address"]
+          "requiresFacts": ["place", "address"]
         },
         {
           "subject": "scene",
@@ -110937,7 +110937,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-offer.i-ll-offer-to-read-whatever-people-in-place-send-me-about-a-vote-and-to-answer-t",
-          "requiresFacts": ["address"]
+          "requiresFacts": ["place", "address"]
         }
       ],
       "bearing": "steady",
@@ -110951,10 +110951,10 @@
       "elements": ["pattern-b50-the-promise-on-day-one"]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-something-they-can-use-say-it-to-the-room",
+      "key": "scene-talk.follow-accept.that-s-something-place-can-use-say-it-to-the-room",
       "move": "follow-accept",
       "kind": "written",
-      "text": "That's something they can use. Say it to the room.",
+      "text": "That's something {place} can use. Say it to the room.",
       "uses": [
         {
           "subject": "scene",
@@ -110964,7 +110964,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-offer.i-ll-offer-to-meet-with-anyone-here-before-my-first-decision-as-office-whatever",
-          "requiresFacts": ["address"]
+          "requiresFacts": ["place", "address"]
         },
         {
           "subject": "scene",
@@ -110974,7 +110974,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-offer.i-ll-offer-to-hold-open-hours-for-anyone-in-place-who-wants-to-bring-me-a-proble",
-          "requiresFacts": ["address"]
+          "requiresFacts": ["place", "address"]
         },
         {
           "subject": "scene",
@@ -110984,7 +110984,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-offer.i-ll-offer-my-number-to-anyone-in-place-who-wants-to-talk-before-a-vote-starting",
-          "requiresFacts": ["address"]
+          "requiresFacts": ["place", "address"]
         },
         {
           "subject": "scene",
@@ -110994,7 +110994,7 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-offer.i-ll-offer-to-read-whatever-people-in-place-send-me-about-a-vote-and-to-answer-t",
-          "requiresFacts": ["address"]
+          "requiresFacts": ["place", "address"]
         }
       ],
       "bearing": "steady",
@@ -111034,10 +111034,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.close-thank.i-ll-be-around-if-you-have-questions-about-how-any-of-this-works-good-luck",
+      "key": "scene-talk.close-thank.i-ll-be-around-if-you-have-questions-about-how-anything-works-in-place-good-luck",
       "move": "close-thank",
       "kind": "written",
-      "text": "I'll be around if you have questions about how any of this works. Good luck.",
+      "text": "I'll be around if you have questions about how anything works in {place}. Good luck.",
       "uses": [
         {
           "subject": "scene",
@@ -111046,7 +111046,7 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "requiresFacts": []
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
