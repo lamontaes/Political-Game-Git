@@ -1,4 +1,4 @@
-/* global document, fetch, getComputedStyle, requestAnimationFrame, URLSearchParams, setTimeout, setInterval, clearInterval, window, localStorage, ResizeObserver, MutationObserver, Image */
+/* global document, fetch, getComputedStyle, requestAnimationFrame, NodeFilter, URLSearchParams, setTimeout, setInterval, clearInterval, window, localStorage, ResizeObserver, MutationObserver, Image */
 // The game screen on the new core: one scene, the player card, the menus.
 // Words on screen are record data, engine text and control names only.
 import { makeButton, buttonRow } from "./ui/button.mjs";
@@ -2634,22 +2634,45 @@ function fitLifeStory(facts) {
   if (target) target.append(life);
 }
 /**
- * A story that scrolls in its section ends on its last whole row, the way every list does (the
- * CTO's Dec 2 ruling, and the same `wholeRowsWithin` the lists use): each sentence of the story is a
- * row, and the box is cut back to the foot of the last one it shows whole, so no line is half under
- * the box's edge. The box is measured from its own rows, so a late face or a resize asks again.
+ * A story that scrolls in its section ends on its last whole line, the way a list ends on its last
+ * whole row (the CTO's Dec 2 ruling): the box is cut back to the foot of the last line it shows
+ * whole, so no line is half under the box's edge. The lists' `wholeRowsWithin` is not used here: a
+ * story's rows are its sentences, which wrap over several lines, and cutting back to a whole one
+ * shrank the card by up to 150 pixels where a line is 21. The box is measured from its own lines,
+ * so a late face or a resize asks again.
  */
-function endStoryOnWholeRow(facts) {
+function endStoryOnWholeLine(facts) {
   const body = facts.querySelector('[data-life="1"] .secbody');
   if (!body) return;
   body.style.maxHeight = "";
   body.scrollTop = 0;
-  if (body.scrollHeight <= body.clientHeight + 1) return;
-  // Rows are measured on screen, the box is sized in its own pixels: the ratio is the page's scale.
-  const scale = body.getBoundingClientRect().height / body.offsetHeight || 1;
-  const whole = wholeRowsWithin(body, body.clientHeight * scale);
-  if (whole.height > 0)
-    body.style.maxHeight = `${Math.ceil(whole.height / scale)}px`;
+  const room = body.clientHeight;
+  if (body.scrollHeight <= room + 1) return;
+  const top = body.getBoundingClientRect().top + body.clientTop;
+  const lines = [];
+  const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+    if (!t.nodeValue.trim()) continue;
+    const range = document.createRange();
+    range.selectNodeContents(t);
+    for (const line of range.getClientRects())
+      if (line.height > 4) lines.push([line.top - top, line.bottom - top]);
+  }
+  // The foot moves up to the top of any line it would cut; a line shares its row with taller
+  // ones (a bold word, a larger face), so the cut is checked again until no line straddles it.
+  let foot = room;
+  for (let moved = true; moved;) {
+    moved = false;
+    for (const [from, to] of lines)
+      if (from < foot - 0.5 && to > foot + 2.5) {
+        foot = from;
+        moved = true;
+      }
+  }
+  // Nothing whole fits (a very short box): leave the box as the card made it.
+  if (foot < 40 || foot >= room) return;
+  const height = parseFloat(getComputedStyle(body).height);
+  body.style.maxHeight = `${height - (room - Math.floor(foot))}px`;
 }
 async function showPerson(person) {
   const request = ++personRequest;
@@ -2668,7 +2691,7 @@ async function showPerson(person) {
   document.fonts?.ready.then(() =>
     requestAnimationFrame(() => {
       fitLifeStory($("person-facts"));
-      endStoryOnWholeRow($("person-facts"));
+      endStoryOnWholeLine($("person-facts"));
     }),
   );
   $("person-close").focus();
@@ -6044,7 +6067,7 @@ document.addEventListener("fullscreenchange", () => {
 fitUiScale();
 window.addEventListener("resize", fitUiScale);
 window.addEventListener("resize", () => {
-  if (!$("person").hidden) endStoryOnWholeRow($("person-facts"));
+  if (!$("person").hidden) endStoryOnWholeLine($("person-facts"));
 });
 
 // A dock that comes into view under a resting pointer (the click that began the
