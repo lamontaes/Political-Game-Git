@@ -111884,10 +111884,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-tell-them-we-re-taking-a-few-weeks-to-settle-back-into-place-and-i-ll-back-you-up",
+      "key": "scene-talk.reply-agree.homecoming-tell-them-we-re-taking-a-few-weeks-to-settle-in-with-child-and-i-ll-back-you-up",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Tell them we're taking a few weeks to settle back into {place}, and I'll back you up.",
+      "text": "Tell them we're taking a few weeks to settle in with {child}, and I'll back you up.",
       "uses": [
         {
           "subject": "scene",
