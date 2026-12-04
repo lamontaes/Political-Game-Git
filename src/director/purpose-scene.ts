@@ -265,6 +265,7 @@ import {
   outgoingHolder,
   swornOffice,
   titleInSentence,
+  type SwornOffice,
 } from "./swearing-in";
 
 /** How a rival's message reached the one who passed word of it on, by the message record's kind: the word each opener is placed by (`how-canvass`, `how-message`); a world candidate's campaign sends only these (the player's own bought ads and mail are never a rival's word). */
@@ -641,6 +642,28 @@ export function lawFactsOfCause(
       );
   }
   return facts;
+}
+
+/**
+ * Where an oath is taken, as the swearing-in's lines read it (owner, Dec 3,
+ * Story B's SB1: a real oath names the office's level and its state's
+ * constitution): `level-city`, `level-county`, `level-state` or
+ * `level-federal` for the level of government the office sits in, and `state`
+ * for the state's name as a sentence says it ("Ohio", "the District of
+ * Columbia"), absent for the presidency, which belongs to no one state.
+ */
+export function swornLevelFacts(
+  sworn: Pick<SwornOffice, "level" | "officeId" | "stateUsps">,
+  causeId: string,
+): Record<string, Fact> {
+  const ids = [causeId, sworn.officeId];
+  const state = sworn.stateUsps ? coreStateName(sworn.stateUsps) : null;
+  return {
+    [`level-${sworn.level}`]: { text: "yes", sourceRecordIds: ids },
+    ...(state
+      ? { state: { text: stateInSentence(state), sourceRecordIds: ids } }
+      : {}),
+  };
 }
 
 /** One purpose scene of a moment, worded from its records. */
@@ -2256,6 +2279,7 @@ function composeBinding(
   if (sworn) {
     const ids = [moment.causeId, sworn.officeId];
     facts.office = { text: titleInSentence(sworn.title), sourceRecordIds: ids };
+    Object.assign(facts, swornLevelFacts(sworn, moment.causeId));
     if (sworn.givesAddress) {
       facts.address = { text: "", sourceRecordIds: ids };
       const stand = inauguralStand(core, askedId);
