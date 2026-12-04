@@ -124721,6 +124721,74 @@
       "elements": [
         "filing-at-the-clerks-counter"
       ]
+    },
+    {
+      "key": "scene-talk.reply-confront.does-it-matter-if-i-ve-run-before-i-m-here-to-file-for-office",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "Does it matter if I've run before? I'm here to file for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": [
+            "first-filing",
+            "office"
+          ],
+          "onlyWhen": [
+            "experience-asked"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Elections (E8; Story to rewrite or replace)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "confront",
+        "key": "filed"
+      },
+      "bearing": "firm",
+      "elements": [
+        "filing-at-the-clerks-counter"
+      ]
+    },
+    {
+      "key": "scene-talk.reply-confront.is-that-your-business-i-m-here-to-file-for-office-not-to-be-quizzed",
+      "move": "reply-confront",
+      "kind": "spoken",
+      "text": "Is that your business? I'm here to file for {office}, not to be quizzed.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "confront",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "requiresFacts": [
+            "first-filing",
+            "office"
+          ],
+          "onlyWhen": [
+            "experience-asked"
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Elections (E8; Story to rewrite or replace)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "confront",
+        "key": "filed"
+      },
+      "bearing": "firm",
+      "elements": [
+        "filing-at-the-clerks-counter"
+      ]
     }
   ]
 }
