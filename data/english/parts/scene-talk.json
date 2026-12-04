@@ -85456,7 +85456,17 @@
           "step": "follow",
           "move": "accept",
           "role": "asker",
-          "after": "tell",
+          "after": "scene-talk.reply-tell.opponent-ran-a-hard-race-and-i-respect-that",
+          "requiresFacts": ["opponent"]
+        },
+        {
+          "subject": "scene",
+          "purpose": "victory-night",
+          "key": "honor",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "after": "scene-talk.reply-tell.then-i-ll-thank-opponent-first-and-the-volunteers-right-after",
           "requiresFacts": ["opponent"]
         }
       ],
