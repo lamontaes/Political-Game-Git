@@ -10140,10 +10140,10 @@
       ]
     },
     {
-      "key": "journal.office-line-meeting-passed.the-office-met-without-me",
+      "key": "journal.office-line-meeting-passed.the-office-met-with-nothing-to-take-up-and-i-wasn-t-there",
       "move": "office-line-meeting-passed",
       "kind": "spoken",
-      "text": "The {office} met without me.",
+      "text": "The {office} met with nothing to take up, and I wasn't there.",
       "uses": [
         {
           "move": "office-line-meeting-passed",
@@ -10167,10 +10167,10 @@
       "elements": ["a-requested-pair-goes-into-the-party-record"]
     },
     {
-      "key": "journal.office-line-meeting-passed.i-wasn-t-there-when-the-office-met",
+      "key": "journal.office-line-meeting-passed.there-was-nothing-to-take-up-when-the-office-met-and-i-wasn-t-in-the-room",
       "move": "office-line-meeting-passed",
       "kind": "spoken",
-      "text": "I wasn't there when the {office} met.",
+      "text": "There was nothing to take up when the {office} met, and I wasn't in the room.",
       "uses": [
         {
           "move": "office-line-meeting-passed",
@@ -10194,10 +10194,10 @@
       "elements": ["a-requested-pair-goes-into-the-party-record"]
     },
     {
-      "key": "journal.office-line-meeting-passed.the-office-sat-that-day-and-my-seat-stayed-empty",
+      "key": "journal.office-line-meeting-passed.with-nothing-to-take-up-the-office-sat-without-me",
       "move": "office-line-meeting-passed",
       "kind": "spoken",
-      "text": "The {office} sat that day, and my seat stayed empty.",
+      "text": "With nothing to take up, the {office} sat without me.",
       "uses": [
         {
           "move": "office-line-meeting-passed",

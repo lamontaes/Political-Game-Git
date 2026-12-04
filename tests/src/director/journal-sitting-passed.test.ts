@@ -22,7 +22,7 @@ import { composeJournal } from "../../../src/director/journal";
 // (a seated player passing sittings, drawn places and seeds) is in the pull
 // request body.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
-const MISSED = /\b(?:without me|wasn't there when|seat stayed empty)\b/;
+const MISSED = /\bnothing to take up\b/;
 
 it(`a sitting the player passed by is told, naming the body; one attended is not, seed ${seed}`, () => {
   setBookkeeping(false);
@@ -87,6 +87,25 @@ it(`a sitting the player passed by is told, naming the body; one attended is not
         line.sourceRecordIds.includes("meeting-held:test-attended"),
       ),
       `${where}: a sitting attended is not told`,
+    ).toEqual([]);
+    // Absent from a sitting that had business is not told by these lines:
+    // they say there was nothing to take up.
+    sitting("meeting-held:test-business", false, "3");
+    advanceCore(core, addDays(makeIsoDate(core.date), 1));
+    expect(
+      lines().filter((line) =>
+        line.sourceRecordIds.includes("meeting-held:test-business"),
+      ),
+      `${where}: a missed sitting with business is not told as empty`,
+    ).toEqual([]);
+    // Present at a sitting that had nothing to take up is not told either.
+    sitting("meeting-held:test-present-empty", true, "0");
+    advanceCore(core, addDays(makeIsoDate(core.date), 1));
+    expect(
+      lines().filter((line) =>
+        line.sourceRecordIds.includes("meeting-held:test-present-empty"),
+      ),
+      `${where}: a sitting attended with nothing to take up is not told`,
     ).toEqual([]);
     sitting("meeting-held:test-passed", false, "0");
     advanceCore(core, addDays(makeIsoDate(core.date), 1));

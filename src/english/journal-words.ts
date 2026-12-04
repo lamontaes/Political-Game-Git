@@ -45,8 +45,8 @@ interface JournalWordRow {
   >;
   /** An event fact that names the stage a line is worded in (a vote, "yes" or "no"). */
   stageFact?: string;
-  /** A fact that, where the moment holds it, marks the stage ("on-ballot:moved"). */
-  stageMark?: { fact: string; mark: string };
+  /** A fact that, where the moment holds it (and, with `equals`, holds exactly that text), marks the stage ("on-ballot:moved"). */
+  stageMark?: { fact: string; mark: string; equals?: string };
   /** An event fact that, where it names the person, marks the stage ("signed:desk"). */
   stageSelf?: { fact: string; mark: string };
   /**

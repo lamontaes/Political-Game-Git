@@ -453,11 +453,20 @@
         "office": {
           "fact": "officeId",
           "format": "officeName"
+        },
+        "items": {
+          "fact": "items",
+          "format": "count"
         }
       },
       "stageFact": "playerPresent",
+      "stageMark": {
+        "fact": "items",
+        "mark": "empty",
+        "equals": "0"
+      },
       "stageWords": {
-        "false": "\\b(?:without me|wasn't there when|seat stayed empty)\\b"
+        "false:empty": "\\bnothing to take up\\b"
       },
       "lookBack": "memorable"
     },

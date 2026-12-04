@@ -1689,7 +1689,13 @@ export function composeJournal(
     const stage = row.stageFact
       ? (logged?.[row.stageFact] ?? facts[row.stageFact]?.text)
       : undefined;
-    if (stage !== undefined && row.stageMark && facts[row.stageMark.fact])
+    if (
+      stage !== undefined &&
+      row.stageMark &&
+      facts[row.stageMark.fact] &&
+      (row.stageMark.equals === undefined ||
+        facts[row.stageMark.fact]!.text === row.stageMark.equals)
+    )
       return `${stage}:${row.stageMark.mark}`;
     // The one the record names in a fact (the executive who signed) tells
     // it in their own words, apart from the others it names (the sponsor).
