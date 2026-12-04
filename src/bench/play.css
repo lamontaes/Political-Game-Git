@@ -5925,6 +5925,10 @@ details.entry[open] {
 .ballot-know.strip-screen {
   display: block;
   width: auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brass-lo) transparent;
 }
 
 .roster-screen.guide .sec {

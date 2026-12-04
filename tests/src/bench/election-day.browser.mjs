@@ -1,4 +1,4 @@
-/* global process, URLSearchParams, console, document, fetch, innerHeight */
+/* global process, URLSearchParams, console, document, fetch, innerHeight, getComputedStyle */
 // Election day and night in the bench (npm run bench): a grown player in a
 // place drawn from all 56 files for the soonest race they may enter, jumps
 // the calendar to the week before, and plays Day by Day. Election morning
@@ -48,7 +48,13 @@ async function checkBallotFits() {
     const panel = box("#ballot");
     const know = box(".ballot-know .sechead");
     const leave = box("#ballot-leave");
+    const side = document.querySelector("#ballot .ballot-know");
     return {
+      // A "What I know" list longer than the panel scrolls; it is never cut off.
+      sideCut:
+        side !== null &&
+        side.scrollHeight > side.clientHeight + 1 &&
+        !["auto", "scroll"].includes(getComputedStyle(side).overflowY),
       bottom: Math.round(panel.bottom),
       leave: leave ? Math.round(leave.bottom) : null,
       height: innerHeight,
@@ -66,6 +72,7 @@ async function checkBallotFits() {
       fit.know >= 0 && fit.know < fit.height,
       "What I know about them is not on screen beside the ballot",
     );
+  assert.ok(!fit.sideCut, "What I know about them is cut off, not scrollable");
   assert.ok(
     fit.leave !== null && fit.leave <= fit.height,
     "Leave is not on screen under the ballot",
