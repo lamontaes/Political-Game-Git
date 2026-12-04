@@ -111620,6 +111620,360 @@
         "a-text-asking-if-you-want-to-talk",
         "a-sibling-calls-with-a-spare-hotel-night"
       ]
+    },
+    {
+      "key": "scene-talk.close-press.take-the-night-i-ll-be-here-in-place-tomorrow",
+      "move": "close-press",
+      "kind": "spoken",
+      "text": "Take the night. I'll be here in {place} tomorrow.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "press",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story A, for SA3's slots",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "press",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.close-press.think-about-it-and-say-when-i-ll-be-here-in-place",
+      "move": "close-press",
+      "kind": "spoken",
+      "text": "Think about it, and say when. I'll be here in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "press",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival"
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story A, for SA3's slots",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "press",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.close-press.say-no-if-you-have-to-i-d-rather-know-than-guess-about-child",
+      "move": "close-press",
+      "kind": "spoken",
+      "text": "Say no if you have to. I'd rather know than guess about {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "press",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story A, for SA3's slots",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "press",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.close-thank.that-was-hard-to-say-and-i-m-glad-it-s-said-we-can-start-from-here-in-place",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "That was hard to say, and I'm glad it's said. We can start from here in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival"
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story A, for SA3's slots",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "thank",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.close-thank.thank-you-for-staying-in-the-room-for-this-after-away",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "Thank you for staying in the room for this, after {away}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "requiresFacts": ["away"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story A, for SA3's slots",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "thank",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.close-thank.i-m-glad-we-said-it-out-loud-now-we-can-think-about-child",
+      "move": "close-thank",
+      "kind": "spoken",
+      "text": "I'm glad we said it out loud. Now we can think about {child}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "warm",
+      "origin": "authored",
+      "author": "Story A, for SA3's slots",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "thank",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.homecoming-that-may-be-so-it-doesn-t-change-that-i-was-gone",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "That may be so. It doesn't change that I was gone.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "disagree",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story A, for SA3's slots",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "confront",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-confront.homecoming-you-can-tell-me-i-m-wrong-just-don-t-tell-me-nothing-happened",
+      "move": "follow-confront",
+      "kind": "spoken",
+      "text": "You can tell me I'm wrong. Just don't tell me nothing happened.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "confront",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "disagree",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story A, for SA3's slots",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "confront",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.homecoming-and-when-it-gets-hard-for-child-that-s-when-i-ll-need-to-hear-it-again",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "And when it gets hard for {child}? That's when I'll need to hear it again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "promise",
+          "beat": "worry",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story A, for SA3's slots",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "press",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-press.homecoming-i-d-like-to-believe-that-we-ll-see-what-place-says-once-word-gets-around",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I'd like to believe that. We'll see what {place} says once word gets around.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "promise",
+          "beat": "worry"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story A, for SA3's slots",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "press",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.homecoming-we-ll-do-it-your-way-if-child-struggles-with-it-we-stop-and-rethink",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "We'll do it your way. If {child} struggles with it, we stop and rethink.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story A, for SA3's slots",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "accept",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
+    },
+    {
+      "key": "scene-talk.follow-accept.homecoming-then-we-ll-go-your-way-i-only-ask-that-we-check-in-about-child-after-a-week",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then we'll go your way. I only ask that we check in about {child} after a week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "homecoming",
+          "key": "arrival",
+          "after": "decline",
+          "beat": "suggest",
+          "requiresFacts": ["child"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story A, for SA3's slots",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "accept",
+        "key": "arrival"
+      },
+      "elements": [
+        "a-text-asking-if-you-want-to-talk",
+        "a-sibling-calls-with-a-spare-hotel-night"
+      ]
     }
   ]
 }
