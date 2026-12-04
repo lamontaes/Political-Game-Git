@@ -56,7 +56,7 @@ import {
   daysBetweenText,
   makeIsoDate,
 } from "../kernel/dates";
-import { townSeats } from "./offices";
+import { servingTermsOf, townSeats } from "./offices";
 import { BUDGETS_MODULE_ID, governments } from "./budgets";
 import { inCustody } from "./justice";
 import { isExplicitlyControlledPersonV1 } from "../player-control-state-v1";
@@ -417,6 +417,15 @@ export function staffCandidates(
     ),
   );
   const postHourly = postHourlyMinor(api);
+  // Only an office whose government has a budget line that can pay an aide
+  // offers candidates (same pay rule `staffReview` and `hireStaff` read).
+  const employer = employerOf(api, officialId);
+  if (api.state.modules.has(BUDGETS_MODULE_ID) && !employer) return [];
+  const capDaily = employer
+    ? postPayCapDaily(api, employer, `staff:${officialId}`, 1)
+    : undefined;
+  const postPay = lineHourlyMinor(api, postHourly, capDaily);
+  if (postPay <= 0) return [];
   const out: StaffCandidate[] = [];
   // Someone who runs an open business cannot take a post and keep it open:
   // taking it closes the firm (Dickens, Iowa: four owners hired as aides on
@@ -424,6 +433,8 @@ export function staffCandidates(
   const owners = ownersOfOpenBusinesses(api);
   for (const person of reachablePeople(state, official, town, review)) {
     if (person.id === officialId || hired.has(person.id)) continue;
+    // A sitting officeholder does not apply to be another official's aide.
+    if (servingTermsOf(api, person.id).length > 0) continue;
     // The person the player controls is never hired by the engine's choice
     // (owner, Oct 14: the engine offers, the player decides).
     if (
@@ -458,12 +469,17 @@ export function staffCandidates(
       continue;
     }
     if (person.placeId !== town) continue;
-    if (facts.pay < postHourly)
+    if (facts.pay < postPay)
       out.push(applicantRow(site, person, placed, review));
   }
   // The town's counted adults who earn less than the post pays apply too.
   for (const voter of countedPool(api, town, minimum)) {
-    if (hired.has(voter.id) || owners.has(voter.id) || inCustody(api, voter.id))
+    if (
+      hired.has(voter.id) ||
+      owners.has(voter.id) ||
+      inCustody(api, voter.id) ||
+      servingTermsOf(api, voter.id).length > 0
+    )
       continue;
     const known =
       official.knownIds.has(voter.id) || official.familyIds.has(voter.id);
