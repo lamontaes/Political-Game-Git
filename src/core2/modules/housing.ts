@@ -2054,6 +2054,7 @@ function reviewArrears(api: CoreAPI, grace: number): void {
     });
   // One ownerless landlord serves notice; its patience is its reasons, not an owner's yet (see the stopgap).
   stopgap("SG-WORLD-housing-landlord");
+  if (!late.length) return;
   for (const { id } of landlordPulls(api, late)) {
     const lease = c.finance.contracts.get(id);
     const late = counted.get(id);
