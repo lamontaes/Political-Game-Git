@@ -107922,7 +107922,7 @@
           "key": "arrival",
           "after": "agree",
           "beat": "worry",
-          "requiresFacts": ["child", "away"]
+          "requiresFacts": ["asker-back", "away", "child"]
         }
       ],
       "bearing": "nervous",
@@ -110383,7 +110383,7 @@
           "key": "arrival",
           "after": "agree",
           "beat": "worry",
-          "requiresFacts": ["left-worry", "child"]
+          "requiresFacts": ["asker-back", "child", "left-worry"]
         }
       ],
       "bearing": "nervous",
