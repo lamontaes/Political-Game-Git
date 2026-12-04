@@ -6419,6 +6419,55 @@
         "check": ["speaker-said-first"],
         "applies": ["scene"]
       }
+    },
+    {
+      "id": "no-announced-reason",
+      "says": "A speaker gives the view and the reason without announcing either: no \"I disagree, and here's why:\". The view is said, then the reason follows as plain speech.",
+      "judges": "line",
+      "from": [
+        {
+          "date": "2026-12-02",
+          "words": "Q9: \"I say no, and here's why. No, I hate that...\"",
+          "via": "data/english/grades/2026-12-02-owner-this-or-that.json, Q9 (index 10) (this-or-that cards, Scene Player)"
+        },
+        {
+          "date": "2026-12-02",
+          "words": "Q10: \"Saying, I disagree and here's why. I hate that. That keeps popping up...\"",
+          "via": "data/english/grades/2026-12-02-owner-this-or-that.json, Q10 (index 13) (this-or-that cards, Scene Player)"
+        },
+        {
+          "date": "2026-12-02",
+          "words": "P20: \"...I disagree, and here's why. ... Again, there's no transition between the two, like, ideas.\"",
+          "via": "docs/coordination/wave-dec1/notes/sitting-1.md, line 74 (the theme section, shape contrast-stand-reason)"
+        }
+      ],
+      "status": "enforced",
+      "test": {
+        "kind": "patterns",
+        "patterns": ["\\bhere(?:'|’)?s why\\b|\\bhere is why\\b"]
+      },
+      "applies": {
+        "banks": [
+          "outline-theme",
+          "outline-local",
+          "outline-call",
+          "outline",
+          "opening-speech",
+          "speech-stages"
+        ]
+      },
+      "catches": [
+        "You cannot talk about America this year without talking about the disaster first. Here's the question in front of us: do we raise the federal minimum wage? I say no, and here's why: the states can set a wage that fits what living there costs.",
+        "I disagree, and here's why: the states can set a wage that fits what living there costs.",
+        "I'm for it, and here's why: {belief}."
+      ],
+      "spares": [
+        "That's why I'm pushing to {to}.",
+        "Which is why I want to {to} before anything else.",
+        "Some of you will want to {other-side}, and I understand why."
+      ],
+      "note": "Dec 2 (Story lead SL8, #11335) deleted the two lines he failed; nothing stopped the turn from being written again (CTO, wave queue E5). The detector reads the announcement in his words (\"here's why\", \"here is why\"). A consequence (\"That's why I'm pushing to...\", \"Which is why...\") is plain speech and passes. Siblings that announce a reason in other words (\"Here's the reason:\", \"I'll tell you why\") are for Story to decide.",
+      "failsBuild": true
     }
   ]
 }
