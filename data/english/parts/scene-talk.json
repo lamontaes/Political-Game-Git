@@ -97451,10 +97451,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-answer.we-re-staying-we-want-to-be-in-the-crowd-when-you-speak-for-office",
+      "key": "scene-talk.follow-answer.we-re-staying-if-we-leave-you-ll-see-our-faces-in-the-crowd-and-lose-your-place",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "We're staying. We want to be in the crowd when you speak for {office}.",
+      "text": "We're staying. If we leave, you'll see our faces in the crowd and lose your place, and {office} is a lot to lose.",
       "uses": [
         {
           "subject": "scene",
@@ -97517,7 +97517,7 @@
           "role": "asked",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.follow-answer.we-re-staying-we-want-to-be-in-the-crowd-when-you-speak-for-office",
+          "after": "scene-talk.follow-answer.we-re-staying-if-we-leave-you-ll-see-our-faces-in-the-crowd-and-lose-your-place",
           "requiresFacts": ["place"]
         }
       ],
@@ -97532,10 +97532,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-tell.then-you-ll-hear-my-speech-first-and-i-ll-say-it-again-for-office",
+      "key": "scene-talk.reply-tell.then-you-ll-hear-it-first-and-i-ll-say-it-again-for-office",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Then you'll hear my speech first, and I'll say it again for {office}.",
+      "text": "Then you'll hear it first, and I'll say it again for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -97544,7 +97544,7 @@
           "role": "asked",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.follow-answer.we-re-staying-we-want-to-be-in-the-crowd-when-you-speak-for-office",
+          "after": "scene-talk.follow-answer.we-re-staying-if-we-leave-you-ll-see-our-faces-in-the-crowd-and-lose-your-place",
           "requiresFacts": ["place", "office"]
         }
       ],
@@ -108513,7 +108513,7 @@
           "role": "asked",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.follow-answer.we-re-staying-we-want-to-be-in-the-crowd-when-you-speak-for-office",
+          "after": "scene-talk.follow-answer.we-re-staying-if-we-leave-you-ll-see-our-faces-in-the-crowd-and-lose-your-place",
           "requiresFacts": ["place", "office"]
         }
       ],
@@ -108567,7 +108567,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-tell.then-you-ll-hear-my-speech-first-and-i-ll-say-it-again-for-office",
+          "after": "scene-talk.reply-tell.then-you-ll-hear-it-first-and-i-ll-say-it-again-for-office",
           "requiresFacts": ["office", "place"]
         }
       ],
