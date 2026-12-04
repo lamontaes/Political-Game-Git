@@ -4213,8 +4213,6 @@
         "government-news",
         "rent-due",
         "news-touch",
-        "work-done",
-        "work-day",
         "school-missed",
         "quiet"
       ],
@@ -4360,12 +4358,6 @@
         "holds": "refuse",
         "gives": "apologize"
       },
-      "work-day": {
-        "plan": "answer",
-        "wish": "answer",
-        "ask": "request",
-        "glad": "answer"
-      },
       "rent-due": {
         "ask": "request",
         "help": "answer"
@@ -4377,10 +4369,6 @@
         "good": "answer",
         "bad": "answer",
         "plain": "answer"
-      },
-      "work-done": {
-        "ask": "request",
-        "rest": "answer"
       },
       "school-missed": {
         "ask": "request",
