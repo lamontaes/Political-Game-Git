@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
@@ -16,6 +17,8 @@ import { meetRowWords } from "../../../src/bench/ui/office-screen.mjs";
 // now keeps the hours as a number, the view adds the head's name from the
 // record, and the screen words the row from controls.json.
 const meet = controls.officeStops.meet;
+// Places are drawn on a seed nobody chose; OFFICE_MEETING_SEED replays a run.
+const seed = process.env.OFFICE_MEETING_SEED ?? randomBytes(10).toString("hex");
 
 describe("a department-head meeting row's words", () => {
   const row = (detail: string, withName: string) =>
@@ -41,7 +44,7 @@ describe("a department-head meeting at a place drawn from all 56", () => {
     let tested = "";
     for (let draw = 0; draw < 6 && !tested; draw += 1) {
       const place = drawPlace(
-        `office-meeting-row:${draw}`,
+        draw === 0 ? seed : `${seed}:${draw}`,
         "office-meeting-row",
       );
       const w = buildBenchWorld(place.seed, gameStartDate(), {
@@ -103,8 +106,8 @@ describe("a department-head meeting at a place drawn from all 56", () => {
       tested,
       `no drawn place gave a meeting; passed over: ${passedOver.join("; ")}`,
     ).not.toBe("");
-    console.log(
-      `office meeting row: ${tested}; passed over: ${passedOver.join("; ") || "none"}`,
+    process.stdout.write(
+      `office meeting row: ${tested} (seed ${seed}); passed over: ${passedOver.join("; ") || "none"}\n`,
     );
   }, 600_000);
 });
