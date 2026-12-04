@@ -1498,10 +1498,10 @@
       "elements": ["election-night-lede-all-precincts-in"]
     },
     {
-      "key": "news.election-result.winners-won-the-seats-open-seats-on-the-body-and-name-lost-the-race",
+      "key": "news.election-result.the-seats-open-seats-on-the-body-went-to-winners-and-name-lost-the-race",
       "move": "election-result",
       "kind": "spoken",
-      "text": "{winners} won the {seats} open seats on the {body}, and {name} lost the race.",
+      "text": "The {seats} open seats on the {body} went to {winners}, and {name} lost the race.",
       "uses": [
         {
           "move": "election-result",
@@ -1521,10 +1521,10 @@
       "elements": ["election-night-lede-all-precincts-in"]
     },
     {
-      "key": "news.election-result.name-lost-the-race-for-the-seats-open-seats-on-the-body-winners-won-them",
+      "key": "news.election-result.name-lost-the-race-for-the-seats-open-seats-on-the-body-winners-took-them",
       "move": "election-result",
       "kind": "spoken",
-      "text": "{name} lost the race for the {seats} open seats on the {body}; {winners} won them.",
+      "text": "{name} lost the race for the {seats} open seats on the {body}; {winners} took them.",
       "uses": [
         {
           "move": "election-result",
