@@ -296,6 +296,7 @@
         "tests/src/core2/town-returns-retention.test.ts",
         "tests/src/core2/town-term-start.test.ts",
         "tests/src/core2/two-level-elections.test.ts",
+        "tests/src/core2/unseen-group-ask.test.ts",
         "tests/src/core2/vacancy-offered-to-player.test.ts",
         "tests/src/core2/views-lean.test.ts",
         "tests/src/core2/voter-groups.test.ts",
