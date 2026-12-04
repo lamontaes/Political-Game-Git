@@ -469,6 +469,7 @@ function kinOfOrigins(house: KinHousehold) {
     stayed,
     yearsBetween,
   } = house;
+  let householdAdultKinHome: Home | undefined;
   adults.forEach((adult, index) => {
     const r = rng.fork(`origin:${index}`);
     const birthYear = yearOfDate(adult.birthDate);
@@ -609,6 +610,8 @@ function kinOfOrigins(house: KinHousehold) {
       : parents[0]
         ? homeOf(parents[0])
         : undefined;
+    if (minorParentHome && !householdAdultKinHome)
+      householdAdultKinHome = minorParentHome;
     let adultSiblingHome: Home | undefined;
     const siblingNames = adult.givenName ? [adult.givenName] : [];
     for (let j = p("one"); j <= sibship; j += p("one")) {
@@ -630,19 +633,38 @@ function kinOfOrigins(house: KinHousehold) {
         )
       )
         continue;
-      // A minor sibling lives with a living parent (or an older adult sibling if
-      // neither parent survived), never in a household of their own; an adult
-      // stays near the parents unless they moved away.
+      // A minor sibling lives with a living parent, an older adult sibling, or
+      // another adult relative already made for this household. If neither
+      // parent nor an older adult sibling survived, they live with a living
+      // adult aunt or uncle rather than alone or being dropped.
       const siblingAge = ageAt(birthDate);
-      const minorHome = minorParentHome ?? adultSiblingHome;
-      if (siblingAge < adultAge && !minorHome) continue;
+      let minorHome =
+        minorParentHome ?? adultSiblingHome ?? householdAdultKinHome;
+      if (siblingAge < adultAge && !minorHome) {
+        const gr = r.fork("guardian");
+        const guardianGender = drawnGender(gr.fork("identity"));
+        const guardianBirth = parentBornBefore(
+          dateInYear(gr, birthYear - Math.round(motherAge)),
+          oldestBirth,
+        );
+        const guardian = makePerson(
+          `origin:${index}:guardian`,
+          guardianGender,
+          guardianBirth,
+          lineName,
+          parentsHome,
+        );
+        relate(guardian, adult, R.auntUncle, R.nieceNephew);
+        householdAdultKinHome = parentsHome;
+        minorHome = parentsHome;
+      }
       const sibling = makePerson(
         `origin:${index}:sibling:${j}`,
         gender,
         birthDate,
         lineName,
-        siblingAge < adultAge
-          ? minorHome!
+        siblingAge < adultAge && minorHome
+          ? minorHome
           : newHome(
               `origin:${index}:sibling:${j}`,
               stayed(`origin:${index}:sibling:${j}`, siblingAge)
@@ -651,8 +673,10 @@ function kinOfOrigins(house: KinHousehold) {
             ),
         siblingNames,
       );
-      if (siblingAge >= adultAge && !adultSiblingHome)
-        adultSiblingHome = homeOf(sibling);
+      if (siblingAge >= adultAge) {
+        if (!adultSiblingHome) adultSiblingHome = homeOf(sibling);
+        if (!householdAdultKinHome) householdAdultKinHome = homeOf(sibling);
+      }
       siblingNames.push(sibling.givenName);
       relate(sibling, adult, R.sibling, R.sibling);
       for (const child of children)
@@ -728,12 +752,6 @@ function kinElsewhere(house: KinHousehold) {
       );
       for (const child of unit.here)
         birthDate = parentBornBefore(birthDate, child.birthDate);
-      // An outside-town co-parent lives in a household of their own, so never under adult age.
-      if (ageAt(birthDate) < adultAge) {
-        birthDate = afterYears(startedAt, -adultAge);
-        while (ageAt(birthDate) < adultAge)
-          birthDate = addDays(birthDate, -p("one"));
-      }
       if (
         !survives(
           or,
@@ -744,16 +762,39 @@ function kinElsewhere(house: KinHousehold) {
         )
       )
         return undefined;
+      const home = newHome(
+        `${unit.key}:other-parent`,
+        stayed(`${unit.key}:other-parent`, ageAt(birthDate)),
+      );
       otherParent = makePerson(
         `${unit.key}:other-parent`,
         gender,
         birthDate,
         null,
-        newHome(
-          `${unit.key}:other-parent`,
-          stayed(`${unit.key}:other-parent`, ageAt(birthDate)),
-        ),
+        home,
       );
+      // A teen co-parent keeps their drawn age and lives with their own adult parent.
+      if (ageAt(birthDate) < adultAge) {
+        const otherYear = yearOfDate(birthDate);
+        const parentBirth = parentBornBefore(
+          dateInYear(
+            or.fork("parent"),
+            otherYear - Math.round(firstBirthAge(otherYear)),
+          ),
+          birthDate,
+        );
+        const guardian = makePerson(
+          `${unit.key}:other-parent:parent`,
+          FEMALE,
+          parentBirth,
+          otherParent.familyName,
+          home,
+        );
+        parentOf(guardian, otherParent, R.parent);
+        addParents(otherParent.id, [guardian]);
+        for (const child of unit.here)
+          relate(guardian, child, R.grandparent, R.grandchild);
+      }
       return otherParent;
     };
     for (const child of unit.here) {
