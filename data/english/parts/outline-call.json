@@ -7656,39 +7656,6 @@
       "elements": ["point-opens-calling-back"]
     },
     {
-      "key": "outline-call.bridge.what-worries-me-most-is-themeshort-and-ill-tell-you",
-      "move": "bridge",
-      "kind": "spoken",
-      "text": "What worries me most is {theme-short}, and I'll tell you why.",
-      "uses": [
-        {
-          "subject": "state-of-the-union",
-          "role": "bridge",
-          "tie": "record",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "bridge",
-          "tie": "record",
-          "requiresFacts": ["theme-short"],
-          "excludesFacts": []
-        }
-      ],
-      "after": [
-        "run",
-        "run-meaning",
-        "disaster",
-        "disaster-meaning",
-        "disaster-help"
-      ],
-      "origin": "authored",
-      "author": "the call-and-charge writer",
-      "date": "2026-11-24",
-      "elements": ["point-opens-calling-back"]
-    },
-    {
       "key": "outline-call.bridge.when-people-ask-what-comes-next-they-mean-themeshort",
       "move": "bridge",
       "kind": "spoken",
