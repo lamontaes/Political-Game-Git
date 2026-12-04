@@ -11,7 +11,6 @@
  * invented, so the lines that need it never play.
  */
 import { ageOnDate, daysBetweenText } from "../core2/kernel/dates";
-import { schoolsAttended } from "../core2/past";
 import { FAMILY_QUARREL } from "../core2/modules/people";
 import { unionStart } from "../core2/modules/partnerships";
 import { P } from "../core2/parameters";
@@ -144,19 +143,17 @@ function schoolFacts(core: Readonly<CoreState>, causeId: string): Facts {
   const result = schoolResult(core, causeId);
   if (!result) return {};
   const facts: Facts = {};
-  // The school the school engine has the senior at; after the year they have
-  // left it, the last high school the person's school records name.
-  const last = schoolsAttended(core, result.personId)
-    .filter((row) => row.stage === "high")
-    .at(-P.one);
-  const schoolId = result.schoolId ?? last?.schoolId;
-  const school = schoolId ? core.organizations.get(schoolId) : undefined;
+  // The school the senior was at (`schoolResult`: after the year, the last
+  // high school their records name).
+  const school = result.schoolId
+    ? core.organizations.get(result.schoolId)
+    : undefined;
   if (school)
     facts.school = {
       text: organizationName(school),
       sourceRecordIds: [
         causeId,
-        ...(!result.schoolId && last ? [last.recordId] : []),
+        ...(result.schoolRecordId ? [result.schoolRecordId] : []),
         school.id,
       ],
     };

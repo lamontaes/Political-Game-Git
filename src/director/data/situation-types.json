@@ -2074,6 +2074,10 @@
               {
                 "key": "winnerId",
                 "is": "other"
+              },
+              {
+                "key": "outIds",
+                "includes": "subject"
               }
             ]
           },
@@ -3897,6 +3901,10 @@
               {
                 "key": "winnerId",
                 "is": "other"
+              },
+              {
+                "key": "outIds",
+                "includes": "subject"
               }
             ]
           },
