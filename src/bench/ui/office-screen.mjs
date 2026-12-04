@@ -14,6 +14,34 @@ import { select } from "./fields.mjs";
 import { makeButton, buttonRow } from "./button.mjs";
 import { line, labeled } from "./text.mjs";
 
+/**
+ * The name of an act on "What you have done": the English bank's for the acts a mayor or a member
+ * keeps (`actions`, served from the choice bank), and for a state officeholder's day the controls
+ * file's phrase (`stateActs`, kept lowercase so the line register counts no sentence there), said
+ * with a capital. An act with neither reads no name.
+ */
+export function actHeading(kind, actions, stateActs) {
+  const named = actions?.[kind];
+  if (named) return named;
+  const phrase = stateActs?.[kind] ?? "";
+  return phrase.charAt(0).toUpperCase() + phrase.slice(1);
+}
+
+/**
+ * What an act's row says under its heading. A vote reads Yes, No or Abstained; a state officeholder's act
+ * keeps a short engine key (`attend:yes`, `office-hours:no`), said from the controls file's phrase with a
+ * capital, and reads nothing where no phrase is kept for a key, never the key (any other text it keeps);
+ * every other act keeps its own text.
+ */
+export function actValue(act, words) {
+  if (act.kind === "vote") return words.votes?.[act.detail] ?? act.detail;
+  if (!words.stateActs?.[act.kind]) return act.detail;
+  const phrase =
+    words.stateActDetail?.[act.detail] ??
+    (/^[a-z]+(:[a-z]+)?$/.test(act.detail) ? "" : act.detail);
+  return phrase.charAt(0).toUpperCase() + phrase.slice(1);
+}
+
 export async function officeParts(ctx) {
   const v = await ctx.api(`/api/office?id=${encodeURIComponent(ctx.me.id)}`);
   if (!v.jobs.length && !v.stops.length)
@@ -202,10 +230,10 @@ export async function officeParts(ctx) {
             paged(
               v.acts.map((a) =>
                 ctx.row(
-                  `${dateWords(a.date)} · ${ctx.controls.actions?.[a.kind] ?? ""}`,
+                  `${dateWords(a.date)} · ${actHeading(a.kind, ctx.controls.actions, words.stateActs)}`,
                   a.how === "absent"
                     ? (words.absent?.[a.detail] ?? "")
-                    : `${a.kind === "vote" ? (words.votes?.[a.detail] ?? a.detail) : a.detail}${a.how === "own-choice" ? ` · ${words.ownChoice ?? ""}` : a.how === "adjourned" ? ` · ${words.adjourned ?? ""}` : ""}`,
+                    : `${actValue(a, words)}${a.how === "own-choice" ? ` · ${words.ownChoice ?? ""}` : a.how === "adjourned" ? ` · ${words.adjourned ?? ""}` : ""}`,
                 ),
               ),
               {
