@@ -2,7 +2,7 @@
 id: speed-press-idle-issue
 impact: patch
 section: Improved
-title: A newspaper's issue with nothing left to print takes much less time.
+title: A newspaper's issue takes less time when a reporter has nothing left to file.
 ---
 
-A paper's issue that could print nothing, because its reporters had already filed the week's stories, still weighed every open story and sorted them. An issue now skips that work when nothing can print. Every issue prints exactly what it did before.
+A newspaper issue used to score and sort every open story for each reporter, even a reporter who had already filed the week's stories. It now skips that for a reporter whose count is spent. Every issue prints exactly what it did before.
