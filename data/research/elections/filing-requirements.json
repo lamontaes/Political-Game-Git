@@ -8,9 +8,7 @@
     "feeAndPetitionBothRequired": "true when the candidate must pay the fee and file the petition",
     "offeredIn2026": "false when the office is not on the regular 2026 ballot; the rules still describe its next regular filing",
     "deadline2026": "the 2026-cycle deadline from Ballotpedia's 2026 table (party side) or the FEC 2026 calendar via party-nomination-rules-2026.json (county rows)",
-    "minimumAgeByOffice": "an office of the family whose own law sets another age: the upper chamber's (kind legislature-upper) where it asks more than the lower chamber's minimumAge; read by filingRulesFor",
-    "minimumAgeByOfficeCitation": "the section that gives each chamber's age, beside the by-office age",
-    "minimumAgeCitation": "the section that gives the minimum age, where the row's source page does not"
+    "minimumAgeByOffice": "an office of the family whose own law sets another age: the upper chamber's (kind legislature-upper) where it asks more than the lower chamber's minimumAge; read by filingRulesFor"
   },
   "places": {
     "US-AK": {
@@ -93,7 +91,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "Alaska Const. Art. II, sec. 2 (Senate 25, House 21)",
         "residency": "state resident 3 years; district resident 1 year",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "June 1 of the election year",
@@ -101,11 +98,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Alaska",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Alaska Const. Art. II, sec. 2 (Senate 25, House 21)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -274,7 +271,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "Ala. Const. Art. IV, sec. 47 (Senate 25) and sec. 48 (House 21), numbering before the 2022 recompilation",
         "residency": "state resident 3 years; district resident 1 year; U.S. citizen 1 day",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "116 days before the primary (party); primary day (independent)",
@@ -282,11 +278,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Alabama",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Ala. Const. Art. IV, sec. 47 (Senate 25) and sec. 48 (House 21), numbering before the 2022 recompilation"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -492,7 +488,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "Ark. Const. Art. V, sec. 4 (Senate 25, House 21)",
         "residency": "state resident 2 years; district resident 1 year",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "End of the party filing period",
@@ -500,11 +495,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Arkansas",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Ark. Const. Art. V, sec. 4 (Senate 25, House 21)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -1366,7 +1361,7 @@
         ],
         "retrievedDate": "2026-10-12",
         "estimate": false,
-        "minimumAgeCitation": "Conn. Const. Art. III, secs. 3 and 4 (senator and representative: at least 18 and an elector of the district), as the Secretary of the State's candidate-qualifications page states them"
+        "citation": "Conn. Const. Art. III, secs. 3 and 4 (senator and representative: at least 18 and an elector of the district), as the Secretary of the State's candidate-qualifications page states them"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -1543,7 +1538,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 27
         },
-        "minimumAgeByOfficeCitation": "Del. Const. Art. II, sec. 3 (Senate 27, House 24)",
         "residency": "state resident 3 years; district resident 1 year",
         "registeredVoterRequired": "not specified",
         "filingDeadlineRule": "Noon on the second Tuesday in July",
@@ -1551,11 +1545,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Delaware",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Del. Const. Art. II, sec. 3 (Senate 27, House 24)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -1980,7 +1974,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "Ga. Const. Art. III, sec. II, para. III (Senate 25, House 21)",
         "residency": "state resident 2 years; district resident 1 year",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "Party qualifying ends noon Friday of the qualifying week in early March; independent petitions due the second Tuesday in July (same rule as statewide offices)",
@@ -1988,11 +1981,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Georgia",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Ga. Const. Art. III, sec. II, para. III (Senate 25, House 21)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -2389,7 +2382,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "Iowa Const. Art. III, secs. 4-5 (Senate 25, House 21)",
         "residency": "state resident 1 year; district resident 60 days",
         "registeredVoterRequired": "not specified",
         "filingDeadlineRule": "5 p.m. 81 days before the primary (party); 81 days before the general (petition) (same rule as statewide offices)",
@@ -2397,11 +2389,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Iowa",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Iowa Const. Art. III, secs. 4-5 (Senate 25, House 21)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -3049,7 +3041,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "Ind. Const. Art. 4, sec. 7 (Senate 25, House 21)",
         "residency": "state resident 2 years; district resident 1 year",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "Noon 88 days before the primary",
@@ -3057,11 +3048,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Indiana",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Ind. Const. Art. 4, sec. 7 (Senate 25, House 21)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -3500,7 +3491,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 30
         },
-        "minimumAgeByOfficeCitation": "Ky. Const. sec. 32 (Senate 30, House 24)",
         "residency": "state resident 2 years; district resident 1 year",
         "registeredVoterRequired": "not specified",
         "filingDeadlineRule": "4 p.m. on the first Friday after the first Monday in January (party); first Tuesday after the first Monday in June (petition) (same rule as statewide offices)",
@@ -3508,11 +3498,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Kentucky",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Ky. Const. sec. 32 (Senate 30, House 24)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -4145,7 +4135,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "Md. Const. Art. III, sec. 9 (Senate 25, House 21)",
         "residency": "state resident 1 year; district resident 6 months",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "9 p.m. last Tuesday in February (party); 5 p.m. first Monday in August (independent) (same rule as statewide offices)",
@@ -4153,11 +4142,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Maryland",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Md. Const. Art. III, sec. 9 (Senate 25, House 21)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -4363,7 +4352,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "Me. Const. Art. IV, Pt. 1 sec. 4 (House 21) and Pt. 2 sec. 6 (Senate 25)",
         "residency": "state resident 1 year; district resident 3 months; U.S. citizen 5 years",
         "registeredVoterRequired": "not specified",
         "filingDeadlineRule": "5 p.m. March 15 (party); 5 p.m. June 1 (independent; certification by May 25) (same rule as statewide offices)",
@@ -4371,11 +4359,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Maine",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Me. Const. Art. IV, Pt. 1 sec. 4 (House 21) and Pt. 2 sec. 6 (Senate 25)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -5001,7 +4989,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 30
         },
-        "minimumAgeByOfficeCitation": "Mo. Const. Art. III, secs. 4 and 6 (Senate 30, House 24)",
         "residency": "state resident 2 years; district resident 1 year",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "5 p.m. last Tuesday in March (party); 5 p.m. 15th Monday before the general (independent) (same rule as statewide offices)",
@@ -5009,11 +4996,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Missouri",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Mo. Const. Art. III, secs. 4 and 6 (Senate 30, House 24)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -5225,7 +5212,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "Miss. Const. Art. 4, secs. 41-42 (Senate 25, House 21)",
         "residency": "state resident 4 years; district resident 2 years",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "5 p.m. March 1 of the election year for state offices (Ballotpedia); in 2026 the congressional deadline was December 26, 2025, ahead of the March 10 primary (same rule as statewide offices)",
@@ -5233,11 +5219,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Mississippi",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Miss. Const. Art. 4, secs. 41-42 (Senate 25, House 21)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -5670,7 +5656,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "N.C. Const. Art. II, secs. 6-7 and Art. VI, sec. 6 (Senate 25, House 21)",
         "residency": "state resident 1 year; district resident 1 year",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "Noon on the third Friday in December of the year before the March primary (party) (same rule as statewide offices)",
@@ -5678,11 +5663,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_North_Carolina",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "N.C. Const. Art. II, secs. 6-7 and Art. VI, sec. 6 (Senate 25, House 21)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -6323,7 +6308,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 30
         },
-        "minimumAgeByOfficeCitation": "N.H. Const. Pt. 2, Art. 29 (Senate 30); RSA 655:7-8 (House 18)",
         "residency": "state resident 2 years; district resident",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "Friday of the filing period (party); Wednesday before the primary (non-party nomination papers) (same rule as statewide offices)",
@@ -6331,11 +6315,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_New_Hampshire",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "N.H. Const. Pt. 2, Art. 29 (Senate 30); RSA 655:7-8 (House 18)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -6540,7 +6524,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 30
         },
-        "minimumAgeByOfficeCitation": "N.J. Const. Art. IV, sec. I, para. 2 (Senate 30, General Assembly 21), read at njleg.gov/constitution",
         "residency": "state resident 2 years; district resident 1 year",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "4 p.m. 64th day before the primary (party); 4 p.m. primary day (independent) (same rule as statewide offices)",
@@ -6548,11 +6531,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_New_Jersey",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "N.J. Const. Art. IV, sec. I, para. 2 (Senate 30, General Assembly 21), read at njleg.gov/constitution"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -6774,7 +6757,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "N.M. Const. Art. IV, sec. 3 (Senate 25, House 21)",
         "residency": "state resident; district resident",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "Filing day in February/March set by statute; independents the 23rd day after the primary (same rule as statewide offices)",
@@ -6782,11 +6764,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_New_Mexico",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "N.M. Const. Art. IV, sec. 3 (Senate 25, House 21)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -7665,7 +7647,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "Okla. Const. Art. V, sec. 17 (Senate 25, House 21)",
         "residency": "state resident; district resident",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "5 p.m. Friday of the filing week (first Wednesday-Friday in April) (same rule as statewide offices)",
@@ -7673,11 +7654,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Oklahoma",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Okla. Const. Art. V, sec. 17 (Senate 25, House 21)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -8088,7 +8069,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "Pa. Const. Art. II, sec. 5 (Senate 25, House 21)",
         "residency": "state resident 4 years; district resident 1 year",
         "registeredVoterRequired": "not specified",
         "filingDeadlineRule": "10th Tuesday before the primary (party); August 1 (nomination papers) (same rule as statewide offices)",
@@ -8096,11 +8076,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Pennsylvania",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Pa. Const. Art. II, sec. 5 (Senate 25, House 21)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -8501,7 +8481,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "S.C. Const. Art. III, sec. 7 (Senate 25, House 21)",
         "residency": "state resident; district resident",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "Noon March 30 (party); noon July 15 (petition) (same rule as statewide offices)",
@@ -8509,11 +8488,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_South_Carolina",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "S.C. Const. Art. III, sec. 7 (Senate 25, House 21)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -8939,7 +8918,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 30
         },
-        "minimumAgeByOfficeCitation": "Tenn. Const. Art. II, secs. 9-10 (Senate 30, House 21)",
         "residency": "state resident 3 years; district resident 1 year",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "Noon on the first Thursday in April (2026 cycle moved earlier by statute: March 10) (same rule as statewide offices)",
@@ -8947,11 +8925,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Tennessee",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Tenn. Const. Art. II, secs. 9-10 (Senate 30, House 21)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -9163,7 +9141,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 26
         },
-        "minimumAgeByOfficeCitation": "Tex. Const. Art. III, secs. 6-7 (Senate 26, House 21)",
         "residency": "state resident 2 years; district resident 1 year",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "6 p.m. second Monday in December of the odd-numbered year (same rule as statewide offices)",
@@ -9171,11 +9148,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Texas",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Tex. Const. Art. III, secs. 6-7 (Senate 26, House 21)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -10440,7 +10417,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "W. Va. Const. Art. IV, sec. 4 (senators 25); delegates, the Secretary of State's 18",
         "residency": "state resident 1 year; district resident 1 year",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "Last Saturday in January (party); August 1 (independent) (same rule as statewide offices)",
@@ -10448,11 +10424,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_West_Virginia",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "W. Va. Const. Art. IV, sec. 4 (senators 25); delegates, the Secretary of State's 18"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -10658,7 +10634,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "Wyo. Const. Art. 3, sec. 2 (Senate 25, House 21)",
         "residency": "state resident 1 year; district resident 1 year",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "81 days before the primary (party); 70 days before the general (independent) (same rule as statewide offices)",
@@ -10666,11 +10641,11 @@
         "source": "https://ballotpedia.org/Ballot_access_requirements_for_political_candidates_in_Wyoming",
         "secondarySources": [
           "https://ballotpedia.org/State_legislature_candidate_requirements_by_state",
-          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf",
-          "https://en.wikipedia.org/wiki/Age_of_candidacy_laws_in_the_United_States"
+          "https://www.fec.gov/resources/cms-content/documents/2026pdates.pdf"
         ],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Wyo. Const. Art. 3, sec. 2 (Senate 25, House 21)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -11056,7 +11031,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 30
         },
-        "minimumAgeByOfficeCitation": "P.R. Const. Art. III, sec. 5 (Senate 30, House 25)",
         "residency": "U.S. and Puerto Rico citizen, resident of Puerto Rico 2 years; district resident (P.R. Const. art. III sec. 5)",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "As governor (estimate)",
@@ -11065,7 +11039,8 @@
         "secondarySources": [],
         "retrievedDate": "2026-10-12",
         "estimate": true,
-        "estimateNote": "Some figures (marked estimate or null) could not be read from an official source on 2026-10-12."
+        "estimateNote": "Some figures (marked estimate or null) could not be read from an official source on 2026-10-12.",
+        "citation": "P.R. Const. Art. III, sec. 5 (Senate 30, House 25)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -11560,7 +11535,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 30
         },
-        "minimumAgeByOfficeCitation": "Rev. Const. of American Samoa Art. II, sec. 3 (Senator 30 at election)",
         "residency": "U.S. citizen or national; 5 years in American Samoa; bona fide resident of the district 1 year",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "4:30 p.m. September 1",
@@ -11568,7 +11542,8 @@
         "source": "https://www.aselectionoffice.gov/candidates-information",
         "secondarySources": [],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "Rev. Const. of American Samoa Art. II, sec. 3 (Senator 30 at election)"
       },
       "countyOffice": {
         "office": "County commission / board member",
@@ -11704,7 +11679,6 @@
         "minimumAgeByOffice": {
           "legislature-upper": 25
         },
-        "minimumAgeByOfficeCitation": "N. Mar. I. Const. Art. II, sec. 2 (Senate 25) and sec. 3 (House 21)",
         "residency": "Qualified voter; resident and domiciliary 3 years; resident and registered voter of the election district",
         "registeredVoterRequired": true,
         "filingDeadlineRule": "4:30 p.m. 90 days before the election",
@@ -11712,7 +11686,8 @@
         "source": "https://www.votecnmi.gov.mp/downloads/2026/2026_GE_Candidates_Pamphlet-updated.pdf",
         "secondarySources": [],
         "retrievedDate": "2026-10-12",
-        "estimate": false
+        "estimate": false,
+        "citation": "N. Mar. I. Const. Art. II, sec. 2 (Senate 25) and sec. 3 (House 21)"
       },
       "countyOffice": {
         "office": "County commission / board member",
