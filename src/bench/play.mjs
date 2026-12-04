@@ -2646,9 +2646,12 @@ function endStoryOnWholeLine(facts) {
   if (!body) return;
   body.style.maxHeight = "";
   body.scrollTop = 0;
-  const room = body.clientHeight;
-  if (body.scrollHeight <= room + 1) return;
-  const top = body.getBoundingClientRect().top + body.clientTop;
+  const layoutRoom = body.clientHeight;
+  if (body.scrollHeight <= layoutRoom + 1) return;
+  // Lines are measured on screen and the box is sized in its own pixels: the ratio is the page's
+  // scale above 1440 by 900.
+  const scale = body.getBoundingClientRect().height / body.offsetHeight || 1;
+  const top = body.getBoundingClientRect().top + body.clientTop * scale;
   const lines = [];
   const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
   for (let t = walker.nextNode(); t; t = walker.nextNode()) {
@@ -2656,11 +2659,12 @@ function endStoryOnWholeLine(facts) {
     const range = document.createRange();
     range.selectNodeContents(t);
     for (const line of range.getClientRects())
-      if (line.height > 4) lines.push([line.top - top, line.bottom - top]);
+      if (line.height > 4 * scale)
+        lines.push([(line.top - top) / scale, (line.bottom - top) / scale]);
   }
   // The foot moves up to the top of any line it would cut; a line shares its row with taller
   // ones (a bold word, a larger face), so the cut is checked again until no line straddles it.
-  let foot = room;
+  let foot = layoutRoom;
   for (let moved = true; moved;) {
     moved = false;
     for (const [from, to] of lines)
@@ -2670,9 +2674,9 @@ function endStoryOnWholeLine(facts) {
       }
   }
   // Nothing whole fits (a very short box): leave the box as the card made it.
-  if (foot < 40 || foot >= room) return;
+  if (foot < 40 || foot >= layoutRoom) return;
   const height = parseFloat(getComputedStyle(body).height);
-  body.style.maxHeight = `${height - (room - Math.floor(foot))}px`;
+  body.style.maxHeight = `${height - (layoutRoom - Math.floor(foot))}px`;
 }
 async function showPerson(person) {
   const request = ++personRequest;

@@ -1,4 +1,4 @@
-/* global process, URL, console, document, getComputedStyle */
+/* global process, URL, console, document, getComputedStyle, requestAnimationFrame */
 // The person card opened from Politics stands as the People card does: the bust in its own column
 // and the name beside it, not under it (S8, Dec 3; Yigo, Guam, seed fee68eee: the card's column was
 // 320 px for a 440 px bust, so the bust slid under the name and its column scrolled sideways).
@@ -69,6 +69,15 @@ try {
       await names.nth(at).click();
       await page.locator("#person").waitFor({ state: "visible" });
       await page.waitForTimeout(900);
+      // The card fits its story again once the faces are in: wait for them, then two frames.
+      await page.evaluate(() =>
+        document.fonts.ready.then(
+          () =>
+            new Promise((done) =>
+              requestAnimationFrame(() => requestAnimationFrame(done)),
+            ),
+        ),
+      );
       if (!(await page.locator("#person .mxbust").count())) continue;
       opened += 1;
       const geometry = await page.evaluate(() => {
@@ -89,6 +98,11 @@ try {
               ),
             ].map((n) => n.getBoundingClientRect().bottom - panel.bottom),
           ),
+          // Whether the story is longer than its section (printed, so a run says if one scrolled).
+          scrolls: (() => {
+            const body = document.querySelector("#person [data-life] .secbody");
+            return Boolean(body && body.scrollHeight > body.clientHeight + 1);
+          })(),
           // A story longer than its section scrolls inside that section.
           storyCut: (() => {
             const body = document.querySelector("#person [data-life] .secbody");
@@ -101,7 +115,7 @@ try {
         };
       });
       console.log(
-        `Seed: ${life.seed} Place: ${life.placeName}; ${geometry.who}: bust right ${Math.round(geometry.bust.right)}, name left ${Math.round(geometry.name.left)}, past the panel ${Math.round(geometry.past)}`,
+        `Seed: ${life.seed} Place: ${life.placeName}; ${geometry.who}: bust right ${Math.round(geometry.bust.right)}, name left ${Math.round(geometry.name.left)}, past the panel ${Math.round(geometry.past)}, story scrolls: ${geometry.scrolls ? "yes" : "no"}`,
       );
       assert.ok(
         geometry.name.left >= geometry.bust.right - 1,
