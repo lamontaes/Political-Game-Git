@@ -18,7 +18,9 @@
  * The same race with nobody filing for the test fills its seats exactly, so
  * no winner is called.
  */
+import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
+import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { electionDayLine } from "../../../src/director/election-day";
 import { electionResults, ownRace } from "../../../src/bench/results";
@@ -308,23 +310,80 @@ it(`${NORTH_COURTLAND.name}: every candidate of an at-large race is named once, 
   );
 }, 600_000);
 
-// The same race with nobody filing for the test: the town's own five
-// candidates fill the five seats, nobody misses the cut, so every winner is
-// elected once and no concession call reaches any of them (the case the
-// replays on main showed wrong: every winner also "lost", another calling).
-it(`${NORTH_COURTLAND.name}: with nobody outside the cut, no winner is called`, () => {
+// A race whose field fills its seats exactly: nobody misses the cut, so every
+// winner is elected once and no concession call reaches any of them (the case
+// the replays on main showed wrong: every winner also "lost", another
+// calling). No test files anyone here: the world's own candidates are the
+// field. Whether a place's field fills its seats exactly is the world's to
+// decide (since #11260 residents' groups ask members to run, so a pinned town
+// that had exactly five candidates now has seven), so the test draws places
+// and keeps the at-large races whose field fills the seats, naming every race
+// it passed over (E13, Dec 4).
+const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+const NO_CUT_ATTEMPTS = 8;
+
+function fieldOf(core: CoreState, race: readonly ContestRow[]) {
+  return new Set(
+    race.flatMap((c) =>
+      filingsOf(core, c.id)
+        .filter((f) => f.status !== "withdrawn")
+        .map((f) => f.personId),
+    ),
+  );
+}
+
+function drawRaceWithNobodyOut() {
+  const passedOver: string[] = [];
+  for (let attempt = 0; attempt < NO_CUT_ATTEMPTS; attempt += 1) {
+    const place = drawPlace(seed, `at-large-result:no-cut:${attempt}`);
+    const where = `${place.name} (${place.key}), seed ${place.seed}`;
+    const { core } = buildBenchWorld(place.seed, gameStartDate(), {
+      twoLevel: true,
+      placeKey: place.key,
+    });
+    const api = coreAPI(core);
+    // Every at-large race of the place, the earliest election day first.
+    const groups = new Map<string, ContestRow[]>();
+    for (const c of contestsOf(core)) {
+      if (c.special || !c.filingOpens) continue;
+      const group = [...atLargeGroup(api, c)];
+      if (group.length > 1)
+        groups.set(
+          group
+            .map((row) => row.id)
+            .sort()
+            .join("|"),
+          group,
+        );
+    }
+    const ordered = [...groups.values()].sort((a, b) =>
+      a[0]!.electionDate.localeCompare(b[0]!.electionDate),
+    );
+    if (!ordered.length) {
+      passedOver.push(`${where} (no race that fills several seats)`);
+      continue;
+    }
+    const day = ordered[0]![0]!.electionDate;
+    const sameDay = ordered.filter((g) => g[0]!.electionDate === day);
+    advanceCore(core, addDays(makeIsoDate(day), 2));
+    const fits = sameDay.find((g) => fieldOf(core, g).size === g.length);
+    if (!fits) {
+      for (const g of sameDay)
+        passedOver.push(
+          `${where} (${g[0]!.id}: ${fieldOf(core, g).size} filed for ${g.length} seats)`,
+        );
+      continue;
+    }
+    return { where, core, race: fits, passedOver };
+  }
+  throw new Error(
+    `no drawn place had a race whose field fills its seats (seed ${seed}); passed over ${passedOver.join("; ")}`,
+  );
+}
+
+it(`with nobody outside the cut, no winner is called (seed ${seed})`, () => {
   setBookkeeping(false);
-  const pin = NORTH_COURTLAND;
-  const where = `${pin.name} (${pin.key}), world seed ${pin.worldSeed}, no test filers`;
-  const { core } = buildBenchWorld(pin.worldSeed, gameStartDate(), {
-    twoLevel: true,
-    placeKey: pin.key,
-  });
-  const api = coreAPI(core);
-  const first = contestsOf(core).find((c) => c.id === pin.raceId);
-  expect(first, `${where}: ${pin.raceId} on the calendar`).toBeDefined();
-  const race = [...atLargeGroup(api, first!)];
-  advanceCore(core, addDays(makeIsoDate(race[0]!.electionDate), 2));
+  const { where, core, race, passedOver } = drawRaceWithNobodyOut();
   const settled = recordsOf(core, race);
   expect(
     settled.every((r) => !!r),
@@ -332,16 +391,10 @@ it(`${NORTH_COURTLAND.name}: with nobody outside the cut, no winner is called`, 
   ).toBe(true);
   // The field is who stood on the ballot: a rival who announced before
   // filing opened and withdrew (`withdrawFiling`) left the race.
-  const field = new Set(
-    race.flatMap((c) =>
-      filingsOf(core, c.id)
-        .filter((f) => f.status !== "withdrawn")
-        .map((f) => f.personId),
-    ),
-  );
-  expect(field.size, `${where}: the field fills the seats exactly`).toBe(
-    race.length,
-  );
+  expect(
+    fieldOf(core, race).size,
+    `${where}: the field fills the seats exactly`,
+  ).toBe(race.length);
   const line = checkRace(core, race, where);
   for (const r of settled) {
     const winnerId = String(r!.facts?.winnerId);
@@ -354,8 +407,10 @@ it(`${NORTH_COURTLAND.name}: with nobody outside the cut, no winner is called`, 
       `${r!.id} outIds`,
     ).toEqual([]);
   }
-  process.stdout.write(`AT LARGE NO CUT ${where}: ${line}\n`);
-}, 600_000);
+  process.stdout.write(
+    `AT LARGE NO CUT ${where}: ${line}; passed over ${passedOver.length ? passedOver.join("; ") : "none"}\n`,
+  );
+}, 900_000);
 
 /**
  * A race with several seats hands the call's wording the extra facts `seats`, `winners` and
