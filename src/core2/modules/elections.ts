@@ -89,6 +89,7 @@ import {
   servingTermsOnSeat,
   termsOfPerson,
   officeById,
+  incompatibleOffices,
   termById,
   townOffices,
 } from "./offices";
@@ -99,6 +100,7 @@ import {
   ballot,
   filingOfficeFor,
   filingRulesFor,
+  oneOfficeRule,
   petitionCirculating,
   petitionOf,
   raceAhead,
@@ -302,6 +304,7 @@ export interface RequirementCheck {
     | "party-member"
     | "term-limit"
     | "one-seat-per-body"
+    | "one-office-per-ballot"
     | "district-residency";
   readonly met: boolean;
   readonly required: string;
@@ -1913,6 +1916,19 @@ export function checkEligibility(
       actual: "holds another seat on this body",
       source: "A person never holds two seats on one body (owner, Nov 27)",
     });
+  // One office on a ballot where the place's law says so (E6, Dec 3): a
+  // person already standing in another race on the same election day is
+  // refused the second, with the law's section as the source, and the
+  // places that allow it take both (`one-office-per-ballot.json`).
+  const otherRace = otherRaceOnBallot(api, personId, contest);
+  if (otherRace)
+    checks.push({
+      rule: "one-office-per-ballot",
+      met: false,
+      required: "one office on a ballot",
+      actual: otherRace.contest.title,
+      source: otherRace.source,
+    });
   // A legislative term limit in force (law-reach, group A).
   if (termLimitReached(api, personId, contest.officeId))
     checks.push({
@@ -1923,6 +1939,69 @@ export function checkEligibility(
       source: "legislative term limit in force",
     });
   return checks;
+}
+
+/** The level a bar on two offices reads: a city, town or place seat is municipal. */
+function ballotLevel(level: string): string {
+  return level === "city" || level === "town" || level === "place"
+    ? "municipal"
+    : level;
+}
+
+/**
+ * The other race a person already stands in on the same election day, where
+ * the place's law bars standing for two offices on one ballot
+ * (`one-office-per-ballot.json`, E6) and the two offices are not a pair it
+ * lets one person stand for together, or, where the law bars only offices that
+ * cannot be held together, the two cannot be (`incompatibleOffices`, the one
+ * rule). A candidacy announced but not filed, and a withdrawn or short one,
+ * do not count (`standing`). Null where the law allows it or the person
+ * stands in no other race that day.
+ */
+function otherRaceOnBallot(
+  api: CoreAPI,
+  personId: string,
+  contest: ContestRow,
+): { readonly contest: ContestRow; readonly source: string } | null {
+  const stateKey = town(api).stateKey;
+  const row = oneOfficeRule(stateKey);
+  if (row.rule === "allowed") return null;
+  const kindOf = (c: ContestRow) =>
+    c.officeId.slice(c.officeId.lastIndexOf(":") + 1);
+  const covered = (c: ContestRow) =>
+    !row.coversLevels || row.coversLevels.includes(ballotLevel(c.level));
+  const together = (a: string, b: string) =>
+    (row.allowedTogether ?? []).some(
+      ([x, y]) =>
+        (a.startsWith(x === "*" ? "" : x) &&
+          b.startsWith(y === "*" ? "" : y)) ||
+        (b.startsWith(x === "*" ? "" : x) && a.startsWith(y === "*" ? "" : y)),
+    );
+  if (!covered(contest)) return null;
+  for (const filing of filingsOfPerson(api, personId)) {
+    if (filing.contestId === contest.id || !standing(filing)) continue;
+    const other = table(api, "contests").get(filing.contestId) as unknown as
+      ContestRow | undefined;
+    if (
+      !other ||
+      other.electionDate !== contest.electionDate ||
+      !covered(other) ||
+      (row.sameLevelOnly &&
+        ballotLevel(other.level) !== ballotLevel(contest.level)) ||
+      together(kindOf(contest), kindOf(other))
+    )
+      continue;
+    if (row.rule === "barred-if-incompatible") {
+      const a = officeById(api, contest.officeId) as unknown as
+        OfficeInput | undefined;
+      const b = officeById(api, other.officeId) as unknown as
+        OfficeInput | undefined;
+      const law = a && b ? incompatibleOffices(a, b, stateKey) : null;
+      if (!law) continue;
+    }
+    return { contest: other, source: row.citation };
+  }
+  return null;
 }
 
 /**

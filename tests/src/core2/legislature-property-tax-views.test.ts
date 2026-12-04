@@ -74,18 +74,18 @@ it(`a property tax rate bill is weighed on the members' views, a raise and a cut
       const sponsor = body.terms.find(
         (t) => t.personId && core.people.has(t.personId),
       )!.personId!;
-      // The rate in force is the one the body's own government keeps: a
-      // township board's is the township's, which can be none.
-      const now = currentAmount(
-        api,
-        SERIES,
-        "city",
-        bodyJurisdiction(api, body.office.id),
-      );
+      // The rate in force is the one the body's own government keeps, else
+      // the one the town is billed by (a township board's government may keep
+      // none: the county levies it).
+      const now =
+        currentAmount(
+          api,
+          SERIES,
+          "city",
+          bodyJurisdiction(api, body.office.id),
+        ) ?? currentAmount(api, SERIES, "city");
       if (now === null) {
-        tried.push(
-          `${where}: ${body.office.id}'s own government keeps no ${SERIES} rate`,
-        );
+        tried.push(`${where}: no ${SERIES} rate in force`);
         if (pinned) break;
         continue;
       }
@@ -139,8 +139,11 @@ it(`a property tax rate bill is weighed on the members' views, a raise and a cut
         down,
         `${where}: a cut of ${SERIES} changes no question`,
       ).not.toBeNull();
-      expect(down!.question).toBe(up!.question);
-      expect(down!.position).toBe(-up!.position);
+      expect(down!.question, `${where}: the cut's question`).toBe(up!.question);
+      expect(
+        down!.position,
+        `${where}: ${body.office.id} weighs a cut opposite to a raise`,
+      ).toBe(-up!.position);
       // Every member, by id: the cut moves their views and district the
       // opposite way to the raise; at least one member's are not zero.
       let moved = 0;
