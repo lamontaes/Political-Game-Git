@@ -38,4 +38,4 @@ checked: fable 2026-11-12
 
 **You will see.** On a work morning a housemate says something about your shift or theirs ("You're on at nine today?") instead of nothing.
 
-Dec 4 (Reader): `tests/src/director/home-talk-fortnight.test.ts` was red on clean main at drawn seed `c62271ee8bf0f81b25ff` (Lanham, Maryland) when I cut #11449; I did not trace the failing assertion. Reported in overnight row 5 for the CTO.
+Dec 4 (Reader): `tests/src/director/home-talk-fortnight.test.ts` was red on clean main at drawn seed `c62271ee8bf0f81b25ff` (Lanham, Maryland) when I cut #11449: the household "opened on the wording `quiet-raise-day.day-s-done` twice today". I did not trace why. Reported in overnight row 5 for the CTO.

@@ -18,7 +18,7 @@ root: none
 source: Reader, Dec 4 (found while re-cutting #10340 from main)
 ---
 
-**What.** The test fails on clean main at its pinned place, Auburn, Wyoming; I saw it red before and after the change in #11449. It is a test pinned to a named place, which the rules forbid. Seen: on clean main when #11449 was cut.
+**What.** The test fails on clean main at its pinned place, Auburn, Wyoming; I saw it red before and after the change in #11449. It is a test pinned to a named place, which the rules forbid. The failure is "expected 'public'". Seen: on clean main when #11449 was cut.
 
 **Cause.** Needs cause. Found in code: nothing yet. The failing assertion was not traced; the test was not changed.
 

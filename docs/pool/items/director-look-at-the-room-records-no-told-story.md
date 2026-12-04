@@ -18,7 +18,7 @@ root: none
 source: Reader, Dec 4 (found while writing #11449 (a story said in a talk is recorded as told))
 ---
 
-**What.** In a talk opened by looking at the room, a printed story the housemate says is heard by the player but no told record is written, so the same story can be brought up again. The story's own change is then not on the player's record as told. Seen: at Pawtucket, Rhode Island and Unionville, Nevada, in the checks built for #11449, which skips a look at the room on purpose.
+**What.** In a talk opened by looking at the room, a printed story the housemate says is heard by the player but no told record is written, so the same story can be brought up again. The story's own change is then not on the player's record as told. Seen: at Pawtucket, Rhode Island and Unionville, Nevada (base seeds `a1` and `g1`), in the checks built for #11449, which skips a look at the room on purpose.
 
 **Cause.** Needs cause. Found in code: nothing yet. #11449 writes the told record only for a talk that opens on a story; why a look at the room does not reach the same path was not traced.
 
