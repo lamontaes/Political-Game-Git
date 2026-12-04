@@ -107311,6 +107311,1807 @@
       },
       "bearing": "firm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-meets-you-at-the-door-and-leads-you-back-to-the-kitchen-a-lamp-is-on-over-t",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{name} meets you at the door and leads you back to the kitchen. A lamp is on over the table.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.you-sit-down-at-name-s-kitchen-table-the-party-s-papers-are-spread-out-beside-th",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "You sit down at {name}'s kitchen table. The party's papers are spread out beside the sugar bowl.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-lets-you-in-a-lamp-is-on-over-the-kitchen-table-and-the-radio-is-turned-low",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{name} lets you in. A lamp is on over the kitchen table, and the radio is turned low.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.narrate-narrate.name-has-been-waiting-up-for-you-the-front-room-is-warm-and-there-s-a-pot-of-cof",
+      "move": "narrate-narrate",
+      "kind": "written",
+      "text": "{name} has been waiting up for you. The front room is warm, and there's a pot of coffee on.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "narrate",
+          "move": "narrate",
+          "role": "narrator",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "narrate",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.the-party-told-me-they-asked-you-i-ve-held-a-seat-in-place-a-while-and-my-honest",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "The party told me they asked you. I've held a seat in {place} a while, and my honest view is that you should say yes. People already know you here.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-heard-they-asked-you-to-run-before-you-answer-you-should-know-what-it-costs-a",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I heard they asked you to run. Before you answer, you should know what it costs a household in {place}: evenings, money, and your name in the paper every week.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.they-asked-you-yesterday-and-i-want-to-say-i-m-glad-somebody-has-to-stand-for-so",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "They asked you yesterday, and I want to say I'm glad. Somebody has to stand for something in {place}, and you've always seemed willing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-ll-be-straight-with-you-about-what-they-asked-the-party-wants-a-name-on-the-ba",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I'll be straight with you about what they asked. The party wants a name on the ballot in {place}, and sometimes they don't much care whose. Make sure it's yours for a reason.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-ve-seen-this-ask-made-a-dozen-times-in-place-the-ones-who-do-well-are-the-ones",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I've seen this ask made a dozen times in {place}. The ones who do well are the ones who decide for themselves, not because the party was short a candidate.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.they-asked-you-which-tells-me-somebody-at-the-party-thinks-well-of-you-what-do-y",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "They asked you, which tells me somebody at the party thinks well of you. What do you think you'd want from a seat in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "curious",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.running-isn-t-what-people-picture-it-s-mostly-door-after-door-in-place-and-a-lot",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "Running isn't what people picture. It's mostly door after door in {place}, and a lot of sitting through meetings once you win. Are you ready for that?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "tired",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.state-tell.i-won-t-tell-you-to-run-in-place-and-i-won-t-tell-you-not-to-i-ll-tell-you-what",
+      "move": "state-tell",
+      "kind": "spoken",
+      "text": "I won't tell you to run in {place}, and I won't tell you not to. I'll tell you what the party left out when they asked you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "state",
+          "move": "tell",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "blunt",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-did-the-party-leave-out-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What did the party leave out, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "curious",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-s-the-hardest-part-of-it-name-from-where-you-sit-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What's the hardest part of it, {name}, from where you sit in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "name", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "nervous",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-would-you-do-in-my-place-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What would you do in my place, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.how-much-of-my-time-would-it-take-in-place",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "How much of my time would it take in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.who-should-i-talk-to-before-i-decide-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "Who should I talk to before I decide, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "curious",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-ask.what-did-it-cost-you-the-first-year-name",
+      "move": "reply-ask",
+      "kind": "spoken",
+      "text": "What did it cost you the first year, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-don-t-know-that-the-party-picked-me-for-the-right-reasons-name",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I don't know that the party picked me for the right reasons, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-think-you-re-making-it-sound-harder-than-it-is-in-place",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I think you're making it sound harder than it is in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "routine"
+      },
+      "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-didn-t-ask-whether-i-should-name-i-asked-what-the-party-wants",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I didn't ask whether I should, {name}. I asked what the party wants.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "routine"
+      },
+      "bearing": "blunt",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-have-people-at-home-in-place-to-think-about-and-your-answer-doesn-t-change-tha",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I have people at home in {place} to think about, and your answer doesn't change that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-m-not-sure-i-m-the-kind-of-person-place-votes-for",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I'm not sure I'm the kind of person {place} votes for.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-name-that-means-a-lot-coming-from-you",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you, {name}. That means a lot coming from you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.i-appreciate-you-telling-me-straight-i-ll-think-about-it-and-about-place",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I appreciate you telling me straight. I'll think about it, and about {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.that-helps-more-than-you-know-name-nobody-else-in-place-told-me-the-truth-about",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That helps more than you know, {name}. Nobody else in {place} told me the truth about it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "name", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.thanks-for-taking-the-time-name-i-ll-sleep-on-it",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thanks for taking the time, {name}. I'll sleep on it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.honestly-i-haven-t-stopped-thinking-about-it-since-they-asked-in-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Honestly, I haven't stopped thinking about it since they asked in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "nervous",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ve-wanted-to-do-something-like-this-for-a-while-name-i-didn-t-think-anyone-wou",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I've wanted to do something like this for a while, {name}. I didn't think anyone would ask.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-m-worried-about-what-running-in-place-will-do-to-the-people-at-home",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'm worried about what running in {place} will do to the people at home.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-told-the-party-i-d-think-about-it-i-haven-t-told-anyone-else-in-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I told the party I'd think about it. I haven't told anyone else in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "tell",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.that-s-more-than-the-party-told-me-name-thank-you-for-saying-it-about-place",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "That's more than the party told me, {name}. Thank you for saying it about {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["cause-party-asked", "name", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.i-needed-to-hear-that-name-it-helps-to-know-what-it-costs-in-place",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "I needed to hear that, {name}. It helps to know what it costs in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["cause-party-asked", "name", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-thank.thank-you-name-i-ll-weigh-it-before-i-answer-the-party-in-place",
+      "move": "reply-thank",
+      "kind": "spoken",
+      "text": "Thank you, {name}. I'll weigh it before I answer the party in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["cause-party-asked", "name", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.hearing-that-i-think-i-want-to-run-for-place-but-i-m-not-sure-i-can-pay-for-it",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Hearing that, I think I want to run for {place}, but I'm not sure I can pay for it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.that-scares-me-a-little-name-and-i-still-can-t-stop-thinking-about-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "That scares me a little, {name}, and I still can't stop thinking about {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["cause-party-asked", "name", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "nervous",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.i-ll-have-to-talk-to-the-people-at-home-before-i-say-yes-in-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "I'll have to talk to the people at home before I say yes in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-hear-you-name-but-i-don-t-think-the-cost-will-be-that-high-in-place",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I hear you, {name}, but I don't think the cost will be that high in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["cause-party-asked", "name", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.that-s-your-experience-name-mine-in-place-may-be-different",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "That's your experience, {name}. Mine in {place} may be different.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["cause-party-asked", "name", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "routine"
+      },
+      "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.if-it-s-that-hard-why-do-you-keep-doing-it-in-place-name",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "If it's that hard, why do you keep doing it in {place}, {name}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "answer",
+          "requiresFacts": ["cause-party-asked", "name", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "routine"
+      },
+      "bearing": "blunt",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.mostly-my-family-name-i-don-t-know-how-they-ll-take-running-in-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Mostly my family, {name}. I don't know how they'll take running in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "ask",
+          "requiresFacts": ["cause-party-asked", "name", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.the-money-name-i-don-t-know-how-i-d-pay-for-it-in-place",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "The money, {name}. I don't know how I'd pay for it in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "ask",
+          "requiresFacts": ["cause-party-asked", "name", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "nervous",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.whether-i-d-be-any-good-at-it-name-place-deserves-somebody-who-is",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Whether I'd be any good at it, {name}. {place} deserves somebody who is.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "ask",
+          "requiresFacts": ["cause-party-asked", "name", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-d-rather-not-say-name-i-ll-work-it-out-myself-in-place",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I'd rather not say, {name}. I'll work it out myself in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "ask",
+          "requiresFacts": ["cause-party-asked", "name", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-don-t-think-that-s-what-worries-me-name-i-think-it-s-the-party-s-reasons-for-a",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I don't think that's what worries me, {name}. I think it's the party's reasons for asking.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "ask",
+          "requiresFacts": ["cause-party-asked", "name"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "disagree",
+        "key": "routine"
+      },
+      "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.they-left-out-the-money-the-party-helps-but-a-seat-in-place-costs-you-your-own-s",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "They left out the money. The party helps, but a seat in {place} costs you your own savings before it pays you anything.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.they-left-out-how-public-it-is-everything-you-ve-said-or-done-in-place-gets-read",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "They left out how public it is. Everything you've said or done in {place} gets read back to you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.they-left-out-that-it-gets-lonely-in-place-you-ll-want-one-friend-who-isn-t-aski",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "They left out that it gets lonely in {place}. You'll want one friend who isn't asking you for anything.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.most-of-it-is-evenings-count-on-three-or-four-a-week-in-place-once-the-race-is-r",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Most of it is evenings. Count on three or four a week in {place} once the race is real.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.talk-to-someone-in-place-who-lost-not-only-someone-who-won-they-ll-tell-you-what",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Talk to someone in {place} who lost, not only someone who won. They'll tell you what it took, and what they'd skip.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.in-your-place-i-d-say-yes-and-write-down-why-you-want-to-serve-place-in-a-bad-mo",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "In your place I'd say yes and write down why you want to serve {place}. In a bad month you'll want the reason on paper.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.the-first-year-cost-me-my-free-evenings-and-half-my-savings-and-i-d-do-it-again",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "The first year cost me my free evenings and half my savings, and I'd do it again for {place}. Not everyone says that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.it-s-a-hard-thing-to-describe-i-d-say-it-s-worth-it-if-you-like-people-in-place",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "It's a hard thing to describe. I'd say it's worth it if you like people in {place}, and a long road if you don't.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-press.think-about-it-a-little-longer-before-you-answer-them-the-party-can-wait-a-few-d",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Think about it a little longer before you answer them. The party can wait a few days in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-press.i-m-not-asking-you-to-agree-with-me-i-m-asking-you-not-to-decide-this-angry-or-t",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "I'm not asking you to agree with me. I'm asking you not to decide this angry, or tired, about {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-press.you-can-disagree-and-still-be-wrong-about-the-cost-of-running-in-place-talk-to-y",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "You can disagree and still be wrong about the cost of running in {place}. Talk to your people at home first.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "press",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.that-s-fair-it-s-your-life-and-i-ll-help-whichever-way-you-go-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "That's fair. It's your life, and I'll help whichever way you go in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.all-right-i-said-what-i-think-about-place-and-the-decision-s-yours",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "All right. I said what I think about {place}, and the decision's yours.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-understand-the-door-here-is-open-either-way-and-so-is-my-phone-in-place",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I understand. The door here is open either way, and so is my phone in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-promise.whatever-you-decide-about-running-in-place-you-can-come-to-me-i-mean-that",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Whatever you decide about running in {place}, you can come to me. I mean that.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-promise.if-you-say-yes-i-ll-sit-down-with-you-before-you-file-in-place-count-on-it",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "If you say yes, I'll sit down with you before you file in {place}. Count on it.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-promise.i-ll-stand-by-you-in-place-run-or-not",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "I'll stand by you in {place}, run or not.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-ask.what-would-make-it-easier-to-say-yes-in-place",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What would make it easier to say yes in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "curious",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-ask.what-s-the-part-that-worries-you-most-about-running-in-place",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What's the part that worries you most about running in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-ask.who-at-home-knows-about-the-party-s-ask-here-in-place",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Who at home knows about the party's ask here in {place}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.close-promise.sleep-on-it-whatever-you-decide-i-ll-hear-about-it-by-morning-in-place",
+      "move": "close-promise",
+      "kind": "spoken",
+      "text": "Sleep on it. Whatever you decide, I'll hear about it by morning in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.close-promise.go-home-and-think-place-will-still-be-here-tomorrow",
+      "move": "close-promise",
+      "kind": "spoken",
+      "text": "Go home and think. {place} will still be here tomorrow.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.close-promise.take-your-time-i-ll-be-here-in-place-if-you-want-to-talk-it-through-again",
+      "move": "close-promise",
+      "kind": "spoken",
+      "text": "Take your time. I'll be here in {place} if you want to talk it through again.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Filing (the ways in: a mentor weighs in, only where the party gave you one)",
+      "date": "2026-12-02",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     }
   ]
 }
