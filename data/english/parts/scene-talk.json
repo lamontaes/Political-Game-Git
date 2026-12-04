@@ -108135,10 +108135,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-name-i-m-still-working-out-what-i-think-about-it",
+      "key": "scene-talk.reply-thank.thank-you-name-that-gives-me-a-lot-to-think-about",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you, {name}. I'm still working out what I think about it.",
+      "text": "Thank you, {name}. That gives me a lot to think about.",
       "uses": [
         {
           "subject": "scene",
