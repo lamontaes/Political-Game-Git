@@ -26,7 +26,7 @@ import { gatherSignatures } from "../../support/campaign-petition-kit";
 // day. Places are drawn on a seed nobody chose; a place where the player
 // cannot file, or cannot vote, is passed over and named.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(10).toString("hex");
-const ATTEMPTS = 4;
+const ATTEMPTS = 8;
 const BIRTHDAY = "1985-06-15";
 
 it(`a candidate who may vote reaches the polls from a run that begins on the eve (seed ${seed})`, () => {
@@ -65,6 +65,7 @@ it(`a candidate who may vote reaches the polls from a run that begins on the eve
             a.id.localeCompare(b.id),
         );
       let filed: { id: string; date: string } | undefined;
+      const refused: string[] = [];
       for (const contest of races) {
         try {
           fileForOffice(core, me, contest.id);
@@ -73,13 +74,14 @@ it(`a candidate who may vote reaches the polls from a run that begins on the eve
             filed = { id: contest.id, date: contest.electionDate };
             break;
           }
-        } catch {
+        } catch (error) {
           // The player may not enter this race: the next one.
+          refused.push(String(error instanceof Error ? error.message : error));
         }
       }
       if (!filed) {
         passedOver.push(
-          `${where}: no race the player could file for and stand in`,
+          `${where}: no race the player could file for and stand in (${races.length} open; first refusal: ${refused[0] ?? "none, not on the ballot after filing"})`,
         );
         continue;
       }
@@ -88,8 +90,11 @@ it(`a candidate who may vote reaches the polls from a run that begins on the eve
       for (let guard = 0; guard < 400 && core.date < eve; guard += 1) {
         if (player.packet?.kind === "stop")
           player.resume({ kind: "stop", pauseId: player.packet.pauseId });
-        else if (player.pollingPlace || player.candidateMorning) break;
-        else
+        else if (player.pollingPlace) {
+          // An earlier election the player may vote in: leave it, and go on.
+          if (player.pollingPlace.record.electionDate >= filed.date) break;
+          player.leavePolls();
+        } else
           player.advance(
             "calendar",
             addDays(makeIsoDate(core.date), 7) > eve
