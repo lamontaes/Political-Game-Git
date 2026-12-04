@@ -108172,43 +108172,6 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-thank.i-appreciate-you-hearing-me-out-name-i-ll-think-about-it",
-      "move": "reply-thank",
-      "kind": "spoken",
-      "text": "I appreciate you hearing me out, {name}. I'll think about it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "thank",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "tell",
-          "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "thank",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "press",
-          "requiresFacts": ["cause-party-asked", "name"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "thank",
-        "key": "routine"
-      },
-      "bearing": "steady",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
       "key": "scene-talk.reply-thank.thanks-for-taking-the-time-name-i-ll-think-it-over",
       "move": "reply-thank",
       "kind": "spoken",
