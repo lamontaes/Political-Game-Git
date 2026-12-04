@@ -468,7 +468,7 @@
       "stageWords": {
         "false:empty": "\\bnothing to take up\\b"
       },
-      "lookBack": "memorable"
+      "lookBack": "none"
     },
     {
       "kindPrefix": "event:bill-failed",

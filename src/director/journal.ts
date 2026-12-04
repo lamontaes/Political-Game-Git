@@ -2209,7 +2209,10 @@ export function composeJournal(
     // Only when the record shows it: the earlier moment's weight then, against
     // its weight now. Time has passed since: an eighth of a year at least,
     // never the same season's moments revising each other.
-    const changed = moment.echoes
+    // A row that says it takes no look-back (a sitting of several members: no
+    // one of them is "the person who came back") is told by its own line alone.
+    const looksBack = row.lookBack !== "none";
+    const changed = (looksBack ? moment.echoes : [])
       .filter((link) => link.earlierKind === "moment")
       .map((link) => momentsById.get(link.earlierId))
       .filter(
@@ -2250,7 +2253,7 @@ export function composeJournal(
       revisedAlready.add(changed.id);
       parts.push(revision);
     }
-    if (!revision && later && moment.hindsight >= interrupt) {
+    if (looksBack && !revision && later && moment.hindsight >= interrupt) {
       // A look-back is said once: no two end the same way ("at the time").
       const hook = render(
         {
