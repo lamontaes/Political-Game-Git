@@ -115,7 +115,10 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
       // pay stops, the Journal tells it, no talk.
       const circle = new Set<string>([...player.familyIds, ...player.knownIds]);
       const workers = [...core.people.values()]
-        .filter((p) => p.alive && p.jobId && p.id !== playerId)
+        .filter(
+          (p) =>
+            p.alive && p.jobId && core.jobs.has(p.jobId) && p.id !== playerId,
+        )
         .sort(
           (a, b) =>
             Number(circle.has(b.id)) - Number(circle.has(a.id)) ||
@@ -150,9 +153,9 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
         1,
       );
       expect(
-        core.people.get(laidOff.id as never)?.jobId,
-        `${where}: ${laidOff.id} still holds the job`,
-      ).not.toBe(laidOff.jobId);
+        core.jobs.get(laidOff.jobId)?.endsAt,
+        `${where}: ${laidOff.jobId} has no end date`,
+      ).toBeDefined();
 
       // Another job, then left by the player's own press: the last day.
       const second = takeJob();
