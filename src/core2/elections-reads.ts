@@ -12,6 +12,7 @@ import filingOffice from "../../data/research/elections/filing-office.json" with
 import filingRequirementResearch from "../../data/research/elections/filing-requirements.json" with { type: "json" };
 import federalQualifications from "./data/elections/federal-qualifications.json" with { type: "json" };
 import fallbackData from "./data/elections/filing-fallbacks.json" with { type: "json" };
+import oneOfficeRules from "./data/elections/one-office-per-ballot.json" with { type: "json" };
 import petitionRules from "./data/elections/petition-rules.json" with { type: "json" };
 import type { OfficeFamily } from "./elections-calendar";
 import { describesByRule, ruleOfficeBody } from "./filing-rule-office";
@@ -362,6 +363,32 @@ export function filingOfficeFor(
     contestId,
   ) as unknown as ContestRow;
   return filingRulesFor(api, contest, side);
+}
+
+/** One place's law on one person standing for two offices at one election. */
+export interface OneOfficeRow {
+  readonly rule: "barred" | "allowed" | "barred-if-incompatible";
+  /** Office-kind pairs a barred place lets one person stand for together ("*" is any kind). */
+  readonly allowedTogether?: readonly (readonly [string, string])[];
+  /** The levels the bar covers (federal, state, county, municipal); every level where left out. */
+  readonly coversLevels?: readonly string[];
+  /** The bar is on two offices of one level only. */
+  readonly sameLevelOnly?: boolean;
+  readonly citation: string;
+  readonly tag: "SOURCED" | "ESTIMATED";
+}
+
+/**
+ * What the place's law says about one person standing for two offices on
+ * one ballot: the state's own row, else the fallback row (an ESTIMATED
+ * row from the read ones, `one-office-per-ballot.json`).
+ */
+export function oneOfficeRule(stateKey: string): OneOfficeRow {
+  const data = oneOfficeRules as unknown as {
+    states: Record<string, OneOfficeRow>;
+    fallback: OneOfficeRow;
+  };
+  return data.states[stateKey.slice(3)] ?? data.fallback;
 }
 
 /**

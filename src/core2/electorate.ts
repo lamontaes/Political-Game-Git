@@ -400,8 +400,10 @@ export function liftHeldPledges(
     string,
     { total: number; pledge?: number; pledgeLift?: number }
   >,
+  /** The door-pledge weight, when the caller has already read it for a whole count. */
+  doorPledgeWeight: number = campaignParameter("doorPledgeWeight"),
 ): void {
-  const weight = campaignParameter("doorPledgeWeight");
+  const weight = doorPledgeWeight;
   if (!(weight > 0)) return;
   for (const id in appeal) {
     const own = appeal[id]!;
@@ -432,6 +434,20 @@ export function liftHeldPledges(
  * traits.
  */
 type Mutable<T> = { -readonly [K in keyof T]: T[K] };
+
+/** The two campaign weights a counted voter's appeal reads. */
+export interface AppealWeights {
+  readonly doorPledge: number;
+  readonly countedRecognition: number;
+}
+
+/** Read both from the campaign parameter table now. */
+export function appealWeights(): AppealWeights {
+  return {
+    doorPledge: campaignParameter("doorPledgeWeight"),
+    countedRecognition: campaignParameter("countedRecognitionWeight"),
+  };
+}
 
 export function countedAppeal(
   lean: number,
@@ -475,9 +491,14 @@ export function countedAppeal(
    * in the same keys, without a new record for every voter.
    */
   into?: Record<string, CountedAppeal>,
+  /**
+   * The two campaign weights this reads, when the caller has read them once for a whole count
+   * (`countPlaces`): the same live values, without a table lookup for every voter.
+   */
+  weights: AppealWeights = appealWeights(),
 ): Record<string, CountedAppeal> {
   const appeal: Record<string, CountedAppeal> = into ?? {};
-  const pledgeWeight = campaignParameter("doorPledgeWeight");
+  const pledgeWeight = weights.doorPledge;
   for (const entry of field) {
     const party =
       entry.position === undefined
@@ -489,7 +510,7 @@ export function countedAppeal(
       (entry.holdsSeat ? (where.ownConditions ?? 0) : 0);
     const recognition = where.inTown
       ? entry.recognition *
-        (campaignParameter("countedRecognitionWeight") +
+        (weights.countedRecognition +
           groupAgreement(lean, entry.platform, where.profile))
       : 0;
     const incumbent = entry.isIncumbent
@@ -546,7 +567,10 @@ export function countedAppeal(
       };
   }
   // A held door yes keeps its candidate ahead, in proportion to how far it holds.
-  liftHeldPledges(appeal as Record<string, Mutable<CountedAppeal>>);
+  liftHeldPledges(
+    appeal as Record<string, Mutable<CountedAppeal>>,
+    pledgeWeight,
+  );
   // The audit's probe (off in play) sees whether the voter backs the
   // incumbent with and without the trait term: one person's first place, or
   // the share of a counted record's people the count gives them.
@@ -1099,6 +1123,7 @@ export function countPlaces(
   // One record refilled for every voter: each voter's appeal is read here
   // and nothing keeps it (`countedAppeal`'s `into`).
   const scratch: Record<string, CountedAppeal> = {};
+  const weights = appealWeights();
   const rule = turnoutRule();
   const one = countedShareRule(field);
   const shares =
@@ -1145,6 +1170,7 @@ export function countPlaces(
             divides: true,
           },
           scratch,
+          weights,
         );
         // The one turnout rule (`turnout.ts`): each sample voter stands for
         // the place's people like them, who turn out at their propensity.
