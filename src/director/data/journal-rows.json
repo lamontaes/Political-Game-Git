@@ -457,7 +457,7 @@
       },
       "stageFact": "playerPresent",
       "stageWords": {
-        "false": "\\b(?:without me|let the .{0,40} go by|seat stayed empty)\\b"
+        "false": "\\b(?:without me|wasn't there when|seat stayed empty)\\b"
       },
       "lookBack": "memorable"
     },

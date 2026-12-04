@@ -10167,10 +10167,10 @@
       "elements": ["a-requested-pair-goes-into-the-party-record"]
     },
     {
-      "key": "journal.office-line-meeting-passed.i-let-the-office-meeting-go-by",
+      "key": "journal.office-line-meeting-passed.i-wasn-t-there-when-the-office-met",
       "move": "office-line-meeting-passed",
       "kind": "spoken",
-      "text": "I let the {office} meeting go by.",
+      "text": "I wasn't there when the {office} met.",
       "uses": [
         {
           "move": "office-line-meeting-passed",

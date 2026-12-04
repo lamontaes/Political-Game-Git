@@ -22,7 +22,7 @@ import { composeJournal } from "../../../src/director/journal";
 // (a seated player passing sittings, drawn places and seeds) is in the pull
 // request body.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
-const MISSED = /\b(?:without me|let the .{0,60} go by|seat stayed empty)\b/;
+const MISSED = /\b(?:without me|wasn't there when|seat stayed empty)\b/;
 
 it(`a sitting the player passed by is told, naming the body; one attended is not, seed ${seed}`, () => {
   setBookkeeping(false);
