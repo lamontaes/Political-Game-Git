@@ -1,4 +1,6 @@
+import { randomBytes } from "node:crypto";
 import { beforeAll, describe, expect, it } from "vitest";
+import { drawPlace } from "../../../scripts/core2-year/place";
 import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
 import { stableHash } from "../../../src/core2/kernel/ids";
 import { corePlaceStateIdentities } from "../../../src/core2/place-lookup";
@@ -249,4 +251,67 @@ describe("kin structure from one household", () => {
         person.countyId ?? person.placeId,
       );
   });
+
+  it("never places a minor relative in a household without an adult across three drawn places", () => {
+    const baseSeed =
+      process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
+    const adultAge = p("votingAge");
+    const places: string[] = [];
+    for (let draw = 0; draw < 3; draw += 1) {
+      const drawSeed = draw === 0 ? baseSeed : `${baseSeed}:${draw}`;
+      const drawn = drawPlace(drawSeed, "opening-kin-minor-household");
+      places.push(`${drawn.name} (${drawn.key}, seed ${drawSeed})`);
+      const pop = buildPopulation({
+        seed: drawSeed,
+        startedAt,
+        placeKey: drawn.key,
+        minimumPeople: p("populationTestIncrement"),
+      });
+      const byId = new Map(pop.people.map((person) => [person.id, person]));
+      const minorOnly = pop.households.filter((household) => {
+        const members = household.memberIds
+          .map((id) => byId.get(id))
+          .filter((m): m is NonNullable<typeof m> => Boolean(m));
+        return (
+          members.length > 0 &&
+          members.every((m) => m.tier === OPENING_KIN.kinTier) &&
+          members.every((m) => age(m.birthDate) < adultAge)
+        );
+      });
+      expect(
+        minorOnly.map((h) => h.id),
+        `${drawn.name} (${drawn.key}), seed ${drawSeed}`,
+      ).toEqual([]);
+    }
+    // Also exercise many young-adult origin households directly so a separated
+    // father whose co-parent died always houses their minor children.
+    const youngAdults = Array.from({ length: 500 }, (_, idx) => ({
+      id: `young-${idx}`,
+      stableKey: `young-${idx}`,
+      couple: false,
+      countyId: "county",
+      members: [
+        member(
+          `adult-${idx}`,
+          "adult",
+          `${1993 + (idx % 10)}-0${(idx % 9) + 1}-15`,
+          idx % 2 === 0 ? "female" : "male",
+        ),
+      ],
+    }));
+    const kin = buildOpeningKin(youngAdults, options);
+    const kinById = new Map(kin.people.map((person) => [person.id, person]));
+    const minorOnlyDirect = kin.households.filter((household) => {
+      const members = household.memberIds
+        .map((id) => kinById.get(id))
+        .filter((m): m is NonNullable<typeof m> => Boolean(m));
+      return (
+        members.length > 0 && members.every((m) => age(m.birthDate) < adultAge)
+      );
+    });
+    expect(minorOnlyDirect.map((h) => h.id)).toEqual([]);
+    process.stdout.write(
+      `opening-kin minor-household check passed in 3 drawn places: ${places.join("; ")}\n`,
+    );
+  }, 90_000);
 });

@@ -451,6 +451,7 @@ function kinOfOrigins(house: KinHousehold) {
     archiveDays,
     children,
     drawnGender,
+    homeOf,
     household,
     interval,
     makePerson,
@@ -601,6 +602,14 @@ function kinOfOrigins(house: KinHousehold) {
         personIds: [a!.id, b!.id],
       });
     }
+    const minorParentHome = parents.some(
+      (row) => row.householdId === parentsHome.row.id,
+    )
+      ? parentsHome
+      : parents[0]
+        ? homeOf(parents[0])
+        : undefined;
+    let adultSiblingHome: Home | undefined;
     const siblingNames = adult.givenName ? [adult.givenName] : [];
     for (let j = p("one"); j <= sibship; j += p("one")) {
       if (j === order) continue;
@@ -621,16 +630,19 @@ function kinOfOrigins(house: KinHousehold) {
         )
       )
         continue;
-      // A minor sibling lives with their parents; an adult stays near them unless they moved away.
+      // A minor sibling lives with a living parent (or an older adult sibling if
+      // neither parent survived), never in a household of their own; an adult
+      // stays near the parents unless they moved away.
       const siblingAge = ageAt(birthDate);
+      const minorHome = minorParentHome ?? adultSiblingHome;
+      if (siblingAge < adultAge && !minorHome) continue;
       const sibling = makePerson(
         `origin:${index}:sibling:${j}`,
         gender,
         birthDate,
         lineName,
-        siblingAge < adultAge &&
-          parents.some((row) => row.householdId === parentsHome.row.id)
-          ? parentsHome
+        siblingAge < adultAge
+          ? minorHome!
           : newHome(
               `origin:${index}:sibling:${j}`,
               stayed(`origin:${index}:sibling:${j}`, siblingAge)
@@ -639,6 +651,8 @@ function kinOfOrigins(house: KinHousehold) {
             ),
         siblingNames,
       );
+      if (siblingAge >= adultAge && !adultSiblingHome)
+        adultSiblingHome = homeOf(sibling);
       siblingNames.push(sibling.givenName);
       relate(sibling, adult, R.sibling, R.sibling);
       for (const child of children)
