@@ -107311,6 +107311,34 @@
       },
       "bearing": "firm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.then-that-record-is-what-it-is-i-m-your-side-bill-and-the-people-i-answer-to-wil",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "Then that record is what it is. I'm {your-side} {bill}, and the people I answer to will feel it before anyone else does.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "donor-ask",
+          "key": "favor-asked",
+          "requiresFacts": ["stand-apart", "donor-bill", "your-side"],
+          "setsFacts": ["turned-down"],
+          "after": "scene-talk.follow-answer.source-checked-the-committee-s-own-record-on-bill"
+        }
+      ],
+      "bearing": "guarded",
+      "origin": "authored",
+      "author": "Story A",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "disagree",
+        "key": "favor-asked"
+      },
+      "elements": ["a-gift-comes-with-a-call-about-a-bill"]
     }
   ]
 }
