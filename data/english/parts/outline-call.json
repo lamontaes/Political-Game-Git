@@ -11378,10 +11378,10 @@
       "after": ["greeting"]
     },
     {
-      "key": "outline-call.oath.w2-i-ll-keep-that-oath-every-day-for-the-next-term-left-and-you",
+      "key": "outline-call.oath.w2-i-took-the-oath-today-and-i-will-keep-it-every-day-of-the-ne",
       "move": "oath",
       "kind": "spoken",
-      "text": "I'll keep that oath every day for the next {term-left}, and you can hold me to it.",
+      "text": "I took the oath today, and I will keep it every day of the next {term-left}.",
       "uses": [
         {
           "subject": "inaugural",
