@@ -1,6 +1,8 @@
 ---
 id: reader-race-margin-facts
-impact: none
+impact: patch
+section: Improved
+title: The concession call and the victory night can say how close the race was
 ---
 
-The concession call and the victory night now know how the race was decided: the count it was won or lost by, and whether it was close, middle, wide or had no rival. Seven victory lines and thirteen concession lines that wait on that count can now be offered. A line may also say a race was close only when it was. No line was added or changed, so the only difference in play is that those existing lines can now be picked.
+When you win or lose a race, the scene that night now knows by how many votes it was decided and whether that was close, in the middle or wide, measured for you and not for the top two finishers. Lines that speak of the margin ("losing by about 600 votes") can now be picked, and no line says a race was close unless yours was.

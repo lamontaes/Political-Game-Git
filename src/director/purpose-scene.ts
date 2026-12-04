@@ -2207,7 +2207,12 @@ function composeBinding(
     const counted = JSON.parse(said.totals) as Record<string, number>;
     const own = counted[askedId];
     const best = Math.max(P.zero, ...Object.values(counted));
-    if (own !== undefined && best - own > P.zero)
+    // Left out by the count: the winner of one seat is not the loser of the
+    // race's other seats.
+    const left = (JSON.parse(said.outIds ?? "[]") as string[]).includes(
+      askedId,
+    );
+    if (left && own !== undefined && best - own > P.zero)
       facts.margin = {
         text: votesSaid(best - own),
         sourceRecordIds: [moment.causeId],
@@ -2217,7 +2222,7 @@ function composeBinding(
   // one margin function gives (close, middle, wide, or alone for a race with
   // no rival), so a line says a race was close only when it was.
   if (record?.kind === "election-result" && said.totals)
-    facts[`margin-${raceMargin(core, moment.causeId)}`] = {
+    facts[`margin-${raceMargin(core, moment.causeId, askedId)}`] = {
       text: "yes",
       sourceRecordIds: [moment.causeId],
     };

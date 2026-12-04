@@ -14,8 +14,30 @@ import {
 import { resultOf } from "../../../src/core2/modules/voting";
 import { coreAPI } from "../../../src/core2/state";
 import { votesSaid } from "../../../src/english/count-words";
-import { raceMargin } from "../../../src/director/race-margin";
+import { DEFAULT_DIRECTOR_DATA } from "../../../src/director/ledger";
 import { purposeScene } from "../../../src/director/purpose-scene";
+import type { SceneTalkLine, TreeNode } from "../../../src/director/scene-talk";
+import sceneBank from "../../../data/english/parts/scene-talk.json" with { type: "json" };
+import type { BankPart } from "../../../src/english/scene-talk-words";
+
+// The pieces that need the count to be said, and every closing line a scene
+// can reach through its branches.
+const NEEDS_MARGIN = new Set(
+  (sceneBank as unknown as { parts: BankPart[] }).parts
+    .filter((part) =>
+      part.uses.some((use) => use.requiresFacts?.includes("margin")),
+    )
+    .map((part) => part.key),
+);
+function closingLines(node: TreeNode, into: SceneTalkLine[] = []) {
+  for (const line of node.lines) if (line.step === "close") into.push(line);
+  for (const reply of node.replies) {
+    if (reply.line.step === "close") into.push(reply.line);
+    if (reply.next) closingLines(reply.next, into);
+  }
+  for (const branch of node.branches ?? []) closingLines(branch.node, into);
+  return into;
+}
 
 // The concession and the victory know how the race was decided (R16, Dec 4).
 // The night's scene for a candidate carries the count by which the race was
@@ -28,7 +50,7 @@ import { purposeScene } from "../../../src/director/purpose-scene";
 // lost scene, and checks the facts against the record. It names every place
 // it passed over.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
-const ATTEMPTS = 8;
+const ATTEMPTS = 12;
 
 function playPlace(attempt: number) {
   const place = drawPlace(seed, `race-margin-facts:${attempt}`);
@@ -68,7 +90,12 @@ function playPlace(attempt: number) {
   for (const filing of filings) director.watch(core, filing.personId);
   advanceCore(core, addDays(makeIsoDate(day), 3));
 
-  const rows: { text: string; wins: boolean; counted: boolean }[] = [];
+  const rows: {
+    text: string;
+    wins: boolean;
+    counted: boolean;
+    closing: string[];
+  }[] = [];
   for (const filing of filings) {
     const result = resultOf(api, filing.contestId);
     if (!result?.winnerId) continue;
@@ -87,11 +114,6 @@ function playPlace(attempt: number) {
     });
     if (scene?.kind !== "composed") continue;
     const facts = new Map(scene.scene.facts.map((f) => [f.key, f]));
-    // One fact for how wide it was, the value the one margin function gives.
-    const widths = [...facts.keys()].filter((key) => key.startsWith("margin-"));
-    expect(widths, `${resultId}: one width fact`).toEqual([
-      `margin-${raceMargin(core, resultId)}`,
-    ]);
     // The count by which it was decided, from the record's own totals. A
     // winner's lead is over the first who missed the cut (the record's
     // `outIds`: in a race for several seats, the other winners were seated
@@ -108,6 +130,27 @@ function playPlace(attempt: number) {
         ? own - Math.max(...out.map((id) => totals[id] ?? 0))
         : 0
       : Math.max(0, ...Object.values(totals)) - own;
+    // One fact for how wide it was, from the person's own gap over the votes
+    // cast: the value is read from the totals here, not from the function
+    // under test.
+    const { journalRaceCloseMargin, journalRaceWideMargin } =
+      DEFAULT_DIRECTOR_DATA.parameters;
+    const cast = Object.values(totals).reduce((sum, votes) => sum + votes, 0);
+    const alone =
+      Object.keys(totals).length === 1 || (wins && out.length === 0);
+    const share = cast > 0 ? gap / cast : 0;
+    const width = alone
+      ? "alone"
+      : share <= journalRaceCloseMargin!.value
+        ? "close"
+        : share >= journalRaceWideMargin!.value
+          ? "wide"
+          : "middle";
+    const widths = [...facts.keys()].filter((key) => key.startsWith("margin-"));
+    expect(
+      widths,
+      `${resultId}: one width fact for ${filing.personId}`,
+    ).toEqual([`margin-${width}`]);
     const who = `${resultId} (${wins ? "won" : "lost"}, ${own} of ${JSON.stringify(totals)})`;
     const counted = gap > 0 && Object.keys(totals).length > 1;
     if (counted) {
@@ -118,9 +161,16 @@ function playPlace(attempt: number) {
     } else {
       expect(facts.has("margin"), `${who}: no count without a gap`).toBe(false);
     }
+    const closing = [
+      ...closingLines(scene.scene.talk.tree),
+      ...(scene.scene.talk.close ? [scene.scene.talk.close] : []),
+    ]
+      .filter((line) => line.parts.some((key) => NEEDS_MARGIN.has(key)))
+      .map((line) => line.text);
     rows.push({
       wins,
       counted,
+      closing,
       text: `${wins ? "won" : "lost"} ${resultId} by ${gap}: ${widths[0]}, margin ${facts.get("margin")?.text ?? "none"}`,
     });
   }
@@ -133,6 +183,8 @@ it(`the won and lost scenes carry the race's margin from its result, seed ${seed
   const passedOver: string[] = [];
   let won = 0;
   let lost = 0;
+  let wonWithLine = 0;
+  let lostWithLine = 0;
   for (let attempt = 0; attempt < ATTEMPTS && (!won || !lost); attempt += 1) {
     const played = playPlace(attempt);
     const counted = played.rows.filter((row) => row.counted);
@@ -144,6 +196,12 @@ it(`the won and lost scenes carry the race's margin from its result, seed ${seed
     }
     won += counted.filter((row) => row.wins).length;
     lost += counted.filter((row) => !row.wins).length;
+    wonWithLine += counted.filter(
+      (row) => row.wins && row.closing.length,
+    ).length;
+    lostWithLine += counted.filter(
+      (row) => !row.wins && row.closing.length,
+    ).length;
     seen.push(
       `${played.where}: ${played.rows.map((row) => row.text).join("; ")}`,
     );
@@ -153,4 +211,14 @@ it(`the won and lost scenes carry the race's margin from its result, seed ${seed
   );
   expect(won, "a win with a count").toBeGreaterThan(0);
   expect(lost, "a loss with a count").toBeGreaterThan(0);
+  // The lines that wait on the count are offered: a counted win and a counted
+  // loss each reach a closing line that says it.
+  expect(
+    wonWithLine,
+    "a counted win that reaches its margin line",
+  ).toBeGreaterThan(0);
+  expect(
+    lostWithLine,
+    "a counted loss that reaches its margin line",
+  ).toBeGreaterThan(0);
 }, 2_400_000);
