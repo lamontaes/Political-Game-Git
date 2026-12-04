@@ -1475,29 +1475,6 @@
       }
     },
     {
-      "key": "news.election-result.name-lost-out-in-the-race-for-the-seats-open-seats-on-the-body",
-      "move": "election-result",
-      "kind": "spoken",
-      "text": "{name} lost out in the race for the {seats} open seats on the {body}.",
-      "uses": [
-        {
-          "move": "election-result",
-          "subject": "news",
-          "role": "election-result",
-          "choice": "lede",
-          "requiresFacts": ["lost", "atLarge", "winners", "seats", "body"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story A, for the loss in a race for several seats",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "announce-result",
-        "key": "loss"
-      },
-      "elements": ["election-night-lede-all-precincts-in"]
-    },
-    {
       "key": "news.election-result.the-seats-open-seats-on-the-body-went-to-winners-and-name-lost-the-race",
       "move": "election-result",
       "kind": "spoken",
