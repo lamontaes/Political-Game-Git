@@ -2,7 +2,8 @@
 // The person card opened from Politics stands as the People card does: the bust in its own column
 // and the name beside it, not under it (S8, Dec 3; Yigo, Guam, seed fee68eee: the card's column was
 // 320 px for a 440 px bust, so the bust slid under the name and its column scrolled sideways).
-// Draws up to six places, opens the first name on Politics > Government, and checks the geometry.
+// Draws up to six places, opens up to six names on Politics > Government, and checks each card's geometry:
+// the name beside the bust, no sideways scroll, and every column ending inside the panel.
 // BENCH_SEED replays one world. Run against a fresh bench: node tests/src/bench/person-card-politics.browser.mjs
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -38,50 +39,85 @@ try {
       .first()
       .click();
     await page.waitForTimeout(600);
-    const name = page.locator("#sheet-body .nm").first();
-    if (!(await name.count())) {
+    const names = page.locator("#sheet-body .nm, #sheet-body .member-card");
+    const total = Math.min(6, await names.count());
+    if (!total) {
       passedOver.push(`${where}: no name on Government`);
       await page.context().close();
       continue;
     }
-    await name.click();
-    await page.locator("#person").waitFor({ state: "visible" });
-    await page.waitForTimeout(900);
-    const bust = page.locator("#person .mxbust").first();
-    if (!(await bust.count())) {
-      passedOver.push(`${where}: the card has no bust`);
+    let opened = 0;
+    for (let at = 0; at < total; at += 1) {
+      // A card's close brings back the Government page: open it afresh for the next name.
+      if (at) {
+        if (await page.locator("#person-close").isVisible())
+          await page.locator("#person-close").click();
+        if (!(await page.locator("#sheet-tabs").isVisible())) {
+          await page
+            .locator('#rings [data-tab="politics"]')
+            .first()
+            .evaluate((e) => e.click());
+          await page.waitForTimeout(700);
+        }
+        await page
+          .locator("#sheet-tabs button", { hasText: "Government" })
+          .first()
+          .click();
+        await page.waitForTimeout(500);
+      }
+      await names.nth(at).click();
+      await page.locator("#person").waitFor({ state: "visible" });
+      await page.waitForTimeout(900);
+      if (!(await page.locator("#person .mxbust").count())) continue;
+      opened += 1;
+      const geometry = await page.evaluate(() => {
+        const box = (selector) =>
+          document.querySelector(selector)?.getBoundingClientRect();
+        const left = document.querySelector("#person .mx3left");
+        const panel = box("#person");
+        return {
+          who: document.querySelector("#person .strip-name")?.textContent,
+          bust: box("#person .mxbust"),
+          name: box("#person .strip-name"),
+          sideways: left.scrollWidth - left.clientWidth,
+          // How far any column of the card runs past the foot of its panel.
+          past: Math.max(
+            ...[
+              ...document.querySelectorAll(
+                "#person .strip-screen, #person .mx3left, #person .mx3main, #person .mx3col",
+              ),
+            ].map((n) => n.getBoundingClientRect().bottom - panel.bottom),
+          ),
+        };
+      });
+      console.log(
+        `Seed: ${life.seed} Place: ${life.placeName}; ${geometry.who}: bust right ${Math.round(geometry.bust.right)}, name left ${Math.round(geometry.name.left)}, past the panel ${Math.round(geometry.past)}`,
+      );
+      assert.ok(
+        geometry.name.left >= geometry.bust.right - 1,
+        `${where}: ${geometry.who}'s name starts at ${Math.round(geometry.name.left)}, under the bust that ends at ${Math.round(geometry.bust.right)}`,
+      );
+      assert.ok(
+        geometry.sideways <= 1,
+        `${where}: the bust column scrolls sideways by ${geometry.sideways} px`,
+      );
+      assert.ok(
+        geometry.past <= 1,
+        `${where}: ${geometry.who}'s card runs ${Math.round(geometry.past)} px past the foot of its panel`,
+      );
+      assert.deepEqual(
+        (await page.evaluate(scanScrollers, "#person")).filter(
+          (row) => !row.full,
+        ),
+        [],
+        `${where}: ${geometry.who}'s card scrolls with room to spare`,
+      );
+    }
+    if (!opened) {
+      passedOver.push(`${where}: no card had a bust`);
       await page.context().close();
       continue;
     }
-    const geometry = await page.evaluate(() => {
-      const box = (selector) =>
-        document.querySelector(selector)?.getBoundingClientRect();
-      const left = document.querySelector("#person .mx3left");
-      return {
-        bust: box("#person .mxbust"),
-        name: box("#person .strip-name"),
-        column: box("#person .mx3left"),
-        sideways: left.scrollWidth - left.clientWidth,
-      };
-    });
-    console.log(
-      `Seed: ${life.seed} Place: ${life.placeName}; bust right ${Math.round(geometry.bust.right)}, name left ${Math.round(geometry.name.left)}`,
-    );
-    assert.ok(
-      geometry.name.left >= geometry.bust.right - 1,
-      `${where}: the name starts at ${Math.round(geometry.name.left)}, under the bust that ends at ${Math.round(geometry.bust.right)}`,
-    );
-    assert.ok(
-      geometry.sideways <= 1,
-      `${where}: the bust column scrolls sideways by ${geometry.sideways} px`,
-    );
-    assert.deepEqual(
-      (await page.evaluate(scanScrollers, "#person")).filter(
-        (row) => !row.full,
-      ),
-      [],
-      `${where}: the card scrolls with room to spare`,
-    );
     reached += 1;
     await page.context().close();
   }
