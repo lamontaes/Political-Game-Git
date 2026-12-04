@@ -526,6 +526,7 @@
 /tests/src/core2/bank-deposits.test.ts @lamontaes
 /tests/src/core2/bookkeeping.test.ts @lamontaes
 /tests/src/core2/budgets.test.ts @lamontaes
+/tests/src/core2/town-plan-reads-its-law.test.ts @lamontaes
 /tests/src/core2/business.test.ts @lamontaes
 /tests/src/core2/contracts-bribe.test.ts @lamontaes
 /tests/src/core2/contracts.test.ts @lamontaes
