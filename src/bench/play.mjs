@@ -5933,8 +5933,9 @@ function cutBodyToRows(root) {
       continue;
     foot = Math.max(foot, box.getBoundingClientRect().bottom);
   }
-  if (!foot) return;
-  const top = body.getBoundingClientRect().top;
+  const { top, bottom } = body.getBoundingClientRect();
+  // A list's foot past the body's own is under the scroll, not a row the body ends on.
+  if (!foot || foot >= bottom - 1) return;
   const pad = parseFloat(getComputedStyle(body).paddingBottom) || 0;
   body.style.maxHeight = `${Math.ceil((foot - top) / uiScale() + pad)}px`;
 }
