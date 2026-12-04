@@ -81,6 +81,13 @@
       ],
       "why": "The line before is about calling it a win, not a line about the opponent, so cutting it has no antecedent."
     },
+    "1maxr2ixdfw": {
+      "keys": [
+        "scene-talk.follow-confront.i-m-not-threatening-anyone-i-m-telling-you-how-bill-looks-from-here",
+        "scene-talk.reply-disagree.i-m-your-side-bill-i-d-rather-tell-you-to-your-face-than-have-you-hear-it-from-someone-else"
+      ],
+      "why": "The donor is denying a threat; the reply's 'hear it from someone else' has nothing to point at there, so the second sentence does not follow."
+    },
     "1ngwjtl1knu": {
       "keys": [
         "scene-talk.follow-answer.best-place-is-where-opponent-did-best-but-i-can-t-tell-you-more-than-that-the-re",
@@ -110,5 +117,5 @@
       "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
     }
   },
-  "yesHash": "1popfblzg7e"
+  "yesHash": "0q0p3h9a2vk"
 }
