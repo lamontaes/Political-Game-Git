@@ -23,6 +23,9 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
   );
   const words = ctx.controls.bill ?? {};
   const pageWords = ctx.controls.billPage ?? {};
+  // A bill that has become law is read as law: what it did, with the amount before beside the one in
+  // force now, not "what it would do" and "in force today".
+  const law = ["signed", "enacted", "overridden"].includes(stage.status);
   // The bill's number and its body's name over the room that body works in (the government
   // screen's own room picture for that body); none when the body has no picture.
   const band = await ctx
@@ -164,7 +167,7 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
       voteLabel: words.vote ?? "",
       band,
       stage: stageNodes,
-      estimateLabel: words.estimate ?? "",
+      estimateLabel: (law ? words.estimateDone : words.estimate) ?? "",
       // The budget lines the bill sets, this year beside last year's.
       extra: billFigures({
         view,
@@ -235,10 +238,10 @@ export async function openBillPaper(ctx, billId, show, back, backLabel) {
           })(),
         };
       }),
-      blank: ctx.billEstimate(paper, { estimate: {} }),
+      blank: ctx.billEstimate(paper, { estimate: {} }, law),
       sections: paper.sections.map((section) => ({
         text: section.text ?? paper.title,
-        estimate: ctx.billEstimate(paper, section),
+        estimate: ctx.billEstimate(paper, section, law),
         inserted: view.sections[section.index]?.inserted ?? null,
         struck: view.sections[section.index]?.struck ?? null,
         amends: view.sections[section.index]?.amends?.citation ?? null,
