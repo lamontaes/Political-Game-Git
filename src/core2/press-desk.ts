@@ -780,6 +780,8 @@ interface DeskScoring {
   readonly p: (key: string) => number;
   /** The week's weighed rows, built by the first step that needs them: an issue that can print nothing never weighs them. */
   readonly base: () => readonly DeskRow[];
+  /** The open items the rows are made from, before any weighing: what the weighing keeps is these, in this order. */
+  readonly candidates: readonly WireItem[];
   readonly taken: Set<string>;
   readonly bills: Set<string>;
   readonly racesTold: Set<string>;
@@ -937,7 +939,7 @@ function fileBriefsColumn(
   outlet: DeskOutlet,
   filer: string,
   routine: readonly WireItem[],
-  { p, base, taken, out, hasRoom, spend }: DeskScoring,
+  { p, base, candidates, taken, out, hasRoom, spend }: DeskScoring,
 ): void {
   const spent = ctx.weekSpent?.(outlet);
   const space = p("briefsPerOutletWeek") - (spent?.briefs ?? 0);
@@ -957,31 +959,35 @@ function fileBriefsColumn(
   // A column with no space left prints nothing, and the meetings brief is the
   // only other thing here: with neither to print, the column is not built.
   if (space <= 0 && !meetingsBrief) return;
-  const column = base()
-    .filter(
-      (row) =>
-        !taken.has(row.item.id) &&
-        BRIEF_KINDS.has(row.item.kind) &&
-        usualSpace(row.item, p) > 0 &&
-        (!RECORD_BRIEFS.has(row.item.kind) ||
-          wellOverUsual(row.item) ||
-          // The town's one log runs in its paper of record, and once: if
-          // the record changed hands after another outlet printed it, the
-          // new record does not print it again.
-          (outlet.id === ctx.recordOutletId?.() &&
-            !ctx.printedAnywhere?.(row.item.id))),
-    )
-    .map((row) => ({
-      ...row,
-      score:
-        usualSpace(row.item, p) *
-        row.proximity *
-        (1 +
-          p("storyReaderCareWeight") * row.readerCare +
-          p("storyPeopleWeight") * row.people +
-          p("storyRenownWeight") * row.renown),
-    }))
-    .sort((a, b) => b.score - a.score || tieOrder(a.item, b.item));
+  const inColumn = (item: WireItem): boolean =>
+    !taken.has(item.id) &&
+    BRIEF_KINDS.has(item.kind) &&
+    usualSpace(item, p) > 0 &&
+    (!RECORD_BRIEFS.has(item.kind) ||
+      wellOverUsual(item) ||
+      // The town's one log runs in its paper of record, and once: if
+      // the record changed hands after another outlet printed it, the
+      // new record does not print it again.
+      (outlet.id === ctx.recordOutletId?.() &&
+        !ctx.printedAnywhere?.(item.id)));
+  // The column reads only the item, so with no open item that could go in it
+  // (or no space left) the rows are not weighed.
+  const column =
+    space > 0 && candidates.some(inColumn)
+      ? base()
+          .filter((row) => inColumn(row.item))
+          .map((row) => ({
+            ...row,
+            score:
+              usualSpace(row.item, p) *
+              row.proximity *
+              (1 +
+                p("storyReaderCareWeight") * row.readerCare +
+                p("storyPeopleWeight") * row.people +
+                p("storyRenownWeight") * row.renown),
+          }))
+          .sort((a, b) => b.score - a.score || tieOrder(a.item, b.item))
+      : [];
   let rank = 0;
   for (const row of column) {
     if (rank >= space) break;
@@ -1350,35 +1356,34 @@ export function runDesk(
   // still made here, in the followers' order, as reading them would have.
   let weighed: DeskRow[] | undefined;
   const base = (): readonly DeskRow[] => (weighed ??= weigh());
+  const candidates = open.filter(
+    (item) =>
+      !told.has(item.id) &&
+      item.kind !== LETTER_KIND &&
+      !ownEndorsements.includes(item),
+  );
   const weigh = (): DeskRow[] => {
     const care = readerCare(api, followers, new Set(open.map((i) => i.topic)));
-    return open
-      .filter(
-        (item) =>
-          !told.has(item.id) &&
-          item.kind !== LETTER_KIND &&
-          !ownEndorsements.includes(item),
-      )
-      .map((item) => ({
-        item,
-        proximity: p(
-          (outlet.tier === "national" ? NATIONAL_PROXIMITY : PROXIMITY)[
-            item.level
-          ],
+    return candidates.map((item) => ({
+      item,
+      proximity: p(
+        (outlet.tier === "national" ? NATIONAL_PROXIMITY : PROXIMITY)[
+          item.level
+        ],
+      ),
+      readerCare: Math.max(care.get(item.topic) ?? 0, amountMove(item)),
+      people: Math.log1p(
+        Math.max(
+          item.subjectIds.filter(inTown).length + countedInTown(item),
+          involved(item),
         ),
-        readerCare: Math.max(care.get(item.topic) ?? 0, amountMove(item)),
-        people: Math.log1p(
-          Math.max(
-            item.subjectIds.filter(inTown).length + countedInTown(item),
-            involved(item),
-          ),
-        ),
-        renown: Math.log1p(
-          item.subjectIds.filter((id) => isPublicFigure(api, id)).length +
-            (item.officialIds ?? []).filter((id) => holdsHighOffice(api, id))
-              .length,
-        ),
-      }));
+      ),
+      renown: Math.log1p(
+        item.subjectIds.filter((id) => isPublicFigure(api, id)).length +
+          (item.officialIds ?? []).filter((id) => holdsHighOffice(api, id))
+            .length,
+      ),
+    }));
   };
   const taken = new Set<string>();
   // The bills and races this outlet has a story on this week: one story
@@ -1417,6 +1422,7 @@ export function runDesk(
   const scoring: DeskScoring = {
     p,
     base,
+    candidates,
     taken,
     bills,
     racesTold,
