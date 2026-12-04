@@ -107443,10 +107443,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.state-tell.i-heard-they-asked-you-to-run-before-you-answer-you-should-know-what-it-costs-a",
+      "key": "scene-talk.state-tell.i-heard-they-asked-you-to-run-you-should-know-what-it-costs-a-household-in-place",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "I heard they asked you to run. Before you answer, you should know what it costs a household in {place}: evenings, money, and your name in the paper every week.",
+      "text": "I heard they asked you to run. You should know what it costs a household in {place}: evenings, money, and your name in the paper every week.",
       "uses": [
         {
           "subject": "scene",
@@ -107801,10 +107801,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.they-left-out-how-public-it-is-everything-you-ve-said-or-done-in-place-gets-read",
+      "key": "scene-talk.follow-answer.they-left-out-how-public-it-is-people-in-place-will-have-an-opinion-about-your-j",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "They left out how public it is. Everything you've said or done in {place} gets read back to you.",
+      "text": "They left out how public it is. People in {place} will have an opinion about your job and your past.",
       "uses": [
         {
           "subject": "scene",
@@ -108337,10 +108337,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-fair-running-in-place-is-your-call-and-i-ll-help-whichever-way-you-go",
+      "key": "scene-talk.follow-accept.that-s-fair-running-for-office-is-your-call-and-i-ll-help-whichever-way-you-go",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "That's fair. Running in {place} is your call, and I'll help whichever way you go.",
+      "text": "That's fair. Running for {office} is your call, and I'll help whichever way you go.",
       "uses": [
         {
           "subject": "scene",
@@ -108350,7 +108350,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "disagree",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108364,10 +108364,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.alright-i-ve-said-what-i-think-about-place-and-the-decision-is-yours-i-ll-help-w",
+      "key": "scene-talk.follow-accept.alright-i-ve-said-what-i-think-about-running-for-office-and-the-decision-is-your",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. I've said what I think about {place}, and the decision is yours. I'll help whichever way you go.",
+      "text": "Alright. I've said what I think about running for {office}, and the decision is yours. I'll help whichever way you go.",
       "uses": [
         {
           "subject": "scene",
@@ -108377,7 +108377,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "disagree",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108391,10 +108391,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.i-understand-whatever-you-decide-about-running-in-place-my-door-is-open-and-so-i",
+      "key": "scene-talk.follow-accept.i-understand-whatever-you-decide-about-office-my-door-is-open-and-so-is-my-phone",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "I understand. Whatever you decide about running in {place}, my door is open and so is my phone.",
+      "text": "I understand. Whatever you decide about {office}, my door is open and so is my phone.",
       "uses": [
         {
           "subject": "scene",
@@ -108404,7 +108404,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "disagree",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108418,10 +108418,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-press.think-about-it-a-little-longer-before-you-answer-them-a-decision-about-place-sho",
+      "key": "scene-talk.follow-press.think-about-it-a-little-longer-a-decision-about-office-shouldn-t-be-rushed",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Think about it a little longer before you answer them. A decision about {place} shouldn't be rushed.",
+      "text": "Think about it a little longer. A decision about {office} shouldn't be rushed.",
       "uses": [
         {
           "subject": "scene",
@@ -108431,7 +108431,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "disagree",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108445,10 +108445,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-press.i-m-not-asking-you-to-agree-with-me-i-m-asking-you-not-to-decide-about-place-in",
+      "key": "scene-talk.follow-press.i-m-not-asking-you-to-agree-with-me-i-m-asking-you-not-to-decide-about-office-in",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "I'm not asking you to agree with me. I'm asking you not to decide about {place} in a hurry.",
+      "text": "I'm not asking you to agree with me. I'm asking you not to decide about {office} in a hurry.",
       "uses": [
         {
           "subject": "scene",
@@ -108458,7 +108458,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "disagree",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108472,10 +108472,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-press.you-can-disagree-with-me-and-still-be-wrong-about-running-in-place-talk-to-someo",
+      "key": "scene-talk.follow-press.ask-me-anything-you-like-about-running-for-office-and-then-disagree-if-you-still",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "You can disagree with me and still be wrong about running in {place}. Talk to someone who has done it.",
+      "text": "Ask me anything you like about running for {office}, and then disagree if you still want to.",
       "uses": [
         {
           "subject": "scene",
@@ -108485,7 +108485,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "disagree",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108499,10 +108499,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-promise.whatever-you-decide-about-running-in-place-you-can-come-to-me-i-mean-that",
+      "key": "scene-talk.follow-promise.whatever-you-decide-about-office-you-can-come-to-me-i-mean-that",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "Whatever you decide about running in {place}, you can come to me. I mean that.",
+      "text": "Whatever you decide about {office}, you can come to me. I mean that.",
       "uses": [
         {
           "subject": "scene",
@@ -108512,7 +108512,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "thank",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108526,10 +108526,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-promise.if-you-say-yes-come-and-see-me-before-you-file-in-place-there-s-a-lot-i-d-want-y",
+      "key": "scene-talk.follow-promise.if-you-do-run-for-office-come-and-see-me-before-you-file-there-s-a-lot-i-d-want",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "If you say yes, come and see me before you file in {place}. There's a lot I'd want you to hear first.",
+      "text": "If you do run for {office}, come and see me before you file. There's a lot I'd want you to hear first.",
       "uses": [
         {
           "subject": "scene",
@@ -108539,7 +108539,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "thank",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108553,10 +108553,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-promise.i-ll-stand-by-you-in-place-run-or-not",
+      "key": "scene-talk.follow-promise.whether-you-go-for-office-or-not-i-ll-stand-by-you",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "I'll stand by you in {place}, run or not.",
+      "text": "Whether you go for {office} or not, I'll stand by you.",
       "uses": [
         {
           "subject": "scene",
@@ -108566,7 +108566,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "thank",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108580,10 +108580,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-ask.what-would-make-it-easier-to-say-yes-in-place",
+      "key": "scene-talk.follow-ask.what-would-make-running-for-office-easier",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "What would make it easier to say yes in {place}?",
+      "text": "What would make running for {office} easier?",
       "uses": [
         {
           "subject": "scene",
@@ -108593,7 +108593,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "tell",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108607,10 +108607,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-ask.what-s-the-part-that-worries-you-most-about-running-in-place",
+      "key": "scene-talk.follow-ask.what-worries-you-most-about-running-for-office",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "What's the part that worries you most about running in {place}?",
+      "text": "What worries you most about running for {office}?",
       "uses": [
         {
           "subject": "scene",
@@ -108620,7 +108620,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "tell",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108646,7 +108646,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-would-make-it-easier-to-say-yes-in-place",
+          "after": "scene-talk.follow-ask.what-would-make-running-for-office-easier",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108673,7 +108673,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-would-make-it-easier-to-say-yes-in-place",
+          "after": "scene-talk.follow-ask.what-would-make-running-for-office-easier",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108700,7 +108700,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-s-the-part-that-worries-you-most-about-running-in-place",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-running-for-office",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108727,7 +108727,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-s-the-part-that-worries-you-most-about-running-in-place",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-running-for-office",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108754,7 +108754,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-s-the-part-that-worries-you-most-about-running-in-place",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-running-for-office",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108766,6 +108766,33 @@
         "key": "routine"
       },
       "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-press.then-ask-the-party-straight-out-why-they-picked-you-you-re-owed-an-answer-before",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Then ask the party straight out why they picked you. You're owed an answer before you decide about {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-disagree.it-isn-t-the-running-that-worries-me-name-it-s-the-party-s-reasons-for-asking",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "press",
+        "key": "routine"
+      },
+      "bearing": "firm",
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
@@ -108823,10 +108850,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-thank.thanks-for-telling-me-that-helps-me-know-where-you-stand-on-running-in-place",
+      "key": "scene-talk.follow-thank.thanks-for-telling-me-that-helps-me-know-where-you-stand-on-running-for-office",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thanks for telling me. That helps me know where you stand on running in {place}.",
+      "text": "Thanks for telling me. That helps me know where you stand on running for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -108836,7 +108863,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "answer",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108850,10 +108877,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-thank.i-appreciate-you-being-straight-with-me-about-running-in-place",
+      "key": "scene-talk.follow-thank.i-appreciate-you-being-straight-with-me-about-running-for-office",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "I appreciate you being straight with me about running in {place}.",
+      "text": "I appreciate you being straight with me about running for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -108863,7 +108890,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "answer",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108931,10 +108958,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-name-i-ll-weigh-it-before-i-answer-the-party",
+      "key": "scene-talk.reply-thank.thank-you-name-i-ll-weigh-that",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you, {name}. I'll weigh it before I answer the party.",
+      "text": "Thank you, {name}. I'll weigh that.",
       "uses": [
         {
           "subject": "scene",
@@ -109007,7 +109034,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.they-left-out-how-public-it-is-everything-you-ve-said-or-done-in-place-gets-read",
+          "after": "scene-talk.follow-answer.they-left-out-how-public-it-is-people-in-place-will-have-an-opinion-about-your-j",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -109220,64 +109247,36 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-name-i-m-glad-you-said-that",
-      "move": "reply-thank",
-      "kind": "spoken",
-      "text": "Thank you, {name}. I'm glad you said that.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "thank",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "promise",
-          "requiresFacts": ["cause-party-asked", "name"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "thank",
-        "key": "routine"
-      },
-      "bearing": "warm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.reply-thank.thanks-name-i-ll-remember-that",
-      "move": "reply-thank",
-      "kind": "spoken",
-      "text": "Thanks, {name}. I'll remember that.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "thank",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "promise",
-          "requiresFacts": ["cause-party-asked", "name"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "thank",
-        "key": "routine"
-      },
-      "bearing": "steady",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.close-promise.sleep-on-it-whatever-you-decide-about-place-i-d-like-to-hear-it-from-you",
+      "key": "scene-talk.close-promise.whatever-you-decide-about-office-i-d-like-to-hear-it-from-you",
       "move": "close-promise",
       "kind": "spoken",
-      "text": "Sleep on it. Whatever you decide about {place}, I'd like to hear it from you.",
+      "text": "Whatever you decide about {office}, I'd like to hear it from you.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.close-promise.place-will-still-be-here-tomorrow-whatever-you-decide",
+      "move": "close-promise",
+      "kind": "spoken",
+      "text": "{place} will still be here tomorrow, whatever you decide.",
       "uses": [
         {
           "subject": "scene",
@@ -109300,10 +109299,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.close-promise.go-home-and-think-place-will-still-be-here-tomorrow",
+      "key": "scene-talk.close-promise.take-your-time-i-ll-be-here-if-you-want-to-talk-about-running-for-office-again",
       "move": "close-promise",
       "kind": "spoken",
-      "text": "Go home and think. {place} will still be here tomorrow.",
+      "text": "Take your time. I'll be here if you want to talk about running for {office} again.",
       "uses": [
         {
           "subject": "scene",
@@ -109312,33 +109311,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "requiresFacts": ["cause-party-asked", "place"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "promise",
-        "key": "routine"
-      },
-      "bearing": "calm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.close-promise.take-your-time-i-ll-be-here-if-you-want-to-talk-about-running-in-place-again",
-      "move": "close-promise",
-      "kind": "spoken",
-      "text": "Take your time. I'll be here if you want to talk about running in {place} again.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "promise",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
