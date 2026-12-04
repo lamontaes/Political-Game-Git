@@ -9,6 +9,8 @@ import { writeFileSync } from "node:fs";
 import { BenchPlayer } from "../../src/bench/player";
 import { buildBenchWorld } from "../../src/bench/world";
 import {
+  floorDecide,
+  floorView,
   leaveHoldsToCharacter,
   ordersDecide,
   ordersView,
@@ -69,6 +71,8 @@ for (
   else if (packet?.kind === "stop") {
     for (const item of ordersView(core))
       ordersDecide(core, item.entryId, "decline");
+    // A legislator's floor vote is left to the character, or the stop never clears.
+    for (const bill of floorView(core)) floorDecide(core, bill.billId, "own");
     leaveHoldsToCharacter(core);
     player.resume({ kind: "stop", pauseId: packet.pauseId });
   } else if (packet?.kind === "choice")
