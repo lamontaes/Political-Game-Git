@@ -1905,6 +1905,11 @@ async function talkTo(otherId, momentId) {
   const opened = await post(
     `/api/talk/open?otherId=${encodeURIComponent(otherId)}${occasion}`,
   );
+  // A scene that waited for the two of you to meet plays in place of the talk.
+  if (opened?.sceneMomentId) {
+    await showStory(opened.sceneMomentId);
+    return;
+  }
   renderTalk(opened);
   // Nothing to say opens no box (the server answers none): the room is handed
   // back, as after a talk's end.
@@ -2661,6 +2666,8 @@ async function visit(organizationId) {
   $("card-place").textContent = v.name;
   // The visit's hour moved the clock: the card shows the new time.
   if (v.packet) renderPacket(v.packet);
+  // Someone here was waited on by a scene: it plays now.
+  if (v.sceneMomentId) await showStory(v.sceneMomentId);
 }
 
 // ---- Go home from a place: the trip back, then the room the day has you in ----
