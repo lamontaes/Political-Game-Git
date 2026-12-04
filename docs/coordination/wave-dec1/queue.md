@@ -7,6 +7,8 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 - At every wake, fetch main and read your section.
 - Take your first unfinished item and build it to its Done when.
 - Work each item on its own branch, named `<role>/<item>` (for example `elections/e1`).
+- **Lines in your PR** (CTO, Dec. 3, 9:50 p.m. ET). A line fails when one reader of three fails it. The session whose PR carries a failed line deletes it or changes it in place, and it is read again; a failed line never stays (owner, Dec. 2: "No, don't block. Remove. Change."). New lines are Story's. The one exception is #11377's passed confront reply, "Is that your business?", which ships until Story B's SB5 replaces it.
+- **A pass counts as the second read** only when each reader read the line inside its played exchange, as the PR body quotes it at three drawn places (owner, Nov. 26). A read of bare lines is read again with those quotes, and no replay is needed.
 - **Use the advisor liberally** (owner, Nov 26 and Dec 2): before every change, every design choice, every post that claims something, and before you say an item is up.
 - **An item is finished for you the moment you post one of these on #10703.** You don't wait for the CTO's mark:
   - "<session>: <item> up as #N", with its PR marked ready and the proof in its body;
@@ -191,6 +193,7 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
   1. `done (posted 02:24 UTC: 12 pass, 8 fail)` Elections' E8: the 21 lines it changed in place on `elections/e8` (its 01:12 UTC post), at Packanack Lake, NJ, Youngsville, LA and East Montpelier, VT.
   2. `done (posted 01:54 UTC: 8 pass, 1 fails)` Screens' #11372: the nine letter lines among its 244 Journal lines.
 - **SP11, first: read again what changes after a failed read** (deputy CTO, Dec. 3, 9:30 p.m. ET). By SP10's method, read each line changed in place after your SP10 fails, as each is posted up again: Congress's C7 reply on #11369 ("Congress: C7 up as #11369") and Elections' changed E8 lines on #11377 ("Elections: E8 up as #11377"). A deleted line needs no read.
+  - **First, SP10's passes again** (CTO, Dec. 3, 9:50 p.m. ET): your 01:54 and 02:24 UTC readers read bare lines. Read #11372's eight passed letter lines and #11377's twelve passed lines again, each inside its played exchange as the PR body quotes it. Until then those passes don't count toward a merge.
   - **Done when:** each re-read is posted with a verdict per line ("Speed: SP11 posted").
   - **Done when:** both reads are posted, with a verdict per line ("Speed: SP10 posted").
 - **SP8. Rows 5 to 10 of your SP5 table, read for repeats:** `performPlanned` (`src/core2/life.ts:465`, 6.8 s), the press calendar (`press.ts:481`, 3.65 s), world legislating (`world-legislating.ts:1146`, 3.5 s), meetings (`meetings.ts:160`, 2.95 s), jobs (`jobs.ts:5773`, 2.3 s) and the office day (`office-day.ts:686`, 2.0 s). Use SP5's method: count the repeats, then cut only what's exact.
