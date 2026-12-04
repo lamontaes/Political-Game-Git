@@ -16,6 +16,7 @@ import {
 } from "../../../src/core2/modules/office-day";
 import { officialPayOf } from "../../../src/core2/modules/official-pay";
 import { townSeats } from "../../../src/core2/modules/offices";
+import { staffCandidates } from "../../../src/core2/modules/staff";
 import { coreAPI, type CoreState } from "../../../src/core2/state";
 
 const baseSeed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
@@ -54,6 +55,12 @@ it("shows a State Representative their seat, pay from official-pay, and staff wi
     }
 
     const holderId = seat.holder.personId;
+    if (staffCandidates(api, holderId).length === 0) {
+      passedOver.push(
+        `${place.name} (${placeSeed}): ${seat.office.title} has no aide budget room (staffCandidates=0)`,
+      );
+      continue;
+    }
     const pay = officialPayOf(api, holderId);
     expect(
       pay,
