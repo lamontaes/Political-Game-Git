@@ -970,7 +970,9 @@ function holdPlayerIfDue(api: CoreAPI, row: MeetingRow): void {
   const hasVote = row.agenda.some(
     (id) => !row.takenUp.includes(id) && billOf(api, id)?.status === "drafted",
   );
-  const ownBill = row.agenda.some((id) => billOf(api, id)?.sponsorId === player);
+  const ownBill = row.agenda.some(
+    (id) => billOf(api, id)?.sponsorId === player,
+  );
   // A seat could decide a vote of a body this small (the seat count is the
   // body's own record); how the others lean is not read here, since the
   // player would learn the count from it.
