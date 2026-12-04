@@ -226,7 +226,16 @@ describe("English part banks", () => {
             .replace(/\{[\w-]+\},?/g, "")
             .trim()
             .split(/\s+/);
-          expect(words.length).toBeLessThanOrEqual(bank.maxWords);
+          // CTO, Dec 2 00:52 on #10703 (Story lead: for Story Home): the
+          // conversation bank's answers to a stand (the why-answer and the
+          // takes) may run to 16 words, the owner's Oct 16 rule "Not every
+          // line short; some carry an argument or a reason". Nothing else moves.
+          const answersAStand =
+            name === "conversation.json" &&
+            /^own-view-(back|take)/.test(part.move);
+          expect(words.length).toBeLessThanOrEqual(
+            answersAStand ? Math.max(bank.maxWords, 16) : bank.maxWords,
+          );
         }
       });
 
