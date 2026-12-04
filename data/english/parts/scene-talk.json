@@ -109099,10 +109099,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-disagree.that-s-your-experience-name-mine-may-be-different",
+      "key": "scene-talk.reply-disagree.i-m-not-sure-that-would-work-for-me-name",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "That's your experience, {name}. Mine may be different.",
+      "text": "I'm not sure that would work for me, {name}.",
       "uses": [
         {
           "subject": "scene",
