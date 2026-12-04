@@ -1,7 +1,7 @@
 /**
  * The swearing-in's facts say the office's level and its state (owner, Dec 3,
  * Story B's SB1 gap: a real oath names the level's constitution). A player
- * is sworn into one seat of each level at a drawn place, the way a count seats
+ * is sworn into one seat of each class of office at a drawn place, the way a count seats
  * a winner (`seatWinner`), and the facts the scene reads (`swornLevelFacts`,
  * which `composeBinding` merges into the scene's facts) come from the offices
  * engine's own rows: `level-<level>` for the level, `state` for the state's
@@ -24,8 +24,28 @@ import { stateInSentence } from "../../../src/director/words";
 import { swornOffice, TOOK_OFFICE } from "../../../src/director/swearing-in";
 
 const SEED = process.env.GOLDEN_PATH_SEED ?? randomBytes(20).toString("hex");
-/** One office kind of each level of government a player may be sworn into. */
-const KINDS = ["council", "county-board", "governor", "us-house", "president"];
+/**
+ * One seat of each class of office a player may be sworn into, picked by the
+ * level and jurisdiction the offices engine's rows hold (a territory has no
+ * council or president, the District's mayor sits at the state level).
+ */
+const CLASSES: readonly {
+  readonly name: string;
+  readonly pick: (office: { level: string; jurisdiction: string }) => boolean;
+}[] = [
+  { name: "city", pick: (o) => o.level === "city" },
+  { name: "township", pick: (o) => o.level === "township" },
+  { name: "county", pick: (o) => o.level === "county" },
+  { name: "state", pick: (o) => o.level === "state" },
+  {
+    name: "federal seat of a state",
+    pick: (o) => o.level === "federal" && o.jurisdiction !== "US",
+  },
+  {
+    name: "president",
+    pick: (o) => o.level === "federal" && o.jurisdiction === "US",
+  },
+];
 
 it(`the swearing-in's facts carry the office's level and state at a drawn place (seed ${SEED})`, () => {
   setBookkeeping(false);
@@ -34,16 +54,18 @@ it(`the swearing-in's facts carry the office's level and state at a drawn place 
   const stateName = stateInSentence(coreStateName(place.state.slice(3))!);
   const seen: string[] = [];
   const passedOver: string[] = [];
-  for (const kind of KINDS) {
+  for (const { name: kind, pick } of CLASSES) {
     const world = buildBenchWorld(place.seed, gameStartDate(), {
       twoLevel: true,
       placeKey: place.key,
     });
     const { core } = world;
     const api = coreAPI(core);
-    const found = townSeats(api).find((row) => row.office.kind === kind);
+    const found = townSeats(api).find((row) =>
+      pick(row.office as unknown as { level: string; jurisdiction: string }),
+    );
     if (!found) {
-      passedOver.push(`${kind}: this place's world holds no such seat`);
+      passedOver.push(`${kind}: this place's world holds no such office`);
       continue;
     }
     const playerId = core.playerId!;
@@ -104,10 +126,10 @@ it(`the swearing-in's facts carry the office's level and state at a drawn place 
   process.stdout.write(
     `swearing-in level and state at ${where}: ${seen.join(", ")}; passed over: ${passedOver.join("; ") || "none"}\n`,
   );
-  // A place with no seat of a kind is named above; it must still hold a city
-  // or county seat and a state one, or the test proved nothing.
+  // Every place holds a state-level office and a federal seat of its state (a
+  // delegate's, in a territory); any other class missing is named above.
   expect(
-    seen.length,
+    seen.filter((row) => /^(state|federal seat of a state)=/.test(row)),
     `${where}: passed over ${passedOver.join("; ")}`,
-  ).toBeGreaterThanOrEqual(3);
+  ).toHaveLength(2);
 }, 300_000);

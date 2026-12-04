@@ -647,8 +647,9 @@ export function lawFactsOfCause(
 /**
  * Where an oath is taken, as the swearing-in's lines read it (owner, Dec 3,
  * Story B's SB1: a real oath names the office's level and its state's
- * constitution): `level-city`, `level-county`, `level-state` or
- * `level-federal` for the level of government the office sits in, and `state`
+ * constitution): `level-city`, `level-township`, `level-county`,
+ * `level-state` or `level-federal` for the level of government the office sits
+ * in (the level its row in the offices engine holds), and `state`
  * for the state's name as a sentence says it ("Ohio", "the District of
  * Columbia"), absent for the presidency, which belongs to no one state.
  */
