@@ -1,4 +1,4 @@
-/* global process, URL, console */
+/* global process, URL, console, document */
 // The person card opened from Politics stands as the People card does: the bust in its own column
 // and the name beside it, not under it (S8, Dec 3; Yigo, Guam, seed fee68eee: the card's column was
 // 320 px for a 440 px bust, so the bust slid under the name and its column scrolled sideways).
