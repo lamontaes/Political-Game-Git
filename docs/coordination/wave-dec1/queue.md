@@ -49,19 +49,20 @@ Each row says whether a ruling on record decided it or it is a bridge. What the 
 
 1. **Story B's oath set in SB1 offers two stances** (Story B, 05:28 UTC). **Decided on record, not a bridge:** `OWNER-DECISIONS.md:327` (owner, Nov. 10): "it's also allowed to have less than 4 options sometimes ... Or you may only have 2 options in the scene because you have to make a choice ... So just up to 4." Also `docs/play-first/LAW.md:59`. SB1 keeps the arc's two stances; each must still be a different answer. Withdrawn from the CTO's list.
 2. **C11's two kept school lines in #11380** ("Honestly? Scared." and "I read all of them. Some people at {school}..."). **Bridge.** The CTO's 10:20 p.m. line had 13 lines deleted because C11 left them unplayable; Congress found these two still play. Rules read: `AGENTS.md` ("Every bank piece plays unless the owner's grades reject it") and `OWNER-DECISIONS.md:49` (a failed line is changed or deleted, never kept and filtered). Both stay until Speed's SP12 read in place, and by this file's top rule a line one reader of three fails is changed or deleted. For the CTO: confirm they stay.
-3. **SA2's lead-votes subtree** (Story A, 04:59 UTC). **Bridge, by the CTO's 11:03 p.m. line** on the no-place chain (a line that can't play is deleted) and `OWNER-DECISIONS.md:49`. Story A plays a contested won race, one with a lead, at three drawn places with `place` set. An uncontested win never offers the margin lines (Congress, #10703, 06:16 UTC), so it doesn't count. R4's force route (#11349) may reach one. If neither line prints in a contested win, SA2 deletes the subtree; if either prints, Congress grades it as played. For the CTO: confirm.
+3. **SA2's lead-votes subtree** (Story A, 04:59 UTC). **Bridge, by the CTO's 11:03 p.m. line** on the no-place chain (a line that can't play is deleted) and `OWNER-DECISIONS.md:49`. Story A plays a contested won race, one with a lead, at three drawn places with `place` set. An uncontested win never offers the margin lines (Congress, #10703, 06:16 UTC), so it doesn't count. R4's force route (#11349) can't reach one: its `race-won` row (`src/bench/dev-views/scene-force-map.json:123-129`) names one fixed person as the winner, so it stages nothing for the player (Congress and Story A, #10703, 06:29 UTC). A win is played. Contested wins so far: Crofton, NE (Story A, seed `6e7d9522`, 135 votes ahead), where neither line prints; Congress's contested wins count toward the same three. If neither line prints in a contested win, SA2 deletes the subtree; if either prints, Congress grades it as played. For the CTO: confirm.
 4. **Closing the rest of the triage table at once** (the deputy's 12:52 a.m. ask). **Bridge:** no ruling found on closing old PRs in bulk. The deputy keeps to 20 per check-in, each head checked against its queue line, as the deputy's standing goal says. The all-at-once ask stays for the CTO.
 5. **Test changes waiting on the CTO's line on #10377: not bridged.** Rule: `AGENTS.md`, "How done is proven": "No session edits the checks that judge it ... unless a CTO line on the crew's thread approves that exact pull request."
    - **#10370:** red on main at its seed (`dee3bdfc`, 05:55 UTC): "Bridger, South Dakota ... counted groups stand for 24 of 12 counted people". Your 04:04 line approves it if red. It edits the old path `src/core2/purchase-tax-counted-reach.test.ts`, so Speed re-cuts it as SP13 below. Your line names the new PR, and #10370 closes as superseded by it.
    - **R13's check fix: decided on record that it waits.** The CTO, #10703, 04:49 UTC: "The PR: tests only. ... My test-change line goes on #10377 once it's up." R13 goes up tonight and merges after that line. #11380, #11389 and #11393 wait on it.
    - **Elections' two test asks for #11377 (E8)** (06:00 UTC):
      - **`filing-walkthrough`: decided on record that it waits.** Your 04:04 line set its shape on its own red-main PR, and your line goes on #10377. Elections puts that PR up tonight as a draft.
-     - **`filing-visit-talk`: decided on record, no test edit.** The check on main (`tests/src/bench/filing-visit-talk.test.ts:181-190`, "one screen names a thing once") isn't edited without the CTO's line (`AGENTS.md`, "How done is proven"), so the lines change to meet it. Speed's readers failed these replies for the same kind of repeat. (Corrected at 1:30 a.m. ET: the rule `person-said-by-role-pronoun-or-relationship` first cited here covers people, not offices.) The lines change: a non-file reply doesn't name the seat, and it carries a different insert (owner, Nov. 16: every line is rewritten through the engine with inserts, `OWNER-DECISIONS.md:281-284`). That includes Elections' rewrite of "Is that your business?", which the CTO's 11:03 line ruled must be changed in place to fit everywhere it plays. Main's own red on that test, a different failure, is posted with its first error and queued as red-main work.
+     - **`filing-visit-talk`: decided on record, no test edit.** The check on main (`tests/src/bench/filing-visit-talk.test.ts:181-190`, "one screen names a thing once") isn't edited without the CTO's line (`AGENTS.md`, "How done is proven"), so the lines change to meet it. Speed's readers failed these replies for the same kind of repeat. (Corrected at 1:30 a.m. ET: the rule `person-said-by-role-pronoun-or-relationship` first cited here covers people, not offices.) The lines change: a reply offered beside the filing doesn't name the seat (what the check reads, `:181-190`), and it carries a different insert (owner, Nov. 16: every line is rewritten through the engine with inserts, `OWNER-DECISIONS.md:281-284`). (Corrected at 1:38 a.m. ET: the confront reply "Is that your business?" is Story B's to word in SB5, by row 10, not Elections'.) Main's own red on that test, a different failure, is posted with its first error and queued as red-main work.
    - **#11393** (E4's fixture) and **SA3's `line-inserts` change** (#11389, against your Dec. 2 approval at `8f5caacd`) wait on your line as well.
 6. **SA3's other red, `most-specific-line-wins`:** no ruling needed for a read. Reader reads whether it is R13's beat fault and posts it. Any change to that test joins row 5.
 7. **Restart lines** are replaced tonight by the deputy's direct messages to quiet sessions (owner, Dec. 4: "if you can send them messages, if you need to interrupt them, etc., go ahead"). There are none for the Neon sessions.
 8. **Story A's SA7, how to turn the sameness gate green** (Story A, #10703, 06:15 UTC: red in all five kinds since the gate came in, and only more differently built lines can fix it). **Bridge.** Grepped the rulings sources for "sameness"; the owner's words rule, as `docs/coordination/refactor/story-split-2026-11-26.md:21` gives it, makes the gate one of a part's tests, and the CTO's 10:20 p.m. line sets the batch rule while main is red. Nothing decides adding lines across five kinds, and the Drive search for "sameness gate" found nothing on point. Tonight is one pilot, SA7a (the Inaugural send-off frame). For the CTO: the other four kinds, and whether to regenerate the gate's inputs, which predate the `said` fact (Story A, 06:14 UTC).
 9. **SA6's sameness numbers** (#11398, Story A, 06:14 UTC). On the committed inputs they match main, because its two lines can't play there. On fresh rows its pair rate is 9.0% against main's 8.6%. By the CTO's 10:20 rule a batch that changes lines is no worse than main on the same inputs, which it meets. For the CTO: whether fresh rows count. Congress grades it meanwhile.
+10. **Who words E8's confront reply "Is that your business?"** (the deputy's own two lines disagreed). **Decided on record, not a bridge:** E8's line below, "Story B rewrites the ones still in it (SB5)", and the CTO's 11:03 p.m. line (a new line from a session that isn't Story's doesn't ship as a failed line). The deputy's 1:20 a.m. post told Elections to change it in place; that is withdrawn (1:38 a.m. ET). Elections deletes its version on `elections/e8` if `tests/src/bench/filing-counter-petition.test.ts` still passes without it (`:150` asks the clerk's first round for 3 or more replies), and SB5 brings Story B's two rewrites. If the test fails without it, the reply stays as it is at `188b6139` until the deputy answers the failure, and that answer becomes a row here.
 
 ## Elections
 
@@ -73,9 +74,9 @@ Each row says whether a ruling on record decided it or it is a bridge. What the 
   - **Play the counter through the bench**, as Reader did at Marietta, OH. The road can't make your played packet: it files through `/api/file` and never opens the counter (Elections, 22:40 UTC; E7 fixes the road).
   - **Done when:** the golden-path check fails on main and passes on your branch; `tests/src/bench/filing-walkthrough.test.ts` and `tests/src/bench/filing-rule-office.test.ts` pass; in Renee's save, replayed to the filing window, the clerk speaks and offers the filing; the counter is quoted as played at three drawn places, with `words:rules`, `guards` and the sameness gate green; and you post "Elections: E8 up as #N".
   - **Again, first** (deputy CTO, Dec. 3, 9:30 p.m. ET; Speed's SP10 read, #10703, 02:24 UTC). Of the 20 lines Speed's three blind Opus readers read, 8 failed: lines 2, 3, 6, 8, 10, 11, 19 and 20 of its table, and the sets 1 to 3, 4 to 7 and 10 to 13. Change or delete each failed line in place on `elections/e8`, by this item's rule. Line 8 is your own new confront reply: delete it if the set keeps three stances with "Is that your business?" (passed); otherwise leave it and say so. Fold in the two reader notes your body leaves open (the `{seat}` said in full three times in one choice set, and the one first-filing statement that always plays), or post why not. Then post "Elections: E8 up as #11377" again, with each changed line quoted as played at drawn places, and Speed reads them (SP11). This comes before E7.
-  - **Its two new confront replies** (deputy CTO, Dec. 3, 9:30 p.m. ET): "Does it matter if I've run before? I'm here to file." (failed by one reader of three) and "Is that your business?" (passed) are new lines from a session that isn't Story's, and #11377 calls them placeholders. Story B rewrites the ones still in it (SB5). **Ruled** (CTO, Dec. 3, 11:03 p.m. ET): neither ships as a failed line. "Is that your business?" now fails 3 of 3 after the clerk's filing-done lines (Speed, 03:33 UTC), so it is changed in place to fit everywhere it plays, or deleted, and no gate keeps it from the lines it failed after. The same holds for E8's other lines that fail only after certain clerk lines.
+  - **Its two new confront replies** (deputy CTO, Dec. 3, 9:30 p.m. ET): "Does it matter if I've run before? I'm here to file." (failed by one reader of three) and "Is that your business?" (passed) are new lines from a session that isn't Story's, and #11377 calls them placeholders. Story B rewrites the ones still in it (SB5). **Ruled** (CTO, Dec. 3, 11:03 p.m. ET): neither ships as a failed line. "Is that your business?" now fails 3 of 3 after the clerk's filing-done lines (Speed, 03:33 UTC), so it is changed in place to fit everywhere it plays, or deleted, and no gate keeps it from the lines it failed after. The same holds for E8's other lines that fail only after certain clerk lines. **Story B words it** (deputy CTO, Dec. 4, 1:38 a.m. ET; bridges row 10): delete your version on `elections/e8` if `filing-counter-petition` still passes without it; otherwise leave it at `188b6139` and post the failure.
   - **`filing-walkthrough`** (CTO, Dec. 3, 11:03 p.m. ET; Elections, 03:42 UTC). Since E6 (#11371) the clerk refuses a second office on one election day where the law bars it, so at 3 of 4 drawn seeds the test finds no second race (`tests/src/bench/filing-walkthrough.test.ts:186-191`). If it's red on main by seed, fix it on its own PR, not inside #11377. The shape: the first-filing checks run at every drawn place, and only the second-race step draws from places whose law allows two offices on one ballot, as `one-office-per-ballot.test.ts` does, naming the places passed over. The CTO's test-change line goes on #10377.
-  - **Again, after SP11** (deputy CTO, Dec. 4, 12:45 a.m. ET; Speed's SP11 read of `2505f4a680`, #10703, 04:25 UTC). By the rule at the top, a line one reader of three fails has failed. Change in place or delete each: the one-name and one-signature petition lines (3 of 3); the two place answers that name a petition or its names, after the no-petition and filing-done stretches (3 of 3); the closes "Good. Then I'll leave the campaign..." (2 of 3) and "Then you know more than most..." (1 of 3); the ask replies R2 and R3 as a set (2 of 3: two wordings of one meaning); "Is that your business?..." (1 of 3); and "...is done, and no signatures are asked here" in both lines it opens (1 of 3). An answer whose own words name a petition or its signatures may carry the petition fact, since that gate names a fact its words need. Before changing the replies one reader failed for saying the board's full name again, read what the game fills `{office}` with at Youngsville. "Thanks. I'll start collecting names for {office} today." needs its own read: post whether it still plays after a stretch with no petition. Then post "Elections: E8 up as #11377" again, and Speed reads the changed lines (SP11).
+  - **Again, after SP11** (deputy CTO, Dec. 4, 12:45 a.m. ET; Speed's SP11 read of `2505f4a680`, #10703, 04:25 UTC). By the rule at the top, a line one reader of three fails has failed. Change in place or delete each: the one-name and one-signature petition lines (3 of 3); the two place answers that name a petition or its names, after the no-petition and filing-done stretches (3 of 3); the closes "Good. Then I'll leave the campaign..." (2 of 3) and "Then you know more than most..." (1 of 3); the ask replies R2 and R3 as a set (2 of 3: two wordings of one meaning); "...is done, and no signatures are asked here" in both lines it opens (1 of 3). The confront reply "Is that your business?..." (1 of 3) is Story B's, by the line above. An answer whose own words name a petition or its signatures may carry the petition fact, since that gate names a fact its words need. Before changing the replies one reader failed for saying the board's full name again, read what the game fills `{office}` with at Youngsville. "Thanks. I'll start collecting names for {office} today." needs its own read: post whether it still plays after a stretch with no petition. Then post "Elections: E8 up as #11377" again, and Speed reads the changed lines (SP11).
 - `done #11362` **E4: the meeting invitation's reply pairs** (Story's #11334, head `adf717df` on `story-lead/party-meeting-invite-scene`). Its `guards` is red on 13 reply pairs with no verdict (rule `reply-second-move-follows-the-first`). Cut `elections/e4` from that head.
   - **Fold Story Home's 11 verdicts** (#10703, 15:52 UTC, the JSON in its post). Drop `23256vbinmt`, which the lead voided at 15:49 UTC.
   - **Play the two new pairs, then judge them as played:** `0fqm9jbflwl` and `1qk3t782xky` (the lead's 15:49 UTC sheet). Run `composed.ts --road --seed road-1 --yes-to invite-meeting`, plus a drawn seed, and choose the decline and accept replies after "Would you think about it?". Use his plain-sense test first ("would a plain person know exactly what this means and say it out loud?"). Post each verdict with the line as it printed.
@@ -162,6 +163,9 @@ Each row says whether a ruling on record decided it or it is a bridge. What the 
 
 - **R16, after R13: the concession and the victory know the margin** (deputy CTO, Dec. 4, 12:45 a.m. ET; your R15, #10703, 04:49 UTC). The concession call's lines can't know whether a race was close: `raceMargin` (`src/director/race-margin.ts`) reads it, but only the Journal and the conversation call it. Engine only, as R12 was: give the `concession-call` and `victory-night` scenes one fact per `raceMargin` value (your `margin-close`, `margin-middle` and `margin-wide`, plus one for a race with no rival if the lines need it), read from the race's result record. **First:** post which lines in `scene-talk` require a fact named `margin`, which scenes they belong to, and what gives each scene that fact. Election night's returns give `margin` as a vote count (`src/bench/election-night.ts:342`). Where a concession line needs the count, it comes from the same result record, under the same key, never a second count.
   - **Done when:** at three drawn races, one close and one wide among them, the two scenes' facts carry the margin `raceMargin` gives; a test fails on main; the PR is up; and you post "Reader: for Story" with the lines that say a race was close and carry no margin gate.
+
+- **R17, after R16, read first: dev mode can't cause a won race for the player** (deputy CTO, Dec. 4, 1:40 a.m. ET; Congress and Story A, #10703, 06:29 UTC). The force route's `race-won` row (`src/bench/dev-views/scene-force-map.json:123-129`) is a bare `election-result` event whose `winnerId` is one fixed person (`person_20db1acaeb2996b6`). It stages nothing for the player and carries no lead and no margin, so SA2's lines and R16's can only be read by drawing lives until one wins. The owner's Nov. 14 rule asks that every effect and scene can be caused from dev mode and traced there, and the pool item `dev-force-every-scene-through-its-writer` gives the method: one recipe per cause kind, calling the module's own writer, as the legislature's recipes seat a player through the offices engine's dev start. **First:** post how dev mode could cause a won race for the player, with a lead from the count, through the elections engine's own writers, with file and line, what it would write, and what it must never write by hand.
+  - **Done when:** "Reader: R17 posted" with the route and its files. The deputy numbers the build from it.
 
 ## Congress
 
@@ -411,6 +415,7 @@ Story A's rules (above) are yours too. Story B brings lines to scenes that play 
   - **Also rewrite #11377's two confront replies** (deputy CTO, Dec. 3, 9:30 p.m. ET), which Elections calls placeholders: "Does it matter if I've run before? I'm here to file." and "Is that your business?". Change them in place, and keep three stances in the set (`tests/src/bench/filing-counter-petition.test.ts` asserts it).
   - **Also, Speed's two E8 reader notes, which need new lines** (deputy CTO, Dec. 3, 10:38 p.m. ET): the `{seat}` said in full three times in one choice set, and the one first-filing statement that always plays.
   - **Where it plays** (deputy CTO, Dec. 4, 1:30 a.m. ET; Elections, #10703, 06:01 UTC): Louisiana bars a second office on one ballot (`src/core2/data/elections/one-office-per-ballot.json`), so at Youngsville the second filing never comes. Play it at three drawn places where both hold: the state allows a second filing (Elections names AL, CT, NY, PA, RI, SC, VT and WI) and the race needs no petition. Name the places passed over.
+  - **Again, before it goes up** (deputy CTO, Dec. 4, 1:38 a.m. ET; Story B, #10703, 06:27 UTC). SB5 sits on `2505f4a6`, one commit behind #11377's head `188b6139`, which already drops "Good. Then I'll leave the campaign for {office} to you." and rewords the confront reply. Merge it, never rebase, and keep your two confront rewrites (bridges row 10). Then run `filing-visit-talk` and `filing-counter-petition` on the merge, and post their failures beside main's: most of the new replies carry `{office}`, and the first test fails a reply offered beside the filing that names the seat. Jamestown and Cheraw make two places; Youngsville never reaches the second filing, so draw a third. Add your trap (the director drops a follow that ends in a question) as one dated Gotcha line in `story-writer`, both mirrors, in SB5's PR.
   - **Done when:** the scene plays at three such drawn places, and you post "Story B: SB5 up for grading as #N".
 - **SB2. The mentor's 68 lines in #11299** (Story Filing's `mentor-advice`; no grade is posted for them). Supersede #11299 and merge main in. His Q9 note (`notes/sitting-1.md` line 251): "yes, but not always I mean you could also get that information from the clerk". The mentor is one way in, never every life's. The advice plays the morning after the party asks the player to run, which needs the Story lead's #11356 (Reader's R11). Until that is on main, merge #11356 into a local copy only to play it. #11299's one red test (`tests/src/director/political-asks.test.ts`, the advice case) is that staging, not the lines.
   - **Done when:** the lines are read as played in three lives where the mentor comes (Marpi, Northern Mariana Islands, from #11356's body, and two drawn), every failed line is changed or deleted, and you post "Story B: SB2 up for grading as #N".
@@ -490,92 +495,92 @@ The deputy CTO's old-PR triage, Dec. 3 (#10703, 02:49 and 03:08 UTC). Each line 
   - **The Codex writers' review drafts** (deputy CTO, Dec. 4, 12:45 a.m. ET, read against main: none of their lines is in a bank on main; each writes a file under `docs/story/review/`). The held hearing: #10426, and #10473 with its `legislature.ts` and `purpose-arcs.json` change. The study committee: #10437, with its `purpose-scene.ts` facts. The party chair's invitation: #10439. The hearing witness: #10441 and #10449. A resident on a law in force: #10452, #10454 and #10464. Floor questions: #10494. Floor debates: a bottle deposit, #10505, with its `floor-debate-facts.ts`, `legislature.ts` and `purpose-scene.ts` code first; a union fee, #10578; rent stabilization, #10589.
   - Reader's R5 "for Story" list (#10703, 03:28 UTC): the Journal repeats at Whitehall and Danby, a council candidate asked about handgun ages and power-plant carbon, and the day-one lines.
 
-**The PRs these lines carry** (CTO, Dec. 3, 11:07 p.m. ET, read from GitHub): each PR's branch and head. A PR closes with the triage comment once its line above is on main; its branch stays.
+**The PRs these lines carry** (CTO, Dec. 3, 11:07 p.m. ET, read from GitHub): each PR's branch and head, and its state (updated by the deputy, Dec. 4, 1:40 a.m. ET). A PR closes with the triage comment once its line above is on main; its branch stays.
 
 | PR     | Branch                                          | Head         | State  |
 | ------ | ----------------------------------------------- | ------------ | ------ |
-| #9256  | `claude/project-thread-x53b5q`                  | `3aab65c983` | open   |
-| #9512  | `claude/project-thread-sfqbmk`                  | `23f616a9cb` | open   |
-| #9537  | `claude/project-thread-ofr4cj`                  | `cde9f9f8bd` | open   |
-| #9612  | `claude/project-thread-8fxsy5-exec`             | `98c90febd8` | open   |
-| #9795  | `claude/blockers-warm-up`                       | `6c2dc536d9` | open   |
-| #9840  | `claude/story-addresses-unit4`                  | `2d6683095c` | open   |
-| #9853  | `claude/screens-campaign-board`                 | `c9fbfbd493` | open   |
-| #9865  | `claude/pins-labor-employer-review`             | `abfbebe216` | open   |
-| #9868  | `claude/happy-bell-8rj52e-pins-27`              | `01c3100771` | open   |
-| #9878  | `claude/screens-election-night`                 | `716acd37aa` | open   |
-| #9914  | `claude/red-main-circumstance-holds`            | `6ceef41710` | open   |
-| #9921  | `claude/happy-bell-8rj52e-pins-18`              | `ee02b11fad` | open   |
-| #9922  | `claude/pins-books-campaign-money`              | `4efc4be30b` | open   |
-| #9932  | `claude/pins-labor-wider-market`                | `66e3f6c387` | open   |
-| #9943  | `claude/pins-population-live-count`             | `33d89ec483` | open   |
-| #9946  | `claude/pins-books-cold-ask`                    | `68ed015b90` | open   |
-| #9960  | `claude/story-board-devmode`                    | `65e4109e16` | open   |
-| #10088 | `claude/project-thread-v3rl66`                  | `ffb8fd72a6` | open   |
-| #10126 | `claude/story-lines-after-office-2`             | `665dece2d6` | open   |
-| #10136 | `claude/story-lines-briefing-serve`             | `95f9b97322` | open   |
-| #10200 | `claude/labor-law-wiring-bargaining`            | `487bb96574` | open   |
-| #10201 | `claude/fixer-income-tax-question-follows-rate` | `a0dcb88bc9` | open   |
+| #9256  | `claude/project-thread-x53b5q`                  | `3aab65c983` | closed |
+| #9512  | `claude/project-thread-sfqbmk`                  | `23f616a9cb` | closed |
+| #9537  | `claude/project-thread-ofr4cj`                  | `cde9f9f8bd` | closed |
+| #9612  | `claude/project-thread-8fxsy5-exec`             | `98c90febd8` | closed |
+| #9795  | `claude/blockers-warm-up`                       | `6c2dc536d9` | closed |
+| #9840  | `claude/story-addresses-unit4`                  | `2d6683095c` | closed |
+| #9853  | `claude/screens-campaign-board`                 | `c9fbfbd493` | closed |
+| #9865  | `claude/pins-labor-employer-review`             | `abfbebe216` | closed |
+| #9868  | `claude/happy-bell-8rj52e-pins-27`              | `01c3100771` | closed |
+| #9878  | `claude/screens-election-night`                 | `716acd37aa` | closed |
+| #9914  | `claude/red-main-circumstance-holds`            | `6ceef41710` | closed |
+| #9921  | `claude/happy-bell-8rj52e-pins-18`              | `ee02b11fad` | closed |
+| #9922  | `claude/pins-books-campaign-money`              | `4efc4be30b` | closed |
+| #9932  | `claude/pins-labor-wider-market`                | `66e3f6c387` | closed |
+| #9943  | `claude/pins-population-live-count`             | `33d89ec483` | closed |
+| #9946  | `claude/pins-books-cold-ask`                    | `68ed015b90` | closed |
+| #9960  | `claude/story-board-devmode`                    | `65e4109e16` | closed |
+| #10088 | `claude/project-thread-v3rl66`                  | `ffb8fd72a6` | closed |
+| #10126 | `claude/story-lines-after-office-2`             | `665dece2d6` | closed |
+| #10136 | `claude/story-lines-briefing-serve`             | `95f9b97322` | closed |
+| #10200 | `claude/labor-law-wiring-bargaining`            | `487bb96574` | closed |
+| #10201 | `claude/fixer-income-tax-question-follows-rate` | `a0dcb88bc9` | closed |
 | #10279 | `train/nov18b`                                  | `472e340bb5` | closed |
-| #10287 | `claude/story-point-home`                       | `30689d5cf4` | open   |
-| #10298 | `claude/laws-labor-one-subject-nov23`           | `f48c1ec521` | open   |
-| #10324 | `claude/pt-records-c1`                          | `eb700e6395` | open   |
-| #10332 | `claude/project-thread-2j1a75-announce-ways`    | `266210bb73` | open   |
-| #10340 | `red-main-told-story-said-as-topic`             | `7347cc3862` | open   |
-| #10343 | `claude/labor-held-job-own-date`                | `db5ccc0dd9` | open   |
-| #10359 | `claude/project-thread-2j1a75-council-form-2`   | `2d22b936dc` | open   |
-| #10368 | `claude/labor-town-lines-carry`                 | `f341bec6c7` | open   |
-| #10371 | `red-main-voucher-first-due`                    | `52ce410b72` | open   |
-| #10374 | `claude/screens-county-officials`               | `2a6e495ee5` | open   |
-| #10398 | `claude/project-thread-2j1a75-town-executive`   | `64b8d9335c` | open   |
-| #10404 | `fixera/force-map-names-the-player`             | `7921e2a727` | open   |
-| #10406 | `red-main-m0-05-adult-entrant`                  | `ccda722928` | open   |
-| #10428 | `codex/writer-a-governor-briefing`              | `003c5c4a0f` | open   |
-| #10440 | `codex/writer-a-office-hours`                   | `a5f26af127` | open   |
-| #10442 | `codex/writer-a-workforce-services`             | `37ef8219e1` | open   |
-| #10446 | `codex/writer-a-referral-closings`              | `4e390c929d` | open   |
-| #10455 | `codex/writer-a-governor-defer`                 | `344054fea0` | open   |
-| #10459 | `codex/writer-a-wage-intake`                    | `446f3dacdb` | open   |
-| #10460 | `codex/writer-a-wage-closings`                  | `84e41297b7` | open   |
-| #10462 | `codex/writer-a-wage-questions`                 | `3c3e21d2fb` | open   |
-| #10463 | `codex/writer-a-wage-decision-date`             | `c7eaef1103` | open   |
-| #10465 | `codex/writer-a-cut-balance`                    | `e75e7e3fba` | open   |
-| #10468 | `codex/writer-a-partial-restoration`            | `78139d9e87` | open   |
-| #10470 | `codex/writer-a-budget-replies`                 | `76e3b932a0` | open   |
-| #10471 | `codex/writer-b-closed-party-invite`            | `ac26c896e5` | open   |
-| #10474 | `codex/writer-a-case-problem-facts`             | `c49882eb8f` | open   |
-| #10475 | `codex/writer-a-budget-answers`                 | `c44a56536b` | open   |
-| #10478 | `codex/writer-a-direct-budget-bargain`          | `72318b3854` | open   |
-| #10480 | `codex/writer-b-hearing-child`                  | `92a8126211` | open   |
-| #10481 | `codex/writer-a-return-declaration`             | `9b2311903c` | open   |
-| #10483 | `codex/writer-b-study-finding-news`             | `c72d75fd1a` | open   |
-| #10484 | `codex/writer-a-job-search-answers`             | `a88d07bc7a` | open   |
-| #10486 | `codex/writer-a-desk-roll-call`                 | `350f03d20d` | open   |
-| #10489 | `codex/writer-b-debating-chamber`               | `a3713f1824` | open   |
-| #10490 | `codex/writer-a-desk-report-back`               | `ad99e6ee7a` | open   |
-| #10499 | `codex/writer-a-unopposed-desk`                 | `51a72aa0c9` | open   |
-| #10503 | `codex/writer-a-highway-cut`                    | `b72bb94dc4` | open   |
-| #10508 | `claude/pt-board-petition-short`                | `cab743ba45` | open   |
-| #10527 | `codex/writer-a-desk-budget-wording`            | `37024825f8` | open   |
-| #10530 | `codex/writer-a-fare-veto`                      | `9ad41b3840` | open   |
-| #10535 | `codex/writer-a-fare-sponsor-requests`          | `a869a41d00` | open   |
-| #10540 | `codex/writer-a-fare-answers`                   | `eeb776e07c` | open   |
-| #10547 | `codex/writer-a-fare-petition-wording`          | `4f262a8a44` | open   |
-| #10549 | `codex/writer-a-fare-budget-exchanges`          | `87edf656de` | open   |
-| #10555 | `codex/writer-a-public-briefing`                | `cccafc26f4` | open   |
-| #10556 | `codex/writer-a-governor-return-records`        | `0216ef1b90` | open   |
-| #10559 | `codex/writer-a-wage-waiting-replies`           | `69a918772a` | open   |
-| #10560 | `codex/writer-a-layoff-requests`                | `83bdcf2c54` | open   |
-| #10562 | `claude/pt-records-news-back`                   | `ef0a14df94` | open   |
-| #10564 | `codex/writer-a-workforce-referral-details`     | `d773368f74` | open   |
-| #10565 | `codex/writer-a-worker-turnaway`                | `1b5e439761` | open   |
-| #10566 | `codex/writer-a-workforce-followups`            | `fb5d1b8237` | open   |
-| #10567 | `codex/writer-a-governor-questions`             | `f548801a40` | open   |
-| #10568 | `codex/writer-a-signed-instructions`            | `ef7a7ecc83` | open   |
-| #10569 | `codex/writer-a-fare-signature`                 | `700f357258` | open   |
-| #10570 | `codex/writer-a-fare-rider-thanks`              | `4b40080b25` | open   |
-| #10574 | `codex/writer-a-fare-doorway`                   | `bc6829ad83` | open   |
-| #10606 | `story/ask-vote-asked-before`                   | `21faba4684` | open   |
+| #10287 | `claude/story-point-home`                       | `30689d5cf4` | closed |
+| #10298 | `claude/laws-labor-one-subject-nov23`           | `f48c1ec521` | closed |
+| #10324 | `claude/pt-records-c1`                          | `eb700e6395` | closed |
+| #10332 | `claude/project-thread-2j1a75-announce-ways`    | `266210bb73` | closed |
+| #10340 | `red-main-told-story-said-as-topic`             | `7347cc3862` | closed |
+| #10343 | `claude/labor-held-job-own-date`                | `db5ccc0dd9` | closed |
+| #10359 | `claude/project-thread-2j1a75-council-form-2`   | `2d22b936dc` | closed |
+| #10368 | `claude/labor-town-lines-carry`                 | `f341bec6c7` | closed |
+| #10371 | `red-main-voucher-first-due`                    | `52ce410b72` | closed |
+| #10374 | `claude/screens-county-officials`               | `2a6e495ee5` | closed |
+| #10398 | `claude/project-thread-2j1a75-town-executive`   | `64b8d9335c` | closed |
+| #10404 | `fixera/force-map-names-the-player`             | `7921e2a727` | closed |
+| #10406 | `red-main-m0-05-adult-entrant`                  | `ccda722928` | closed |
+| #10428 | `codex/writer-a-governor-briefing`              | `003c5c4a0f` | closed |
+| #10440 | `codex/writer-a-office-hours`                   | `a5f26af127` | closed |
+| #10442 | `codex/writer-a-workforce-services`             | `37ef8219e1` | closed |
+| #10446 | `codex/writer-a-referral-closings`              | `4e390c929d` | closed |
+| #10455 | `codex/writer-a-governor-defer`                 | `344054fea0` | closed |
+| #10459 | `codex/writer-a-wage-intake`                    | `446f3dacdb` | closed |
+| #10460 | `codex/writer-a-wage-closings`                  | `84e41297b7` | closed |
+| #10462 | `codex/writer-a-wage-questions`                 | `3c3e21d2fb` | closed |
+| #10463 | `codex/writer-a-wage-decision-date`             | `c7eaef1103` | closed |
+| #10465 | `codex/writer-a-cut-balance`                    | `e75e7e3fba` | closed |
+| #10468 | `codex/writer-a-partial-restoration`            | `78139d9e87` | closed |
+| #10470 | `codex/writer-a-budget-replies`                 | `76e3b932a0` | closed |
+| #10471 | `codex/writer-b-closed-party-invite`            | `ac26c896e5` | closed |
+| #10474 | `codex/writer-a-case-problem-facts`             | `c49882eb8f` | closed |
+| #10475 | `codex/writer-a-budget-answers`                 | `c44a56536b` | closed |
+| #10478 | `codex/writer-a-direct-budget-bargain`          | `72318b3854` | closed |
+| #10480 | `codex/writer-b-hearing-child`                  | `92a8126211` | closed |
+| #10481 | `codex/writer-a-return-declaration`             | `9b2311903c` | closed |
+| #10483 | `codex/writer-b-study-finding-news`             | `c72d75fd1a` | closed |
+| #10484 | `codex/writer-a-job-search-answers`             | `a88d07bc7a` | closed |
+| #10486 | `codex/writer-a-desk-roll-call`                 | `350f03d20d` | closed |
+| #10489 | `codex/writer-b-debating-chamber`               | `a3713f1824` | closed |
+| #10490 | `codex/writer-a-desk-report-back`               | `ad99e6ee7a` | closed |
+| #10499 | `codex/writer-a-unopposed-desk`                 | `51a72aa0c9` | closed |
+| #10503 | `codex/writer-a-highway-cut`                    | `b72bb94dc4` | closed |
+| #10508 | `claude/pt-board-petition-short`                | `cab743ba45` | closed |
+| #10527 | `codex/writer-a-desk-budget-wording`            | `37024825f8` | closed |
+| #10530 | `codex/writer-a-fare-veto`                      | `9ad41b3840` | closed |
+| #10535 | `codex/writer-a-fare-sponsor-requests`          | `a869a41d00` | closed |
+| #10540 | `codex/writer-a-fare-answers`                   | `eeb776e07c` | closed |
+| #10547 | `codex/writer-a-fare-petition-wording`          | `4f262a8a44` | closed |
+| #10549 | `codex/writer-a-fare-budget-exchanges`          | `87edf656de` | closed |
+| #10555 | `codex/writer-a-public-briefing`                | `cccafc26f4` | closed |
+| #10556 | `codex/writer-a-governor-return-records`        | `0216ef1b90` | closed |
+| #10559 | `codex/writer-a-wage-waiting-replies`           | `69a918772a` | closed |
+| #10560 | `codex/writer-a-layoff-requests`                | `83bdcf2c54` | closed |
+| #10562 | `claude/pt-records-news-back`                   | `ef0a14df94` | closed |
+| #10564 | `codex/writer-a-workforce-referral-details`     | `d773368f74` | closed |
+| #10565 | `codex/writer-a-worker-turnaway`                | `1b5e439761` | closed |
+| #10566 | `codex/writer-a-workforce-followups`            | `fb5d1b8237` | closed |
+| #10567 | `codex/writer-a-governor-questions`             | `f548801a40` | closed |
+| #10568 | `codex/writer-a-signed-instructions`            | `ef7a7ecc83` | closed |
+| #10569 | `codex/writer-a-fare-signature`                 | `700f357258` | closed |
+| #10570 | `codex/writer-a-fare-rider-thanks`              | `4b40080b25` | closed |
+| #10574 | `codex/writer-a-fare-doorway`                   | `bc6829ad83` | closed |
+| #10606 | `story/ask-vote-asked-before`                   | `21faba4684` | closed |
 | #10617 | `claude/pt-carryover-budget-desk`               | `cd20448d34` | open   |
 | #11132 | `claude/pensive-shannon-swjz95-resource`        | `01e7d441a9` | open   |
 | #11134 | `claude/pt-person-card-port`                    | `0bddfb4568` | open   |
@@ -583,19 +588,19 @@ The deputy CTO's old-PR triage, Dec. 3 (#10703, 02:49 and 03:08 UTC). Each line 
 | #11139 | `claude/pt-box-red-budget-amend`                | `c200c158bd` | open   |
 | #11146 | `claude/pensive-shannon-swjz95-chair`           | `e52ecd6040` | open   |
 | #11182 | `story-speeches/local-frame`                    | `64338231e1` | open   |
-| #10426 | `codex/writer-b-held-dialogue`                  | `cbbc8ac426` | open   |
-| #10437 | `codex/writer-b-study-dialogue`                 | `c888c937d0` | open   |
-| #10439 | `codex/writer-b-off-year-party`                 | `5adcf33a1e` | open   |
-| #10441 | `codex/writer-b-witness-dialogue`               | `730064dc44` | open   |
-| #10449 | `codex/writer-b-witness-answers`                | `1c2f27e28f` | open   |
-| #10452 | `codex/writer-b-law-street`                     | `c8a0396bef` | open   |
-| #10454 | `codex/writer-b-paycheck-street`                | `fd9b92166f` | open   |
-| #10464 | `codex/writer-b-paycheck-followups`             | `da77a5a935` | open   |
-| #10473 | `codex/writer-b-hearing-reconsidered`           | `a1e4fde050` | open   |
-| #10494 | `codex/writer-b-floor-reasons`                  | `e04125735e` | open   |
-| #10505 | `codex/writer-b-deposit-floor`                  | `20cc7d2344` | open   |
-| #10578 | `codex/writer-b-fee-floor`                      | `872cbb27f5` | open   |
-| #10589 | `codex/writer-b-rent-floor`                     | `75332e461c` | open   |
+| #10426 | `codex/writer-b-held-dialogue`                  | `cbbc8ac426` | closed |
+| #10437 | `codex/writer-b-study-dialogue`                 | `c888c937d0` | closed |
+| #10439 | `codex/writer-b-off-year-party`                 | `5adcf33a1e` | closed |
+| #10441 | `codex/writer-b-witness-dialogue`               | `730064dc44` | closed |
+| #10449 | `codex/writer-b-witness-answers`                | `1c2f27e28f` | closed |
+| #10452 | `codex/writer-b-law-street`                     | `c8a0396bef` | closed |
+| #10454 | `codex/writer-b-paycheck-street`                | `fd9b92166f` | closed |
+| #10464 | `codex/writer-b-paycheck-followups`             | `da77a5a935` | closed |
+| #10473 | `codex/writer-b-hearing-reconsidered`           | `a1e4fde050` | closed |
+| #10494 | `codex/writer-b-floor-reasons`                  | `e04125735e` | closed |
+| #10505 | `codex/writer-b-deposit-floor`                  | `20cc7d2344` | closed |
+| #10578 | `codex/writer-b-fee-floor`                      | `872cbb27f5` | closed |
+| #10589 | `codex/writer-b-rent-floor`                     | `75332e461c` | closed |
 
 ## Story (the Max account)
 
