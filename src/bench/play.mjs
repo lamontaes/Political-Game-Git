@@ -2732,7 +2732,7 @@ function billEstimate(paper, section, law = false) {
   const words = controls.bill ?? {};
   // Law in force: the left cell is what stood before it, the right what stands now.
   const todayLabel = (law ? words.before : words.today) ?? "";
-  const newLabel = (law ? words.nowLaw : words.proposed) ?? "";
+  const newLabel = (law ? words.afterLaw : words.proposed) ?? "";
   const est = section.estimate;
   const lines = [];
   if (est.statute) lines.push(`${words.amends ?? ""} ${est.statute}`);

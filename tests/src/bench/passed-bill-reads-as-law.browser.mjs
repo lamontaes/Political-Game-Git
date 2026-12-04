@@ -1,8 +1,8 @@
 /* global process, URL, console, document, fetch, setTimeout */
 // A passed bill reads as law, and Your office does not overlap (S7, Congress's C5 path, Dec 3): a
 // member drafts a bill, every member votes yes through dev mode, the floor holds and the bill
-// becomes law. The bill's paper then says its effect, with the amount before beside the one
-// in force now (never "What it would do" or "In force today"), and no row of Your office runs
+// becomes law. The bill's paper then says its effect, with the amount before beside the one it sets
+// (never "What it would do" or "In force today"), and no row of Your office runs
 // into the next.
 // Builds a world with the Advanced start (a place drawn from the seed) and steps in as a
 // member of a body. BENCH_SEED replays a world; SHOTS_DIR saves the screens.
@@ -116,11 +116,15 @@ try {
     const draftTab = page.locator('.office-tabs [data-office="draft"]');
     if (await draftTab.isVisible()) await draftTab.click();
     // Writing a bill opens from the board: a list of subjects beside the chosen one's page.
-    // A seat with no body that writes bills has no way in; the draw is named and passed over.
+    // A seat with no body that writes bills (a commissioner of the revenue at Ferrum, VA, seed 02ba8221) has no way in; the draw is named and passed over.
     const writeButton = page
       .locator('.office-board [data-act="write-a-bill"]')
       .first();
-    if (!(await writeButton.isVisible({ timeout: 5000 }).catch(() => false))) {
+    const hasWrite = await writeButton
+      .waitFor({ state: "visible", timeout: 8000 })
+      .then(() => true)
+      .catch(() => false);
+    if (!hasWrite) {
       if (process.env.PB_DEBUG)
         console.log(await page.locator("#sheet-body").innerText());
       return `${seed} (${place}): Your office has no way to write a bill`;
@@ -176,6 +180,7 @@ try {
       .locator(".draft-card button", { hasText: /^Draft$/ })
       .first();
     // A body the state leaves no room to draft this subject in cannot be drafted: named, passed over.
+    await page.waitForTimeout(1500);
     if (!(await draftButton.isEnabled()))
       return `${seed} (${place}): the draft button stays off for ${chosen.issue}`;
     await draftButton.click();
@@ -275,9 +280,17 @@ try {
       !/In force today/.test(paper),
       `seed ${seed}: a law's paper still says in force today`,
     );
+    // The amounts are the draft card's: what stood before beside what the bill made it. "After",
+    // not "Now": a signed bill may wait on its effective date, so it is not yet in force.
+    const flat = paper.replace(/\s+/g, " ");
+    const escaped = chosen.today.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     assert.ok(
-      /Before/.test(paper) && /Now/.test(paper),
-      `seed ${seed}: the paper does not set the amount before beside the one in force now`,
+      new RegExp(`Before ${escaped}`).test(flat),
+      `seed ${seed}: the paper's Before is not the ${chosen.today} the draft card showed (${flat.slice(flat.indexOf("Effect"), flat.indexOf("Effect") + 80)})`,
+    );
+    assert.ok(
+      /After 2/.test(flat) && !/\bNow\b/.test(flat),
+      `seed ${seed}: the paper's After is not the 2 that was drafted`,
     );
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/passed-bill.png` });
     assert.deepEqual(errors, [], "page errors");
