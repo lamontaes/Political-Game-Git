@@ -107393,10 +107393,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-answer.it-s-enough-that-nobody-has-a-reason-to-argue-say-it-plainly-and-let-the-count-f",
+      "key": "scene-talk.follow-answer.it-s-enough-that-nobody-has-a-reason-to-argue-let-the-count-for-office-do-the-re",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "It's enough that nobody has a reason to argue. Say it plainly and let the count for {office} do the rest.",
+      "text": "It's enough that nobody has a reason to argue. Let the count for {office} do the rest.",
       "uses": [
         {
           "subject": "scene",
@@ -107420,10 +107420,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-answer.then-i-ll-say-it-plainly-and-i-won-t-say-more-than-the-count-for-office-does",
+      "key": "scene-talk.reply-answer.then-i-won-t-say-more-than-the-count-for-office-does",
       "move": "reply-answer",
       "kind": "spoken",
-      "text": "Then I'll say it plainly, and I won't say more than the count for {office} does.",
+      "text": "Then I won't say more than the count for {office} does.",
       "uses": [
         {
           "subject": "scene",
@@ -107432,7 +107432,7 @@
           "role": "asked",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.follow-answer.it-s-enough-that-nobody-has-a-reason-to-argue-say-it-plainly-and-let-the-count-f",
+          "after": "scene-talk.follow-answer.it-s-enough-that-nobody-has-a-reason-to-argue-let-the-count-for-office-do-the-re",
           "requiresFacts": ["office"]
         }
       ],
@@ -107459,7 +107459,7 @@
           "role": "asked",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.follow-answer.it-s-enough-that-nobody-has-a-reason-to-argue-say-it-plainly-and-let-the-count-f",
+          "after": "scene-talk.follow-answer.it-s-enough-that-nobody-has-a-reason-to-argue-let-the-count-for-office-do-the-re",
           "requiresFacts": ["office"]
         }
       ],
@@ -107513,7 +107513,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-answer.then-i-ll-say-it-plainly-and-i-won-t-say-more-than-the-count-for-office-does",
+          "after": "scene-talk.reply-answer.then-i-won-t-say-more-than-the-count-for-office-does",
           "requiresFacts": ["office"]
         }
       ],
@@ -108068,10 +108068,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-tell.then-i-ll-say-it-plainly-the-places-that-backed-me-for-office-came-out-and-the-o",
+      "key": "scene-talk.reply-tell.the-places-that-backed-me-for-office-came-out-and-the-others-will-get-my-time-to",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Then I'll say it plainly: the places that backed me for {office} came out, and the others will get my time too.",
+      "text": "The places that backed me for {office} came out, and the others will get my time too.",
       "uses": [
         {
           "subject": "scene",
@@ -108134,7 +108134,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-tell.then-i-ll-say-it-plainly-the-places-that-backed-me-for-office-came-out-and-the-o",
+          "after": "scene-talk.reply-tell.the-places-that-backed-me-for-office-came-out-and-the-others-will-get-my-time-to",
           "requiresFacts": ["office"]
         }
       ],

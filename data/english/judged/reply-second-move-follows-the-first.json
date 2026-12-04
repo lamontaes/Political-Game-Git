@@ -74,6 +74,13 @@
       ],
       "why": "The aide only states that the loss was not close and asks for nothing, so \"Not yet. I'm not calling...\" answers a request that was never made."
     },
+    "15e4og2v6sg": {
+      "keys": [
+        "scene-talk.follow-answer.it-s-enough-that-nobody-has-a-reason-to-argue-let-the-count-for-office-do-the-re",
+        "scene-talk.reply-answer.i-want-to-thank-everyone-in-place-first-then-i-ll-think-about-what-s-next"
+      ],
+      "why": "The line says to let the count do the rest and nobody has a reason to argue; the reply thanks everyone in the town and moves on to what's next, which neither answers nor reacts to it."
+    },
     "15jucg8v69t": {
       "keys": [
         "scene-talk.follow-answer.the-poll-was-taken-in-place-before-election-day-and-the-count-is-closer-than-it",
@@ -166,5 +173,5 @@
       "why": "does not engage with asking for the first year"
     }
   },
-  "yesHash": "24wav2eqcjl"
+  "yesHash": "1grmev8mkcs"
 }
