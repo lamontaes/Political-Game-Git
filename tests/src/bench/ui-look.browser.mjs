@@ -9,6 +9,8 @@
 //     inset shadow fails (the Nov 5 tab rails are allowed by name).
 //   guard B (scroll with free space): a panel, or anything in it, that scrolls while the
 //     panel is shorter than the height the screen allows it fails.
+//   guard B2 (blank under a list, S4): a list that scrolls ends on its last whole row, and its
+//     panel ends under its content, with no more than a gap of blank under either.
 //   guard C (text clipped at a box's edge): a line cut by its scroller's or panel's edge.
 //   guard D (one fact shown twice): the same exact date or record number in two places of a panel.
 //   guard E (headline leading): a title that wraps with a line height under 1.3.
@@ -25,6 +27,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { fileWhenFilingOpens, startLife } from "../../support/start-life.mjs";
 import {
+  scanBlank,
   scanBoxes,
   scanClipped,
   scanLeading,
@@ -42,6 +45,7 @@ const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const KINDS = {
   box: "BOX IN BOX",
   scroll: "SCROLL WITH FREE SPACE",
+  blank: "BLANK UNDER A LIST",
   clipped: "TEXT CUT AT A BOX EDGE",
   repeated: "ONE FACT SHOWN TWICE",
   leading: "HEADLINE LEADING UNDER 1.3",
@@ -215,6 +219,24 @@ async function selfTest() {
   <p>Filed June 21, 2026</p><p>Filing closes June 22, 2026</p><p>HB 2</p><p>HB 3 in the House</p>
   <h2 style="width:140px;font-size:28px;line-height:1.4">A long headline that wraps</h2>
   <div style="position:relative;width:300px;height:60px"><img src="${picture("1c1a17")}" style="width:300px;height:60px;display:block"><h2 style="position:absolute;left:0;right:0;bottom:0;margin:0;color:#d6bd84">A title</h2></div>
+</section>
+<section id="short" style="max-height:300px;height:200px;overflow:hidden">
+  <div style="height:80px;overflow:auto"><p style="margin:0;height:40px">row one</p><p style="margin:0;height:40px">row two</p><p style="margin:0;height:40px">row three</p></div>
+</section>
+<section id="shortok" style="max-height:300px;height:280px;overflow:hidden">
+  <div style="height:80px;overflow:auto"><p style="margin:0;height:40px">row one</p><p style="margin:0;height:40px">row two</p><p style="margin:0;height:40px">row three</p></div>
+</section>
+<section id="blank">
+  <div style="height:100px;overflow:auto"><p style="margin:0;height:70px">row one</p><p style="margin:0;height:70px">row two</p><p style="margin:0;height:70px">row three</p></div>
+</section>
+<section id="blankok">
+  <div style="height:140px;overflow:auto"><p style="margin:0;height:70px">row one</p><p style="margin:0;height:70px">row two</p><p style="margin:0;height:70px">row three</p></div>
+</section>
+<section id="tall" style="height:300px">
+  <div style="height:80px;overflow:auto"><p style="margin:0;height:40px">row one</p><p style="margin:0;height:40px">row two</p><p style="margin:0;height:40px">row three</p></div>
+</section>
+<section id="tallok" style="height:80px">
+  <div style="height:80px;overflow:auto"><p style="margin:0;height:40px">row one</p><p style="margin:0;height:40px">row two</p><p style="margin:0;height:40px">row three</p></div>
 </section></body>`);
   const got = async (sel) => ({
     clipped: (await own.evaluate(scanClipped, sel)).length,
@@ -226,7 +248,32 @@ async function selfTest() {
   });
   const bad = await got("#bad");
   const ok = await got("#ok");
+  const scroll = async (sel) =>
+    (await own.evaluate(scanScrollers, sel)).filter((row) => !row.full).length;
+  const blanks = async (sel) => (await own.evaluate(scanBlank, sel)).length;
+  const lists = {
+    // A panel 100 pixels short of its tallest, with a list that has a 40 pixel row to show: free room.
+    freeRoom: await scroll("#short"),
+    // Short by 20, less than the next 40 pixel row: nothing fits, so the list is as tall as it can be.
+    noRowFits: await scroll("#shortok"),
+    blankUnderRow: await blanks("#blank"),
+    wholeRows: await blanks("#blankok"),
+    blankUnderPanel: await blanks("#tall"),
+    panelFitsRows: await blanks("#tallok"),
+  };
   await own.context().close();
+  assert.deepEqual(
+    lists,
+    {
+      freeRoom: 1,
+      noRowFits: 0,
+      blankUnderRow: 1,
+      wholeRows: 0,
+      blankUnderPanel: 1,
+      panelFitsRows: 0,
+    },
+    "a scroll rule or the blank scan misses its planted case or fails its twin",
+  );
   assert.equal(bad.clipped, 1, "the planted cut line is not found");
   assert.equal(
     bad.repeated,
@@ -306,6 +353,15 @@ async function scan(menu) {
       if (!row.full)
         tally("scroll", `${menu} [${id}]`, `${row.selector} scrolls`);
     const where = `${menu} [${id}]`;
+    // The Politics menus are the ruling's scope (S4); the other menus' blank is listed in the pull
+    // request, not hidden by a baseline.
+    for (const row of menu.startsWith("politics")
+      ? await page.evaluate(scanBlank, selector)
+      : []) {
+      if (process.env.UI_LOOK_DEBUG)
+        console.log(`blank ${where} ${row.selector} ${row.where} ${row.blank}`);
+      tally("blank", where, `${row.selector} blank ${row.where}`);
+    }
     // Keyed by the menu alone: which scroller cuts a row depends on how the world's words wrap.
     for (const row of await page.evaluate(scanClipped, selector)) {
       tally("clipped", where, "a line of text is cut at a box's edge");

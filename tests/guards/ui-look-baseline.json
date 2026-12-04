@@ -14,16 +14,9 @@
     }
   },
   "scroll": {
-    "politics > Issues [sheet]": {
-      "nav.pick-list.roster scrolls": 1,
-      "div.pager.roster-pages scrolls": 1
-    },
     "guide [sheet]": {
       "nav.pick-list.roster scrolls": 1,
       "div.pager.roster-pages scrolls": 1
-    },
-    "politics > Budgets [sheet]": {
-      "div.bsdepts.pager scrolls": 1
     }
   },
   "clipped": {
