@@ -1,6 +1,8 @@
 ---
 id: pt-records-news-back-issues
-impact: none
+impact: patch
+section: Improved
+title: Every paper and station opens with its own back issues.
 ---
 
-Every paper and station of a place now has its back issues from before day one, and the News screen shows them; no line is reworded, and the patch-note line is held for Words under the Nov 23 rule that no pull request changes a line the player reads.
+On the first day, each paper and station in your place already has its stories from the year before, and News shows each outlet's newest thirty. A local outlet no longer prints another state's law, and a law that changed nothing is not news.
