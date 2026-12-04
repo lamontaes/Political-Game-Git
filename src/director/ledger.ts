@@ -228,7 +228,21 @@ export interface Director {
     date: IsoDate;
     openUntil: IsoDate;
     due: boolean;
+    /** Who a scene that waits for the two to be in one place waits on. */
+    withIds: readonly PersonId[];
   }[];
+  /**
+   * The player meets someone (a talk opened with them, a place visited where
+   * they are): the highest-ranked waiting scene that waits for the two of
+   * them to be in one place (`next-together`) opens now, in place of whatever
+   * else that meeting would show, and is marked opened. Undefined when none
+   * waits on any of them. Reads only that person's list.
+   */
+  meetWaiting(
+    personId: PersonId,
+    otherIds: readonly PersonId[],
+    at: { date: IsoDate; minuteOfDay: number },
+  ): string | undefined;
 }
 
 /** What `Director.save` holds: the ledger and the memory kept between days. */
@@ -2059,6 +2073,8 @@ export function createDirector(
       date: IsoDate;
       openUntil: IsoDate;
       due: boolean;
+      together: boolean;
+      withIds: PersonId[];
       entry: ScheduleEntry;
     }[] = [];
     for (const momentId of waiting.get(personId) ?? []) {
@@ -2082,12 +2098,14 @@ export function createDirector(
         date: entry.date,
         openUntil,
         // A scene that waits for the two people to be in one place is not due
-        // on the clock; the visit that meets them opening it is the item's fix
-        // 3 (director-a-waiting-scene-is-never-played), not built here. Until
-        // then it waits out its open days and closes as a journal line.
+        // on the clock: it opens when the player meets one of them
+        // (`meetWaiting`, from the talk and visit routes), or waits out its
+        // open days and closes as a journal line.
         due:
           entry.date <= date &&
           entry.bindings.some((row) => row.timing !== "next-together"),
+        together: entry.bindings.some((row) => row.timing === "next-together"),
+        withIds: first.presentIds.filter((id) => id !== personId),
         entry,
       });
     }
@@ -2096,6 +2114,19 @@ export function createDirector(
         a.rank - b.rank ||
         a.date.localeCompare(b.date) ||
         a.momentId.localeCompare(b.momentId),
+    );
+  }
+
+  /** A waiting scene shown to the player is opened: the clock does not stop for it again. */
+  function markOpened(
+    personId: PersonId,
+    row: { momentId: string; entry: ScheduleEntry },
+    at: { date: IsoDate; minuteOfDay: number },
+  ): void {
+    row.entry.stop = { recordId: row.momentId, at };
+    waiting.set(
+      personId,
+      (waiting.get(personId) ?? []).filter((id) => id !== row.momentId),
     );
   }
 
@@ -2590,13 +2621,8 @@ export function createDirector(
       const row = waitingFor(personId, at.date).find(
         (item) => item.momentId === momentId,
       );
-      if (!row) return false;
-      row.entry.stop = { recordId: momentId, at };
-      waiting.set(
-        personId,
-        (waiting.get(personId) ?? []).filter((id) => id !== momentId),
-      );
-      return true;
+      if (row) markOpened(personId, row, at);
+      return !!row;
     },
     waitingScenes(personId, date) {
       return waitingFor(personId, date).map((row) => ({
@@ -2607,7 +2633,20 @@ export function createDirector(
         date: row.date,
         openUntil: row.openUntil,
         due: row.due,
+        withIds: row.together ? row.withIds : [],
       }));
+    },
+    meetWaiting(personId, otherIds, at) {
+      const row = waitingFor(personId, at.date).find(
+        (item) =>
+          item.together &&
+          item.date <= at.date &&
+          item.openUntil >= at.date &&
+          item.withIds.some((id) => otherIds.includes(id)),
+      );
+      if (!row) return undefined;
+      markOpened(personId, row, at);
+      return row.momentId;
     },
     fading(personId, otherId, date) {
       const book = ledger.people.get(personId);
