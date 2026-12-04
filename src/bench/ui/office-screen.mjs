@@ -20,7 +20,7 @@ export async function officeParts(ctx) {
     return { seat: [], stops: [], budget: [], deals: [] };
   const words = ctx.controls.officeStops ?? {};
   const labels = ctx.controls.officeScreen ?? {};
-  const paged = (items, { rows, columns, rowHeight, className }) =>
+  const paged = (items, { rows, columns, rowHeight, className, growRows }) =>
     pager({
       items,
       render: (node) => node,
@@ -29,6 +29,7 @@ export async function officeParts(ctx) {
       rowHeight,
       gap: 8,
       className,
+      growRows,
     });
   // What stops you: one On and Off switch per kind of vote this seat has. Off, you are away from
   // that kind of vote: the record has you absent, a bill on your desk waits, nothing is cast for you.
@@ -185,6 +186,7 @@ export async function officeParts(ctx) {
                       columns: 1,
                       rowHeight: 116,
                       className: "office-paged",
+                      growRows: true,
                     },
                   ),
                 ]
@@ -206,7 +208,13 @@ export async function officeParts(ctx) {
                     : `${a.kind === "vote" ? (words.votes?.[a.detail] ?? a.detail) : a.detail}${a.how === "own-choice" ? ` · ${words.ownChoice ?? ""}` : a.how === "adjourned" ? ` · ${words.adjourned ?? ""}` : ""}`,
                 ),
               ),
-              { rows: 4, columns: 1, rowHeight: 48, className: "office-paged" },
+              {
+                rows: 4,
+                columns: 1,
+                rowHeight: 48,
+                className: "office-paged",
+                growRows: true,
+              },
             ),
           ),
         ]

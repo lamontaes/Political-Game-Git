@@ -100,5 +100,17 @@
     "addedAt": "2026-11-17",
     "replacement": "The cards' requires, excludes and weights (pool item director-cards-require-and-weigh) score each candidate by what it reads in the person's standing and records; then the room is the pace alone and standingPace is deleted.",
     "status": "open"
+  },
+  {
+    "id": "SG-DIRECTOR-journal-seasons-one-table",
+    "kind": "assumed-data",
+    "file": "src/director/journal.ts",
+    "line": 1271,
+    "whatItFakes": "The season a letter is told in comes from one month-to-season table for every place, the northern mainland's, so a place with other seasons (American Samoa, south of the equator, or the tropical territories) is told winter and summer by the calendar of the states.",
+    "why": "The Journal tells a relative's letters a season at a time (SL13), and no place row yet says what its seasons are.",
+    "addedBy": "Story lead",
+    "addedAt": "2026-12-03",
+    "replacement": "Each place's seasons from its own climate record (hemisphere, wet and dry seasons), read by the Journal through the place it was written in; then seasonWords in journal-rows.json is deleted.",
+    "status": "open"
   }
 ]
