@@ -111473,33 +111473,6 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-agree.i-have-so-i-ll-skip-the-lesson-a-race-in-place-is-one-i-understand",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "I have, so I'll skip the lesson. I know what a race for {office} takes.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "requiresFacts": ["first-filing", "office"],
-          "onlyWhen": ["experience-asked"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": {
-        "move": "agree",
-        "key": "filed"
-      },
-      "bearing": "calm",
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
       "key": "scene-talk.reply-agree.yes-i-have-i-know-what-a-run-in-place-asks-of-a-person",
       "move": "reply-agree",
       "kind": "spoken",
@@ -111866,7 +111839,8 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+          "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
       "bearing": "steady",
@@ -111892,36 +111866,11 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"]
+          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"],
+          "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
       "bearing": "steady",
-      "origin": "authored",
-      "author": "Story B (SB5, the repeat filing)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "agree",
-        "key": "filed"
-      },
-      "elements": ["filing-at-the-clerks-counter"]
-    },
-    {
-      "key": "scene-talk.reply-agree.that-works-i-ve-done-this-before-so-i-know-where-to-start-for-office",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "That works. I've done this before, so I know where to start for {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "requiresFacts": ["repeat-filing", "no-petition", "office"]
-        }
-      ],
-      "bearing": "calm",
       "origin": "authored",
       "author": "Story B (SB5, the repeat filing)",
       "date": "2026-12-04",
@@ -111949,7 +111898,8 @@
             "no-petition",
             "office",
             "vote-day"
-          ]
+          ],
+          "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
       "bearing": "curious",
@@ -111975,7 +111925,8 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+          "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
       "bearing": "curious",
@@ -112001,7 +111952,8 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"]
+          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"],
+          "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
       "bearing": "curious",
@@ -112027,7 +111979,8 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+          "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
       "bearing": "firm",
@@ -112053,7 +112006,8 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+          "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
       "bearing": "firm",
@@ -112080,7 +112034,8 @@
           "purpose": "filing-petition",
           "key": "filed",
           "after": "scene-talk.reply-ask.is-there-anything-else-i-have-to-hand-in-for-office-before-vote-day",
-          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+          "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
       "bearing": "calm",
@@ -112107,7 +112062,8 @@
           "purpose": "filing-petition",
           "key": "filed",
           "after": "scene-talk.reply-ask.when-will-my-name-be-on-the-ballot-for-office",
-          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+          "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
       "bearing": "calm",
@@ -112134,7 +112090,8 @@
           "purpose": "filing-petition",
           "key": "filed",
           "after": "scene-talk.reply-ask.what-do-i-do-between-now-and-vote-day",
-          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"]
+          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"],
+          "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
       "bearing": "calm",
@@ -112161,7 +112118,8 @@
           "purpose": "filing-petition",
           "key": "filed",
           "after": "scene-talk.reply-confront.no-petition-at-all-that-seems-too-easy-for-office",
-          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+          "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
       "bearing": "calm",
@@ -112193,7 +112151,8 @@
             "no-petition",
             "office",
             "vote-day"
-          ]
+          ],
+          "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
       "bearing": "calm",
@@ -112220,7 +112179,8 @@
           "purpose": "filing-petition",
           "key": "filed",
           "after": "refuse",
-          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"]
+          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"],
+          "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
       "bearing": "steady",
@@ -112247,7 +112207,8 @@
           "purpose": "filing-petition",
           "key": "filed",
           "after": "refuse",
-          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+          "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
       "bearing": "calm",
@@ -112274,7 +112235,8 @@
           "purpose": "filing-petition",
           "key": "filed",
           "after": "agree",
-          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+          "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
       "bearing": "calm",
@@ -112301,7 +112263,8 @@
           "purpose": "filing-petition",
           "key": "filed",
           "after": "agree",
-          "requiresFacts": ["repeat-filing", "no-petition", "office"]
+          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+          "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
       "bearing": "calm",
