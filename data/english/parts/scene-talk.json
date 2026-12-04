@@ -18993,32 +18993,6 @@
       }
     },
     {
-      "key": "scene-talk.reply-disagree.i-see-bill-differently-and-i-ll-tell-you-why",
-      "move": "reply-disagree",
-      "kind": "spoken",
-      "text": "I see {bill} differently, and I'll tell you why.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "donor-ask",
-          "key": "favor-asked",
-          "requiresFacts": ["stand-apart", "donor-bill"],
-          "setsFacts": ["turned-down"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story lead (Fable), drafted by Sonnet",
-      "date": "2026-11-17",
-      "tag": {
-        "move": "disagree",
-        "key": "favor-asked"
-      }
-    },
-    {
       "key": "scene-talk.reply-thank.thank-you-that-helps-me-see-bill",
       "move": "reply-thank",
       "kind": "spoken",
