@@ -11378,10 +11378,10 @@
       "after": ["greeting"]
     },
     {
-      "key": "outline-call.oath.w2-judge-me-on-the-oath-for-every-day-of-the-next",
+      "key": "outline-call.oath.w2-i-ll-keep-that-oath-every-day-for-the-next-term-left-and-you",
       "move": "oath",
       "kind": "spoken",
-      "text": "Judge me on the oath for every day of the next {term-left}.",
+      "text": "I'll keep that oath every day for the next {term-left}, and you can hold me to it.",
       "uses": [
         {
           "subject": "inaugural",
