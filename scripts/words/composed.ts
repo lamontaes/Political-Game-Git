@@ -866,7 +866,12 @@ export async function playLife(
     reach("election-day");
     // Out after a primary, or withdrawn: no night of this race is the player's.
     if (!(await filed())) {
-      reach("off the ballot");
+      // A petition the doors did not fill is the clerk's own cause: say so.
+      const short =
+        out.petition && out.petition.signed < out.petition.needed
+          ? ` (petition short: ${out.petition.signed} of ${out.petition.needed})`
+          : "";
+      reach(`off the ballot${short}`);
       return out;
     }
     for (let day = 0; day < NIGHT_DAYS; day += 1) {
