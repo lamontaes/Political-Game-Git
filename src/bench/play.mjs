@@ -5913,6 +5913,31 @@ function growIntoRoom(box) {
   }
   box.style.maxHeight = `${Math.ceil(next)}px`;
 }
+/**
+ * A sheet whose body still scrolls once its lists are cut to whole rows (a page beside them runs taller
+ * than the room: the Issues sheet with a law that reached many people) ends at the foot of its lowest
+ * list's last whole row, so no blank under that row is left at the sheet's foot (the CTO's Dec 2 ruling:
+ * "have the panel shrink to the rows it shows"). The room under that row is less than one more row: the
+ * list was cut to whole rows against it, so the body gives up no row.
+ */
+function cutBodyToRows(root) {
+  const body = $("sheet-body");
+  body.style.maxHeight = "";
+  if (!body.contains(root) || body.scrollHeight - body.clientHeight <= 1)
+    return;
+  let foot = 0;
+  for (const box of body.querySelectorAll(".pager")) {
+    // A list the room holds entire, or one inside a split screen (its column beside has its own
+    // slack), is not what the body ends at.
+    if (box.closest(".split-body") || box.scrollHeight - box.clientHeight <= 1)
+      continue;
+    foot = Math.max(foot, box.getBoundingClientRect().bottom);
+  }
+  if (!foot) return;
+  const top = body.getBoundingClientRect().top;
+  const pad = parseFloat(getComputedStyle(body).paddingBottom) || 0;
+  body.style.maxHeight = `${Math.ceil((foot - top) / uiScale() + pad)}px`;
+}
 function fitPagersNow(root, waits = 30) {
   window.requestAnimationFrame(() => {
     // A screen fitted as it is built waits for the sheet to mount it.
@@ -5922,6 +5947,7 @@ function fitPagersNow(root, waits = 30) {
     }
     // A fit starts from the sheet as its content leaves it; a list that still scrolls asks again below.
     $("sheet").style.minHeight = "";
+    $("sheet-body").style.maxHeight = "";
     const over = (node) => node && node.scrollHeight > node.clientHeight + 1;
     for (const box of root.querySelectorAll(".pager")) {
       if (!box.setRows) continue;
@@ -5951,9 +5977,13 @@ function fitPagersNow(root, waits = 30) {
       // for the room again then.
       if (!box.dataset.grows) {
         box.dataset.grows = "";
-        box.addEventListener("pagerfit", () => growIntoRoom(box));
+        box.addEventListener("pagerfit", () => {
+          growIntoRoom(box);
+          cutBodyToRows(root);
+        });
       }
     }
+    cutBodyToRows(root);
     // The News list is a capped list, not a pager: it takes the room the same way.
     for (const list of root.querySelectorAll(".news-list")) growIntoRoom(list);
     // A side still past its foot: its list of recent votes keeps the newest
