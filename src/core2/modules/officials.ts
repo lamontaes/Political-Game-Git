@@ -1410,7 +1410,19 @@ function officialSpec(api: CoreAPI, input: SeatInput): Spec {
       ? {}
       : {
           legalMinimumAge:
-            bodyKind === "us-senate" ? 30 : bodyKind === "us-house" ? 25 : 21,
+            bodyKind === "us-senate"
+              ? 30
+              : bodyKind === "us-house"
+                ? 25
+                : // A state chamber's own age (the clerk's), the table's 21 else.
+                  Math.max(
+                    21,
+                    stateAge({
+                      bodyKind,
+                      officeKind: input.officeKind,
+                      stateKey: input.stateKey,
+                    }),
+                  ),
         }),
   };
 }

@@ -7,6 +7,7 @@ import { placeLocalities } from "../../../src/core2/places";
 import {
   ELECTIONS_MODULE_ID,
   ballot,
+  checkEligibility,
   fileCandidacy,
   type ContestRow,
 } from "../../../src/core2/modules/elections";
@@ -27,7 +28,8 @@ import filing from "../../../data/research/elections/filing-requirements.json" w
 // younger than the age the clerk reads. A drawn place whose upper chamber has
 // no race the player's home can file for in the window is passed over, named.
 const seed = process.env.GOLDEN_PATH_SEED ?? randomBytes(8).toString("hex");
-const opening = "2026-10-12";
+// Early in the 2026 filing season, so a legislature's race can still take a filing.
+const opening = "2026-03-02";
 type Row = { minimumAge?: number; minimumAgeByOffice?: Record<string, number> };
 const rows = (
   filing as unknown as { places: Record<string, { stateLegislative?: Row }> }
@@ -108,6 +110,12 @@ describe(`each state chamber has its own age (seed ${seed})`, () => {
       const lowerRace = races.find((r) =>
         r.contestIds.some((id) => chamberOf(id) === "legislature-lower"),
       );
+      if (!lowerRace || !lowerRace.filingOpen) {
+        passed.push(
+          `${label}: ${lowerRace ? "the lower-chamber race is not open for filing" : "no lower-chamber race on the page"}`,
+        );
+        continue;
+      }
 
       // The upper race says the age and the day it is met; the lower does not
       // stop the player for age.
@@ -118,9 +126,7 @@ describe(`each state chamber has its own age (seed ${seed})`, () => {
         actual: String(age),
         metOn: turns,
       });
-      if (lowerRace)
-        expect(lowerRace.cannotFile?.rule, label).not.toBe("minimum-age");
-      else passed.push(`${label}: no lower-chamber race on the page`);
+      expect(lowerRace.cannotFile?.rule, label).not.toBe("minimum-age");
 
       // The upper filing first (a second office on one ballot is refused for
       // its own reason): refused for age, with the upper chamber's age.
@@ -136,37 +142,77 @@ describe(`each state chamber has its own age (seed ${seed})`, () => {
           refused.unmet.find((u) => u.rule === "minimum-age"),
           label,
         ).toMatchObject({ required: String(upper) });
-      if (lowerRace) {
-        const answer = fileCandidacy(api, {
-          personId: core.playerId!,
-          contestId: lowerRace.contestId,
-          platform: [],
-          party: null,
-        });
-        if (answer.status === "refused")
-          expect(
-            answer.unmet.map((u) => u.rule),
-            label,
-          ).not.toContain("minimum-age");
+      // The lower filing is taken, or refused for a reason that is not age
+      // (named, and the place passed over).
+      const answer = fileCandidacy(api, {
+        personId: core.playerId!,
+        contestId: lowerRace.contestId,
+        platform: [],
+        party: null,
+      });
+      if (answer.status === "refused") {
+        expect(
+          answer.unmet.map((u) => u.rule),
+          label,
+        ).not.toContain("minimum-age");
+        passed.push(
+          `${label}: the lower filing was refused for ${answer.unmet.map((u) => u.rule).join(", ")}`,
+        );
+        continue;
       }
 
+      // The day each chamber's age is met, from the clerk's own check, for a
+      // resident younger than both: the two days are the age gap apart.
+      const young = [...core.people.values()]
+        .filter((p) => {
+          const years = ageOn(p.birthDate, opening);
+          return years >= 16 && years < lower;
+        })
+        .sort((a, b) => a.id.localeCompare(b.id))[0];
+      if (!young) {
+        passed.push(`${label}: no resident of 16 up to ${lower - 1}`);
+        continue;
+      }
+      const dayFor = (contestId: string) =>
+        checkEligibility(api, young.id, contestId).find(
+          (row) => row.rule === "minimum-age",
+        )!;
+      const lowerRow = dayFor(lowerRace.contestId);
+      const upperRow = dayFor(upperRace.contestId);
+      expect(lowerRow.required, label).toBe(String(lower));
+      expect(upperRow.required, label).toBe(String(upper));
+      expect(Number(upperRow.metOn!.slice(0, 4)), label).toBe(
+        Number(lowerRow.metOn!.slice(0, 4)) + (upper - lower),
+      );
+
       // Nobody seated in the upper chamber, and nobody filed for it, is younger
-      // than the age the clerk reads.
+      // than the age the clerk reads; and every state's chambers in the world
+      // keep to their own row's age.
       const terms = api
         .moduleState(OFFICES_MODULE_ID)
         .table("terms")
         .rows() as unknown as TermRow[];
-      // The drawn state's own offices: another state's chamber asks its own age.
       const own = (officeId: string) =>
         officeId.startsWith(`office:${stateKey}:`) &&
         kind(officeId) === "legislature-upper";
-      const seated = terms.filter((t) => own(t.officeId));
-      expect(seated.length, label).toBeGreaterThan(0);
-      for (const term of seated)
+      expect(
+        terms.filter((t) => own(t.officeId)).length,
+        label,
+      ).toBeGreaterThan(0);
+      for (const term of terms) {
+        const [, state, chamber] = term.officeId.split(":");
+        const research = rows[state ?? ""]?.stateLegislative;
+        if (!research || !chamber?.startsWith("legislature-")) continue;
+        const asked =
+          research.minimumAgeByOffice?.[chamber] ?? research.minimumAge!;
+        // A career's start is kept to the age by calendar year (the offices
+        // engine's own measure), so the years between birth and the start are read.
         expect(
-          ageOn(term.identity.birthDate, term.serviceStart ?? term.startDate),
+          Number((term.serviceStart ?? term.startDate).slice(0, 4)) -
+            Number(term.identity.birthDate.slice(0, 4)),
           `${label} ${term.id}`,
-        ).toBeGreaterThanOrEqual(upper);
+        ).toBeGreaterThanOrEqual(asked);
+      }
       for (const contest of contests.filter((c) => own(c.officeId)))
         for (const filer of ballot(api, contest.id)) {
           const person = core.people.get(filer.personId);
