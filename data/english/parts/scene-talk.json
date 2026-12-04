@@ -112176,10 +112176,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-refuse.it-s-only-a-question-you-can-file-without-answering-and-the-papers-for-office-go",
+      "key": "scene-talk.follow-refuse.it-s-only-a-question-and-the-papers-for-office-go-in-either-way-i-d-still-like-t",
       "move": "follow-refuse",
       "kind": "spoken",
-      "text": "It's only a question. You can file without answering, and the papers for {office} go in either way.",
+      "text": "It's only a question, and the papers for {office} go in either way. I'd still like to know if you've run before.",
       "uses": [
         {
           "subject": "scene",
@@ -112189,7 +112189,7 @@
           "purpose": "filing-petition",
           "key": "filed",
           "after": "scene-talk.reply-confront.what-does-that-have-to-do-with-filing-for-office",
-          "requiresFacts": ["first-filing", "office"],
+          "requiresFacts": ["first-filing", "office", "experience-asked"],
           "onlyWhen": ["experience-asked"]
         },
         {
@@ -112200,7 +112200,7 @@
           "purpose": "filing-petition",
           "key": "filed",
           "after": "scene-talk.reply-confront.do-i-have-to-answer-that-to-file-for-office",
-          "requiresFacts": ["first-filing", "office"],
+          "requiresFacts": ["first-filing", "office", "experience-asked"],
           "onlyWhen": ["experience-asked"]
         }
       ],
@@ -112215,10 +112215,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-refuse.no-you-don-t-have-to-i-ask-first-time-candidates-so-i-know-how-much-to-explain-a",
+      "key": "scene-talk.follow-refuse.no-you-don-t-have-to-i-ask-so-i-know-how-much-to-explain-and-your-papers-for-off",
       "move": "follow-refuse",
       "kind": "spoken",
-      "text": "No, you don't have to. I ask first-time candidates so I know how much to explain, and your papers for {office} go in regardless.",
+      "text": "No, you don't have to. I ask so I know how much to explain, and your papers for {office} go in regardless. Tell me if you've run before.",
       "uses": [
         {
           "subject": "scene",
@@ -112228,7 +112228,7 @@
           "purpose": "filing-petition",
           "key": "filed",
           "after": "scene-talk.reply-confront.do-i-have-to-answer-that-to-file-for-office",
-          "requiresFacts": ["first-filing", "office"],
+          "requiresFacts": ["first-filing", "office", "experience-asked"],
           "onlyWhen": ["experience-asked"]
         }
       ],
@@ -112238,6 +112238,34 @@
       "date": "2026-12-04",
       "tag": {
         "move": "refuse",
+        "key": "filed"
+      },
+      "elements": ["filing-at-the-clerks-counter"]
+    },
+    {
+      "key": "scene-talk.reply-agree.all-right-i-ran-once-before-so-filing-for-office-isn-t-new-to-me",
+      "move": "reply-agree",
+      "kind": "spoken",
+      "text": "All right. I ran once before, so filing for {office} isn't new to me.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "agree",
+          "role": "asked",
+          "purpose": "filing-petition",
+          "key": "filed",
+          "after": "refuse",
+          "requiresFacts": ["first-filing", "office"],
+          "onlyWhen": ["experience-asked"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB5, the second answer)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "agree",
         "key": "filed"
       },
       "elements": ["filing-at-the-clerks-counter"]
