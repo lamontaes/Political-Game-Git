@@ -26,7 +26,7 @@ export function campaignPage({
       el(
         "div",
         { className: "campaign-race" },
-        el("h2", { textContent: title }),
+        ...(title ? [el("h2", { textContent: title })] : []),
         ...facts,
       ),
       el(
