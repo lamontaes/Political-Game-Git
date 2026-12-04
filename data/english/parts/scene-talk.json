@@ -112137,17 +112137,6 @@
           "after": "scene-talk.reply-confront.what-does-that-have-to-do-with-filing-for-office",
           "requiresFacts": ["first-filing", "office", "experience-asked"],
           "onlyWhen": ["experience-asked"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "refuse",
-          "role": "asker",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "after": "scene-talk.reply-confront.do-i-have-to-answer-that-to-file-for-office",
-          "requiresFacts": ["first-filing", "office", "experience-asked"],
-          "onlyWhen": ["experience-asked"]
         }
       ],
       "bearing": "calm",
