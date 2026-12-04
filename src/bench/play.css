@@ -3199,6 +3199,28 @@ body:not(.dev) .dev-only {
 #person .strip-screen:has(.mxbust) {
   grid-template-columns: var(--card-bust) minmax(0, 1fr);
 }
+/* The card opened from Politics stands within its panel as the People card does: the panel is as
+   tall as the card up to the window, and a long story scrolls in its own section (the columns
+   are narrower beside the 440 px bust, so a story runs longer than it did). */
+#person.dossier:has(.strip-screen.name-beside) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#person.dossier:has(.strip-screen.name-beside) .dossier-main {
+  flex: 1 1 auto;
+}
+#person.dossier:has(.strip-screen.name-beside) #person-facts {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+#person-facts > .strip-screen.name-beside {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: stretch;
+}
 /* The approved person card (pl-people): the bust at the left, the name over
    two columns of sections beside it, so no half of the card stands empty. */
 .strip-screen.name-beside .mx3cols {
