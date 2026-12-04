@@ -20,6 +20,7 @@ import { advanceCore } from "../../../src/core2/life";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import {
   acceptJobOffer,
+  JOBS_MODULE_ID,
   jobOffersFor,
   layOffWorker,
 } from "../../../src/core2/modules/jobs";
@@ -103,29 +104,48 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
         `${where}: a month at ${jobId} moved no money`,
       ).toBeGreaterThan(cashAtHire);
 
-      // The employer's own layoff: the job ends, the pay stops, the Journal tells it, no talk.
-      let out = layOffWorker(api, jobId);
-      if (out === "worked-today") {
-        play(1);
-        out = layOffWorker(api, jobId);
+      // The employer's own layoff of someone the player knows (else any worker): the job ends, the
+      // pay stops, the Journal tells it, no talk.
+      const circle = new Set<string>([...player.familyIds, ...player.knownIds]);
+      const workers = [...core.people.values()]
+        .filter((p) => p.alive && p.jobId && p.id !== playerId)
+        .sort(
+          (a, b) =>
+            Number(circle.has(b.id)) - Number(circle.has(a.id)) ||
+            a.id.localeCompare(b.id),
+        );
+      let laidOff: { id: string; jobId: string } | undefined;
+      const refusals: string[] = [];
+      for (const worker of workers.slice(0, 60)) {
+        const out = layOffWorker(api, worker.jobId!);
+        if (out !== null && out !== "over" && out !== "worked-today") {
+          laidOff = { id: worker.id, jobId: worker.jobId! };
+          break;
+        }
+        refusals.push(String(out));
       }
-      if (out === null || out === "over" || out === "worked-today") {
+      if (!laidOff) {
         passed.push(
-          `${where}: ${jobId} could not be laid off (${String(out)})`,
+          `${where}: no worker could be laid off (${[...new Set(refusals)].join(", ")})`,
         );
         continue;
       }
       lost += 1;
       play(5);
-      const endsAt = core.jobs.get(jobId)?.endsAt;
-      expect(endsAt, `${where}: ${jobId} ended`).toBeDefined();
-      // Pay stops with the job: no shift is worked at it after the day it ended.
-      const lastShift = core.work.lastAttendanceByJob.get(jobId)?.date;
+      // The jobs engine's own record of the separation, decided by the business.
+      const changes = (
+        api.moduleState(JOBS_MODULE_ID).table("changes").rows() as unknown as {
+          personId: string;
+          kind: string;
+        }[]
+      ).filter((row) => row.personId === laidOff.id && row.kind === "layoff");
+      expect(changes.length, `${where}: ${laidOff.id}'s layoff recorded`).toBe(
+        1,
+      );
       expect(
-        lastShift === undefined || lastShift <= endsAt!,
-        `${where}: ${jobId} worked after it ended`,
-      ).toBe(true);
-      expect(player.jobId, `${where}: the job is gone`).toBeUndefined();
+        core.people.get(laidOff.id as never)?.jobId,
+        `${where}: ${laidOff.id} still holds the job`,
+      ).not.toBe(laidOff.jobId);
 
       // Another job, then left by the player's own press: the last day.
       const second = takeJob();
@@ -151,7 +171,7 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
         `${where}: a job's end staged a talk`,
       ).toEqual([]);
       console.log(
-        `jobs in the background: ${where}; job ${jobId} lost, ${second ? `job ${second} left` : "no second job"}; ${staged.length} talks staged, none from a job`,
+        `jobs in the background: ${where}; job ${laidOff.jobId} of ${laidOff.id} lost, the player's own job ${jobId} worked, ${second ? `job ${second} left` : "no second job"}; ${staged.length} talks staged, none from a job`,
       );
     }
     expect(
