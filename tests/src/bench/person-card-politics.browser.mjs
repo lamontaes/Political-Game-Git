@@ -4,12 +4,12 @@
 // 320 px for a 440 px bust, so the bust slid under the name and its column scrolled sideways).
 // Draws up to six places, opens up to six names on Politics > Government, and checks each card's geometry:
 // the name beside the bust, no sideways scroll, and (S11) no column running past the panel: a story longer than
-// its section scrolls inside it. How far the card runs past the panel is printed.
+// its section scrolls inside it, ending on a whole line (no line cut at a box's edge). How far the card runs past the panel is printed.
 // BENCH_SEED replays one world. Run against a fresh bench: node tests/src/bench/person-card-politics.browser.mjs
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { startLife } from "../../support/start-life.mjs";
-import { scanScrollers } from "../../support/ui-look-scan.mjs";
+import { scanClipped, scanScrollers } from "../../support/ui-look-scan.mjs";
 
 const browser = await chromium.launch({
   executablePath: process.env.BENCH_BROWSER || undefined,
@@ -118,6 +118,11 @@ try {
       assert.ok(
         geometry.sideways <= 1,
         `${where}: the bust column scrolls sideways by ${geometry.sideways} px`,
+      );
+      assert.deepEqual(
+        await page.evaluate(scanClipped, "#person"),
+        [],
+        `${where}: a line of ${geometry.who}'s card is cut at a box's edge`,
       );
       assert.deepEqual(
         (await page.evaluate(scanScrollers, "#person")).filter(
