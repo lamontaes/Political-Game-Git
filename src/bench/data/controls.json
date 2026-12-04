@@ -610,6 +610,38 @@
       "address": "gave the address",
       "budget": "sent the budget"
     },
+    "townActs": {
+      "attend": "attend the meeting",
+      "item-veto": "veto items in a bill"
+    },
+    "townActDetail": {
+      "attend": {
+        "0": "nothing was on the agenda",
+        "attend:items": "items were on the agenda"
+      },
+      "speak": {
+        "for": "spoke for an item",
+        "against": "spoke against an item"
+      },
+      "sign": {
+        "sign:yes": "signed"
+      },
+      "veto": {
+        "veto:yes": "vetoed"
+      },
+      "item-veto": {
+        "item-veto:yes": "struck items from the bill"
+      },
+      "office-hours": {
+        "before-start": "before taking office"
+      },
+      "town-hall": {
+        "before-start": "before taking office"
+      },
+      "state-of-the-city": {
+        "before-start": "before taking office"
+      }
+    },
     "aYear": "a year",
     "nextMeeting": "next meeting",
     "ownChoice": "Decided for me",
