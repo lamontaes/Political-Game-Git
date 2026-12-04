@@ -111,3 +111,4 @@ establish something, the report says it was not checked.
 ## Gotchas
 
 - Nov 26, 2026 (#10643): `npm run report:check` reads everything before the first heading as the lead (under 120 words, no code, no file path), so a pull request body that follows the template with its sections as bold paragraphs fails. Keep line 1 `Pool item: <id>` and line 3 the gate line in plain words, then give every template section a `##` heading.
+- Dec 3, 2026 (Story lead, #10703): `report:check` refuses a pull request number in the lead, and a queue's form ("<session>: <item> up as #N") asks for one; putting the form in a heading left the post with no lead. Open with the plain lead ("<session>: **<item> is up.**" and what it means), then a `## Up as` section whose first line is the queue's form with the number.

@@ -39,7 +39,7 @@ import { personLean } from "../campaign-views";
 import { campaignParameter, PLATFORM_QUESTIONS } from "../campaign-data";
 import { homeDistanceMiles } from "../home-distance";
 import { viewOn } from "./views";
-import { deliverSpeech, SPEECH_MODULE_ID } from "./people";
+import { deliverSpeech, meetAtMeeting, SPEECH_MODULE_ID } from "./people";
 import { MOVED_AWAY_EVENT } from "../moved-away-event";
 import { closenessBetween } from "../closeness";
 import { ACCEPTING_MOVES, REFUSING_MOVES } from "../scene-replies";
@@ -497,6 +497,7 @@ export function openParties(core: CoreState): void {
     if (leaderId)
       meetTheChair(
         api,
+        party.id,
         leaderId,
         members.filter((m) =>
           core.memberships.has(`${m.id}:${party.organizationId}`),
@@ -661,17 +662,26 @@ interface PlayerAttendsRow {
 /**
  * The player's party invites them to its next meeting, through its chair: one invitation a meeting,
  * when they join and when the meeting before it sets the day. A scene puts it to them, and their reply
- * is kept (`answerMeetingInvite`); a player with no party here is not invited.
+ * is kept (`answerMeetingInvite`). A player with no party is invited by the party their lean is on.
  */
 function invitePlayer(api: CoreAPI, date: string): void {
   const core = api.state as CoreState;
   const player = core.playerId ? core.people.get(core.playerId) : undefined;
   if (!player?.alive) return;
-  const partyId = partyTie(api, player.id)?.partyId;
+  const tie = partyTie(api, player.id);
+  const partyId = tie?.partyId;
+  // A member is invited by their own party; a player with no party, by the
+  // party their lean is on (a local committee's meeting is open to anyone
+  // who comes: story pattern A05, "a party member or lean to the party").
+  // Going decides nothing about joining; the party stays theirs to choose.
   const party = partyId
     ? partiesHere(api).find((p) => p.id === partyId)
-    : undefined;
-  if (!party || !partyMemberIds(api, party.id).includes(player.id)) return;
+    : partiesHere(api).find(
+        (p) => p.side !== 0 && p.side === Math.sign(ownLeanOf(api, player)),
+      );
+  if (!party) return;
+  const member = partyMemberIds(api, party.id).includes(player.id);
+  if (partyId && !member) return;
   const attends = api.moduleState(PARTIES_MODULE_ID).table("playerAttends");
   const id = `${party.id}:${date}`;
   if (attends.get(id)) return;
@@ -707,6 +717,8 @@ function invitePlayer(api: CoreAPI, date: string): void {
       party: party.name,
       meetingDate: date,
       askedId: player.id,
+      // Invited as a member, or as someone with no party who leans its way.
+      member: member ? "yes" : "no",
       ...(chairId ? { chairId } : {}),
     },
   });
@@ -731,10 +743,8 @@ function answerMeetingInvite(
   attends.put({ ...held, answer: yes ? "yes" : "no" } as unknown as ModuleRow);
 }
 
-/** Whether the player said yes to their party's meeting on this day. */
-function playerSaidYes(api: CoreAPI, playerId: string, date: string): boolean {
-  const partyId = partyTie(api, playerId)?.partyId;
-  if (!partyId) return false;
+/** Whether the player said yes to this party's meeting on this day. */
+function playerSaidYes(api: CoreAPI, partyId: string, date: string): boolean {
   const held = api
     .moduleState(PARTIES_MODULE_ID)
     .table("playerAttends")
@@ -788,17 +798,26 @@ const ageOn = (p: Readonly<Pick<PersonState, "birthDate">>, date: string) =>
  */
 function meetTheChair(
   api: CoreAPI,
+  partyId: string,
   leaderId: PersonId,
   members: readonly Readonly<PersonState>[],
 ): PersonId[] {
   const core = api.state as CoreState;
-  const attendeeIds = members
+  // A player with no party who said yes to the invitation comes as well.
+  const player = core.playerId ? core.people.get(core.playerId) : undefined;
+  const room =
+    player?.alive &&
+    !members.some((m) => m.id === player.id) &&
+    playerSaidYes(api, partyId, core.date)
+      ? [...members, player]
+      : members;
+  const attendeeIds = room
     .filter(
       (m) =>
         m.id === leaderId ||
         // The player comes only by their own yes to the invitation, never by a lean.
         (m.id === core.playerId
-          ? playerSaidYes(api, m.id, core.date)
+          ? playerSaidYes(api, partyId, core.date)
           : leanedYes(
               core,
               m,
@@ -817,6 +836,22 @@ function meetTheChair(
         "contact",
         value("partyMeetingContactHours"),
       );
+  // The player in the room meets everyone there, by the one door every
+  // meeting uses (`meetAtMeeting`): the chair and the others know them by
+  // name after, and a tie holds the evening (CTO, Dec 2, 12:56: "a party
+  // meeting or a welcome records that the player met the people there").
+  const town = corePlaceByKey(core.placeMetadata.placeKey ?? "")?.context
+    .jurisdiction.id;
+  if (core.playerId && town && attendeeIds.includes(core.playerId as PersonId))
+    meetAtMeeting(
+      api,
+      core.playerId,
+      attendeeIds,
+      town,
+      `party-meeting:${partyId}:${core.date}`,
+      "party-meeting",
+      value("partyMeetingContactHours"),
+    );
   return attendeeIds;
 }
 
@@ -1216,7 +1251,7 @@ function partyMeeting(api: CoreAPI, work: Readonly<ModuleCalendarWork>): void {
       party.leaderId && members.some((m) => m.id === party.leaderId)
         ? party.leaderId
         : chooseChair(api, party, "left the party")!.chosenId;
-    const attendeeIds = meetTheChair(api, leaderId, members);
+    const attendeeIds = meetTheChair(api, party.id, leaderId, members);
     // The leader addresses the room on what they feel most strongly about.
     const audienceIds = attendeeIds.filter((id) => id !== leaderId);
     const leader = core.people.get(leaderId)!;

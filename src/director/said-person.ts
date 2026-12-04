@@ -11,6 +11,7 @@ import type { CoreState, PersonId } from "../core2/types";
 import { kinAddress } from "../english/journal-words";
 import type { SaidPerson } from "../english/said-as";
 import type { Telling } from "../english/telling";
+import { tieSide } from "./relation-facts";
 import { officeKindSaid } from "./said-office";
 import { whatTheyAre } from "./who-they-are";
 
@@ -48,6 +49,19 @@ export function saidPersonOf(
     ...(called ? { calledBySpeaker: called } : {}),
     knownToListener:
       !!listener?.knownIds.has(personId) || !!toListener || !!officeKind,
+    // Outside the family, what they are to the speaker: a friend by their
+    // tie's side, else someone the speaker knows (owner, Dec 2).
+    ...(!toSpeaker &&
+    speaker &&
+    person &&
+    personId !== telling.listenerId &&
+    personId !== telling.speakerId
+      ? tieSide(core, speaker.id, person.id)?.side === "friend"
+        ? { speakerKnows: "friend" as const }
+        : speaker.knownIds.has(person.id)
+          ? { speakerKnows: "known" as const }
+          : {}
+      : {}),
     ...(what ? { what } : {}),
   };
 }

@@ -855,12 +855,10 @@ function playerServiceRecord(api: CoreAPI, playerId: string): string | null {
     if (campaign) return campaign.id;
   }
   if (api.state.modules.has(PARTIES_MODULE_ID)) {
-    const partyId = partyTie(api, playerId)?.partyId;
-    const meeting = partyId
-      ? partyMeetings(api, partyId).find((m) =>
-          m.attendeeIds.includes(playerId),
-        )
-      : undefined;
+    // Any party's meeting they came to: one with no party may come as a guest.
+    const meeting = partiesHere(api)
+      .flatMap((party) => partyMeetings(api, party.id))
+      .find((m) => m.attendeeIds.includes(playerId));
     if (meeting) return meeting.id;
   }
   return null;
@@ -1232,8 +1230,8 @@ export function localResidencePlaces(
  * The contests of a body's seats elected together on one contest's day, in
  * seat order: the same office, the same election day, the same district (none
  * at all for an at-large seat; a multi-member district's members share it), no
- * special election and no primary. One contest alone where the seat is up by
- * itself.
+ * special election, and the same primary day (none for a body with no primary).
+ * One contest alone where the seat is up by itself.
  */
 export function atLargeGroup(
   api: CoreAPI,
@@ -1242,7 +1240,8 @@ export function atLargeGroup(
   const districtOf = (row: ContestRow) =>
     (seatById(api, row.seatId) as { district?: string | null } | undefined)
       ?.district ?? null;
-  const together = (row: ContestRow) => !row.special && !row.primaryDate;
+  const together = (row: ContestRow) =>
+    !row.special && (row.primaryDate ?? null) === (contest.primaryDate ?? null);
   if (!together(contest)) return [contest];
   const district = districtOf(contest);
   const group = (
