@@ -1,9 +1,10 @@
 /**
  * Jobs happen in the background (owner, Nov 24: "they just need to happen in the background so
- * your character can get money"). A life in a drawn place takes a job, works it, and a worker it knows loses theirs to
- * the employer's own layoff; the same life then leaves its own job by the player's press. The money moves each time (pay while the job is held, none after it ends) and the
- * director stages no talk from any of it: no layoff scene, no laid-off friend's call, no last day
- * at work. The Journal tells each end.
+ * your character can get money"). A life in a drawn place takes a job and works it (the employer's
+ * payroll pays the player), loses it to the employer's own layoff, takes another and leaves it by
+ * the player's own press. The director stages no talk from any of it: no layoff scene, no
+ * laid-off friend's call, no last day at work, and no job's end binds a scene. The jobs engine
+ * records each end; the Journal tells it.
  *
  * The bench world, in places drawn from all 56 on a seed nobody chose (GOLDEN_PATH_SEED pins the
  * draw). A draw with no job offered in its first year is passed over and named.
@@ -104,54 +105,33 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
         );
         continue;
       }
-      const cashAtHire = player.liquidMinor;
       play(30);
       // The job is worked: a shift is on record at it, and its pay is the jobs engine's to pay.
       expect(
         core.work.lastAttendanceByJob.get(jobId)?.date,
         `${where}: a month at ${jobId} worked no shift`,
       ).toBeDefined();
-      // Pay lands in arrears on the employer's payday, so a place may show none yet; at least one
-      // drawn place shows the month's cash rise.
-      if (player.liquidMinor > cashAtHire) paid += 1;
+      // The pay is posted: a payroll receipt paid to the player by the employer's payroll,
+      // within a month of the hire.
+      const wages = [...core.work.payrollCashSources.values()]
+        .filter((row) => row.result.personId === playerId)
+        .reduce((sum, row) => sum + row.result.paidMinor, 0);
+      if (wages > 0) paid += 1;
       console.log(
-        `jobs in the background: a month at ${jobId} moved the player's cash ${player.liquidMinor - cashAtHire}`,
+        `jobs in the background: a month at ${jobId} paid the player ${wages} in wages`,
       );
 
-      // The employer's own layoff of someone the player knows (else any worker): the job ends, the
-      // pay stops, the Journal tells it, no talk.
-      const circle = new Set<string>([...player.familyIds, ...player.knownIds]);
-      const workers = [...core.people.values()]
-        .filter(
-          (p) =>
-            p.alive &&
-            p.jobId &&
-            core.jobs.has(p.jobId) &&
-            // An office's own seat is no business's staff: nobody is laid off from it.
-            !p.jobId.startsWith("job:office:seat:") &&
-            p.id !== playerId,
-        )
-        .sort(
-          (a, b) =>
-            Number(circle.has(b.id)) - Number(circle.has(a.id)) ||
-            a.id.localeCompare(b.id),
-        );
-      let laidOff: { id: string; jobId: string } | undefined;
-      const refusals: string[] = [];
-      for (const worker of workers.slice(0, 60)) {
-        // The layoff clears the worker's own job at once: read it first.
-        const heldJob = worker.jobId!;
-        const out = layOffWorker(api, heldJob);
-        if (out !== null && out !== "over" && out !== "worked-today") {
-          laidOff = { id: worker.id, jobId: heldJob };
-          break;
-        }
-        refusals.push(String(out));
+      // The employer's own layoff of the player: the job ends, the pay stops, the Journal tells it,
+      // no talk. A day the player worked is tried again the next day, as the jobs engine says.
+      let laidOff = false;
+      for (let tries = 0; tries < 8 && !laidOff; tries += 1) {
+        const out = layOffWorker(api, jobId);
+        if (out !== null && out !== "over" && out !== "worked-today")
+          laidOff = true;
+        else play(1);
       }
       if (!laidOff) {
-        passed.push(
-          `${where}: no worker could be laid off (${[...new Set(refusals)].join(", ")})`,
-        );
+        passed.push(`${where}: ${jobId} could not be laid off in 8 days`);
         continue;
       }
       lost += 1;
@@ -162,27 +142,33 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
           personId: string;
           kind: string;
         }[]
-      ).filter((row) => row.personId === laidOff.id && row.kind === "layoff");
-      expect(changes.length, `${where}: ${laidOff.id}'s layoff recorded`).toBe(
-        1,
-      );
+      ).filter((row) => row.personId === playerId && row.kind === "layoff");
+      expect(changes.length, `${where}: the player's layoff recorded`).toBe(1);
       expect(
-        core.jobs.get(laidOff.jobId)?.endsAt,
-        `${where}: ${laidOff.jobId} has no end date`,
+        core.jobs.get(jobId)?.endsAt,
+        `${where}: ${jobId} has no end date`,
       ).toBeDefined();
+      const jobLeft = `the player's job ${jobId} lost`;
 
-      // The player's own job left by their own press: the last day. A post by office or a business
-      // the player owns is not left this way: that draw is passed over and named.
-      const block = jobLeaveBlock(api, playerId);
-      if (block) {
-        passed.push(`${where}: ${jobId} cannot be left by press (${block})`);
-        play(40);
+      // Another job, then left by the player's own press: the last day. A post by office or a
+      // business the player owns is not left this way: that draw's leave is named, not failed.
+      const second = takeJob();
+      let ended = jobLeft;
+      if (second) {
+        play(30);
+        const block = jobLeaveBlock(api, playerId);
+        if (block) {
+          passed.push(`${where}: ${second} cannot be left by press (${block})`);
+        } else {
+          const result = leaveJobAs(core, playerId);
+          expect(result.left, `${where}: ${second} stays`).toBe(true);
+          left += 1;
+          ended = `${jobLeft}, then ${second} left`;
+        }
       } else {
-        const result = leaveJobAs(core, playerId);
-        expect(result.left, `${where}: ${jobId} stays`).toBe(true);
-        left += 1;
-        play(40);
+        passed.push(`${where}: no second job to leave`);
       }
+      play(40);
 
       // No job talk was ever staged: the deleted scenes, and nothing from a job's end.
       const staged = talks();
@@ -195,7 +181,7 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
         `${where}: a job's end staged a talk`,
       ).toEqual([]);
       console.log(
-        `jobs in the background: ${where}; job ${laidOff.jobId} of ${laidOff.id} lost, the player's own job ${jobId} worked${block ? "" : " and left"}; ${staged.length} talks staged, none from a job`,
+        `jobs in the background: ${where}; ${ended}; ${staged.length} talks staged, none from a job`,
       );
     }
     expect(
@@ -204,7 +190,7 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
     ).toBeGreaterThan(0);
     expect(
       paid,
-      `No drawn place's cash rose over a month at a job: ${passed.join("; ")}`,
+      `No drawn place paid the player wages in a month at a job: ${passed.join("; ")}`,
     ).toBeGreaterThan(0);
     expect(
       left,
