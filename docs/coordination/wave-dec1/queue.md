@@ -96,6 +96,8 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 
 ## Congress
 
+**Grading Story A and Story B** (owner, Dec. 3: two Sonnet Story sessions; pre-grade rule 10 needs an Opus session that didn't write the lines). Once C9, C11 and C10 are finished, grade first at every wake. The deputy CTO adds an item here for each batch they post "up for grading as #N", naming you its grader. Grade by `.claude/skills/pre-grade/SKILL.md`: every line the PR adds or changes against main, read as played at three drawn places, his plain-sense test first, then his rulings in OWNER-DECISIONS. A PR that supersedes a Story PR carries that whole batch, so grade all of it. Post "Congress: graded Story A batch #N" (or Story B), with a verdict per line and an Advisor line.
+
 - `moved to Elections, E8 (CTO, Dec. 3, 6:18 p.m. ET: no start by the deadline)` **C8. The clerk's counter.**
 - `done #11357 #11358 #11359` **C6: Story Night's two graded PRs and its skills PR, made clean.** All three are mechanical: change no line's words, since the grades stand.
   - **#11301** (`story-night/closes`) and **#11323** (`story-night/sn1`) conflict with main in `scene-talk.json`. For each, cut `congress/c6-closes` and `congress/c6-sn1` from its head. Take main's `scene-talk.json`, re-append that PR's own pieces exactly as they are, and check that the piece count equals main's plus the PR's.
@@ -125,8 +127,6 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
   - **Done when:** the PR is up and green, superseding #10616; a drawn life played through a job start, a layoff and a last day plays no job scene, and the money still moves; a test fails on main.
 - **C10. The first meeting's agenda is empty** (your C5 path). Find whether the body had nothing to take up (the engine) or the screen dropped its items (then hand it to Screens with the save and date). A real town's first meeting is never empty: it has the oath, the minutes, organizing and public comment.
   - **Done when:** the cause is posted, and the fix is up with a test that fails on main, or it's handed to Screens.
-- **C12. Grade Story A's and Story B's batches** (owner, Dec. 3: two Sonnet Story sessions; pre-grade rule 10 needs an Opus session that didn't write the lines). After C9, C11 and C10, grade each batch posted "up for grading as #N" on #10703, oldest first, by `.claude/skills/pre-grade/SKILL.md`: every line the PR adds or changes against main, read as played at three drawn places, his plain-sense test first, then his rulings in OWNER-DECISIONS. A PR that supersedes a Story PR carries that whole batch, so grade all of it.
-  - **Done when:** each batch posted up for grading has your "Congress: graded Story A batch #N" (or Story B), with a verdict per line and an Advisor line.
 
 ## Screens
 
@@ -152,8 +152,8 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 
 ## Speed
 
-- **SP10, before each of your items: the backup grader** (owner, Dec. 3). When a Story A or Story B batch has been "up for grading" on #10703 for two hours with no grade posted, grade it as Congress's C12 says, and post "Speed: graded Story A batch #N" (or Story B).
-  - **Done when:** no Story A or Story B batch has waited more than two hours for a grade.
+**Backup grading** (owner, Dec. 3): at every wake, before your next item, check #10703 for a Story A or Story B batch that has been "up for grading" for two hours with no grade posted. Grade it the way the Congress section's grading rule says, and post "Speed: graded Story A batch #N" (or Story B). The deputy CTO also adds a grading item here when it names you.
+
 - `can't build (18:33 UTC: every cut changed winners)` **SP1. The focus circle in campaign work, reading 1** (CTO, 12:00 p.m. ET). State and federal races the player isn't in run on their calendar and results; the town and county stay at full detail. Measure first in a scratch tree, as you planned: winners, counts and turnout against base, then the year times. Post the measurement and who reads each campaign table before you build.
   - **Done when:** year 4 at seed 79cd2d683232789e is under the bar, and the calibration checks hold (the re-election totals and their paired ablation, from the governing-measurement skill).
 - `done #11309` **SP2. #11309** conflicts with main after #11308.
@@ -188,7 +188,7 @@ The owner, Dec. 3, about 7:50 p.m. ET: "I'm willing to open 2 Sonnet sessions to
 - **The gates, in order** (story-writer rule 10): `npm run words:rules`, the tests, the sameness gate, the draw count, then every line you add or change read as played at three places.
 - **A scene kind that gains lines** comes off `tests/guards/english/scene-kinds-without-lines-baseline.json` in the same PR, or `scene-kinds-have-lines` goes red.
 - **Never push to a Story branch.** For lines in an open Story PR, cut `story-a/<item>` (or `story-b/<item>`) from that PR's head, merge main in, make your change and open your own draft PR. Its body names the Story PR it supersedes and lists every piece key you changed or deleted against that PR.
-- **Your grader** is Congress (C12, after its C9 to C11), with Speed as the backup (SP10): an Opus session that didn't write the lines (pre-grade rule 10). You never grade your own lines.
+- **Your grader** is Congress, once its C9 to C11 are finished, with Speed as the backup after two hours (the grading rules at the top of their sections): an Opus session that didn't write the lines (pre-grade rule 10). You never grade your own lines.
 - **An item is finished** when you post "Story A: <item> up for grading as #N" (or "Story B: ...") on #10703. When its grade comes back, change or delete every failed line on the same branch and post again. Mark the PR ready once its grade passes.
 - **The advisor, a ton** (owner, Dec. 2: "very important for the story sessions to use the advisor button a ton, especially for skills and interpretations of my grades"): on every reading of his grades, every line you change and before every "up". Each PR body carries "Advisor: <what it changed or confirmed>".
 
