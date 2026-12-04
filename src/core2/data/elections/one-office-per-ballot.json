@@ -1,0 +1,727 @@
+{
+  "about": "What each place's law says about one person standing for two offices on one election's ballot (E6, Dec 3, 2026; the Elections lane's queue). One row per state and D.C., each with the statute section, its page and the operative sentence as fetched (read on 2026-12-03). rule: \"barred\" refuses a second race on the same election day; \"allowed\" takes both; \"barred-if-incompatible\" refuses it where the two offices cannot be held together (the one rule in office-incompatibility.ts). allowedTogether lists office-kind pairs a barred place lets one person stand for together (\"*\" is any kind, others match by prefix); coversLevels limits the bar to offices of those levels (federal, state, county, municipal); sameLevelOnly bars two offices of one level only. A primary-only bar (California, Montana, New Mexico) or a bar on salaried offices only (Indiana) is read as barred for the race, since a filing is for the race's primary and general together. Where the law is silent (Alabama, Pennsylvania, Rhode Island, South Carolina) or the only text found is indirect (New York) the row is allowed and ESTIMATED: nothing bars it, and the cite names where it was searched. The five territories read the fallback.",
+  "states": {
+    "AK": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "AS 15.25.030(a)(14)",
+      "scope": "A declaration of candidacy must state that the person is not a candidate for any other office to be voted on at the primary or general election, nor for this office under another declaration or petition; the governor and lieutenant governor are filed jointly (each running for one office).",
+      "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=15.25.030&secEnd=15.25.030",
+      "quote": "that the person is not a candidate for any other office to be voted on at the primary or general election",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "AL": {
+      "rule": "allowed",
+      "tag": "ESTIMATED",
+      "citation": "Ala. Code 17-6-33 (same-classification places only)",
+      "scope": "No Alabama statute found barring one person from being a candidate for two different offices at the same election (e.g. governor + lieutenant governor are not addressed). The only candidacy limit found is narrow: where two or more offices of the same classification are on one ballot as numbered 'Places', no person may be a candidate for more than one such place (not applicable in counties of 500,000+ except judicial officers and members of Congress). Holding two offices of profit is barred separately (Ala. Const. 280; Ala. Code 36-2-1).",
+      "url": "https://law.onecle.com/alabama/title-17/17-6-33.html",
+      "quote": "No person shall be a candidate for more than one such place",
+      "readFrom": "Read 17-6-33 on a onecle mirror (Justia, FindLaw, ebench, alisondb blocked/404) and the Alabama Law Institute Election Handbook ch. 4 (searched for 'more than one office/two offices/same election': only 36-2-1/Const. 280 dual office-holding). Did not read the full Title 17 code; AG opinions not read."
+    },
+    "AR": {
+      "rule": "barred",
+      "allowedTogether": [
+        ["president", "us-"],
+        ["vice-president", "us-"]
+      ],
+      "coversLevels": ["state", "county", "municipal"],
+      "tag": "SOURCED",
+      "citation": "Ark. Code 7-5-111; 7-8-303",
+      "scope": "A person shall not run for more than one state, county, municipal, district, or township office when the elections are on the same date (primary or general); federal offices are not listed, and 7-8-303 expressly lets a person be a candidate for President or Vice President and for U.S. Senate or House in the same primary and general election. Source is an undated Lexis/UniCourt mirror of the Code whose history runs to 2017; the rule was applied in Roberson v. Phillips County Election Comm'n, 2014 Ark. 480.",
+      "exceptions": [
+        "president/vice-president + U.S. Senate or U.S. House (7-8-303)",
+        "federal offices not listed in 7-5-111"
+      ],
+      "url": "https://raw.githubusercontent.com/UniCourt/cic-code-ar/master/transforms/ar/ocar/r78/gov.ar.code.title.07.html",
+      "quote": "A person shall not run for election for more than one (1) state, county, municipal, district, or township office if the elections are to be held on the same date.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "AZ": {
+      "rule": "barred-if-incompatible",
+      "allowedTogether": [
+        ["president", "us-"],
+        ["vice-president", "us-"]
+      ],
+      "tag": "SOURCED",
+      "citation": "A.R.S. 38-296.01(A)-(F)",
+      "scope": "A person is not eligible to be a candidate for more than one public office if the elections are held on the same day and the person would be barred from serving in both simultaneously; also bars more than one federal office, more than one statewide office, more than one legislative office, or a legislative plus a statewide office. President/VP candidates may run for one additional federal office; a school board member in the last year of a term may run for another board.",
+      "exceptions": [
+        "president/vice-president + one additional federal office",
+        "school district governing board member in last year of term may run for another governing board",
+        "offices that may be held simultaneously (general clause A)"
+      ],
+      "url": "https://www.azleg.gov/ars/38/00296-01.htm",
+      "quote": "A person is not eligible to be a candidate for nomination or election to more than one public office if the elections for those offices are held on the same day",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "CA": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "Cal. Elec. Code 8003(a)-(b)",
+      "scope": "The bar is primary-only: a person may not file nomination papers for more than one office at the same primary (county central committee seats excluded), and Weber v. Superior Court (2024) held the earlier text did not bar dual candidacy at the general election.",
+      "exceptions": [
+        "member of a political party county central committee",
+        "withdrawal of first nomination papers under 8020.5 permits filing for another office"
+      ],
+      "url": "https://california.public.law/codes/elections_code_section_8003",
+      "quote": "A person shall not file nomination papers for more than one office at the same primary election.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "CO": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "C.R.S. 1-4-501(2)",
+      "scope": "No person is eligible to be a candidate for more than one office at one time (not limited to a single ballot); exception for memberships on different special district boards, and a candidate or official of a political subdivision may also be a candidate for special district boards in which he or she is an elector.",
+      "exceptions": [
+        "memberships on different special district boards",
+        "local-government candidate/official may also run for special district board where an eligible elector"
+      ],
+      "url": "https://colorado.public.law/statutes/crs_1-4-501",
+      "quote": "No person is eligible to be a candidate for more than one office at one time; except that this subsection (2) does not apply to memberships on different special district boards.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "CT": {
+      "rule": "allowed",
+      "tag": "SOURCED",
+      "citation": "CT OLR Report 2000-R-0860; Conn. Gen. Stat. 9-188 (narrow municipal bar); 9-373b",
+      "scope": "Connecticut has no general bar: the legislature's research office says an individual can run for more than one office (including two state offices) at the same election, and the law only prevents being sworn in to or holding incompatible offices. The one dual-candidacy bar found in the statutes is municipal: no elector may be a candidate for both first selectman and selectman. Same-office cross-endorsement by several parties is expressly allowed (9-373b). Statute chapters were searched and contain no other bar.",
+      "exceptions": ["first selectman + selectman (barred by 9-188)"],
+      "url": "https://prdext3.cga.ct.gov/2000/rpt/2000-R-0860.htm",
+      "quote": "Connecticut law does not ban a person from running for two state offices at the same election",
+      "readFrom": "Read OLR report 2000-R-0860 (2000, may be dated) and fetched full text of Conn. Gen. Stat. chapters 145,146,147,149,151,152,153,154,155 from prdext3.cga.ct.gov, grepping for 'more than one office', 'two offices', 'dual candidacy', 'candidate for both', 'any other office': only 9-188 hit, text of which: 'provided no elector may be a candidate for both the office of first selectman and that of selectman'."
+    },
+    "DC": {
+      "rule": "barred",
+      "allowedTogether": [
+        ["delegate", "*"],
+        ["us-house", "*"]
+      ],
+      "tag": "SOURCED",
+      "citation": "D.C. Code 1-1001.15(a)-(b)",
+      "scope": "No person may be a candidate for more than one office among State Board of Education, Council, Mayor and Attorney General in a general election, nor more than one office among Council, Mayor and Attorney General in a primary; a person nominated for more than one must designate one in writing within 3 days or all nominations are withdrawn. Offices outside those listed (e.g., Delegate, ANC, party offices) are not covered by the bar.",
+      "exceptions": [
+        "Delegate (not in the list of barred offices)",
+        "incumbent of one listed office may be a candidate for another listed office while holding office (1-1001.15(b)), must resign or decline within 24 hours of certification if elected",
+        "offices outside State Board of Education/Council/Mayor/Attorney General (ANC, party offices) not covered"
+      ],
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/1-1001.15",
+      "quote": "No person shall be a candidate for more than one office on the State Board of Education, the Council, Mayor, or Attorney General in any election for the members of the State Board of Education, the Council, Mayor, or Attorney General",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "DE": {
+      "rule": "barred",
+      "coversLevels": ["state", "county"],
+      "tag": "SOURCED",
+      "citation": "15 Del. C. 4108",
+      "scope": "For state and county offices, no person may simultaneously be a candidate for 2 or more different offices (or for 2 or more parties); municipal offices are not covered by this section.",
+      "url": "https://delcode.delaware.gov/title15/c041/index.html",
+      "quote": "For state and/or county offices, no person shall simultaneously be a candidate for election to 2 or more different offices, nor may a person simultaneously be a candidate for election for 2 or more different political parties.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "FL": {
+      "rule": "barred",
+      "allowedTogether": [
+        ["president", "*"],
+        ["vice-president", "*"]
+      ],
+      "tag": "SOURCED",
+      "citation": "Fla. Stat. 99.012(2), (7)",
+      "scope": "No person may qualify as a candidate for more than one public office (federal, state, district, county or municipal) if the terms, or any part, run concurrently; does not apply to party offices, unsalaried appointive board members, or President/Vice President.",
+      "exceptions": [
+        "party offices",
+        "persons serving without salary on an appointive board or authority",
+        "president/vice-president + any other office",
+        "offices whose terms do not run concurrently"
+      ],
+      "url": "https://www.flsenate.gov/Laws/Statutes/2025/99.012",
+      "quote": "No person may qualify as a candidate for more than one public office, whether federal, state, district, county, or municipal, if the terms or any part thereof run concurrently with each other.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "GA": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "O.C.G.A. 21-2-136",
+      "scope": "No person may be nominated or be a candidate in a primary, election or special election for more than one of the listed public offices (governor, lieutenant governor, secretary of state, attorney general, school superintendent, insurance/agriculture/labor commissioners, U.S. senator or representative, PSC, appellate and superior court judges, district attorney, legislators, any elected county or municipal officer) to be filled at any one election. Text fetched is a 2016-dated mirror (onecle); President/VP not on the list.",
+      "exceptions": [
+        "offices not on the statutory list (e.g. president/vice-president)"
+      ],
+      "url": "https://law.onecle.com/georgia/title-21/21-2-136.html",
+      "quote": "No person shall be nominated, nor shall any person be a candidate in a primary, election, or special election, for more than one of the following public offices to be filled at any one election or special election",
+      "readFrom": "Text read on law.onecle.com mirror dated Oct 2016 (Justia/FindLaw blocked; legis.ga.gov not fetched); current amendments unverified."
+    },
+    "HI": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "HRS 12-3(c)",
+      "scope": "Nomination papers may not be filed on behalf of any person for more than one office (or more than one party, or both party and nonpartisan); a candidate wanting a different office must obtain and file a new nomination paper in place of the first.",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/HRS0012/HRS_0012-0003.htm",
+      "quote": "Nomination papers shall not be filed in behalf of any person for more than one party or for more than one office; nor shall any person file nomination papers both as a party candidate and as a nonpartisan candidate.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "IA": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "Iowa Code 49.41(1)(a), (3); also 43.20(2)",
+      "scope": "A person may not be a candidate for more than one office to be filled at the same election (primary or general); a person nominated for more than one office must file a written notice choosing one, or is left off the ballot. Exceptions: a city office plus a school board office, and county agricultural extension council and soil and water conservation district commission.",
+      "exceptions": [
+        "city office + school board office",
+        "county agricultural extension council",
+        "soil and water conservation district commission"
+      ],
+      "url": "https://www.legis.iowa.gov/docs/code/2026/49.41.pdf",
+      "quote": "A person shall not be a candidate for more than one office to be filled at the same election, except that a person may be a candidate for a city office and school board office at the same election.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "ID": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "Idaho Code 34-903(5)",
+      "scope": "A candidate's name may not appear on a ballot for more than one partisan office or one judicial office (so no two partisan offices on one ballot); precinct committeeman candidates may seek one additional office, and the rule does not apply to presidential electors. Applies to the ballot (primary or general); city elections separately bar filing for more than one office (Idaho Code 50-410(2), not fetched).",
+      "exceptions": [
+        "candidate for precinct committeeman may seek one additional office on the same ballot",
+        "election of presidential electors"
+      ],
+      "url": "https://legislature.idaho.gov/statutesrules/idstat/title34/t34ch9/sect34-903/",
+      "quote": "No candidate’s name may appear on a ballot for more than one (1) partisan office or one (1) judicial office, except that a candidate for precinct committeeman may seek one (1) additional office upon the same ballot.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "IL": {
+      "rule": "barred-if-incompatible",
+      "tag": "SOURCED",
+      "citation": "10 ILCS 5/7-12(9), 10-7 (as cited in Illinois State Board of Elections 2027 Candidate's Guide)",
+      "scope": "Narrow bar: a person may be a candidate for more than one office only if the offices are compatible; if petitions are filed for two or more incompatible offices (the person could not serve in both), the candidate must withdraw from all but one within five business days after the last filing day. Compatible office pairs are not barred by the sections cited.",
+      "exceptions": [
+        "compatible offices (not barred)",
+        "judicial: circuit court candidates limited to one circuit vacancy and/or one subcircuit vacancy per filing period (from 2024 guide)"
+      ],
+      "url": "https://www.elections.il.gov/agencyforms/1%20CANDIDATES%20GUIDE/2027%20Candidates%20Guide.pdf",
+      "quote": "If petitions for nomination have been filed for the same person for two or more incompatible offices, that person must withdraw (SBE Form P-25) as a candidate from all but one of such offices within five business days",
+      "readFrom": "Statute pages on ilga.gov/lrb.ilga.gov unreachable (TLS failure/503 through the proxy), Justia/FindLaw blocked; quote is from the Illinois State Board of Elections' own 2027 Candidate's Guide (elections.il.gov), which cites 10 ILCS 5/7-12(9) and 10-7. Statute text itself not independently read."
+    },
+    "IN": {
+      "rule": "barred",
+      "allowedTogether": [["president", "*"]],
+      "tag": "SOURCED",
+      "citation": "Ind. Code 3-8-2-15(a)-(b)",
+      "scope": "A person who files a declaration of candidacy in the primary for an elected office for which a per diem or salary is provided by law is disqualified from filing for another per-diem/salaried office until the original declaration is withdrawn; a person may file both a state/federal declaration and a request for the presidential primary ballot. Unsalaried offices not covered; independent/convention routes not read.",
+      "exceptions": [
+        "office of President of the United States (presidential primary request) + a federal or state office",
+        "offices with no per diem or salary"
+      ],
+      "url": "https://getpocketlaw.com/law/state_indiana/section-3-8-2-15-declarations-for-more-than-one-compensated-office_70ff599ce023",
+      "quote": "A person who files a declaration of candidacy for an elected office for which a per diem or salary is provided for by law is disqualified from filing a declaration of candidacy for another office",
+      "readFrom": "Statute text read on third-party mirror getpocketlaw.com (official iga.in.gov, Justia, FindLaw not fetched); only IC 3-8-2-15 primary-declaration rule read, independent and convention routes not read."
+    },
+    "KS": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "K.S.A. 25-213(c) (primary); 25-613 (general); also 25-306(a)",
+      "scope": "A person's name may be printed only once on the primary ballot (separately for the national/state ballot and the county/township ballot) and only once on the general ballot, so one person cannot appear for two different offices on the same ballot; exceptions: unexpired term plus next regular term of the same office, and precinct committeeman/committeewoman. K.S.A. 25-306 separately bars accepting more than one nomination for the same office. AG Op. 84-86 ('simultaneous candidacies') could not be retrieved, so the reach to two different offices rests on the ballot-name text, not that opinion.",
+      "exceptions": [
+        "unexpired term + next regular term of the same office",
+        "precinct committeeman or committeewoman",
+        "candidate may appear once on the national/state primary ballot and once on the county/township primary ballot (separate ballots)"
+      ],
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch25/025_002_0013.html",
+      "quote": "no person's name shall be printed more than once on either the official primary election ballot for national and state offices or the official primary election ballot for county and township offices",
+      "readFrom": "Fetched ksrevisor.gov 25-213, 25-613, 25-306, 25-306e, 25-123 and grepped K.S.A. ch. 25 arts. 2-6 (149 sections). AG Opinion 84-86 PDF (ksag.washburnlaw.edu) returned 503/blocked on retry, so unread."
+    },
+    "KY": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "KRS 118.405 (also KRS 118.367(1), KRS 117.265(3)(a))",
+      "scope": "A candidate's name may not appear on any ballot more than once, so one person cannot be on the same ballot for two offices; independent/political-organization candidates may not file a statement of candidacy for more than one office per cycle, and write-in candidacy for more than one office is barred. Only exception is the same office on a regular ballot and a special vacancy election held the same day.",
+      "exceptions": [
+        "same office in regular/primary election + same office special vacancy election held on regular election day"
+      ],
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=51694&pdf=1",
+      "quote": "No candidate's name shall appear on any ballot, including any federal provisional ballot, federal provisional absentee ballot, or absentee ballot more than once",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "LA": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "La. R.S. 18:453(A)-(D)",
+      "scope": "A person may not be a candidate in a primary or general election for more than one office, nor for two offices at separate elections at the same time; excepts political party committee membership, running for both the unexpired and succeeding term of one office, and a member of Congress nominated for president or vice president.",
+      "exceptions": [
+        "party committee membership + any office",
+        "unexpired term + succeeding term of same office",
+        "US senator/representative nominated for president/vice president may also run for that office alongside own seat"
+      ],
+      "url": "https://legis.la.gov/Legis/Law.aspx?d=81590",
+      "quote": "A person shall not become a candidate in a primary or general election for more than one office unless one of the offices is membership on a political party committee",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "MA": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "Mass. Gen. Laws ch. 53, 46",
+      "scope": "No person may be a candidate for nomination for more than one office (stated in the section on nomination papers for state office); excepts candidates for membership in political committees.",
+      "exceptions": ["political committee membership + any office"],
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVIII/Chapter53/Section46",
+      "quote": "No person shall be a candidate for nomination for more than one office; but this shall not apply to candidates for membership in political committees.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "MD": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "Md. Code, Election Law 5-204",
+      "scope": "An individual simultaneously may not be a candidate for more than one public office (or more than one party office); a person may be a candidate for a party office and a public office unless party rules prohibit it. No exception for president/vice president or other pairs.",
+      "exceptions": [
+        "party office + public office (unless party rule prohibits)"
+      ],
+      "url": "https://www.mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gel&section=5-204&enactments=false",
+      "quote": "An individual simultaneously may not be a candidate for more than one public office.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "ME": {
+      "rule": "barred",
+      "coversLevels": ["federal", "state", "county"],
+      "tag": "SOURCED",
+      "citation": "21-A M.R.S. 331(3)(A)",
+      "scope": "A person may not file, by primary or nomination petition, as a candidate for more than one federal, state or county office at any election; excepts county charter commission candidates and presidential electors (and the bar covers only federal, state and county offices, not municipal).",
+      "exceptions": [
+        "county charter commission membership + any office",
+        "presidential elector + any office"
+      ],
+      "url": "https://legislature.maine.gov/statutes/21-A/title21-Asec331.html",
+      "quote": "A person may not file, whether by primary election or nomination petition, as a candidate for more than one federal, state or county office at any election",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "MI": {
+      "rule": "barred-if-incompatible",
+      "allowedTogether": [
+        ["president", "*"],
+        ["vice-president", "*"]
+      ],
+      "tag": "SOURCED",
+      "citation": "MCL 168.558(5)",
+      "scope": "A candidate who files petitions or fees for more than one office (federal, state, county, city, village, township, etc.) whose terms run concurrently or overlap must select one office within 3 days after the filing deadline or is disqualified for all; no selection needed where the offices are combined or not incompatible.",
+      "exceptions": [
+        "offices that are combined",
+        "offices that are not incompatible",
+        "offices whose terms do not run concurrently or overlap",
+        "President/Vice President (no affidavit of identity)"
+      ],
+      "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-168-558.pdf",
+      "quote": "shall select the 1 office to which his or her candidacy is restricted within 3 days after the last day for the filing of petitions or filing fees",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "MN": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "Minn. Stat. 204B.06 subd. 1(a)(2) and subd. 9; Minn. Stat. 204B.04 subd. 4",
+      "scope": "An affidavit of candidacy must state the candidate has no other affidavit on file for any office at the same primary or next general election, and a general-election candidate may not file a second affidavit for another office on that date unless the first is withdrawn; limited exceptions for small-district soil/water supervisor, school board with town board, and special elections held with the state primary.",
+      "exceptions": [
+        "soil and water conservation supervisor (small districts) + mayor/council/town supervisor of city or town of 2,500 or fewer",
+        "school board member + town board supervisor",
+        "special election on state primary day (not subject to the prohibition)",
+        "affidavit may be withdrawn under 204B.12 before filing another"
+      ],
+      "url": "https://www.revisor.mn.gov/statutes/cite/204B.06",
+      "quote": "has no other affidavit on file as a candidate for any office at the same primary or next ensuing general election, except as authorized by subdivision 9",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "MO": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "RSMo 115.351",
+      "scope": "No person may file for one office and, without withdrawing, file for another office to be filled at the same election; also bars filing as a party candidate and as another party's or independent candidate for the same office; violator is disqualified at the next primary and general election. A presidential/vice-presidential nominee is deemed withdrawn from any other office at that election.",
+      "exceptions": [
+        "presidential/vice-presidential nominee is withdrawn by operation of law from any other office (rather than disqualified)",
+        "filing is allowed if the first filing is withdrawn"
+      ],
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=115.351",
+      "quote": "No person shall file for one office and, without withdrawing, file for another office to be filled at the same election.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "MS": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "Miss. Code Ann. 23-15-905(1)-(2)",
+      "scope": "No person may qualify as a candidate for more than one office if the elections for those offices occur on the same day (a separate subsection applies the same bar to more than one municipal office); if a person qualifies for several, only the last office qualified for counts.",
+      "url": "https://codes.findlaw.com/ms/title-23-elections/ms-code-sect-23-15-905/",
+      "quote": "No person may qualify as a candidate for more than one (1) office if the election for those offices occurs on the same day.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "MT": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "Mont. Code Ann. 13-10-201(1)",
+      "scope": "A candidate in the partisan primary may not file a declaration for nomination for more than one public office (nonpartisan candidates under Title 13 ch. 14 are outside this section); excepts committee representatives and small-community special purpose district boards; governor and lieutenant governor file a joint declaration.",
+      "exceptions": [
+        "party committee representative (13-38-201(4)) + other office",
+        "small-community special purpose district boards (7-1-205)",
+        "governor + lieutenant-governor file a joint declaration"
+      ],
+      "url": "https://leg.mt.gov/bills/mca/title_0130/chapter_0100/part_0020/section_0010/0130-0100-0020-0010.html",
+      "quote": "a candidate may not file for more than one public office.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "NC": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "N.C. Gen. Stat. 163-106.6 (; municipal: 163-291 (partisan) and 163-294.2(f) (nonpartisan))",
+      "scope": "A person may not file a notice of candidacy for more than one office (state, federal, county offices of G.S. 163-106.2) for any one election, nor a later one for another office on the same date unless the first is withdrawn; the same bar applies to more than one municipal office at the same election.",
+      "exceptions": [
+        "U.S. Senate full term + unexpired term of same seat (G.S. 163-12 special election)",
+        "U.S. House full term + unexpired term (G.S. 163-13)",
+        "bar applies only if filing deadlines for both offices are the same",
+        "first filing withdrawn under G.S. 163-106.4"
+      ],
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByChapter/Chapter_163.pdf",
+      "quote": "No person may file a notice of candidacy for more than one office described in G.S. 163-106.2 for any one election.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "ND": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "N.D. Cent. Code 16.1-12-03; 16.1-11-05.1(2); 16.1-12-02.2(5) write-in",
+      "scope": "No individual may accept nomination (by certificate or petition) to more than one office on the primary/general ballot, and a write-in candidate may not seek more than one office on the primary and general ballots; an individual holding or seeking a no-party office may also seek legislative office, unless that no-party office is district court judge or a statewide elective office.",
+      "exceptions": [
+        "no-party office (not district judge or statewide office) + legislative office",
+        "presidential electors (certificate may name multiple)",
+        "signing petitions for more than one candidate is allowed"
+      ],
+      "url": "https://ndlegis.gov/cencode/t16-1c12.pdf",
+      "quote": "no individual may accept a nomination to more than one office on the general election ballot.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "NE": {
+      "rule": "barred",
+      "coversLevels": ["state", "county", "municipal"],
+      "tag": "SOURCED",
+      "citation": "Neb. Rev. Stat. 32-603(1)-(3), with 32-604(6) defining high elective office",
+      "scope": "No candidate for legislature, the constitutional offices, or any other 'high elective office' (county, city, school and similar elective offices) may file, petition, accept a nomination or be a declared write-in for more than one such office at the same election; a violating filing is void and the later one is not placed on the ballot. Delegate to party conventions is separately excepted in the penalty section 32-1547.",
+      "exceptions": [
+        "delegate to a county, state, or national party convention (32-1547)"
+      ],
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=32-603",
+      "quote": "Any such person who has filed for a high elective office shall withdraw such filing prior to filing for any other elective office to be filled at the same election.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "NH": {
+      "rule": "barred-if-incompatible",
+      "tag": "SOURCED",
+      "citation": "N.H. RSA 655:10(I)-(II)",
+      "scope": "No person may file for the primary, or be nominated, for incompatible offices, which include governor, US senator, US representative, state representative, state senator, executive councilor and the county offices (commissioner, sheriff, attorney, treasurer, register of deeds, register of probate); the filer must tell the Secretary of State which one to keep. Offices not on that list (e.g. local town offices, president) are not addressed.",
+      "exceptions": [
+        "offices not listed as incompatible (local/town offices, president/vice president) are not covered",
+        "party-office or committee posts not covered"
+      ],
+      "url": "https://gc.nh.gov/rsa/html/LXIII/655/655-mrg.htm",
+      "quote": "No person shall file declaration of candidacy or primary petitions for nomination at the primary for incompatible offices.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "NJ": {
+      "rule": "barred-if-incompatible",
+      "allowedTogether": [
+        ["us-house", "president"],
+        ["us-senate", "president"],
+        ["us-house", "vice-president"],
+        ["us-senate", "vice-president"]
+      ],
+      "tag": "SOURCED",
+      "citation": "N.J.S.A. 19:3-5.1; N.J.S.A. 19:13-8",
+      "scope": "A person may not accept a nomination by petition (general-election petition, or primary petition consent) for more than one office to be filled at the same general election if holding both at once is prohibited by the NJ Constitution or R.S. 19:3-5; there is no blanket ban on two unrelated offices, and a person may appear on the ballot for US House/Senate and President/Vice President simultaneously. R.S. 19:13-8 also bars accepting more than one nomination for the same office.",
+      "exceptions": [
+        "US House or US Senate + president/vice-president may be on the ballot simultaneously",
+        "offices whose simultaneous holding is not prohibited are not barred by this section"
+      ],
+      "url": "https://codes.findlaw.com/nj/title-19-elections/nj-st-sect-19-3-5-1/",
+      "quote": "for more than one office to be filled at the same general election, the simultaneous holding of which would be prohibited by the Constitution of the State of New Jersey or R.S.19:3-5.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "NM": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "NMSA 1978, 1-8-20",
+      "scope": "No person may be a candidate in the primary election for more than one office, except for both the expiring term and the next succeeding term of one office when both are voted on at the next general election; the section speaks only of the primary (regular local elections are covered separately by NMSA 1-22-7, not read).",
+      "exceptions": ["expiring term + next succeeding term of the same office"],
+      "url": "https://api.realfile.rtsclients.com/PublicFiles/ee3072ab0d43456cb15a51f7d82c77a2/b3415b23-03d0-4ed9-8efa-861e5acf1bbc/2025%20NM_Election_Handbook_SOS%201.pdf",
+      "quote": "No person shall be a candidate in the primary election for more than one office, except that any person may be a candidate for both the expiring term and the next succeeding term for an office",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "NV": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "NRS 281.055(1)(a), (2); also NAC 293.0605",
+      "scope": "No person may file nomination papers for more than one elective office at any election (or hold more than one elective office at once); a special-district elective office (other than a school district) may be filed for alongside a state or local office, though NAC 293.0605 bars filing for more than one office of any special district.",
+      "exceptions": [
+        "special district elective office (not school district) + state, political subdivision or municipal office"
+      ],
+      "url": "https://www.leg.state.nv.us/nrs/nrs-281.html",
+      "quote": "no person may: (a) File nomination papers for more than one elective office at any election.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "NY": {
+      "rule": "allowed",
+      "tag": "ESTIMATED",
+      "citation": "N.Y. Election Law 6-146(5); N.Y. Election Law 6-104(8)",
+      "scope": "No general bar found: Election Law 6-146(5) expressly contemplates a person nominated for one public office and then nominated for another (with a right to decline the first within three days); the only bar found is that a state committee may not designate one person for more than one statewide office (6-104(8)).",
+      "exceptions": [
+        "a state committee may not designate one person for more than one statewide office (e.g. governor + comptroller) under 6-104(8)"
+      ],
+      "url": "https://www.nysenate.gov/legislation/laws/ELN/6-146",
+      "quote": "A person who has been nominated for public office by a party or parties and who is thereafter nominated for another office by one or more of such parties may decline such first nomination or nominations",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "OH": {
+      "rule": "barred",
+      "coversLevels": ["federal", "state", "county"],
+      "tag": "SOURCED",
+      "citation": "Ohio Rev. Code 3513.052(A)-(B), (G)",
+      "scope": "No person may seek nomination or election at the same election to two or more state offices, two or more county offices, a state and a county office, a federal and a state or county office, or any combination of two or more municipal/township/school-board offices; the filing officer must refuse the later filing and disqualify later candidacies. A state or federal office combined with a municipal office is not listed (not barred), and a person may timely withdraw from the first office.",
+      "exceptions": [
+        "timely withdrawal from the first candidacy before the deadline for the later office (division G)",
+        "federal + municipal/township office (not listed in bar)",
+        "state + municipal/township office (not listed in bar)",
+        "governor + lieutenant-governor joint ticket is a single joint candidacy (3513.04/3513.05), but filing separately for both is barred as two state offices"
+      ],
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3513.052",
+      "quote": "No person shall seek nomination or election to any of the following offices or positions at the same election by filing a declaration of candidacy and petition... (1) Two or more state offices;",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "OK": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "Okla. Stat. tit. 26, 5-106 (Candidate may file for only one office)",
+      "scope": "Candidates may file for no more than one office at any election; a special election and a regular election held on the same date count as one election. No exceptions in the section.",
+      "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os26.rtf",
+      "quote": "Candidates may file for no more than one office at any election. A Special Election and a Regular Election held on the same date shall be considered one election.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "OR": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "ORS 249.013(1)-(3), (6)",
+      "scope": "A person may not be a candidate for more than one lucrative office to be filled at the same election, nor file petitions or declarations for more than one lucrative office without first withdrawing the initial filing (otherwise all such filings are invalid); also one position per district board and one city office per election. Non-lucrative offices are outside the bar.",
+      "exceptions": [
+        "vacancy election: same person may be on ballot for both unexpired and succeeding terms (249.013(6))",
+        "prior written withdrawal under ORS 249.170 cures an earlier filing",
+        "non-lucrative offices (bar is worded for 'lucrative' office)",
+        "precinct committeeperson: bar is more than one precinct committeeperson office"
+      ],
+      "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors249.html",
+      "quote": "A person may not be a candidate for more than one lucrative office to be filled at the same election.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "PA": {
+      "rule": "allowed",
+      "tag": "ESTIMATED",
+      "citation": "Pa. Election Code 976(d)-(e), 25 P.S. 2936; Sec. 951(c) (25 P.S. 2911(c))",
+      "scope": "The Election Code (Act of June 3, 1937, P.L. 1333) has no section barring one person from filing primary nomination petitions for two different offices or appearing for two offices; it only (a) lets one nomination paper name candidates for more than one office, and (b) lets the filing officer reject an independent/minor-party nomination paper if the candidate has filed a primary nomination petition for any public office (Sec. 976(e)), and rejects petitions for the same office on more than one party's ballot (Sec. 976(d)).",
+      "exceptions": [
+        "Sec. 976(d): same person, same office, more than one party's primary ballot barred except common pleas judge, Philadelphia Municipal Court, school director, justice of the peace",
+        "Sec. 976(e): primary petition for any public office bars a nomination paper (minor party/independent) by the same candidate for the general"
+      ],
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/PDF/1937/0/0320..PDF",
+      "quote": "in the case of nomination papers, if the candidate named therein has filed a nomination petition for any public office for the ensuing primary, or has been nominated for any such office by nomination papers previously filed",
+      "readFrom": "Searched full Election Code text (pdftotext of palegis compilation) for 'more than one office', 'two offices', 'same election', 'one or more offices': no flat bar on dual candidacy for two different offices in one primary or general; case law (Patriot Party, Kosin) concerns 976(e) only. Version of PDF not dated; may predate latest amendments."
+    },
+    "RI": {
+      "rule": "allowed",
+      "tag": "ESTIMATED",
+      "citation": "R.I. Gen. Laws 17-14-2.1 (partial bar only); 17-14-1 lists 'the office sought' (singular) in the declaration",
+      "scope": "No section of Titles 17 ch. 14-15 bars filing for two offices in the same primary or general; the only dual-candidacy limit found is that an independent declarant may not also file as a party candidate (and vice versa) for the same or any other public office in the same election year.",
+      "exceptions": [
+        "independent candidacy + party candidacy for any office in same election year barred (17-14-2.1)"
+      ],
+      "url": "http://webserver.rilegislature.gov/Statutes/TITLE17/17-14/17-14-2.1.htm",
+      "quote": "No person who has filed a declaration of candidacy as an independent candidate pursuant to § 17-14-1 for an office for which a party candidate may be nominated pursuant to this chapter shall be eligible to file a declaration of candidacy as a party candidate for the same office or for any other public office in the same election year",
+      "readFrom": "Downloaded every section of RIGL chapters 17-14 and 17-15 and grepped for 'more than one office', 'two offices', 'one public office', 'any other office': nothing beyond 17-14-2.1. Chapters 17-13, 17-16, 17-19 not fully read (one section connection reset)."
+    },
+    "SC": {
+      "rule": "allowed",
+      "tag": "ESTIMATED",
+      "citation": "S.C. Code 7-11-10(B)-(C); 7-13-320(D)",
+      "scope": "SC bars only duplicate filing for the SAME office (one statement of intention per office per election; no nomination by more than one party for a single office; name not on ballot twice for one office). Nothing bars filing for two different offices; the ballot section even speaks of candidates 'offering for another office'.",
+      "url": "https://www.scstatehouse.gov/code/t07c011.php",
+      "quote": "A candidate must not file more than one statement of intention of candidacy for a single office for the same election.",
+      "readFrom": "Read all of Title 7 ch. 11 and ch. 13 text, grepped for 'more than one office', 'two offices', 'one office', 'another office', 'any other office': only single-office duplication rules found. Ch. 1, 15, 17 grepped, nothing. Silent on two different offices (not an express allowance; 7-13-320(D) merely assumes it can occur)."
+    },
+    "SD": {
+      "rule": "barred",
+      "allowedTogether": [
+        ["president", "*"],
+        ["vice-president", "*"]
+      ],
+      "tag": "SOURCED",
+      "citation": "S.D. Codified Laws 12-6-3",
+      "scope": "A person's name may not appear on the primary ballot as a candidate for nomination to more than one public office in the same election; exceptions allow any public office plus President, Vice President, water development district director, or consumer power district director, and party offices. A candidate nominated at a state party convention must withdraw from one office.",
+      "exceptions": [
+        "any public office + president",
+        "any public office + vice-president",
+        "any public office + water development district director",
+        "any public office + consumer power district director",
+        "public office + party offices (ch. 12-5)"
+      ],
+      "url": "https://sdlegislature.gov/api/Statutes/12-6-3.html",
+      "quote": "No person's name may appear on the primary election ballot as a candidate for nomination to more than one public office in the same election",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "TN": {
+      "rule": "barred",
+      "coversLevels": ["state", "county"],
+      "sameLevelOnly": true,
+      "tag": "SOURCED",
+      "citation": "Tenn. Code Ann. 2-5-101(f)(5) (numbering varies by compilation)",
+      "scope": "No candidate may submit/have accepted more than one qualifying petition, or otherwise qualify, be nominated or appear on any primary or general ballot for more than one state office (2-13-202 / Art. VI offices), or more than one constitutional county office or countywide office. One state office plus one county office, or other non-countywide offices, are not covered by the bar.",
+      "exceptions": [
+        "one state office + one county office allowed unless qualifications prevent",
+        "non-countywide (e.g., municipal) offices not covered",
+        "a candidate may qualify in party primary and not as independent for same office (separate rule)"
+      ],
+      "url": "https://unicourt.github.io/cic-code-tn/transforms/tn/octn/r73/gov.tn.tca.title.02.html",
+      "quote": "No candidate, whether independent or represented by a political party, may be permitted to submit and have accepted by any election commission, more than one (1) qualifying petition",
+      "readFrom": "Official legislature site has no code text; Justia/FindLaw/legalfix blocked. Read text from the unicourt GitHub copy of TCA Title 2 (release r73, may predate a later amendment; a 2023 bill HB2080/SB1968 (read on capitol.tn.gov) would have extended the bar to any two offices on the ballot, trackers show it stalled April 2024, apparently not enacted). Lt. governor in TN is chosen by the senate, not on the ballot."
+    },
+    "TX": {
+      "rule": "barred-if-incompatible",
+      "allowedTogether": [
+        ["president", "*"],
+        ["vice-president", "*"]
+      ],
+      "tag": "SOURCED",
+      "citation": "Tex. Election Code 141.033(a)-(c); independent candidates 142.0021",
+      "scope": "A candidate may not file applications for a place on the ballot for two or more offices that are not permitted by law to be held by the same person (incompatible offices) and are voted on at elections held the same day; each later application is invalid. Offices that one person may lawfully hold together are not barred; president/vice president exempt.",
+      "exceptions": [
+        "president + any other office (141.033(c))",
+        "vice-president + any other office",
+        "offices permitted by law to be held by the same person (compatible offices)"
+      ],
+      "url": "https://texas.public.law/statutes/tex._election_code_section_141.033",
+      "quote": "A candidate may not file applications for a place on the ballot for two or more offices that: (1) are not permitted by law to be held by the same person; and (2) are to be voted on at one or more elections held on the same day.",
+      "readFrom": "statutes.capitol.texas.gov is a JavaScript app (curl gets a shell); read the statute text from texas.public.law mirror. Governor and lieutenant governor are incompatible offices, so a double filing would be barred."
+    },
+    "UT": {
+      "rule": "barred",
+      "allowedTogether": [
+        ["president", "*"],
+        ["vice-president", "*"]
+      ],
+      "tag": "SOURCED",
+      "citation": "Utah Code 20A-9-201(2)(a)-(b)",
+      "scope": "An individual may not file a declaration of candidacy for, or be a candidate for, more than one office in Utah during any election year, nor appear on the ballot for more than one party; exceptions include president/VP plus another office (resigning the other after nomination), multiple justice court judge offices, lieutenant governor if the person first withdraws from the other office, and a 2026-only allowance for certain constitutional/county candidates also running for U.S. House.",
+      "exceptions": [
+        "president or vice-president + another office (resign other candidacy after nomination)",
+        "more than one justice court judge office",
+        "lieutenant-governor after withdrawing from the other office (20A-9-202(6))",
+        "2026 only: constitutional/multicounty/county office + U.S. representative"
+      ],
+      "url": "https://le.utah.gov/xcode/Title20A/Chapter9/C20A-9-S201_2026050620260506.html",
+      "quote": "an individual may not: (i) file a declaration of candidacy for, or be a candidate for, more than one office in Utah during any election year",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "VA": {
+      "rule": "barred",
+      "allowedTogether": [
+        ["us-", "*"],
+        ["president", "*"],
+        ["governor", "*"],
+        ["lieutenant-governor", "*"],
+        ["attorney-general", "*"]
+      ],
+      "tag": "SOURCED",
+      "citation": "Va. Code 24.2-504",
+      "scope": "No person shall have his name printed on the ballot for more than one office at any one election; a candidate for federal or statewide office, or for an office filled in a special election, may have his name printed on the ballot for two offices at an election.",
+      "exceptions": [
+        "federal office candidate may be on ballot for two offices",
+        "statewide office candidate (governor, lieutenant-governor, attorney-general) may be on ballot for two offices",
+        "candidate for an office filled in a special election may be on ballot for two offices"
+      ],
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter5/section24.2-504/",
+      "quote": "No person shall have his name printed on the ballot for more than one office at any one election.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "VT": {
+      "rule": "allowed",
+      "tag": "SOURCED",
+      "citation": "17 V.S.A. 2353(b)(1)-(3); 17 V.S.A. 2403(a)(2)",
+      "scope": "Vermont has no bar on one person seeking more than one office at the same election; the primary-petition statute expressly contemplates it by requiring a separate petition for each office the person seeks, and bars only appearing on more than one party's primary ballot (and, in the ballot statute, a name appearing more than once for any one office).",
+      "exceptions": [
+        "name may not be on primary ballot of more than one party in same election",
+        "single petition or statement of nomination may name only one office"
+      ],
+      "url": "https://legislature.vermont.gov/statutes/fullchapter/17/049",
+      "quote": "A person shall file a separate petition for each office for which he or she seeks to be a candidate.",
+      "readFrom": "Read full text of 17 V.S.A. chapters 45, 49, 51, 57 and grepped for 'more than one office', 'two offices', 'another office', 'any other office', 'one office': no prohibition. 'Allowed' is an inference from 2353(b)(3) (no express 'may')."
+    },
+    "WA": {
+      "rule": "barred",
+      "tag": "SOURCED",
+      "citation": "RCW 29A.24.075(2)",
+      "scope": "No person may file a declaration of candidacy for more than one office (any election), excluding precinct committee officer and temporary elected positions such as charter review board member or freeholder.",
+      "exceptions": [
+        "precinct committee officer + another office",
+        "temporary elected position (charter review board member, freeholder) + another office"
+      ],
+      "url": "https://apps.leg.wa.gov/RCW/default.aspx?cite=29A.24&full=true",
+      "quote": "Excluding the office of precinct committee officer or a temporary elected position such as a charter review board member or freeholder, no person may file for more than one office.",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "WI": {
+      "rule": "allowed",
+      "allowedTogether": [
+        ["president", "*"],
+        ["vice-president", "*"]
+      ],
+      "tag": "SOURCED",
+      "citation": "Wis. Stat. 8.03(1) (Multiple nominations); see also 8.03(2), 8.03(2m), 8.03(3)",
+      "scope": "Wisconsin does not bar one person from being nominated for more than one partisan or state nonpartisan office at the same election; the name may appear only once on the ballot, under the party or office that first nominated the person (the candidate chooses in a written statement filed with nomination papers, else the filing officer places it). Local nonpartisan candidates may appear for more than one local office.",
+      "exceptions": [
+        "president/vice-president + any other elective office (8.03(2): not subject to the one-appearance rule; election as president/VP voids the other election)",
+        "more than one local nonpartisan office (8.03(2m): may appear on ballot for each)"
+      ],
+      "url": "https://law.justia.com/codes/wisconsin/chapter-8/section-8-03/ and https://docs.legis.wisconsin.gov/statutes/statutes/8/03",
+      "quote": "The name of any candidate who is nominated to the same office by more than one party or primary or nominated for more than one partisan or state nonpartisan office shall appear under the party first nominating him or her or under the office to which he or she was first nominated.",
+      "readFrom": "docs.legis.wisconsin.gov (curl reset by proxy, WebFetch 503), Justia (403 Cloudflare), FindLaw (Cloudflare), Casetext (shut down), web.archive.org/archive.ph (reset), public.law (502). Text taken from WebSearch extracts of the statute page (two separate searches agreed on content; quote is the search tool's rendering, not a page I fetched). Note: statute contemplates double nomination as allowed, with one ballot appearance; it does not bar filing for two offices. Verify wording with a fetch from a non-blocked network."
+    },
+    "WV": {
+      "rule": "barred",
+      "allowedTogether": [
+        ["president", "*"],
+        ["vice-president", "*"]
+      ],
+      "tag": "SOURCED",
+      "citation": "W. Va. Code 3-5-7(h)-(i)",
+      "scope": "A person may not be a candidate for more than one office or office division at any election; a candidate who files a certificate of announcement for more than one office and does not withdraw from all but one before the filing period closes may not be certified or placed on the ballot for any office. A candidate for an office may also be candidate for President, party executive committee, or national convention delegate.",
+      "exceptions": [
+        "any office + president of the United States",
+        "any office + political party executive committee membership",
+        "any office + delegate to a party national convention"
+      ],
+      "url": "https://code.wvlegislature.gov/3-5-7/",
+      "quote": "A person may not be a candidate for more than one office or office division at any election",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    },
+    "WY": {
+      "rule": "barred",
+      "allowedTogether": [
+        ["president", "*"],
+        ["vice-president", "*"]
+      ],
+      "tag": "SOURCED",
+      "citation": "Wyo. Stat. 22-6-112(a)-(b)",
+      "scope": "No candidate's name may appear more than once on the partisan primary ballot or on the general election ballot (so no two offices on one ballot); exceptions let a precinct committeeman/woman also seek President/VP or another office on the partisan primary ballot, and a partisan-office candidate also seek President/VP or a nonpartisan office on the general ballot.",
+      "exceptions": [
+        "precinct committeeman/committeewoman + president/vice-president or any other office (primary)",
+        "precinct committeeman/committeewoman + another office on same partisan primary ballot",
+        "partisan office + president/vice-president (general)",
+        "partisan office + nonpartisan office (general, per W.S. 22-2-116)"
+      ],
+      "url": "https://wyoleg.gov/statutes/compress/title22.pdf",
+      "quote": "No candidate's name shall appear on the partisan ballot more than once",
+      "readFrom": "the statute page at the url, read in full (2026-12-03)"
+    }
+  },
+  "fallback": {
+    "rule": "barred",
+    "allowedTogether": [],
+    "tag": "ESTIMATED",
+    "citation": "estimate from the 51 read rows",
+    "estimatedFrom": "The majority rule of the 51 read rows: 43 of 51 bar standing for two offices on one ballot, 8 allow it. The territories (Puerto Rico, Guam, U.S. Virgin Islands, American Samoa, Northern Mariana Islands) have no row read yet.",
+    "spread": ["allowed", "barred"]
+  }
+}

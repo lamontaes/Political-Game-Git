@@ -20,7 +20,7 @@ import { mountRail } from "./ui/rail.mjs";
 import { chamberHeader } from "./ui/chamber.mjs";
 import { personCard } from "./ui/person-card.mjs";
 import { dateList } from "./ui/date-list.mjs";
-import { pager } from "./ui/pager.mjs";
+import { pager, wholeRowsWithin } from "./ui/pager.mjs";
 import { counterReplies } from "./ui/counter-picks.mjs";
 import {
   ALL,
@@ -899,7 +899,11 @@ async function renderJournalNote() {
         .flatMap((chapter) => chapter.lines)
         .find((earlier) => earlier.id === newest.link.earlierId)
     : undefined;
-  $("journal-line").textContent = lead?.text ? `${lead.text} ${line}` : line;
+  // The line that stands first in the pop-up stands alone, so it is shown without the words that
+  // joined it to a line the pop-up does not show ("Because of that, ...": S5, King William).
+  $("journal-line").textContent = lead?.text
+    ? `${lead.plain ?? lead.text} ${line}`
+    : (newest?.plain ?? line);
   // A new line is a toast: it holds, fades and goes, or goes at once on its close.
   if (!line) hideToast($("journal-note"));
   else if (line !== shownJournalLine) {
@@ -5869,9 +5873,10 @@ function fitPagers(root) {
   fitPagersNow(root);
 }
 /**
- * A list that still scrolls takes the room a whole row, or a cap, could not use (owner, Nov 23: no
- * scroller "when there's ample dead space"): a sheet that ends under its content stops at its
- * tallest height, so the list's box grows by what is left of it instead of leaving a gap under it.
+ * A list that still scrolls takes the whole rows the room holds, and no more (owner, Nov 23: no
+ * scroller "when there's ample dead space"; the CTO's Dec 2 ruling: whole rows, and the panel fits
+ * the rows it shows): the box grows by what room is left, cut back to the last whole row, so the
+ * panel ends under that row with no blank beneath it.
  */
 function growIntoRoom(box) {
   const sheet = $("sheet");
@@ -5894,22 +5899,16 @@ function growIntoRoom(box) {
   const room =
     Math.max(0, tallest - sheet.getBoundingClientRect().height / uiScale()) +
     Math.max(0, slack);
-  if (hidden <= 1 || room <= 1) return;
-  let next = box.clientHeight + Math.min(hidden, Math.floor(room));
-  // Rows of a fixed height are taken whole: the foot of the box never cuts one.
-  // A list the room holds entire is left whole (rows of unequal height would otherwise lose one).
-  const step = Number(box.dataset.rowStep);
-  if (step > 0 && next < box.scrollHeight - 1) {
-    const gap = parseFloat(getComputedStyle(box.firstElementChild).rowGap) || 0;
-    next = Math.max(
-      box.clientHeight,
-      Math.floor((next + gap) / step) * step - gap,
-    );
+  if (hidden <= 1) return;
+  let next = box.clientHeight + Math.max(0, Math.min(hidden, Math.floor(room)));
+  // Rows are taken whole: the foot of the box never cuts one, and a box that scrolls ends on the
+  // last row it shows, so no blank sits under it, even when that gives a row back to the panel. A
+  // list the room holds entire is left whole. The panel is then as tall as those rows.
+  if (next < box.scrollHeight - 1) {
+    const whole = wholeRowsWithin(box, next);
+    if (whole.height > 0) next = whole.height;
   }
-  box.style.maxHeight = `${next}px`;
-  // A list that still scrolls (whole rows left a row's worth of room over) makes its sheet the
-  // window's height: a scroller is allowed only in a panel with no room to spare.
-  if (next < box.scrollHeight - 1) sheet.style.minHeight = `${tallest}px`;
+  box.style.maxHeight = `${Math.ceil(next)}px`;
 }
 function fitPagersNow(root, waits = 30) {
   window.requestAnimationFrame(() => {
