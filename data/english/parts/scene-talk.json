@@ -107863,10 +107863,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.reply-promise.understood-i-swear-it-and-i-ll-add-this-i-ll-serve-everyone-in-place-as-office-i",
+      "key": "scene-talk.reply-promise.understood-i-ll-serve-everyone-in-place-as-office-including-the-ones-who-didn-t",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "Understood. I swear it, and I'll add this: I'll serve everyone in {place} as {office}, including the ones who didn't vote for me.",
+      "text": "Understood. I'll serve everyone in {place} as {office}, including the ones who didn't vote for me, and I swear to support the Constitution.",
       "uses": [
         {
           "subject": "scene",
@@ -108574,7 +108574,7 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.reply-promise.understood-i-swear-it-and-i-ll-add-this-i-ll-serve-everyone-in-place-as-office-i",
+          "after": "scene-talk.reply-promise.understood-i-ll-serve-everyone-in-place-as-office-including-the-ones-who-didn-t",
           "requiresFacts": ["office", "place"]
         },
         {
@@ -108584,7 +108584,7 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.reply-promise.understood-i-swear-it-and-the-oath-won-t-be-the-only-thing-holding-me-to-it-i-ll",
+          "after": "scene-talk.reply-promise.understood-i-ll-answer-to-anyone-in-place-who-asks-how-i-did-the-job-as-office-a",
           "requiresFacts": ["office", "place"]
         }
       ],
@@ -108945,10 +108945,10 @@
       "elements": ["pattern-b50-the-promise-on-day-one"]
     },
     {
-      "key": "scene-talk.reply-promise.understood-i-swear-it-i-ll-read-what-i-m-voting-on-before-i-vote-and-i-ll-answer",
+      "key": "scene-talk.reply-promise.understood-i-ll-read-what-i-m-voting-on-before-i-vote-and-i-ll-answer-for-it-in",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "Understood. I swear it. I'll read what I'm voting on before I vote, and I'll answer for it in {place} as {office}.",
+      "text": "Understood. I'll read what I'm voting on before I vote, and I'll answer for it in {place} as {office}. I swear it.",
       "uses": [
         {
           "subject": "scene",
@@ -109007,7 +109007,7 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.reply-promise.understood-i-swear-it-i-ll-read-what-i-m-voting-on-before-i-vote-and-i-ll-answer",
+          "after": "scene-talk.reply-promise.understood-i-ll-read-what-i-m-voting-on-before-i-vote-and-i-ll-answer-for-it-in",
           "requiresFacts": ["office", "place"]
         }
       ],
@@ -109605,10 +109605,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.reply-promise.understood-i-swear-it-and-the-oath-won-t-be-the-only-thing-holding-me-to-it-i-ll",
+      "key": "scene-talk.reply-promise.understood-i-ll-answer-to-anyone-in-place-who-asks-how-i-did-the-job-as-office-a",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "Understood. I swear it, and the oath won't be the only thing holding me to it. I'll answer to anyone in {place} who asks how I did the job as {office}.",
+      "text": "Understood. I'll answer to anyone in {place} who asks how I did the job as {office}, and I swear to support the Constitution.",
       "uses": [
         {
           "subject": "scene",
@@ -109734,7 +109734,7 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.reply-promise.understood-i-swear-it-and-i-ll-add-this-i-ll-serve-everyone-in-place-as-office-i",
+          "after": "scene-talk.reply-promise.understood-i-ll-serve-everyone-in-place-as-office-including-the-ones-who-didn-t",
           "requiresFacts": ["office", "place"]
         }
       ],
@@ -109761,7 +109761,7 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.reply-promise.understood-i-swear-it-and-the-oath-won-t-be-the-only-thing-holding-me-to-it-i-ll",
+          "after": "scene-talk.reply-promise.understood-i-ll-answer-to-anyone-in-place-who-asks-how-i-did-the-job-as-office-a",
           "requiresFacts": ["office", "place"]
         }
       ],
@@ -109891,10 +109891,10 @@
       "elements": ["introduce-the-official-who-administers-the-oath"]
     },
     {
-      "key": "scene-talk.state-request.right-hand-up-please-and-repeat-each-line-after-me-it-won-t-take-long-and-then-t",
+      "key": "scene-talk.state-request.right-hand-up-please-and-say-each-line-back-to-me-it-s-a-short-one-and-it-s-all",
       "move": "state-request",
       "kind": "written",
-      "text": "Right hand up, please, and repeat each line after me. It won't take long, and then the work in {place} comes next.",
+      "text": "Right hand up, please, and say each line back to me. It's a short one, and it's all {place} asks of you.",
       "uses": [
         {
           "subject": "scene",
