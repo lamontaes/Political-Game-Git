@@ -107882,10 +107882,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.in-your-place-i-d-say-yes-and-write-down-why-you-want-to-serve-place-in-a-bad-mo",
+      "key": "scene-talk.follow-answer.in-your-place-i-d-write-down-why-you-d-want-to-serve-place-in-a-bad-month-you-ll",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "In your place I'd say yes and write down why you want to serve {place}. In a bad month you'll want the reason on paper.",
+      "text": "In your place I'd write down why you'd want to serve {place}. In a bad month you'll want the reason on paper.",
       "uses": [
         {
           "subject": "scene",
@@ -107909,10 +107909,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.in-your-place-i-d-ask-the-party-exactly-what-it-will-pay-for-in-place-and-what-i",
+      "key": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-in-place-and-what",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "In your place I'd ask the party exactly what it will pay for in {place}, and what it won't. Then I'd decide.",
+      "text": "In your place I'd find out exactly what the party will pay for in {place}, and what it won't. Then I'd decide.",
       "uses": [
         {
           "subject": "scene",
@@ -108135,10 +108135,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-for-saying-it-plainly-name",
+      "key": "scene-talk.reply-thank.thank-you-name-i-m-still-working-out-what-i-think-about-it",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you for saying it plainly, {name}.",
+      "text": "Thank you, {name}. I'm still working out what I think about it.",
       "uses": [
         {
           "subject": "scene",
@@ -108597,10 +108597,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-answer.a-little-more-time-to-think-it-over-name",
+      "key": "scene-talk.reply-answer.seeing-what-a-month-of-it-looks-like-name",
       "move": "reply-answer",
       "kind": "spoken",
-      "text": "A little more time to think it over, {name}.",
+      "text": "Seeing what a month of it looks like, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -108732,10 +108732,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-disagree.i-d-rather-not-say-name-i-ll-work-it-out-myself",
+      "key": "scene-talk.reply-disagree.i-d-rather-keep-that-to-myself-name",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "I'd rather not say, {name}. I'll work it out myself.",
+      "text": "I'd rather keep that to myself, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -108921,10 +108921,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-tell.that-scares-me-a-little-name-and-i-still-can-t-stop-thinking-about-it",
+      "key": "scene-talk.reply-tell.that-scares-me-a-little-name",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "That scares me a little, {name}, and I still can't stop thinking about it.",
+      "text": "That scares me a little, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -109131,7 +109131,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.in-your-place-i-d-say-yes-and-write-down-why-you-want-to-serve-place-in-a-bad-mo",
+          "after": "scene-talk.follow-answer.in-your-place-i-d-write-down-why-you-d-want-to-serve-place-in-a-bad-month-you-ll",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -109141,7 +109141,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.in-your-place-i-d-ask-the-party-exactly-what-it-will-pay-for-in-place-and-what-i",
+          "after": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-in-place-and-what",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
