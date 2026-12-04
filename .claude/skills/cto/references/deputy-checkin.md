@@ -90,7 +90,8 @@ How to check:
 ## Words and Story
 
 - **Story A and Story B** are two Sonnet sessions on the Ultra account, with their sections in queue.md. The Story account's six sessions are out of usage.
-- **Grader:** Congress grades Story A's and Story B's batches once C9 to C11 are done, with Speed as the backup. Name the grader in your post for each batch.
+- **Grader:** Congress grades Story A's and Story B's batches once C9 to C11 are done, with Speed as the backup after two hours (the rules at the top of their sections in queue.md). For each batch posted "up for grading as #N", add an item to the grader's section (`Grade Story A batch #N`), and name the grader in your post.
+- **A passing grade from Congress or Speed is both the pre-grade and the second reader** that "Merging" asks for. Merge the batch once its writer marks it ready and its checks are green.
 - **Failed lines** are changed or deleted in place, never pulled or blocked (owner, Dec 2: "No, don't block. Remove. Change.").
 - **Lines under `data/english/parts/`** are written only by a Story session.
 
