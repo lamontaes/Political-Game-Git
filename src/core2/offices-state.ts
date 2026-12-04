@@ -570,7 +570,7 @@ function executiveOffice(
   executive: ResearchExecutive,
 ): OfficeWithSeats {
   const id = `office:${stateKey}:${executive.key}`;
-  const count = Math.max(1, executive.seats ?? 1);
+  const count = executive.seats ?? 1;
   const termYears = executive.termYears ?? 4;
   const startYear = Number(date.slice(0, 4));
   const staggered = count > 1 && executive.staggered === true;
@@ -588,7 +588,11 @@ function executiveOffice(
     executive.key === "governor"
       ? (governorParty.get(stateKey) ?? null)
       : statewidePartyOf(stateKey, executive.key);
-  const cycles = Math.max(1, Math.floor(termYears / 2));
+  const cycles = Math.floor(termYears / 2);
+  if (staggered && nextElectionYear !== undefined) {
+    // stopgapId: SG-GOV-statewide-board-century-and-stagger
+    stopgap("SG-GOV-statewide-board-century-and-stagger");
+  }
   const seats: SeatInput[] = Array.from({ length: count }, (_, index) => ({
     id:
       count === 1

@@ -1758,6 +1758,10 @@ function pastTerms(
     office.level === "state" &&
     !office.kind.startsWith("legislature-") &&
     office.seats > 1;
+  if (multiSeatStateBoard) {
+    // stopgapId: SG-GOV-statewide-board-century-and-stagger
+    api.stopgap("SG-GOV-statewide-board-century-and-stagger");
+  }
   const member = multiSeatStateBoard
     ? undefined
     : centuryCongressSeat(worldSeed, opening, office, seat);
@@ -1917,6 +1921,7 @@ function electionBehind(
   // The century's race for the seat where the century ran it (electorate-century.ts).
   // Multi-seat statewide boards are not yet keyed per seat in the century run, so each
   // seat derives its own prior winner share from its own seat id.
+  // stopgapId: SG-GOV-statewide-board-century-and-stagger
   const multiSeatStateBoard =
     office.level === "state" &&
     !office.kind.startsWith("legislature-") &&
