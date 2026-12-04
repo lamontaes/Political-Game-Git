@@ -111739,10 +111739,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-answer.that-part-is-up-to-you-i-take-the-filings-and-the-next-vote-is-vote-day",
+      "key": "scene-talk.follow-answer.mostly-the-campaign-talk-to-voters-in-place-raise-what-you-need-and-come-see-me",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "That part is up to you. I take the filings, and the next vote is {vote-day}.",
+      "text": "Mostly the campaign: talk to voters in {place}, raise what you need, and come see me if your filing changes.",
       "uses": [
         {
           "subject": "scene",
@@ -111752,7 +111752,7 @@
           "purpose": "filing-petition",
           "key": "filed",
           "after": "scene-talk.reply-ask.what-do-i-do-between-now-and-vote-day",
-          "requiresFacts": ["repeat-filing", "no-petition", "vote-day"],
+          "requiresFacts": ["repeat-filing", "no-petition", "place"],
           "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
@@ -111828,7 +111828,7 @@
           "role": "asker",
           "purpose": "filing-petition",
           "key": "filed",
-          "after": "scene-talk.reply-confront.with-nothing-to-collect-how-does-anyone-tell-a-serious-candidate-for-office-from",
+          "after": "scene-talk.reply-confront.with-nothing-to-collect-how-does-anyone-in-place-tell-a-serious-candidate-from-a",
           "requiresFacts": [
             "repeat-filing",
             "no-petition",
@@ -112127,10 +112127,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.reply-confront.with-nothing-to-collect-how-does-anyone-tell-a-serious-candidate-for-office-from",
+      "key": "scene-talk.reply-confront.with-nothing-to-collect-how-does-anyone-in-place-tell-a-serious-candidate-from-a",
       "move": "reply-confront",
       "kind": "spoken",
-      "text": "With nothing to collect, how does anyone tell a serious candidate for {office} from a joke?",
+      "text": "With nothing to collect, how does anyone in {place} tell a serious candidate from a joke?",
       "uses": [
         {
           "subject": "scene",
@@ -112139,7 +112139,7 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+          "requiresFacts": ["repeat-filing", "no-petition", "place"],
           "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
@@ -112182,7 +112182,7 @@
           "role": "asker",
           "purpose": "filing-petition",
           "key": "filed",
-          "after": "scene-talk.reply-confront.with-nothing-to-collect-how-does-anyone-tell-a-serious-candidate-for-office-from",
+          "after": "scene-talk.reply-confront.with-nothing-to-collect-how-does-anyone-in-place-tell-a-serious-candidate-from-a",
           "requiresFacts": [
             "repeat-filing",
             "no-petition",
@@ -112215,7 +112215,7 @@
           "role": "asker",
           "purpose": "filing-petition",
           "key": "filed",
-          "after": "scene-talk.reply-confront.with-nothing-to-collect-how-does-anyone-tell-a-serious-candidate-for-office-from",
+          "after": "scene-talk.reply-confront.with-nothing-to-collect-how-does-anyone-in-place-tell-a-serious-candidate-from-a",
           "requiresFacts": [
             "repeat-filing",
             "no-petition",
@@ -112236,10 +112236,10 @@
       "elements": ["filing-at-the-clerks-counter"]
     },
     {
-      "key": "scene-talk.follow-thank.that-s-everything-on-my-side-the-rest-of-the-race-for-office-is-the-campaign",
+      "key": "scene-talk.follow-thank.then-you-re-all-set-come-back-if-the-filing-changes-and-good-luck-in-place",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "That's everything on my side. The rest of the race for {office} is the campaign.",
+      "text": "Then you're all set. Come back if the filing changes, and good luck in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -112249,7 +112249,7 @@
           "purpose": "filing-petition",
           "key": "filed",
           "after": "agree",
-          "requiresFacts": ["repeat-filing", "no-petition", "office"],
+          "requiresFacts": ["repeat-filing", "no-petition", "place"],
           "excludesFacts": ["first-filing", "signatures", "one-signature"]
         }
       ],
