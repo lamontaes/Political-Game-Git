@@ -63,6 +63,7 @@ import { outsideAccountOf } from "../budgets-treasury";
 import { ageOnDate, makeIsoDate } from "../kernel/dates";
 import { gameStartDate } from "../game-start";
 import { declareSnapshotCovered } from "../snapshot";
+import { stopgap } from "../stopgaps";
 import { registerJournalIdReader } from "../decision-detail";
 import { hasModuleState } from "../module-state";
 import { countedPayment } from "../counted-money";
@@ -363,66 +364,43 @@ function holderJobStartedAfter(
   return false;
 }
 
+interface UnpaidLapseRow {
+  readonly id: string;
+  readonly lapsedAt: IsoDate;
+  readonly closed: boolean;
+}
+
+const lapsesTable = (api: CoreAPI) =>
+  api.moduleState(COVERAGE_MODULE_ID).table("lapses");
+
 /**
  * Policyholders barred from holding an employer plan this month for an unpaid
  * premium: anyone whose open row went unpaid, and anyone whose latest employer
  * plan lapsed for an unpaid premium in this plan year with no new job since
  * (annual open enrollment on January 1 or a new job after the lapse lets them
- * return). Same rule for full and counted holders.
+ * return). Reads only the kept `lapses` table (never scans closed history),
+ * same rule for full and counted holders.
  */
 function unpaidHolders(api: CoreAPI): Set<string | null> {
   const core = api.state as CoreState;
   const today = makeIsoDate(core.date);
+  stopgap("SG-HEALTH-coverage-calendar-plan-year");
   const currentYear = today.slice(0, 4);
-  const latest = new Map<
-    string,
-    { from: IsoDate; to: IsoDate | null; unpaid: boolean }
-  >();
-  const record = (
-    holderId: string | null,
-    from: IsoDate,
-    to: IsoDate | null,
-    unpaid: boolean,
-  ) => {
-    if (!holderId) return;
-    const prev = latest.get(holderId);
-    if (
-      !prev ||
-      from > prev.from ||
-      (from === prev.from && to === null && prev.to !== null)
-    )
-      latest.set(holderId, { from, to, unpaid });
-  };
-  for (const row of rows(api)) {
-    if (row.plan !== "employer" || row.holderId !== row.personId) continue;
-    record(
-      row.holderId,
-      row.from,
-      row.to,
-      row.lastPaidMinor < row.lastDueMinor,
-    );
-  }
-  for (const row of countedRows(api)) {
-    if (row.endedReason === "filled-in") continue;
-    record(
-      row.holderId,
-      row.from,
-      row.to,
-      row.lastPaidMinor < row.lastDueMinor,
-    );
-  }
+  const lapses = lapsesTable(api);
   const out = new Set<string | null>();
-  for (const [holderId, row] of latest) {
-    if (!row.unpaid) continue;
-    if (row.to === null) {
-      out.add(holderId);
+  for (const row of lapses.rows() as unknown as UnpaidLapseRow[]) {
+    if (!row.closed) {
+      out.add(row.id);
       continue;
     }
     if (
-      row.to.slice(0, 4) === currentYear &&
-      !holderJobStartedAfter(core, holderId, row.to)
-    )
-      out.add(holderId);
+      row.lapsedAt.slice(0, 4) === currentYear &&
+      !holderJobStartedAfter(core, row.id, row.lapsedAt)
+    ) {
+      out.add(row.id);
+    } else {
+      lapses.remove(row.id);
+    }
   }
   return out;
 }
@@ -799,16 +777,23 @@ function reviewCounted(
       next.premiumMonthlyMinor === old.premiumMonthlyMinor
     )
       continue;
+    const endedReason =
+      old.lastPaidMinor < old.lastDueMinor
+        ? "unpaid"
+        : next
+          ? "changed"
+          : "ended";
     countedTable(api).put({
       ...old,
       to: today,
-      endedReason:
-        old.lastPaidMinor < old.lastDueMinor
-          ? "unpaid"
-          : next
-            ? "changed"
-            : "ended",
+      endedReason,
     } as unknown as ModuleRow);
+    if (endedReason === "unpaid")
+      lapsesTable(api).put({
+        id: old.holderId,
+        lapsedAt: today,
+        closed: true,
+      } as unknown as ModuleRow);
   }
   for (const [householdId, next] of wanted) {
     const old = have.get(householdId);
@@ -827,6 +812,7 @@ function reviewCounted(
       lastPaidMinor: 0,
       source: sourceFor(api),
     } as unknown as ModuleRow);
+    lapsesTable(api).remove(next.holderId);
   }
 }
 
@@ -835,6 +821,7 @@ function payCountedPremiums(api: CoreAPI): void {
   const outside = outsideAccountOf(api);
   if (!outside) return;
   const today = api.state.date;
+  const lapses = lapsesTable(api);
   for (const row of countedRows(api)) {
     if (row.to !== null || row.premiumMonthlyMinor <= 0) continue;
     const paid = countedPayment(api, {
@@ -852,6 +839,13 @@ function payCountedPremiums(api: CoreAPI): void {
       lastDueMinor: row.premiumMonthlyMinor,
       lastPaidMinor: paid,
     } as unknown as ModuleRow);
+    if (paid < row.premiumMonthlyMinor)
+      lapses.put({
+        id: row.holderId,
+        lapsedAt: makeIsoDate(today),
+        closed: false,
+      } as unknown as ModuleRow);
+    else if (lapses.get(row.holderId)) lapses.remove(row.holderId);
   }
 }
 
@@ -877,15 +871,23 @@ function putPlans(
       old.premiumMonthlyMinor === plan.premiumMonthlyMinor
     )
       continue;
-    if (old)
+    if (old) {
+      const endedReason =
+        old.plan === "employer" && old.lastPaidMinor < old.lastDueMinor
+          ? "unpaid"
+          : "changed";
       table(api).put({
         ...old,
         to: today,
-        endedReason:
-          old.plan === "employer" && old.lastPaidMinor < old.lastDueMinor
-            ? "unpaid"
-            : "changed",
+        endedReason,
       } as unknown as ModuleRow);
+      if (endedReason === "unpaid" && old.holderId === old.personId)
+        lapsesTable(api).put({
+          id: old.holderId,
+          lapsedAt: today,
+          closed: true,
+        } as unknown as ModuleRow);
+    }
     table(api).put({
       id: `coverage:${personId}:${today}`,
       personId,
@@ -903,6 +905,12 @@ function putPlans(
         : {}),
       source: sourceFor(api),
     } as unknown as ModuleRow);
+    if (
+      plan.plan === "employer" &&
+      plan.holderId === personId &&
+      !carried.has(personId)
+    )
+      lapsesTable(api).remove(personId);
   }
 }
 
@@ -1016,6 +1024,7 @@ function payPremiums(api: CoreAPI): void {
   if (!outside) return;
   const accounts = api.accounts();
   const today = api.state.date;
+  const lapses = lapsesTable(api);
   for (const row of current(api)) {
     if (row.plan !== "employer" || row.holderId !== row.personId) continue;
     if (row.premiumMonthlyMinor <= 0) continue;
@@ -1037,6 +1046,13 @@ function payPremiums(api: CoreAPI): void {
           ? null
           : `journal:${today}:${receipt.journalSequence}`,
     } as unknown as ModuleRow);
+    if (receipt.paidMinor < row.premiumMonthlyMinor)
+      lapses.put({
+        id: row.personId,
+        lapsedAt: makeIsoDate(today),
+        closed: false,
+      } as unknown as ModuleRow);
+    else if (lapses.get(row.personId)) lapses.remove(row.personId);
   }
 }
 
@@ -1064,6 +1080,8 @@ const COVERAGE_MODULE: CoreModule = {
       countedCoverage: {
         indexes: { byHousehold: { fields: ["householdId"] } },
       },
+      // Active unpaid-premium lapses by holderId, so monthly reviews never scan closed history.
+      lapses: {},
       // Each household's latest month of medical bills (medical-bills.ts).
       medicalBills: {},
       // One row: the year's rate and the twelve months of claims behind it.

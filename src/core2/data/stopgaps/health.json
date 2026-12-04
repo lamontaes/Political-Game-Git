@@ -82,5 +82,17 @@
     "status": "resolved",
     "resolvedAt": "2026-11-10",
     "resolvedBy": "stand-in triage T9 (owner, Nov 10: too in depth)"
+  },
+  {
+    "id": "SG-HEALTH-coverage-calendar-plan-year",
+    "kind": "assumed-data",
+    "file": "src/core2/modules/coverage.ts",
+    "line": 386,
+    "whatItFakes": "Every employer health plan's plan year resets on January 1 (calendar year) when deciding whether a holder whose policy lapsed for an unpaid premium may re-enroll without starting a new job.",
+    "why": "Employers do not yet carry their own plan-year start month on their organization record; most U.S. employer plans use a January 1 plan year (KFF Employer Health Benefits Survey).",
+    "addedBy": "World (Neon)",
+    "addedAt": "2026-12-04",
+    "replacement": "Read each employer's plan-year start month from its organization record once employers keep plan-year terms, and compare the lapse date against that employer's plan year.",
+    "status": "open"
   }
 ]
