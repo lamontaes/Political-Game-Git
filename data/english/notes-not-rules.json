@@ -456,24 +456,10 @@
     },
     {
       "file": "2026-12-02-owner-this-or-that.json",
-      "key": "outline-theme.answer.inaugural-i-say-no-and-here-s-why",
-      "date": "2026-12-02",
-      "note": "Q9: \"Disaster and the minimum wage? I'm confused... I say no, and here's why. No, I hate that... The states can set a wage that fits what living there costs. No, I don't like that.\" The rule no-announced-reason; an address doesn't jump topics in one box (Story Speeches). Graded against the \"here's why\" piece only: \"the disaster\" was his confusion at the topic jump, not a fault of the bridge line (CTO, f2ea90fd).",
-      "reason": "The \"here's why\" turn is the rule no-announced-reason; the topic jump in one box and \"living there\" go to Story Speeches as notes."
-    },
-    {
-      "file": "2026-12-02-owner-this-or-that.json",
       "key": "outline-theme.contrast.inaugural-you-ll-hear-plenty-of-folks-in-washington-say-we-ought-to",
       "date": "2026-12-02",
       "note": "Q10, clicked B: \"number 2 sounds more real. You'll hear plenty of folks in Washington say we ought to raise the federal minimum wage. I like that part.\"",
       "reason": "Praise of a plain contrast line; the pass the writers are pointed to."
-    },
-    {
-      "file": "2026-12-02-owner-this-or-that.json",
-      "key": "outline-theme.stand.inaugural-i-disagree-and-here-s-why",
-      "date": "2026-12-02",
-      "note": "Q10: \"Saying, I disagree and here's why. I hate that. That keeps popping up... The states can set a living wage. That's just another statement.\" The rule no-announced-reason.",
-      "reason": "The \"here's why\" turn is the rule no-announced-reason; \"just another statement\" is a single-line note."
     }
   ]
 }

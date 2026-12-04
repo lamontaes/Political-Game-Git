@@ -2,7 +2,7 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7431,
+  "judged": 7489,
   "no": {
     "0d240j5aggs": {
       "keys": [
@@ -166,5 +166,5 @@
       "why": "does not engage with asking for the first year"
     }
   },
-  "yesHash": "0v125v1rl7m"
+  "yesHash": "24wav2eqcjl"
 }
