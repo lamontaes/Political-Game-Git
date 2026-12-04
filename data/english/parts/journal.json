@@ -7,6 +7,7 @@
     "school": "A school, from the school record.",
     "employer": "An employer, from the job record.",
     "other": "A person, by name, from the records.",
+    "season": "A season of the year (spring, summer, fall, winter), from the dates of the records the line sums up.",
     "relation": "How the writer is related to someone, with the possessive, from the family record.",
     "place": "A town, from the household or move record.",
     "wage": "An hourly wage, from the pay record.",
@@ -2227,6 +2228,249 @@
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-19",
+      "tag": {
+        "move": "tell"
+      }
+    },
+    {
+      "key": "journal.kin-letter-once.other-sent-me-a-letter",
+      "move": "kin-letter-once",
+      "kind": "spoken",
+      "text": "{other} sent me a letter.",
+      "uses": [
+        {
+          "move": "kin-letter-once",
+          "subject": "kin",
+          "role": "letter",
+          "choice": "once",
+          "journal": [
+            {
+              "kindPrefix": "event:family.contact",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead",
+      "date": "2026-12-03",
+      "elements": ["a-relative-out-of-town-keeps-writing"],
+      "tag": {
+        "move": "tell"
+      }
+    },
+    {
+      "key": "journal.kin-letter-once.i-got-a-letter-from-other",
+      "move": "kin-letter-once",
+      "kind": "spoken",
+      "text": "I got a letter from {other}.",
+      "uses": [
+        {
+          "move": "kin-letter-once",
+          "subject": "kin",
+          "role": "letter",
+          "choice": "once",
+          "journal": [
+            {
+              "kindPrefix": "event:family.contact",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead",
+      "date": "2026-12-03",
+      "elements": ["a-relative-out-of-town-keeps-writing"],
+      "tag": {
+        "move": "tell"
+      }
+    },
+    {
+      "key": "journal.kin-letter-once.other-wrote-me-a-letter",
+      "move": "kin-letter-once",
+      "kind": "spoken",
+      "text": "{other} wrote me a letter.",
+      "uses": [
+        {
+          "move": "kin-letter-once",
+          "subject": "kin",
+          "role": "letter",
+          "choice": "once",
+          "journal": [
+            {
+              "kindPrefix": "event:family.contact",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead",
+      "date": "2026-12-03",
+      "elements": ["a-relative-out-of-town-keeps-writing"],
+      "tag": {
+        "move": "tell"
+      }
+    },
+    {
+      "key": "journal.kin-letter-again.other-wrote-to-me-again-that-season",
+      "move": "kin-letter-again",
+      "kind": "spoken",
+      "text": "{other} wrote to me again that {season}.",
+      "uses": [
+        {
+          "move": "kin-letter-again",
+          "subject": "kin",
+          "role": "letter",
+          "choice": "again",
+          "journal": [
+            {
+              "kindPrefix": "event:family.contact",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead",
+      "date": "2026-12-03",
+      "elements": ["a-relative-out-of-town-keeps-writing"],
+      "tag": {
+        "move": "tell"
+      }
+    },
+    {
+      "key": "journal.kin-letter-again.i-heard-from-other-again-that-season",
+      "move": "kin-letter-again",
+      "kind": "spoken",
+      "text": "I heard from {other} again that {season}.",
+      "uses": [
+        {
+          "move": "kin-letter-again",
+          "subject": "kin",
+          "role": "letter",
+          "choice": "again",
+          "journal": [
+            {
+              "kindPrefix": "event:family.contact",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead",
+      "date": "2026-12-03",
+      "elements": ["a-relative-out-of-town-keeps-writing"],
+      "tag": {
+        "move": "tell"
+      }
+    },
+    {
+      "key": "journal.kin-letter-again.other-wrote-again-in-the-season",
+      "move": "kin-letter-again",
+      "kind": "spoken",
+      "text": "{other} wrote again in the {season}.",
+      "uses": [
+        {
+          "move": "kin-letter-again",
+          "subject": "kin",
+          "role": "letter",
+          "choice": "again",
+          "journal": [
+            {
+              "kindPrefix": "event:family.contact",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead",
+      "date": "2026-12-03",
+      "elements": ["a-relative-out-of-town-keeps-writing"],
+      "tag": {
+        "move": "tell"
+      }
+    },
+    {
+      "key": "journal.kin-letter-through.other-kept-writing-all-season",
+      "move": "kin-letter-through",
+      "kind": "spoken",
+      "text": "{other} kept writing all {season}.",
+      "uses": [
+        {
+          "move": "kin-letter-through",
+          "subject": "kin",
+          "role": "letter",
+          "choice": "through",
+          "journal": [
+            {
+              "kindPrefix": "event:family.contact",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead",
+      "date": "2026-12-03",
+      "elements": ["a-relative-out-of-town-keeps-writing"],
+      "tag": {
+        "move": "tell"
+      }
+    },
+    {
+      "key": "journal.kin-letter-through.other-kept-writing-to-me-all-season",
+      "move": "kin-letter-through",
+      "kind": "spoken",
+      "text": "{other} kept writing to me all {season}.",
+      "uses": [
+        {
+          "move": "kin-letter-through",
+          "subject": "kin",
+          "role": "letter",
+          "choice": "through",
+          "journal": [
+            {
+              "kindPrefix": "event:family.contact",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead",
+      "date": "2026-12-03",
+      "elements": ["a-relative-out-of-town-keeps-writing"],
+      "tag": {
+        "move": "tell"
+      }
+    },
+    {
+      "key": "journal.kin-letter-through.other-kept-the-letters-coming-all-season",
+      "move": "kin-letter-through",
+      "kind": "spoken",
+      "text": "{other} kept the letters coming all {season}.",
+      "uses": [
+        {
+          "move": "kin-letter-through",
+          "subject": "kin",
+          "role": "letter",
+          "choice": "through",
+          "journal": [
+            {
+              "kindPrefix": "event:family.contact",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story lead",
+      "date": "2026-12-03",
+      "elements": ["a-relative-out-of-town-keeps-writing"],
       "tag": {
         "move": "tell"
       }

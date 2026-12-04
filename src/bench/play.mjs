@@ -83,6 +83,7 @@ const roundedMoney = (minor) => moneyWords(minor, { rounded: true });
 const leanWord = (label) =>
   controls.leanWords?.[label === "not-sure" ? "notSure" : label] ?? "";
 import { newsBoard } from "./ui/news-board.mjs";
+import { storyHeadline } from "./ui/newspaper.mjs";
 import { openingTab } from "./ui/news-open.mjs";
 import { peopleScreen } from "./ui/people-screen.mjs";
 import { ballotPaper } from "./ui/ballot-paper.mjs";
@@ -548,9 +549,6 @@ $("talk").addEventListener(
  * That night's news at home, as a toast top right: it stays until the player opens
  * or closes it, and the story stays in News either way.
  */
-/** A story's headline as every news surface says it: its headline, else its lede, else the newscast's first line. */
-const storyHeadline = (story) =>
-  story.headline ?? story.lede ?? story.broadcast?.[0]?.text ?? "";
 /**
  * A story's photo: the painted place its own record is about (the room of the
  * body that acted, the business, the home), chosen on the server; none when
@@ -2728,8 +2726,11 @@ async function officeParts(...args) {
 /** The simulation's estimate beside a clicked section, every figure a record
  * the server read: the statute it amends with the values before and after,
  * the budget line and its amount, and the bill's own cost estimate. */
-function billEstimate(paper, section) {
+function billEstimate(paper, section, law = false) {
   const words = controls.bill ?? {};
+  // Law in force: the left cell is what stood before it, the right what stands now.
+  const todayLabel = (law ? words.before : words.today) ?? "";
+  const newLabel = (law ? words.afterLaw : words.proposed) ?? "";
   const est = section.estimate;
   const lines = [];
   if (est.statute) lines.push(`${words.amends ?? ""} ${est.statute}`);
@@ -2755,25 +2756,25 @@ function billEstimate(paper, section) {
             .replace("{home}", moneyWords(Number(minor)))
         : level;
     compare = {
-      todayLabel: words.today ?? "",
+      todayLabel,
       today: est.charge.first
         ? feeToday(est.charge)
         : home(before, est.charge.beforePerHomeMonthMinor),
-      newLabel: words.proposed ?? "",
+      newLabel,
       proposed: home(after, est.charge.newPerHomeMonthMinor),
     };
   } else if (before && after)
     compare = {
-      todayLabel: words.today ?? "",
+      todayLabel,
       today: before,
-      newLabel: words.proposed ?? "",
+      newLabel,
       proposed: after,
     };
   else if (est.line && est.ofMinor != null && est.lineNewMinor != null)
     compare = {
-      todayLabel: words.today ?? "",
+      todayLabel,
       today: roundedMoney(est.ofMinor),
-      newLabel: words.proposed ?? "",
+      newLabel,
       proposed: roundedMoney(est.lineNewMinor),
     };
   else if (after) lines.push(`${words.to ?? ""} ${after}`);
