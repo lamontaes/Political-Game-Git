@@ -2065,7 +2065,7 @@
       "endings": [
         {
           "id": "help-anyway",
-          "label": "Their help, whichever way you go",
+          "label": "You disagreed, and the offer of help stands",
           "when": {
             "reply": ["disagree"],
             "asker": ["accept"]
