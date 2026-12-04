@@ -17,7 +17,7 @@ import { BenchPlayer } from "../../../src/bench/player";
 import { buildBenchWorld } from "../../../src/bench/world";
 import controls from "../../../src/bench/data/controls.json" with { type: "json" };
 import { actionNames } from "../../../src/bench/words";
-import { actHeading } from "../../../src/bench/ui/office-screen.mjs";
+import { actHeading, actValue } from "../../../src/bench/ui/office-screen.mjs";
 
 // "What you have done" on Your office put a date and no name on a state officeholder's floor
 // sessions, committee meetings and district-office days (Offices' O1, Excelsior, MN): the heading
@@ -27,6 +27,20 @@ import { actHeading } from "../../../src/bench/ui/office-screen.mjs";
 const seed = process.env.STATE_ACT_SEED ?? randomBytes(10).toString("hex");
 const stateActs = controls.officeStops.stateActs as Record<string, string>;
 const actions = actionNames();
+const words = controls.officeStops;
+
+/** The short keys a state act's detail can hold, read from the engine function that makes them. */
+function stateActKeys(): string[] {
+  const source = readFileSync("src/core2/office-day-state.ts", "utf8");
+  const body =
+    /function stateActDetail\([^)]*\): string \{([\s\S]*?)\n\}\n/.exec(
+      source,
+    )?.[1] ?? "";
+  const keys = body
+    .replace(/case "[a-z-]+":/g, "")
+    .matchAll(/"([a-z-]+(?::[a-z]+)?)"/g);
+  return [...new Set([...keys].map((m) => m[1]!))];
+}
 
 /** The kinds of a state officeholder's day, read from the type that names them in the engine's file. */
 function stateEntryKinds(): string[] {
@@ -45,6 +59,24 @@ describe("a state officeholder's acts have headings", () => {
       expect(heading, kind).not.toBe(kind);
     }
     expect(Object.keys(stateActs).sort()).toEqual([...kinds].sort());
+  });
+
+  it("every key a state act's detail holds reads as words, never the key", () => {
+    const keys = stateActKeys();
+    expect(keys.length).toBeGreaterThanOrEqual(13);
+    for (const key of keys) {
+      const said = actValue({ kind: "committee", detail: key }, words);
+      expect(said, key).toMatch(/^[A-Z][a-z]+( [a-z]+)*$/);
+      expect(said, key).not.toContain(":");
+    }
+    expect(Object.keys(words.stateActDetail).sort()).toEqual([...keys].sort());
+  });
+
+  it("a vote and a meeting keep their own words", () => {
+    expect(actValue({ kind: "vote", detail: "yes" }, words)).toBe("Yes");
+    expect(actValue({ kind: "meet-department-head", detail: "1" }, words)).toBe(
+      "1",
+    );
   });
 
   it("an act the bank names keeps the bank's name", () => {
@@ -117,6 +149,16 @@ describe("a state legislator's acts at places drawn from all 56", () => {
         expect(heading, note).not.toBe("");
         expect(heading, note).not.toBe(kind);
         expect(heading, note).not.toMatch(/[{}]|undefined/);
+      }
+      for (const act of officeView(w.core, id).acts as Array<{
+        kind: string;
+        detail: string;
+      }>) {
+        if (!stateActs[act.kind]) continue;
+        const said = actValue(act, words);
+        const note = `${place.name} (${place.seed}): ${act.kind} ${act.detail}`;
+        expect(said, note).not.toBe("");
+        expect(said, note).not.toMatch(/[:{}]|undefined/);
       }
       tested.push(`${place.name} (${place.seed})`);
     }

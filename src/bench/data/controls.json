@@ -595,6 +595,21 @@
       "legislative-leaders": "meet the legislative leaders",
       "clemency": "rule on a clemency request"
     },
+    "stateActDetail": {
+      "attend:yes": "attended",
+      "attend:no": "stayed away",
+      "office-hours:yes": "held office hours",
+      "office-hours:no": "did not hold office hours",
+      "clemency:yes": "granted clemency",
+      "clemency:no": "turned down clemency",
+      "order:yes": "signed the order",
+      "order:revoke": "revoked the order",
+      "order:no": "set the order aside",
+      "appointment:yes": "made the appointment",
+      "appointment:no": "left the post open",
+      "address": "gave the address",
+      "budget": "sent the budget"
+    },
     "aYear": "a year",
     "nextMeeting": "next meeting",
     "ownChoice": "Decided for me",

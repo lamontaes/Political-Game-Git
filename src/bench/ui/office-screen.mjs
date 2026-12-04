@@ -27,6 +27,21 @@ export function actHeading(kind, actions, stateActs) {
   return phrase.charAt(0).toUpperCase() + phrase.slice(1);
 }
 
+/**
+ * What an act's row says under its heading. A vote reads Yes, No or Abstained; a state officeholder's act
+ * keeps a short engine key (`attend:yes`, `office-hours:no`), said from the controls file's phrase with a
+ * capital, and reads nothing where no phrase is kept for a key, never the key (any other text it keeps);
+ * every other act keeps its own text.
+ */
+export function actValue(act, words) {
+  if (act.kind === "vote") return words.votes?.[act.detail] ?? act.detail;
+  if (!words.stateActs?.[act.kind]) return act.detail;
+  const phrase =
+    words.stateActDetail?.[act.detail] ??
+    (/^[a-z]+(:[a-z]+)?$/.test(act.detail) ? "" : act.detail);
+  return phrase.charAt(0).toUpperCase() + phrase.slice(1);
+}
+
 export async function officeParts(ctx) {
   const v = await ctx.api(`/api/office?id=${encodeURIComponent(ctx.me.id)}`);
   if (!v.jobs.length && !v.stops.length)
@@ -218,7 +233,7 @@ export async function officeParts(ctx) {
                   `${dateWords(a.date)} · ${actHeading(a.kind, ctx.controls.actions, words.stateActs)}`,
                   a.how === "absent"
                     ? (words.absent?.[a.detail] ?? "")
-                    : `${a.kind === "vote" ? (words.votes?.[a.detail] ?? a.detail) : a.detail}${a.how === "own-choice" ? ` · ${words.ownChoice ?? ""}` : a.how === "adjourned" ? ` · ${words.adjourned ?? ""}` : ""}`,
+                    : `${actValue(a, words)}${a.how === "own-choice" ? ` · ${words.ownChoice ?? ""}` : a.how === "adjourned" ? ` · ${words.adjourned ?? ""}` : ""}`,
                 ),
               ),
               {
