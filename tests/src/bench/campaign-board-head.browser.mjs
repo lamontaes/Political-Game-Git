@@ -8,6 +8,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { fileWhenFilingOpens } from "../../support/start-life.mjs";
+import { moneyWords } from "../../../src/english/plain-words.mjs";
 
 const base = `http://localhost:${process.env.BENCH_PORT ?? 3000}`;
 const browser = await chromium.launch({
@@ -83,6 +84,15 @@ try {
     `${where}: "Raised" should stand once`,
   );
   assert.ok(head.includes("Raised"), `${where}: Raised is not in the head`);
+  const raised = await page
+    .locator(".campaign-head .money-figure")
+    .first()
+    .innerText();
+  assert.equal(
+    raised.trim(),
+    moneyWords(campaigns[0].campaign.raisedMinor),
+    `${where}: the head's money is the campaign's raised amount`,
+  );
   assert.ok(!body.includes("undefined"), `${where}: undefined on the board`);
   if (process.env.SHOT_DIR)
     await page.screenshot({

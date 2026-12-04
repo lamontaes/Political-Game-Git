@@ -5438,24 +5438,6 @@ details.entry[open] {
   font-variant-numeric: lining-nums tabular-nums;
   color: var(--cream);
 }
-/* A board taller than its sheet scrolls under the head, never as a page: the head stays and the
-   board's columns scroll together (the sheet is at its full height when they do). */
-#sheet-body:has(.campaign-page) {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-#sheet-body .campaign-page {
-  flex: 0 1 auto;
-  min-height: 0;
-}
-#sheet-body .campaign-page > .campaign-board {
-  flex: 0 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(214, 189, 132, 0.4) transparent;
-}
 
 /* Money (Nov 8 play mock, pl-money): the cash in large type over typed rows. */
 .strip-board .money-figure {
