@@ -97,8 +97,8 @@ const MEETING_HOLD = "office-day.meeting";
 const ROAD_DAYS = 3;
 /** How much of a refusal's message a stuck step keeps. */
 const ERROR_WORDS = 160;
-/** The days between doors outings while the petition can be filled. */
-const CANVASS_EVERY_DAYS = 7;
+/** The days between doors outings while the petition can be filled: a player goes out every day it still asks for names. */
+const CANVASS_EVERY_DAYS = 1;
 /** The day after filing opens, when that day's asks to run are written. */
 const DAY_AFTER_OPENING = 1;
 /** The most days one jump goes toward the election, so each night is read before the next. */
@@ -632,7 +632,11 @@ export async function playLife(
       ((await ask("GET", "/api/government/local-races"))?.races ??
         []) as Json[];
     const race = (await racesNow())
-      .filter((row) => row.mayAnnounce || row.playerMayFile)
+      // A race the clerk's own check bars the player from is passed over, as
+      // the Race screen hides its File button (`cannotFile`; E7, Dec 4).
+      .filter(
+        (row) => (row.mayAnnounce || row.playerMayFile) && !row.cannotFile,
+      )
       .sort((a, b) =>
         String(a.electionDate).localeCompare(String(b.electionDate)),
       )[0];
@@ -683,6 +687,15 @@ export async function playLife(
         ((await racesNow()).find((row) => row.contestId === race.contestId)
           ?.filers ?? []) as Json[]
       ).find((filer) => filer.personId === me && !filer.announced)?.filingId;
+    /** The petition a filing carries on the campaign trail's own read, or null when none is out. */
+    const petitionOf = async (filingId: string): Promise<Json | null> => {
+      const campaigns = ((
+        await ask("GET", `/api/campaign?${new URLSearchParams({ id: me })}`)
+      )?.campaigns ?? []) as Json[];
+      return (
+        campaigns.find((row) => row.filing?.id === filingId)?.petition ?? null
+      );
+    };
     const runTo = async (
       target: string,
       nights = false,
@@ -692,15 +705,22 @@ export async function playLife(
         // While the petition can still be filled, the road goes out on doors
         // once a week, as a player gathers names (owner, Nov 14: a doors
         // outing is how signatures come in).
-        const canvassing = !!canvassUntil && date() < canvassUntil;
-        if (canvassing) {
-          const filingId = await myFiling();
-          if (filingId)
-            await ask(
-              "POST",
-              `/api/campaign/day?${new URLSearchParams({ filingId, kind: "canvass" })}`,
-            ).catch(() => null);
-        }
+        // Once the doors have given the petition its names (or it is not
+        // circulating), the road is no longer out gathering: a player stops
+        // going door to door when the count is made.
+        const filingId =
+          canvassUntil && date() < canvassUntil ? await myFiling() : undefined;
+        const petition = filingId ? await petitionOf(filingId) : null;
+        const canvassing =
+          !!filingId &&
+          !!petition &&
+          petition.asksAtDoors &&
+          petition.signed < petition.gatherTarget;
+        if (canvassing)
+          await ask(
+            "POST",
+            `/api/campaign/day?${new URLSearchParams({ filingId: filingId!, kind: "canvass" })}`,
+          ).catch(() => null);
         // A stop left open (by the counter, a night or a scene's reply) is
         // played first: the clock moves only from a choice or a finished day.
         const open = world.player?.packet as Json | undefined;
@@ -807,14 +827,16 @@ export async function playLife(
           presentIds: [me],
           screens,
         });
-      if (!(await filed())) {
-        counter.filedBy = "file route";
-        await ask(
-          "POST",
-          `/api/file?${new URLSearchParams({ contestId: String(race.contestId) })}`,
-        ).catch((error) => (counter.fileError = String(error).slice(0, 300)));
-      }
+      // A player files at the counter or not at all: no side door. A life the
+      // clerk turned away keeps the clerk's own words and the road ends there
+      // as the player's would (E7, Dec 4: the old `/api/file` call filed past
+      // the clerk and hid every refusal).
+      counter.filedBy = (await filed()) ? "counter" : "not filed at counter";
       out.counter = counter;
+      if (!(await filed())) {
+        reach("not filed at counter");
+        return out;
+      }
     }
     out.wayIn = askedBy ?? "counter";
     if (await filed()) reach("filed");
