@@ -146,12 +146,14 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 - `done` CTO's to fold: #11294 and #11290, merged 1:45 p.m. ET.
 - `done (posted 03:52 UTC)` **S3. The Journal pop-up, in a fresh life.** S2 couldn't replay the old save. Play a fresh drawn life to Nov. 5 and Nov. 12 instead, and check that the home screen's Journal pop-up shows the newest page, not January's.
   - **Done when:** the pop-up shows the newest page on both days in a fresh life, or the fix is up with a test that fails on main.
-- `on (scroll rule approved, CTO 11:20 p.m.)` **S4. Panels fit their rows** (your 01:03 UTC look call). Keep whole rows, and have the panel shrink to the rows it shows, so no blank sits under a list (his rule: no dead space, the panel fits its content). Apply it to Parties and every Politics panel whose list scrolls.
+- `done #11376` **S4. Panels fit their rows** (your 01:03 UTC look call). Keep whole rows, and have the panel shrink to the rows it shows, so no blank sits under a list (his rule: no dead space, the panel fits its content). Apply it to Parties and every Politics panel whose list scrolls.
   - **Done when:** `ui-look` passes in 20 drawn worlds, with no panel showing blank under its last row.
 - `done #11373` **S5. The pop-up opens mid-sentence** (your S3 catch): in King William it opens on "Because of that, I was told...", the earlier line's joining words. Show `JournalLine.plain`, the line without them, when a line stands alone.
   - **Done when:** the pop-up never opens on joining words in two fresh lives; a test fails on main.
 - **S7. The Your office screen after a bill passes** (Congress's C5 path, #10703, 00:09 UTC; Bruceton Mills, WV, seed `road-dda7966d2838`). The "What you have done" rows overlap: the date heading runs into the title. After a bill passes, its card still says "What it would do" and "In force today", as if it hadn't passed. Congress also saw a clipped panel on this path; ask which on #10703.
   - **Done when:** on that path the rows don't overlap, a passed bill's card reads as law in force, `ui-look` passes there and in 10 drawn worlds, and the PR is up.
+- **S8. The Person card from Politics fails the look check at Yigo, GU** (your S4 find, #10703, 01:34 UTC; seed `fee68eee`). Main's own code fails it there: a scroll with free space on its left column, and a title over a picture. Any PR whose drawn world lands on a card like it goes red on `ui-look`, so it comes after S7 and before anything new. Fix the card, never the check or its baseline.
+  - **Done when:** at Yigo the Person card passes `ui-look`, it passes in 10 more drawn worlds, and the PR is up.
 
 ## Speed
 
