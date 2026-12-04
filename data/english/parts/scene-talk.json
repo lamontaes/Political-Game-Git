@@ -87631,7 +87631,8 @@
           "step": "narrate",
           "move": "returns-call",
           "role": "narrator",
-          "requiresFacts": ["winner", "office", "cast"]
+          "requiresFacts": ["winner", "office", "cast"],
+          "excludesFacts": ["several"]
         }
       ],
       "bearing": "calm",
@@ -87657,7 +87658,8 @@
           "step": "narrate",
           "move": "returns-call",
           "role": "narrator",
-          "requiresFacts": ["winner", "office"]
+          "requiresFacts": ["winner", "office"],
+          "excludesFacts": ["several"]
         }
       ],
       "bearing": "calm",
@@ -101287,7 +101289,8 @@
           "step": "narrate",
           "move": "returns-call",
           "role": "narrator",
-          "requiresFacts": ["winner", "office"]
+          "requiresFacts": ["winner", "office"],
+          "excludesFacts": ["several"]
         }
       ],
       "bearing": "calm",
@@ -101316,7 +101319,8 @@
           "step": "narrate",
           "move": "returns-call",
           "role": "narrator",
-          "requiresFacts": ["winner", "office", "cast"]
+          "requiresFacts": ["winner", "office", "cast"],
+          "excludesFacts": ["several"]
         }
       ],
       "bearing": "calm",
@@ -101345,7 +101349,8 @@
           "step": "narrate",
           "move": "returns-call",
           "role": "narrator",
-          "requiresFacts": ["winner", "office"]
+          "requiresFacts": ["winner", "office"],
+          "excludesFacts": ["several"]
         }
       ],
       "bearing": "calm",
@@ -101374,7 +101379,8 @@
           "step": "narrate",
           "move": "returns-call",
           "role": "narrator",
-          "requiresFacts": ["winner", "office"]
+          "requiresFacts": ["winner", "office"],
+          "excludesFacts": ["several"]
         }
       ],
       "bearing": "calm",
@@ -107311,6 +107317,180 @@
       },
       "bearing": "firm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.winners-take-seats-seats-for-office",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "{winners} take {seats} seats for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "seats", "winners", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7, a race for several seats)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "top-finishers-within-a-point",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.the-race-for-office-has-seats-winners-winners",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "The race for {office} has {seats} winners: {winners}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "seats", "winners", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7, a race for several seats)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "top-finishers-within-a-point",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.with-the-count-in-winners-have-seats-seats-for-office",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "With the count in, {winners} have {seats} seats for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "seats", "winners", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7, a race for several seats)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "top-finishers-within-a-point",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.the-voters-chose-seats-people-for-office-winners",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "The voters chose {seats} people for {office}: {winners}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "seats", "winners", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7, a race for several seats)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "top-finishers-within-a-point",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.nothing-left-to-report-can-change-the-result-winners-take-seats-seats-for-office",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "Nothing left to report can change the result: {winners} take {seats} seats for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "seats", "winners", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7, a race for several seats)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "top-finishers-within-a-point",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.every-ballot-is-counted-seats-people-won-seats-for-office-winners",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "Every ballot is counted. {seats} people won seats for {office}: {winners}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "seats", "winners", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7, a race for several seats)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "top-finishers-within-a-point",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
     }
   ]
 }
