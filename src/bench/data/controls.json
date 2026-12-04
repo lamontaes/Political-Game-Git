@@ -1118,7 +1118,7 @@
     "voteAgainstResult": "it failed",
     "votePassedResult": "it passed",
     "cantFileResidency": "You can't file for this race. It serves {required}, and your address is in {actual}.",
-    "cantFileAge": "You can't file for this race yet. The age to file is {required}, and you are {actual}.",
+    "cantFileAge": "You can't file for this race yet. The age to file is {required}, and you are {actual}. You reach it on {day}.",
     "cantFile": "You can't file for this race.",
     "countyOffice": "County office",
     "refusal": {
