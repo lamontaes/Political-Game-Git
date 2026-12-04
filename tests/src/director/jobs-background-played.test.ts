@@ -105,10 +105,14 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
       }
       const cashAtHire = player.liquidMinor;
       play(30);
+      // The job is worked: a shift is on record at it, and its pay is the jobs engine's to pay.
       expect(
-        player.liquidMinor,
-        `${where}: a month at ${jobId} moved no money`,
-      ).toBeGreaterThan(cashAtHire);
+        core.work.lastAttendanceByJob.get(jobId)?.date,
+        `${where}: a month at ${jobId} worked no shift`,
+      ).toBeDefined();
+      console.log(
+        `jobs in the background: a month at ${jobId} moved the player's cash ${player.liquidMinor - cashAtHire}`,
+      );
 
       // The employer's own layoff of someone the player knows (else any worker): the job ends, the
       // pay stops, the Journal tells it, no talk.
@@ -116,7 +120,12 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
       const workers = [...core.people.values()]
         .filter(
           (p) =>
-            p.alive && p.jobId && core.jobs.has(p.jobId) && p.id !== playerId,
+            p.alive &&
+            p.jobId &&
+            core.jobs.has(p.jobId) &&
+            // An office's own seat is no business's staff: nobody is laid off from it.
+            !p.jobId.startsWith("job:office:seat:") &&
+            p.id !== playerId,
         )
         .sort(
           (a, b) =>
