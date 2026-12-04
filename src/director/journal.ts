@@ -52,7 +52,7 @@ import {
 } from "../english/journal-words";
 import { DEFAULT_DIRECTOR_DATA, type Director } from "./ledger";
 import { comingOfAgeOn } from "./coming-of-age";
-import { causeRecordFacts } from "./cause-facts";
+import { causeRecordFacts, officeSaid } from "./cause-facts";
 import { raceMargin } from "./race-margin";
 import {
   organizationName,
@@ -1525,7 +1525,11 @@ export function composeJournal(
               )
             : spec.format === "lawName"
               ? law?.text
-              : logged?.facts?.[spec.fact];
+              : spec.format === "officeName"
+                ? // The office a record names by its office id, said the way
+                  // the oath, the filing and the work lines say it.
+                  officeSaid(core, logged?.facts ?? {})?.text
+                : logged?.facts?.[spec.fact];
       // A fact the row marks optional leaves its lines out when the record
       // lacks it; any other missing fact leaves the moment untold.
       if (value === undefined) {

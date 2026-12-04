@@ -444,6 +444,24 @@
       }
     },
     {
+      "kindPrefix": "event:public-meeting",
+      "turn": false,
+      "entry": "story",
+      "toldWithoutOther": true,
+      "oncePer": "office",
+      "eventFacts": {
+        "office": {
+          "fact": "officeId",
+          "format": "officeName"
+        }
+      },
+      "stageFact": "playerPresent",
+      "stageWords": {
+        "false": "\\b(?:without me|let the .{0,40} go by|seat stayed empty)\\b"
+      },
+      "lookBack": "memorable"
+    },
+    {
       "kindPrefix": "event:bill-failed",
       "turn": false,
       "entry": "story",

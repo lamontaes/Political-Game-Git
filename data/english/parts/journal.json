@@ -10138,6 +10138,87 @@
         "pattern-a35-the-loss-that-makes-friends",
         "concession-night-situation"
       ]
+    },
+    {
+      "key": "journal.office-line-meeting-passed.the-office-met-without-me",
+      "move": "office-line-meeting-passed",
+      "kind": "spoken",
+      "text": "The {office} met without me.",
+      "uses": [
+        {
+          "move": "office-line-meeting-passed",
+          "subject": "office",
+          "role": "line",
+          "choice": "meeting-passed",
+          "journal": [
+            {
+              "kindPrefix": "event:public-meeting",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB6, a sitting passed by)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["a-requested-pair-goes-into-the-party-record"]
+    },
+    {
+      "key": "journal.office-line-meeting-passed.i-let-the-office-meeting-go-by",
+      "move": "office-line-meeting-passed",
+      "kind": "spoken",
+      "text": "I let the {office} meeting go by.",
+      "uses": [
+        {
+          "move": "office-line-meeting-passed",
+          "subject": "office",
+          "role": "line",
+          "choice": "meeting-passed",
+          "journal": [
+            {
+              "kindPrefix": "event:public-meeting",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB6, a sitting passed by)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["a-requested-pair-goes-into-the-party-record"]
+    },
+    {
+      "key": "journal.office-line-meeting-passed.the-office-sat-that-day-and-my-seat-stayed-empty",
+      "move": "office-line-meeting-passed",
+      "kind": "spoken",
+      "text": "The {office} sat that day, and my seat stayed empty.",
+      "uses": [
+        {
+          "move": "office-line-meeting-passed",
+          "subject": "office",
+          "role": "line",
+          "choice": "meeting-passed",
+          "journal": [
+            {
+              "kindPrefix": "event:public-meeting",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB6, a sitting passed by)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["a-requested-pair-goes-into-the-party-record"]
     }
   ]
 }
