@@ -107446,64 +107446,6 @@
       "elements": ["introduce-the-official-who-administers-the-oath"]
     },
     {
-      "key": "scene-talk.narrate-narrate.name-held-this-seat-before-you-and-now-stands-ready-to-give-you-the-oath",
-      "move": "narrate-narrate",
-      "kind": "written",
-      "text": "{name} held this seat before you and now stands ready to give you the oath.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "narrate",
-          "move": "narrate",
-          "role": "narrator",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["name", "outgoing"]
-        }
-      ],
-      "bearing": "solemn",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "narrate",
-        "key": "honor"
-      },
-      "elements": [
-        "peaceful-transfer-named",
-        "introduce-the-official-who-administers-the-oath"
-      ]
-    },
-    {
-      "key": "scene-talk.narrate-narrate.the-seat-was-name-s-before-it-was-yours-and-name-steps-forward-with-the-oath-car",
-      "move": "narrate-narrate",
-      "kind": "written",
-      "text": "The seat was {name}'s before it was yours, and {name} steps forward with the oath card.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "narrate",
-          "move": "narrate",
-          "role": "narrator",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["name", "outgoing"]
-        }
-      ],
-      "bearing": "solemn",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "narrate",
-        "key": "honor"
-      },
-      "elements": [
-        "peaceful-transfer-named",
-        "introduce-the-official-who-administers-the-oath"
-      ]
-    },
-    {
       "key": "scene-talk.narrate-narrate.name-waits-at-the-front-with-the-oath-card-while-your-family-finds-a-place-to-st",
       "move": "narrate-narrate",
       "kind": "written",
@@ -107572,58 +107514,6 @@
         }
       ],
       "bearing": "calm",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "narrate",
-        "key": "honor"
-      },
-      "elements": ["introduce-the-official-who-administers-the-oath"]
-    },
-    {
-      "key": "scene-talk.narrate-narrate.family-on-one-side-officeholders-on-the-other-name-raises-the-oath-card-and-wait",
-      "move": "narrate-narrate",
-      "kind": "written",
-      "text": "Family on one side, officeholders on the other, {name} raises the oath card and waits.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "narrate",
-          "move": "narrate",
-          "role": "narrator",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["name", "family-here", "colleagues-here"]
-        }
-      ],
-      "bearing": "solemn",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "narrate",
-        "key": "honor"
-      },
-      "elements": ["introduce-the-official-who-administers-the-oath"]
-    },
-    {
-      "key": "scene-talk.narrate-narrate.your-family-and-the-other-officeholders-have-gathered-at-the-front-and-name-wait",
-      "move": "narrate-narrate",
-      "kind": "written",
-      "text": "Your family and the other officeholders have gathered at the front, and {name} waits for you with the oath card.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "narrate",
-          "move": "narrate",
-          "role": "narrator",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["name", "family-here", "colleagues-here"]
-        }
-      ],
-      "bearing": "warm",
       "origin": "authored",
       "author": "Story B (SB1, the swearing-in)",
       "date": "2026-12-04",
@@ -107736,32 +107626,6 @@
         "key": "honor"
       },
       "elements": ["introduce-the-official-who-administers-the-oath"]
-    },
-    {
-      "key": "scene-talk.open-greet.this-is-the-seat-i-held-come-on-up-and-take-your-place-in-it-and-i-ll-swear-you",
-      "move": "open-greet",
-      "kind": "spoken",
-      "text": "This is the seat I held. Come on up and take your place in it, and I'll swear you in as {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "open",
-          "move": "greet",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["office", "outgoing"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "greet",
-        "key": "honor"
-      },
-      "elements": ["peaceful-transfer-named"]
     },
     {
       "key": "scene-talk.open-greet.we-re-ready-for-you-come-on-up-and-take-the-oath-to-serve-place",
@@ -107918,32 +107782,6 @@
         "key": "honor"
       },
       "elements": ["pattern-b41-the-oath", "oath-without-a-prompt-card"]
-    },
-    {
-      "key": "scene-talk.state-request.i-held-this-seat-before-you-so-i-ll-give-you-the-oath-raise-your-right-hand-and",
-      "move": "state-request",
-      "kind": "spoken",
-      "text": "I held this seat before you, so I'll give you the oath. Raise your right hand, and you'll serve in my place as {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "request",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["office", "outgoing"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "request",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath", "peaceful-transfer-named"]
     },
     {
       "key": "scene-talk.reply-agree.i-do-solemnly-swear-that-i-will-support-the-constitution-and-faithfully-discharg",
@@ -108232,32 +108070,6 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-for-staying-to-swear-me-in-i-know-this-was-your-seat-first-i-do-solemn",
-      "move": "reply-thank",
-      "kind": "spoken",
-      "text": "Thank you for staying to swear me in. I know this was your seat first. I do solemnly swear to support the Constitution and to serve as {office} faithfully.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "thank",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["office", "outgoing"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "thank",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath", "peaceful-transfer-named"]
-    },
-    {
       "key": "scene-talk.reply-thank.thank-you-for-coming-all-of-you-i-swear-to-support-the-constitution-and-to-serve",
       "move": "reply-thank",
       "kind": "spoken",
@@ -108388,32 +108200,6 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.reply-ask.did-you-take-the-same-oath-when-you-first-served-as-office",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "Did you take the same oath when you first served as {office}?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "requiresFacts": ["office", "outgoing"]
-        }
-      ],
-      "bearing": "curious",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "ask",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath", "peaceful-transfer-named"]
-    },
-    {
       "key": "scene-talk.follow-answer.that-you-support-the-constitution-and-do-the-job-faithfully-it-doesn-t-tell-you",
       "move": "follow-answer",
       "kind": "spoken",
@@ -108466,33 +108252,6 @@
         "key": "honor"
       },
       "elements": ["pattern-b41-the-oath"]
-    },
-    {
-      "key": "scene-talk.follow-answer.i-did-i-took-it-when-i-started-and-it-s-the-same-promise-you-re-about-to-make-fo",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "I did. I took it when I started, and it's the same promise you're about to make for {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.reply-ask.did-you-take-the-same-oath-when-you-first-served-as-office",
-          "requiresFacts": ["office", "outgoing"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "answer",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath", "peaceful-transfer-named"]
     },
     {
       "key": "scene-talk.reply-agree.that-s-clear-i-do-solemnly-swear-that-i-will-support-the-constitution-and-faithf",
@@ -108576,10 +108335,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.reply-promise.i-understand-it-now-and-i-swear-it-i-ll-serve-as-office-the-way-the-oath-says-fo",
+      "key": "scene-talk.reply-promise.i-swear-it-i-ll-serve-as-office-the-way-the-oath-says-for-everyone-in-place-incl",
       "move": "reply-promise",
       "kind": "spoken",
-      "text": "I understand it now, and I swear it. I'll serve as {office} the way the oath says, for everyone in {place}.",
+      "text": "I swear it. I'll serve as {office} the way the oath says, for everyone in {place}, including the ones who didn't vote for me.",
       "uses": [
         {
           "subject": "scene",
@@ -108614,366 +108373,13 @@
       ],
       "bearing": "warm",
       "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
+      "author": "Story B (SB1, after the grade)",
       "date": "2026-12-04",
       "tag": {
         "move": "promise",
         "key": "honor"
       },
       "elements": ["pattern-b41-the-oath", "pattern-b50-the-promise-on-day-one"]
-    },
-    {
-      "key": "scene-talk.follow-congratulate.it-s-official-you-re-sworn-in-as-office",
-      "move": "follow-congratulate",
-      "kind": "spoken",
-      "text": "It's official. You're sworn in as {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "agree",
-          "requiresFacts": ["office"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "promise",
-          "requiresFacts": ["office"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "thank",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "congratulate",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath"]
-    },
-    {
-      "key": "scene-talk.follow-congratulate.that-s-the-whole-oath-you-re-sworn-in-and-i-wish-you-well-as-office",
-      "move": "follow-congratulate",
-      "kind": "spoken",
-      "text": "That's the whole oath. You're sworn in, and I wish you well as {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "agree",
-          "requiresFacts": ["office"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "thank",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "congratulate",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath"]
-    },
-    {
-      "key": "scene-talk.follow-congratulate.well-said-the-office-is-yours-now-and-place-will-be-watching-how-you-use-it",
-      "move": "follow-congratulate",
-      "kind": "spoken",
-      "text": "Well said. The office is yours now, and {place} will be watching how you use it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "agree",
-          "requiresFacts": ["place"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "promise",
-          "requiresFacts": ["place"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "thank",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "congratulate",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath"]
-    },
-    {
-      "key": "scene-talk.follow-congratulate.that-s-the-same-oath-i-took-for-office-and-now-the-seat-is-yours",
-      "move": "follow-congratulate",
-      "kind": "spoken",
-      "text": "That's the same oath I took for {office}, and now the seat is yours.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "agree",
-          "requiresFacts": ["office", "outgoing"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "promise",
-          "requiresFacts": ["office", "outgoing"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "thank",
-          "requiresFacts": ["office", "outgoing"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "congratulate",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath", "peaceful-transfer-named"]
-    },
-    {
-      "key": "scene-talk.follow-congratulate.you-said-every-word-of-it-you-re-sworn-in-as-office",
-      "move": "follow-congratulate",
-      "kind": "spoken",
-      "text": "You said every word of it. You're sworn in as {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "agree",
-          "requiresFacts": ["office"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "promise",
-          "requiresFacts": ["office"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "thank",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "congratulate",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath"]
-    },
-    {
-      "key": "scene-talk.follow-congratulate.you-re-sworn-in-the-work-for-place-is-yours-from-here",
-      "move": "follow-congratulate",
-      "kind": "spoken",
-      "text": "You're sworn in. The work for {place} is yours from here.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "agree",
-          "requiresFacts": ["place"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "promise",
-          "requiresFacts": ["place"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "thank",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "congratulate",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath"]
-    },
-    {
-      "key": "scene-talk.follow-congratulate.then-you-ve-promised-more-than-the-oath-asks-you-re-sworn-in-as-office",
-      "move": "follow-congratulate",
-      "kind": "spoken",
-      "text": "Then you've promised more than the oath asks. You're sworn in as {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "promise",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "congratulate",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath", "pattern-b50-the-promise-on-day-one"]
-    },
-    {
-      "key": "scene-talk.follow-congratulate.i-ll-remember-you-said-that-the-oath-is-done-and-you-re-serving-place",
-      "move": "follow-congratulate",
-      "kind": "spoken",
-      "text": "I'll remember you said that. The oath is done, and you're serving {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "promise",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "congratulate",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath", "pattern-b50-the-promise-on-day-one"]
-    },
-    {
-      "key": "scene-talk.follow-congratulate.you-re-welcome-that-s-the-oath-and-you-re-sworn-in-as-office",
-      "move": "follow-congratulate",
-      "kind": "spoken",
-      "text": "You're welcome. That's the oath, and you're sworn in as {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "congratulate",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "thank",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "congratulate",
-        "key": "honor"
-      },
-      "elements": ["pattern-b41-the-oath"]
     },
     {
       "key": "scene-talk.continue-offer.before-you-sit-down-would-you-like-to-say-a-few-words-about-what-you-ll-do-for-p",
@@ -109117,53 +108523,6 @@
       "elements": ["pattern-b41-the-oath", "pattern-b50-the-promise-on-day-one"]
     },
     {
-      "key": "scene-talk.continue-offer.you-ve-said-you-want-to-stand-do-you-want-to-say-a-word-about-that-first",
-      "move": "continue-offer",
-      "kind": "spoken",
-      "text": "You've said you want to {stand}. Do you want to say a word about that first?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "offer",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "agree",
-          "requiresFacts": ["address", "stand"]
-        },
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "offer",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "promise",
-          "requiresFacts": ["address", "stand"]
-        },
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "offer",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "thank",
-          "requiresFacts": ["address", "stand"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "offer",
-        "key": "honor"
-      },
-      "elements": ["pattern-b50-the-promise-on-day-one"]
-    },
-    {
       "key": "scene-talk.reply-tell.i-ll-keep-it-short-i-m-here-to-serve-as-office-and-i-m-going-to-listen-first",
       "move": "reply-tell",
       "kind": "spoken",
@@ -109178,33 +108537,6 @@
           "key": "honor",
           "after": "scene-talk.continue-offer.before-you-sit-down-would-you-like-to-say-a-few-words-about-what-you-ll-do-for-p",
           "requiresFacts": ["office", "address"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "tell",
-        "key": "honor"
-      },
-      "elements": ["pattern-b50-the-promise-on-day-one"]
-    },
-    {
-      "key": "scene-talk.reply-tell.i-ll-thank-everyone-and-then-i-ll-say-where-i-m-starting-i-want-to-stand",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "I'll thank everyone, and then I'll say where I'm starting: I want to {stand}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.continue-offer.you-ve-said-you-want-to-stand-do-you-want-to-say-a-word-about-that-first",
-          "requiresFacts": ["address", "stand"]
         }
       ],
       "bearing": "steady",
@@ -109288,63 +108620,6 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.continue-offer.you-don-t-have-to-speak-but-everyone-here-would-like-to-hear-from-you-about-plac",
-          "requiresFacts": ["place", "address"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "comfort",
-        "key": "honor"
-      },
-      "elements": ["pattern-b50-the-promise-on-day-one"]
-    },
-    {
-      "key": "scene-talk.reply-comfort.i-ll-say-the-work-is-what-s-left-now-and-that-goes-for-everyone-in-place-whateve",
-      "move": "reply-comfort",
-      "kind": "spoken",
-      "text": "I'll say the work is what's left now, and that goes for everyone in {place}, whatever they think of me.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.continue-offer.before-you-sit-down-would-you-like-to-say-a-few-words-about-what-you-ll-do-for-p",
-          "requiresFacts": ["place", "address"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.continue-offer.the-floor-is-yours-if-you-want-it-most-people-who-take-the-oath-as-office-say-a",
-          "requiresFacts": ["place", "address"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.continue-offer.you-don-t-have-to-speak-but-everyone-here-would-like-to-hear-from-you-about-plac",
-          "requiresFacts": ["place", "address"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.continue-offer.you-ve-said-you-want-to-stand-do-you-want-to-say-a-word-about-that-first",
           "requiresFacts": ["place", "address"]
         }
       ],
@@ -109477,26 +108752,6 @@
           "key": "honor",
           "after": "scene-talk.reply-tell.i-ll-keep-it-short-i-m-here-to-serve-as-office-and-i-m-going-to-listen-first",
           "requiresFacts": ["office", "address"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.reply-tell.i-ll-thank-everyone-and-then-i-ll-say-where-i-m-starting-i-want-to-stand",
-          "requiresFacts": ["office", "address"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.reply-tell.a-few-words-yes-i-ll-say-what-i-owe-the-people-of-place-and-what-i-mean-to-do-ab",
-          "requiresFacts": ["office", "address"]
         }
       ],
       "bearing": "warm",
@@ -109510,10 +108765,10 @@
       "elements": ["pattern-b50-the-promise-on-day-one"]
     },
     {
-      "key": "scene-talk.follow-thank.thank-you-everyone-here-is-ready-to-hear-what-you-ll-say-for-place-so-go-ahead",
+      "key": "scene-talk.follow-thank.thank-you-the-room-is-ready-to-hear-what-you-ll-say-for-place-so-go-ahead",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Thank you. Everyone here is ready to hear what you'll say for {place}, so go ahead.",
+      "text": "Thank you. The room is ready to hear what you'll say for {place}, so go ahead.",
       "uses": [
         {
           "subject": "scene",
@@ -109523,52 +108778,12 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-tell.i-ll-keep-it-short-i-m-here-to-serve-as-office-and-i-m-going-to-listen-first",
-          "requiresFacts": ["place", "address", "colleagues-here"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.reply-tell.i-ll-thank-everyone-and-then-i-ll-say-where-i-m-starting-i-want-to-stand",
-          "requiresFacts": ["place", "address", "colleagues-here"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.reply-tell.a-few-words-yes-i-ll-say-what-i-owe-the-people-of-place-and-what-i-mean-to-do-ab",
-          "requiresFacts": ["place", "address", "colleagues-here"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.reply-comfort.i-ll-say-i-know-not-everyone-here-agrees-with-me-i-ll-serve-everyone-in-place-an",
-          "requiresFacts": ["place", "address", "colleagues-here"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.reply-comfort.i-ll-say-the-work-is-what-s-left-now-and-that-goes-for-everyone-in-place-whateve",
-          "requiresFacts": ["place", "address", "colleagues-here"]
+          "requiresFacts": ["place", "address"]
         }
       ],
       "bearing": "warm",
       "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
+      "author": "Story B (SB1, after the grade)",
       "date": "2026-12-04",
       "tag": {
         "move": "thank",
@@ -109590,16 +108805,6 @@
           "purpose": "swearing-in",
           "key": "honor",
           "after": "scene-talk.reply-comfort.i-ll-say-i-know-not-everyone-here-agrees-with-me-i-ll-serve-everyone-in-place-an",
-          "requiresFacts": ["place", "address"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.reply-comfort.i-ll-say-the-work-is-what-s-left-now-and-that-goes-for-everyone-in-place-whateve",
           "requiresFacts": ["place", "address"]
         }
       ],
@@ -109628,16 +108833,6 @@
           "key": "honor",
           "after": "scene-talk.reply-offer.i-ll-say-i-want-to-work-with-every-one-of-you-and-that-my-door-is-open-to-anyone",
           "requiresFacts": ["place", "address"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
-          "after": "scene-talk.reply-offer.i-ll-offer-to-meet-with-anyone-here-before-the-first-vote-as-office-whatever-the",
-          "requiresFacts": ["place", "address"]
         }
       ],
       "bearing": "calm",
@@ -109663,23 +108858,13 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.reply-offer.i-ll-say-i-want-to-work-with-every-one-of-you-and-that-my-door-is-open-to-anyone",
-          "requiresFacts": ["office", "address"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "swearing-in",
-          "key": "honor",
           "after": "scene-talk.reply-offer.i-ll-offer-to-meet-with-anyone-here-before-the-first-vote-as-office-whatever-the",
           "requiresFacts": ["office", "address"]
         }
       ],
       "bearing": "steady",
       "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
+      "author": "Story B (SB1, after the grade)",
       "date": "2026-12-04",
       "tag": {
         "move": "accept",
@@ -109742,10 +108927,523 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.close-thank.thanks-for-taking-the-oath-the-way-you-did-your-work-as-office-starts-from-here",
+      "key": "scene-talk.follow-congratulate.that-s-the-oath-word-for-word-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "That's the oath, word for word. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.i-do-solemnly-swear-that-i-will-support-the-constitution-and-faithfully-discharg",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.you-ve-sworn-to-obey-the-laws-too-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "You've sworn to obey the laws too. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.i-swear-to-support-the-constitution-to-obey-the-laws-and-to-serve-as-office-fait",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.the-best-of-your-ability-is-all-the-oath-asks-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "The best of your ability is all the oath asks. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.i-do-solemnly-swear-that-i-will-bear-true-faith-to-the-constitution-and-serve-as",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.you-affirmed-it-and-that-counts-the-same-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "You affirmed it, and that counts the same. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.i-do-solemnly-affirm-that-i-will-support-the-constitution-and-do-my-work-as-offi",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.that-s-the-oath-for-the-job-you-re-taking-on-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "That's the oath for the job you're taking on. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.i-do-solemnly-swear-that-i-will-faithfully-execute-my-duties-as-office-and-do-al",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.you-took-it-freely-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "You took it freely. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.i-swear-to-support-the-constitution-and-to-do-this-job-honestly-as-office-and-i",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.then-that-s-all-of-it-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Then that's all of it. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.that-s-clear-i-do-solemnly-swear-that-i-will-support-the-constitution-and-faithf",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.now-you-know-what-it-asks-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Now you know what it asks. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.good-to-know-i-swear-to-support-the-constitution-and-to-do-my-job-as-office-fait",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.you-said-it-well-once-you-d-heard-it-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "You said it well once you'd heard it. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-agree.then-i-m-ready-i-do-solemnly-swear-to-support-the-constitution-and-to-do-my-job",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.that-s-a-promise-place-can-hold-you-to-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "That's a promise {place} can hold you to. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-promise.i-swear-to-support-the-constitution-and-i-promise-everyone-in-place-that-i-ll-se",
+          "requiresFacts": ["office", "place"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.your-family-heard-you-say-it-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Your family heard you say it. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-promise.i-swear-it-and-i-want-my-family-to-hear-me-say-it-i-ll-serve-as-office-honestly",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.the-people-who-ll-work-with-you-heard-that-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "The people who'll work with you heard that. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-promise.i-do-swear-to-support-the-constitution-and-i-promise-the-people-who-work-with-me",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.that-s-what-the-oath-asks-and-now-you-ve-said-it-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "That's what the oath asks, and now you've said it. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-promise.i-swear-it-i-ll-serve-as-office-the-way-the-oath-says-for-everyone-in-place-incl",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.glad-to-be-here-for-it-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Glad to be here for it. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-thank.thank-you-for-being-here-for-this-i-do-solemnly-swear-to-support-the-constitutio",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.nerves-are-normal-on-a-day-like-this-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "Nerves are normal on a day like this. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-thank.thank-you-for-doing-this-i-m-nervous-but-i-swear-to-support-the-constitution-and",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.i-m-sure-they-re-glad-they-came-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "I'm sure they're glad they came. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-thank.thank-you-for-coming-all-of-you-i-swear-to-support-the-constitution-and-to-serve",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.you-ll-have-us-for-the-work-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "You'll have us for the work. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-thank.thank-you-for-coming-i-ll-need-every-one-of-you-to-get-anything-done-as-office-s",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-congratulate.you-re-welcome-you-re-sworn-in-as-office",
+      "move": "follow-congratulate",
+      "kind": "spoken",
+      "text": "You're welcome. You're sworn in as {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "congratulate",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-thank.i-appreciate-this-i-do-solemnly-swear-to-support-the-constitution-and-to-serve-a",
+          "requiresFacts": ["office"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "congratulate",
+        "key": "honor"
+      },
+      "elements": ["pattern-b41-the-oath"]
+    },
+    {
+      "key": "scene-talk.follow-thank.then-say-it-to-the-people-of-place-go-ahead-whenever-you-re-ready",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "Then say it to the people of {place}. Go ahead whenever you're ready.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "swearing-in",
+          "key": "honor",
+          "after": "scene-talk.reply-tell.a-few-words-yes-i-ll-say-what-i-owe-the-people-of-place-and-what-i-mean-to-do-ab",
+          "requiresFacts": ["place", "address"]
+        }
+      ],
+      "bearing": "steady",
+      "origin": "authored",
+      "author": "Story B (SB1, after the grade)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "thank",
+        "key": "honor"
+      },
+      "elements": ["pattern-b50-the-promise-on-day-one"]
+    },
+    {
+      "key": "scene-talk.close-thank.that-s-everything-from-me-good-luck-in-place",
       "move": "close-thank",
       "kind": "spoken",
-      "text": "Thanks for taking the oath the way you did. Your work as {office} starts from here.",
+      "text": "That's everything from me. Good luck in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -109754,13 +109452,12 @@
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "outcome": "resolved",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
-      "bearing": "steady",
+      "bearing": "warm",
       "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
+      "author": "Story B (SB1, after the grade)",
       "date": "2026-12-04",
       "tag": {
         "move": "thank",
@@ -109769,58 +109466,57 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.close-promise.my-door-is-open-if-you-have-questions-about-what-comes-next-in-place",
-      "move": "close-promise",
+      "key": "scene-talk.close-thank.it-was-an-honor-to-swear-you-in-good-luck-as-office",
+      "move": "close-thank",
       "kind": "spoken",
-      "text": "My door is open if you have questions about what comes next in {place}.",
+      "text": "It was an honor to swear you in. Good luck as {office}.",
       "uses": [
         {
           "subject": "scene",
           "step": "close",
-          "move": "promise",
+          "move": "thank",
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "outcome": "resolved",
-          "requiresFacts": ["place"]
+          "requiresFacts": ["office"]
         }
       ],
-      "bearing": "calm",
+      "bearing": "warm",
       "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
+      "author": "Story B (SB1, after the grade)",
       "date": "2026-12-04",
       "tag": {
-        "move": "promise",
+        "move": "thank",
         "key": "honor"
       },
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.close-promise.come-find-me-if-the-oath-leaves-you-with-a-question-about-serving-as-office-i-ll",
-      "move": "close-promise",
+      "key": "scene-talk.follow-thank.go-ahead-the-people-of-place-are-listening",
+      "move": "follow-thank",
       "kind": "spoken",
-      "text": "Come find me if the oath leaves you with a question about serving as {office}. I'll answer what I can.",
+      "text": "Go ahead. The people of {place} are listening.",
       "uses": [
         {
           "subject": "scene",
-          "step": "close",
-          "move": "promise",
+          "step": "follow",
+          "move": "thank",
           "role": "asker",
           "purpose": "swearing-in",
           "key": "honor",
-          "outcome": "resolved",
-          "requiresFacts": ["office"]
+          "after": "scene-talk.reply-tell.a-few-words-yes-i-ll-say-what-i-owe-the-people-of-place-and-what-i-mean-to-do-ab",
+          "requiresFacts": ["place", "address"]
         }
       ],
-      "bearing": "calm",
+      "bearing": "steady",
       "origin": "authored",
-      "author": "Story B (SB1, the swearing-in)",
+      "author": "Story B (SB1, after the grade)",
       "date": "2026-12-04",
       "tag": {
-        "move": "promise",
+        "move": "thank",
         "key": "honor"
       },
-      "elements": ["pattern-b41-the-oath"]
+      "elements": ["pattern-b50-the-promise-on-day-one"]
     }
   ]
 }
