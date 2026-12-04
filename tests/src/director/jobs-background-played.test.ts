@@ -127,9 +127,11 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
       let laidOff: { id: string; jobId: string } | undefined;
       const refusals: string[] = [];
       for (const worker of workers.slice(0, 60)) {
-        const out = layOffWorker(api, worker.jobId!);
+        // The layoff clears the worker's own job at once: read it first.
+        const heldJob = worker.jobId!;
+        const out = layOffWorker(api, heldJob);
         if (out !== null && out !== "over" && out !== "worked-today") {
-          laidOff = { id: worker.id, jobId: worker.jobId! };
+          laidOff = { id: worker.id, jobId: heldJob };
           break;
         }
         refusals.push(String(out));
