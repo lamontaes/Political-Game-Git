@@ -97451,10 +97451,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-answer.we-re-staying-if-we-leave-you-ll-see-our-faces-in-the-crowd-and-lose-your-place",
+      "key": "scene-talk.follow-answer.we-re-staying-we-want-to-be-in-the-crowd-when-you-speak-for-office",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "We're staying. If we leave, you'll see our faces in the crowd and lose your place, and {office} is a lot to lose.",
+      "text": "We're staying. We want to be in the crowd when you speak for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -97517,7 +97517,7 @@
           "role": "asked",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.follow-answer.we-re-staying-if-we-leave-you-ll-see-our-faces-in-the-crowd-and-lose-your-place",
+          "after": "scene-talk.follow-answer.we-re-staying-we-want-to-be-in-the-crowd-when-you-speak-for-office",
           "requiresFacts": ["place"]
         }
       ],
@@ -97532,10 +97532,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-tell.then-you-ll-hear-it-first-and-i-ll-say-it-again-for-office",
+      "key": "scene-talk.reply-tell.then-you-ll-hear-my-speech-first-and-i-ll-say-it-again-for-office",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Then you'll hear it first, and I'll say it again for {office}.",
+      "text": "Then you'll hear my speech first, and I'll say it again for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -97544,7 +97544,7 @@
           "role": "asked",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.follow-answer.we-re-staying-if-we-leave-you-ll-see-our-faces-in-the-crowd-and-lose-your-place",
+          "after": "scene-talk.follow-answer.we-re-staying-we-want-to-be-in-the-crowd-when-you-speak-for-office",
           "requiresFacts": ["place", "office"]
         }
       ],
@@ -108501,10 +108501,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-answer.then-i-ll-look-for-you-in-the-crowd-when-i-thank-them-for-office",
+      "key": "scene-talk.reply-answer.then-i-ll-look-for-you-in-the-crowd-when-i-thank-everyone-for-office",
       "move": "reply-answer",
       "kind": "spoken",
-      "text": "Then I'll look for you in the crowd when I thank them for {office}.",
+      "text": "Then I'll look for you in the crowd when I thank everyone for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -108513,7 +108513,7 @@
           "role": "asked",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.follow-answer.we-re-staying-if-we-leave-you-ll-see-our-faces-in-the-crowd-and-lose-your-place",
+          "after": "scene-talk.follow-answer.we-re-staying-we-want-to-be-in-the-crowd-when-you-speak-for-office",
           "requiresFacts": ["place", "office"]
         }
       ],
@@ -108528,10 +108528,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.they-ll-spot-you-in-the-room-in-place-and-that-s-all-they-want-from-you",
+      "key": "scene-talk.follow-accept.good-look-our-way-in-the-room-in-place-and-that-s-all-we-want-from-you",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "They'll spot you in the room in {place}, and that's all they want from you.",
+      "text": "Good. Look our way in the room in {place}, and that's all we want from you.",
       "uses": [
         {
           "subject": "scene",
@@ -108540,7 +108540,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-answer.then-i-ll-look-for-you-in-the-crowd-when-i-thank-them-for-office",
+          "after": "scene-talk.reply-answer.then-i-ll-look-for-you-in-the-crowd-when-i-thank-everyone-for-office",
           "requiresFacts": ["office", "place"]
         }
       ],
@@ -108555,10 +108555,10 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.they-hear-it-first-and-the-room-second-that-s-the-right-order-in-place",
+      "key": "scene-talk.follow-accept.so-we-hear-it-first-and-the-room-second-that-s-the-right-order-in-place",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "They hear it first, and the room second. That's the right order in {place}.",
+      "text": "So we hear it first, and the room second. That's the right order in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -108567,7 +108567,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-tell.then-you-ll-hear-it-first-and-i-ll-say-it-again-for-office",
+          "after": "scene-talk.reply-tell.then-you-ll-hear-my-speech-first-and-i-ll-say-it-again-for-office",
           "requiresFacts": ["office", "place"]
         }
       ],
