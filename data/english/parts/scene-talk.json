@@ -107931,7 +107931,7 @@
           "role": "asked",
           "purpose": "swearing-in",
           "key": "honor",
-          "after": "scene-talk.follow-answer.close-to-it-the-constitution-part-is-the-same-everywhere-and-the-job-part-names",
+          "after": "scene-talk.follow-answer.close-to-it-the-constitution-part-is-the-same-everywhere-and-the-job-part-is-abo",
           "requiresFacts": ["office", "place"]
         }
       ],
@@ -109033,7 +109033,7 @@
       "key": "scene-talk.follow-answer.a-little-the-constitution-part-is-the-same-everywhere-and-only-the-job-s-name-ch",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "A little: the Constitution part is the same everywhere, and only the job's name changes, which here is {office}.",
+      "text": "A little: the Constitution part is the same everywhere, and only the job's name changes. Here it means serving {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -109111,10 +109111,10 @@
       "elements": ["pattern-b41-the-oath"]
     },
     {
-      "key": "scene-talk.follow-answer.close-to-it-the-constitution-part-is-the-same-everywhere-and-the-job-part-names",
+      "key": "scene-talk.follow-answer.close-to-it-the-constitution-part-is-the-same-everywhere-and-the-job-part-is-abo",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Close to it. The Constitution part is the same everywhere, and the job part names {office}.",
+      "text": "Close to it. The Constitution part is the same everywhere, and the job part is about serving {place}.",
       "uses": [
         {
           "subject": "scene",
