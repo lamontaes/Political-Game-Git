@@ -224,6 +224,20 @@ describe("a reply that does not follow is not offered after that line", () => {
     const observed = buildTalks().flatMap(observedPairs);
     const inBeat = observed.filter((pair) => pair.ask.beat);
     expect(inBeat.length, "no pair said inside a beat").toBeGreaterThan(0);
+    // The beat the fixture records is the beat the picker fits: asked with
+    // it and no verdicts, the picker offers the reply that was produced, for
+    // every pair said inside a beat, nested chains included.
+    const lost = inBeat.filter(
+      (pair) =>
+        !rivalsOf(pair, parts, NONE).some((part) => part.key === pair.reply),
+    );
+    expect(
+      lost.map((pair) => `${pair.scene} ${pair.ask.beat}: ${pair.reply}`),
+    ).toEqual([]);
+    expect(
+      inBeat.some((pair) => pair.ask.beat!.includes(">")),
+      "no pair said inside a chain of beats",
+    ).toBe(true);
     let planted = 0;
     let plainOnly = 0;
     for (const pair of inBeat) {
