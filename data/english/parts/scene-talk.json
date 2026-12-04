@@ -107417,10 +107417,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.state-tell.the-party-asked-you-to-run-i-think-you-should-say-yes-office-needs-somebody-who",
+      "key": "scene-talk.state-tell.the-party-asked-you-to-run-for-office-and-i-think-you-should-say-yes-they-need-s",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "The party asked you to run. I think you should say yes. {office} needs somebody who'll show up.",
+      "text": "The party asked you to run for {office}, and I think you should say yes. They need somebody who'll show up.",
       "uses": [
         {
           "subject": "scene",
@@ -107524,7 +107524,7 @@
       "key": "scene-talk.state-tell.they-asked-you-which-tells-me-somebody-at-the-party-thinks-well-of-you-don-t-tak",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "They asked you, which tells me somebody at the party thinks well of you. Don't take that lightly when it's {office} they want you for, and don't take it as an order.",
+      "text": "They asked you, which tells me somebody at the party thinks well of you. Don't take that lightly when they want you to run for {office}, and don't take it as an order.",
       "uses": [
         {
           "subject": "scene",
@@ -107774,10 +107774,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.they-left-out-the-money-the-party-helps-but-running-for-office-costs-you-your-ow",
+      "key": "scene-talk.follow-answer.they-left-out-the-money-first-the-party-helps-but-running-costs-you-your-own-sav",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "They left out the money. The party helps, but running for {office} costs you your own savings before it pays you anything.",
+      "text": "They left out the money, {first}. The party helps, but running costs you your own savings before it pays you anything.",
       "uses": [
         {
           "subject": "scene",
@@ -107787,7 +107787,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.what-else-did-they-leave-out-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -107801,10 +107801,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.they-left-out-how-public-it-is-running-for-office-puts-your-job-and-your-past-in",
+      "key": "scene-talk.follow-answer.they-left-out-how-public-it-is-your-job-and-your-past-go-in-front-of-everybody-f",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "They left out how public it is. Running for {office} puts your job and your past in front of everybody.",
+      "text": "They left out how public it is. Your job and your past go in front of everybody, {first}.",
       "uses": [
         {
           "subject": "scene",
@@ -107814,7 +107814,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.what-else-did-they-leave-out-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -107828,10 +107828,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-weeks-of-doors-and-meetings-and-no-way-to-know-h",
+      "key": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-first-weeks-of-doors-and-meetings-and-no-way-to",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "The hardest part is the waiting. Weeks of doors and meetings, and no way to know how running for {office} will turn out.",
+      "text": "The hardest part is the waiting, {first}. Weeks of doors and meetings, and no way to know how it will turn out.",
       "uses": [
         {
           "subject": "scene",
@@ -107841,7 +107841,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.what-s-the-hardest-part-of-it-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -107855,10 +107855,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.the-hardest-part-is-that-it-gets-lonely-once-you-start-running-for-office-you-ll",
+      "key": "scene-talk.follow-answer.the-hardest-part-is-that-it-gets-lonely-first-you-ll-want-one-friend-who-isn-t-a",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "The hardest part is that it gets lonely once you start running for {office}. You'll want one friend who isn't asking you for anything.",
+      "text": "The hardest part is that it gets lonely. {first}, you'll want one friend who isn't asking you for anything.",
       "uses": [
         {
           "subject": "scene",
@@ -107868,7 +107868,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.what-s-the-hardest-part-of-it-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -107882,10 +107882,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.in-your-place-i-d-write-down-why-you-d-want-to-run-for-office-in-a-bad-month-you",
+      "key": "scene-talk.follow-answer.in-your-place-i-d-write-down-why-you-d-want-to-run-first-in-a-bad-month-you-ll-w",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "In your place I'd write down why you'd want to run for {office}. In a bad month you'll want the reason on paper.",
+      "text": "In your place I'd write down why you'd want to run, {first}. In a bad month you'll want the reason on paper.",
       "uses": [
         {
           "subject": "scene",
@@ -107895,7 +107895,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.what-would-you-do-in-my-place-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -107909,10 +107909,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-if-you-run-for-of",
+      "key": "scene-talk.follow-answer.first-in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-and-what-it",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "In your place I'd find out exactly what the party will pay for if you run for {office}, and what it won't. Then I'd decide.",
+      "text": "{first}, in your place I'd find out exactly what the party will pay for, and what it won't. Then I'd decide.",
       "uses": [
         {
           "subject": "scene",
@@ -107922,7 +107922,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.what-would-you-do-in-my-place-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -107936,10 +107936,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.mostly-evenings-at-first-once-you-re-running-for-office-count-on-weekends-too",
+      "key": "scene-talk.follow-answer.mostly-evenings-at-first-first-once-you-re-campaigning-count-on-weekends-too",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Mostly evenings, at first. Once you're running for {office}, count on weekends too.",
+      "text": "Mostly evenings, at first, {first}. Once you're campaigning, count on weekends too.",
       "uses": [
         {
           "subject": "scene",
@@ -107949,7 +107949,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.how-much-of-my-time-would-it-take-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -107963,10 +107963,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.more-than-you-think-running-for-office-takes-evenings-and-weekends-and-a-lot-of",
+      "key": "scene-talk.follow-answer.more-than-you-think-first-evenings-and-weekends-and-a-lot-of-it-is-spent-in-meet",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "More than you think. Running for {office} takes evenings and weekends, and a lot of it is spent in meeting rooms.",
+      "text": "More than you think, {first}. Evenings and weekends, and a lot of it is spent in meeting rooms.",
       "uses": [
         {
           "subject": "scene",
@@ -107976,7 +107976,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.how-much-of-my-time-would-it-take-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -107990,10 +107990,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.talk-to-someone-who-lost-a-race-for-office-not-only-someone-who-won-they-ll-tell",
+      "key": "scene-talk.follow-answer.talk-to-someone-who-lost-a-race-first-not-only-someone-who-won-they-ll-tell-you",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Talk to someone who lost a race for {office}, not only someone who won. They'll tell you what it took, and what they'd skip.",
+      "text": "Talk to someone who lost a race, {first}, not only someone who won. They'll tell you what it took, and what they'd skip.",
       "uses": [
         {
           "subject": "scene",
@@ -108003,7 +108003,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.who-should-i-talk-to-before-i-decide-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108017,10 +108017,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.talk-to-someone-who-has-run-for-office-ask-what-surprised-them-most",
+      "key": "scene-talk.follow-answer.first-talk-to-someone-who-has-run-before-ask-what-surprised-them-most",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Talk to someone who has run for {office}. Ask what surprised them most.",
+      "text": "{first}, talk to someone who has run before. Ask what surprised them most.",
       "uses": [
         {
           "subject": "scene",
@@ -108030,7 +108030,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.who-should-i-talk-to-before-i-decide-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108199,10 +108199,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-fair-running-for-office-is-your-call-and-i-ll-help-whichever-way-you-go",
+      "key": "scene-talk.follow-accept.that-s-fair-first-it-s-your-call-and-i-ll-help-whichever-way-you-go",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "That's fair. Running for {office} is your call, and I'll help whichever way you go.",
+      "text": "That's fair, {first}. It's your call, and I'll help whichever way you go.",
       "uses": [
         {
           "subject": "scene",
@@ -108212,7 +108212,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "disagree",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108226,10 +108226,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.alright-i-ve-said-what-i-think-about-running-for-office-and-the-decision-is-your",
+      "key": "scene-talk.follow-accept.alright-first-i-ve-said-what-i-think-and-the-decision-is-yours-i-ll-help-whichev",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. I've said what I think about running for {office}, and the decision is yours. I'll help whichever way you go.",
+      "text": "Alright, {first}. I've said what I think, and the decision is yours. I'll help whichever way you go.",
       "uses": [
         {
           "subject": "scene",
@@ -108239,7 +108239,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "disagree",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108253,10 +108253,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.i-understand-whether-you-run-for-office-or-not-my-door-is-open-and-so-is-my-phon",
+      "key": "scene-talk.follow-accept.i-understand-first-whatever-you-decide-my-door-is-open-and-so-is-my-phone",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "I understand. Whether you run for {office} or not, my door is open and so is my phone.",
+      "text": "I understand, {first}. Whatever you decide, my door is open and so is my phone.",
       "uses": [
         {
           "subject": "scene",
@@ -108266,7 +108266,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "disagree",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108280,10 +108280,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-press.then-take-your-time-running-for-office-shouldn-t-be-rushed",
+      "key": "scene-talk.follow-press.then-take-your-time-first-this-shouldn-t-be-rushed",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Then take your time. Running for {office} shouldn't be rushed.",
+      "text": "Then take your time, {first}. This shouldn't be rushed.",
       "uses": [
         {
           "subject": "scene",
@@ -108293,7 +108293,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-disagree.i-d-rather-decide-this-on-my-own-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108307,10 +108307,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-press.you-may-be-right-about-the-party-s-reasons-i-m-only-asking-you-to-be-sure-runnin",
+      "key": "scene-talk.follow-press.you-may-be-right-about-the-party-s-reasons-first-i-m-only-asking-you-to-be-sure",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "You may be right about the party's reasons. I'm only asking you to be sure running for {office} is your own decision.",
+      "text": "You may be right about the party's reasons, {first}. I'm only asking you to be sure running is your own decision.",
       "uses": [
         {
           "subject": "scene",
@@ -108320,7 +108320,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-disagree.i-don-t-know-that-the-party-picked-me-for-the-right-reasons-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108334,10 +108334,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-promise.you-can-come-to-me-about-running-for-office-any-time-i-mean-that",
+      "key": "scene-talk.follow-promise.you-can-come-to-me-any-time-first-i-mean-that",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "You can come to me about running for {office} any time. I mean that.",
+      "text": "You can come to me any time, {first}. I mean that.",
       "uses": [
         {
           "subject": "scene",
@@ -108347,7 +108347,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "thank",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108361,10 +108361,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-promise.if-you-do-run-for-office-come-and-see-me-before-you-file-there-s-a-lot-i-d-want",
+      "key": "scene-talk.follow-promise.if-you-do-run-first-come-and-see-me-before-you-file-there-s-a-lot-i-d-want-you-t",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "If you do run for {office}, come and see me before you file. There's a lot I'd want you to hear first.",
+      "text": "If you do run, {first}, come and see me before you file. There's a lot I'd want you to hear first.",
       "uses": [
         {
           "subject": "scene",
@@ -108374,7 +108374,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "thank",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108388,10 +108388,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-promise.whether-you-go-for-office-or-not-i-ll-stand-by-you",
+      "key": "scene-talk.follow-promise.whether-you-run-or-not-first-i-ll-stand-by-you",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "Whether you go for {office} or not, I'll stand by you.",
+      "text": "Whether you run or not, {first}, I'll stand by you.",
       "uses": [
         {
           "subject": "scene",
@@ -108401,7 +108401,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "thank",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108415,10 +108415,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-ask.what-would-make-running-for-office-easier",
+      "key": "scene-talk.follow-ask.what-would-make-running-easier-first",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "What would make running for {office} easier?",
+      "text": "What would make running easier, {first}?",
       "uses": [
         {
           "subject": "scene",
@@ -108428,7 +108428,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-tell.honestly-i-haven-t-stopped-thinking-about-it-since-they-asked-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         },
         {
           "subject": "scene",
@@ -108438,7 +108438,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-tell.i-keep-going-back-and-forth-on-it-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108452,10 +108452,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-ask.what-worries-you-most-about-running-for-office",
+      "key": "scene-talk.follow-ask.what-worries-you-most-about-running-first",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "What worries you most about running for {office}?",
+      "text": "What worries you most about running, {first}?",
       "uses": [
         {
           "subject": "scene",
@@ -108465,7 +108465,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-tell.honestly-i-haven-t-stopped-thinking-about-it-since-they-asked-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         },
         {
           "subject": "scene",
@@ -108475,7 +108475,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-tell.i-keep-going-back-and-forth-on-it-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108501,7 +108501,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-would-make-running-for-office-easier",
+          "after": "scene-talk.follow-ask.what-would-make-running-easier-first",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108528,7 +108528,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-would-make-running-for-office-easier",
+          "after": "scene-talk.follow-ask.what-would-make-running-easier-first",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108555,7 +108555,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-worries-you-most-about-running-for-office",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-running-first",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108582,7 +108582,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-worries-you-most-about-running-for-office",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-running-first",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108609,7 +108609,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-worries-you-most-about-running-for-office",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-running-first",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108624,10 +108624,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-press.then-ask-the-party-straight-out-why-they-picked-you-you-re-owed-an-answer-before",
+      "key": "scene-talk.follow-press.then-ask-the-party-straight-out-why-they-picked-you-first-you-re-owed-an-answer",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Then ask the party straight out why they picked you. You're owed an answer before you decide whether to run for {office}.",
+      "text": "Then ask the party straight out why they picked you, {first}. You're owed an answer before you decide.",
       "uses": [
         {
           "subject": "scene",
@@ -108637,7 +108637,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-disagree.it-isn-t-the-running-that-worries-me-name-it-s-the-party-s-reasons-for-asking",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108798,7 +108798,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.they-left-out-the-money-the-party-helps-but-running-for-office-costs-you-your-ow",
+          "after": "scene-talk.follow-answer.they-left-out-the-money-first-the-party-helps-but-running-costs-you-your-own-sav",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108808,7 +108808,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.they-left-out-how-public-it-is-running-for-office-puts-your-job-and-your-past-in",
+          "after": "scene-talk.follow-answer.they-left-out-how-public-it-is-your-job-and-your-past-go-in-front-of-everybody-f",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108818,7 +108818,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-weeks-of-doors-and-meetings-and-no-way-to-know-h",
+          "after": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-first-weeks-of-doors-and-meetings-and-no-way-to",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108828,7 +108828,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.the-hardest-part-is-that-it-gets-lonely-once-you-start-running-for-office-you-ll",
+          "after": "scene-talk.follow-answer.the-hardest-part-is-that-it-gets-lonely-first-you-ll-want-one-friend-who-isn-t-a",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108838,7 +108838,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.mostly-evenings-at-first-once-you-re-running-for-office-count-on-weekends-too",
+          "after": "scene-talk.follow-answer.mostly-evenings-at-first-first-once-you-re-campaigning-count-on-weekends-too",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108848,7 +108848,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.more-than-you-think-running-for-office-takes-evenings-and-weekends-and-a-lot-of",
+          "after": "scene-talk.follow-answer.more-than-you-think-first-evenings-and-weekends-and-a-lot-of-it-is-spent-in-meet",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108902,7 +108902,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.they-left-out-the-money-the-party-helps-but-running-for-office-costs-you-your-ow",
+          "after": "scene-talk.follow-answer.they-left-out-the-money-first-the-party-helps-but-running-costs-you-your-own-sav",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108912,7 +108912,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.mostly-evenings-at-first-once-you-re-running-for-office-count-on-weekends-too",
+          "after": "scene-talk.follow-answer.mostly-evenings-at-first-first-once-you-re-campaigning-count-on-weekends-too",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108922,7 +108922,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.more-than-you-think-running-for-office-takes-evenings-and-weekends-and-a-lot-of",
+          "after": "scene-talk.follow-answer.more-than-you-think-first-evenings-and-weekends-and-a-lot-of-it-is-spent-in-meet",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108949,7 +108949,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.they-left-out-the-money-the-party-helps-but-running-for-office-costs-you-your-ow",
+          "after": "scene-talk.follow-answer.they-left-out-the-money-first-the-party-helps-but-running-costs-you-your-own-sav",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108959,7 +108959,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.they-left-out-how-public-it-is-running-for-office-puts-your-job-and-your-past-in",
+          "after": "scene-talk.follow-answer.they-left-out-how-public-it-is-your-job-and-your-past-go-in-front-of-everybody-f",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108969,7 +108969,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-weeks-of-doors-and-meetings-and-no-way-to-know-h",
+          "after": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-first-weeks-of-doors-and-meetings-and-no-way-to",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108979,7 +108979,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.mostly-evenings-at-first-once-you-re-running-for-office-count-on-weekends-too",
+          "after": "scene-talk.follow-answer.mostly-evenings-at-first-first-once-you-re-campaigning-count-on-weekends-too",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108989,7 +108989,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.more-than-you-think-running-for-office-takes-evenings-and-weekends-and-a-lot-of",
+          "after": "scene-talk.follow-answer.more-than-you-think-first-evenings-and-weekends-and-a-lot-of-it-is-spent-in-meet",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108999,7 +108999,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.in-your-place-i-d-write-down-why-you-d-want-to-run-for-office-in-a-bad-month-you",
+          "after": "scene-talk.follow-answer.in-your-place-i-d-write-down-why-you-d-want-to-run-first-in-a-bad-month-you-ll-w",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -109009,7 +109009,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-if-you-run-for-of",
+          "after": "scene-talk.follow-answer.first-in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-and-what-it",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -109036,7 +109036,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-weeks-of-doors-and-meetings-and-no-way-to-know-h",
+          "after": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-first-weeks-of-doors-and-meetings-and-no-way-to",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -109046,7 +109046,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.in-your-place-i-d-write-down-why-you-d-want-to-run-for-office-in-a-bad-month-you",
+          "after": "scene-talk.follow-answer.in-your-place-i-d-write-down-why-you-d-want-to-run-first-in-a-bad-month-you-ll-w",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -109056,7 +109056,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-if-you-run-for-of",
+          "after": "scene-talk.follow-answer.first-in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-and-what-it",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -109071,10 +109071,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.close-promise.i-d-like-to-hear-from-you-once-you-ve-decided-about-running-for-office",
+      "key": "scene-talk.close-promise.once-you-ve-decided-first-i-d-like-to-hear-it-from-you",
       "move": "close-promise",
       "kind": "spoken",
-      "text": "I'd like to hear from you once you've decided about running for {office}.",
+      "text": "Once you've decided, {first}, I'd like to hear it from you.",
       "uses": [
         {
           "subject": "scene",
@@ -109083,7 +109083,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
