@@ -118,6 +118,7 @@ export {
   filingRequirements,
   filingRulesFor,
   isLocalFamily,
+  minimumAgeForOffice,
   petitionCirculating,
   petitionOf,
   raceAhead,
