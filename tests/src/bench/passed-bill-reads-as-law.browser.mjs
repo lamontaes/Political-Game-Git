@@ -71,14 +71,8 @@ try {
     await page.waitForFunction(() =>
       document.getElementById("card-name").textContent.trim(),
     );
-    console.log(
-      "Seed:",
-      seed,
-      "Place:",
-      await page.locator("#card-place").innerText(),
-      "Player:",
-      names[at],
-    );
+    const place = await page.locator("#card-place").innerText();
+    console.log("Seed:", seed, "Place:", place, "Player:", names[at]);
     for (let i = 0; i < 20; i += 1) {
       if (await visible("talk-next")) await page.locator("#talk-next").click();
       else if (await visible("continue"))
@@ -122,10 +116,16 @@ try {
     const draftTab = page.locator('.office-tabs [data-office="draft"]');
     if (await draftTab.isVisible()) await draftTab.click();
     // Writing a bill opens from the board: a list of subjects beside the chosen one's page.
-    await page
+    // A seat with no body that writes bills has no way in; the draw is named and passed over.
+    const writeButton = page
       .locator('.office-board [data-act="write-a-bill"]')
-      .first()
-      .click();
+      .first();
+    if (!(await writeButton.isVisible({ timeout: 5000 }).catch(() => false))) {
+      if (process.env.PB_DEBUG)
+        console.log(await page.locator("#sheet-body").innerText());
+      return `${seed} (${place}): Your office has no way to write a bill`;
+    }
+    await writeButton.click();
     await page.locator(".draft-card .pick").first().waitFor();
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/draft-card.png` });
     const chosen = await page.evaluate(async () => {
@@ -133,7 +133,9 @@ try {
       const allowed = rows.filter(
         (o) =>
           o.dataset.value.startsWith("series:") &&
-          !/Not a power|preempts|levy no|restricts|bars/i.test(o.textContent),
+          !/Not a power|preempts|levy no|restricts|bars|doesn't let/i.test(
+            o.textContent,
+          ),
       );
       // The sales tax where the body may draft it (the case the merger found), else the first issue with
       // an amount in force today: staff redraft a section against the law in force, so one that is not set has nothing to redraft.
@@ -170,10 +172,13 @@ try {
       .fill("2");
     if (SHOTS)
       await page.screenshot({ path: `${SHOTS}/draft-card-filled.png` });
-    await page
+    const draftButton = page
       .locator(".draft-card button", { hasText: /^Draft$/ })
-      .first()
-      .click();
+      .first();
+    // A body the state leaves no room to draft this subject in cannot be drafted: named, passed over.
+    if (!(await draftButton.isEnabled()))
+      return `${seed} (${place}): the draft button stays off for ${chosen.issue}`;
+    await draftButton.click();
     await page.waitForTimeout(2500);
     // Open the paper once to learn the bill's id from the request, then hold the vote.
     const asked = page.waitForRequest((r) =>
@@ -229,7 +234,10 @@ try {
       for (const grid of document.querySelectorAll(
         ".office-paged .pager-grid",
       )) {
-        const rows = [...grid.children];
+        // A child that draws no box of its own (display: contents) has no edge to run into.
+        const rows = [...grid.children].filter(
+          (row) => row.getBoundingClientRect().height > 0,
+        );
         rows.forEach((row, at) => {
           if (row.scrollHeight > row.clientHeight + 1)
             out.push(`row ${at} holds more than its box`);
@@ -239,7 +247,9 @@ try {
             row.getBoundingClientRect().bottom >
               next.getBoundingClientRect().top + 1
           )
-            out.push(`row ${at} runs into row ${at + 1}`);
+            out.push(
+              `row ${at} runs into row ${at + 1} (${Math.round(row.getBoundingClientRect().bottom)} past ${Math.round(next.getBoundingClientRect().top)}; ${grid.parentElement.className}; ${grid.style.gridTemplateColumns}; "${row.innerText.replace(/\s+/g, " ").slice(0, 70)}")`,
+            );
         });
       }
       return out;
