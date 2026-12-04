@@ -6011,10 +6011,10 @@
       "elements": ["sots-opens-with-a-claim-about-the-state"]
     },
     {
-      "key": "outline-call.report.state-of-the-state-realmname-has-a-law-that-this-years-work-comes-back",
+      "key": "outline-call.report.state-of-the-state-realmname-has-a-law-that-this-years-work-rests-on",
       "move": "report",
       "kind": "spoken",
-      "text": "{realm-name} has a law that this year's work comes back to.",
+      "text": "{realm-name} has a law that this year's work rests on.",
       "uses": [
         {
           "subject": "state-of-the-state",
