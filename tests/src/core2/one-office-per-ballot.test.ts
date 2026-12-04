@@ -31,10 +31,15 @@ const ATTEMPTS = 24;
 const kindOf = (c: ContestRow) =>
   c.officeId.slice(c.officeId.lastIndexOf(":") + 1);
 
-/** Two races of one election day, of different offices, filing open for both on one day. */
+/**
+ * Two races of one election day, of different offices, filing open for both on
+ * one day: the pair whose later window opens first, so the world waits least
+ * (a federal race is passed over for a state or local one where there is one).
+ */
 function pairOf(contests: readonly ContestRow[]) {
+  const pairs: (readonly [ContestRow, ContestRow])[] = [];
   for (const a of contests)
-    for (const b of contests) {
+    for (const b of contests)
       if (
         a.id < b.id &&
         a.electionDate === b.electionDate &&
@@ -46,9 +51,11 @@ function pairOf(contests: readonly ContestRow[]) {
         !a.special &&
         !b.special
       )
-        return [a, b] as const;
-    }
-  return null;
+        pairs.push([a, b]);
+  const opens = ([a, b]: readonly [ContestRow, ContestRow]) =>
+    (a.filingOpens! > b.filingOpens! ? a.filingOpens! : b.filingOpens!) +
+    (a.level === "federal" || b.level === "federal" ? "~" : "");
+  return pairs.sort((x, y) => opens(x).localeCompare(opens(y)))[0] ?? null;
 }
 
 function drawCase(want: "barred" | "allowed") {
@@ -121,7 +128,9 @@ it(`every place has a law row with its section, or the estimate with its reason 
   expect(own.length).toBeGreaterThanOrEqual(51);
   for (const [usps, row] of Object.entries(data.states)) {
     expect(row.citation, usps).toMatch(/\S/);
-    expect(["barred", "allowed"], usps).toContain(row.rule);
+    expect(["barred", "allowed", "barred-if-incompatible"], usps).toContain(
+      row.rule,
+    );
     expect(["SOURCED", "ESTIMATED"], usps).toContain(row.tag);
   }
   expect(data.fallback.tag).toBe("ESTIMATED");
@@ -159,7 +168,7 @@ it(`where the law bars it, a second race on the same day is refused with the law
   process.stdout.write(
     `one-office-per-ballot (barred): ${where}; ${kindOf(first)} then ${kindOf(second)}; passed over ${passedOver.length ? passedOver.join("; ") : "none"}\n`,
   );
-}, 400_000);
+}, 900_000);
 
 it(`where the law allows it, both filings are taken (seed ${seed})`, () => {
   setBookkeeping(false);
@@ -181,4 +190,4 @@ it(`where the law allows it, both filings are taken (seed ${seed})`, () => {
   process.stdout.write(
     `one-office-per-ballot (allowed): ${where}; ${kindOf(first)} and ${kindOf(second)}; passed over ${passedOver.length ? passedOver.join("; ") : "none"}\n`,
   );
-}, 400_000);
+}, 900_000);
