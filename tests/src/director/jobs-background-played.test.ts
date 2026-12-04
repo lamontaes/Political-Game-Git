@@ -12,7 +12,7 @@
 import { randomBytes } from "node:crypto";
 import { expect, it } from "vitest";
 import { buildBenchWorld } from "../../../src/bench/world";
-import { leaveJobAs } from "../../../src/bench/openings";
+import { leaveJobAs, openingsView } from "../../../src/bench/openings";
 import { drawPlace } from "../../../scripts/core2-year/place";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
@@ -20,6 +20,7 @@ import { advanceCore } from "../../../src/core2/life";
 import { addDays, makeIsoDate } from "../../../src/core2/kernel/dates";
 import {
   acceptJobOffer,
+  applyForOpening,
   JOBS_MODULE_ID,
   jobOffersFor,
   layOffWorker,
@@ -82,11 +83,15 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
           })),
         );
       };
+      // The player applies for every opening in town each week, the way dev mode's apply route
+      // does, and takes the first offer an employer makes.
       const takeJob = (): string | undefined => {
-        for (let weeks = 0; weeks < 52; weeks += 4) {
+        for (let weeks = 0; weeks < 17; weeks += 1) {
+          for (const row of openingsView(core, playerId).openings)
+            if (!row.applied) applyForOpening(api, row.recordId);
           const offer = jobOffersFor(api, playerId)[0];
           if (offer && acceptJobOffer(api, offer.id)) return player.jobId;
-          advanceCore(core, addDays(makeIsoDate(core.date), 28));
+          advanceCore(core, addDays(makeIsoDate(core.date), 7));
         }
         return undefined;
       };
@@ -94,7 +99,9 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
       // A job started and worked a month: the pay arrives.
       const jobId = takeJob();
       if (!jobId) {
-        passed.push(`${where}: no job offered in a year`);
+        passed.push(
+          `${where}: no job offered in 17 weeks of applying everywhere`,
+        );
         continue;
       }
       const cashAtHire = player.liquidMinor;
