@@ -1,7 +1,10 @@
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { drawPlace } from "../../../scripts/core2-year/place";
-import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
+import {
+  inSchoolClassOn,
+  pastSchoolClassOn,
+} from "../../../src/core2/school-class";
 import { parameter as p } from "../../../src/core2/parameters";
 import { generatedOpening } from "../../../src/core2/generated-world";
 import {
@@ -69,18 +72,12 @@ describe(`private tuition in ${place.name}, ${place.state} (seed ${seed})`, () =
       );
       for (const home of input.households) {
         if (home.placeId !== placeId || inSchool.has(home.id)) continue;
-        const ageOf = (m: string) =>
-          ageOnDate(
-            makeIsoDate(people.get(m)!.birthDate),
-            makeIsoDate(input.startedAt),
-          );
-        const kids = home.memberIds.filter(
-          (m) =>
-            ageOf(m) >= p("openingSchoolAgeFirst") &&
-            ageOf(m) <= p("openingSchoolAgeLast"),
+        const born = (m: string) => people.get(m)!.birthDate;
+        const kids = home.memberIds.filter((m) =>
+          inSchoolClassOn(born(m), input.startedAt, p("openingSchoolAgeFirst")),
         ).length;
-        const payer = home.memberIds.some(
-          (m) => ageOf(m) > p("openingSchoolAgeLast"),
+        const payer = home.memberIds.some((m) =>
+          pastSchoolClassOn(born(m), input.startedAt),
         );
         if (!payer) continue;
         if (kids)

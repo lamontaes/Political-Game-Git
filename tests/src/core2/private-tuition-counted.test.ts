@@ -55,7 +55,6 @@ it(`counted families are ranked with full ones each August, pay the school as a 
       state,
       towns,
       p("openingSchoolAgeFirst"),
-      p("openingSchoolAgeLast"),
     );
     const plans = countedTuitionPlans(state, schoolIds, tuition.contractKind);
     const enrolled = families.filter((row) => plans.has(row.householdId));

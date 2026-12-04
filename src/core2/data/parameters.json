@@ -5382,11 +5382,6 @@
     "tag": "SOURCED",
     "citation": "NCES Digest Table 203.10 and Census school-age population: kindergarten through grade 12 serves ages 5–17."
   },
-  "openingSchoolAgeLast": {
-    "value": 17,
-    "tag": "SOURCED",
-    "citation": "NCES Digest Table 203.10 and Census school-age population: kindergarten through grade 12 serves ages 5–17."
-  },
   "openingTeacherMinimumAge": {
     "value": 22,
     "tag": "ESTIMATED",

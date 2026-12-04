@@ -9,7 +9,6 @@
  * Attending takes a school day's hours and is recorded for the day.
  */
 import {
-  ageInYears,
   weekdayOf,
   daysBetween,
   makeIsoDate,
@@ -45,9 +44,9 @@ import {
   decideSchoolOutcome,
   recordSchoolSpending,
   SCHOOL_MEASURE,
-  schoolStartYear,
   type SchoolResultRow,
 } from "../school-outcomes";
+import { inSchoolClassOn, schoolStartYear } from "../school-class";
 import type { HistoryRow, HistorySource } from "../past";
 import { coreAPI } from "../state";
 import { decideSchoolHonors } from "../school-honors";
@@ -55,8 +54,6 @@ import { placeStateKey } from "../place-map";
 import outcomes from "../data/school/outcomes.json" with { type: "json" };
 
 export { SCHOOL_MODULE_ID };
-
-const ageOn = ageInYears;
 
 /** A weekday inside the base school year, outside its recorded breaks. */
 function onBaseCalendar(date: string): boolean {
@@ -173,10 +170,12 @@ function schoolFor(api: CoreAPI, actor: Readonly<PersonState>) {
 function due(api: CoreAPI, actor: Readonly<PersonState>): boolean {
   const date = api.state.date;
   if (!isSchoolDay(date, schoolState(api))) return false;
-  const age = ageOn(actor.birthDate, date);
   if (
-    age < api.parameter("openingSchoolAgeFirst") ||
-    age > api.parameter("openingSchoolAgeLast")
+    !inSchoolClassOn(
+      actor.birthDate,
+      date,
+      api.parameter("openingSchoolAgeFirst"),
+    )
   )
     return false;
   return table(api).get(actor.id)?.date !== date;
@@ -207,10 +206,12 @@ export function schoolDayOf(
   if (!person?.alive) return null;
   const date = api.state.date;
   const usps = schoolState(api);
-  const age = ageOn(person.birthDate, date);
   if (
-    age < api.parameter("openingSchoolAgeFirst") ||
-    age > api.parameter("openingSchoolAgeLast")
+    !inSchoolClassOn(
+      person.birthDate,
+      date,
+      api.parameter("openingSchoolAgeFirst"),
+    )
   )
     return null;
   const row = table(api).get(personId) as unknown as

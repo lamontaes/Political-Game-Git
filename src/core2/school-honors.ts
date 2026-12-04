@@ -27,10 +27,10 @@ import outcomes from "./data/school/outcomes.json" with { type: "json" };
 import { ageOn } from "./counted-groups";
 import { countedHouseholdsByPlace } from "./residents-reads";
 import { schoolName, schoolOfPlace } from "./past-module";
+import { schoolStartYear } from "./school-class";
 import { SCHOOL_MODULE_ID } from "./school-measures";
 import {
   clearsInOrder,
-  schoolStartYear,
   studentsByPlace,
   type Student,
 } from "./school-outcomes";

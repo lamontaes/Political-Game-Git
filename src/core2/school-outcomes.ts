@@ -29,7 +29,7 @@
  * engine reads when it prices a hire.
  */
 import data from "./data/school/outcomes.json" with { type: "json" };
-import { ageOn } from "./counted-groups";
+import { classAgeOn, lastClassAge } from "./school-class";
 import { countedJobHeads, countedJobsOf } from "./counted-job-heads";
 import { fullHouseholdIncomes } from "./counted-income-fifth";
 import {
@@ -158,12 +158,6 @@ export interface CollegeRow {
 const table = (api: CoreAPI, name: string) =>
   api.moduleState(SCHOOL_MODULE_ID).table(name);
 
-/** The year the school year began in (its first day is September 1). */
-export function schoolStartYear(date: string, firstDay: string): number {
-  const year = Number(date.slice(0, 4));
-  return date.slice(5) >= firstDay ? year : year - 1;
-}
-
 /**
  * The households that moved into the town after the school year began (its
  * first day, September 1, is not after it), by household id, with the
@@ -195,7 +189,6 @@ export function studentsByPlace(
 ): Map<string, Student[]> {
   const core = api.state as CoreState;
   const date = core.date;
-  const sept = `${startYear}-09-01`;
   const age = data.gradeAgeFirst + grade;
   const wAttend = api.parameter(data.standing.attendanceWeightParameter);
   const wTrait = api.parameter(data.standing.traitWeightParameter);
@@ -231,7 +224,7 @@ export function studentsByPlace(
   }[] = [];
   for (const person of core.people.values()) {
     if (!person.alive || inactive.has(person.tier)) continue;
-    if (ageOn(person.birthDate, sept) !== age) continue;
+    if (classAgeOn(person.birthDate, startYear) !== age) continue;
     const attended = attendance(person.id);
     if (attended !== undefined)
       fullShares.set(person.placeId, [
@@ -272,7 +265,7 @@ export function studentsByPlace(
     for (const [placeId, records] of countedHouseholdsByPlace(core)) {
       for (const record of records) {
         const kids = record.people.filter(
-          (person) => ageOn(person.birthDate, sept) === age,
+          (person) => classAgeOn(person.birthDate, startYear) === age,
         );
         if (!kids.length) continue;
         const at = rt.store.householdOf.get(record.household.id);
@@ -832,11 +825,10 @@ function populationByPlace(
   startYear: number,
 ): Map<string, { students: number; residents: number }> {
   const core = api.state as CoreState;
-  const sept = `${startYear}-09-01`;
   const first = api.parameter("openingSchoolAgeFirst");
-  const last = api.parameter("openingSchoolAgeLast");
+  const last = lastClassAge();
   const inRange = (birthDate: string) => {
-    const age = ageOn(birthDate, sept);
+    const age = classAgeOn(birthDate, startYear);
     return age >= first && age <= last;
   };
   const count = new Map<string, { students: number; residents: number }>();
@@ -977,11 +969,11 @@ function seniorRow<T>(
   personId: string,
   birthDate: string,
 ): T | undefined {
-  const age = data.gradeAgeFirst + data.tested.graduation;
+  const age = lastClassAge();
   const rows = table(api, tableName);
   const born = Number(birthDate.slice(0, 4));
   for (const startYear of [born + age, born + age + 1]) {
-    if (ageOn(birthDate, `${startYear}-09-01`) !== age) continue;
+    if (classAgeOn(birthDate, startYear) !== age) continue;
     const row = rows.get(`${measure}:${personId}:${startYear}`);
     if (row) return row as unknown as T;
   }
