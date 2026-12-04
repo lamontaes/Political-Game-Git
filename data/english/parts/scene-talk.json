@@ -53827,7 +53827,7 @@
           ],
           "excludesFacts": [
             "due-said",
-            "first-filing",
+            "experience-asked",
             "no-petition"
           ]
         }
@@ -53848,7 +53848,7 @@
       "key": "scene-talk.reply-agree.thanks-i-ll-start-collecting-names-in-place-today",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Thanks. I'll start collecting names in {place} today.",
+      "text": "Thanks. I'll start collecting names for {office} today.",
       "uses": [
         {
           "subject": "scene",
@@ -53858,10 +53858,10 @@
           "move": "agree",
           "role": "asked",
           "requiresFacts": [
-            "place"
+            "office"
           ],
           "excludesFacts": [
-            "first-filing",
+            "experience-asked",
             "no-petition"
           ]
         }
@@ -53895,8 +53895,7 @@
             "due"
           ],
           "excludesFacts": [
-            "due-said",
-            "first-filing",
+            "experience-asked",
             "no-petition",
             "one-signature"
           ]
@@ -53933,8 +53932,7 @@
             "due"
           ],
           "excludesFacts": [
-            "due-said",
-            "first-filing",
+            "experience-asked",
             "no-petition",
             "one-signature"
           ]
@@ -53956,7 +53954,7 @@
       "key": "scene-talk.follow-answer.short-on-the-last-day-means-the-petition-doesn-t-count-i-can-t-bend-that-for-anyone-in-p",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Short on the last day means the petition doesn't count. I can't bend that for anyone in {place}.",
+      "text": "Short on the last day means the petition doesn't count. I can't bend that for anyone filing for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -53966,7 +53964,7 @@
           "move": "answer",
           "role": "asker",
           "requiresFacts": [
-            "place"
+            "office"
           ],
           "after": "scene-talk.reply-ask.what-happens-if-i-m-a-few-names-short-on-due"
         }
@@ -53988,7 +53986,7 @@
       "key": "scene-talk.follow-answer.yes-you-can-bring-sheets-in-as-you-go-it-saves-a-rush-on-the-last-day-in-place",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Yes, you can bring sheets in as you go. It saves a rush on the last day in {place}.",
+      "text": "Yes, you can bring sheets in as you go. It saves a rush on {due}.",
       "uses": [
         {
           "subject": "scene",
@@ -53998,7 +53996,7 @@
           "move": "answer",
           "role": "asker",
           "requiresFacts": [
-            "place"
+            "due"
           ],
           "after": "scene-talk.reply-ask.can-the-sheets-be-turned-in-early-a-few-at-a-time-before-due"
         }
@@ -119228,38 +119226,6 @@
       ]
     },
     {
-      "key": "scene-talk.state-greet-counter.i-m-name-anything-that-goes-on-the-ballot-in-place-gets-filed-with-the-where-wha",
-      "move": "state-greet-counter",
-      "kind": "spoken",
-      "text": "I'm {name}. Anything that goes on the ballot in {place} gets filed with the {where}. What can I start you on?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "greet-counter",
-          "role": "asker",
-          "purpose": "filing-clerk",
-          "key": "routine",
-          "requiresFacts": [
-            "place",
-            "where",
-            "name"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": {
-        "move": "greet-counter",
-        "key": "routine"
-      },
-      "bearing": "calm",
-      "elements": [
-        "filing-at-the-clerks-counter"
-      ]
-    },
-    {
       "key": "scene-talk.state-greet-counter.name-if-you-re-here-to-put-your-name-on-the-ballot-in-place-you-file-with-the-wh",
       "move": "state-greet-counter",
       "kind": "spoken",
@@ -119351,38 +119317,6 @@
         "key": "routine"
       },
       "bearing": "firm",
-      "elements": [
-        "filing-at-the-clerks-counter"
-      ]
-    },
-    {
-      "key": "scene-talk.state-greet-counter.name-here-i-have-the-forms-for-place-and-they-go-in-with-the-where-tell-me-the-o",
-      "move": "state-greet-counter",
-      "kind": "spoken",
-      "text": "{name} here. I have the forms for {place}, and they go in with the {where}. Tell me the office and we'll go through what it takes.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "greet-counter",
-          "role": "asker",
-          "purpose": "filing-clerk",
-          "key": "routine",
-          "requiresFacts": [
-            "place",
-            "where",
-            "name"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": {
-        "move": "greet-counter",
-        "key": "routine"
-      },
-      "bearing": "plain",
       "elements": [
         "filing-at-the-clerks-counter"
       ]
@@ -120324,36 +120258,6 @@
       ]
     },
     {
-      "key": "scene-talk.state-pick-office.what-does-it-take-to-file-for-office",
-      "move": "state-pick-office",
-      "kind": "spoken",
-      "text": "What does it take to file for {office}?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "pick-office",
-          "role": "asked",
-          "purpose": "filing-clerk",
-          "key": "routine",
-          "requiresFacts": [
-            "office"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": {
-        "move": "pick-office",
-        "key": "routine"
-      },
-      "bearing": "curious",
-      "elements": [
-        "filing-at-the-clerks-counter"
-      ]
-    },
-    {
       "key": "scene-talk.narrate-narrate.begins-you-walk-into-counter-name-looks-up-from-the-desk",
       "move": "narrate-narrate",
       "kind": "written",
@@ -121001,38 +120905,6 @@
         "key": "routine"
       },
       "bearing": "calm",
-      "elements": [
-        "filing-at-the-clerks-counter"
-      ]
-    },
-    {
-      "key": "scene-talk.state-tell-race.so-far-it-s-filed-so-far-starting-with-opponent-who-filed-when",
-      "move": "state-tell-race",
-      "kind": "spoken",
-      "text": "So far it's {filed-so-far}, starting with {opponent}, who filed {when}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "tell-race",
-          "role": "asker",
-          "purpose": "filing-clerk",
-          "key": "routine",
-          "requiresFacts": [
-            "filed-so-far",
-            "opponent",
-            "when"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": {
-        "move": "tell-race",
-        "key": "routine"
-      },
-      "bearing": "steady",
       "elements": [
         "filing-at-the-clerks-counter"
       ]
@@ -123709,36 +123581,6 @@
       ]
     },
     {
-      "key": "scene-talk.reply-confront.do-you-think-i-can-win-seat",
-      "move": "reply-confront",
-      "kind": "spoken",
-      "text": "Do you think I can win {seat}?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "confront",
-          "role": "asked",
-          "purpose": "filing-clerk",
-          "key": "routine",
-          "requiresFacts": [
-            "seat"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": {
-        "move": "confront",
-        "key": "routine"
-      },
-      "bearing": "nervous",
-      "elements": [
-        "filing-at-the-clerks-counter"
-      ]
-    },
-    {
       "key": "scene-talk.follow-answer.that-s-for-you-to-say-it-s-term-years-and-people-who-file-for-it-have-a-reason-t",
       "move": "follow-answer",
       "kind": "spoken",
@@ -123827,68 +123669,6 @@
         "key": "routine"
       },
       "bearing": "plain",
-      "elements": [
-        "filing-at-the-clerks-counter"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-answer.it-s-not-mine-to-call-and-i-d-be-guessing-i-can-tell-you-the-papers-for-seat-are",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "It's not mine to call, and I'd be guessing. I can tell you the papers for {seat} are the same ones everybody files, so it starts level.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "filing-clerk",
-          "key": "routine",
-          "after": "scene-talk.reply-confront.do-you-think-i-can-win-seat",
-          "requiresFacts": [
-            "seat"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": {
-        "move": "answer",
-        "key": "routine"
-      },
-      "bearing": "calm",
-      "elements": [
-        "filing-at-the-clerks-counter"
-      ]
-    },
-    {
-      "key": "scene-talk.follow-answer.i-ve-seen-people-file-for-seat-on-a-hunch-and-others-who-spent-a-year-deciding-w",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "I've seen people file for {seat} on a hunch and others who spent a year deciding. What happens after, I can't say.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "filing-clerk",
-          "key": "routine",
-          "after": "scene-talk.reply-confront.do-you-think-i-can-win-seat",
-          "requiresFacts": [
-            "seat"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": {
-        "move": "answer",
-        "key": "routine"
-      },
-      "bearing": "warm",
       "elements": [
         "filing-at-the-clerks-counter"
       ]
@@ -124146,42 +123926,6 @@
       ]
     },
     {
-      "key": "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due-is-t",
-      "move": "state-tell",
-      "kind": "spoken",
-      "text": "You're on file for {office}. Next is the petition: {signatures} signatures by {due}. Is this your first campaign, or have you run a campaign before?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "tell",
-          "role": "asker",
-          "purpose": "filing-petition",
-          "key": "filed",
-          "setsFacts": [
-            "due-said"
-          ],
-          "requiresFacts": [
-            "office",
-            "signatures",
-            "due",
-            "first-filing"
-          ]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story Filing (the filing counter)",
-      "date": "2026-12-01",
-      "tag": {
-        "move": "tell",
-        "key": "filed"
-      },
-      "bearing": "warm",
-      "elements": [
-        "filing-at-the-clerks-counter"
-      ]
-    },
-    {
       "key": "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
       "move": "state-tell",
       "kind": "spoken",
@@ -124195,7 +123939,8 @@
           "purpose": "filing-petition",
           "key": "filed",
           "setsFacts": [
-            "due-said"
+            "due-said",
+            "experience-asked"
           ],
           "requiresFacts": [
             "office",
@@ -124235,6 +123980,9 @@
             "no-petition",
             "vote-day",
             "first-filing"
+          ],
+          "setsFacts": [
+            "experience-asked"
           ]
         }
       ],
@@ -124254,7 +124002,7 @@
       "key": "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "You're on file for {office}, and there's no petition to carry. The next date is {vote-day}. Have you done this before?",
+      "text": "You're on file for {office}, and there's no petition to carry. The next vote is {vote-day}. Have you done this before?",
       "uses": [
         {
           "subject": "scene",
@@ -124268,6 +124016,9 @@
             "no-petition",
             "vote-day",
             "first-filing"
+          ],
+          "setsFacts": [
+            "experience-asked"
           ]
         }
       ],
@@ -124297,7 +124048,8 @@
           "purpose": "filing-petition",
           "key": "filed",
           "setsFacts": [
-            "due-said"
+            "due-said",
+            "experience-asked"
           ],
           "requiresFacts": [
             "office",
@@ -124333,7 +124085,8 @@
           "purpose": "filing-petition",
           "key": "filed",
           "setsFacts": [
-            "due-said"
+            "due-said",
+            "experience-asked"
           ],
           "requiresFacts": [
             "office",
@@ -124462,7 +124215,7 @@
       "key": "scene-talk.state-tell.you-re-on-file-for-office-there-s-no-petition-to-carry-so-the-next-date-that-cou",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "You're on file for {office}. There's no petition to carry, so the next date that counts is {vote-day}.",
+      "text": "You're on file for {office}. There's no petition to carry, so the next vote is {vote-day}.",
       "uses": [
         {
           "subject": "scene",
@@ -124528,7 +124281,7 @@
       "key": "scene-talk.reply-agree.yes-i-ve-run-before-and-i-know-what-a-race-in-place-takes",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Yes. I've run before, and I know what a race in {place} takes.",
+      "text": "Yes. I've run before, and I know what a race for {office} takes.",
       "uses": [
         {
           "subject": "scene",
@@ -124537,18 +124290,12 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "after": [
-            "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due-is-t",
-            "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
-            "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
-            "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
-            "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
-            "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done"
-          ],
           "requiresFacts": [
             "first-filing",
-            "office",
-            "place"
+            "office"
+          ],
+          "onlyWhen": [
+            "experience-asked"
           ]
         }
       ],
@@ -124568,7 +124315,7 @@
       "key": "scene-talk.reply-agree.i-have-so-i-ll-skip-the-lesson-a-race-in-place-is-one-i-understand",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "I have, so I'll skip the lesson. A race in {place} is one I understand.",
+      "text": "I have, so I'll skip the lesson. I know what a race for {office} takes.",
       "uses": [
         {
           "subject": "scene",
@@ -124577,18 +124324,12 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "after": [
-            "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due-is-t",
-            "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
-            "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
-            "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
-            "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
-            "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done"
-          ],
           "requiresFacts": [
             "first-filing",
-            "office",
-            "place"
+            "office"
+          ],
+          "onlyWhen": [
+            "experience-asked"
           ]
         }
       ],
@@ -124608,7 +124349,7 @@
       "key": "scene-talk.reply-agree.yes-i-have-i-know-what-a-run-in-place-asks-of-a-person",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Yes, I have. I know what a run in {place} asks of a person.",
+      "text": "Yes, I have. I know what a run for {office} asks of a person.",
       "uses": [
         {
           "subject": "scene",
@@ -124617,18 +124358,12 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "after": [
-            "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due-is-t",
-            "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
-            "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
-            "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
-            "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
-            "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done"
-          ],
           "requiresFacts": [
             "first-filing",
-            "office",
-            "place"
+            "office"
+          ],
+          "onlyWhen": [
+            "experience-asked"
           ]
         }
       ],
@@ -124648,7 +124383,7 @@
       "key": "scene-talk.reply-ask.no-i-haven-t-run-a-campaign-before-can-you-walk-me-through-what-a-race-in-place",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "No, I haven't run a campaign before. Can you walk me through what a race in {place} takes?",
+      "text": "No, I haven't run a campaign before. Can you walk me through what a race for {office} takes?",
       "uses": [
         {
           "subject": "scene",
@@ -124657,18 +124392,12 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "after": [
-            "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due-is-t",
-            "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
-            "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
-            "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
-            "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
-            "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done"
-          ],
           "requiresFacts": [
             "first-filing",
-            "office",
-            "place"
+            "office"
+          ],
+          "onlyWhen": [
+            "experience-asked"
           ]
         }
       ],
@@ -124688,7 +124417,7 @@
       "key": "scene-talk.reply-ask.no-this-is-my-first-campaign-in-place-where-do-i-even-start",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "No. This is my first campaign in {place}. Where do I even start?",
+      "text": "No. This is my first campaign, and it's for {office}. Where do I even start?",
       "uses": [
         {
           "subject": "scene",
@@ -124697,18 +124426,12 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "after": [
-            "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due-is-t",
-            "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
-            "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
-            "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
-            "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
-            "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done"
-          ],
           "requiresFacts": [
             "first-filing",
-            "office",
-            "place"
+            "office"
+          ],
+          "onlyWhen": [
+            "experience-asked"
           ]
         }
       ],
@@ -124728,7 +124451,7 @@
       "key": "scene-talk.reply-ask.not-really-i-ve-never-run-for-anything-in-place-what-should-i-know",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Not really. I've never run for anything in {place}. What should I know?",
+      "text": "Not really. I've never run for anything. What should I know about {office}?",
       "uses": [
         {
           "subject": "scene",
@@ -124737,18 +124460,12 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "after": [
-            "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due-is-t",
-            "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
-            "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
-            "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
-            "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
-            "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done"
-          ],
           "requiresFacts": [
             "first-filing",
-            "office",
-            "place"
+            "office"
+          ],
+          "onlyWhen": [
+            "experience-asked"
           ]
         }
       ],
@@ -124768,7 +124485,7 @@
       "key": "scene-talk.reply-ask.no-and-i-d-rather-hear-it-from-you-now-than-find-it-out-the-hard-way-in-place",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "No, and I'd rather hear it from you now than find it out the hard way in {place}.",
+      "text": "No, and I'd rather hear it from you now than find it out the hard way in the race for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -124777,18 +124494,12 @@
           "role": "asked",
           "purpose": "filing-petition",
           "key": "filed",
-          "after": [
-            "scene-talk.state-tell.you-re-on-file-for-office-next-is-the-petition-signatures-signatures-by-due-is-t",
-            "scene-talk.state-tell.a-petition-for-office-takes-signatures-voters-names-and-i-need-them-by-due-do-yo",
-            "scene-talk.state-tell.filing-for-office-is-done-and-no-signatures-are-asked-here-what-s-left-is-the-ca",
-            "scene-talk.state-tell.you-re-on-file-for-office-and-there-s-no-petition-to-carry-the-next-date-is-vote",
-            "scene-talk.state-tell.your-papers-for-office-are-in-order-the-petition-needs-just-one-name-and-it-s-du",
-            "scene-talk.state-tell.you-re-on-file-for-office-the-petition-is-one-signature-in-by-due-have-you-done"
-          ],
           "requiresFacts": [
             "first-filing",
-            "office",
-            "place"
+            "office"
+          ],
+          "onlyWhen": [
+            "experience-asked"
           ]
         }
       ],
@@ -124808,7 +124519,7 @@
       "key": "scene-talk.follow-answer.most-of-it-is-doors-and-money-doors-because-every-name-on-your-petition-is-a-nei",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Most of it is doors and money. Doors, because every name on your petition is a neighbor who opened one. Money, because the {outlet} sells ad time and signs and gas cost something too. And the {outlet} sends a reporter to the race, so know why you're in it.",
+      "text": "Most of it is door knocking and money. Door knocking, because every name on your petition is a neighbor who opened a door. Money, because ads in the {outlet}, signs and gas all cost something. And the paper sends a reporter to the race, so know why you're in it.",
       "uses": [
         {
           "subject": "scene",
@@ -124844,7 +124555,7 @@
       "key": "scene-talk.follow-answer.two-things-carry-a-campaign-doors-and-money-you-knock-until-people-know-your-nam",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Two things carry a campaign: doors and money. You knock until people know your name, and you pay for what you can't knock on, like ad time in the {outlet}. The {outlet} will also cover the race, and what they print is what most voters see.",
+      "text": "Two things carry a campaign: door knocking and money. You knock until people know your name, and you pay for what you can't knock on, like ads in the {outlet}. The paper will also cover the race, and what they print is what most voters see.",
       "uses": [
         {
           "subject": "scene",
@@ -124877,7 +124588,7 @@
       "key": "scene-talk.follow-answer.mostly-it-s-doors-and-money-doors-because-every-name-on-your-petition-is-a-neigh",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Mostly it's doors and money. Doors, because every name on your petition is a neighbor who opened one. Money, because ads, signs and gas cost something, and nobody hands it over. Start by knocking on doors in {place}.",
+      "text": "Mostly it's door knocking and money. Door knocking, because every name on your petition is a neighbor who opened a door. Money, because ads, signs and gas cost something, and nobody hands it over. Start by knocking on doors in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -124914,7 +124625,7 @@
       "key": "scene-talk.follow-answer.doors-and-money-doors-are-where-your-signatures-come-from-and-money-is-what-pays",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Doors and money. Doors are where your signatures come from, and money is what pays for the rest of the run. Start with the neighbors in {place}.",
+      "text": "Door knocking and money. Door knocking is where your signatures come from, and money is what pays for the rest of the run. Start with the neighbors in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -124951,7 +124662,7 @@
       "key": "scene-talk.follow-thank.then-you-know-more-than-most-who-stand-at-this-counter-i-ll-keep-to-the-papers-f",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Then you know more than most who stand at this counter. I'll keep to the papers, and the rest is yours.",
+      "text": "Then you know more than most who stand at this counter. I'll see to the papers for {office}, and the rest is yours.",
       "uses": [
         {
           "subject": "scene",
@@ -124962,7 +124673,8 @@
           "key": "filed",
           "after": "agree",
           "requiresFacts": [
-            "first-filing"
+            "first-filing",
+            "office"
           ]
         }
       ],
@@ -124982,7 +124694,7 @@
       "key": "scene-talk.follow-thank.good-then-i-ll-leave-the-campaign-to-you-and-keep-to-the-papers-for-office",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Good. Then I'll leave the campaign to you and keep to the papers.",
+      "text": "Good. Then I'll leave the campaign to you and see to the papers for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -124993,7 +124705,8 @@
           "key": "filed",
           "after": "agree",
           "requiresFacts": [
-            "first-filing"
+            "first-filing",
+            "office"
           ]
         }
       ],
