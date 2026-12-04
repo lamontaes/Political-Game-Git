@@ -169,6 +169,8 @@ export interface RoadRecord {
   /** What the filing office's talk offered and said, when the player went to it. */
   counter?: Json;
   night?: Json;
+  /** The petition as the road last read it while it went out for names: signed, needed, due and the day. */
+  petition?: Json;
   /** Nights of returns for the player's race before its own (a primary). */
   nights?: Json[];
 }
@@ -711,6 +713,13 @@ export async function playLife(
         const filingId =
           canvassUntil && date() < canvassUntil ? await myFiling() : undefined;
         const petition = filingId ? await petitionOf(filingId) : null;
+        if (petition)
+          out.petition = {
+            signed: petition.signed,
+            needed: petition.needed,
+            due: petition.due,
+            on: date(),
+          };
         const canvassing =
           !!filingId &&
           !!petition &&
