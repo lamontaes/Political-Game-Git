@@ -27,6 +27,36 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 - When Story returns, it reads these PRs before touching the same files.
 - **Story A and Story B** (owner, Dec. 3, about 7:50 p.m.: two Sonnet sessions on Ultra) take Story's most urgent items in their own sections below. Story's sections mark those `moved to Story A` or `moved to Story B`.
 
+## Overnight, Dec. 4: the CTO and the Neon sessions are off until morning
+
+The owner, Dec. 4, about 1 a.m. ET, to the deputy:
+
+- "Alright, I'm going to bed, and the CTO is going to be gone overnight, so for any CTO rulings, just leave them. Do the simplest. There might be a protocol already for this, but for everything I say, just check it and see if there's already something. But just do the simplest possible bridge and leave it for the CTO in the morning. If it needs to go to me, leave it for the CTO. I just want you to keep everything moving. Just keep everybody building, everybody working. ... But no CTO overnight, and the 2 neon sessions, those are going to be gone overnight as well. I'll start those in the morning."
+- "before you put a decision to overnight or anytime a decision needs to be made, etc., be sure the first thing you do is check the repo, see if or Google Drive, see if I've made any prior rulings. I likely have. If I haven't, that's when it goes to the CTO."
+- "you keep a record of all your rulings that you made using that stuff, etc. So the CTO can go over everything. And be sure you use the advisor button a ton. ... That goes for every session. Use the advisor button. It costs me no usage, and use it a lot."
+
+**What that means for every session tonight:**
+
+- Keep building your section. Nothing waits on the CTO. A question that needs the CTO goes to the deputy on #10703 as "<session>: for the CTO"; the deputy looks for a prior ruling first and answers with it, or with the simplest bridge, logged below.
+- Use the advisor a lot: before every change, every choice, every post and before you say an item is up. It costs the owner no usage (owner, Nov. 26, in `AGENTS.md`, and Dec. 4).
+- At each wake, confirm with CronList that your wake is set, and set it again if it's gone.
+- The Neon sessions (Offices and World) are off until morning. Work that waits on theirs waits; take your next item.
+- A test change (a skip, a pin, a wider limit, or a fix to what a check asks) is never bridged. Put the PR up; it merges after the CTO's line on #10377 in the morning.
+
+### Deputy's overnight bridges (Dec. 4), for the CTO's review
+
+Each row says whether a ruling on record decided it or it is a bridge. Read for every row: `OWNER-DECISIONS.md` (through Dec. 3), `DECISION-REGISTER.md`, `prior-rulings/words.md`, `docs/play-first/LAW.md`, `AGENTS.md`; searched docs/ and this queue for "less than 4", "stances", "unplayable", "dead line", "overnight" and "test change"; Drive: searched "overnight orders", "less than 4 options", "dead line" and "test change approved", and found nothing on point beyond the repo's lines.
+
+1. **Story B's oath set in SB1 offers two stances** (Story B, 05:28 UTC). **Decided on record, not a bridge:** `OWNER-DECISIONS.md:327` (owner, Nov. 10): "it's also allowed to have less than 4 options sometimes ... Or you may only have 2 options in the scene because you have to make a choice ... So just up to 4." Also `docs/play-first/LAW.md:59`. SB1 keeps the arc's two stances; each must still be a different answer. Withdrawn from the CTO's list.
+2. **C11's two kept school lines in #11380** ("Honestly? Scared." and "I read all of them. Some people at {school}..."). **Bridge.** The CTO's 10:20 p.m. line had 13 lines deleted because C11 left them unplayable; Congress found these two still play. Rules read: `AGENTS.md` ("Every bank piece plays unless the owner's grades reject it") and `OWNER-DECISIONS.md:49` (a failed line is changed or deleted, never kept and filtered). Both stay until Speed's SP12 read in place, and by this file's top rule a line one reader of three fails is changed or deleted. For the CTO: confirm they stay.
+3. **SA2's lead-votes subtree** (Story A, 04:59 UTC). **Bridge, by the CTO's 11:03 p.m. line** on the no-place chain (a line that can't play is deleted) and `OWNER-DECISIONS.md:49`. Story A plays a won race at three drawn places with `place` set. If neither line prints, SA2 deletes the subtree; if either prints, Congress grades it as played. For the CTO: confirm.
+4. **Closing the rest of the triage table at once** (the deputy's 12:52 a.m. ask). **Bridge:** no ruling found on closing old PRs in bulk. The deputy keeps to 20 per check-in, each head checked against its queue line, as the deputy's standing goal says. The all-at-once ask stays for the CTO.
+5. **Test changes waiting on the CTO's line on #10377: not bridged.** Rule: `AGENTS.md`, "How done is proven": "No session edits the checks that judge it ... unless a CTO line on the crew's thread approves that exact pull request."
+   - **#10370:** red on main at its seed (`dee3bdfc`, 05:55 UTC): "Bridger, South Dakota ... counted groups stand for 24 of 12 counted people". Your 04:04 line approves it if red. It edits the old path `src/core2/purchase-tax-counted-reach.test.ts`, so Speed re-cuts it as SP13 below. Your line names the new PR, and #10370 closes as superseded by it.
+   - **#11393** (E4's fixture), **SA3's `line-inserts` change** (#11389, against your Dec. 2 approval at `8f5caacd`) and **R13's check fix:** your 11:48 p.m. queue line orders R13's fix, but no line on #10377 names its PR yet. R13 goes up tonight and merges after your line. #11380, #11389 and #11393 wait on it.
+6. **SA3's other red, `most-specific-line-wins`:** no ruling needed for a read. Reader reads whether it is R13's beat fault and posts it. Any change to that test joins row 5.
+7. **Restart lines** are replaced tonight by the deputy's direct messages to quiet sessions (owner, Dec. 4: "if you can send them messages, if you need to interrupt them, etc., go ahead"). There are none for the Neon sessions.
+
 ## Elections
 
 - `up #11377 (second read: 12 pass, 8 fail, Speed, 02:24 UTC)` **E8, first: the clerk's counter, so a player can file** (moved from Congress's C8 at 6:18 p.m. ET; his Dec. 1 stop S42, `docs/coordination/wave-dec1/notes/sitting-2.md`, line 89; Congress's C5 find at 21:46 UTC). Push what you have on E6 and switch now. Main has no `filing-clerk` lines, so the counter offers no choice. Since about Nov. 17, no player has been able to get on the ballot: the counter is the only route a player has (the road's harness files without it). Story Filing's lines are in draft #11173 (`story-filing/clerk-lines`, head `b7aabef6`, 115 commits behind main). Story Home graded 10 of its pieces as played on Dec. 2, but none of the 202 counter pieces was ever seen played, so none has passed. Cut `elections/e8` from that head and merge main in. Your PR supersedes #11173; never push to Story's branch.
@@ -238,6 +268,8 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 - `done (posted 04:26 UTC: one exact cut, about 0.3 s, under the 0.4 s bar; no PR, the branch stays)` **SP8. Rows 5 to 10 of your SP5 table, read for repeats:** `performPlanned` (`src/core2/life.ts:465`, 6.8 s), the press calendar (`press.ts:481`, 3.65 s), world legislating (`world-legislating.ts:1146`, 3.5 s), meetings (`meetings.ts:160`, 2.95 s), jobs (`jobs.ts:5773`, 2.3 s) and the office day (`office-day.ts:686`, 2.0 s). Use SP5's method: count the repeats, then cut only what's exact.
   - **Done when:** each row is posted with its repeat count, and each cut is up with a byte-identical records proof at three drawn seeds and its profiled seconds before and after.
 
+- **SP13, after SP11's C7 read: re-cut #10370 from main** (deputy CTO, Dec. 4, 1:15 a.m. ET; #10370 is red on main at `PURCHASE_REACH_SEED=32b1d041bff89718`, 05:55 UTC). Its test moved to `tests/src/core2/purchase-tax-counted-reach.test.ts`. On `speed/sp13` from main, carry #10370's change (hold the sales-tax reach to the most counted people the town had on any day of the window, as its body traces: staff hires turn counted households into full people) into that file, with its release note. Open it as a draft whose body names #10370 as superseded, the red seed, and a second drawn seed it passes at. It merges after the CTO's line on #10377 (overnight row 5).
+  - **Done when:** "Speed: SP13 up as #N" (draft).
 - **SP12, once Congress quotes them: C11's two kept school lines** (deputy CTO, Dec. 4, 12:45 a.m. ET; Congress, #10703, 04:18 UTC). By SP10's method, read in place the 17 pairs of "Honestly? Scared." and "I read all of them. Some people at {school}..." in the school goodbye, as #11380's body quotes them at three drawn places. Skip it if the Mac rules both lines go.
   - **Done when:** "Speed: SP12 posted", with a verdict per pair.
 
