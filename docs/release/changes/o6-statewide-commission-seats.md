@@ -1,4 +1,5 @@
 ---
+id: o6-statewide-commission-seats
 impact: patch
 section: Fixed
 title: Statewide commissions and boards now have all of their seats and members
