@@ -107936,10 +107936,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.most-of-it-is-evenings-once-the-race-is-real-in-place-count-on-most-of-them",
+      "key": "scene-talk.follow-answer.mostly-evenings-once-the-race-is-real-in-place-count-on-nearly-every-one",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Most of it is evenings. Once the race is real in {place}, count on most of them.",
+      "text": "Mostly evenings. Once the race is real in {place}, count on nearly every one.",
       "uses": [
         {
           "subject": "scene",
@@ -108102,43 +108102,6 @@
       "move": "reply-disagree",
       "kind": "spoken",
       "text": "I'd rather decide this on my own, {name}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "tell",
-          "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "press",
-          "requiresFacts": ["cause-party-asked", "name"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "disagree",
-        "key": "routine"
-      },
-      "bearing": "firm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.reply-disagree.that-isn-t-how-i-see-it-name",
-      "move": "reply-disagree",
-      "kind": "spoken",
-      "text": "That isn't how I see it, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -108445,10 +108408,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-press.i-m-not-asking-you-to-agree-with-me-i-m-asking-you-not-to-decide-about-office-in",
+      "key": "scene-talk.follow-press.i-m-not-asking-you-to-agree-with-me-i-m-asking-you-to-be-sure-the-answer-about-o",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "I'm not asking you to agree with me. I'm asking you not to decide about {office} in a hurry.",
+      "text": "I'm not asking you to agree with me. I'm asking you to be sure the answer about {office} is your own.",
       "uses": [
         {
           "subject": "scene",
@@ -108985,33 +108948,6 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-tell.hearing-that-i-think-i-want-to-run-but-i-m-not-sure-i-can-pay-for-it-name",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "Hearing that, I think I want to run, but I'm not sure I can pay for it, {name}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.follow-answer.they-left-out-the-money-the-party-helps-but-a-seat-in-place-costs-you-your-own-s",
-          "requiresFacts": ["cause-party-asked", "name"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "tell",
-        "key": "routine"
-      },
-      "bearing": "nervous",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
       "key": "scene-talk.reply-tell.that-scares-me-a-little-name-and-i-still-can-t-stop-thinking-about-it",
       "move": "reply-tell",
       "kind": "spoken",
@@ -109064,7 +109000,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.most-of-it-is-evenings-once-the-race-is-real-in-place-count-on-most-of-them",
+          "after": "scene-talk.follow-answer.mostly-evenings-once-the-race-is-real-in-place-count-on-nearly-every-one",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -109138,7 +109074,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.most-of-it-is-evenings-once-the-race-is-real-in-place-count-on-most-of-them",
+          "after": "scene-talk.follow-answer.mostly-evenings-once-the-race-is-real-in-place-count-on-nearly-every-one",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
