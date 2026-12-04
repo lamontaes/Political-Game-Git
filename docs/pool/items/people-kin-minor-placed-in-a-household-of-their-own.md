@@ -5,10 +5,10 @@ area: people
 kind: bug
 priority: 3
 size: S
-status: open
+status: merged
 standard: 2
 claimed-by:
-pr:
+pr: #11382
 after:
 blocked-on:
 root: rc1-world-outside-town
@@ -16,6 +16,7 @@ lead: money
 model: sonnet
 effort: medium
 source: "found by T54 building world-kin-households-open-with-no-cash (#9465), Nov 15"
+merged-at: 2026-12-04T17:48:03.419Z
 ---
 
 **What.** A few of the relatives the opening places around the town are teenagers living alone: a household of one 13 to 17 year old, with no adult, in a county place. Nobody pays their rent or keeps them, and the opening's cash rule gives a household with no adult nothing, so they open with $0 and a living cost. A real 15 year old lives with a parent, a grandparent or another guardian. Seen: in dev mode, the county's counted households list a household whose only member is under 18.
