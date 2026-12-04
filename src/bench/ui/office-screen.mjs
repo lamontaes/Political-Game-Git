@@ -14,6 +14,25 @@ import { select } from "./fields.mjs";
 import { makeButton, buttonRow } from "./button.mjs";
 import { line, labeled } from "./text.mjs";
 
+/**
+ * A department-head meeting's row: the hours the engine kept as a number, said
+ * by count to the nearest half hour, and the head's name from the record
+ * (`withName`, empty when the record holds none).
+ */
+export function meetRowWords(meet, act) {
+  const m = meet ?? {};
+  const hours = Math.round(Number(act.detail) * 2) / 2;
+  const duration =
+    hours === 0.5
+      ? m.half
+      : hours === 1
+        ? m.one
+        : (m.many ?? "").replace("{hours}", String(hours));
+  return (act.withName ? m.withName : m.withoutName)
+    .replace("{duration}", duration)
+    .replace("{name}", act.withName ?? "");
+}
+
 export async function officeParts(ctx) {
   const v = await ctx.api(`/api/office?id=${encodeURIComponent(ctx.me.id)}`);
   if (!v.jobs.length && !v.stops.length)
@@ -205,7 +224,9 @@ export async function officeParts(ctx) {
                   `${dateWords(a.date)} · ${ctx.controls.actions?.[a.kind] ?? ""}`,
                   a.how === "absent"
                     ? (words.absent?.[a.detail] ?? "")
-                    : `${a.kind === "vote" ? (words.votes?.[a.detail] ?? a.detail) : a.detail}${a.how === "own-choice" ? ` · ${words.ownChoice ?? ""}` : a.how === "adjourned" ? ` · ${words.adjourned ?? ""}` : ""}`,
+                    : a.kind === "meet-department-head"
+                      ? meetRowWords(words.meet, a)
+                      : `${a.kind === "vote" ? (words.votes?.[a.detail] ?? a.detail) : a.detail}${a.how === "own-choice" ? ` · ${words.ownChoice ?? ""}` : a.how === "adjourned" ? ` · ${words.adjourned ?? ""}` : ""}`,
                 ),
               ),
               {

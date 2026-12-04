@@ -563,8 +563,19 @@ export function officeView(core: CoreState, personId: string) {
     acts: officeActsOf(api, personId)
       .slice()
       .sort((a, b) => b.date.localeCompare(a.date))
-      .slice(0, 20),
+      .slice(0, 20)
+      .map((act) =>
+        act.kind === "meet-department-head"
+          ? { ...act, withName: headName(core, act.recordId) }
+          : act,
+      ),
   };
+}
+
+/** A department head's name for a meeting row, or "" when the record holds no name for them (the row then says "a department head"). */
+function headName(core: CoreState, personId: string): string {
+  const name = personName(core, personId);
+  return name === personId ? "" : name;
 }
 
 /** The most candidates the office screen lists for the player's staff. Engineering value (a screen's page). */

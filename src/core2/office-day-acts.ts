@@ -1055,7 +1055,9 @@ function meetDepartmentHeadAct(host: OfficeActHost) {
       how: "did",
       recordId: offer.targetId,
       position: null,
-      detail: `${hours} hours`,
+      // The hours as a number: the office screen words them with the plural
+      // by count and names the department head from the record id.
+      detail: String(hours),
     });
   };
 }
