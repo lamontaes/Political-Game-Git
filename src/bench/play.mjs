@@ -367,6 +367,24 @@ function plain(value) {
   });
   return unnamed ? null : named;
 }
+/**
+ * The rows of a section that grows with the world (the people a law reached) stand in a box inside
+ * the page that gives rows back until the sheet fits and ends on a whole row, never a page that
+ * scrolls the sheet (owner, Oct 29: "The main menu shouldn't really be scrolling. It should be
+ * things inside."; `fitPagers` fits it with the sheet's other lists).
+ */
+function boxedList(nodes) {
+  return pager({
+    items: nodes,
+    render: (node) => node,
+    rows: Math.max(200, viewHeight() - 288),
+    columns: 1,
+    rowHeight: 1,
+    gap: 0,
+    growRows: true,
+    className: "law-rows",
+  });
+}
 /** One labeled line; a value that can't be put in a reader's words hides the line. */
 function row(label, value) {
   return factRow(termLabel(label), plain(value));
@@ -5495,7 +5513,7 @@ const sheets = {
             .map((o) => row(o.name, roundedMoney(o.amountMinor))),
         ];
       });
-      return [stripSection(5, w.title, ...nodes)];
+      return [stripSection(5, w.title, boxedList(nodes))];
     };
     // One law's page: what is in force at each level and since when, the statute, the
     // measure that enacted it, what is coming, what changed, what it did and how members voted.
