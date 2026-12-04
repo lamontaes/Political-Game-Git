@@ -107377,35 +107377,6 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-call.with-the-count-in-winners-have-seats-seats-for-office",
-      "move": "narrate-returns-call",
-      "kind": "spoken",
-      "text": "With the count in, {winners} have {seats} seats for {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-call",
-          "role": "narrator",
-          "requiresFacts": ["several", "seats", "winners", "office"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story B (SB7, a race for several seats)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": [
-        "top-finishers-within-a-point",
-        "both-camps-fill-the-same-room-on-election-night"
-      ]
-    },
-    {
       "key": "scene-talk.narrate-returns-call.the-voters-chose-seats-people-for-office-winners",
       "move": "narrate-returns-call",
       "kind": "spoken",
@@ -107468,6 +107439,35 @@
       "move": "narrate-returns-call",
       "kind": "spoken",
       "text": "Every ballot is counted. {seats} people won seats for {office}: {winners}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "seats", "winners", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7, a race for several seats)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "top-finishers-within-a-point",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.the-count-is-in-for-office-winners-won-seats-seats",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "The count is in for {office}. {winners} won {seats} seats.",
       "uses": [
         {
           "subject": "scene",
