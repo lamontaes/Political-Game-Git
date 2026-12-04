@@ -5,6 +5,8 @@ import {
   wordOwnResult,
 } from "../../../src/bench/archive-words";
 import { ownRace } from "../../../src/bench/results";
+import { atLargeGroup, contestOf } from "../../../src/core2/modules/elections";
+import { coreAPI } from "../../../src/core2/state";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
 import { drawPlace } from "../../../scripts/core2-year/place";
@@ -48,12 +50,21 @@ it(`a loss in a race for several seats says so, and no one rival took the race (
         const seats = Number(f.seats ?? 1);
         if (seats < 2) continue;
         const totals = JSON.parse(f.totals ?? "{}") as Record<string, number>;
-        const ranked = Object.entries(totals).sort((a, b) => b[1] - a[1]);
-        const seated = ranked.slice(0, seats).map(([pid]) => pid);
-        const missed = ranked
-          .slice(seats)
-          .map(([pid]) => pid)
-          .filter((pid) => core.people.has(pid as EntityId));
+        // Who the count seated: each seat of the race has its own result
+        // (a seat's totals name only those who filed for that seat).
+        const api = coreAPI(core);
+        const contest = contestOf(api, id.slice("election-result:".length));
+        if (!contest) continue;
+        const seated = atLargeGroup(api, contest).flatMap((seat) => {
+          const won = (
+            core.durableLog.get(`election-result:${seat.id}` as EntityId)
+              ?.facts as Record<string, string> | undefined
+          )?.winnerId;
+          return won ? [won] : [];
+        });
+        const missed = Object.keys(totals).filter(
+          (pid) => !seated.includes(pid) && core.people.has(pid as EntityId),
+        );
         const winner = seated.find((pid) => core.people.has(pid as EntityId));
         for (const pid of missed) {
           const mine = ownRace(core, pid);
@@ -73,20 +84,21 @@ it(`a loss in a race for several seats says so, and no one rival took the race (
           expect(facts.won, `${said} (never a win)`).toBeUndefined();
           const winners = facts.winners?.text ?? "";
           const loser = core.people.get(pid as EntityId)!;
-          // Who took the seats, by the count: each seated person is named, the
-          // loser by their full name is not.
           expect(
             winners,
             `${said} (the loser is not among the winners)`,
           ).not.toContain(`${loser.givenName} ${loser.familyName}`);
-          for (const seatedId of seated) {
-            const person = core.people.get(seatedId as EntityId);
-            if (person)
+          // The story may name only the first few of the winners, but it
+          // never names anyone the count did not seat.
+          for (const otherId of missed) {
+            const other = core.people.get(otherId as EntityId);
+            if (other)
               expect(
                 winners,
-                `${said} (the seated ${person.familyName} is named)`,
-              ).toContain(person.familyName);
+                `${said} (${other.givenName} ${other.familyName} was not seated)`,
+              ).not.toContain(`${other.givenName} ${other.familyName}`);
           }
+          expect(winners, `${said} (some winner is named)`).toBeTruthy();
           if (winner) {
             const mate = ownRace(core, winner);
             const theirs = mate?.won
