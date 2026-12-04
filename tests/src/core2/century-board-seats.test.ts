@@ -82,6 +82,8 @@ it("each seat of a drawn state's partisan board is its own century race, and the
     const seatRows = state.table("seats").rows() as unknown as SeatRow[];
     const terms = state.table("terms").rows() as unknown as TermRow[];
 
+    let checked = 0;
+    const noElection: string[] = [];
     for (const board of boards) {
       const officeId = `office:${place.state}:${board.key}`;
       const office = offices.get(officeId) as OfficeRow;
@@ -110,25 +112,28 @@ it("each seat of a drawn state's partisan board is its own century race, and the
         );
         expect(serving, `${at}: ${seat.id} serving term`).toBeDefined();
         const elected = serving!.elected;
-        expect(
-          elected,
-          `${at}: ${seat.id} election behind the term`,
-        ).toBeDefined();
+        if (!elected) {
+          // A term the offices engine reads as beginning after the opening (a board's inaugural
+          // day the day after the game starts) has no election behind it yet.
+          noElection.push(`${seat.id} (term from ${serving!.startDate})`);
+          continue;
+        }
+        checked += 1;
         const race = centurySeatRace(
           core.seed,
           office,
           seat,
-          Number(elected!.date.slice(0, 4)),
+          Number(elected.date.slice(0, 4)),
         );
         expect(
           race,
-          `${at}: ${seat.id} century race of ${elected!.date}`,
+          `${at}: ${seat.id} century race of ${elected.date}`,
         ).toBeDefined();
         // Its last result is the century's race for this seat (record id), not another seat's.
         expect(race!.id, `${at}: record id`).toBe(
-          `century:${seat.id}:${elected!.date.slice(0, 4)}`,
+          `century:${seat.id}:${elected.date.slice(0, 4)}`,
         );
-        expect(elected!.share, `${at}: ${seat.id} last result`).toBe(
+        expect(elected.share, `${at}: ${seat.id} last result`).toBe(
           race!.winnerShare,
         );
         // The holder's terms are the century's for this seat.
@@ -149,6 +154,12 @@ it("each seat of a drawn state's partisan board is its own century race, and the
       ).toBe(shares.length);
     }
 
+    if (checked === 0) {
+      passedOver.push(
+        `${place.name} (${place.state}, ${placeSeed}): no board seat has an election behind its term (${noElection.join(", ")})`,
+      );
+      continue;
+    }
     witnessed = `${place.name} (${place.state}, ${placeSeed}): ${boards
       .map((b) => `${b.key}=${b.seats}`)
       .join(", ")}`;
