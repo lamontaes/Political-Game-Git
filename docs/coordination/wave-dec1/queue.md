@@ -22,6 +22,7 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 - Each is on its own `<role>/<item>` branch cut from the Story head it names. Never push to a Story branch.
 - Each new PR says in its body which Story PR it supersedes.
 - When Story returns, it reads these PRs before touching the same files.
+- **Story A and Story B** (owner, Dec. 3, about 7:50 p.m.: two Sonnet sessions on Ultra) take Story's most urgent items in their own sections below. Story's sections mark those `moved to Story A` or `moved to Story B`.
 
 ## Elections
 
@@ -52,7 +53,7 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
   - **Done when:** at Bruceton Mills and one more drawn race with two or more seats, a player who wins a seat plays the winner's night, not the loss; a player who loses every seat still plays the loss; a test fails on main; the PR is up.
 - **E7. The road files the way a player does** (your E2 finds; `scripts/words/composed.ts`, Story's tool, while Story is out). The road picks a race its player can't file for (it reads `playerMayFile` when `cannotFile` is set), never gathers signatures, and files through `/api/file` instead of the clerk's counter. So road lives never play the counter or the petition, and those lines never get graded. Skip races with `cannotFile`, gather signatures as a player does, and file at the counter by picking its offered choice.
   - **Done when:** at road-1 and two drawn seeds, the road's life plays the petition and the counter (its counter read is no longer empty once C8 lands), and a life refused by a rule shows the clerk's reason; you post "Elections: E7 up as #N".
-- `can't build until SS8` **E9. Widen `no-announced-reason` to the turn in other words** (your 23:03 UTC list): "and I'll tell you why", "and I'll say why", "here's the reason", "here is my reason". Add the patterns once Story Speeches has changed or deleted the seven lines (SS8), so main stays green.
+- `can't build until SA1` **E9. Widen `no-announced-reason` to the turn in other words** (your 23:03 UTC list): "and I'll tell you why", "and I'll say why", "here's the reason", "here is my reason". Add the patterns once Story A has changed or deleted the seven lines (SA1, was Story Speeches' SS8), so main stays green. In the same PR, widen `address-argues-not-announces` (`data/english/line-rules.json`) from `opening-speech`, `address` and `speech-stages` to the outline banks (was SS5; no outline line on main says "plainly" since #11335).
   - **Done when:** each of the seven, planted back, fails the build, main is green, and the PR is up.
 - `done (posted 22:40 UTC)` **E2. Why road lives miss the ballot.** Story Night's road reads (#10703, 17:50 and 18:56 UTC): 4 of 14 lives were off the ballot by November, and only 7 of 61 lives won. Story Speeches' three roads ended at the filing counter or before election day. For each off-ballot life (ask Story Night and the Story lead for the seeds), post the step that dropped the player: signatures short, a missed deadline, a refused filing, or the road's own choice. Fix it if the engine is wrong, for example a rule a real clerk wouldn't apply.
   - **Done when:** the cause is posted for each life, and any engine fault is up with a test that fails on main.
@@ -90,6 +91,8 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
   - **Done when:** the list is posted ("Reader: R5 posted"), with each stop handed to its owner on #10703.
 - `done #11364` **R6. The President's address reaches the news ten months late** (the Story lead, #10703, 05:19 UTC): in road-1 at Tumalo, OR, the March 4, 2025 address reached the news screen only on Jan. 9, 2026. R2, R3 and R1b are merged now, so first check it on today's main. If it's still late, find why the federal address misses the next issue when the governor's and mayor's no longer do.
   - **Done when:** at road-1 and two drawn lives, the first address to Congress is in the news the day after it's given; a test fails on main if it was still late, or you post that it's fixed on main.
+- **R11. The party calls the player back: land the Story lead's #11356** (SL14: the CTO's two rules on the party's ask, #10703, 12:29 UTC; a draft 35 commits behind main). Its done-when lines are met in a scratch copy (Marpi, Northern Mariana Islands, and Bandana, KY), and its waiting-scene half landed in your #11360. Cut `reader/r11` from its head, merge main in, read its "The order these land in" section, replay Marpi with #11299's lines in a local copy only, and supersede it. Story B's SB2 (the mentor's lines) plays only with it.
+  - **Done when:** the PR is up and green, superseding #11356; in Marpi the party asks the player and the mentor's advice plays the next morning; and `tests/src/core2/unseen-group-ask.test.ts` fails on main.
 
 ## Congress
 
@@ -122,6 +125,8 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
   - **Done when:** the PR is up and green, superseding #10616; a drawn life played through a job start, a layoff and a last day plays no job scene, and the money still moves; a test fails on main.
 - **C10. The first meeting's agenda is empty** (your C5 path). Find whether the body had nothing to take up (the engine) or the screen dropped its items (then hand it to Screens with the save and date). A real town's first meeting is never empty: it has the oath, the minutes, organizing and public comment.
   - **Done when:** the cause is posted, and the fix is up with a test that fails on main, or it's handed to Screens.
+- **C12. Grade Story A's and Story B's batches** (owner, Dec. 3: two Sonnet Story sessions; pre-grade rule 10 needs an Opus session that didn't write the lines). After C9, C11 and C10, grade each batch posted "up for grading as #N" on #10703, oldest first, by `.claude/skills/pre-grade/SKILL.md`: every line the PR adds or changes against main, read as played at three drawn places, his plain-sense test first, then his rulings in OWNER-DECISIONS. A PR that supersedes a Story PR carries that whole batch, so grade all of it.
+  - **Done when:** each batch posted up for grading has your "Congress: graded Story A batch #N" (or Story B), with a verdict per line and an Advisor line.
 
 ## Screens
 
@@ -147,6 +152,8 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 
 ## Speed
 
+- **SP10, before each of your items: the backup grader** (owner, Dec. 3). When a Story A or Story B batch has been "up for grading" on #10703 for two hours with no grade posted, grade it as Congress's C12 says, and post "Speed: graded Story A batch #N" (or Story B).
+  - **Done when:** no Story A or Story B batch has waited more than two hours for a grade.
 - `can't build (18:33 UTC: every cut changed winners)` **SP1. The focus circle in campaign work, reading 1** (CTO, 12:00 p.m. ET). State and federal races the player isn't in run on their calendar and results; the town and county stay at full detail. Measure first in a scratch tree, as you planned: winners, counts and turnout against base, then the year times. Post the measurement and who reads each campaign table before you build.
   - **Done when:** year 4 at seed 79cd2d683232789e is under the bar, and the calibration checks hold (the re-election totals and their paired ablation, from the governing-measurement skill).
 - `done #11309` **SP2. #11309** conflicts with main after #11308.
@@ -169,6 +176,43 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
   - **Done when:** the table is posted ("Speed: SP9 posted"). The CTO starts the packaged app at 128 on the owner's Mac and rules on #11361.
 - **SP8. Rows 5 to 10 of your SP5 table, read for repeats:** `performPlanned` (`src/core2/life.ts:465`, 6.8 s), the press calendar (`press.ts:481`, 3.65 s), world legislating (`world-legislating.ts:1146`, 3.5 s), meetings (`meetings.ts:160`, 2.95 s), jobs (`jobs.ts:5773`, 2.3 s) and the office day (`office-day.ts:686`, 2.0 s). Use SP5's method: count the repeats, then cut only what's exact.
   - **Done when:** each row is posted with its repeat count, and each cut is up with a byte-identical records proof at three drawn seeds and its profiled seconds before and after.
+
+## Story A (Ultra, Sonnet)
+
+The owner, Dec. 3, about 7:50 p.m. ET: "I'm willing to open 2 Sonnet sessions to do story stuff." Story is out of usage, so Story A changes or deletes the failed lines that keep Story's work from landing, and Story B (the next section) brings lines to scenes that play with none.
+
+**How Story A and Story B work** (on top of the rules at the top of this file):
+
+- **Read first:** `.claude/skills/story-writer/SKILL.md` (its rules and gotchas), `.claude/skills/story-writer/references/his-words.md` and `.claude/skills/pre-grade/SKILL.md`. His newest rulings are at the top of `docs/coordination/OWNER-DECISIONS.md`.
+- **A failed line is changed in place or deleted** (owner, Dec. 2: "No, don't block. Remove. Change. This is how we get bloat."). Never a pull rule, a skip or a verdict that keeps it.
+- **The gates, in order** (story-writer rule 10): `npm run words:rules`, the tests, the sameness gate, the draw count, then every line you add or change read as played at three places.
+- **A scene kind that gains lines** comes off `tests/guards/english/scene-kinds-without-lines-baseline.json` in the same PR, or `scene-kinds-have-lines` goes red.
+- **Never push to a Story branch.** For lines in an open Story PR, cut `story-a/<item>` (or `story-b/<item>`) from that PR's head, merge main in, make your change and open your own draft PR. Its body names the Story PR it supersedes and lists every piece key you changed or deleted against that PR.
+- **Your grader** is Congress (C12, after its C9 to C11), with Speed as the backup (SP10): an Opus session that didn't write the lines (pre-grade rule 10). You never grade your own lines.
+- **An item is finished** when you post "Story A: <item> up for grading as #N" (or "Story B: ...") on #10703. When its grade comes back, change or delete every failed line on the same branch and post again. Mark the PR ready once its grade passes.
+- **The advisor, a ton** (owner, Dec. 2: "very important for the story sessions to use the advisor button a ton, especially for skills and interpretations of my grades"): on every reading of his grades, every line you change and before every "up". Each PR body carries "Advisor: <what it changed or confirmed>".
+
+- **SA1. Seven lines that announce a reason in other words** (moved from Story Speeches' SS8; Elections, 23:03 UTC; his rule `no-announced-reason`, on main from #11363: a speaker gives the view and the reason without announcing them). All seven are on main. On `story-a/sa1` from main, change or delete each in place: `outline-call.bridge.what-worries-me-most-is-themeshort-and-ill-tell-you`, `outline-theme.stand-reason.inaugural-i-m-against-and-i-ll-tell-you-why`, `outline-theme.stand-reason.inaugural-i-back-and-here-s-the-reason`, `scene-talk.reply-disagree.i-see-bill-differently-and-i-ll-tell-you-why`, `outline-local.stand.i-m-against-it-and-i-ll-say-why`, `opening-speech.ask.plain-here-s-the-reason-belief` and `opening-speech.ask.polished-here-is-my-reason-belief`. Elections' E9 widens the rule after this.
+  - **Done when:** none of the seven reads as an announced reason, the gates pass, and you post "Story A: SA1 up for grading as #N".
+- **SA2. "Say it plainly" in #11230** (moved from Story Night's SN4). Of the 61 lines #11230 adds (Story Night's election night chains), three announce plain speech, the turn he failed on Nov. 16 ("I'll tell you plainly... Americans don't talk like that"): `scene-talk.follow-answer.it-s-enough-that-nobody-has-a-reason-to-argue-say-it-plainly-and-let-the-count-f`, `scene-talk.reply-answer.then-i-ll-say-it-plainly-and-i-won-t-say-more-than-the-count-for-office-does` and `scene-talk.reply-tell.then-i-ll-say-it-plainly-the-places-that-backed-me-for-office-came-out-and-the-o`. Supersede #11230 and change or delete each.
+  - **Done when:** no line your PR adds announces plain speech, #11230's other lines are carried unchanged, and you post "Story A: SA2 up for grading as #N".
+- **SA3. "Say it plainly" in #11238** (moved from Story Home's SH3). Of the 145 lines #11238 adds (Story Home's homecoming beats), one announces plain speech: `scene-talk.follow-answer.homecoming-say-i-m-home-and-not-going-anywhere-say-it-plainly-and-let-the-questions-come`. Supersede #11238 and change or delete it.
+  - **Done when:** no line your PR adds announces plain speech, #11238's other lines are carried unchanged, and you post "Story A: SA3 up for grading as #N".
+- **SA4. Keep SL8's deletions, and supersede #11289** (moved from Story Speeches' SS5 and SS7). The Story lead's SL8 (#11335) deleted the lines he failed on Dec. 2 from main, the "plainly" outline lines and the three "here's why" lines among them. Story heads cut before #11335 still hold them, and merging main drops the ones a head left unchanged. #11289 (Story Speeches 12, 67 new lines) changed three of them after they were deleted, `outline-theme.value.inaugural-i-ll-keep-saying-it-plainly-on-even-when-it-costs-me` among them, so that merge asks: keep all three deleted. Where a deletion leaves a slot under its draw count, write new lines that argue without announcing.
+  - **Done when:** no line under `data/english/parts/outline-*.json` on any of your branches says "plainly", the #11289 supersede is up, and you post "Story A: SA4 up for grading as #N".
+
+## Story B (Ultra, Sonnet)
+
+Story A's rules (above) are yours too. Story B brings lines to scenes that play with none (`docs/coordination/wave-dec1/notes/review.md` line 82). Cut each branch `story-b/<item>` from main unless the item says otherwise.
+
+- **SB1. The swearing-in has no lines** (moved from Story Night's SN5; Congress's C5 path, finding D, #10703, 00:09 UTC). The officiant's moves (greet, request, answer, congratulate, offer, thank, accept) have no lines in `scene-talk`; `scene-words` has only the narration leads `lead-swearing-in-other` and `lead-swearing-in-alone`. A player at Bruceton Mills, WV (seed `road-dda7966d2838`) took office with no oath. Write the `swearing-in` lines through the gates, from the oaths real officials take at each level.
+  - **Done when:** the lines are up, read as played on a won seat at Bruceton Mills and two drawn places, and you post "Story B: SB1 up for grading as #N".
+- **SB2. The mentor's 68 lines in #11299** (Story Filing's `mentor-advice`; no grade is posted for them). Supersede #11299 and merge main in. His Q9 note (`notes/sitting-1.md` line 251): "yes, but not always I mean you could also get that information from the clerk". The mentor is one way in, never every life's. The advice plays the morning after the party asks the player to run, which needs the Story lead's #11356 (Reader's R11). Until that is on main, merge #11356 into a local copy only to play it. #11299's one red test (`tests/src/director/political-asks.test.ts`, the advice case) is that staging, not the lines.
+  - **Done when:** the lines are read as played in three lives where the mentor comes (Marpi, Northern Mariana Islands, from #11356's body, and two drawn), every failed line is changed or deleted, and you post "Story B: SB2 up for grading as #N".
+- **SB3. The floor debate has no lines** (`notes/review.md` line 82; `notes/story-accounting.md`: 68 lines from Nov. 18 on `claude/story-lines-bank7-floor` never landed). Write `floor-debate` lines new, through the beats (`scripts/words/scene-beats.ts floor-debate`), from how real members argue a bill on the floor. The Nov. 18 lines are raw material only: they have the one-exchange shape story-accounting found doesn't play.
+  - **Done when:** the lines are up, read as played in a floor debate at three drawn places, and you post "Story B: SB3 up for grading as #N".
+- **SB4. The clerk's reason for one office per ballot** (moved from Story Filing's SF4; Elections' E6, #11371). E6 adds the rule `state-rule-one-office-per-ballot`: the clerk refuses a second filing on one ballot where the state bars it. Its facts are `required` and `actual` (the other race's title). Write the clerk's lines for the refusal. Cut from main if #11371 is on main when you reach this, otherwise from #11371's head. To play it before Elections' E8 lands, merge `elections/e8` into a local copy only, never into your pushed branch.
+  - **Done when:** the lines are up, read as played on a barred filing at Mill Creek, OK (from E6) and two drawn places, and you post "Story B: SB4 up for grading as #N".
 
 ## Story (the Max account)
 
@@ -193,7 +237,7 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 - Story Speeches' (#11314 and the address batches as each is pushed): **Story Night**.
 - Story Home's (#11164 at 5a545c77, #11171 at 17402211, #11238 at 948c5c7c): **Story Speeches**, a full pre-grade after Night's.
 - Story Filing's #11320 (`invite-meeting`) and Story Home's #11321 (the `said` values): **Story Home** grades #11320, and **Story Speeches** grades #11321.
-- **Story Home, now** (CTO, Dec. 3): the Story lead's SL13 letter lines (#11352), the 2 changed `invite-meeting` lines on #11334 (SL16), after the 12 reply pairs on #11334 (the lead's 15:00 UTC post).
+- **Story Home, now** (CTO, Dec. 3): the Story lead's SL13 letter lines (#11352). (#11334's invitation lines landed through E4, #11362.)
 
 ### Story lead
 
@@ -245,14 +289,14 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 
 - `dropped (CTO, Dec. 3, 10:45 a.m.: jobs happen in the background, his Nov. 24 rule; only the party's mentor plays the advice scene)` **SL15. The job mentor's lines** (was SF3; Story Filing has been quiet since 19:21 UTC, Dec. 2). In #11355, write the job mentor's `mentor-advice` lines to the slots in your first SL14 post, beside #11299's party-mentor lines. Use his rules: plain speech, names by tie, no riddle lines. Story Home grades them on played lines.
   - **Done when:** the lines are up for grading on #11355.
-- **SL16. #11334's two failed `invite-meeting` lines** (Story Home's played grade, 03:37 UTC). #11320 merged into your branch on Dec. 2, so change the 2 in place there. Then judge the 12 reply pairs `guards` flags, and fix the reading line in the PR body.
+- `done #11362 (E4 took the padded names out on main)` **SL16. #11334's two failed `invite-meeting` lines** (Story Home's played grade, 03:37 UTC). #11320 merged into your branch on Dec. 2, so change the 2 in place there. Then judge the 12 reply pairs `guards` flags, and fix the reading line in the PR body.
   - **Done when:** both are changed, #11334's checks are green, and Story Home's re-grade is asked for.
 
 ### Story Home
 
 - `up #11238 #11171 #11164` **SH1. The plain-sense reread of your open lines** (your 17:27 UTC plan): openers first. Rewrite the failures as new lines, with their replies tied to them. Post the counts.
 - `done` **SH2. Re-grade Story Filing's batches** (above), with his test first.
-- **SH3. "Say it plainly" in #11238** (CTO, Dec. 3, from the Scene Player's New lines): `scene-talk.follow-answer.homecoming-say-i-m-home-and-not-going-anywhere-say-it-plainly-and-let-the-questions-come` announces plain speech, the turn he failed on Nov. 16. Change or delete it in place.
+- `moved to Story A, SA3 (CTO, Dec. 3, 8:10 p.m. ET: Story is out of usage)` **SH3. "Say it plainly" in #11238** (CTO, Dec. 3, from the Scene Player's New lines): `scene-talk.follow-answer.homecoming-say-i-m-home-and-not-going-anywhere-say-it-plainly-and-let-the-questions-come` announces plain speech, the turn he failed on Nov. 16. Change or delete it in place.
 
 ### Story Filing
 
@@ -260,7 +304,7 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 - `done (printed read)` **SF2. Grade Story Campaign's beats** (above).
 
 - `dropped (see SL15)` **SF3. The mentor's advice, for both mentors** (the Story lead's SL14 posts, #10703 09:07 to 10:04 UTC). Extend #11299's `mentor-advice` lines to the job's mentor as well as the party's, to the slots in the lead's first SL14 post. Use his rules: plain speech, names by tie, no riddle lines. Put it up for grading. Story Home grades it on played lines once SL14 makes the scene play.
-- **SF4. The clerk's reason for one office per ballot** (Elections' E6, #10703, 00:10 UTC). E6 adds the rule `state-rule-one-office-per-ballot`: the clerk refuses a second filing on one ballot where the state bars it. Its facts are `required` and `actual` (the other race's title). Write the clerk's lines for it through the batch gates. Until they exist, the refusal plays with no spoken reason.
+- `moved to Story B, SB4 (CTO, Dec. 3, 8:10 p.m. ET: Story is out of usage)` **SF4. The clerk's reason for one office per ballot** (Elections' E6, #10703, 00:10 UTC). E6 adds the rule `state-rule-one-office-per-ballot`: the clerk refuses a second filing on one ballot where the state bars it. Its facts are `required` and `actual` (the other race's title). Write the clerk's lines for it through the batch gates. Until they exist, the refusal plays with no spoken reason.
   - **Done when:** the lines are up, graded as played on a barred filing (Mill Creek, OK, from E6), and you post "Story Filing: SF4 up as #N".
 
 ### Story Campaign
@@ -281,8 +325,8 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
   - #11230: lines that use `{office}` as if it were a person. Use "the people" or "the room".
   - Six of #11301's 16 concession closes say "you handled {opponent} well". Add closes that say something else.
   - #11291's and #11313's repeats wait on SL7.
-- **SN4. "Say it plainly" in #11230** (CTO, Dec. 3, from the Scene Player's New lines). Three lines in the winner's talk announce plain speech, the turn he failed on Nov. 16 ("I'll tell you plainly... Americans don't talk like that"): `scene-talk.follow-answer.it-s-enough-that-nobody-has-a-reason-to-argue-say-it-plainly-and-let-the-count-f`, `scene-talk.reply-answer.then-i-ll-say-it-plainly-and-i-won-t-say-more-than-the-count-for-office-does` and `scene-talk.reply-tell.then-i-ll-say-it-plainly-the-places-that-backed-me-for-office-came-out-and-the-o`. Change or delete each in place.
-- **SN5. The swearing-in has no lines** (Congress's C5 path, finding D, #10703, 00:09 UTC; `notes/review.md` line 82 orders the silent scenes filing-clerk first, then swearing-in). The officiant's moves (greet, request, answer, congratulate, offer, thank, accept) have no lines in `scene-talk`; `scene-words` has only the narration leads `lead-swearing-in-other` and `lead-swearing-in-alone`. A player at Bruceton Mills, WV (seed `road-dda7966d2838`) took office with no oath. Write them through the batch gates, from real oaths at each level.
+- `moved to Story A, SA2 (CTO, Dec. 3, 8:10 p.m. ET: Story is out of usage)` **SN4. "Say it plainly" in #11230** (CTO, Dec. 3, from the Scene Player's New lines). Three lines in the winner's talk announce plain speech, the turn he failed on Nov. 16 ("I'll tell you plainly... Americans don't talk like that"): `scene-talk.follow-answer.it-s-enough-that-nobody-has-a-reason-to-argue-say-it-plainly-and-let-the-count-f`, `scene-talk.reply-answer.then-i-ll-say-it-plainly-and-i-won-t-say-more-than-the-count-for-office-does` and `scene-talk.reply-tell.then-i-ll-say-it-plainly-the-places-that-backed-me-for-office-came-out-and-the-o`. Change or delete each in place.
+- `moved to Story B, SB1 (CTO, Dec. 3, 8:10 p.m. ET: Story is out of usage)` **SN5. The swearing-in has no lines** (Congress's C5 path, finding D, #10703, 00:09 UTC; `notes/review.md` line 82 orders the silent scenes filing-clerk first, then swearing-in). The officiant's moves (greet, request, answer, congratulate, offer, thank, accept) have no lines in `scene-talk`; `scene-words` has only the narration leads `lead-swearing-in-other` and `lead-swearing-in-alone`. A player at Bruceton Mills, WV (seed `road-dda7966d2838`) took office with no oath. Write them through the batch gates, from real oaths at each level.
   - **Done when:** the lines are up, graded as played on a won seat at two drawn places, and you post "Story Night: SN5 up as #N".
 
 ### Story Speeches
@@ -291,10 +335,10 @@ The owner, Dec 2: "I don't want to keep sending goal after goal after goal." So 
 - `up #11289` **SS2. The inaugural, from his A2v1 notes** (OWNER-DECISIONS, Dec 2, "The President's addresses"): weight and imagery in the point lines, the event named ("which storm"), the speaker's record in their own voice, no riddle lines. The bridges are SL3.
 - `up #11289` **SS3. The mayors' "the town"** left in three address boxes, from your `outlines.json` short forms. Use the place's own word ("here", the town's name, "the county").
 - `can't build until SL3` **SS4. Bridge lines** for the planner's bridge step, once SL3 lands.
-- **SS5. "Plainly" in the outline banks** (Story lead's SL4, 19:18 UTC). Eight outline lines say it, three of them his exact Nov. 16 complaint ("I'll tell you plainly"). The rule `address-argues-not-announces` covers only `opening-speech`, `address` and `speech-stages`. Write new lines that argue without announcing, and ask the lead to widen the rule to the outline banks, so the old ones are changed or deleted.
+- `moved to Story A, SA4 (CTO, Dec. 3, 8:10 p.m. ET: Story is out of usage)` **SS5. "Plainly" in the outline banks** (Story lead's SL4, 19:18 UTC). Eight outline lines say it, three of them his exact Nov. 16 complaint ("I'll tell you plainly"). The rule `address-argues-not-announces` covers only `opening-speech`, `address` and `speech-stages`. Write new lines that argue without announcing, and ask the lead to widen the rule to the outline banks, so the old ones are changed or deleted.
 - `up #11348` **SS6. The four address lines still playing on his page** (head dd3fdc7c, version 12 of his page). Delete or change each one:
   - "I'll tell you plainly." (Cherokee Ridge, first address to Congress, box 8);
   - Tumalo's first address to Congress opening "Fellow citizens. America spent the year answering fires": an inaugural greeting, and "the year" two months in;
   - "This year the worst disaster to hit the country was the fires", in two March 2025 addresses.
-- **SS7. Keep SL8's deletions when you merge main into #11289** (CTO, Dec. 3). The Story lead's SL8 (#11335) deleted eight lines your branch still holds, among them the three "here's why" lines he failed. Seven are unchanged on your branch, so the merge drops them. You changed "I'll keep saying it plainly" (`outline-theme.value.inaugural-i-ll-keep-saying-it-plainly-on-even-when`) after it was deleted, so the merge asks: keep it deleted.
-- **SS8. Seven lines that announce a reason in other words** (Elections, 23:03 UTC; his rule `no-announced-reason`, on main from #11363: a speaker gives the view and the reason without announcing them). Change or delete each in place: `outline-call.bridge.what-worries-me-most-is-themeshort-and-ill-tell-you`, `outline-theme.stand-reason.inaugural-i-m-against-and-i-ll-tell-you-why`, `outline-theme.stand-reason.inaugural-i-back-and-here-s-the-reason`, `scene-talk.reply-disagree.i-see-bill-differently-and-i-ll-tell-you-why`, `outline-local.stand.i-m-against-it-and-i-ll-say-why`, `opening-speech.ask.plain-here-s-the-reason-belief` and `opening-speech.ask.polished-here-is-my-reason-belief`. Then Elections widens the rule (E9).
+- `moved to Story A, SA4 (CTO, Dec. 3, 8:10 p.m. ET: Story is out of usage)` **SS7. Keep SL8's deletions when you merge main into #11289** (CTO, Dec. 3). The Story lead's SL8 (#11335) deleted eight lines your branch still holds, among them the three "here's why" lines he failed. Seven are unchanged on your branch, so the merge drops them. You changed "I'll keep saying it plainly" (`outline-theme.value.inaugural-i-ll-keep-saying-it-plainly-on-even-when`) after it was deleted, so the merge asks: keep it deleted.
+- `moved to Story A, SA1 (CTO, Dec. 3, 8:10 p.m. ET: Story is out of usage)` **SS8. Seven lines that announce a reason in other words** (Elections, 23:03 UTC; his rule `no-announced-reason`, on main from #11363: a speaker gives the view and the reason without announcing them). Change or delete each in place: `outline-call.bridge.what-worries-me-most-is-themeshort-and-ill-tell-you`, `outline-theme.stand-reason.inaugural-i-m-against-and-i-ll-tell-you-why`, `outline-theme.stand-reason.inaugural-i-back-and-here-s-the-reason`, `scene-talk.reply-disagree.i-see-bill-differently-and-i-ll-tell-you-why`, `outline-local.stand.i-m-against-it-and-i-ll-say-why`, `opening-speech.ask.plain-here-s-the-reason-belief` and `opening-speech.ask.polished-here-is-my-reason-belief`. Then Elections widens the rule (E9).
