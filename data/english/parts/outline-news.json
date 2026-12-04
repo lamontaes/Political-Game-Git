@@ -3418,6 +3418,568 @@
       "author": "the news writer",
       "date": "2026-11-24",
       "elements": ["condition-explained-as-a-consequence"]
+    },
+    {
+      "key": "outline-news.next.news-address-sp-changing-the-law-on-about-would-take-both-chambers-of-congress",
+      "move": "next",
+      "kind": "written",
+      "text": "Changing the law on {about} would take both chambers of Congress.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "next",
+          "tie": "record",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "after": ["lede"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "ends-on-the-next-step",
+        "bill-filed-within-days-to-enact-the-address"
+      ]
+    },
+    {
+      "key": "outline-news.next.news-address-sp-any-change-on-about-has-to-clear-both-houses-of-congress-before-it-reaches-the-p",
+      "move": "next",
+      "kind": "written",
+      "text": "Any change on {about} has to clear both houses of Congress before it reaches the president.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "next",
+          "tie": "record",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "after": ["lede"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "ends-on-the-next-step",
+        "bill-filed-within-days-to-enact-the-address"
+      ]
+    },
+    {
+      "key": "outline-news.next.news-address-sp-surname-can-sign-or-veto-a-bill-on-about-but-congress-writes-it-first",
+      "move": "next",
+      "kind": "written",
+      "text": "{surname} can sign or veto a bill on {about}, but Congress writes it first.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "next",
+          "tie": "record",
+          "requiresFacts": ["surname", "about"]
+        }
+      ],
+      "after": ["lede"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "ends-on-the-next-step",
+        "bill-filed-within-days-to-enact-the-address"
+      ]
+    },
+    {
+      "key": "outline-news.next.news-address-sp-what-happens-to-about-now-depends-on-whether-anyone-in-congress-picks-it-up",
+      "move": "next",
+      "kind": "written",
+      "text": "What happens to {about} now depends on whether anyone in Congress picks it up.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "next",
+          "tie": "record",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "after": ["lede"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["ends-on-the-next-step"]
+    },
+    {
+      "key": "outline-news.next.news-address-sp-whether-about-ever-comes-up-for-a-vote-is-congress-s-call-not-the-president-s",
+      "move": "next",
+      "kind": "written",
+      "text": "Whether {about} ever comes up for a vote is Congress's call, not the president's.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "next",
+          "tie": "record",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "after": ["lede"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["ends-on-the-next-step"]
+    },
+    {
+      "key": "outline-news.next.news-address-sp-a-bill-on-about-would-start-in-congress-not-at-the-white-house",
+      "move": "next",
+      "kind": "written",
+      "text": "A bill on {about} would start in Congress, not at the White House.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "next",
+          "tie": "record",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "after": ["lede"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "ends-on-the-next-step",
+        "bill-filed-within-days-to-enact-the-address"
+      ]
+    },
+    {
+      "key": "outline-news.next.news-address-sp-congress-not-the-president-decides-whether-about-becomes-law",
+      "move": "next",
+      "kind": "written",
+      "text": "Congress, not the president, decides whether {about} becomes law.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "next",
+          "tie": "record",
+          "requiresFacts": ["about"]
+        }
+      ],
+      "after": ["lede"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": [
+        "ends-on-the-next-step",
+        "bill-filed-within-days-to-enact-the-address"
+      ]
+    },
+    {
+      "key": "outline-news.voice.news-address-sp-in-surname-s-words-quote",
+      "move": "voice",
+      "kind": "written",
+      "text": "In {surname}'s words: “{quote}”",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "voice",
+          "tie": "record",
+          "requiresFacts": ["quote", "surname"]
+        }
+      ],
+      "after": ["lede", "next"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
+    },
+    {
+      "key": "outline-news.voice.news-address-sp-here-is-how-surname-put-it-quote",
+      "move": "voice",
+      "kind": "written",
+      "text": "Here is how {surname} put it: “{quote}”",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "voice",
+          "tie": "record",
+          "requiresFacts": ["quote", "surname"]
+        }
+      ],
+      "after": ["lede", "next"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
+    },
+    {
+      "key": "outline-news.voice.news-address-sp-the-address-put-it-this-way-quote",
+      "move": "voice",
+      "kind": "written",
+      "text": "The address put it this way: “{quote}”",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "voice",
+          "tie": "record",
+          "requiresFacts": ["quote"]
+        }
+      ],
+      "after": ["lede", "next"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
+    },
+    {
+      "key": "outline-news.voice.news-address-sp-a-line-from-the-address-in-surname-s-words-quote",
+      "move": "voice",
+      "kind": "written",
+      "text": "A line from the address, in {surname}'s words: “{quote}”",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "voice",
+          "tie": "record",
+          "requiresFacts": ["quote", "surname"]
+        }
+      ],
+      "after": ["lede", "next"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
+    },
+    {
+      "key": "outline-news.voice.news-address-sp-surname-said-quote",
+      "move": "voice",
+      "kind": "written",
+      "text": "{surname} said: “{quote}”",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "voice",
+          "tie": "record",
+          "requiresFacts": ["quote", "surname"]
+        }
+      ],
+      "after": ["lede", "next"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
+    },
+    {
+      "key": "outline-news.voice.news-address-sp-surname-also-said-quote",
+      "move": "voice",
+      "kind": "written",
+      "text": "{surname} also said: “{quote}”",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "voice",
+          "tie": "record",
+          "requiresFacts": ["quote", "surname"]
+        }
+      ],
+      "after": ["lede", "next"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["plain-attribution", "paraphrase-then-quote"]
+    },
+    {
+      "key": "outline-news.lede.news-address-sp-on-date-name-took-the-oath-and-then-spoke-in-favor-of-about",
+      "move": "lede",
+      "kind": "written",
+      "text": "On {date}, {name} took the oath and then spoke in favor of {about}.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "lede",
+          "tie": "record",
+          "requiresFacts": [
+            "name",
+            "date",
+            "about",
+            "inaugural",
+            "president-for"
+          ],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["lede-names-the-body-that-acted"]
+    },
+    {
+      "key": "outline-news.lede.news-address-sp-name-became-president-on-date-and-said-the-new-administration-stands-with-about",
+      "move": "lede",
+      "kind": "written",
+      "text": "{name} became president on {date} and said the new administration stands with {about}.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "lede",
+          "tie": "record",
+          "requiresFacts": [
+            "name",
+            "date",
+            "about",
+            "inaugural",
+            "president-for"
+          ],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["lede-names-the-body-that-acted"]
+    },
+    {
+      "key": "outline-news.lede.news-address-sp-the-new-president-name-backed-about-in-the-inaugural-address-on-date",
+      "move": "lede",
+      "kind": "written",
+      "text": "The new president, {name}, backed {about} in the inaugural address on {date}.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "lede",
+          "tie": "record",
+          "requiresFacts": [
+            "name",
+            "date",
+            "about",
+            "inaugural",
+            "president-for"
+          ],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["lede-names-the-body-that-acted"]
+    },
+    {
+      "key": "outline-news.lede.news-address-sp-name-used-the-first-speech-of-the-term-on-date-to-back-about",
+      "move": "lede",
+      "kind": "written",
+      "text": "{name} used the first speech of the term, on {date}, to back {about}.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "lede",
+          "tie": "record",
+          "requiresFacts": [
+            "name",
+            "date",
+            "about",
+            "inaugural",
+            "president-for"
+          ],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["lede-names-the-body-that-acted"]
+    },
+    {
+      "key": "outline-news.lede.news-address-sp-name-sworn-in-on-date-told-the-country-the-new-administration-is-behind-about",
+      "move": "lede",
+      "kind": "written",
+      "text": "{name}, sworn in on {date}, told the country the new administration is behind {about}.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "lede",
+          "tie": "record",
+          "requiresFacts": [
+            "name",
+            "date",
+            "about",
+            "inaugural",
+            "president-for"
+          ],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["lede-names-the-body-that-acted"]
+    },
+    {
+      "key": "outline-news.lede.news-address-sp-in-the-inaugural-address-on-date-name-lined-up-behind-about",
+      "move": "lede",
+      "kind": "written",
+      "text": "In the inaugural address on {date}, {name} lined up behind {about}.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "lede",
+          "tie": "record",
+          "requiresFacts": [
+            "name",
+            "date",
+            "about",
+            "inaugural",
+            "president-for"
+          ],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["lede-names-the-body-that-acted"]
+    },
+    {
+      "key": "outline-news.lede.news-address-sp-on-date-name-was-sworn-in-and-said-the-new-administration-is-against-about",
+      "move": "lede",
+      "kind": "written",
+      "text": "On {date}, {name} was sworn in and said the new administration is against {about}.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "lede",
+          "tie": "record",
+          "requiresFacts": [
+            "name",
+            "date",
+            "about",
+            "inaugural",
+            "president-against"
+          ],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["lede-names-the-body-that-acted"]
+    },
+    {
+      "key": "outline-news.lede.news-address-sp-name-became-president-on-date-and-told-the-country-the-answer-on-about-is-no",
+      "move": "lede",
+      "kind": "written",
+      "text": "{name} became president on {date} and told the country the answer on {about} is no.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "lede",
+          "tie": "record",
+          "requiresFacts": [
+            "name",
+            "date",
+            "about",
+            "inaugural",
+            "president-against"
+          ],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["lede-names-the-body-that-acted"]
+    },
+    {
+      "key": "outline-news.lede.news-address-sp-the-new-president-name-came-out-against-about-in-the-inaugural-address-on-date",
+      "move": "lede",
+      "kind": "written",
+      "text": "The new president, {name}, came out against {about} in the inaugural address on {date}.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "lede",
+          "tie": "record",
+          "requiresFacts": [
+            "name",
+            "date",
+            "about",
+            "inaugural",
+            "president-against"
+          ],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["lede-names-the-body-that-acted"]
+    },
+    {
+      "key": "outline-news.lede.news-address-sp-name-used-the-first-speech-of-the-term-on-date-to-oppose-about",
+      "move": "lede",
+      "kind": "written",
+      "text": "{name} used the first speech of the term, on {date}, to oppose {about}.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "lede",
+          "tie": "record",
+          "requiresFacts": [
+            "name",
+            "date",
+            "about",
+            "inaugural",
+            "president-against"
+          ],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["lede-names-the-body-that-acted"]
+    },
+    {
+      "key": "outline-news.lede.news-address-sp-name-sworn-in-on-date-told-the-country-the-new-administration-is-not-behind-abou",
+      "move": "lede",
+      "kind": "written",
+      "text": "{name}, sworn in on {date}, told the country the new administration is not behind {about}.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "lede",
+          "tie": "record",
+          "requiresFacts": [
+            "name",
+            "date",
+            "about",
+            "inaugural",
+            "president-against"
+          ],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["lede-names-the-body-that-acted"]
+    },
+    {
+      "key": "outline-news.lede.news-address-sp-in-the-inaugural-address-on-date-name-set-the-new-administration-against-about",
+      "move": "lede",
+      "kind": "written",
+      "text": "In the inaugural address on {date}, {name} set the new administration against {about}.",
+      "uses": [
+        {
+          "subject": "news-address",
+          "role": "lede",
+          "tie": "record",
+          "requiresFacts": [
+            "name",
+            "date",
+            "about",
+            "inaugural",
+            "president-against"
+          ],
+          "excludesFacts": ["law-in-force"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["lede-names-the-body-that-acted"]
     }
   ]
 }
