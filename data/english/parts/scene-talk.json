@@ -107468,37 +107468,6 @@
       ]
     },
     {
-      "key": "scene-talk.continue-condition.homecoming-now-that-you-re-home-i-need-to-hear-you-ll-be-here-for-child",
-      "move": "continue-condition",
-      "kind": "spoken",
-      "text": "Now that you're home, I need to hear you'll be here for {child}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "continue",
-          "move": "condition",
-          "role": "asker",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "agree",
-          "beat": "condition",
-          "requiresFacts": ["you-back", "child"]
-        }
-      ],
-      "bearing": "guarded",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "condition",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.continue-condition.homecoming-stay-but-tell-me-where-you-re-going-when-you-go-out-i-can-t-wait-up-all-night-ag",
       "move": "continue-condition",
       "kind": "spoken",
@@ -107636,37 +107605,6 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-count-on-me-i-ll-be-here-and-you-have-my-word-on-that",
-      "move": "reply-agree",
-      "kind": "spoken",
-      "text": "Count on me. I'll be here, and you have my word on that.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-now-that-you-re-home-i-need-to-hear-you-ll-be-here-for-child",
-          "beat": "condition",
-          "requiresFacts": ["child"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Home",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "agree",
-        "key": "arrival"
-      },
-      "elements": [
-        "a-text-asking-if-you-want-to-talk",
-        "a-sibling-calls-with-a-spare-hotel-night"
-      ]
-    },
-    {
       "key": "scene-talk.reply-agree.homecoming-i-can-do-that-you-ll-know-where-i-am",
       "move": "reply-agree",
       "kind": "spoken",
@@ -107680,16 +107618,6 @@
           "purpose": "homecoming",
           "key": "arrival",
           "after": "scene-talk.continue-condition.homecoming-stay-but-tell-me-where-you-re-going-when-you-go-out-i-can-t-wait-up-all-night-ag",
-          "beat": "condition"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "agree",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-now-that-you-re-home-i-need-to-hear-you-ll-be-here-for-child",
           "beat": "condition"
         }
       ],
@@ -107944,17 +107872,6 @@
           "after": "scene-talk.continue-condition.homecoming-one-condition-and-it-s-small-don-t-let-child-hear-about-this-from-anyone-but-us",
           "beat": "condition",
           "requiresFacts": ["child"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-now-that-you-re-home-i-need-to-hear-you-ll-be-here-for-child",
-          "beat": "condition",
-          "requiresFacts": ["child"]
         }
       ],
       "bearing": "guarded",
@@ -107994,16 +107911,6 @@
           "purpose": "homecoming",
           "key": "arrival",
           "after": "scene-talk.continue-condition.homecoming-after-away-i-need-you-to-trust-me-again-without-making-me-prove-myself-every-day",
-          "beat": "condition"
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "decline",
-          "role": "asked",
-          "purpose": "homecoming",
-          "key": "arrival",
-          "after": "scene-talk.continue-condition.homecoming-now-that-you-re-home-i-need-to-hear-you-ll-be-here-for-child",
           "beat": "condition"
         }
       ],
@@ -111429,10 +111336,10 @@
       ]
     },
     {
-      "key": "scene-talk.follow-press.homecoming-fine-but-people-will-ask-me-first-give-me-something-to-say",
+      "key": "scene-talk.follow-press.homecoming-fine-but-everyone-will-ask-me-how-this-is-going-what-do-i-tell-them",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Fine, but people will ask me first. Give me something to say.",
+      "text": "Fine, but everyone will ask me how this is going. What do I tell them?",
       "uses": [
         {
           "subject": "scene",
@@ -111977,10 +111884,10 @@
       ]
     },
     {
-      "key": "scene-talk.reply-agree.homecoming-tell-people-in-place-we-re-taking-a-few-weeks-to-settle-in-and-i-ll-back-you-up",
+      "key": "scene-talk.reply-agree.homecoming-tell-them-we-re-taking-a-few-weeks-to-settle-back-into-place-and-i-ll-back-you-up",
       "move": "reply-agree",
       "kind": "spoken",
-      "text": "Tell people in {place} we're taking a few weeks to settle in, and I'll back you up.",
+      "text": "Tell them we're taking a few weeks to settle back into {place}, and I'll back you up.",
       "uses": [
         {
           "subject": "scene",

@@ -2,7 +2,7 @@
   "schema": "english-judged/2",
   "rule": "reply-second-move-follows-the-first",
   "rubric": "A reply's second move follows from its first (\"I'm from Washington. What about you?\", never \"I'm from Washington. Have you talked to Omar?\").",
-  "judged": 7539,
+  "judged": 7535,
   "no": {
     "0d240j5aggs": {
       "keys": [
@@ -110,5 +110,5 @@
       "why": "The line before is about the poll, not the opponent, so cutting a line about the opponent has no antecedent."
     }
   },
-  "yesHash": "1eo5incuf7k"
+  "yesHash": "1shi7csjapc"
 }
