@@ -2,9 +2,11 @@
 id: story-night-sn3-1
 impact: patch
 section: Improved
-title: The concession chain no longer says "the seat or not"
+title: The concession chain's screen promise is one an aide can keep
 ---
 
-One line in the concession call said "don't let it slip past the room before you
-do, the seat or not", which meant nothing. It now says "don't let anyone in the
-place hear it before you tell them."
+In the concession call, the aide who agrees to keep the screen off now promises
+only what an aide can do: the screen stays off in that room until the candidate
+has told the people who worked the race, tomorrow. The old line also said that
+nobody in the place would hear the result first, which nobody in the room could
+promise, since a county result is public that night.
