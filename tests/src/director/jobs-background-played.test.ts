@@ -1,8 +1,7 @@
 /**
  * Jobs happen in the background (owner, Nov 24: "they just need to happen in the background so
- * your character can get money"). A life in a drawn place takes a job, works it, and loses it to
- * the employer's own layoff; the same life then takes another and leaves it by the player's own
- * press. The money moves each time (pay while the job is held, none after it ends) and the
+ * your character can get money"). A life in a drawn place takes a job, works it, and a worker it knows loses theirs to
+ * the employer's own layoff; the same life then leaves its own job by the player's press. The money moves each time (pay while the job is held, none after it ends) and the
  * director stages no talk from any of it: no layoff scene, no laid-off friend's call, no last day
  * at work. The Journal tells each end.
  *
@@ -43,6 +42,7 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
     let builds = 0;
     let lost = 0;
     let left = 0;
+    let paid = 0;
     for (let draw = 0; draw < DRAWS && builds < BUILDS; draw += 1) {
       const place = drawPlace(`${seed}:${draw}`, "jobs-background");
       const where = `${place.name} (${place.key}), seed ${seed} draw ${draw}, world seed ${place.seed}`;
@@ -110,6 +110,9 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
         core.work.lastAttendanceByJob.get(jobId)?.date,
         `${where}: a month at ${jobId} worked no shift`,
       ).toBeDefined();
+      // Pay lands in arrears on the employer's payday, so a place may show none yet; at least one
+      // drawn place shows the month's cash rise.
+      if (player.liquidMinor > cashAtHire) paid += 1;
       console.log(
         `jobs in the background: a month at ${jobId} moved the player's cash ${player.liquidMinor - cashAtHire}`,
       );
@@ -167,18 +170,11 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
         `${where}: ${laidOff.jobId} has no end date`,
       ).toBeDefined();
 
-      // Another job, then left by the player's own press: the last day.
-      const second = takeJob();
-      if (second) {
-        play(30);
-        const result = leaveJobAs(core, playerId);
-        expect(result.left, `${where}: ${second} stays`).toBe(true);
-        left += 1;
-        play(5);
-      } else {
-        passed.push(`${where}: no second job to leave`);
-      }
-      play(35);
+      // The player's own job left by their own press: the last day.
+      const result = leaveJobAs(core, playerId);
+      expect(result.left, `${where}: ${jobId} stays`).toBe(true);
+      left += 1;
+      play(40);
 
       // No job talk was ever staged: the deleted scenes, and nothing from a job's end.
       const staged = talks();
@@ -191,12 +187,16 @@ it(`a job started, lost and left stages no talk, and the money moves (seed ${see
         `${where}: a job's end staged a talk`,
       ).toEqual([]);
       console.log(
-        `jobs in the background: ${where}; job ${laidOff.jobId} of ${laidOff.id} lost, the player's own job ${jobId} worked, ${second ? `job ${second} left` : "no second job"}; ${staged.length} talks staged, none from a job`,
+        `jobs in the background: ${where}; job ${laidOff.jobId} of ${laidOff.id} lost, the player's own job ${jobId} worked and left; ${staged.length} talks staged, none from a job`,
       );
     }
     expect(
       lost,
       `No drawn place lost a job: ${passed.join("; ")}`,
+    ).toBeGreaterThan(0);
+    expect(
+      paid,
+      `No drawn place's cash rose over a month at a job: ${passed.join("; ")}`,
     ).toBeGreaterThan(0);
     expect(
       left,
