@@ -5532,26 +5532,6 @@
       "elements": ["inaugural-point-opens-on-a-contrast"]
     },
     {
-      "key": "outline-theme.send-off.inaugural-thank-you-for-being-here-and-thank-you-to-for-standing-with-me-today",
-      "move": "send-off",
-      "kind": "spoken",
-      "text": "Thank you for being here, and thank you to {the-vice-president} for standing with me today.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "send-off",
-          "tie": "frame",
-          "requiresFacts": ["the-vice-president"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": ["personality-v1:facet-polite", "personality-v1:facet-humble"],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["sotu-close-looks-ahead"]
-    },
-    {
       "key": "outline-theme.send-off.inaugural-i-hope-to-sign-before-long",
       "move": "send-off",
       "kind": "spoken",
