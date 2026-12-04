@@ -100510,7 +100510,7 @@
       "key": "scene-talk.follow-accept.the-screen-stays-off-tomorrow-then-and-don-t-let-it-slip-past-the-room-before-yo",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "The screen stays off in here until you've told the people who worked on {office} with you. Tomorrow, then.",
+      "text": "I can't stop the count in {place} from going public, but the screen in here stays off until you've told your people. Tomorrow, then.",
       "uses": [
         {
           "subject": "scene",
@@ -100521,7 +100521,7 @@
           "key": "loss",
           "after": "scene-talk.reply-bargain.i-ll-tell-them-tomorrow-in-person-one-table-at-a-time-if-you-keep-the-screen-off",
           "beat": "condition",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "calm",
