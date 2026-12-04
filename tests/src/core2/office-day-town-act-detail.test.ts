@@ -9,10 +9,7 @@ import { drawPlace } from "../../../scripts/core2-year/place";
 import { buildBenchWorld } from "../../../src/bench/world";
 import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { gameStartDate } from "../../../src/core2/game-start";
-import {
-  TOWN_ACT_DETAILS,
-  officeActsOf,
-} from "../../../src/core2/modules/office-day";
+import { officeActsOf } from "../../../src/core2/modules/office-day";
 import { townSeats } from "../../../src/core2/modules/offices";
 import { coreAPI, type CoreState } from "../../../src/core2/state";
 
@@ -22,7 +19,20 @@ afterAll(() => {
   setBookkeeping(before);
 });
 
-const VALID = new Set<string>(TOWN_ACT_DETAILS);
+const VALID = new Set<string>([
+  "before-start",
+  "0",
+  "attend:items",
+  "yes",
+  "no",
+  "abstain",
+  "for",
+  "against",
+  "stop-off",
+  "sign:yes",
+  "veto:yes",
+  "item-veto:yes",
+]);
 const OFFICE_DAY_KINDS = new Set([
   "attend",
   "vote",
