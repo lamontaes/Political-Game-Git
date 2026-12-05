@@ -107789,10 +107789,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.you-may-be-right-and-you-won-t-know-until-you-ask-someone-who-has-run-do-that-be",
+      "key": "scene-talk.follow-accept.you-may-be-right-and-i-can-t-promise-it-will-be-as-much-for-you-the-party-in-pla",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "You may be right, and you won't know until you ask someone who has run. Do that before the party in {place} wants your answer.",
+      "text": "You may be right, and I can't promise it will be as much for you. The party in {place} will want your answer either way, so settle it in your own mind first.",
       "uses": [
         {
           "subject": "scene",
@@ -107816,10 +107816,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.then-take-it-seriously-and-ask-people-who-have-run-what-they-gave-up-do-it-soon",
+      "key": "scene-talk.follow-accept.then-take-it-seriously-and-think-about-what-you-would-give-up-the-party-in-place",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Then take it seriously, and ask people who have run what they gave up. Do it soon, because the party in {place} will want an answer.",
+      "text": "Then take it seriously, and think about what you would give up. The party in {place} will want an answer, so don't wait too long.",
       "uses": [
         {
           "subject": "scene",
