@@ -107859,33 +107859,6 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.more-than-you-think-evenings-and-weekends-and-a-lot-of-time-with-voters-who-want",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "More than you think. Evenings and weekends, and a lot of time with voters who want a word about {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.reply-ask.how-much-of-my-time-would-it-take-name",
-          "requiresFacts": ["cause-party-asked", "office"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "answer",
-        "key": "routine"
-      },
-      "bearing": "calm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
       "key": "scene-talk.follow-answer.talk-to-someone-who-lost-a-race-not-only-someone-who-won-they-can-tell-you-what",
       "move": "follow-answer",
       "kind": "spoken",
@@ -107913,10 +107886,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.talk-to-someone-who-has-run-before-they-can-tell-you-what-surprised-them-most-be",
+      "key": "scene-talk.follow-answer.talk-to-someone-who-has-run-before-they-can-tell-you-what-surprised-them-most-ab",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Talk to someone who has run before. They can tell you what surprised them most before {office} was decided.",
+      "text": "Talk to someone who has run before. They can tell you what surprised them most about {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -108736,16 +108709,6 @@
           "key": "routine",
           "after": "scene-talk.follow-answer.mostly-evenings-at-first-weekends-too-until-office-is-decided",
           "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.follow-answer.more-than-you-think-evenings-and-weekends-and-a-lot-of-time-with-voters-who-want",
-          "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
       "origin": "authored",
@@ -108810,16 +108773,6 @@
           "key": "routine",
           "after": "scene-talk.follow-answer.mostly-evenings-at-first-weekends-too-until-office-is-decided",
           "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.follow-answer.more-than-you-think-evenings-and-weekends-and-a-lot-of-time-with-voters-who-want",
-          "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
       "origin": "authored",
@@ -108876,16 +108829,6 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.follow-answer.mostly-evenings-at-first-weekends-too-until-office-is-decided",
-          "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.follow-answer.more-than-you-think-evenings-and-weekends-and-a-lot-of-time-with-voters-who-want",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
