@@ -107454,7 +107454,7 @@
           "step": "narrate",
           "move": "returns-mine",
           "role": "narrator",
-          "requiresFacts": ["won", "several", "seats", "office"]
+          "requiresFacts": ["won", "several", "seats"]
         }
       ],
       "bearing": "calm",
@@ -107480,7 +107480,7 @@
           "step": "narrate",
           "move": "returns-mine",
           "role": "narrator",
-          "requiresFacts": ["won", "several", "seats", "office"]
+          "requiresFacts": ["won", "several", "seats"]
         }
       ],
       "bearing": "calm",
@@ -107506,7 +107506,7 @@
           "step": "narrate",
           "move": "returns-mine",
           "role": "narrator",
-          "requiresFacts": ["lost", "several", "seats", "office"]
+          "requiresFacts": ["lost", "several", "seats"]
         }
       ],
       "bearing": "calm",
@@ -107532,7 +107532,7 @@
           "step": "narrate",
           "move": "returns-mine",
           "role": "narrator",
-          "requiresFacts": ["lost", "several", "seats", "office"]
+          "requiresFacts": ["lost", "several", "seats"]
         }
       ],
       "bearing": "calm",

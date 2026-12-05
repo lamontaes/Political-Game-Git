@@ -389,7 +389,6 @@ export function electionNight(core: CoreState, personId: string) {
           ? {
               several: fact("yes", recordId),
               seats: fact(count(seatedNames.length), recordId),
-              office,
             }
           : {}),
       },
