@@ -883,7 +883,7 @@ What `npm run pool -- next` can take now, by the level each item names (an agent
 
 1. [play-dev-watch-panel-is-black-on-black](items/play-dev-watch-panel-is-black-on-black.md) (play, p1, low, S) — Dev mode's Watch panel on the Calendar is squeezed into a sliver, so its tables cannot be read (first reported as black on black)
 
-## Needs cause (125)
+## Needs cause (124)
 
 Not built until Fable finds the fix (owner, Nov 10).
 
@@ -1004,7 +1004,6 @@ Not built until Fable finds the fix (owner, Nov 10).
 - [world-graduation-to-household-income](items/world-graduation-to-household-income.md) (world, lead jobs, p3, M) — A place's graduation change reaches later household incomes through hire pay
 - [bank-month-test-no-household-month-row](items/bank-month-test-no-household-month-row.md) (core, lead money, p3, S) — The Money screen's bank-month test finds no credit month row for the borrowing household on most drawn seeds
 - [director-electoral-filing-test-slow](items/director-electoral-filing-test-slow.md) (director, lead director, p3, S) — electoral-scenes.test (filing and campaign stop) runs past 20 minutes in some drawn places: GOLDEN_PATH_SEED fs1 exceeds 1,200 seconds on clean main
-- [elections-night-returns-steps-add-up](items/elections-night-returns-steps-add-up.md) (elections, lead elections, p3, S) — Election night's returns steps add up to the final count
 - [gov-eviction-settlement-notice](items/gov-eviction-settlement-notice.md) (gov, lead governing, p3, S) — Complete the eviction settlement notice PR after integrating current housing code
 - [justice-police-doubled-line-service-stays-one](items/justice-police-doubled-line-service-stays-one.md) (core, lead laws, p3, S) — Doubling a town's police line leaves its police service at exactly 1 in San Germán, Puerto Rico
 - [laws-work-requirement-bill-missing-washington-dc](items/laws-work-requirement-bill-missing-washington-dc.md) (laws, lead laws, p3, S) — The health and schools test finds no bill priced by the Medicaid work requirement in Washington, D.C.
@@ -1730,6 +1729,7 @@ Not built until Fable finds the fix (owner, Nov 10).
 | [director-two-bills-share-one-short-name-in-a-session](items/director-two-bills-share-one-short-name-in-a-session.md) | Two bills in one session are both called the Budget Ordinance in talk | director | words | bug | 3 | S |  |  |  |
 | [director-two-moments-one-day-open-on-one-line](items/director-two-moments-one-day-open-on-one-line.md) | Two moments on one day open on the same first line, word for word | director | words | bug | 3 | S |  |  |  |
 | [elections-campaign-page-says-filing-closes-before-the-window-opens](items/elections-campaign-page-says-filing-closes-before-the-window-opens.md) | The campaign page says filing closes on a date before the filing window has opened, and that nobody else has filed (La Plata, Maryland) | elections | elections | bug | 3 | S |  |  |  |
+| [elections-night-returns-steps-add-up](items/elections-night-returns-steps-add-up.md) | Election night's returns steps add up to the final count | elections | elections | bug | 3 | S |  |  |  |
 | [elections-wider-race-no-outside-gifts-and-residency-refusals](items/elections-wider-race-no-outside-gifts-and-residency-refusals.md) | A wider race in a drawn place often draws no outside gifts, and most drawn places refuse every filing for residency | elections | wire-elections | bug | 3 | S |  |  |  |
 | [english-newscast-requires-facts-from-words](items/english-newscast-requires-facts-from-words.md) | The newscast reads a line's story facts from its declared facts, not from words in its text | words | words-engine | bug | 3 | S |  |  |  |
 | [golden-path-m1-02-two-year-economy-check-takes-79-seconds](items/golden-path-m1-02-two-year-economy-check-takes-79-seconds.md) | Golden path M1-02 takes 79 s at CI because it plays two years of the whole economy | gov | governing | bug | 3 | S |  |  |  |
@@ -2145,7 +2145,6 @@ Not built until Fable finds the fix (owner, Nov 10).
 | [director-electoral-filing-test-slow](items/director-electoral-filing-test-slow.md) | electoral-scenes.test (filing and campaign stop) runs past 20 minutes in some drawn places: GOLDEN_PATH_SEED fs1 exceeds 1,200 seconds on clean main | director | director | bug | 3 | S |  |  |  |
 | [elections-candidacy-in-play-played-year](items/elections-candidacy-in-play-played-year.md) | candidacy-in-play.test plays its own year at module level (588 s of import at West Wendover) | elections | governing | bug | 3 | S |  |  |  |
 | [elections-candidate-draws-zero-votes-diaz](items/elections-candidate-draws-zero-votes-diaz.md) | A candidate on the ballot draws no votes at all, not even their own (Diaz, Arkansas) | elections | governing | bug | 3 | S |  |  |  |
-| [elections-night-returns-steps-add-up](items/elections-night-returns-steps-add-up.md) | Election night's returns steps add up to the final count | elections | elections | bug | 3 | S |  |  |  |
 | [gov-eviction-settlement-notice](items/gov-eviction-settlement-notice.md) | Complete the eviction settlement notice PR after integrating current housing code | gov | governing | bug | 3 | S |  | #5390 |  |
 | [justice-low-level-bail-and-costs](items/justice-low-level-bail-and-costs.md) | Minor-offense cases take the felony court cost and the general bail share | laws | laws | research | 3 | S |  |  | justice-low-level-offenses |
 | [justice-police-doubled-line-service-stays-one](items/justice-police-doubled-line-service-stays-one.md) | Doubling a town's police line leaves its police service at exactly 1 in San Germán, Puerto Rico | core | laws | bug | 3 | S |  |  |  |
