@@ -33423,15 +33423,6 @@
           "purpose": "last-day-farewell",
           "key": "school-goodbye",
           "onlyWhen": ["school-day"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "last-day-farewell",
-          "key": "departure",
-          "onlyWhen": ["work-day"]
         }
       ],
       "bearing": "solemn",
@@ -66386,31 +66377,6 @@
       }
     },
     {
-      "key": "scene-talk.reply-tell.i-don-t-know-yet-i-m-just-getting-out-of-with-my-head-up",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "I don't know yet. I'm just getting out of {employer} with my head up.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "last-day-farewell",
-          "key": "departure",
-          "requiresFacts": ["employer"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "tell",
-        "key": "departure"
-      }
-    },
-    {
       "key": "scene-talk.reply-tell.i-have-an-idea-for-after-but-i-m-not-ready-to-say-it-out-loud",
       "move": "reply-tell",
       "kind": "spoken",
@@ -70831,31 +70797,6 @@
       }
     },
     {
-      "key": "scene-talk.reply-bargain.ask-for-more-i-worked-hard-at-workplace",
-      "move": "reply-bargain",
-      "kind": "spoken",
-      "text": "Ask for more. I worked hard at {workplace}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "bargain",
-          "role": "asked",
-          "purpose": "layoff-terms",
-          "key": "loss",
-          "requiresFacts": ["employer", "position", "workplace"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "bargain",
-        "key": "loss"
-      }
-    },
-    {
       "key": "scene-talk.reply-bargain.i-want-better-than-this-for-my-time-at-workplace",
       "move": "reply-bargain",
       "kind": "spoken",
@@ -70922,31 +70863,6 @@
         }
       ],
       "bearing": "firm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "bargain",
-        "key": "loss"
-      }
-    },
-    {
-      "key": "scene-talk.reply-bargain.i-gave-them-tenure-ask-for-more",
-      "move": "reply-bargain",
-      "kind": "spoken",
-      "text": "I gave them {tenure}. Ask for more.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "bargain",
-          "role": "asked",
-          "purpose": "layoff-terms",
-          "key": "loss",
-          "requiresFacts": ["employer", "position", "workplace", "tenure"]
-        }
-      ],
-      "bearing": "calm",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-18",
@@ -71227,81 +71143,6 @@
       "date": "2026-11-18",
       "tag": {
         "move": "accept",
-        "key": "loss"
-      }
-    },
-    {
-      "key": "scene-talk.reply-accept.thank-you-for-telling-me-in-person-i-ll-finish-at-workplace",
-      "move": "reply-accept",
-      "kind": "spoken",
-      "text": "Thank you for telling me in person. I'll finish at {workplace}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "accept",
-          "role": "asked",
-          "purpose": "layoff-terms",
-          "key": "loss",
-          "requiresFacts": ["employer", "position", "workplace"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "accept",
-        "key": "loss"
-      }
-    },
-    {
-      "key": "scene-talk.reply-thank.thank-you-i-ll-use-your-name-when-i-leave-workplace",
-      "move": "reply-thank",
-      "kind": "spoken",
-      "text": "Thank you. I'll use your name when I leave {workplace}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "thank",
-          "role": "asked",
-          "purpose": "layoff-terms",
-          "key": "loss",
-          "requiresFacts": ["employer", "position", "workplace"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "thank",
-        "key": "loss"
-      }
-    },
-    {
-      "key": "scene-talk.reply-thank.thanks-a-good-word-will-help-me-find-work-as-position",
-      "move": "reply-thank",
-      "kind": "spoken",
-      "text": "Thanks. A good word will help me find work as {position}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "thank",
-          "role": "asked",
-          "purpose": "layoff-terms",
-          "key": "loss",
-          "requiresFacts": ["employer", "position", "workplace"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "thank",
         "key": "loss"
       }
     },
@@ -72140,31 +71981,6 @@
       }
     },
     {
-      "key": "scene-talk.reply-offer.i-ll-text-you-the-listings-your-work-as-position-should-count",
-      "move": "reply-offer",
-      "kind": "spoken",
-      "text": "I'll text you the listings. Your work as {position} should count.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "offer",
-          "role": "asked",
-          "purpose": "favor-job",
-          "key": "favor-asked",
-          "requiresFacts": ["employer", "position", "workplace"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "offer",
-        "key": "favor-asked"
-      }
-    },
-    {
       "key": "scene-talk.reply-offer.check-the-postings-and-tell-them-you-worked-at-workplace",
       "move": "reply-offer",
       "kind": "spoken",
@@ -72231,31 +72047,6 @@
         }
       ],
       "bearing": "warm",
-      "origin": "authored",
-      "author": "Story helper, for the Story lead",
-      "date": "2026-11-18",
-      "tag": {
-        "move": "promise",
-        "key": "favor-asked"
-      }
-    },
-    {
-      "key": "scene-talk.reply-promise.i-ll-put-your-name-forward-your-time-at-workplace-counts",
-      "move": "reply-promise",
-      "kind": "spoken",
-      "text": "I'll put your name forward. Your time at {workplace} counts.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "favor-job",
-          "key": "favor-asked",
-          "requiresFacts": ["employer", "position", "workplace"]
-        }
-      ],
-      "bearing": "glad",
       "origin": "authored",
       "author": "Story helper, for the Story lead",
       "date": "2026-11-18",
@@ -76238,32 +76029,6 @@
       "elements": ["severance-agreement-handed-over-at-meeting"]
     },
     {
-      "key": "scene-talk.reply-accept.thank-you-for-telling-me-yourself-i-ll-clear-out-at-today",
-      "move": "reply-accept",
-      "kind": "spoken",
-      "text": "Thank you for telling me yourself. I'll clear out at {employer} today.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "accept",
-          "role": "asked",
-          "purpose": "layoff-terms",
-          "key": "loss",
-          "requiresFacts": ["employer", "position", "workplace"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "accept",
-        "key": "loss"
-      },
-      "elements": ["private-meeting-then-outplacement-help"]
-    },
-    {
       "key": "scene-talk.follow-answer.it-s-the-money-at-not-your-work-that-s-the-truth",
       "move": "follow-answer",
       "kind": "spoken",
@@ -77594,32 +77359,6 @@
       "elements": ["friends-and-family-as-job-leads"]
     },
     {
-      "key": "scene-talk.reply-promise.you-gave-real-work-as-i-ll-say-that-to-anyone-who-asks",
-      "move": "reply-promise",
-      "kind": "spoken",
-      "text": "You gave {employer} real work as {position}. I'll say that to anyone who asks.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "promise",
-          "role": "asked",
-          "purpose": "favor-job",
-          "key": "favor-asked",
-          "requiresFacts": ["employer", "position", "workplace"]
-        }
-      ],
-      "bearing": "glad",
-      "origin": "authored",
-      "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "promise",
-        "key": "favor-asked"
-      },
-      "elements": ["friends-and-family-as-job-leads"]
-    },
-    {
       "key": "scene-talk.reply-ask.what-would-you-take-next-if-nothing-like-comes-up",
       "move": "reply-ask",
       "kind": "spoken",
@@ -77695,31 +77434,6 @@
         "key": "favor-asked"
       },
       "elements": ["friends-and-family-as-job-leads"]
-    },
-    {
-      "key": "scene-talk.reply-refuse.i-m-sorry-i-can-t-i-m-one-bad-week-from-asking-someone-for-work-as-myself",
-      "move": "reply-refuse",
-      "kind": "spoken",
-      "text": "I'm sorry, I can't. I'm one bad week from asking someone for work as {position} myself.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "refuse",
-          "role": "asked",
-          "purpose": "favor-job",
-          "key": "favor-asked",
-          "requiresFacts": ["position"]
-        }
-      ],
-      "bearing": "plain",
-      "origin": "authored",
-      "author": "the before-and-around writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "refuse",
-        "key": "favor-asked"
-      }
     },
     {
       "key": "scene-talk.follow-plea.i-know-it-s-a-lot-one-name-to-try-for-work-as-is-all-i-m-asking",
