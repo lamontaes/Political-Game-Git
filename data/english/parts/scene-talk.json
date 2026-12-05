@@ -3921,7 +3921,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "answer",
+          "after": "scene-talk.reply-answer.then-i-ll-leave-the-number-out-and-talk-about-place",
           "requiresFacts": ["place"]
         },
         {
@@ -3931,7 +3931,17 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "tell",
+          "after": "scene-talk.reply-tell.then-i-ll-thank-the-people-of-place-who-voted-and-let-the-count-speak",
+          "requiresFacts": ["place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "victory-night",
+          "key": "honor",
+          "after": "scene-talk.reply-answer.i-want-to-thank-everyone-in-place-first-then-i-ll-think-about-what-s-next",
           "requiresFacts": ["place"]
         }
       ],
