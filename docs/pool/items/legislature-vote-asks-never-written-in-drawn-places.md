@@ -5,8 +5,8 @@ area: gov
 kind: bug
 priority: 2
 size: S
-status: merged
-claimed-by: claude/project-thread-csmftn-room
+status: open
+claimed-by:
 pr: #9534
 after:
 blocked-on:
@@ -16,7 +16,8 @@ standard: 2
 model: opus
 effort: medium
 root: none
-merged-at: 2026-11-16T20:01:29.585Z
+merged-at:
+claimed-at:
 ---
 
 **What.** The sponsor's ask the evening before a floor vote (`askBeforeTheRoll`, src/core2/modules/legislature.ts, the `vote-ahead` record) is not written, or is not staged as a scene, in any of 16 drawn places, so the player is never asked for a vote and never asks one. Three tests are red on the clean train 942bea34b12bf925c86eddfc8bada86fc4a10c03 with the same seeds:
@@ -49,6 +50,8 @@ The player sees it in play as a floor vote with no member asking for their vote 
 **Notes.** Cause measured by Fable B, Nov 15, 2026. The count of waiting bills in step 1 of the Fix leaves the player's own vote out of each margin. `ask-vote-variants.test.ts` was not run with the counters; it reads the same record.
 
 Nov 15 (views thread): `ask-vote-variants` is still red on the train at ff9703d7 with GOLDEN_PATH_SEED=8c295d93bea70bd5: "no staged ask in 240 days" in Lakewood, New Jersey (3438580), world seed 84d8d272, then Decatur, Alabama (0120104). The lead ruled that it is a draw-hunting test. Once the cause is found, it stages the evening-before ask through the game's own path at one named place and seed, instead of drawing and waiting.
+
+Not seen in the game (2026-12-05, Congress): Chalan Pago-Ordot, Guam, seed d1399f25-221d-40dd-a6da-a4272e71c3b3, main 3805450f214: Recorded by Reader from Congress (C21, #10703 comment 7440287611), read-only, on main 3805450f214, not seen. The three tests, unchanged, at the item's seeds: ask-vote-variants (612deadbcae7ad23) passes in 173 s, its ask coming at draw 1, Smithville, Georgia; legislature-ask-reaches-roll (a4283ecd1ef6d55c) fails with "no ask in 365 days" at East Valley NV, Chautauqua NY, Adams OR and Ogilvie MN, the four places the item named; ask-before-the-roll (2fbac58e4f032a6b) "passes" in 719 s only as 1 expected fail, because it is an it.fails at line 99 (comment: the cut of Nov 17 left this scene's lines unwritten, CTO Nov 19 on #9750). Congress also ran them on a stale twin that a stray local branch named origin/main had left, with the same results, and ran a copy with it in place of it.fails, on that older twin only, failing at draw 5, Mount Pleasant, South Carolina, at the assertion that the asked member's journal names the bill. Played: Chalan Pago-Ordot, Guam, the unicameral Legislature of Guam, seed d1399f25-221d-40dd-a6da-a4272e71c3b3 (Advanced start, replayed with BENCH_SEED), player Adam Moss, seat 14. On January 26, 2025 Congress filed 60 policy bills as the player with dev mode's introduce control and pressed Day: two had vote-ahead records written January 26, with floorDate 2025-01-27, the player as asker: HB 26, to Taylor Carson, seat 8 (record id vote-ahead:bill:office:US-GU:legislature-unicameral:2025-01-26:official:term:seat:US-GU:unicameral:At-Large:14:2024-12-20:35:office:US-GU:legislature-unicameral:official:term:seat:US-GU:unicameral:At-Large:8:2024-12-20) and HB 30, to Chad Moss, seat 1 (vote-ahead:bill:office:US-GU:legislature-unicameral:2025-01-26:official:term:seat:US-GU:unicameral:At-Large:14:2024-12-20:39:office:US-GU:legislature-unicameral:official:term:seat:US-GU:unicameral:At-Large:1:2024-12-20). On January 27 at 8:00 AM the Day button stopped on a scene for HB 26 ("The vote on HB 26 is today. You go looking for Taylor."; Taylor Carson: "I'm a yes on HB 26, and I'll say so out loud."), with no backdrop, only the name card; no scene appeared for HB 30 before the stop Congress read. Not read, in Congress' words: whether either bill was short at the eve, the floor vote, and whether the reply moved Taylor's vote; the committee's count was read for HB 26 (6 to 5) and HB 30 (7 to 4). The scene came on the morning of the vote because Congress filed on the eve itself; whether an earlier-filed bill gets its scene the evening before is untested. Congress' pictures are under test-results/proof/c21/, out of Git.
 
 **Notes.** Nov 15 (story builder, #9369): tests/src/director/ask-vote-variants.test.ts, GOLDEN_PATH_SEED=64bf321f736268b6, "no staged ask in 240 days" first in Greenville, Alabama (0131912), draw 0, world seed ddfa9c69fb5ab829...; red the same on the clean Train 32a994212b441a0e1a3d95d2029a50a70bcefb71 and on #9369's head d76fbd27, so it is the draw, not that change. The test takes `GOLDEN_PATH_SEED ?? randomBytes(...)`, so it draws six new places every run and goes red or green by draw; when this item is built, the test is also pinned to named places and fixed seeds where the ask is staged (`pinned-tests`), with a place where none comes kept as a labeled case. Same evening (story builder, gate of #9369 at a9ac28f7): tests/src/director/ask-before-the-roll.test.ts, GOLDEN_PATH_SEED=dccea102b5feaeef, "0 asks in 240 days" at all six draws from Farmington, New Hampshire (3325940, world seed 0eb41d59...) on, 523 s on that head and 530 s on the clean Train 892427ec. It also takes `GOLDEN_PATH_SEED ?? randomBytes(...)` and runs over 500 s, so as it stands it belongs in no PR's gate (Account lead, Nov 15): when this item is built it is pinned to named places and seeds where an ask is staged, and kept near a minute (`pinned-tests`). The test came with the ask-before-the-roll commit 7ee112ee (Oct 27, the governing line); this item's lead is laws-effects.
 
