@@ -107544,7 +107544,17 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "press",
+          "after": "scene-talk.follow-press.then-take-your-time-a-decision-about-office-shouldn-t-be-rushed",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "ask",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-press.you-may-be-right-about-the-party-s-reasons-i-m-only-asking-you-to-be-sure-office",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
