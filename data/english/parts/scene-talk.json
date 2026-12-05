@@ -108169,10 +108169,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-thank.i-m-glad-you-said-it-first-most-people-who-stand-for-office-wonder-the-same-thin",
+      "key": "scene-talk.follow-thank.i-m-glad-you-said-it-first-most-people-who-run-for-office-wonder-the-same-thing",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "I'm glad you said it, {first}. Most people who stand for office wonder the same thing.",
+      "text": "I'm glad you said it, {first}. Most people who run for office wonder the same thing.",
       "uses": [
         {
           "subject": "scene",
