@@ -37,6 +37,7 @@ import type { EntityId } from "../core2/kernel/brands";
 import type { CoreAPI, CoreState, PersonId } from "../core2/types";
 import type { Director } from "../director/ledger";
 import { nameList } from "./race-words";
+import { spokenDate } from "../director/words";
 import {
   electionResults,
   governorRacesTonight,
@@ -363,6 +364,8 @@ export function electionNight(core: CoreState, personId: string) {
           winner,
           office,
           cast: fact(count(race.electorate), recordId),
+          // The player is the winner the call names: the lines say "you", not their name.
+          ...(race.mine?.won ? { won: fact("yes", recordId) } : {}),
           ...(several
             ? {
                 seats: fact(count(seatedNames.length), recordId),
@@ -384,6 +387,26 @@ export function electionNight(core: CoreState, personId: string) {
       {
         [race.mine.won ? "won" : "lost"]: fact("yes", recordId),
         ...(winner ? { winner } : {}),
+        office,
+        // The day a one-seat winner takes the seat, when it is still ahead.
+        ...(race.mine.won &&
+        !several &&
+        result.takesOffice &&
+        result.takesOffice > core.date
+          ? {
+              "takes-office": fact(
+                spokenDate(result.takesOffice, core.date),
+                recordId,
+              ),
+            }
+          : {}),
+        // A race of several seats: the one name the lines carry is only one of the winners.
+        ...(several
+          ? {
+              several: fact("yes", recordId),
+              seats: fact(count(seatedNames.length), recordId),
+            }
+          : {}),
       },
       moment("mine"),
     );

@@ -190,7 +190,8 @@
     "payment": "What a household quarrel was over, by its missed payment's loan kind (\"the mortgage\", \"the payday loan\"), from the family quarrel record and the missed payment it cites.",
     "session-hours": "How far into the canvassing session this door came, as people say a span (\"an hour\", \"two hours\"), from the door's cause record.",
     "session-early": "\"yes\" when the door came in the first half hour of the canvassing session, from the door's cause record.",
-    "age-band": "The resident's age band as plain words (\"young\", \"middle-aged\", \"older\"), from the resident's birth record."
+    "age-band": "The resident's age band as plain words (\"young\", \"middle-aged\", \"older\"), from the resident's birth record.",
+    "takes-office": "The day the winner of a one-seat race's term begins, as people say it, from the result record's takes-office day (left out when the day is not ahead)."
   },
   "maxWords": 70,
   "parts": [
@@ -87619,10 +87620,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-call.winner-wins-the-race-for-office-with-cast-ballots-counted",
+      "key": "scene-talk.narrate-returns-call.you-won-the-race-for-office-and-every-ballot-is-counted",
       "move": "narrate-returns-call",
       "kind": "spoken",
-      "text": "{winner} wins the race for {office}, with {cast} ballots counted.",
+      "text": "You won the race for {office}, and every ballot is counted.",
       "uses": [
         {
           "subject": "scene",
@@ -87631,13 +87632,14 @@
           "step": "narrate",
           "move": "returns-call",
           "role": "narrator",
-          "requiresFacts": ["winner", "office", "cast"]
+          "requiresFacts": ["won", "office"],
+          "excludesFacts": ["several"]
         }
       ],
       "bearing": "calm",
       "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
+      "author": "Story B (SB7 round 4, one-seat nights)",
+      "date": "2026-12-05",
       "tag": {
         "move": "narrate",
         "key": "election-day"
@@ -87657,7 +87659,8 @@
           "step": "narrate",
           "move": "returns-call",
           "role": "narrator",
-          "requiresFacts": ["winner", "office"]
+          "requiresFacts": ["winner", "office"],
+          "excludesFacts": ["several", "won"]
         }
       ],
       "bearing": "calm",
@@ -87671,10 +87674,10 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-returns-unopposed.winner-ran-unopposed-for-office-and-wins-it-with-cast-ballots-cast",
+      "key": "scene-talk.narrate-returns-unopposed.you-ran-unopposed-for-office-and-won-it",
       "move": "narrate-returns-unopposed",
       "kind": "spoken",
-      "text": "{winner} ran unopposed for {office} and wins it, with {cast} ballots cast.",
+      "text": "You ran unopposed for {office} and won it.",
       "uses": [
         {
           "subject": "scene",
@@ -87683,13 +87686,13 @@
           "step": "narrate",
           "move": "returns-unopposed",
           "role": "narrator",
-          "requiresFacts": ["winner", "office", "cast"]
+          "requiresFacts": ["won", "office"]
         }
       ],
       "bearing": "calm",
       "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
+      "author": "Story B (SB7 round 4, one-seat nights)",
+      "date": "2026-12-05",
       "tag": {
         "move": "narrate",
         "key": "election-day"
@@ -87697,10 +87700,10 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-returns-mine.you-won",
+      "key": "scene-talk.narrate-returns-mine.your-term-begins-on-takes-office",
       "move": "narrate-returns-mine",
       "kind": "spoken",
-      "text": "You won.",
+      "text": "Your term begins on {takes-office}.",
       "uses": [
         {
           "subject": "scene",
@@ -87709,13 +87712,14 @@
           "step": "narrate",
           "move": "returns-mine",
           "role": "narrator",
-          "requiresFacts": ["won"]
+          "requiresFacts": ["won", "takes-office"],
+          "excludesFacts": ["several"]
         }
       ],
       "bearing": "calm",
       "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
+      "author": "Story B (SB7 round 4, one-seat nights)",
+      "date": "2026-12-05",
       "tag": {
         "move": "narrate",
         "key": "election-day"
@@ -87723,10 +87727,10 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-returns-mine.you-take-it",
+      "key": "scene-talk.narrate-returns-mine.you-lost-the-race-for-office",
       "move": "narrate-returns-mine",
       "kind": "spoken",
-      "text": "You take it.",
+      "text": "You lost the race for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -87735,39 +87739,14 @@
           "step": "narrate",
           "move": "returns-mine",
           "role": "narrator",
-          "requiresFacts": ["won"]
+          "requiresFacts": ["lost", "office"],
+          "excludesFacts": ["several"]
         }
       ],
       "bearing": "calm",
       "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": ["close-count-ends-in-a-concession"]
-    },
-    {
-      "key": "scene-talk.narrate-returns-mine.you-lost",
-      "move": "narrate-returns-mine",
-      "kind": "spoken",
-      "text": "You lost.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-mine",
-          "role": "narrator",
-          "requiresFacts": ["lost"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
+      "author": "Story B (SB7 round 4, one-seat nights)",
+      "date": "2026-12-05",
       "tag": {
         "move": "narrate",
         "key": "election-day"
@@ -101275,10 +101254,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-call.that-s-the-last-place-winner-wins-the-race-for-office",
+      "key": "scene-talk.narrate-returns-call.the-race-for-office-is-decided-and-you-won-it",
       "move": "narrate-returns-call",
       "kind": "spoken",
-      "text": "That's the last place. {winner} wins the race for {office}.",
+      "text": "The race for {office} is decided, and you won it.",
       "uses": [
         {
           "subject": "scene",
@@ -101287,42 +101266,14 @@
           "step": "narrate",
           "move": "returns-call",
           "role": "narrator",
-          "requiresFacts": ["winner", "office"]
+          "requiresFacts": ["won", "office"],
+          "excludesFacts": ["several"]
         }
       ],
       "bearing": "calm",
       "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": [
-        "both-camps-fill-the-same-room-on-election-night",
-        "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.narrate-returns-call.the-race-for-office-is-decided-winner-wins-it-with-cast-ballots-in-the-count",
-      "move": "narrate-returns-call",
-      "kind": "spoken",
-      "text": "The race for {office} is decided: {winner} wins it, with {cast} ballots in the count.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-call",
-          "role": "narrator",
-          "requiresFacts": ["winner", "office", "cast"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
+      "author": "Story B (SB7 round 4, one-seat nights)",
+      "date": "2026-12-05",
       "tag": {
         "move": "narrate",
         "key": "election-day"
@@ -101345,7 +101296,8 @@
           "step": "narrate",
           "move": "returns-call",
           "role": "narrator",
-          "requiresFacts": ["winner", "office"]
+          "requiresFacts": ["winner", "office"],
+          "excludesFacts": ["several", "won"]
         }
       ],
       "bearing": "calm",
@@ -101374,7 +101326,8 @@
           "step": "narrate",
           "move": "returns-call",
           "role": "narrator",
-          "requiresFacts": ["winner", "office"]
+          "requiresFacts": ["winner", "office"],
+          "excludesFacts": ["several", "won"]
         }
       ],
       "bearing": "calm",
@@ -101391,10 +101344,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-unopposed.nobody-ran-against-winner-for-office-and-the-count-shows-cast-ballots-all-with-o",
+      "key": "scene-talk.narrate-returns-unopposed.nobody-ran-against-you-for-office-and-the-count-is-in",
       "move": "narrate-returns-unopposed",
       "kind": "spoken",
-      "text": "Nobody ran against {winner} for {office}, and the count shows {cast} ballots, all with one name on them.",
+      "text": "Nobody ran against you for {office}, and the count is in.",
       "uses": [
         {
           "subject": "scene",
@@ -101403,13 +101356,13 @@
           "step": "narrate",
           "move": "returns-unopposed",
           "role": "narrator",
-          "requiresFacts": ["winner", "office", "cast"]
+          "requiresFacts": ["won", "office"]
         }
       ],
       "bearing": "calm",
       "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
+      "author": "Story B (SB7 round 4, one-seat nights)",
+      "date": "2026-12-05",
       "tag": {
         "move": "narrate",
         "key": "election-day"
@@ -101432,7 +101385,8 @@
           "step": "narrate",
           "move": "returns-unopposed",
           "role": "narrator",
-          "requiresFacts": ["winner", "office"]
+          "requiresFacts": ["winner", "office"],
+          "excludesFacts": ["won"]
         }
       ],
       "bearing": "calm",
@@ -101449,10 +101403,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-mine.the-last-place-reports-and-the-race-goes-to-winner-it-isn-t-you",
+      "key": "scene-talk.narrate-returns-mine.when-the-final-numbers-post-for-office-your-name-is-not-at-the-top",
       "move": "narrate-returns-mine",
       "kind": "spoken",
-      "text": "The last place reports, and the race goes to {winner}. It isn't you.",
+      "text": "When the final numbers post for {office}, your name is not at the top.",
       "uses": [
         {
           "subject": "scene",
@@ -101461,71 +101415,14 @@
           "step": "narrate",
           "move": "returns-mine",
           "role": "narrator",
-          "requiresFacts": ["lost", "winner"]
+          "requiresFacts": ["lost", "office"],
+          "excludesFacts": ["several"]
         }
       ],
       "bearing": "calm",
       "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": [
-        "a-winner-waits-by-the-phone-for-a-concession",
-        "concession-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.narrate-returns-mine.when-the-final-numbers-post-winner-is-the-name-at-the-top-yours-is-below-it",
-      "move": "narrate-returns-mine",
-      "kind": "spoken",
-      "text": "When the final numbers post, {winner} is the name at the top. Yours is below it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-mine",
-          "role": "narrator",
-          "requiresFacts": ["lost", "winner"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": [
-        "a-winner-waits-by-the-phone-for-a-concession",
-        "concession-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.narrate-returns-mine.every-place-is-in-winner-takes-it-and-the-count-doesn-t-change-from-here",
-      "move": "narrate-returns-mine",
-      "kind": "spoken",
-      "text": "Every place is in. {winner} takes it, and the count doesn't change from here.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-mine",
-          "role": "narrator",
-          "requiresFacts": ["lost", "winner"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
+      "author": "Story B (SB7 round 4, one-seat nights)",
+      "date": "2026-12-05",
       "tag": {
         "move": "narrate",
         "key": "election-day"
@@ -107311,6 +107208,284 @@
       },
       "bearing": "firm",
       "elements": ["asked-by-someone-already-involved-the-volunteer-says-yes"]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.winners-take-seats-seats-for-office",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "{winners} take {seats} seats for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "seats", "winners", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7, a race for several seats)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "top-finishers-within-a-point",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.the-race-for-office-has-seats-winners-winners",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "The race for {office} has {seats} winners: {winners}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "seats", "winners", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7, a race for several seats)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "top-finishers-within-a-point",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.the-voters-chose-seats-people-for-office-winners",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "The voters chose {seats} people for {office}: {winners}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "seats", "winners", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7, a race for several seats)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "top-finishers-within-a-point",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.nothing-left-to-report-can-change-the-result-winners-take-seats-seats-for-office",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "Nothing left to report can change the result: {winners} take {seats} seats for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "seats", "winners", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7, a race for several seats)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "top-finishers-within-a-point",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.every-ballot-is-counted-and-seats-people-won-seats-for-office-winners",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "Every ballot is counted, and {seats} people won seats for {office}: {winners}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "seats", "winners", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7 round 4, one-seat nights)",
+      "date": "2026-12-05",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "top-finishers-within-a-point",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-call.the-count-is-in-for-office-winners-won-seats-seats",
+      "move": "narrate-returns-call",
+      "kind": "spoken",
+      "text": "The count is in for {office}. {winners} won {seats} seats.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-call",
+          "role": "narrator",
+          "requiresFacts": ["several", "seats", "winners", "office"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7, a race for several seats)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": [
+        "top-finishers-within-a-point",
+        "both-camps-fill-the-same-room-on-election-night"
+      ]
+    },
+    {
+      "key": "scene-talk.narrate-returns-mine.your-name-is-among-the-seats-the-voters-chose",
+      "move": "narrate-returns-mine",
+      "kind": "spoken",
+      "text": "Your name is among the {seats} the voters chose.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-mine",
+          "role": "narrator",
+          "requiresFacts": ["won", "several", "seats"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7b, a race for several seats)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": ["close-count-ends-in-a-concession"]
+    },
+    {
+      "key": "scene-talk.narrate-returns-mine.you-are-one-of-the-seats-winners",
+      "move": "narrate-returns-mine",
+      "kind": "spoken",
+      "text": "You are one of the {seats} winners.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-mine",
+          "role": "narrator",
+          "requiresFacts": ["won", "several", "seats"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7b, a race for several seats)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": ["close-count-ends-in-a-concession"]
+    },
+    {
+      "key": "scene-talk.narrate-returns-mine.your-name-is-not-among-the-seats-the-voters-chose",
+      "move": "narrate-returns-mine",
+      "kind": "spoken",
+      "text": "Your name is not among the {seats} the voters chose.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-mine",
+          "role": "narrator",
+          "requiresFacts": ["lost", "several", "seats"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7b, a race for several seats)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": ["close-count-ends-in-a-concession"]
+    },
+    {
+      "key": "scene-talk.narrate-returns-mine.you-are-not-one-of-the-seats-winners",
+      "move": "narrate-returns-mine",
+      "kind": "spoken",
+      "text": "You are not one of the {seats} winners.",
+      "uses": [
+        {
+          "subject": "scene",
+          "purpose": "election-night",
+          "key": "election-day",
+          "step": "narrate",
+          "move": "returns-mine",
+          "role": "narrator",
+          "requiresFacts": ["lost", "several", "seats"]
+        }
+      ],
+      "bearing": "calm",
+      "origin": "authored",
+      "author": "Story B (SB7b, a race for several seats)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "narrate",
+        "key": "election-day"
+      },
+      "elements": ["close-count-ends-in-a-concession"]
     }
   ]
 }
