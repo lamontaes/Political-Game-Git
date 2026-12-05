@@ -107443,32 +107443,6 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.state-tell.running-for-office-isn-t-what-people-picture-even-when-the-party-is-the-one-aski",
-      "move": "state-tell",
-      "kind": "spoken",
-      "text": "Running for {office} isn't what people picture, even when the party is the one asking. It takes more hours than most people expect, and a lot more sitting through meetings once you win.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "state",
-          "move": "tell",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "requiresFacts": ["cause-party-asked", "office"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "tell",
-        "key": "routine"
-      },
-      "bearing": "firm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
       "key": "scene-talk.state-tell.i-won-t-tell-you-to-run-just-because-the-party-asked-and-i-won-t-tell-you-not-to",
       "move": "state-tell",
       "kind": "spoken",
