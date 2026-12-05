@@ -197,6 +197,7 @@
         "tests/src/core2/candidacy-open-seat.test.ts",
         "tests/src/core2/candidacy.test.ts",
         "tests/src/core2/carry-ask-played.test.ts",
+        "tests/src/core2/century-board-seats.test.ts",
         "tests/src/core2/civic-inputs.test.ts",
         "tests/src/core2/civic-joint-use.test.ts",
         "tests/src/core2/civic-roles.test.ts",
