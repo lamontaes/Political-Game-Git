@@ -3159,60 +3159,6 @@
       "elements": ["concession-congratulates-by-a-call-mentioned-in-passing"]
     },
     {
-      "key": "scene-talk.follow-plea.please-for-everyone-who-worked-on-office-make-the-call",
-      "move": "follow-plea",
-      "kind": "spoken",
-      "text": "Please, for everyone who worked on the race for {office}, make the call.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "plea",
-          "role": "asker",
-          "purpose": "concession-call",
-          "key": "loss",
-          "after": ["refuse"],
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "plea",
-        "key": "loss"
-      },
-      "elements": ["concession-night-situation"]
-    },
-    {
-      "key": "scene-talk.follow-plea.i-know-it-hurts-please-call-opponent",
-      "move": "follow-plea",
-      "kind": "spoken",
-      "text": "I know it hurts. Please call {opponent}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "plea",
-          "role": "asker",
-          "purpose": "concession-call",
-          "key": "loss",
-          "after": ["refuse"],
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "tender",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "plea",
-        "key": "loss"
-      },
-      "elements": ["concession-night-situation"]
-    },
-    {
       "key": "scene-talk.close-thank.thank-you-for-calling-opponent-it-was-a-gracious-thing-to-do",
       "move": "close-thank",
       "kind": "spoken",
@@ -3961,32 +3907,6 @@
         "key": "honor"
       },
       "elements": ["victory-night-situation"]
-    },
-    {
-      "key": "scene-talk.follow-accept.good-place-is-glad-it-s-you",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Good. {place} is glad it's you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": ["answer", "tell"],
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "glad",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      }
     },
     {
       "key": "scene-talk.follow-press.that-s-not-an-answer-what-will-you-do-first-for-place",
@@ -85486,33 +85406,6 @@
         "key": "honor"
       },
       "elements": ["victory-first-act-is-about-what-people-pay"]
-    },
-    {
-      "key": "scene-talk.follow-accept.that-will-play-well-and-opponent-will-hear-it-too",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That will play well, and {opponent} will hear it too.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "victory-night",
-          "key": "honor",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "after": "tell",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      },
-      "elements": ["victory-opponent-thanked-by-office-not-name"]
     },
     {
       "key": "scene-talk.follow-accept.good-that-s-the-line-for-office-i-ll-have-it-ready-for-the-screens",
