@@ -107670,10 +107670,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.money-for-one-you-ll-be-paying-a-lot-of-it-out-of-your-own-pocket-until-office-i",
+      "key": "scene-talk.follow-answer.it-costs-money-you-ll-be-paying-a-lot-of-it-out-of-your-own-pocket-until-office",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Money, for one. You'll be paying a lot of it out of your own pocket until {office} is decided.",
+      "text": "It costs money. You'll be paying a lot of it out of your own pocket until {office} is decided.",
       "uses": [
         {
           "subject": "scene",
@@ -107697,10 +107697,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.how-public-it-is-for-another-until-office-is-decided-everyone-will-have-an-opini",
+      "key": "scene-talk.follow-answer.everything-about-you-gets-public-until-office-is-decided-everyone-will-have-an-o",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "How public it is, for another. Until {office} is decided, everyone will have an opinion about your job and your past.",
+      "text": "Everything about you gets public. Until {office} is decided, everyone will have an opinion about your job and your past.",
       "uses": [
         {
           "subject": "scene",
@@ -107889,7 +107889,7 @@
       "key": "scene-talk.follow-answer.talk-to-someone-who-lost-a-race-not-only-someone-who-won-they-can-tell-you-what",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Talk to someone who lost a race, not only someone who won. They can tell you what {office} really takes.",
+      "text": "Talk to someone who lost a race, not only someone who won. They can tell you what it takes to win {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -107913,10 +107913,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.talk-to-someone-who-has-run-before-they-can-tell-you-what-surprised-them-most-ab",
+      "key": "scene-talk.follow-answer.talk-to-someone-who-has-run-before-they-can-tell-you-what-surprised-them-most-be",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Talk to someone who has run before. They can tell you what surprised them most about {office}.",
+      "text": "Talk to someone who has run before. They can tell you what surprised them most before {office} was decided.",
       "uses": [
         {
           "subject": "scene",
@@ -108694,7 +108694,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.money-for-one-you-ll-be-paying-a-lot-of-it-out-of-your-own-pocket-until-office-i",
+          "after": "scene-talk.follow-answer.it-costs-money-you-ll-be-paying-a-lot-of-it-out-of-your-own-pocket-until-office",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108704,7 +108704,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.how-public-it-is-for-another-until-office-is-decided-everyone-will-have-an-opini",
+          "after": "scene-talk.follow-answer.everything-about-you-gets-public-until-office-is-decided-everyone-will-have-an-o",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108798,7 +108798,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.money-for-one-you-ll-be-paying-a-lot-of-it-out-of-your-own-pocket-until-office-i",
+          "after": "scene-talk.follow-answer.it-costs-money-you-ll-be-paying-a-lot-of-it-out-of-your-own-pocket-until-office",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108845,7 +108845,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.money-for-one-you-ll-be-paying-a-lot-of-it-out-of-your-own-pocket-until-office-i",
+          "after": "scene-talk.follow-answer.it-costs-money-you-ll-be-paying-a-lot-of-it-out-of-your-own-pocket-until-office",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108855,7 +108855,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.how-public-it-is-for-another-until-office-is-decided-everyone-will-have-an-opini",
+          "after": "scene-talk.follow-answer.everything-about-you-gets-public-until-office-is-decided-everyone-will-have-an-o",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
