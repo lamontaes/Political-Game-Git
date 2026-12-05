@@ -107469,10 +107469,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.state-tell.i-won-t-tell-you-to-run-first-and-i-won-t-tell-you-not-to-i-will-say-it-takes-mo",
+      "key": "scene-talk.state-tell.i-won-t-tell-you-to-run-and-i-won-t-tell-you-not-to-i-will-say-it-takes-more-of",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "I won't tell you to run, {first}, and I won't tell you not to. I will say it takes more of your life than most people expect.",
+      "text": "I won't tell you to run, and I won't tell you not to. I will say it takes more of your life than most people in {place} expect.",
       "uses": [
         {
           "subject": "scene",
@@ -107481,7 +107481,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "requiresFacts": ["cause-party-asked", "first"]
+          "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
       "origin": "authored",
@@ -107507,7 +107507,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.state-tell.i-won-t-tell-you-to-run-first-and-i-won-t-tell-you-not-to-i-will-say-it-takes-mo",
+          "after": "scene-talk.state-tell.i-won-t-tell-you-to-run-and-i-won-t-tell-you-not-to-i-will-say-it-takes-more-of",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -107596,10 +107596,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.i-mean-the-hours-first-and-strangers-stopping-you-to-talk-about-it",
+      "key": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-all-over-place-stopping-you-to-talk-about-it",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I mean the hours, {first}, and strangers stopping you to talk about it.",
+      "text": "I mean the hours, and strangers all over {place} stopping you to talk about it.",
       "uses": [
         {
           "subject": "scene",
@@ -107609,7 +107609,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.what-do-you-mean-by-that-name",
-          "requiresFacts": ["cause-party-asked", "first"]
+          "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
       "origin": "authored",
@@ -107623,10 +107623,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.most-of-your-free-time-at-first-first-and-more-once-the-race-is-on",
+      "key": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-in-place-knows-you-re-run",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Most of your free time at first, {first}, and more once the race is on.",
+      "text": "Most of your free time at first, and more once everyone in {place} knows you're running.",
       "uses": [
         {
           "subject": "scene",
@@ -107636,7 +107636,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.how-much-of-my-time-would-it-take-name",
-          "requiresFacts": ["cause-party-asked", "first"]
+          "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
       "origin": "authored",
@@ -107650,10 +107650,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.talk-to-someone-who-lost-a-race-not-only-someone-who-won-ask-each-of-them-what-w",
+      "key": "scene-talk.follow-answer.talk-to-someone-in-place-who-lost-a-race-not-only-someone-who-won-ask-each-of-th",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Talk to someone who lost a race, not only someone who won. Ask each of them what winning {office} cost.",
+      "text": "Talk to someone in {place} who lost a race, not only someone who won. Ask each of them what the race cost them.",
       "uses": [
         {
           "subject": "scene",
@@ -107663,7 +107663,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.who-should-i-talk-to-before-i-decide-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
       "origin": "authored",
@@ -107815,10 +107815,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.then-it-s-your-call-first-and-i-ll-help-whichever-way-you-go",
+      "key": "scene-talk.follow-accept.then-it-s-your-call-i-ll-help-whichever-way-you-go-here-in-place",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Then it's your call, {first}, and I'll help whichever way you go.",
+      "text": "Then it's your call. I'll help whichever way you go, here in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -107828,7 +107828,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "disagree",
-          "requiresFacts": ["cause-party-asked", "first"]
+          "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
       "origin": "authored",
@@ -107842,10 +107842,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.i-understand-first-you-know-your-own-situation-better-than-i-do",
+      "key": "scene-talk.follow-accept.i-understand-you-know-your-own-situation-in-place-better-than-i-do",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "I understand, {first}. You know your own situation better than I do.",
+      "text": "I understand. You know your own situation in {place} better than I do.",
       "uses": [
         {
           "subject": "scene",
@@ -107855,7 +107855,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "disagree",
-          "requiresFacts": ["cause-party-asked", "first"]
+          "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
       "origin": "authored",
@@ -108034,10 +108034,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-press.then-ask-the-party-straight-out-why-they-picked-you-first-you-re-owed-an-answer",
+      "key": "scene-talk.follow-press.then-ask-the-party-straight-out-why-they-picked-you-for-office-you-re-owed-an-an",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Then ask the party straight out why they picked you, {first}. You're owed an answer before you decide.",
+      "text": "Then ask the party straight out why they picked you for {office}. You're owed an answer before you decide.",
       "uses": [
         {
           "subject": "scene",
@@ -108047,7 +108047,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-disagree.it-isn-t-the-running-that-worries-me-name-it-s-the-party-s-reasons-for-asking",
-          "requiresFacts": ["cause-party-asked", "first"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108115,10 +108115,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-thank.i-m-glad-you-said-it-first-most-people-who-run-for-office-wonder-the-same-thing",
+      "key": "scene-talk.follow-thank.i-m-glad-you-said-it-most-people-who-run-for-office-in-place-wonder-the-same-thi",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "I'm glad you said it, {first}. Most people who run for office wonder the same thing.",
+      "text": "I'm glad you said it. Most people who run for office in {place} wonder the same thing.",
       "uses": [
         {
           "subject": "scene",
@@ -108128,7 +108128,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-answer.whether-i-d-be-any-good-at-it-name",
-          "requiresFacts": ["cause-party-asked", "first"]
+          "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
       "origin": "authored",
@@ -108142,10 +108142,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-promise.whichever-way-you-go-first-i-ll-still-be-on-your-side",
+      "key": "scene-talk.follow-promise.whichever-way-you-go-i-ll-still-be-on-your-side-here-in-place",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "Whichever way you go, {first}, I'll still be on your side.",
+      "text": "Whichever way you go, I'll still be on your side, here in {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -108155,7 +108155,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "thank",
-          "requiresFacts": ["cause-party-asked", "first"]
+          "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
       "origin": "authored",
@@ -108262,7 +108262,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.i-mean-the-hours-first-and-strangers-stopping-you-to-talk-about-it",
+          "after": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-all-over-place-stopping-you-to-talk-about-it",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108272,7 +108272,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-first-and-more-once-the-race-is-on",
+          "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-in-place-knows-you-re-run",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108326,7 +108326,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-first-and-more-once-the-race-is-on",
+          "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-in-place-knows-you-re-run",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108353,7 +108353,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.i-mean-the-hours-first-and-strangers-stopping-you-to-talk-about-it",
+          "after": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-all-over-place-stopping-you-to-talk-about-it",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108363,7 +108363,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-first-and-more-once-the-race-is-on",
+          "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-in-place-knows-you-re-run",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108373,7 +108373,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.talk-to-someone-who-lost-a-race-not-only-someone-who-won-ask-each-of-them-what-w",
+          "after": "scene-talk.follow-answer.talk-to-someone-in-place-who-lost-a-race-not-only-someone-who-won-ask-each-of-th",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108388,10 +108388,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.close-promise.the-party-asked-you-first-and-it-will-want-an-answer-that-part-is-yours",
+      "key": "scene-talk.close-promise.the-party-in-place-asked-you-and-it-will-want-an-answer-that-part-is-yours",
       "move": "close-promise",
       "kind": "spoken",
-      "text": "The party asked you, {first}, and it will want an answer. That part is yours.",
+      "text": "The party in {place} asked you, and it will want an answer. That part is yours.",
       "uses": [
         {
           "subject": "scene",
@@ -108400,7 +108400,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "requiresFacts": ["cause-party-asked", "first"]
+          "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
       "origin": "authored",
