@@ -107564,16 +107564,6 @@
           "key": "routine",
           "after": "scene-talk.reply-ask.who-should-i-talk-to-before-i-decide-name",
           "requiresFacts": ["cause-party-asked", "place"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.reply-ask.and-if-they-won-t-give-me-a-straight-answer-who-else-should-i-talk-to-name",
-          "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
       "origin": "authored",
@@ -108429,16 +108419,6 @@
           "key": "routine",
           "after": "scene-talk.reply-ask.before-i-decide-how-much-of-my-time-would-it-take-name",
           "requiresFacts": ["cause-party-asked", "office"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.reply-ask.and-if-they-give-me-an-answer-i-believe-how-much-of-my-time-would-it-take-name",
-          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108560,15 +108540,15 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-ask.and-if-they-give-me-an-answer-i-believe-how-much-of-my-time-would-it-take-name",
-      "move": "reply-ask",
+      "key": "scene-talk.reply-thank.thank-you-name-i-ll-ask-the-party-that-first",
+      "move": "reply-thank",
       "kind": "spoken",
-      "text": "And if they give me an answer I believe, how much of my time would it take, {name}?",
+      "text": "Thank you, {name}. I'll ask the party that first.",
       "uses": [
         {
           "subject": "scene",
           "step": "reply",
-          "move": "ask",
+          "move": "thank",
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
@@ -108580,37 +108560,37 @@
       "author": "Story B (SB2)",
       "date": "2026-12-05",
       "tag": {
-        "move": "ask",
+        "move": "thank",
         "key": "routine"
       },
-      "bearing": "plain",
+      "bearing": "warm",
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-ask.and-if-they-won-t-give-me-a-straight-answer-who-else-should-i-talk-to-name",
-      "move": "reply-ask",
+      "key": "scene-talk.follow-promise.good-whatever-they-tell-you-bring-it-back-to-me-and-we-ll-weigh-it-together-in-p",
+      "move": "follow-promise",
       "kind": "spoken",
-      "text": "And if they won't give me a straight answer, who else should I talk to, {name}?",
+      "text": "Good. Whatever they tell you, bring it back to me and we'll weigh it together in {place}.",
       "uses": [
         {
           "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "press",
-          "requiresFacts": ["cause-party-asked", "name"]
+          "after": "scene-talk.reply-thank.thank-you-name-i-ll-ask-the-party-that-first",
+          "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
       "origin": "authored",
       "author": "Story B (SB2)",
       "date": "2026-12-05",
       "tag": {
-        "move": "ask",
+        "move": "promise",
         "key": "routine"
       },
-      "bearing": "plain",
+      "bearing": "steady",
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     }
   ]
