@@ -103,6 +103,7 @@ import {
   ELECTIONS_MODULE_ID,
   petitionOf,
   playerContests,
+  checkEligibility,
   contestOf,
 } from "../core2/modules/elections";
 import {
@@ -2545,7 +2546,20 @@ export class DevMode {
       input.event !== "may-file"
     )
       throw new Error("Unknown event.");
-    const mayFile = () => playerContests(this.api).length > 0;
+    // The seats the player's own character may file for today: the races whose window is open and
+    // that the clerk's own check (`checkEligibility`: age, residency, one filing) takes from them, so a
+    // run never stops on a seat they are too young for.
+    const fileable = () => {
+      const personId = this.player?.personId ?? this.core.playerId;
+      return playerContests(this.api).filter(
+        (contest) =>
+          !personId ||
+          checkEligibility(this.api, personId, contest.id).every(
+            (check) => check.met,
+          ),
+      );
+    };
+    const mayFile = () => fileable().length > 0;
     const sceneType = input.scene
       ? SITUATION_LIBRARY.types.find((t) => t.key === input.scene)
       : undefined;
@@ -2692,7 +2706,7 @@ export class DevMode {
       }
       if (input.event === "may-file" && mayFile()) {
         reason = "event";
-        records = playerContests(this.api).map((c) => c.id);
+        records = fileable().map((c) => c.id);
         break;
       }
       if (input.event === "scene" && sceneCount() > sceneBefore) {
