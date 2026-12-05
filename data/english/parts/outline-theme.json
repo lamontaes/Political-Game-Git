@@ -5633,6 +5633,84 @@
       "author": "the stand-and-close writer",
       "date": "2026-11-24",
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
+    },
+    {
+      "key": "outline-theme.today.nat-here-s-how-i-see-it",
+      "move": "today",
+      "kind": "spoken",
+      "text": "Here's how I see it. {today}",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today"]
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-analytical",
+        "personality-v1:facet-practical"
+      ],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.today.nat-start-from-what-people-can-see-for-themselves",
+      "move": "today",
+      "kind": "spoken",
+      "text": "Start from what people can see for themselves: {today-clause}",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "today",
+          "tie": "stand",
+          "requiresFacts": ["today-clause"]
+        }
+      ],
+      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["diagnosis-before-acts"]
+    },
+    {
+      "key": "outline-theme.contrast.nat-i-ve-heard-the-argument-from-people-who-would-and-it-deserves-an-answe",
+      "move": "contrast",
+      "kind": "spoken",
+      "text": "I've heard the argument from people who would {other-side}, and it deserves an answer.",
+      "uses": [
+        {
+          "subject": "state-of-the-union",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        },
+        {
+          "subject": "state-of-the-state",
+          "role": "contrast",
+          "tie": "stand",
+          "requiresFacts": ["other-side"]
+        }
+      ],
+      "lean": ["personality-v1:facet-polite", "personality-v1:facet-mediating"],
+      "origin": "authored",
+      "author": "Story Speeches",
+      "date": "2026-12-02",
+      "elements": ["inaugural-point-opens-on-a-contrast"]
     }
   ]
 }
