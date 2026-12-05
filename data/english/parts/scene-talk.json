@@ -107897,10 +107897,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-promise.that-is-worth-thinking-about-and-whether-you-run-or-not-i-ll-stand-by-you-just-d",
+      "key": "scene-talk.follow-promise.that-is-worth-thinking-about-and-whether-you-run-or-not-i-ll-stand-by-you-in-pla",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "That is worth thinking about, and whether you run or not, I'll stand by you. Just don't answer the party in {place} until you've slept on it.",
+      "text": "That is worth thinking about, and whether you run or not, I'll stand by you in {place}.",
       "uses": [
         {
           "subject": "scene",
