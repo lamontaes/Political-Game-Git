@@ -98580,7 +98580,7 @@
       "key": "scene-talk.follow-thank.say-it-exactly-like-that-at-the-table-and-they-ll-hear-it-people-remember-who-di",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "Say it exactly like that at the table, and they'll hear it. People remember who didn't gloat, {opponent} included.",
+      "text": "Say it exactly like that to them, and they'll hear it. People remember who didn't gloat, {opponent} included.",
       "uses": [
         {
           "subject": "scene",
