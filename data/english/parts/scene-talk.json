@@ -107596,10 +107596,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-all-over-place-stopping-you-to-talk-about-it",
+      "key": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-all-over-place-stopping-you-to-talk-about-the-rac",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I mean the hours, and strangers all over {place} stopping you to talk about it.",
+      "text": "I mean the hours, and strangers all over {place} stopping you to talk about the race.",
       "uses": [
         {
           "subject": "scene",
@@ -107827,7 +107827,88 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "disagree",
+          "after": "scene-talk.reply-disagree.i-d-rather-decide-whether-to-run-on-my-own-name",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.you-may-be-right-and-you-won-t-know-until-you-ask-someone-who-has-run-the-party",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "You may be right, and you won't know until you ask someone who has run. The party in {place} will want your answer soon.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-disagree.i-don-t-think-it-will-be-as-much-as-you-say-name",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-take-it-seriously-and-ask-people-who-have-run-what-they-gave-up-the-party-i",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then take it seriously, and ask people who have run what they gave up. The party in {place} will want your answer soon.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-disagree.i-m-not-sure-i-could-live-with-that-name",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.it-may-not-tell-you-everything-but-people-who-lost-remember-what-the-race-cost-t",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "It may not tell you everything, but people who lost remember what the race cost them. The party in {place} will want your answer soon.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-disagree.i-don-t-know-that-talking-to-people-who-lost-would-tell-me-much-name",
           "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
@@ -107869,10 +107950,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-ask.besides-that-what-worries-you-most-about-the-race-in-place",
+      "key": "scene-talk.follow-ask.what-worries-you-most-about-the-race-in-place",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "Besides that, what worries you most about the race in {place}?",
+      "text": "What worries you most about the race in {place}?",
       "uses": [
         {
           "subject": "scene",
@@ -107901,6 +107982,33 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
+          "after": "scene-talk.reply-tell.hearing-what-a-race-can-cost-makes-me-think-twice-name",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-ask.is-that-what-worries-you-most-about-the-race-in-place-or-is-there-more",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Is that what worries you most about the race in {place}, or is there more?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
           "after": "scene-talk.reply-tell.the-hours-scare-me-a-little-name",
           "requiresFacts": ["cause-party-asked", "place"]
         },
@@ -107912,16 +108020,6 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-tell.giving-up-that-much-free-time-scares-me-a-little-name",
-          "requiresFacts": ["cause-party-asked", "place"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.reply-tell.hearing-what-a-race-can-cost-makes-me-think-twice-name",
           "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
@@ -107948,7 +108046,17 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.besides-that-what-worries-you-most-about-the-race-in-place",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-the-race-in-place",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.is-that-what-worries-you-most-about-the-race-in-place-or-is-there-more",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -107975,7 +108083,17 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.besides-that-what-worries-you-most-about-the-race-in-place",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-the-race-in-place",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.is-that-what-worries-you-most-about-the-race-in-place-or-is-there-more",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108002,7 +108120,17 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.besides-that-what-worries-you-most-about-the-race-in-place",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-the-race-in-place",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.is-that-what-worries-you-most-about-the-race-in-place-or-is-there-more",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108038,33 +108166,6 @@
       "date": "2026-12-04",
       "tag": {
         "move": "press",
-        "key": "routine"
-      },
-      "bearing": "firm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.reply-disagree.i-d-rather-keep-that-to-myself-name",
-      "move": "reply-disagree",
-      "kind": "spoken",
-      "text": "I'd rather keep that to myself, {name}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "ask",
-          "requiresFacts": ["cause-party-asked", "name"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "disagree",
         "key": "routine"
       },
       "bearing": "firm",
@@ -108137,7 +108238,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-all-over-place-stopping-you-to-talk-about-it",
+          "after": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-all-over-place-stopping-you-to-talk-about-the-rac",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108218,7 +108319,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-all-over-place-stopping-you-to-talk-about-it",
+          "after": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-all-over-place-stopping-you-to-talk-about-the-rac",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108326,7 +108427,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-all-over-place-stopping-you-to-talk-about-it",
+          "after": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-all-over-place-stopping-you-to-talk-about-the-rac",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
