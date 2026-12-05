@@ -107443,10 +107443,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.state-tell.running-for-office-isn-t-what-people-picture-it-takes-more-hours-than-most-peopl",
+      "key": "scene-talk.state-tell.running-for-office-isn-t-what-people-picture-even-when-the-party-is-the-one-aski",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "Running for {office} isn't what people picture. It takes more hours than most people expect, and a lot more sitting through meetings once you win.",
+      "text": "Running for {office} isn't what people picture, even when the party is the one asking. It takes more hours than most people expect, and a lot more sitting through meetings once you win.",
       "uses": [
         {
           "subject": "scene",
@@ -107469,10 +107469,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.state-tell.i-won-t-tell-you-to-run-and-i-won-t-tell-you-not-to-i-will-say-it-takes-more-of",
+      "key": "scene-talk.state-tell.i-won-t-tell-you-to-run-just-because-the-party-asked-and-i-won-t-tell-you-not-to",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "I won't tell you to run, and I won't tell you not to. I will say it takes more of your life than most people in {place} expect.",
+      "text": "I won't tell you to run just because the party asked, and I won't tell you not to. I will say it takes more of your life than most people in {place} expect.",
       "uses": [
         {
           "subject": "scene",
@@ -107507,7 +107507,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.state-tell.i-won-t-tell-you-to-run-and-i-won-t-tell-you-not-to-i-will-say-it-takes-more-of",
+          "after": "scene-talk.state-tell.i-won-t-tell-you-to-run-just-because-the-party-asked-and-i-won-t-tell-you-not-to",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -107522,10 +107522,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-ask.how-much-of-my-time-would-it-take-name",
+      "key": "scene-talk.reply-ask.before-i-decide-how-much-of-my-time-would-it-take-name",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "How much of my time would it take, {name}?",
+      "text": "Before I decide, how much of my time would it take, {name}?",
       "uses": [
         {
           "subject": "scene",
@@ -107635,7 +107635,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-ask.how-much-of-my-time-would-it-take-name",
+          "after": "scene-talk.reply-ask.before-i-decide-how-much-of-my-time-would-it-take-name",
           "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
@@ -107677,10 +107677,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-disagree.i-d-rather-decide-this-on-my-own-name",
+      "key": "scene-talk.reply-disagree.i-d-rather-decide-whether-to-run-on-my-own-name",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "I'd rather decide this on my own, {name}.",
+      "text": "I'd rather decide whether to run on my own, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -107714,10 +107714,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-thank.thanks-for-taking-the-time-name-i-ll-think-it-over",
+      "key": "scene-talk.reply-thank.thanks-for-taking-the-time-name-i-ll-think-about-whether-to-run",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thanks for taking the time, {name}. I'll think it over.",
+      "text": "Thanks for taking the time, {name}. I'll think about whether to run.",
       "uses": [
         {
           "subject": "scene",
@@ -107815,10 +107815,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.i-understand-you-know-your-own-situation-in-place-better-than-i-do",
+      "key": "scene-talk.follow-accept.i-understand-it-s-your-call-but-the-party-in-place-will-want-an-answer-so-don-t",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "I understand. You know your own situation in {place} better than I do.",
+      "text": "I understand. It's your call, but the party in {place} will want an answer, so don't let it sit too long.",
       "uses": [
         {
           "subject": "scene",
@@ -107911,7 +107911,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-tell.i-ll-need-some-time-with-that-name",
+          "after": "scene-talk.reply-tell.that-makes-me-think-twice-name",
           "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
@@ -108115,10 +108115,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-name-that-s-useful-to-know",
+      "key": "scene-talk.reply-thank.thank-you-name-i-hadn-t-thought-about-strangers-stopping-me-to-talk",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you, {name}. That's useful to know.",
+      "text": "Thank you, {name}. I hadn't thought about strangers stopping me to talk.",
       "uses": [
         {
           "subject": "scene",
@@ -108127,7 +108127,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "answer",
+          "after": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-all-over-place-stopping-you-to-talk-about-it",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108142,10 +108142,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-thank.i-needed-to-hear-that-name-thank-you",
+      "key": "scene-talk.reply-thank.i-needed-to-hear-that-name-i-ll-see-how-much-free-time-i-can-spare",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "I needed to hear that, {name}. Thank you.",
+      "text": "I needed to hear that, {name}. I'll see how much free time I can spare.",
       "uses": [
         {
           "subject": "scene",
@@ -108154,7 +108154,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "answer",
+          "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-in-place-knows-you-re-run",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108169,10 +108169,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-name-i-ll-weigh-that",
+      "key": "scene-talk.reply-thank.thank-you-name-i-ll-find-someone-who-lost-a-race-and-ask",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you, {name}. I'll weigh that.",
+      "text": "Thank you, {name}. I'll find someone who lost a race and ask.",
       "uses": [
         {
           "subject": "scene",
@@ -108181,7 +108181,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "answer",
+          "after": "scene-talk.follow-answer.talk-to-someone-in-place-who-lost-a-race-not-only-someone-who-won-ask-each-of-th",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108233,10 +108233,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-tell.i-ll-need-some-time-with-that-name",
+      "key": "scene-talk.reply-tell.that-makes-me-think-twice-name",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I'll need some time with that, {name}.",
+      "text": "That makes me think twice, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -108287,10 +108287,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-disagree.i-m-not-sure-that-would-work-for-me-name",
+      "key": "scene-talk.reply-disagree.i-m-not-sure-i-could-live-with-that-name",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "I'm not sure that would work for me, {name}.",
+      "text": "I'm not sure I could live with that, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -108311,7 +108311,24 @@
           "key": "routine",
           "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-in-place-knows-you-re-run",
           "requiresFacts": ["cause-party-asked", "name"]
-        },
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "disagree",
+        "key": "routine"
+      },
+      "bearing": "guarded",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-disagree.i-don-t-know-that-talking-to-people-who-lost-would-tell-me-much-name",
+      "move": "reply-disagree",
+      "kind": "spoken",
+      "text": "I don't know that talking to people who lost would tell me much, {name}.",
+      "uses": [
         {
           "subject": "scene",
           "step": "reply",
