@@ -191,7 +191,7 @@
     "session-hours": "How far into the canvassing session this door came, as people say a span (\"an hour\", \"two hours\"), from the door's cause record.",
     "session-early": "\"yes\" when the door came in the first half hour of the canvassing session, from the door's cause record.",
     "age-band": "The resident's age band as plain words (\"young\", \"middle-aged\", \"older\"), from the resident's birth record.",
-    "takes-office": "The day the winner of a one-seat race takes the seat, as people say it, from the result record's takes-office day (left out when the day is not ahead)."
+    "takes-office": "The day the winner of a one-seat race's term begins, as people say it, from the result record's takes-office day (left out when the day is not ahead)."
   },
   "maxWords": 70,
   "parts": [
@@ -87700,10 +87700,10 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-returns-mine.you-take-office-on-takes-office",
+      "key": "scene-talk.narrate-returns-mine.your-term-begins-on-takes-office",
       "move": "narrate-returns-mine",
       "kind": "spoken",
-      "text": "You take office on {takes-office}.",
+      "text": "Your term begins on {takes-office}.",
       "uses": [
         {
           "subject": "scene",
