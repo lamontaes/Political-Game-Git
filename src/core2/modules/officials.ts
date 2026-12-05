@@ -1414,9 +1414,10 @@ function officialSpec(api: CoreAPI, input: SeatInput): Spec {
               ? 30
               : bodyKind === "us-house"
                 ? 25
-                : // A state chamber's own age (the clerk's), the table's 21 else.
+                : // A state chamber's own age (the clerk's), the tenure table's
+                  // minimum age at a first term else.
                   Math.max(
-                    21,
+                    TENURE["minimumAgeAtFirstTerm"]!.value,
                     stateAge({
                       bodyKind,
                       officeKind: input.officeKind,
