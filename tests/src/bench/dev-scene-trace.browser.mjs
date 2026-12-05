@@ -61,9 +61,14 @@ try {
   await first.locator("details > summary").click();
   // A type that only takes its module's writer says why; a type a record of its cause stages is
   // forced and the day shows whether the director staged it.
-  const dated = types.locator("li", { hasText: /^date:/ }).first();
-  const reason = await dated.locator("> div").first().innerText();
-  console.log(`date: ${reason}`);
+  // The scenes a record of their cause stages are forced; one only its module's writer can cause
+  // (the type `date` was one before the map was measured on the player's own world) says why.
+  const writerOnly = types
+    .locator("li", { hasText: /module's own writer/ })
+    .first();
+  await writerOnly.waitFor();
+  const reason = await writerOnly.locator("> div").first().innerText();
+  console.log(`A scene only its writer causes: ${reason}`);
   assert.match(reason, /module's own writer/);
   const back = types.locator("li", { hasText: /^return:/ }).first();
   await back.scrollIntoViewIfNeeded();
