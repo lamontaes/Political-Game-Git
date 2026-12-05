@@ -1,4 +1,4 @@
-/* global process, console, document, getComputedStyle, URLSearchParams */
+/* global process, console, document, getComputedStyle, URL, URLSearchParams */
 // The race page's candidate list takes every whole candidate the sheet holds (S16, the deputy CTO's
 // Dec 4 assignment; the CTO's Dec 2 ruling: whole rows, and the panel fits the rows it shows), in a
 // real browser on the bench (npm run bench). A life in a world drawn from RACE_FIT_SEED (else a
