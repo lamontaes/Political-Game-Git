@@ -107677,10 +107677,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-disagree.i-d-rather-decide-whether-to-run-on-my-own-name",
+      "key": "scene-talk.reply-disagree.that-s-a-lot-to-take-on-and-i-d-rather-decide-whether-to-run-on-my-own-name",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "I'd rather decide whether to run on my own, {name}.",
+      "text": "That's a lot to take on, and I'd rather decide whether to run on my own, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -107827,7 +107827,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-disagree.i-d-rather-decide-whether-to-run-on-my-own-name",
+          "after": "scene-talk.reply-disagree.that-s-a-lot-to-take-on-and-i-d-rather-decide-whether-to-run-on-my-own-name",
           "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
@@ -107923,6 +107923,33 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
+      "key": "scene-talk.follow-promise.they-will-if-you-tell-them-you-are-asking-to-learn-not-to-judge-whether-you-run",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "They will, if you tell them you are asking to learn, not to judge. Whether you run or not, I'll stand by you, and so will plenty of people in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-thank.thank-you-name-i-ll-find-someone-who-lost-a-race-and-ask-though-i-doubt-they-ll",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
       "key": "scene-talk.follow-promise.whether-you-run-or-not-i-ll-stand-by-you-just-don-t-answer-the-party-in-place-un",
       "move": "follow-promise",
       "kind": "spoken",
@@ -107997,10 +108024,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-ask.is-that-what-worries-you-most-about-the-race-in-place-or-is-there-more",
+      "key": "scene-talk.follow-ask.is-there-anything-else-about-the-race-in-place-that-worries-you",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "Is that what worries you most about the race in {place}, or is there more?",
+      "text": "Is there anything else about the race in {place} that worries you?",
       "uses": [
         {
           "subject": "scene",
@@ -108056,7 +108083,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.is-that-what-worries-you-most-about-the-race-in-place-or-is-there-more",
+          "after": "scene-talk.follow-ask.is-there-anything-else-about-the-race-in-place-that-worries-you",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108093,7 +108120,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.is-that-what-worries-you-most-about-the-race-in-place-or-is-there-more",
+          "after": "scene-talk.follow-ask.is-there-anything-else-about-the-race-in-place-that-worries-you",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108130,7 +108157,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.is-that-what-worries-you-most-about-the-race-in-place-or-is-there-more",
+          "after": "scene-talk.follow-ask.is-there-anything-else-about-the-race-in-place-that-worries-you",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
