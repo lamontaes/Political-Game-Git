@@ -107443,10 +107443,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.state-tell.running-for-office-isn-t-what-people-picture-it-s-mostly-door-after-door-and-a-l",
+      "key": "scene-talk.state-tell.running-for-office-isn-t-what-people-picture-it-takes-more-hours-than-most-peopl",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "Running for {office} isn't what people picture. It's mostly door after door, and a lot of sitting through meetings once you win.",
+      "text": "Running for {office} isn't what people picture. It takes more hours than most people expect, and a lot more sitting through meetings once you win.",
       "uses": [
         {
           "subject": "scene",
@@ -107596,10 +107596,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.i-mean-evenings-and-weekends-first-and-strangers-stopping-you-to-talk-about-it",
+      "key": "scene-talk.follow-answer.i-mean-the-hours-first-and-strangers-stopping-you-to-talk-about-it",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I mean evenings and weekends, {first}, and strangers stopping you to talk about it.",
+      "text": "I mean the hours, {first}, and strangers stopping you to talk about it.",
       "uses": [
         {
           "subject": "scene",
@@ -107623,10 +107623,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.mostly-evenings-at-first-first-weekends-too-once-the-race-is-on",
+      "key": "scene-talk.follow-answer.most-of-your-free-time-at-first-first-and-more-once-the-race-is-on",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Mostly evenings at first, {first}. Weekends too, once the race is on.",
+      "text": "Most of your free time at first, {first}, and more once the race is on.",
       "uses": [
         {
           "subject": "scene",
@@ -107674,33 +107674,6 @@
         "key": "routine"
       },
       "bearing": "warm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.reply-disagree.i-don-t-know-that-the-party-picked-me-for-the-right-reasons-name",
-      "move": "reply-disagree",
-      "kind": "spoken",
-      "text": "I don't know that the party picked me for the right reasons, {name}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "tell",
-          "requiresFacts": ["cause-party-asked", "name"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "disagree",
-        "key": "routine"
-      },
-      "bearing": "guarded",
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
@@ -107842,10 +107815,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.alright-i-ve-said-what-i-think-about-office-i-ll-help-whichever-way-you-go",
+      "key": "scene-talk.follow-accept.then-it-s-your-call-first-and-i-ll-help-whichever-way-you-go",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. I've said what I think about {office}. I'll help whichever way you go.",
+      "text": "Then it's your call, {first}, and I'll help whichever way you go.",
       "uses": [
         {
           "subject": "scene",
@@ -107855,7 +107828,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "disagree",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -107893,33 +107866,6 @@
         "key": "routine"
       },
       "bearing": "warm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.follow-press.you-may-be-right-about-the-party-s-reasons-first-i-m-only-asking-you-to-be-sure",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "You may be right about the party's reasons, {first}. I'm only asking you to be sure the choice is yours.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.reply-disagree.i-don-t-know-that-the-party-picked-me-for-the-right-reasons-name",
-          "requiresFacts": ["cause-party-asked", "first"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "press",
-        "key": "routine"
-      },
-      "bearing": "firm",
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
@@ -108007,10 +107953,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-answer.the-money-name-i-don-t-know-how-i-d-pay-for-it",
+      "key": "scene-talk.reply-answer.the-money-name-i-don-t-know-how-i-d-pay-for-a-run",
       "move": "reply-answer",
       "kind": "spoken",
-      "text": "The money, {name}. I don't know how I'd pay for it.",
+      "text": "The money, {name}. I don't know how I'd pay for a run.",
       "uses": [
         {
           "subject": "scene",
@@ -108088,10 +108034,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-press.then-ask-the-party-straight-out-why-they-picked-you-you-re-owed-an-answer-before",
+      "key": "scene-talk.follow-press.then-ask-the-party-straight-out-why-they-picked-you-first-you-re-owed-an-answer",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Then ask the party straight out why they picked you. You're owed an answer before you decide about {office}.",
+      "text": "Then ask the party straight out why they picked you, {first}. You're owed an answer before you decide.",
       "uses": [
         {
           "subject": "scene",
@@ -108101,7 +108047,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-disagree.it-isn-t-the-running-that-worries-me-name-it-s-the-party-s-reasons-for-asking",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108154,7 +108100,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-answer.the-money-name-i-don-t-know-how-i-d-pay-for-it",
+          "after": "scene-talk.reply-answer.the-money-name-i-don-t-know-how-i-d-pay-for-a-run",
           "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
@@ -108316,7 +108262,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.i-mean-evenings-and-weekends-first-and-strangers-stopping-you-to-talk-about-it",
+          "after": "scene-talk.follow-answer.i-mean-the-hours-first-and-strangers-stopping-you-to-talk-about-it",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108326,7 +108272,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.mostly-evenings-at-first-first-weekends-too-once-the-race-is-on",
+          "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-first-and-more-once-the-race-is-on",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108380,7 +108326,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.mostly-evenings-at-first-first-weekends-too-once-the-race-is-on",
+          "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-first-and-more-once-the-race-is-on",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108392,53 +108338,6 @@
         "key": "routine"
       },
       "bearing": "firm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.reply-disagree.i-m-not-sure-that-s-right-for-me-name",
-      "move": "reply-disagree",
-      "kind": "spoken",
-      "text": "I'm not sure that's right for me, {name}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.follow-answer.i-mean-evenings-and-weekends-first-and-strangers-stopping-you-to-talk-about-it",
-          "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.follow-answer.mostly-evenings-at-first-first-weekends-too-once-the-race-is-on",
-          "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.follow-answer.talk-to-someone-who-lost-a-race-not-only-someone-who-won-ask-each-of-them-what-w",
-          "requiresFacts": ["cause-party-asked", "name"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "disagree",
-        "key": "routine"
-      },
-      "bearing": "guarded",
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
@@ -108454,7 +108353,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.i-mean-evenings-and-weekends-first-and-strangers-stopping-you-to-talk-about-it",
+          "after": "scene-talk.follow-answer.i-mean-the-hours-first-and-strangers-stopping-you-to-talk-about-it",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108464,7 +108363,17 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.mostly-evenings-at-first-first-weekends-too-once-the-race-is-on",
+          "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-first-and-more-once-the-race-is-on",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.talk-to-someone-who-lost-a-race-not-only-someone-who-won-ask-each-of-them-what-w",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
