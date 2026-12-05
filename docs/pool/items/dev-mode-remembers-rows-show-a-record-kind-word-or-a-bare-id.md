@@ -30,8 +30,8 @@ source: added with npm run pool -- add
 
 **Done when.** A second session opens a person's card in dev mode at a drawn place it names with its seed, and each Remembers row says what the person lived through as the CTO's ruling says, with a row whose record is gone saying so without an id.
 
-**Waits on.** Nothing.
+**Waits on.** The CTO's ruling on whether dev mode words record kinds (a line on #10703); not built until then.
 
 **Files.** src/bench/ui/dev-memory.mjs,src/bench/dev-mode.ts,src/bench/data/controls.json
 
-**Notes.** Filed by Reader, R38, Dec 5, from Elections' E39 (comment 7435836767), seen in dev mode only. Twin search of docs/pool/items for "Remembers", "public-meeting", "dev-memory", "devMemory" and "what a person remembers": no item names this view or built it (the build is commit 36f5960692 with a release note only); life-a-dead-persons-own-card-says-they-died, director-circumstance-news-keeps-five-rows-lose-it, core-life-record-part-2-a-talk-brings-up-a-remembered-event, dev-force-every-scene-through-its-writer and people-school-rooms-from-district-joint-use matched other senses of the words. Reader did not open the card.
+**Notes.** Filed by Reader, R38, Dec 5, from Elections' E39 (comment 7435836767), seen in dev mode only. Twin search of docs/pool/items (file contents, no cut-off) for "Remembers", "public-meeting", "dev-memory", "devMemory" and "what a person remembers": no item names this view or built it (the build is commit 36f5960692 with a release note only). Read as other senses of the words: director-circumstance-news-keeps-five-rows-lose-it (a circumstance row named lobby-remembers), core-life-record-part-2-a-talk-brings-up-a-remembered-event (what the life list lets a talk bring up) and life-a-dead-persons-own-card-says-they-died (a card's death sentence). The nearest sibling is play-talk-who-legislator-raw-office-kind (dropped): the talk box said a raw office kind, which is another screen. Reader did not open the card.
