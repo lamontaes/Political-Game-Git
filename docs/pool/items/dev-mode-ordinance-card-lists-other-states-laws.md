@@ -33,3 +33,5 @@ root: rc8-law-judged-by-paperwork
 **Waits on.** Nothing.
 
 **Files.** src/bench/dev-mode.ts, tests/src/bench/dev-mode.test.ts
+
+**Notes (Reader, R43, Dec 5).** Evidence from Congress' C20 (#10703 comment 7437442700): at Georgetown, South Carolina (seed 31684edae4d438e4, main eb0a17a6504) dev mode's bill outcome for Ordinance 2025-3 also lists other states' laws whose ids end `:2025-3`, the same shape as the Teton County, Montana ordinance 2025-1 in this item's What. Reader read `billOutcome` (src/bench/dev-mode.ts:803-809); its law filter falls back to `row.terms?.enactedBy === bill.number && row.effectiveDate >= bill.introduced` when a row has no `enactedByBill`, with no check of the bill's jurisdiction, which fits; Reader did not run the route. Congress did not look into the rows. A second place and a second symptom for this open item.
