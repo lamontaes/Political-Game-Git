@@ -13,6 +13,7 @@ import { advanceCore } from "../../../src/core2/life";
 import {
   ELECTIONS_MODULE_ID,
   announceCandidacy,
+  filingOf,
   filingRequirements,
   filingWindowOpens,
   petitionCirculating,
@@ -127,8 +128,12 @@ function playPlace(
   const circulating = petitionCirculating(api, filingId);
   const asks = petitionAsksAtDoors(api, filingId);
   const out = campaignDay(core, personId, { filingId, kind: "canvass" });
-  const line = `${where}: needed ${petition.needed}, circulating ${circulating}, asks ${asks}, ${out.doorsKnocked} doors, signed ${out.signed}, reached ${out.reached}, door signers ${before} to ${doorSigned()}`;
+  const status = filingOf(api, filingId)?.status;
+  const line = `${where}: filing ${status}, needed ${petition.needed}, circulating ${circulating}, asks ${asks}, ${out.doorsKnocked} doors, signed ${out.signed}, reached ${out.reached}, door signers ${before} to ${doorSigned()}`;
   process.stdout.write(`DOORS NO PETITION ${which} ${filingId} ${line}\n`);
+  // The case is an announced, unfiled candidacy: the clerk has checked nothing yet.
+  expect(status, line).toBe("announced");
+  expect(petition.check, line).toBeUndefined();
   if (which === "asks-none") {
     // Nothing is out to sign: no door asks for a name, and the outing is the
     // ordinary one that meets voters.
