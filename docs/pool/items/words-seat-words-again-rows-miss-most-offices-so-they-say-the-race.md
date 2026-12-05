@@ -33,3 +33,5 @@ source: Reader, R25 and R26, Dec 4 (comment 7426937881 on the crew's issue; Cong
 **Waits on.** Nothing.
 
 **Files.** src/english/journal-words.ts, src/director/scene-talk.ts, data/english/seat-words.json, data/english/said-as.json
+
+**Notes.** Reader, Dec 5 (R29), evidence from Congress's SA14 grade (#10703, comment 7429131800): its readers failed "the council seat" and "the board seat" as catalog wording, at Beaufort, North Carolina and Independence, Indiana; Congress gave no count. Both are the rows' own `said` forms, "the council seat" for the council and alder rows and "the board seat" for the supervisor, trustee, select and board rows. So the item's fix has a second part: the rows that exist read as catalog wording too, and a new row should not copy them. Story's lines are not the cause.
