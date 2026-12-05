@@ -107815,10 +107815,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.then-it-s-your-call-i-ll-help-whichever-way-you-go-here-in-place",
+      "key": "scene-talk.follow-accept.then-it-s-your-call-whichever-way-you-go-in-place-i-ll-help",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Then it's your call. I'll help whichever way you go, here in {place}.",
+      "text": "Then it's your call. Whichever way you go in {place}, I'll help.",
       "uses": [
         {
           "subject": "scene",
@@ -107896,10 +107896,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-ask.what-worries-you-most-about-office",
+      "key": "scene-talk.follow-ask.what-worries-you-most-about-going-for-office",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "What worries you most about {office}?",
+      "text": "What worries you most about going for {office}?",
       "uses": [
         {
           "subject": "scene",
@@ -107965,7 +107965,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-worries-you-most-about-office",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-going-for-office",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -107992,7 +107992,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-worries-you-most-about-office",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-going-for-office",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108019,7 +108019,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-worries-you-most-about-office",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-going-for-office",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108142,10 +108142,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-promise.whichever-way-you-go-i-ll-still-be-on-your-side-here-in-place",
+      "key": "scene-talk.follow-promise.whichever-way-you-go-in-place-i-ll-still-be-on-your-side",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "Whichever way you go, I'll still be on your side, here in {place}.",
+      "text": "Whichever way you go in {place}, I'll still be on your side.",
       "uses": [
         {
           "subject": "scene",
