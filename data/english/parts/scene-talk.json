@@ -107670,33 +107670,6 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.it-costs-money-you-ll-be-paying-a-lot-of-it-out-of-your-own-pocket-until-office",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "It costs money. You'll be paying a lot of it out of your own pocket until {office} is decided.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.reply-ask.what-do-you-mean-by-that-name",
-          "requiresFacts": ["cause-party-asked", "office"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "answer",
-        "key": "routine"
-      },
-      "bearing": "steady",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
       "key": "scene-talk.follow-answer.people-will-talk-until-office-is-decided-everyone-will-have-an-opinion-about-you",
       "move": "follow-answer",
       "kind": "spoken",
@@ -108667,16 +108640,6 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.it-costs-money-you-ll-be-paying-a-lot-of-it-out-of-your-own-pocket-until-office",
-          "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
           "after": "scene-talk.follow-answer.people-will-talk-until-office-is-decided-everyone-will-have-an-opinion-about-you",
           "requiresFacts": ["cause-party-asked", "name"]
         },
@@ -108761,16 +108724,6 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.it-costs-money-you-ll-be-paying-a-lot-of-it-out-of-your-own-pocket-until-office",
-          "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
           "after": "scene-talk.follow-answer.mostly-evenings-at-first-weekends-too-until-office-is-decided",
           "requiresFacts": ["cause-party-asked", "name"]
         }
@@ -108791,16 +108744,6 @@
       "kind": "spoken",
       "text": "I'm not sure that's right for me, {name}.",
       "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.follow-answer.it-costs-money-you-ll-be-paying-a-lot-of-it-out-of-your-own-pocket-until-office",
-          "requiresFacts": ["cause-party-asked", "name"]
-        },
         {
           "subject": "scene",
           "step": "reply",
