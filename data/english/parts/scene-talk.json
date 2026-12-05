@@ -107670,10 +107670,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.money-for-one-a-race-for-office-costs-more-than-people-expect-and-a-lot-of-it-co",
+      "key": "scene-talk.follow-answer.money-for-one-you-ll-be-paying-a-lot-of-it-out-of-your-own-pocket-until-office-i",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Money, for one. A race for {office} costs more than people expect, and a lot of it comes out of your own pocket.",
+      "text": "Money, for one. You'll be paying a lot of it out of your own pocket until {office} is decided.",
       "uses": [
         {
           "subject": "scene",
@@ -107697,10 +107697,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.how-public-it-is-for-another-once-you-re-a-candidate-for-office-everyone-will-ha",
+      "key": "scene-talk.follow-answer.how-public-it-is-for-another-until-office-is-decided-everyone-will-have-an-opini",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "How public it is, for another. Once you're a candidate for {office}, everyone will have an opinion about your job and your past.",
+      "text": "How public it is, for another. Until {office} is decided, everyone will have an opinion about your job and your past.",
       "uses": [
         {
           "subject": "scene",
@@ -107751,10 +107751,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.the-hardest-part-is-that-it-gets-lonely-through-the-race-for-office-you-ll-want",
+      "key": "scene-talk.follow-answer.the-hardest-part-is-that-it-gets-lonely-until-office-is-decided-you-ll-want-one",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "The hardest part is that it gets lonely. Through the race for {office} you'll want one friend who isn't asking you for anything.",
+      "text": "The hardest part is that it gets lonely. Until {office} is decided you'll want one friend who isn't asking you for anything.",
       "uses": [
         {
           "subject": "scene",
@@ -107805,10 +107805,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-in-a-race-for-off",
+      "key": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-before-office-is",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "In your place I'd find out exactly what the party will pay for in a race for {office}, and what it won't. Then I'd decide.",
+      "text": "In your place I'd find out exactly what the party will pay for before {office} is decided, and what it won't. Then I'd decide.",
       "uses": [
         {
           "subject": "scene",
@@ -107832,10 +107832,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.mostly-evenings-at-first-once-the-race-for-office-is-under-way-count-on-weekends",
+      "key": "scene-talk.follow-answer.mostly-evenings-at-first-weekends-too-until-office-is-decided",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Mostly evenings, at first. Once the race for {office} is under way, count on weekends too.",
+      "text": "Mostly evenings, at first. Weekends too, until {office} is decided.",
       "uses": [
         {
           "subject": "scene",
@@ -107886,10 +107886,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.talk-to-someone-who-has-run-for-office-and-lost-not-only-someone-who-won-they-ll",
+      "key": "scene-talk.follow-answer.talk-to-someone-who-lost-a-race-not-only-someone-who-won-they-can-tell-you-what",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Talk to someone who has run for {office} and lost, not only someone who won. They'll tell you what it took.",
+      "text": "Talk to someone who lost a race, not only someone who won. They can tell you what {office} really takes.",
       "uses": [
         {
           "subject": "scene",
@@ -107913,10 +107913,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.talk-to-someone-who-has-run-for-office-before-they-ll-tell-you-what-surprised-th",
+      "key": "scene-talk.follow-answer.talk-to-someone-who-has-run-before-they-can-tell-you-what-surprised-them-most-ab",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Talk to someone who has run for {office} before. They'll tell you what surprised them most.",
+      "text": "Talk to someone who has run before. They can tell you what surprised them most about {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -108694,7 +108694,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.money-for-one-a-race-for-office-costs-more-than-people-expect-and-a-lot-of-it-co",
+          "after": "scene-talk.follow-answer.money-for-one-you-ll-be-paying-a-lot-of-it-out-of-your-own-pocket-until-office-i",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108704,7 +108704,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.how-public-it-is-for-another-once-you-re-a-candidate-for-office-everyone-will-ha",
+          "after": "scene-talk.follow-answer.how-public-it-is-for-another-until-office-is-decided-everyone-will-have-an-opini",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108724,7 +108724,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.the-hardest-part-is-that-it-gets-lonely-through-the-race-for-office-you-ll-want",
+          "after": "scene-talk.follow-answer.the-hardest-part-is-that-it-gets-lonely-until-office-is-decided-you-ll-want-one",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108734,7 +108734,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.mostly-evenings-at-first-once-the-race-for-office-is-under-way-count-on-weekends",
+          "after": "scene-talk.follow-answer.mostly-evenings-at-first-weekends-too-until-office-is-decided",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108798,7 +108798,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.money-for-one-a-race-for-office-costs-more-than-people-expect-and-a-lot-of-it-co",
+          "after": "scene-talk.follow-answer.money-for-one-you-ll-be-paying-a-lot-of-it-out-of-your-own-pocket-until-office-i",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108808,7 +108808,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.mostly-evenings-at-first-once-the-race-for-office-is-under-way-count-on-weekends",
+          "after": "scene-talk.follow-answer.mostly-evenings-at-first-weekends-too-until-office-is-decided",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108845,7 +108845,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.money-for-one-a-race-for-office-costs-more-than-people-expect-and-a-lot-of-it-co",
+          "after": "scene-talk.follow-answer.money-for-one-you-ll-be-paying-a-lot-of-it-out-of-your-own-pocket-until-office-i",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108855,7 +108855,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.how-public-it-is-for-another-once-you-re-a-candidate-for-office-everyone-will-ha",
+          "after": "scene-talk.follow-answer.how-public-it-is-for-another-until-office-is-decided-everyone-will-have-an-opini",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108875,7 +108875,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.mostly-evenings-at-first-once-the-race-for-office-is-under-way-count-on-weekends",
+          "after": "scene-talk.follow-answer.mostly-evenings-at-first-weekends-too-until-office-is-decided",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108905,7 +108905,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-in-a-race-for-off",
+          "after": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-before-office-is",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108952,7 +108952,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-in-a-race-for-off",
+          "after": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-before-office-is",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
