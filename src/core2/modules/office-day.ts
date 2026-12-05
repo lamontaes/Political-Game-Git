@@ -967,17 +967,22 @@ function holdPlayerIfDue(api: CoreAPI, row: MeetingRow): void {
   if (!seated && row.audience !== player) return;
   if (snapshotExplicitControlV1(api.state).personId !== player) return;
   const stops = stopsOf(api, player);
-  const ownBill = row.agenda.some((id) => billOf(api, id).sponsorId === player);
+  const hasVote = row.agenda.some(
+    (id) => !row.takenUp.includes(id) && billOf(api, id)?.status === "drafted",
+  );
+  const ownBill = row.agenda.some(
+    (id) => billOf(api, id)?.sponsorId === player,
+  );
   // A seat could decide a vote of a body this small (the seat count is the
   // body's own record); how the others lean is not read here, since the
   // player would learn the count from it.
   // stopgapId: SG-OFFICE-deciding-seats
   const deciding =
-    row.agenda.length > 0 && body.length <= officeDayParameter("decidingSeats");
+    hasVote && body.length <= officeDayParameter("decidingSeats");
   const present =
     !seated ||
-    stops["every-meeting"] === true ||
-    (ownBill && stops["own-bill-vote"] === true) ||
+    (hasVote && stops["every-meeting"] === true) ||
+    (ownBill && hasVote && stops["own-bill-vote"] === true) ||
     (deciding && stops["deciding-vote"] === true);
   if (!present) return;
   // A meeting whose hour the player's clock has passed can no longer hold
