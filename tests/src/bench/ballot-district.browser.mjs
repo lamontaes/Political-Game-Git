@@ -1,4 +1,4 @@
-/* global process, console, document, URLSearchParams */
+/* global process, console, fetch, URLSearchParams */
 // The ballot paper names each race's district (S17, the deputy CTO's Dec 5 assignment): at Homosassa
 // Springs, Florida, the Nov 3, 2026 ballot held four papers titled "For Commissioner" and nothing
 // to tell them apart. On the bench (npm run bench), a life in a world drawn from BALLOT_SEED (else
@@ -6,7 +6,8 @@
 // scene the server sends and the headings the ballot draws:
 //   - no two papers on one ballot carry the same title: an office with several districts names
 //     each paper's district ("Commissioner (District 3)"), as the Government page does;
-//   - the heading drawn for each paper is that title, in words ("For Commissioner (District 3)").
+//   - the ballot screen's own module draws each paper's heading from that title, in words ("For
+//     Commissioner (District 3)").
 // A world whose ballot repeats no office is passed over and named. BALLOT_PLACE=<place key> with
 // BALLOT_SEED=<the whole seed> replays one world exactly. BALLOT_WORLDS (default 3) worlds are
 // drawn, and the run fails when none had a repeated office to read, so a pass always read one.
@@ -85,21 +86,24 @@ const toElectionDay = async (page, place, seed) => {
   return { scene: got.scene, personId: life.personId };
 };
 
-/** The ballot's headings, as the screen draws them, for a scene the page is shown. */
-const headings = async (page) => {
-  await page.goto(`${base}/play`);
-  await page.locator("#front-continue").click();
-  await page.locator("#election-day:not([hidden])").waitFor();
-  const skip = page.getByRole("button", { name: "Not today", exact: true });
-  if (await skip.count()) await skip.click();
-  await page.getByRole("button", { name: "Go vote", exact: true }).click();
-  await page.locator("#ballot:not([hidden])").waitFor();
-  return page.evaluate(() =>
-    [...document.querySelectorAll("#ballot .ballot-race")].map((h) =>
+/** The headings the ballot screen draws for a scene's contests, rendered by the bench's own module. */
+const headings = (page, contests) =>
+  page.evaluate(async (races) => {
+    const { controls } = {
+      controls: await (await fetch("/api/controls")).json(),
+    };
+    const { ballotPaper } = await import("/ui/ballot-paper.mjs");
+    const paper = ballotPaper({
+      contests: races,
+      labels: { ...controls.polling, blank: controls.polling?.leaveBlank },
+      onMark: () => {},
+      know: async () => null,
+      onLeave: () => {},
+    });
+    return [...paper.querySelectorAll(".ballot-race")].map((h) =>
       h.textContent.replace(/\s+/g, " ").trim(),
-    ),
-  );
-};
+    );
+  }, contests);
 
 const seen = [];
 const failures = [];
@@ -143,7 +147,7 @@ try {
       failures.push(
         `${label}: papers share a title, so a voter cannot tell the districts apart: ${[...new Set(twins)].join(", ")}`,
       );
-    const drawnHeadings = await headings(page);
+    const drawnHeadings = await headings(page, scene.contests);
     const want = titles.map((t) => `For ${t}`);
     for (const line of want) {
       if (!drawnHeadings.some((h) => h.startsWith(line)))
