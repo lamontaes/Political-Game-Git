@@ -107735,10 +107735,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-tell.the-party-s-offer-is-all-i-can-think-about-name",
+      "key": "scene-talk.reply-tell.that-is-a-lot-to-take-in-name-the-offer-has-been-on-my-mind-since-the-party-aske",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "The party's offer is all I can think about, {name}.",
+      "text": "That is a lot to take in, {name}. The offer has been on my mind since the party asked.",
       "uses": [
         {
           "subject": "scene",
@@ -107936,7 +107936,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-tell.the-party-s-offer-is-all-i-can-think-about-name",
+          "after": "scene-talk.reply-tell.that-is-a-lot-to-take-in-name-the-offer-has-been-on-my-mind-since-the-party-aske",
           "requiresFacts": ["cause-party-asked", "place"]
         },
         {
