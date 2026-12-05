@@ -22,7 +22,7 @@ source: Reader, R30, Dec 5 (Elections' E30 play of three lives, #10703 comment 7
 
 **Cause.** Found in code: `electionBehind` (src/core2/modules/offices.ts, lines 1919 to 1933) dates the election behind a sitting term from its start: the November general of the year before for a start in January to March, else the start date minus `localElectionLeadDays` (60 days, src/core2/data/offices/tenure.json near line 77). September 22 is exactly 60 days before November 21, so a term that starts on November 21, 2024 prints this date. I did not read this seat's term start, and I did not trace why the seat's cycle is not used. The opening's term dates are a related, separate defect (gov-opening-terms-end-before-the-start-date, in a pull request).
 
-**Fix.** Date the election behind a sitting term from the seat's own cycle: the seat's contests fall on a cycle (the 2028-11-07 contest means a November general every four years), so the election behind the sitting term is the same cycle's day four years earlier, and use the start-minus-lead rule only for a seat that has no cycle on record. Read the seat's cycle from the contest records, not a second list.
+**Fix.** First print this seat's term start at Homosassa Springs with the seed above to confirm the 60-day reading; the cause above rests on it. Then date the election behind a sitting term from the seat's own cycle: the seat's contests fall on a cycle (the 2028-11-07 contest means a November general every four years), so the election behind the sitting term is the same cycle's day four years earlier, and use the start-minus-lead rule only for a seat that has no cycle on record. Read the seat's cycle from the contest records, not a second list.
 
 **Time box.** 2 hours for one Sonnet session at medium.
 
