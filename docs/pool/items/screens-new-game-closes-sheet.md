@@ -5,7 +5,7 @@ area: play
 kind: bug
 priority: 2
 size: S
-status: merged
+status: done
 standard: 2
 claimed-by:
 pr: #10297
@@ -17,6 +17,8 @@ effort: medium
 root: none
 source: added with npm run pool -- add
 merged-at: 2026-11-24T04:58:43.737Z
+seen-by: Screens
+seen-at: 2026-12-05T16:00:13.055Z
 ---
 
 **What.** The owner, Nov 23 (P2), said: when I click new game, the patch notes still stay on top of it. A sheet opened from the title (Patch notes, Options, Saves) stays on screen when a front panel opens.
@@ -35,3 +37,5 @@ Seen: the title menu at 1440 by 900 with Patch notes open, then New game. Seen: 
 **Waits on.** Nothing
 
 **Files.** src/bench/play.mjs,tests/src/bench/title-patch-notes.browser.mjs
+
+**Notes.** Seen in the game (2026-12-05, Screens): none (the title screen opens before a world exists), seed none, main 3805450f214: Recorded by Reader from Screens (S31, #10703 comment 7440059933), read-only, on main 3805450f214, 1440 by 900, in a new game with the Place field left empty; Screens did not build this item. The title screen has no place or seed. title-patch-notes.browser.mjs passes unchanged in 2 of 2 runs. On the title Screens opened Patch notes (the sheet visible, titled "Patch notes"), then pressed New game: the sheet is hidden and the New game choices (Start a life, Advanced) show alone. Pictures under test-results/proof/s31/ (notes-1-open.png, notes-2-after-new-game.png), out of Git.
