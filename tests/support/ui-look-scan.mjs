@@ -100,6 +100,24 @@ export function scanScrollers(panelSelector) {
       ? window.innerHeight - rect.top - bottom
       : rect.height;
   const full = rect.height >= allowed - 8;
+  // The height of the first row a scrolling list does not show whole (0 when it has none): the rows
+  // are the box's children, or its grid's.
+  const firstHiddenRow = (node) => {
+    const box = node.getBoundingClientRect();
+    const bottom = box.top + node.clientTop + node.clientHeight;
+    const host = node.querySelector(":scope > .pager-grid") ?? node;
+    let whole = box.top;
+    let cut = 0;
+    for (const child of host.children) {
+      const r = child.getBoundingClientRect();
+      if (r.height <= 0) continue;
+      if (r.bottom <= bottom + 1) whole = Math.max(whole, r.bottom);
+      else cut = cut ? Math.min(cut, r.bottom) : r.bottom;
+    }
+    return cut ? cut - whole : 0;
+  };
+  // The room left in the panel when it is shorter than the tallest it may be.
+  const free = allowed - rect.height;
   const keyOf = (node) => {
     if (node === root) return `#${root.id || "panel"}`;
     const classes =
@@ -121,13 +139,114 @@ export function scanScrollers(panelSelector) {
       /(auto|scroll)/.test(s.overflowX) &&
       node.scrollWidth - node.clientWidth > 1;
     if (!y && !x) continue;
+    // A list ends on its last whole row and its panel on that row (S4, the CTO's Dec 2 ruling), so
+    // the panel is short of its tallest by less than the one more row the list could not show: no
+    // row fits in what is left, and the list is as tall as it can be. The row is measured here, from
+    // the list's own rows, never read from the page.
+    const nextRow = y ? firstHiddenRow(node) : 0;
     rows.push({
       selector: keyOf(node),
       axis: `${y ? "y" : ""}${x ? "x" : ""}`,
       panelHeight: Math.round(rect.height),
       allowedHeight: Math.round(allowed),
-      full,
+      full: full || (nextRow > 0 && free < nextRow),
     });
+  }
+  return rows;
+}
+
+/**
+ * Guard B2, blank under a list (S4, the CTO's Dec 2 ruling: "keep whole rows, and have the panel
+ * shrink to the rows it shows, so no blank sits under a list"). A list that scrolls ends on the
+ * foot of its last whole row, with no more than a row gap of blank under it; and a panel with such
+ * a list ends under its lowest content, with no more than a gap of blank beyond its own padding.
+ * Returns one row per fault: the list's selector, where the blank is and how many pixels.
+ */
+export function scanBlank(panelSelector) {
+  const root = document.querySelector(panelSelector);
+  if (!root) return [];
+  const GAP = 12;
+  const keyOf = (node) => {
+    const classes =
+      typeof node.className === "string"
+        ? node.className.split(/\s+/).filter(Boolean).sort()
+        : [];
+    return node.id
+      ? `#${node.id}`
+      : `${node.tagName.toLowerCase()}${classes.map((c) => `.${c}`).join("")}`;
+  };
+  const rows = [];
+  let scrolls = false;
+  for (const node of root.querySelectorAll("*")) {
+    if (!node.checkVisibility()) continue;
+    const s = getComputedStyle(node);
+    if (!/(auto|scroll)/.test(s.overflowY)) continue;
+    if (node.scrollHeight - node.clientHeight <= 1) continue;
+    scrolls = true;
+    const box = node.getBoundingClientRect();
+    const bottom = box.top + node.clientTop + node.clientHeight;
+    // The foot of the last row that shows whole inside the box: the box's rows are its children, or
+    // its grid's. A box whose children are taller than itself (a page of wrappers) is read by its
+    // lowest piece of content that shows whole: text, a control or a picture.
+    const host = node.querySelector(":scope > .pager-grid") ?? node;
+    let last = box.top;
+    for (const child of host.children) {
+      const r = child.getBoundingClientRect();
+      if (r.height > 0 && r.top >= box.top - 1 && r.bottom <= bottom + 1)
+        last = Math.max(last, r.bottom);
+    }
+    if (last === box.top)
+      for (const leaf of node.querySelectorAll("*")) {
+        if (leaf.children.length && !leaf.matches("button,.nm,.dl")) continue;
+        if (!leaf.checkVisibility()) continue;
+        const r = leaf.getBoundingClientRect();
+        if (r.height < 4 || r.width < 4) continue;
+        if (r.top >= box.top - 1 && r.bottom <= bottom + 1)
+          last = Math.max(last, r.bottom);
+      }
+    const under = bottom - last;
+    if (under > GAP)
+      rows.push({
+        selector: keyOf(node),
+        where: "under its last row",
+        blank: Math.round(under),
+      });
+  }
+  if (scrolls) {
+    const rect = root.getBoundingClientRect();
+    const pads = [root, document.getElementById("sheet-body")]
+      .filter((n, i, all) => n && all.indexOf(n) === i)
+      .reduce(
+        (sum, n) => sum + (parseFloat(getComputedStyle(n).paddingBottom) || 0),
+        0,
+      );
+    // The lowest box any element draws in the panel (clipped to the boxes that clip it), not counting
+    // what is placed out of the flow (corner ornaments): the blank is what the panel leaves under it.
+    let lowest = rect.top;
+    for (const node of root.querySelectorAll("*")) {
+      if (!node.checkVisibility()) continue;
+      const r = node.getBoundingClientRect();
+      if (r.height < 4 || r.width < 4) continue;
+      if (/(absolute|fixed)/.test(getComputedStyle(node).position)) continue;
+      let low = r.bottom;
+      let gone = false;
+      for (let a = node.parentElement; a && a !== root; a = a.parentElement) {
+        if (/(absolute|fixed)/.test(getComputedStyle(a).position)) gone = true;
+        if (!/(auto|scroll|hidden|clip)/.test(getComputedStyle(a).overflowY))
+          continue;
+        const ab = a.getBoundingClientRect();
+        low = Math.min(low, ab.bottom);
+        if (r.top >= ab.bottom) gone = true;
+      }
+      if (!gone) lowest = Math.max(lowest, low);
+    }
+    const blank = rect.bottom - pads - lowest;
+    if (blank > GAP)
+      rows.push({
+        selector: keyOf(root),
+        where: "under the panel's content",
+        blank: Math.round(blank),
+      });
   }
   return rows;
 }

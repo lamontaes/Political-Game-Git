@@ -714,52 +714,6 @@
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
     },
     {
-      "key": "outline-theme.stand-reason.inaugural-i-m-against-and-i-ll-tell-you-why",
-      "move": "stand-reason",
-      "kind": "spoken",
-      "text": "I won't {to}, and I'll tell you why: {belief}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": [
-            "to",
-            "belief",
-            "stance-against",
-            "law-not-in-force"
-          ]
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": [
-            "to",
-            "belief",
-            "stance-against",
-            "law-not-in-force"
-          ]
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": [
-            "to",
-            "belief",
-            "stance-against",
-            "law-not-in-force"
-          ]
-        }
-      ],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-informal"],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["ask-in-the-middle-belief-after"]
-    },
-    {
       "key": "outline-theme.stand-reason.inaugural-i-want-to-because",
       "move": "stand-reason",
       "kind": "spoken",
@@ -1560,37 +1514,6 @@
       "author": "the Story lead",
       "date": "2026-11-24",
       "elements": ["inaugural-leans-on-belief-image-pledge"]
-    },
-    {
-      "key": "outline-theme.stand-reason.inaugural-i-m-for-for-one-reason",
-      "move": "stand-reason",
-      "kind": "spoken",
-      "text": "I want to {to} for one reason: {belief}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": ["to", "belief", "stance-for", "law-not-in-force"]
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": ["to", "belief", "stance-for", "law-not-in-force"]
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": ["to", "belief", "stance-for", "law-not-in-force"]
-        }
-      ],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-practical"],
-      "origin": "authored",
-      "author": "the Story lead",
-      "date": "2026-11-24",
-      "elements": ["ask-in-the-middle-belief-after"]
     },
     {
       "key": "outline-theme.stand-reason.inaugural-my-answer-on-is-no-because",
@@ -3070,41 +2993,6 @@
       "elements": ["point-opens-on-a-claim"]
     },
     {
-      "key": "outline-theme.stand.inaugural-i-d-say-that-s-the-best-argument-i-know-for",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "I'd say that's the best argument I know to {to}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today"],
-      "lean": ["personality-v1:facet-proud", "personality-v1:facet-informal"],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["point-opens-on-a-claim"]
-    },
-    {
       "key": "outline-theme.stand.inaugural-that-s-why-i-m-against",
       "move": "stand",
       "kind": "spoken",
@@ -3140,78 +3028,6 @@
       "elements": ["point-opens-on-a-claim"]
     },
     {
-      "key": "outline-theme.stand.inaugural-i-d-say-that-s-the-best-argument-i-know-against",
-      "move": "stand",
-      "kind": "spoken",
-      "text": "I'd say that's the best argument I know against any move to {to}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "stand",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-against", "law-not-in-force"],
-          "excludesFacts": []
-        }
-      ],
-      "after": ["today"],
-      "lean": [
-        "personality-v1:facet-proud",
-        "personality-v1:facet-argumentative"
-      ],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["point-opens-on-a-claim"]
-    },
-    {
-      "key": "outline-theme.stand-reason.inaugural-i-back-and-here-s-the-reason",
-      "move": "stand-reason",
-      "kind": "spoken",
-      "text": "I want to {to}, and here's the reason: {belief}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force", "belief"],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force", "belief"],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": ["to", "stance-for", "law-not-in-force", "belief"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-friendly"],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["ask-in-the-middle-belief-after"]
-    },
-    {
       "key": "outline-theme.stand-reason.inaugural-i-came-around-to-because",
       "move": "stand-reason",
       "kind": "spoken",
@@ -3243,55 +3059,6 @@
         "personality-v1:facet-humble",
         "personality-v1:facet-fair-minded"
       ],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["ask-in-the-middle-belief-after"]
-    },
-    {
-      "key": "outline-theme.stand-reason.inaugural-for-me-fails-on-one-point",
-      "move": "stand-reason",
-      "kind": "spoken",
-      "text": "For me, any plan to {to} fails on one point: {belief}.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": [
-            "to",
-            "stance-against",
-            "law-not-in-force",
-            "belief"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-union",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": [
-            "to",
-            "stance-against",
-            "law-not-in-force",
-            "belief"
-          ],
-          "excludesFacts": []
-        },
-        {
-          "subject": "state-of-the-state",
-          "role": "stand-reason",
-          "tie": "stand",
-          "requiresFacts": [
-            "to",
-            "stance-against",
-            "law-not-in-force",
-            "belief"
-          ],
-          "excludesFacts": []
-        }
-      ],
-      "lean": ["personality-v1:facet-blunt", "personality-v1:facet-analytical"],
       "origin": "authored",
       "author": "the stand-and-close writer",
       "date": "2026-11-24",
