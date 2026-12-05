@@ -87620,33 +87620,6 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-call.you-won-the-race-for-office-and-every-ballot-is-counted",
-      "move": "narrate-returns-call",
-      "kind": "spoken",
-      "text": "You won the race for {office}, and every ballot is counted.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-call",
-          "role": "narrator",
-          "requiresFacts": ["won", "office"],
-          "excludesFacts": ["several"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story B (SB7 round 4, one-seat nights)",
-      "date": "2026-12-05",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": ["close-count-ends-in-a-concession"]
-    },
-    {
       "key": "scene-talk.narrate-returns-call.the-count-is-done-and-winner-takes-the-race-for-office",
       "move": "narrate-returns-call",
       "kind": "spoken",
@@ -101400,36 +101373,6 @@
       "elements": [
         "both-camps-fill-the-same-room-on-election-night",
         "victory-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.narrate-returns-mine.when-the-final-numbers-post-for-office-your-name-is-not-at-the-top",
-      "move": "narrate-returns-mine",
-      "kind": "spoken",
-      "text": "When the final numbers post for {office}, your name is not at the top.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-mine",
-          "role": "narrator",
-          "requiresFacts": ["lost", "office"],
-          "excludesFacts": ["several"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story B (SB7 round 4, one-seat nights)",
-      "date": "2026-12-05",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": [
-        "a-winner-waits-by-the-phone-for-a-concession",
-        "concession-night-situation"
       ]
     },
     {
