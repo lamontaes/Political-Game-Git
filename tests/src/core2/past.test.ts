@@ -105,15 +105,23 @@ describe(`the world has a past (${world.place.key}, seed ${seed})`, () => {
     );
   });
 
-  // The past's elections, as the paper printed them: the archive's stories
-  // of the races in the year before day one.
-  const printedElections = () =>
-    api
+  // The past's elections, as the papers printed them: the archive's stories
+  // of the races in the year before day one, one for each race (every outlet
+  // that carries a race prints it, so a race is counted once).
+  const printedElections = () => {
+    const seen = new Set<string>();
+    return api
       .moduleState(NEWS_MODULE_ID)
       .table("stories")
       .rows()
       .map((row) => row.facts as Record<string, string>)
-      .filter((facts) => facts.recordKind === "election-result");
+      .filter((facts) => facts.recordKind === "election-result")
+      .filter((facts) => {
+        if (seen.has(facts.recordId!)) return false;
+        seen.add(facts.recordId!);
+        return true;
+      });
+  };
   // Every prior race's campaign promises, as the campaigns engine keeps them.
   const pastPromises = () =>
     (
@@ -218,11 +226,19 @@ describe(`the world has a past (${world.place.key}, seed ${seed})`, () => {
               (row.facts as Record<string, string>).recordKind ===
               "business.closed",
           );
-        const closures = closureStories.map((row) => ({
-          id: (row.facts as Record<string, string>).recordId!,
-          ownerId: (row.facts as Record<string, string>).ownerId!,
-          date: row.date as string,
-        }));
+        // One closure is one record, printed at each outlet that carries it.
+        const closures = [
+          ...new Map(
+            closureStories.map((row) => [
+              (row.facts as Record<string, string>).recordId!,
+              {
+                id: (row.facts as Record<string, string>).recordId!,
+                ownerId: (row.facts as Record<string, string>).ownerId!,
+                date: row.date as string,
+              },
+            ]),
+          ).values(),
+        ];
         const expected = Math.round(
           businessesIn(a, here.placeId).length * stateExitShare(a),
         );
@@ -274,11 +290,41 @@ describe(`the world has a past (${world.place.key}, seed ${seed})`, () => {
       .rows()
       .filter((s) => (s.date as string) < opening);
     expect(archived.length).toBeGreaterThan(0);
+    // Every outlet of the place's own list carries back issues, and each
+    // archived story is on one of them; the town's paper of record has them.
+    const listed = new Set(outletsHere(api).map((o) => o.organizationId));
     for (const story of archived)
-      expect(story.outletId, `${story.id}`).toBe(paper.organizationId);
-    expect(
-      outletsHere(api).some((o) => o.organizationId === paper.organizationId),
-    ).toBe(true);
+      expect(listed.has(story.outletId as string), `${story.id}`).toBe(true);
+    // An outlet prints one record once, and the paper of record prints every
+    // record that any local outlet prints (as the archive always did there).
+    // A record is its kind and its id: a law's enactment and its taking effect share an id.
+    const recordOf = (story: { facts: unknown }) => {
+      const facts = story.facts as Record<string, string>;
+      return `${facts.recordKind}:${facts.recordId}`;
+    };
+    const printedAt = new Map<string, string[]>();
+    for (const story of archived)
+      printedAt.set(story.outletId as string, [
+        ...(printedAt.get(story.outletId as string) ?? []),
+        recordOf(story),
+      ]);
+    for (const [outletId, ids] of printedAt)
+      expect(new Set(ids).size, `${outletId} prints a record twice`).toBe(
+        ids.length,
+      );
+    const atPaper = new Set(printedAt.get(paper.organizationId));
+    expect(atPaper.size, "the paper of record carries the archive").toBe(
+      new Set(
+        archived
+          .filter((s) => s.outletId === paper.organizationId)
+          .map(recordOf),
+      ).size,
+    );
+    for (const outlet of outletsHere(api).filter((o) => o.tier !== "national"))
+      for (const id of printedAt.get(outlet.organizationId) ?? [])
+        expect(atPaper.has(id), `${outlet.organizationId} prints ${id}`).toBe(
+          true,
+        );
     // One list of outlets: the news engine keeps none of its own.
     expect(() => api.moduleState(NEWS_MODULE_ID).table("outlets")).toThrow();
   });
