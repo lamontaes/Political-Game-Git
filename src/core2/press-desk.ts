@@ -810,6 +810,22 @@ function fileReporterStories(
   }: DeskScoring,
 ): void {
   if (!api.state.people.get(reporterId)?.alive) return;
+  // Once the week's count is spent, only the night's news is still filed, so
+  // a reporter with none of it to file does not score or sort the rows.
+  if (
+    p(
+      outlet.tier === "national"
+        ? "nationalStoriesPerReporterWeek"
+        : "storiesPerReporterWeek",
+    ) -
+      (ctx.weekSpent?.(outlet).stories[reporterId] ?? 0) <=
+      0 &&
+    !(
+      breaking.size > 0 &&
+      base.some((row) => !taken.has(row.item.id) && breaking.has(row.item.id))
+    )
+  )
+    return;
   // Briefs are the column's, never a reporter's story.
   const scored = base
     .filter((row) => !taken.has(row.item.id) && !BRIEF_KINDS.has(row.item.kind))
