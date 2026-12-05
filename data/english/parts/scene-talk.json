@@ -107522,10 +107522,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-ask.before-i-decide-how-much-of-my-time-would-it-take-name",
+      "key": "scene-talk.reply-ask.that-s-fair-name-before-i-decide-how-much-of-my-time-would-it-take",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "Before I decide, how much of my time would it take, {name}?",
+      "text": "That's fair, {name}. Before I decide, how much of my time would it take?",
       "uses": [
         {
           "subject": "scene",
@@ -107635,7 +107635,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-ask.before-i-decide-how-much-of-my-time-would-it-take-name",
+          "after": "scene-talk.reply-ask.that-s-fair-name-before-i-decide-how-much-of-my-time-would-it-take",
           "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
@@ -107714,10 +107714,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-thank.thanks-for-taking-the-time-name-i-ll-think-about-whether-to-run",
+      "key": "scene-talk.reply-thank.thanks-name-i-ll-think-about-whether-to-run-and-i-ll-ask-the-party-why-they-pick",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thanks for taking the time, {name}. I'll think about whether to run.",
+      "text": "Thanks, {name}. I'll think about whether to run, and I'll ask the party why they picked me.",
       "uses": [
         {
           "subject": "scene",
@@ -107788,10 +107788,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-tell.i-keep-going-back-and-forth-on-it-name",
+      "key": "scene-talk.reply-tell.i-keep-going-back-and-forth-on-running-name",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I keep going back and forth on it, {name}.",
+      "text": "I keep going back and forth on running, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -107815,10 +107815,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.i-understand-it-s-your-call-but-the-party-in-place-will-want-an-answer-so-don-t",
+      "key": "scene-talk.follow-accept.i-won-t-push-you-but-count-the-hours-before-you-say-no-because-the-party-in-plac",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "I understand. It's your call, but the party in {place} will want an answer, so don't let it sit too long.",
+      "text": "I won't push you. But count the hours before you say no, because the party in {place} will want your answer soon.",
       "uses": [
         {
           "subject": "scene",
@@ -107842,10 +107842,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-promise.whether-you-go-for-office-or-not-i-ll-stand-by-you",
+      "key": "scene-talk.follow-promise.whether-you-run-or-not-i-ll-stand-by-you-just-don-t-answer-the-party-in-place-un",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "Whether you go for {office} or not, I'll stand by you.",
+      "text": "Whether you run or not, I'll stand by you. Just don't answer the party in {place} until you've slept on it.",
       "uses": [
         {
           "subject": "scene",
@@ -107855,7 +107855,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "thank",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
       "origin": "authored",
@@ -107891,7 +107891,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-tell.i-keep-going-back-and-forth-on-it-name",
+          "after": "scene-talk.reply-tell.i-keep-going-back-and-forth-on-running-name",
           "requiresFacts": ["cause-party-asked", "place"]
         },
         {
@@ -107901,7 +107901,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-tell.that-scares-me-a-little-name",
+          "after": "scene-talk.reply-tell.the-hours-scare-me-a-little-name",
           "requiresFacts": ["cause-party-asked", "place"]
         },
         {
@@ -107911,7 +107911,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-tell.that-makes-me-think-twice-name",
+          "after": "scene-talk.reply-tell.hearing-what-a-race-can-cost-makes-me-think-twice-name",
           "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
@@ -107980,10 +107980,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-disagree.it-isn-t-the-running-that-worries-me-name-it-s-the-party-s-reasons-for-asking",
+      "key": "scene-talk.reply-disagree.it-s-less-the-hours-than-the-party-s-reasons-for-asking-name",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "It isn't the running that worries me, {name}. It's the party's reasons for asking.",
+      "text": "It's less the hours than the party's reasons for asking, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -108007,10 +108007,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-press.then-ask-the-party-straight-out-why-they-picked-you-for-office-you-re-owed-an-an",
+      "key": "scene-talk.follow-press.then-ask-the-party-straight-out-why-they-picked-you-for-office-and-work-out-what",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Then ask the party straight out why they picked you for {office}. You're owed an answer before you decide.",
+      "text": "Then ask the party straight out why they picked you for {office}, and work out what it will cost you in time before you say yes.",
       "uses": [
         {
           "subject": "scene",
@@ -108019,7 +108019,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-disagree.it-isn-t-the-running-that-worries-me-name-it-s-the-party-s-reasons-for-asking",
+          "after": "scene-talk.reply-disagree.it-s-less-the-hours-than-the-party-s-reasons-for-asking-name",
           "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
@@ -108091,7 +108091,7 @@
       "key": "scene-talk.follow-thank.i-m-glad-you-said-it-most-people-who-run-for-office-in-place-wonder-the-same-thi",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "I'm glad you said it. Most people who run for office in {place} wonder the same thing.",
+      "text": "I'm glad you said it. Most people who run for office in {place} wonder the same thing, and the ones who did well asked someone who had run before.",
       "uses": [
         {
           "subject": "scene",
@@ -108115,10 +108115,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-name-i-hadn-t-thought-about-strangers-stopping-me-to-talk",
+      "key": "scene-talk.reply-thank.thank-you-name-i-hadn-t-thought-about-strangers-stopping-me-to-talk-and-i-m-not",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you, {name}. I hadn't thought about strangers stopping me to talk.",
+      "text": "Thank you, {name}. I hadn't thought about strangers stopping me to talk, and I'm not sure I'm ready for it.",
       "uses": [
         {
           "subject": "scene",
@@ -108196,10 +108196,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-tell.that-scares-me-a-little-name",
+      "key": "scene-talk.reply-tell.the-hours-scare-me-a-little-name",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "That scares me a little, {name}.",
+      "text": "The hours scare me a little, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -108233,10 +108233,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-tell.that-makes-me-think-twice-name",
+      "key": "scene-talk.reply-tell.hearing-what-a-race-can-cost-makes-me-think-twice-name",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "That makes me think twice, {name}.",
+      "text": "Hearing what a race can cost makes me think twice, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -108245,7 +108245,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "answer",
+          "after": "scene-talk.follow-answer.talk-to-someone-in-place-who-lost-a-race-not-only-someone-who-won-ask-each-of-th",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108351,10 +108351,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.close-promise.the-party-in-place-asked-you-and-it-will-want-an-answer-that-part-is-yours",
+      "key": "scene-talk.close-promise.that-s-a-fair-thing-to-feel-weigh-it-then-give-the-party-in-place-an-answer-beca",
       "move": "close-promise",
       "kind": "spoken",
-      "text": "The party in {place} asked you, and it will want an answer. That part is yours.",
+      "text": "That's a fair thing to feel. Weigh it, then give the party in {place} an answer, because they will want one.",
       "uses": [
         {
           "subject": "scene",
