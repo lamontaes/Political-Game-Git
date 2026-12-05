@@ -34,4 +34,4 @@ source: Reader, R29, Dec 4 (Congress's SA14 grade, #10703 01:17 UTC, comment 742
 
 **Files.** scripts/words/election-walk.ts, src/bench/election-night.ts
 
-**Notes.** Filed by Reader, R29, Dec 4, from the deputy's find. Searched the pool for "election-walk": no item names it. It does not change what a player sees; it changes which nights the Story graders get to read.
+**Notes.** Filed by Reader, R29, Dec 4, from the deputy's find. Searched the pool for "election-walk": no item names it. It does not change what a player sees; it changes which nights the Story graders get to read. SB7b (#11469, up Dec 5, 04:48 UTC) deletes the closer "You take it." that the Done when above names. Once SB7 merges, a won night at several seats closes with "You are one of the {seats} winners." or a sibling, and a one-seat win with "You won.", so the place to name in the Done when is a drawn place where the filer wins and the night closes with one of those, not "You take it.". The fix stays as written: the walk reads the result record, so it does not depend on which closer the night uses (deputy R32, Dec 5; nothing else in the item changed).
