@@ -85408,43 +85408,6 @@
       "elements": ["victory-first-act-is-about-what-people-pay"]
     },
     {
-      "key": "scene-talk.follow-accept.that-will-play-well-and-opponent-will-hear-it-too",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That will play well, and {opponent} will hear it too.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "victory-night",
-          "key": "honor",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "after": "scene-talk.reply-tell.opponent-ran-a-hard-race-and-i-respect-that",
-          "requiresFacts": ["opponent"]
-        },
-        {
-          "subject": "scene",
-          "purpose": "victory-night",
-          "key": "honor",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "after": "scene-talk.reply-tell.then-i-ll-thank-opponent-first-and-the-volunteers-right-after",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      },
-      "elements": ["victory-opponent-thanked-by-office-not-name"]
-    },
-    {
       "key": "scene-talk.follow-accept.good-that-s-the-line-for-office-i-ll-have-it-ready-for-the-screens",
       "move": "follow-accept",
       "kind": "spoken",
