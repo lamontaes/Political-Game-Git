@@ -108264,10 +108264,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-thank.i-needed-to-hear-that-name-i-ll-see-how-much-free-time-i-can-spare",
+      "key": "scene-talk.reply-thank.thank-you-name-i-ll-see-how-much-free-time-i-can-spare",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "I needed to hear that, {name}. I'll see how much free time I can spare.",
+      "text": "Thank you, {name}. I'll see how much free time I can spare.",
       "uses": [
         {
           "subject": "scene",
