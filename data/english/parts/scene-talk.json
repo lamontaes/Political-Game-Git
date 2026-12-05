@@ -98497,7 +98497,7 @@
       "key": "scene-talk.continue-worry.half-of-that-room-ran-against-you-or-backed-opponent-i-keep-thinking-about-the-f",
       "move": "continue-worry",
       "kind": "spoken",
-      "text": "Not everyone in {place} voted for you. I keep thinking about the first time you sit down at the table with the ones who didn't.",
+      "text": "Not everyone in {place} voted for you, and some of them are waiting to see what you do first. That's what I keep thinking about.",
       "uses": [
         {
           "subject": "scene",
@@ -98549,7 +98549,7 @@
       "key": "scene-talk.reply-comfort.they-ll-be-at-the-table-and-so-will-i-i-won-t-treat-the-people-in-place-who-vote",
       "move": "reply-comfort",
       "kind": "spoken",
-      "text": "They'll be at the table, and so will I. I won't treat the people in {place} who voted the other way as the enemy.",
+      "text": "I know they are. I won't treat the people in {place} who voted the other way as the enemy.",
       "uses": [
         {
           "subject": "scene",
@@ -98673,7 +98673,7 @@
       "key": "scene-talk.reply-tell.i-know-i-m-more-nervous-about-that-table-than-about-today-everyone-in-place-who",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I know. I'm more nervous about that table than about today. Everyone in {place} who lost is going to be in that room.",
+      "text": "I know. Tonight is the easy part. What I'm nervous about is earning the people in {place} who didn't vote for me.",
       "uses": [
         {
           "subject": "scene",
@@ -99872,7 +99872,7 @@
       "key": "scene-talk.follow-answer.i-will-and-anyone-from-the-campaign-for-office-you-want-a-room-takes-a-handshake",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I will, and anyone from the campaign you want to bring. Nobody should walk into {opponent}'s room alone.",
+      "text": "Me. I'll be next to you when you shake {opponent}'s hand.",
       "uses": [
         {
           "subject": "scene",
@@ -104831,7 +104831,7 @@
       "key": "scene-talk.close-thank.go-opponent-will-be-watching-how-the-winner-of-office-behaves-and-so-will-everyo",
       "move": "close-thank",
       "kind": "spoken",
-      "text": "Go. {opponent} will be watching how the winner of {office} behaves, and so will everyone else.",
+      "text": "Say a word for {opponent} when you get up there. The room will take its cue from you.",
       "uses": [
         {
           "subject": "scene",
@@ -104840,7 +104840,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "requiresFacts": ["opponent", "office"],
+          "requiresFacts": ["opponent"],
           "onlyWhen": ["won"]
         }
       ],
