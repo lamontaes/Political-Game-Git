@@ -45,8 +45,8 @@ interface JournalWordRow {
   >;
   /** An event fact that names the stage a line is worded in (a vote, "yes" or "no"). */
   stageFact?: string;
-  /** A fact that, where the moment holds it, marks the stage ("on-ballot:moved"). */
-  stageMark?: { fact: string; mark: string };
+  /** A fact that, where the moment holds it (and, with `equals`, holds exactly that text), marks the stage ("on-ballot:moved"). */
+  stageMark?: { fact: string; mark: string; equals?: string };
   /** An event fact that, where it names the person, marks the stage ("signed:desk"). */
   stageSelf?: { fact: string; mark: string };
   /**
@@ -82,8 +82,8 @@ interface JournalWordRow {
   firstToldStage?: string;
   /** What happens around a young person (a death, a move): their age frames it. */
   framesAge?: boolean;
-  /** The kind of look-back the moment takes: only a memorable one for a birth. */
-  lookBack?: "memorable";
+  /** The kind of look-back the moment takes: only a memorable one for a birth, or none (a sitting of several members). */
+  lookBack?: "memorable" | "none";
   /** The line says its own time ("Today I turned eighteen."): no words of time passed open it. */
   ownTime?: boolean;
   /**
@@ -116,7 +116,7 @@ interface RowShape {
   wordOnce?: boolean;
   firstToldStage?: string;
   framesAge?: boolean;
-  lookBack?: "memorable";
+  lookBack?: "memorable" | "none";
   /** The line says its own time ("Today I turned eighteen."): no words of time passed open it. */
   ownTime?: boolean;
   /** The memoir fields told after the event, when the record gives their facts. */

@@ -444,6 +444,33 @@
       }
     },
     {
+      "kindPrefix": "event:public-meeting",
+      "turn": false,
+      "entry": "story",
+      "toldWithoutOther": true,
+      "oncePer": "office",
+      "eventFacts": {
+        "office": {
+          "fact": "officeId",
+          "format": "officeName"
+        },
+        "items": {
+          "fact": "items",
+          "format": "count"
+        }
+      },
+      "stageFact": "playerPresent",
+      "stageMark": {
+        "fact": "items",
+        "mark": "empty",
+        "equals": "0"
+      },
+      "stageWords": {
+        "false:empty": "\\bnothing to take up\\b"
+      },
+      "lookBack": "none"
+    },
+    {
       "kindPrefix": "event:bill-failed",
       "turn": false,
       "entry": "story",

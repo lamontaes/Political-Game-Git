@@ -52,7 +52,7 @@ import {
 } from "../english/journal-words";
 import { DEFAULT_DIRECTOR_DATA, type Director } from "./ledger";
 import { comingOfAgeOn } from "./coming-of-age";
-import { causeRecordFacts } from "./cause-facts";
+import { causeRecordFacts, officeSaid } from "./cause-facts";
 import { raceMargin } from "./race-margin";
 import {
   organizationName,
@@ -1525,7 +1525,11 @@ export function composeJournal(
               )
             : spec.format === "lawName"
               ? law?.text
-              : logged?.facts?.[spec.fact];
+              : spec.format === "officeName"
+                ? // The office a record names by its office id, said the way
+                  // the oath, the filing and the work lines say it.
+                  officeSaid(core, logged?.facts ?? {})?.text
+                : logged?.facts?.[spec.fact];
       // A fact the row marks optional leaves its lines out when the record
       // lacks it; any other missing fact leaves the moment untold.
       if (value === undefined) {
@@ -1685,7 +1689,13 @@ export function composeJournal(
     const stage = row.stageFact
       ? (logged?.[row.stageFact] ?? facts[row.stageFact]?.text)
       : undefined;
-    if (stage !== undefined && row.stageMark && facts[row.stageMark.fact])
+    if (
+      stage !== undefined &&
+      row.stageMark &&
+      facts[row.stageMark.fact] &&
+      (row.stageMark.equals === undefined ||
+        facts[row.stageMark.fact]!.text === row.stageMark.equals)
+    )
       return `${stage}:${row.stageMark.mark}`;
     // The one the record names in a fact (the executive who signed) tells
     // it in their own words, apart from the others it names (the sponsor).
@@ -2199,7 +2209,10 @@ export function composeJournal(
     // Only when the record shows it: the earlier moment's weight then, against
     // its weight now. Time has passed since: an eighth of a year at least,
     // never the same season's moments revising each other.
-    const changed = moment.echoes
+    // A row that says it takes no look-back (a sitting of several members: no
+    // one of them is "the person who came back") is told by its own line alone.
+    const looksBack = row.lookBack !== "none";
+    const changed = (looksBack ? moment.echoes : [])
       .filter((link) => link.earlierKind === "moment")
       .map((link) => momentsById.get(link.earlierId))
       .filter(
@@ -2240,7 +2253,7 @@ export function composeJournal(
       revisedAlready.add(changed.id);
       parts.push(revision);
     }
-    if (!revision && later && moment.hindsight >= interrupt) {
+    if (looksBack && !revision && later && moment.hindsight >= interrupt) {
       // A look-back is said once: no two end the same way ("at the time").
       const hook = render(
         {

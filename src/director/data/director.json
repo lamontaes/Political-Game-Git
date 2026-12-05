@@ -1268,6 +1268,11 @@
       "impactParameter": "directorOfficeActImpact"
     },
     {
+      "eventKind": "public-meeting",
+      "channel": "cause",
+      "impactParameter": "directorOfficeActImpact"
+    },
+    {
       "eventKind": "public-comment",
       "channel": "cause",
       "impactParameter": "directorPublicCommentImpact"

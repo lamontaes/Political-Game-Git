@@ -10138,6 +10138,87 @@
         "pattern-a35-the-loss-that-makes-friends",
         "concession-night-situation"
       ]
+    },
+    {
+      "key": "journal.office-line-meeting-passed.the-office-met-with-nothing-to-take-up-and-i-wasn-t-there",
+      "move": "office-line-meeting-passed",
+      "kind": "spoken",
+      "text": "The {office} met with nothing to take up, and I wasn't there.",
+      "uses": [
+        {
+          "move": "office-line-meeting-passed",
+          "subject": "office",
+          "role": "line",
+          "choice": "meeting-passed",
+          "journal": [
+            {
+              "kindPrefix": "event:public-meeting",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB6, a sitting passed by)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["a-requested-pair-goes-into-the-party-record"]
+    },
+    {
+      "key": "journal.office-line-meeting-passed.there-was-nothing-to-take-up-when-the-office-met-and-i-wasn-t-in-the-room",
+      "move": "office-line-meeting-passed",
+      "kind": "spoken",
+      "text": "There was nothing to take up when the {office} met, and I wasn't in the room.",
+      "uses": [
+        {
+          "move": "office-line-meeting-passed",
+          "subject": "office",
+          "role": "line",
+          "choice": "meeting-passed",
+          "journal": [
+            {
+              "kindPrefix": "event:public-meeting",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB6, a sitting passed by)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["a-requested-pair-goes-into-the-party-record"]
+    },
+    {
+      "key": "journal.office-line-meeting-passed.with-nothing-to-take-up-the-office-sat-without-me",
+      "move": "office-line-meeting-passed",
+      "kind": "spoken",
+      "text": "With nothing to take up, the {office} sat without me.",
+      "uses": [
+        {
+          "move": "office-line-meeting-passed",
+          "subject": "office",
+          "role": "line",
+          "choice": "meeting-passed",
+          "journal": [
+            {
+              "kindPrefix": "event:public-meeting",
+              "field": "line"
+            }
+          ]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB6, a sitting passed by)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "tell"
+      },
+      "elements": ["a-requested-pair-goes-into-the-party-record"]
     }
   ]
 }
