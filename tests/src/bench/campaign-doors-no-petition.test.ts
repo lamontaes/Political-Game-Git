@@ -21,7 +21,10 @@ import {
   petitionSigners,
   type ContestRow,
 } from "../../../src/core2/modules/elections";
-import { petitionAsksAtDoors } from "../../../src/core2/modules/campaigns";
+import {
+  petitionAsksAtDoors,
+  signaturesToGather,
+} from "../../../src/core2/modules/campaigns";
 import { corePlaceByKey } from "../../../src/core2/place-lookup";
 import { coreAPI } from "../../../src/core2/state";
 import { campaignDay } from "../../../src/bench/campaign";
@@ -34,7 +37,8 @@ import { townResidentsByCash } from "../../support/resident-adults-test-kit";
 // candidate whose race asks none (the law's side is read from the place's own
 // filing data) has nothing to circulate: no door, event or circle asks anyone to
 // sign, and the doors meet voters as on any outing. Where the law does ask signatures, an
-// announced candidate's doors still ask until the petition holds the target.
+// announced candidate's doors still ask until the petition holds the target (a small
+// petition the candidate's circle fills first leaves the doors asking for the vote).
 // Played in places drawn from all 56 (E30 found it at La Plata, Maryland: needed
 // 0, 1,155 signed at the doors); a place that cannot show the case is passed over
 // by name. Each place's own records are read, never its name.
@@ -125,6 +129,7 @@ function playPlace(
   const doorSigned = () =>
     petitionSigners(api, filingId).filter((s) => s.via === "door").length;
   const before = doorSigned();
+  const gather = signaturesToGather(api, filingId);
   const circulating = petitionCirculating(api, filingId);
   const asks = petitionAsksAtDoors(api, filingId);
   const out = campaignDay(core, personId, { filingId, kind: "canvass" });
@@ -147,7 +152,14 @@ function playPlace(
     // doors ask for it until it holds the target.
     expect(circulating, line).toBe(true);
     expect(asks, line).toBe(true);
-    expect(out.signed, line).not.toBeNull();
+    // The doors ask for a name unless the candidate's own circle (asked first
+    // on the day, `askCircleToSign`) already filled a small petition, and then
+    // the doors ask for the vote. A door that asked and signed no one reads 0.
+    if (out.signed === null)
+      expect(
+        petitionSigners(api, filingId).length,
+        `${line}: no door asked, so the circle must have filled the petition`,
+      ).toBeGreaterThanOrEqual(gather);
   }
   return null;
 }
