@@ -3909,52 +3909,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.good-place-is-glad-it-s-you",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Good. {place} is glad it's you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-answer.then-i-ll-leave-the-number-out-and-talk-about-place",
-          "requiresFacts": ["place"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-tell.then-i-ll-thank-the-people-of-place-who-voted-and-let-the-count-speak",
-          "requiresFacts": ["place"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-answer.i-want-to-thank-everyone-in-place-first-then-i-ll-think-about-what-s-next",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "glad",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      }
-    },
-    {
       "key": "scene-talk.follow-press.that-s-not-an-answer-what-will-you-do-first-for-place",
       "move": "follow-press",
       "kind": "spoken",

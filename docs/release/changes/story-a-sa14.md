@@ -2,7 +2,7 @@
 id: story-a-sa14
 impact: patch
 section: Changed
-title: A winner's night can now say "Good. The place is glad it's you." after three replies that thank the place
+title: Three lines that could never play are removed from the talk banks
 ---
 
-A follow that was written for the winner's night, "Good. {place} is glad it's you.", was filed under two moves at once, so the talk could never pick it. It now follows three replies that say what the winner will say to the place: "Then I'll leave the number out and talk about {place}.", "Then I'll thank the people of {place} who voted, and let the count speak." and "I want to thank everyone in {place} first. Then I'll think about what's next." Two pleas to make the concession call were filed the same way and could not play either; putting them into play pushed another line and a whole branch out of the call, so they are gone. The follow "That will play well, and {opponent} will hear it too." now comes only after the two replies that name the opponent, so it no longer follows "I'm tired and happy, and I'm a little scared of letting the place down.", where readers failed it.
+Three follows in the winner's night and the concession call had their `after` written as a list, which the talk's picker never matches, so they never played: "Good. {place} is glad it's you." and two pleas to make the concession call, "Please, for everyone who worked on the race for {office}, make the call." and "I know it hurts. Please call {opponent}." Putting them into play made readers fail the first one after replies it did not answer and shortened the concession call by 19 lines, so all three are deleted. Nothing a player saw before changes.
