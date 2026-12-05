@@ -108156,10 +108156,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-press.then-ask-the-party-straight-out-why-they-picked-you-for-office-and-don-t-say-yes",
+      "key": "scene-talk.follow-press.then-ask-the-party-in-place-straight-out-why-they-picked-you-and-don-t-say-yes-u",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Then ask the party straight out why they picked you for {office}, and don't say yes until you have an answer you believe.",
+      "text": "Then ask the party in {place} straight out why they picked you, and don't say yes until you have an answer you believe.",
       "uses": [
         {
           "subject": "scene",
@@ -108169,7 +108169,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-disagree.it-s-the-party-s-reasons-for-asking-that-worry-me-most-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
       "origin": "authored",
