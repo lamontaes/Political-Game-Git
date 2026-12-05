@@ -2065,7 +2065,7 @@
       "endings": [
         {
           "id": "help-anyway",
-          "label": "You'll run, with their help",
+          "label": "You disagreed, and the mentor kept helping",
           "when": {
             "reply": ["disagree"],
             "asker": ["accept"]
@@ -2073,7 +2073,7 @@
         },
         {
           "id": "took-advice",
-          "label": "You took the advice",
+          "label": "You thanked the mentor, and the decision is still yours",
           "keeps": "none",
           "when": {
             "reply": ["thank"]
