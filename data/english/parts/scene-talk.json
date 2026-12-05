@@ -107762,33 +107762,6 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-tell.i-keep-going-back-and-forth-on-running-name",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "I keep going back and forth on running, {name}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "tell",
-          "requiresFacts": ["cause-party-asked", "name"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "tell",
-        "key": "routine"
-      },
-      "bearing": "nervous",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
       "key": "scene-talk.follow-accept.i-won-t-push-you-but-the-party-in-place-will-want-your-answer-soon-so-ask-around",
       "move": "follow-accept",
       "kind": "spoken",
@@ -107964,16 +107937,6 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-tell.i-haven-t-stopped-thinking-about-the-party-s-offer-name",
-          "requiresFacts": ["cause-party-asked", "place"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.reply-tell.i-keep-going-back-and-forth-on-running-name",
           "requiresFacts": ["cause-party-asked", "place"]
         },
         {
