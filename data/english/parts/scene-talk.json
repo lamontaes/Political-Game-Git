@@ -107417,10 +107417,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.state-tell.they-asked-you-to-run-for-office-don-t-take-that-lightly",
+      "key": "scene-talk.state-tell.the-party-asked-you-to-run-for-office-don-t-take-that-lightly",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "They asked you to run for {office}. Don't take that lightly.",
+      "text": "The party asked you to run for {office}. Don't take that lightly.",
       "uses": [
         {
           "subject": "scene",
@@ -107469,10 +107469,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.state-tell.i-won-t-tell-you-to-run-for-office-and-i-won-t-tell-you-not-to-i-will-say-it-tak",
+      "key": "scene-talk.state-tell.i-won-t-tell-you-to-run-first-and-i-won-t-tell-you-not-to-i-will-say-it-takes-mo",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "I won't tell you to run for {office}, and I won't tell you not to. I will say it takes more of your life than most people expect.",
+      "text": "I won't tell you to run, {first}, and I won't tell you not to. I will say it takes more of your life than most people expect.",
       "uses": [
         {
           "subject": "scene",
@@ -107481,7 +107481,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -107507,81 +107507,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.state-tell.i-won-t-tell-you-to-run-for-office-and-i-won-t-tell-you-not-to-i-will-say-it-tak",
-          "requiresFacts": ["cause-party-asked", "name"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "ask",
-        "key": "routine"
-      },
-      "bearing": "curious",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.reply-ask.and-what-s-the-hardest-part-of-it-name",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "And what's the hardest part of it, {name}?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "tell",
-          "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "press",
-          "requiresFacts": ["cause-party-asked", "name"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "ask",
-        "key": "routine"
-      },
-      "bearing": "curious",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.reply-ask.what-would-you-do-in-my-place-name",
-      "move": "reply-ask",
-      "kind": "spoken",
-      "text": "What would you do in my place, {name}?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "tell",
-          "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "press",
+          "after": "scene-talk.state-tell.i-won-t-tell-you-to-run-first-and-i-won-t-tell-you-not-to-i-will-say-it-takes-mo",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -107670,10 +107596,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.people-will-talk-until-office-is-decided-everyone-will-have-an-opinion-about-you",
+      "key": "scene-talk.follow-answer.i-mean-evenings-and-weekends-first-and-strangers-stopping-you-to-talk-about-it",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "People will talk. Until {office} is decided, everyone will have an opinion about you.",
+      "text": "I mean evenings and weekends, {first}, and strangers stopping you to talk about it.",
       "uses": [
         {
           "subject": "scene",
@@ -107683,7 +107609,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.what-do-you-mean-by-that-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -107697,118 +107623,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-right-up-to-the-vote-you-have-no-way-to-know-how",
+      "key": "scene-talk.follow-answer.mostly-evenings-at-first-first-weekends-too-once-the-race-is-on",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "The hardest part is the waiting. Right up to the vote you have no way to know how {office} will turn out.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.reply-ask.and-what-s-the-hardest-part-of-it-name",
-          "requiresFacts": ["cause-party-asked", "office"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "answer",
-        "key": "routine"
-      },
-      "bearing": "calm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.follow-answer.the-hardest-part-is-that-it-gets-lonely-until-office-is-decided-you-ll-want-one",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "The hardest part is that it gets lonely. Until {office} is decided you'll want one friend who isn't asking you for anything.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.reply-ask.and-what-s-the-hardest-part-of-it-name",
-          "requiresFacts": ["cause-party-asked", "office"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "answer",
-        "key": "routine"
-      },
-      "bearing": "calm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.follow-answer.in-your-place-i-d-write-down-what-you-d-say-about-office-to-anyone-who-asks-in-a",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "In your place I'd write down what you'd say about {office} to anyone who asks. In a bad month you'll want it on paper.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.reply-ask.what-would-you-do-in-my-place-name",
-          "requiresFacts": ["cause-party-asked", "office"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "answer",
-        "key": "routine"
-      },
-      "bearing": "warm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-before-office-is",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "In your place I'd find out exactly what the party will pay for before {office} is decided, and what it won't. Then I'd decide.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.reply-ask.what-would-you-do-in-my-place-name",
-          "requiresFacts": ["cause-party-asked", "office"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "answer",
-        "key": "routine"
-      },
-      "bearing": "steady",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.follow-answer.mostly-evenings-at-first-weekends-too-until-office-is-decided",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "Mostly evenings, at first. Weekends too, until {office} is decided.",
+      "text": "Mostly evenings at first, {first}. Weekends too, once the race is on.",
       "uses": [
         {
           "subject": "scene",
@@ -107818,7 +107636,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.how-much-of-my-time-would-it-take-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -107832,10 +107650,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.talk-to-someone-who-lost-a-race-not-only-someone-who-won-they-can-tell-you-what",
+      "key": "scene-talk.follow-answer.talk-to-someone-who-lost-a-race-not-only-someone-who-won-ask-each-of-them-what-w",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Talk to someone who lost a race, not only someone who won. They can tell you what it takes to win {office}.",
+      "text": "Talk to someone who lost a race, not only someone who won. Ask each of them what winning {office} cost.",
       "uses": [
         {
           "subject": "scene",
@@ -107856,33 +107674,6 @@
         "key": "routine"
       },
       "bearing": "warm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.follow-answer.talk-to-someone-who-has-run-before-they-can-tell-you-what-surprised-them-most-ab",
-      "move": "follow-answer",
-      "kind": "spoken",
-      "text": "Talk to someone who has run before. They can tell you what surprised them most about {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "answer",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.reply-ask.who-should-i-talk-to-before-i-decide-name",
-          "requiresFacts": ["cause-party-asked", "office"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "answer",
-        "key": "routine"
-      },
-      "bearing": "plain",
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
@@ -107974,6 +107765,16 @@
           "key": "routine",
           "after": "press",
           "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "promise",
+          "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
       "origin": "authored",
@@ -107987,10 +107788,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-tell.honestly-i-haven-t-stopped-thinking-about-it-since-they-asked-name",
+      "key": "scene-talk.reply-tell.i-haven-t-stopped-thinking-about-the-party-s-offer-name",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Honestly, I haven't stopped thinking about it since they asked, {name}.",
+      "text": "I haven't stopped thinking about the party's offer, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -108041,33 +107842,6 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-fair-whichever-way-you-go-on-office-i-ll-help",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That's fair. Whichever way you go on {office}, I'll help.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "disagree",
-          "requiresFacts": ["cause-party-asked", "office"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "accept",
-        "key": "routine"
-      },
-      "bearing": "calm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
       "key": "scene-talk.follow-accept.alright-i-ve-said-what-i-think-about-office-i-ll-help-whichever-way-you-go",
       "move": "follow-accept",
       "kind": "spoken",
@@ -108095,10 +107869,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.i-understand-whatever-you-decide-about-office-my-door-is-open-and-so-is-my-phone",
+      "key": "scene-talk.follow-accept.i-understand-first-you-know-your-own-situation-better-than-i-do",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "I understand. Whatever you decide about {office}, my door is open and so is my phone.",
+      "text": "I understand, {first}. You know your own situation better than I do.",
       "uses": [
         {
           "subject": "scene",
@@ -108108,7 +107882,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "disagree",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108122,37 +107896,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-press.then-take-your-time-a-decision-about-office-shouldn-t-be-rushed",
+      "key": "scene-talk.follow-press.you-may-be-right-about-the-party-s-reasons-first-i-m-only-asking-you-to-be-sure",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Then take your time. A decision about {office} shouldn't be rushed.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.reply-disagree.i-d-rather-decide-this-on-my-own-name",
-          "requiresFacts": ["cause-party-asked", "office"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "press",
-        "key": "routine"
-      },
-      "bearing": "calm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.follow-press.you-may-be-right-about-the-party-s-reasons-i-m-only-asking-you-to-be-sure-office",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "You may be right about the party's reasons. I'm only asking you to be sure {office} is your own decision.",
+      "text": "You may be right about the party's reasons, {first}. I'm only asking you to be sure the choice is yours.",
       "uses": [
         {
           "subject": "scene",
@@ -108162,7 +107909,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-disagree.i-don-t-know-that-the-party-picked-me-for-the-right-reasons-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108173,60 +107920,6 @@
         "key": "routine"
       },
       "bearing": "firm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.follow-promise.you-can-come-to-me-about-office-any-time-i-mean-that",
-      "move": "follow-promise",
-      "kind": "spoken",
-      "text": "You can come to me about {office} any time. I mean that.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "promise",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "thank",
-          "requiresFacts": ["cause-party-asked", "office"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "promise",
-        "key": "routine"
-      },
-      "bearing": "warm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.follow-promise.if-you-do-run-come-and-see-me-before-you-file-there-s-a-lot-about-office-i-d-wan",
-      "move": "follow-promise",
-      "kind": "spoken",
-      "text": "If you do run, come and see me before you file. There's a lot about {office} I'd want you to hear first.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "promise",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "thank",
-          "requiresFacts": ["cause-party-asked", "office"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "promise",
-        "key": "routine"
-      },
-      "bearing": "steady",
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
@@ -108257,43 +107950,6 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-ask.what-would-make-office-easier-for-you",
-      "move": "follow-ask",
-      "kind": "spoken",
-      "text": "What would make {office} easier for you?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.reply-tell.honestly-i-haven-t-stopped-thinking-about-it-since-they-asked-name",
-          "requiresFacts": ["cause-party-asked", "office"]
-        },
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "ask",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.reply-tell.i-keep-going-back-and-forth-on-it-name",
-          "requiresFacts": ["cause-party-asked", "office"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "ask",
-        "key": "routine"
-      },
-      "bearing": "calm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
       "key": "scene-talk.follow-ask.what-worries-you-most-about-office",
       "move": "follow-ask",
       "kind": "spoken",
@@ -108306,7 +107962,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-tell.honestly-i-haven-t-stopped-thinking-about-it-since-they-asked-name",
+          "after": "scene-talk.reply-tell.i-haven-t-stopped-thinking-about-the-party-s-offer-name",
           "requiresFacts": ["cause-party-asked", "office"]
         },
         {
@@ -108318,6 +107974,26 @@
           "key": "routine",
           "after": "scene-talk.reply-tell.i-keep-going-back-and-forth-on-it-name",
           "requiresFacts": ["cause-party-asked", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-tell.that-scares-me-a-little-name",
+          "requiresFacts": ["cause-party-asked", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-tell.i-ll-need-some-time-with-that-name",
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108325,60 +108001,6 @@
       "date": "2026-12-04",
       "tag": {
         "move": "ask",
-        "key": "routine"
-      },
-      "bearing": "calm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.reply-answer.knowing-the-party-would-stand-behind-me-name",
-      "move": "reply-answer",
-      "kind": "spoken",
-      "text": "Knowing the party would stand behind me, {name}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "answer",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.follow-ask.what-would-make-office-easier-for-you",
-          "requiresFacts": ["cause-party-asked", "name"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "answer",
-        "key": "routine"
-      },
-      "bearing": "steady",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.reply-answer.seeing-what-a-month-of-it-looks-like-name",
-      "move": "reply-answer",
-      "kind": "spoken",
-      "text": "Seeing what a month of it looks like, {name}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "answer",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.follow-ask.what-would-make-office-easier-for-you",
-          "requiresFacts": ["cause-party-asked", "name"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "answer",
         "key": "routine"
       },
       "bearing": "calm",
@@ -108520,30 +108142,84 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-tell.i-don-t-know-yet-name-i-m-still-working-it-out",
-      "move": "reply-tell",
+      "key": "scene-talk.follow-thank.thank-you-for-saying-so-first-ask-the-party-what-it-will-pay-for-before-you-go-a",
+      "move": "follow-thank",
       "kind": "spoken",
-      "text": "I don't know yet, {name}. I'm still working it out.",
+      "text": "Thank you for saying so, {first}. Ask the party what it will pay for before you go any further.",
       "uses": [
         {
           "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "ask",
-          "requiresFacts": ["cause-party-asked", "name"]
+          "after": "scene-talk.reply-answer.the-money-name-i-don-t-know-how-i-d-pay-for-it",
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
       "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
       "date": "2026-12-04",
       "tag": {
-        "move": "tell",
+        "move": "thank",
         "key": "routine"
       },
-      "bearing": "nervous",
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-thank.i-m-glad-you-said-it-first-most-people-who-stand-for-office-wonder-the-same-thin",
+      "move": "follow-thank",
+      "kind": "spoken",
+      "text": "I'm glad you said it, {first}. Most people who stand for office wonder the same thing.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "thank",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-answer.whether-i-d-be-any-good-at-it-name",
+          "requiresFacts": ["cause-party-asked", "first"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "thank",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-promise.whichever-way-you-go-first-i-ll-still-be-on-your-side",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Whichever way you go, {first}, I'll still be on your side.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "thank",
+          "requiresFacts": ["cause-party-asked", "first"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "bearing": "warm",
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
@@ -108640,7 +108316,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.people-will-talk-until-office-is-decided-everyone-will-have-an-opinion-about-you",
+          "after": "scene-talk.follow-answer.i-mean-evenings-and-weekends-first-and-strangers-stopping-you-to-talk-about-it",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108650,27 +108326,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-right-up-to-the-vote-you-have-no-way-to-know-how",
-          "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.follow-answer.the-hardest-part-is-that-it-gets-lonely-until-office-is-decided-you-ll-want-one",
-          "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.follow-answer.mostly-evenings-at-first-weekends-too-until-office-is-decided",
+          "after": "scene-talk.follow-answer.mostly-evenings-at-first-first-weekends-too-once-the-race-is-on",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108724,7 +108380,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.mostly-evenings-at-first-weekends-too-until-office-is-decided",
+          "after": "scene-talk.follow-answer.mostly-evenings-at-first-first-weekends-too-once-the-race-is-on",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108751,7 +108407,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.people-will-talk-until-office-is-decided-everyone-will-have-an-opinion-about-you",
+          "after": "scene-talk.follow-answer.i-mean-evenings-and-weekends-first-and-strangers-stopping-you-to-talk-about-it",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108761,7 +108417,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-right-up-to-the-vote-you-have-no-way-to-know-how",
+          "after": "scene-talk.follow-answer.mostly-evenings-at-first-first-weekends-too-once-the-race-is-on",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108771,27 +108427,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.mostly-evenings-at-first-weekends-too-until-office-is-decided",
-          "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.follow-answer.in-your-place-i-d-write-down-what-you-d-say-about-office-to-anyone-who-asks-in-a",
-          "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-before-office-is",
+          "after": "scene-talk.follow-answer.talk-to-someone-who-lost-a-race-not-only-someone-who-won-ask-each-of-them-what-w",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108818,7 +108454,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.the-hardest-part-is-the-waiting-right-up-to-the-vote-you-have-no-way-to-know-how",
+          "after": "scene-talk.follow-answer.i-mean-evenings-and-weekends-first-and-strangers-stopping-you-to-talk-about-it",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108828,17 +108464,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.in-your-place-i-d-write-down-what-you-d-say-about-office-to-anyone-who-asks-in-a",
-          "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "disagree",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-before-office-is",
+          "after": "scene-talk.follow-answer.mostly-evenings-at-first-first-weekends-too-once-the-race-is-on",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108853,10 +108479,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.close-promise.whatever-you-decide-about-office-i-d-like-to-hear-it-from-you",
+      "key": "scene-talk.close-promise.the-party-asked-you-first-and-it-will-want-an-answer-that-part-is-yours",
       "move": "close-promise",
       "kind": "spoken",
-      "text": "Whatever you decide about {office}, I'd like to hear it from you.",
+      "text": "The party asked you, {first}, and it will want an answer. That part is yours.",
       "uses": [
         {
           "subject": "scene",
@@ -108865,7 +108491,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
