@@ -96587,33 +96587,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.follow-accept.that-will-land-it-s-generous-and-it-says-something-about-how-you-ll-serve-place",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "That will land. It's generous, and it says something about how you'll serve {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-tell.i-m-going-to-start-with-the-other-candidates-they-stood-up-in-front-of-place-and",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "accept",
-        "key": "honor"
-      },
-      "elements": ["victory-night-situation"]
-    },
-    {
       "key": "scene-talk.follow-answer.it-s-more-than-okay-a-winner-who-thanks-the-other-candidate-by-name-is-remembere",
       "move": "follow-answer",
       "kind": "spoken",
