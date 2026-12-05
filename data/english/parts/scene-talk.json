@@ -3470,31 +3470,6 @@
       "elements": ["victory-night-situation"]
     },
     {
-      "key": "scene-talk.reply-tell.opponent-ran-a-hard-race-and-i-respect-that",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "{opponent} ran a hard race, and I respect that.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "tell",
-        "key": "honor"
-      }
-    },
-    {
       "key": "scene-talk.reply-tell.i-couldn-t-have-run-for-office-without-every-one-of-you",
       "move": "reply-tell",
       "kind": "spoken",
@@ -3679,32 +3654,6 @@
       "elements": ["both-camps-fill-the-same-room-on-election-night"]
     },
     {
-      "key": "scene-talk.close-thank.thank-you-first-for-running-for-office",
-      "move": "close-thank",
-      "kind": "spoken",
-      "text": "Thank you, {first}, for running for {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "outcome": "resolved",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "thank",
-        "key": "honor"
-      }
-    },
-    {
       "key": "scene-talk.narrate-narrate.your-phone-starts-buzzing-the-moment-the-race-for-office-is-called",
       "move": "narrate-narrate",
       "kind": "spoken",
@@ -3886,31 +3835,6 @@
       }
     },
     {
-      "key": "scene-talk.reply-tell.i-m-tired-and-happy-and-i-m-a-little-scared-of-letting-place-down",
-      "move": "reply-tell",
-      "kind": "spoken",
-      "text": "I'm tired and happy, and I'm a little scared of letting {place} down.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "tell",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "nervous",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "tell",
-        "key": "honor"
-      }
-    },
-    {
       "key": "scene-talk.reply-ask.what-are-people-in-place-saying-out-there",
       "move": "reply-ask",
       "kind": "spoken",
@@ -3989,33 +3913,6 @@
       }
     },
     {
-      "key": "scene-talk.follow-press.that-s-not-an-answer-what-will-you-do-first-for-place",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "That's not an answer. What will you do first for {place}?",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "answer",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "firm",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "press",
-        "key": "honor"
-      },
-      "elements": ["victory-promises-are-a-short-list-of-first-acts"]
-    },
-    {
       "key": "scene-talk.follow-press.come-on-give-us-one-thing-you-ll-do-for-place",
       "move": "follow-press",
       "kind": "spoken",
@@ -4068,32 +3965,6 @@
         "key": "honor"
       },
       "elements": ["supporters-at-the-watch-party-say-who-came-out"]
-    },
-    {
-      "key": "scene-talk.close-thank.thanks-for-running-for-office-first",
-      "move": "close-thank",
-      "kind": "spoken",
-      "text": "Thanks for running for {office}, {first}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "outcome": "resolved",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "the local and campaign speeches writer",
-      "date": "2026-11-24",
-      "tag": {
-        "move": "thank",
-        "key": "honor"
-      }
     },
     {
       "key": "scene-talk.follow-accept.i-will-i-ll-print-what-i-find",
@@ -85144,32 +85015,6 @@
       ]
     },
     {
-      "key": "scene-talk.reply-answer.i-want-to-talk-about-what-comes-first-in-office",
-      "move": "reply-answer",
-      "kind": "spoken",
-      "text": "I want to talk about what comes first in {office}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "victory-night",
-          "key": "honor",
-          "step": "reply",
-          "move": "answer",
-          "role": "asked",
-          "requiresFacts": ["office"]
-        }
-      ],
-      "bearing": "firm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "answer",
-        "key": "honor"
-      },
-      "elements": ["victory-first-act-is-about-what-people-pay"]
-    },
-    {
       "key": "scene-talk.reply-tell.i-m-going-to-thank-every-volunteer-by-name-then-say-what-i-ll-do-first-in-office",
       "move": "reply-tell",
       "kind": "spoken",
@@ -85540,33 +85385,6 @@
         "key": "honor"
       },
       "elements": ["victory-first-act-is-about-what-people-pay"]
-    },
-    {
-      "key": "scene-talk.follow-press.this-is-the-wrong-time-to-leave-opponent-out-the-room-will-notice",
-      "move": "follow-press",
-      "kind": "spoken",
-      "text": "This is the wrong time to leave {opponent} out. The room will notice.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "victory-night",
-          "key": "honor",
-          "step": "follow",
-          "move": "press",
-          "role": "asker",
-          "after": "answer",
-          "requiresFacts": ["opponent"]
-        }
-      ],
-      "bearing": "firm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "press",
-        "key": "honor"
-      },
-      "elements": ["victory-opponent-thanked-by-office-not-name"]
     },
     {
       "key": "scene-talk.follow-press.one-more-thing-they-ll-want-to-hear-what-you-do-first-in-office",
@@ -97265,7 +97083,7 @@
       "key": "scene-talk.state-ask.the-family-is-waiting-to-see-you-before-you-go-out-to-place-what-do-you-tell-the",
       "move": "state-ask",
       "kind": "spoken",
-      "text": "The family is waiting to see you before you go out to {place}. What do you tell them?",
+      "text": "The family is waiting to see you. What do you tell them?",
       "uses": [
         {
           "subject": "scene",
@@ -97274,7 +97092,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "requiresFacts": ["kin", "place"],
+          "requiresFacts": ["kin"],
           "onlyWhen": ["office", "won"]
         }
       ],
@@ -97454,7 +97272,7 @@
       "key": "scene-talk.follow-answer.we-re-staying-if-we-leave-you-ll-see-our-faces-in-the-crowd-and-lose-your-place",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "We're staying. If we leave, you'll see our faces in the crowd and lose your place, and {office} is a lot to lose.",
+      "text": "We're staying. Look for us in the crowd when you start.",
       "uses": [
         {
           "subject": "scene",
@@ -97463,8 +97281,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-ask.are-you-all-staying-through-the-speech-for-office-or-heading-home",
-          "requiresFacts": ["place", "office"]
+          "after": "scene-talk.reply-ask.are-you-all-staying-through-the-speech-for-office-or-heading-home"
         }
       ],
       "bearing": "warm",
@@ -98706,7 +98523,7 @@
       "key": "scene-talk.continue-worry.half-of-that-room-ran-against-you-or-backed-opponent-i-keep-thinking-about-the-f",
       "move": "continue-worry",
       "kind": "spoken",
-      "text": "Half of that room ran against you or backed {opponent}. I keep thinking about the first meeting of {office}, when they're all at the table.",
+      "text": "Not everyone in that room voted for you. I keep thinking about the first time you sit down with them across the table.",
       "uses": [
         {
           "subject": "scene",
@@ -98717,7 +98534,7 @@
           "key": "honor",
           "after": "answer",
           "beat": "worry",
-          "requiresFacts": ["opponent", "office"]
+          "requiresFacts": ["opponent"]
         },
         {
           "subject": "scene",
@@ -98728,7 +98545,7 @@
           "key": "honor",
           "after": "tell",
           "beat": "worry",
-          "requiresFacts": ["opponent", "office"]
+          "requiresFacts": ["opponent"]
         },
         {
           "subject": "scene",
@@ -98738,7 +98555,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "beat": "worry",
-          "requiresFacts": ["opponent", "office"]
+          "requiresFacts": ["opponent"]
         }
       ],
       "bearing": "guarded",
@@ -100081,7 +99898,7 @@
       "key": "scene-talk.follow-answer.i-will-and-anyone-from-the-campaign-for-office-you-want-a-room-takes-a-handshake",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I will, and anyone from the campaign for {office} you want. A room takes a handshake better when a few people come along.",
+      "text": "I will, and anyone from the campaign you want to bring. Nobody should walk into that room alone.",
       "uses": [
         {
           "subject": "scene",
@@ -100091,8 +99908,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-ask.who-goes-with-me-i-don-t-want-to-walk-into-opponent-s-room-alone",
-          "beat": "story",
-          "requiresFacts": ["place", "office"]
+          "beat": "story"
         }
       ],
       "bearing": "calm",
@@ -105050,36 +104866,6 @@
           "purpose": "victory-night",
           "key": "honor",
           "requiresFacts": ["opponent", "office"],
-          "onlyWhen": ["won"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "honor"
-      },
-      "elements": [
-        "concession-thanks-the-ones-who-worked",
-        "concession-night-situation"
-      ]
-    },
-    {
-      "key": "scene-talk.close-thank.you-won-office-be-generous-to-opponent-and-the-rest-will-take-care-of-itself",
-      "move": "close-thank",
-      "kind": "spoken",
-      "text": "You won {office}. Be generous to {opponent}, and the rest will take care of itself.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "requiresFacts": ["office", "opponent"],
           "onlyWhen": ["won"]
         }
       ],
