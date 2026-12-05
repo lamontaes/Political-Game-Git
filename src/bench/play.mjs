@@ -5938,11 +5938,11 @@ function growIntoRoom(box) {
     const whole = wholeRowsWithin(box, next);
     if (whole.height > 0) next = whole.height;
   }
-  // The room above is an estimate: a page whose height is set by a taller column beside the list
-  // (a race's dates and its filing button) grows by less than the list does, so a row the estimate
-  // turned away may still fit. Each further whole row is tried, and kept while the sheet still holds
-  // it with nothing scrolling (Dec 5: a race of four candidates stood at one on a 720-pixel window,
-  // with two that fit).
+  // The room above is an estimate, and it undercounts a roster screen: the race page stands beside a
+  // taller list of races, so the page can grow into the list's height without making the sheet taller,
+  // but only a split screen's slack was counted. Each further whole row is tried instead, and kept
+  // while the sheet still holds it with nothing scrolling (Dec 5: a race of four candidates stood at
+  // one on a 720-pixel window, with two that fit).
   if (next < box.scrollHeight - 1) {
     const part = box.closest(".split-side, .split-main, .roster-page");
     const screen = box.closest(".split-screen");
