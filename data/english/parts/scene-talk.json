@@ -107522,10 +107522,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-ask.what-s-the-hardest-part-of-it-name",
+      "key": "scene-talk.reply-ask.and-what-s-the-hardest-part-of-it-name",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "What's the hardest part of it, {name}?",
+      "text": "And what's the hardest part of it, {name}?",
       "uses": [
         {
           "subject": "scene",
@@ -107544,17 +107544,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-press.then-take-your-time-a-decision-about-office-shouldn-t-be-rushed",
-          "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "scene-talk.follow-press.you-may-be-right-about-the-party-s-reasons-i-m-only-asking-you-to-be-sure-office",
+          "after": "press",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -107746,7 +107736,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-ask.what-s-the-hardest-part-of-it-name",
+          "after": "scene-talk.reply-ask.and-what-s-the-hardest-part-of-it-name",
           "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
@@ -107773,7 +107763,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-ask.what-s-the-hardest-part-of-it-name",
+          "after": "scene-talk.reply-ask.and-what-s-the-hardest-part-of-it-name",
           "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
