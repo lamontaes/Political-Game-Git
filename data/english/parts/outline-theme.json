@@ -5379,26 +5379,6 @@
       "elements": ["inaugural-point-opens-on-a-contrast"]
     },
     {
-      "key": "outline-theme.send-off.inaugural-thank-you-for-being-here-and-thank-you-to-for-standing-with-me-today",
-      "move": "send-off",
-      "kind": "spoken",
-      "text": "Thank you for being here, and thank you to {the-vice-president} for standing with me today.",
-      "uses": [
-        {
-          "subject": "inaugural",
-          "role": "send-off",
-          "tie": "frame",
-          "requiresFacts": ["the-vice-president"],
-          "excludesFacts": []
-        }
-      ],
-      "lean": ["personality-v1:facet-polite", "personality-v1:facet-humble"],
-      "origin": "authored",
-      "author": "the stand-and-close writer",
-      "date": "2026-11-24",
-      "elements": ["sotu-close-looks-ahead"]
-    },
-    {
       "key": "outline-theme.send-off.inaugural-i-hope-to-sign-before-long",
       "move": "send-off",
       "kind": "spoken",
@@ -5633,6 +5613,317 @@
       "author": "the stand-and-close writer",
       "date": "2026-11-24",
       "elements": ["inaugural-point-opens-on-a-question-to-the-listeners"]
+    },
+    {
+      "key": "outline-theme.send-off.inaugural-you-chose-the-vice-president-and-me-last-fall-and-we-ll-spen",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "You chose {the-vice-president} and me last fall, and we'll spend the years ahead answering for it.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["the-vice-president", "elected-last-fall"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-humble", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story A",
+      "date": "2026-12-04",
+      "elements": ["sotu-close-looks-ahead"]
+    },
+    {
+      "key": "outline-theme.send-off.inaugural-the-oath-i-took-today-is-a-promise-to-everyone-in-nation-and",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "The oath I took today is a promise to everyone in {nation}, and that includes the people who didn't vote for me.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["nation", "took-oath"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-sincere",
+        "personality-v1:facet-fair-minded"
+      ],
+      "origin": "authored",
+      "author": "Story A",
+      "date": "2026-12-04",
+      "elements": ["sotu-close-looks-ahead"]
+    },
+    {
+      "key": "outline-theme.send-off.inaugural-nation-spoke-last-fall-and-from-here-on-i-answer-to-what-it",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "{nation} spoke last fall, and from here on I answer to what it said.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["nation", "elected-last-fall"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-assertive",
+        "personality-v1:facet-ambitious"
+      ],
+      "origin": "authored",
+      "author": "Story A",
+      "date": "2026-12-04",
+      "elements": ["sotu-close-looks-ahead"]
+    },
+    {
+      "key": "outline-theme.send-off.inaugural-i-took-an-oath-today-with-the-vice-president-here-and-i-know",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "I took an oath today with {the-vice-president} here, and I know what it asks of both of us.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["the-vice-president", "took-oath"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-duty-bound", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story A",
+      "date": "2026-12-04",
+      "elements": ["sotu-close-looks-ahead"]
+    },
+    {
+      "key": "outline-theme.send-off.inaugural-last-fall-you-picked-a-team-and-the-vice-president-and-i-pla",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Last fall you picked a team, and {the-vice-president} and I plan to act like one.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["the-vice-president", "elected-last-fall"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-friendly",
+        "personality-v1:facet-work-centered"
+      ],
+      "origin": "authored",
+      "author": "Story A",
+      "date": "2026-12-04",
+      "elements": ["sotu-close-looks-ahead"]
+    },
+    {
+      "key": "outline-theme.send-off.inaugural-some-of-you-voted-for-me-last-fall-and-some-of-you-didn-t-an",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Some of you voted for me last fall and some of you didn't, and {nation} needs the work of both.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["nation", "elected-last-fall"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-fair-minded", "personality-v1:facet-calm"],
+      "origin": "authored",
+      "author": "Story A",
+      "date": "2026-12-04",
+      "elements": ["sotu-close-looks-ahead"]
+    },
+    {
+      "key": "outline-theme.send-off.inaugural-i-swore-today-to-serve-every-person-in-nation-and-i-won-t-ke",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "I swore today to serve every person in {nation}, and I won't keep count of who voted how.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["nation", "took-oath"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-sincere", "personality-v1:facet-humble"],
+      "origin": "authored",
+      "author": "Story A",
+      "date": "2026-12-04",
+      "elements": ["sotu-close-looks-ahead"]
+    },
+    {
+      "key": "outline-theme.send-off.inaugural-now-that-the-oath-is-behind-me-the-vice-president-and-i-get",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Now that the oath is behind me, {the-vice-president} and I get to find out what we can do for you.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["the-vice-president", "took-oath"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-ambitious",
+        "personality-v1:facet-imaginative"
+      ],
+      "origin": "authored",
+      "author": "Story A",
+      "date": "2026-12-04",
+      "elements": ["sotu-close-looks-ahead"]
+    },
+    {
+      "key": "outline-theme.send-off.inaugural-the-vice-president-and-i-owe-these-jobs-to-the-people-who-vo",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "{the-vice-president} and I owe these jobs to the people who voted last fall, and we owe the same effort to the ones who didn't.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["the-vice-president", "elected-last-fall"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-fair-minded",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story A",
+      "date": "2026-12-04",
+      "elements": ["sotu-close-looks-ahead"]
+    },
+    {
+      "key": "outline-theme.send-off.inaugural-every-decision-i-make-in-this-office-i-ll-make-as-someone-wh",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Every decision I make in this office, I'll make as someone who swore an oath to {nation}.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["nation", "took-oath"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-duty-bound",
+        "personality-v1:facet-persistent"
+      ],
+      "origin": "authored",
+      "author": "Story A",
+      "date": "2026-12-04",
+      "elements": ["sotu-close-looks-ahead"]
+    },
+    {
+      "key": "outline-theme.send-off.inaugural-the-oath-is-only-words-until-the-work-starts-so-let-s-start",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "The oath is only words until the work starts, so let's start, {the-vice-president} and I.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["the-vice-president", "took-oath"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-work-centered",
+        "personality-v1:facet-persistent"
+      ],
+      "origin": "authored",
+      "author": "Story A",
+      "date": "2026-12-04",
+      "elements": ["sotu-close-looks-ahead"]
+    },
+    {
+      "key": "outline-theme.send-off.inaugural-i-ll-try-to-deserve-the-trust-nation-put-in-me-last-fall-and",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "I'll try to deserve the trust {nation} put in me last fall, and {the-vice-president} will be at my side.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": [
+            "the-vice-president",
+            "nation",
+            "elected-last-fall"
+          ],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-humble",
+        "personality-v1:facet-duty-bound"
+      ],
+      "origin": "authored",
+      "author": "Story A",
+      "date": "2026-12-04",
+      "elements": ["sotu-close-looks-ahead"]
+    },
+    {
+      "key": "outline-theme.send-off.inaugural-the-campaign-is-over-and-the-rest-is-work-the-vice-president",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "The campaign is over, and the rest is work {the-vice-president} and I will do in the open.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["the-vice-president", "elected-last-fall"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": ["personality-v1:facet-informal", "personality-v1:facet-sincere"],
+      "origin": "authored",
+      "author": "Story A",
+      "date": "2026-12-04",
+      "elements": ["sotu-close-looks-ahead"]
+    },
+    {
+      "key": "outline-theme.send-off.inaugural-having-sworn-the-oath-i-owe-nation-more-than-a-speech-and-th",
+      "move": "send-off",
+      "kind": "spoken",
+      "text": "Having sworn the oath, I owe {nation} more than a speech, and {the-vice-president} knows it too.",
+      "uses": [
+        {
+          "subject": "inaugural",
+          "role": "send-off",
+          "tie": "frame",
+          "requiresFacts": ["the-vice-president", "nation", "took-oath"],
+          "excludesFacts": []
+        }
+      ],
+      "lean": [
+        "personality-v1:facet-persistent",
+        "personality-v1:facet-sincere"
+      ],
+      "origin": "authored",
+      "author": "Story A",
+      "date": "2026-12-04",
+      "elements": ["sotu-close-looks-ahead"]
     }
   ]
 }
