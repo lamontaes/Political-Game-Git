@@ -107522,10 +107522,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-ask.that-s-fair-name-before-i-decide-how-much-of-my-time-would-it-take",
+      "key": "scene-talk.reply-ask.before-i-decide-how-much-of-my-time-would-it-take-name",
       "move": "reply-ask",
       "kind": "spoken",
-      "text": "That's fair, {name}. Before I decide, how much of my time would it take?",
+      "text": "Before I decide, how much of my time would it take, {name}?",
       "uses": [
         {
           "subject": "scene",
@@ -107635,7 +107635,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-ask.that-s-fair-name-before-i-decide-how-much-of-my-time-would-it-take",
+          "after": "scene-talk.reply-ask.before-i-decide-how-much-of-my-time-would-it-take-name",
           "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
@@ -107714,10 +107714,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-thank.thanks-name-i-ll-think-about-whether-to-run-and-i-ll-ask-the-party-why-they-pick",
+      "key": "scene-talk.reply-thank.thanks-name-but-i-m-not-sure-i-m-the-right-person-to-run-i-ll-think-hard-before",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thanks, {name}. I'll think about whether to run, and I'll ask the party why they picked me.",
+      "text": "Thanks, {name}, but I'm not sure I'm the right person to run. I'll think hard before I answer the party.",
       "uses": [
         {
           "subject": "scene",
@@ -107815,10 +107815,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.i-won-t-push-you-but-count-the-hours-before-you-say-no-because-the-party-in-plac",
+      "key": "scene-talk.follow-accept.i-won-t-push-you-but-the-party-in-place-will-want-your-answer-soon-so-ask-around",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "I won't push you. But count the hours before you say no, because the party in {place} will want your answer soon.",
+      "text": "I won't push you. But the party in {place} will want your answer soon, so ask around before you decide.",
       "uses": [
         {
           "subject": "scene",
@@ -107869,10 +107869,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-ask.what-worries-you-most-about-the-race-in-place",
+      "key": "scene-talk.follow-ask.besides-that-what-worries-you-most-about-the-race-in-place",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "What worries you most about the race in {place}?",
+      "text": "Besides that, what worries you most about the race in {place}?",
       "uses": [
         {
           "subject": "scene",
@@ -107911,6 +107911,16 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
+          "after": "scene-talk.reply-tell.giving-up-that-much-free-time-scares-me-a-little-name",
+          "requiresFacts": ["cause-party-asked", "place"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
           "after": "scene-talk.reply-tell.hearing-what-a-race-can-cost-makes-me-think-twice-name",
           "requiresFacts": ["cause-party-asked", "place"]
         }
@@ -107938,7 +107948,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-worries-you-most-about-the-race-in-place",
+          "after": "scene-talk.follow-ask.besides-that-what-worries-you-most-about-the-race-in-place",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -107965,7 +107975,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-worries-you-most-about-the-race-in-place",
+          "after": "scene-talk.follow-ask.besides-that-what-worries-you-most-about-the-race-in-place",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -107980,10 +107990,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-disagree.it-s-less-the-hours-than-the-party-s-reasons-for-asking-name",
+      "key": "scene-talk.reply-disagree.it-s-the-party-s-reasons-for-asking-that-worry-me-most-name",
       "move": "reply-disagree",
       "kind": "spoken",
-      "text": "It's less the hours than the party's reasons for asking, {name}.",
+      "text": "It's the party's reasons for asking that worry me most, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -107992,7 +108002,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-worries-you-most-about-the-race-in-place",
+          "after": "scene-talk.follow-ask.besides-that-what-worries-you-most-about-the-race-in-place",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108019,7 +108029,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-disagree.it-s-less-the-hours-than-the-party-s-reasons-for-asking-name",
+          "after": "scene-talk.reply-disagree.it-s-the-party-s-reasons-for-asking-that-worry-me-most-name",
           "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
@@ -108169,10 +108179,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-thank.thank-you-name-i-ll-find-someone-who-lost-a-race-and-ask",
+      "key": "scene-talk.reply-thank.thank-you-name-i-ll-find-someone-who-lost-a-race-and-ask-though-i-doubt-they-ll",
       "move": "reply-thank",
       "kind": "spoken",
-      "text": "Thank you, {name}. I'll find someone who lost a race and ask.",
+      "text": "Thank you, {name}. I'll find someone who lost a race and ask, though I doubt they'll want to talk about it.",
       "uses": [
         {
           "subject": "scene",
@@ -108210,7 +108220,24 @@
           "key": "routine",
           "after": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-all-over-place-stopping-you-to-talk-about-it",
           "requiresFacts": ["cause-party-asked", "name"]
-        },
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "nervous",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.giving-up-that-much-free-time-scares-me-a-little-name",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "Giving up that much free time scares me a little, {name}.",
+      "uses": [
         {
           "subject": "scene",
           "step": "reply",
