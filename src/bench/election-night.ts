@@ -357,6 +357,12 @@ export function electionNight(core: CoreState, personId: string) {
   // More than one seat in the race: the bank's pieces for it read how many and who (S50).
   const seatedNames = race.winners.map((row) => fact(row.name, row.id));
   const several = seatedNames.length > 1;
+  // The list of winners says "you", last, for the one the night is told to, so no line names the
+  // player in the third person (SP30, pages 2, 3, 7, 10, 17 and 20).
+  const winnersList = nameList([
+    ...race.winners.filter((row) => row.id !== personId).map((row) => row.name),
+    ...(race.winners.some((row) => row.id === personId) ? ["you"] : []),
+  ]);
   const call = winner
     ? electionDayLine(
         race.unopposed ? "returns-unopposed" : "returns-call",
@@ -369,10 +375,7 @@ export function electionNight(core: CoreState, personId: string) {
           ...(several
             ? {
                 seats: fact(count(seatedNames.length), recordId),
-                winners: fact(
-                  nameList(seatedNames.map((row) => row.text)),
-                  recordId,
-                ),
+                winners: fact(winnersList, recordId),
                 several: fact("yes", recordId),
               }
             : {}),
