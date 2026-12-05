@@ -33,3 +33,5 @@ root: none
 **Files.** src/core2/modules/candidacy.ts, src/core2/life.ts, src/core2/modules/elections.ts
 
 **Notes.** Filed by hand on the Account lead's branch (pool add pushes to main). Measured with `tests/src/core2/results-mode-elections.test.ts` from #8606 merged into train 5fc60b90; the probe script is not in the repository.
+
+**Notes (Reader, R38, Dec 5).** Evidence from Elections' E39 (comment 7435836767, main cced0f544c): a second 680-day pair at Ririe, Idaho (1667960, seed aa11bb22cc33dd44), results mode (67 seconds) against day by day (148 seconds), 25 races held in each. 19 of the 24 counted races line up on candidate count; the other five differ, and Elections names three: U.S. Senator 2026 has 4 candidates day by day and 2 in results mode, Superintendent of Public Instruction 2026 has 2 day by day and 3 in results mode, and the State Senator race had a count day by day and none in results mode. Day by day has 1 race with no winner and results mode 2. Elections calls this evidence and not a settled answer. Its votes gap in the same pair is its own item, results-mode-counts-fewer-votes-in-statewide-races-than-played-time.
