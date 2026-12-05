@@ -107417,10 +107417,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.state-tell.they-asked-you-which-tells-me-somebody-at-the-party-thinks-well-of-you-don-t-tak",
+      "key": "scene-talk.state-tell.they-asked-you-don-t-take-that-lightly-when-they-want-you-to-run-for-office-and",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "They asked you, which tells me somebody at the party thinks well of you. Don't take that lightly when they want you to run for {office}, and don't take it as an order.",
+      "text": "They asked you. Don't take that lightly when they want you to run for {office}, and don't take it as an order.",
       "uses": [
         {
           "subject": "scene",
@@ -107697,10 +107697,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.everything-about-you-gets-public-until-office-is-decided-everyone-will-have-an-o",
+      "key": "scene-talk.follow-answer.people-will-talk-until-office-is-decided-everyone-will-have-an-opinion-about-you",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "Everything about you gets public. Until {office} is decided, everyone will have an opinion about your job and your past.",
+      "text": "People will talk. Until {office} is decided, everyone will have an opinion about you.",
       "uses": [
         {
           "subject": "scene",
@@ -108704,7 +108704,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.everything-about-you-gets-public-until-office-is-decided-everyone-will-have-an-o",
+          "after": "scene-talk.follow-answer.people-will-talk-until-office-is-decided-everyone-will-have-an-opinion-about-you",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108855,7 +108855,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.everything-about-you-gets-public-until-office-is-decided-everyone-will-have-an-o",
+          "after": "scene-talk.follow-answer.people-will-talk-until-office-is-decided-everyone-will-have-an-opinion-about-you",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
