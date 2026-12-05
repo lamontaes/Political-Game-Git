@@ -204,13 +204,6 @@ export interface SituationType extends CardFields {
    */
   playerAsks?: boolean;
   /**
-   * The scene is the player's own decision on a record that stays open until
-   * they answer or its window closes (a governor's emergency offer): the
-   * season cap never holds one back, because a cause with an outcome still
-   * to come is not a repeat of a settled scene.
-   */
-  openDecision?: boolean;
-  /**
    * What keeps the scene worth staging: "contest-open" for a scene about a
    * race (a rival's word of it), which is not staged once the cause's
    * contest has had its election day. Absent: no such condition.
@@ -238,8 +231,6 @@ export interface SituationLibrary {
     paces: Readonly<Record<string, number>>;
     paceBands: readonly { band: string; maxAge?: number }[];
     trailingDays: number;
-    /** The most scenes of one type in a season's window of days. */
-    seasonCap: { value: number; days: number };
     /** How many times its pace a life's year holds by standing: in office, filed, neither (board.ts standingMultiplier). */
     standingPace?: { office: number; filed: number; none: number };
     /** Record kinds that are a person's own act when they name them (board.ts ownCause). */
@@ -330,15 +321,14 @@ export interface ScheduleEntry {
   pace: number;
   bindings: SceneBinding[];
   /**
-   * The types this cause bound that were held back, and why: the type's
-   * season was full (`season-cap`), or a letter would have asked the same with
+   * The types this cause bound that were held back, and why: a letter would have asked the same with
    * nothing on record since (`nothing-changed`), or a friend has nothing
    * to ask that the game can settle (`nothing-to-ask`: no town meeting
    * posted that the player may come to). The journal tells these.
    */
   heldBack?: {
     typeKey: string;
-    reason: "season-cap" | "nothing-changed" | "nothing-to-ask";
+    reason: "nothing-changed" | "nothing-to-ask";
   }[];
   /**
    * The bound scenes with a purpose the player has answered, by type: a
