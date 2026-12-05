@@ -107815,33 +107815,6 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.then-it-s-your-call-whichever-way-you-go-in-place-i-ll-help",
-      "move": "follow-accept",
-      "kind": "spoken",
-      "text": "Then it's your call. Whichever way you go in {place}, I'll help.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "accept",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "disagree",
-          "requiresFacts": ["cause-party-asked", "place"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "accept",
-        "key": "routine"
-      },
-      "bearing": "steady",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
       "key": "scene-talk.follow-accept.i-understand-you-know-your-own-situation-in-place-better-than-i-do",
       "move": "follow-accept",
       "kind": "spoken",
@@ -107896,10 +107869,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-ask.what-worries-you-most-about-going-for-office",
+      "key": "scene-talk.follow-ask.what-worries-you-most-about-the-race-in-place",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "What worries you most about going for {office}?",
+      "text": "What worries you most about the race in {place}?",
       "uses": [
         {
           "subject": "scene",
@@ -107909,7 +107882,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-tell.i-haven-t-stopped-thinking-about-the-party-s-offer-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "place"]
         },
         {
           "subject": "scene",
@@ -107919,7 +107892,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-tell.i-keep-going-back-and-forth-on-it-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "place"]
         },
         {
           "subject": "scene",
@@ -107929,7 +107902,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-tell.that-scares-me-a-little-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "place"]
         },
         {
           "subject": "scene",
@@ -107939,7 +107912,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-tell.i-ll-need-some-time-with-that-name",
-          "requiresFacts": ["cause-party-asked", "office"]
+          "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
       "origin": "authored",
@@ -107965,7 +107938,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-worries-you-most-about-going-for-office",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-the-race-in-place",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -107992,7 +107965,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-worries-you-most-about-going-for-office",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-the-race-in-place",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108019,7 +107992,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-worries-you-most-about-going-for-office",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-the-race-in-place",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108136,33 +108109,6 @@
       "date": "2026-12-04",
       "tag": {
         "move": "thank",
-        "key": "routine"
-      },
-      "bearing": "warm",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
-      "key": "scene-talk.follow-promise.whichever-way-you-go-in-place-i-ll-still-be-on-your-side",
-      "move": "follow-promise",
-      "kind": "spoken",
-      "text": "Whichever way you go in {place}, I'll still be on your side.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "promise",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "thank",
-          "requiresFacts": ["cause-party-asked", "place"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "promise",
         "key": "routine"
       },
       "bearing": "warm",
