@@ -35,3 +35,5 @@ merged-at: 2026-11-16T00:32:09.484Z
 **Waits on.** Nothing.
 
 **Files.** src/core2/modules/offices.ts, src/core2/modules/people.ts, src/bench/card.ts, tests/src/core2/officials-elsewhere-on-demand.test.ts (new), tests/src/bench/card-history-story.test.ts
+
+Reader, Dec 5 (R27): its test fails on main at seed 2f6f62200327aae1 (Hudson Crossroads, Virginia) because earlier terms are read from a term's end date that a death rewrites; filed as core-officials-elsewhere-earlier-terms-differ-when-the-holder-dies-first.
