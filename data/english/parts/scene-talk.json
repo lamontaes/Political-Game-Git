@@ -87711,32 +87711,6 @@
           "step": "narrate",
           "move": "returns-mine",
           "role": "narrator",
-          "requiresFacts": ["won"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": ["close-count-ends-in-a-concession"]
-    },
-    {
-      "key": "scene-talk.narrate-returns-mine.you-take-it",
-      "move": "narrate-returns-mine",
-      "kind": "spoken",
-      "text": "You take it.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-mine",
-          "role": "narrator",
           "requiresFacts": ["won"],
           "excludesFacts": ["several"]
         }
@@ -87764,7 +87738,8 @@
           "step": "narrate",
           "move": "returns-mine",
           "role": "narrator",
-          "requiresFacts": ["lost"]
+          "requiresFacts": ["lost"],
+          "excludesFacts": ["several"]
         }
       ],
       "bearing": "calm",
@@ -101516,36 +101491,6 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-mine.every-place-is-in-winner-takes-it-and-the-count-doesn-t-change-from-here",
-      "move": "narrate-returns-mine",
-      "kind": "spoken",
-      "text": "Every place is in. {winner} takes it, and the count doesn't change from here.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-mine",
-          "role": "narrator",
-          "requiresFacts": ["lost", "winner"],
-          "excludesFacts": ["several"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": [
-        "a-winner-waits-by-the-phone-for-a-concession",
-        "concession-night-situation"
-      ]
-    },
-    {
       "key": "scene-talk.state-comfort.i-worked-every-shift-i-could-on-the-race-for-office-and-it-came-up-margin-short",
       "move": "state-comfort",
       "kind": "spoken",
@@ -107497,10 +107442,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-mine.your-name-is-among-the-seats-the-voters-chose-for-office",
+      "key": "scene-talk.narrate-returns-mine.your-name-is-among-the-seats-the-voters-chose",
       "move": "narrate-returns-mine",
       "kind": "spoken",
-      "text": "Your name is among the {seats} the voters chose for {office}.",
+      "text": "Your name is among the {seats} the voters chose.",
       "uses": [
         {
           "subject": "scene",
@@ -107523,10 +107468,10 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-returns-mine.you-are-one-of-the-seats-winners-for-office",
+      "key": "scene-talk.narrate-returns-mine.you-are-one-of-the-seats-winners",
       "move": "narrate-returns-mine",
       "kind": "spoken",
-      "text": "You are one of the {seats} winners for {office}.",
+      "text": "You are one of the {seats} winners.",
       "uses": [
         {
           "subject": "scene",
@@ -107549,10 +107494,10 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-returns-mine.your-name-is-not-among-the-seats-the-voters-chose-for-office",
+      "key": "scene-talk.narrate-returns-mine.your-name-is-not-among-the-seats-the-voters-chose",
       "move": "narrate-returns-mine",
       "kind": "spoken",
-      "text": "Your name is not among the {seats} the voters chose for {office}.",
+      "text": "Your name is not among the {seats} the voters chose.",
       "uses": [
         {
           "subject": "scene",
@@ -107575,10 +107520,10 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-returns-mine.you-are-not-one-of-the-seats-winners-for-office",
+      "key": "scene-talk.narrate-returns-mine.you-are-not-one-of-the-seats-winners",
       "move": "narrate-returns-mine",
       "kind": "spoken",
-      "text": "You are not one of the {seats} winners for {office}.",
+      "text": "You are not one of the {seats} winners.",
       "uses": [
         {
           "subject": "scene",
