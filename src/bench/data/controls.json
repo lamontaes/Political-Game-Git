@@ -586,6 +586,13 @@
     "nextMeeting": "next meeting",
     "ownChoice": "Decided for me",
     "adjourned": "Cast when you adjourned",
+    "meet": {
+      "half": "half an hour",
+      "one": "an hour",
+      "many": "{hours} hours",
+      "withName": "{duration} with {name}",
+      "withoutName": "{duration} with a department head"
+    },
     "votes": {
       "yes": "Yes",
       "no": "No",
