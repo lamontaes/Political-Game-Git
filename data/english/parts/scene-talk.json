@@ -107510,16 +107510,6 @@
           "key": "routine",
           "after": "tell",
           "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "press",
-          "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
       "origin": "authored",
@@ -107547,16 +107537,6 @@
           "key": "routine",
           "after": "tell",
           "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "ask",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "press",
-          "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
       "origin": "authored",
@@ -107583,7 +107563,8 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.what-do-you-mean-by-that-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "place"],
+          "excludesFacts": ["office"]
         }
       ],
       "origin": "authored",
@@ -107610,7 +107591,8 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.before-i-decide-how-much-of-my-time-would-it-take-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "place"],
+          "excludesFacts": ["office"]
         }
       ],
       "origin": "authored",
@@ -107712,16 +107694,6 @@
           "key": "routine",
           "after": "press",
           "requiresFacts": ["cause-party-asked", "name"]
-        },
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "thank",
-          "role": "asked",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "promise",
-          "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
       "origin": "authored",
@@ -107775,7 +107747,8 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-disagree.that-s-a-lot-to-take-on-and-i-d-rather-decide-whether-to-run-on-my-own-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "place"],
+          "excludesFacts": ["office"]
         }
       ],
       "origin": "authored",
@@ -107789,10 +107762,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.you-may-be-right-and-i-can-t-promise-it-will-be-as-much-for-you-the-party-in-pla",
+      "key": "scene-talk.follow-accept.maybe-it-will-be-less-than-i-think-settle-it-in-your-own-mind-first-before-peopl",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "You may be right, and I can't promise it will be as much for you. The party in {place} will want your answer either way, so settle it in your own mind first.",
+      "text": "Maybe it will be less than I think. Settle it in your own mind first, before people in {place} start asking.",
       "uses": [
         {
           "subject": "scene",
@@ -107829,7 +107802,8 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-disagree.i-m-not-sure-i-could-live-with-that-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "place"],
+          "excludesFacts": ["office"]
         }
       ],
       "origin": "authored",
@@ -107843,10 +107817,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.it-may-not-tell-you-everything-but-people-who-lost-remember-what-the-race-cost-t",
+      "key": "scene-talk.follow-accept.it-may-not-tell-you-everything-but-people-who-lost-remember-what-the-winners-for",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "It may not tell you everything, but people who lost remember what the race cost them. That is worth an afternoon before the party in {place} wants your answer.",
+      "text": "It may not tell you everything, but people who lost remember what the winners forget. That is worth an afternoon before the party in {place} wants your answer.",
       "uses": [
         {
           "subject": "scene",
@@ -107856,7 +107830,8 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-disagree.i-don-t-know-that-talking-to-people-who-lost-would-tell-me-much-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "place"],
+          "excludesFacts": ["office"]
         }
       ],
       "origin": "authored",
@@ -107897,33 +107872,6 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-promise.that-is-worth-thinking-about-and-whether-you-run-or-not-i-ll-stand-by-you-in-pla",
-      "move": "follow-promise",
-      "kind": "spoken",
-      "text": "That is worth thinking about, and whether you run or not, I'll stand by you in {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "promise",
-          "role": "asker",
-          "purpose": "mentor-advice",
-          "key": "routine",
-          "after": "thank",
-          "requiresFacts": ["cause-party-asked", "place"]
-        }
-      ],
-      "origin": "authored",
-      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "promise",
-        "key": "routine"
-      },
-      "bearing": "steady",
-      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
-    },
-    {
       "key": "scene-talk.follow-ask.what-worries-you-most-about-saying-yes-to-the-party-in-place",
       "move": "follow-ask",
       "kind": "spoken",
@@ -107937,7 +107885,8 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-tell.that-is-a-lot-to-take-in-name-the-offer-has-been-on-my-mind-since-the-party-aske",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "place"],
+          "excludesFacts": ["office"]
         },
         {
           "subject": "scene",
@@ -107946,8 +107895,9 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-tell.hearing-what-a-race-can-cost-makes-me-think-twice-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "after": "scene-talk.reply-tell.that-a-race-costs-people-something-makes-me-think-twice-name",
+          "requiresFacts": ["cause-party-asked", "place"],
+          "excludesFacts": ["office"]
         }
       ],
       "origin": "authored",
@@ -107974,7 +107924,8 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-tell.the-hours-scare-me-a-little-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "place"],
+          "excludesFacts": ["office"]
         }
       ],
       "origin": "authored",
@@ -108001,7 +107952,19 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-tell.it-s-everyone-in-place-knowing-i-m-running-that-makes-me-uneasy-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "place"],
+          "excludesFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-tell.it-s-everyone-knowing-i-m-in-the-race-for-office-that-makes-me-uneasy-name",
+          "requiresFacts": ["cause-party-asked", "place"],
+          "excludesFacts": ["office"]
         }
       ],
       "origin": "authored",
@@ -108048,6 +108011,36 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.follow-ask.being-known-by-everyone-in-place-is-part-of-it-what-else-about-the-party-s-offer",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-the-race-for-office",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.the-hours-are-a-real-cost-and-most-people-feel-that-first-what-else-about-the-ra",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.that-is-a-common-one-what-else-about-the-race-for-office-weighs-on-you",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108096,6 +108089,36 @@
           "key": "routine",
           "after": "scene-talk.follow-ask.being-known-by-everyone-in-place-is-part-of-it-what-else-about-the-party-s-offer",
           "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-the-race-for-office",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.the-hours-are-a-real-cost-and-most-people-feel-that-first-what-else-about-the-ra",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.that-is-a-common-one-what-else-about-the-race-for-office-weighs-on-you",
+          "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
       "origin": "authored",
@@ -108143,6 +108166,36 @@
           "key": "routine",
           "after": "scene-talk.follow-ask.being-known-by-everyone-in-place-is-part-of-it-what-else-about-the-party-s-offer",
           "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-the-race-for-office",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.the-hours-are-a-real-cost-and-most-people-feel-that-first-what-else-about-the-ra",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.that-is-a-common-one-what-else-about-the-race-for-office-weighs-on-you",
+          "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
       "origin": "authored",
@@ -108169,7 +108222,8 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-disagree.it-s-the-party-s-reasons-for-asking-that-worry-me-most-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "place"],
+          "excludesFacts": ["office"]
         }
       ],
       "origin": "authored",
@@ -108210,10 +108264,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-thank.i-m-glad-you-said-it-most-people-the-party-in-place-asks-to-run-wonder-the-same",
+      "key": "scene-talk.follow-thank.thank-you-for-saying-that-first-most-people-the-party-asks-to-run-wonder-the-sam",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "I'm glad you said it. Most people the party in {place} asks to run wonder the same thing, and the ones who did well asked someone who had run before.",
+      "text": "Thank you for saying that, {first}. Most people the party asks to run wonder the same thing, and the ones who did well asked someone who had run before.",
       "uses": [
         {
           "subject": "scene",
@@ -108223,7 +108277,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-answer.whether-i-d-be-any-good-at-it-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "first"]
         }
       ],
       "origin": "authored",
@@ -108251,6 +108305,16 @@
           "key": "routine",
           "after": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-all-over-place-stopping-you-to-talk-about-the-rac",
           "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-stopping-you-to-talk-about-the-race-for-office",
+          "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
       "origin": "authored",
@@ -108277,6 +108341,16 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-in-place-knows-you-re-run",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "thank",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-knows-you-re-in-the-race",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108332,6 +108406,16 @@
           "key": "routine",
           "after": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-all-over-place-stopping-you-to-talk-about-the-rac",
           "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-stopping-you-to-talk-about-the-race-for-office",
+          "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
       "origin": "authored",
@@ -108358,7 +108442,19 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-in-place-knows-you-re-run",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "place"],
+          "excludesFacts": ["office"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-knows-you-re-in-the-race",
+          "requiresFacts": ["cause-party-asked", "place"],
+          "excludesFacts": ["office"]
         }
       ],
       "origin": "authored",
@@ -108372,10 +108468,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-tell.hearing-what-a-race-can-cost-makes-me-think-twice-name",
+      "key": "scene-talk.reply-tell.that-a-race-costs-people-something-makes-me-think-twice-name",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Hearing what a race can cost makes me think twice, {name}.",
+      "text": "That a race costs people something makes me think twice, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -108413,6 +108509,16 @@
           "key": "routine",
           "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-in-place-knows-you-re-run",
           "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-knows-you-re-in-the-race",
+          "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
       "origin": "authored",
@@ -108449,6 +108555,26 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-in-place-knows-you-re-run",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-stopping-you-to-talk-about-the-race-for-office",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-knows-you-re-in-the-race",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108502,7 +108628,8 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "place"],
+          "excludesFacts": ["office"]
         }
       ],
       "origin": "authored",
@@ -108513,6 +108640,393 @@
         "key": "routine"
       },
       "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.i-won-t-push-you-but-the-party-will-want-your-answer-on-the-race-for-office-soon",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "I won't push you. But the party will want your answer on the race for {office} soon, so ask around before you decide.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-disagree.that-s-a-lot-to-take-on-and-i-d-rather-decide-whether-to-run-on-my-own-name",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2)",
+      "date": "2026-12-05",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.then-take-it-seriously-and-think-about-what-you-would-give-up-the-party-will-wan",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "Then take it seriously, and think about what you would give up. The party will want an answer on the race for {office}, so don't wait too long.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-disagree.i-m-not-sure-i-could-live-with-that-name",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2)",
+      "date": "2026-12-05",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-accept.it-may-not-tell-you-everything-but-people-who-lost-remember-what-the-winners-for",
+      "move": "follow-accept",
+      "kind": "spoken",
+      "text": "It may not tell you everything, but people who lost remember what the winners forget. That is worth an afternoon before you answer the party on the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "accept",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-disagree.i-don-t-know-that-talking-to-people-who-lost-would-tell-me-much-name",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2)",
+      "date": "2026-12-05",
+      "tag": {
+        "move": "accept",
+        "key": "routine"
+      },
+      "bearing": "warm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-ask.what-worries-you-most-about-the-race-for-office",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "What worries you most about the race for {office}?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-tell.that-is-a-lot-to-take-in-name-the-offer-has-been-on-my-mind-since-the-party-aske",
+          "requiresFacts": ["cause-party-asked", "office"]
+        },
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-tell.that-a-race-costs-people-something-makes-me-think-twice-name",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2)",
+      "date": "2026-12-05",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-ask.the-hours-are-a-real-cost-and-most-people-feel-that-first-what-else-about-the-ra",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "The hours are a real cost, and most people feel that first. What else about the race for {office} troubles you?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-tell.the-hours-scare-me-a-little-name",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2)",
+      "date": "2026-12-05",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-ask.that-is-a-common-one-what-else-about-the-race-for-office-weighs-on-you",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "That is a common one. What else about the race for {office} weighs on you?",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "ask",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-tell.it-s-everyone-knowing-i-m-in-the-race-for-office-that-makes-me-uneasy-name",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2)",
+      "date": "2026-12-05",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-press.then-ask-the-party-straight-out-why-they-want-you-in-the-race-for-office-and-don",
+      "move": "follow-press",
+      "kind": "spoken",
+      "text": "Then ask the party straight out why they want you in the race for {office}, and don't say yes until you have an answer you believe.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "press",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-disagree.it-s-the-party-s-reasons-for-asking-that-worry-me-most-name",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2)",
+      "date": "2026-12-05",
+      "tag": {
+        "move": "press",
+        "key": "routine"
+      },
+      "bearing": "firm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.close-promise.that-s-a-fair-thing-to-feel-weigh-it-then-give-the-party-an-answer-on-the-race-f",
+      "move": "close-promise",
+      "kind": "spoken",
+      "text": "That's a fair thing to feel. Weigh it, then give the party an answer on the race for {office}, because they will want one.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "close",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2)",
+      "date": "2026-12-05",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.i-mean-the-hours-and-strangers-stopping-you-to-talk-about-the-race-for-office",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "I mean the hours, and strangers stopping you to talk about the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.what-do-you-mean-by-that-name",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2)",
+      "date": "2026-12-05",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-knows-you-re-in-the-race",
+      "move": "follow-answer",
+      "kind": "spoken",
+      "text": "Most of your free time at first, and more once everyone knows you're in the race for {office}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "answer",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-ask.before-i-decide-how-much-of-my-time-would-it-take-name",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2)",
+      "date": "2026-12-05",
+      "tag": {
+        "move": "answer",
+        "key": "routine"
+      },
+      "bearing": "plain",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.reply-tell.it-s-everyone-knowing-i-m-in-the-race-for-office-that-makes-me-uneasy-name",
+      "move": "reply-tell",
+      "kind": "spoken",
+      "text": "It's everyone knowing I'm in the race for {office} that makes me uneasy, {name}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "tell",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-knows-you-re-in-the-race",
+          "requiresFacts": ["cause-party-asked", "office"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2)",
+      "date": "2026-12-05",
+      "tag": {
+        "move": "tell",
+        "key": "routine"
+      },
+      "bearing": "nervous",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-promise.count-it-honestly-then-and-whether-you-run-or-not-i-ll-stand-by-you-in-place",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Count it honestly, then, and whether you run or not, I'll stand by you in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-thank.thank-you-name-i-ll-see-how-much-free-time-i-can-spare",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2)",
+      "date": "2026-12-05",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-promise.better-to-know-that-now-whether-you-run-or-not-i-ll-stand-by-you-in-place",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Better to know that now. Whether you run or not, I'll stand by you in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-thank.thank-you-name-i-hadn-t-thought-about-strangers-stopping-me-to-talk-and-i-m-not",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2)",
+      "date": "2026-12-05",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "bearing": "steady",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-promise.nobody-is-sure-at-first-whether-you-run-or-not-i-ll-stand-by-you-in-place",
+      "move": "follow-promise",
+      "kind": "spoken",
+      "text": "Nobody is sure at first. Whether you run or not, I'll stand by you in {place}.",
+      "uses": [
+        {
+          "subject": "scene",
+          "step": "follow",
+          "move": "promise",
+          "role": "asker",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.reply-thank.thanks-name-but-i-m-not-sure-i-m-the-right-person-to-run-i-ll-think-hard-before",
+          "requiresFacts": ["cause-party-asked", "place"]
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2)",
+      "date": "2026-12-05",
+      "tag": {
+        "move": "promise",
+        "key": "routine"
+      },
+      "bearing": "steady",
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     }
   ]
