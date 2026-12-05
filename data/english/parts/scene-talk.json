@@ -98973,7 +98973,7 @@
       "key": "scene-talk.continue-suggest.call-opponent-before-the-papers-do-it-for-you-it-costs-one-minute-and-it-buys-yo",
       "move": "continue-suggest",
       "kind": "spoken",
-      "text": "Call {opponent} before the papers do it for you. It costs one minute, and it buys you a year of being the one who called.",
+      "text": "Call {opponent} if you haven't yet. It only takes a minute.",
       "uses": [
         {
           "subject": "scene",
