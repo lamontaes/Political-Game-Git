@@ -20,7 +20,7 @@ import { mountRail } from "./ui/rail.mjs";
 import { chamberHeader } from "./ui/chamber.mjs";
 import { personCard } from "./ui/person-card.mjs";
 import { dateList } from "./ui/date-list.mjs";
-import { pager, wholeRowsWithin } from "./ui/pager.mjs";
+import { pager, wholeRowEdges, wholeRowsWithin } from "./ui/pager.mjs";
 import { counterReplies } from "./ui/counter-picks.mjs";
 import {
   ALL,
@@ -5937,6 +5937,26 @@ function growIntoRoom(box) {
   if (next < box.scrollHeight - 1) {
     const whole = wholeRowsWithin(box, next);
     if (whole.height > 0) next = whole.height;
+  }
+  // The room above is an estimate: a page whose height is set by a taller column beside the list
+  // (a race's dates and its filing button) grows by less than the list does, so a row the estimate
+  // turned away may still fit. Each further whole row is tried, and kept while the sheet still holds
+  // it with nothing scrolling (Dec 5: a race of four candidates stood at one on a 720-pixel window,
+  // with two that fit).
+  if (next < box.scrollHeight - 1) {
+    const part = box.closest(".split-side, .split-main, .roster-page");
+    const screen = box.closest(".split-screen");
+    const holds = () =>
+      sheet.getBoundingClientRect().height / uiScale() <= tallest + 0.5 &&
+      ![part, screen, $("sheet-body")].some(
+        (node) => node && node.scrollHeight > node.clientHeight + 1,
+      );
+    for (const edge of wholeRowEdges(box)) {
+      if (edge <= next + 0.5) continue;
+      box.style.maxHeight = `${Math.ceil(edge)}px`;
+      if (!holds()) break;
+      next = edge;
+    }
   }
   box.style.maxHeight = `${Math.ceil(next)}px`;
 }
