@@ -108095,10 +108095,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.that-s-fair-whether-office-is-right-for-you-is-your-call-and-i-ll-help-whichever",
+      "key": "scene-talk.follow-accept.that-s-fair-whichever-way-you-go-on-office-i-ll-help",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "That's fair. Whether {office} is right for you is your call, and I'll help whichever way you go.",
+      "text": "That's fair. Whichever way you go on {office}, I'll help.",
       "uses": [
         {
           "subject": "scene",
@@ -108122,10 +108122,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.alright-i-ve-said-what-i-think-about-office-and-the-decision-is-yours-i-ll-help",
+      "key": "scene-talk.follow-accept.alright-i-ve-said-what-i-think-about-office-i-ll-help-whichever-way-you-go",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Alright. I've said what I think about {office}, and the decision is yours. I'll help whichever way you go.",
+      "text": "Alright. I've said what I think about {office}. I'll help whichever way you go.",
       "uses": [
         {
           "subject": "scene",
