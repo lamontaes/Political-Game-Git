@@ -107327,58 +107327,6 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-mine.your-name-is-among-the-seats-the-voters-chose",
-      "move": "narrate-returns-mine",
-      "kind": "spoken",
-      "text": "Your name is among the {seats} the voters chose.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-mine",
-          "role": "narrator",
-          "requiresFacts": ["won", "several", "seats"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story B (SB7b, a race for several seats)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": ["close-count-ends-in-a-concession"]
-    },
-    {
-      "key": "scene-talk.narrate-returns-mine.you-are-one-of-the-seats-winners",
-      "move": "narrate-returns-mine",
-      "kind": "spoken",
-      "text": "You are one of the {seats} winners.",
-      "uses": [
-        {
-          "subject": "scene",
-          "purpose": "election-night",
-          "key": "election-day",
-          "step": "narrate",
-          "move": "returns-mine",
-          "role": "narrator",
-          "requiresFacts": ["won", "several", "seats"]
-        }
-      ],
-      "bearing": "calm",
-      "origin": "authored",
-      "author": "Story B (SB7b, a race for several seats)",
-      "date": "2026-12-04",
-      "tag": {
-        "move": "narrate",
-        "key": "election-day"
-      },
-      "elements": ["close-count-ends-in-a-concession"]
-    },
-    {
       "key": "scene-talk.narrate-returns-mine.your-name-is-not-among-the-seats-the-voters-chose",
       "move": "narrate-returns-mine",
       "kind": "spoken",
