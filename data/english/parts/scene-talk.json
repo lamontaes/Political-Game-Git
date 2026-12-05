@@ -98577,37 +98577,6 @@
       ]
     },
     {
-      "key": "scene-talk.follow-thank.that-s-the-honest-answer-and-it-s-rarer-than-you-d-think-in-office-start-with-wh",
-      "move": "follow-thank",
-      "kind": "spoken",
-      "text": "That's honest. Tell them the same thing in {place} when they ask for more.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "follow",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.reply-comfort.they-ll-expect-a-lot-and-some-of-it-i-can-t-give-them-i-ll-say-so-and-i-ll-start",
-          "beat": "worry",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "honor"
-      },
-      "elements": [
-        "victory-one-resident-story-as-the-center",
-        "victory-night-situation"
-      ]
-    },
-    {
       "key": "scene-talk.reply-promise.i-ll-tell-place-in-plain-words-what-i-can-do-in-the-first-year-and-what-i-can-t",
       "move": "reply-promise",
       "kind": "spoken",
