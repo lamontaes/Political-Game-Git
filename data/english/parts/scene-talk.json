@@ -98546,37 +98546,6 @@
       ]
     },
     {
-      "key": "scene-talk.reply-comfort.they-ll-expect-a-lot-and-some-of-it-i-can-t-give-them-i-ll-say-so-and-i-ll-start",
-      "move": "reply-comfort",
-      "kind": "spoken",
-      "text": "They'll expect a lot, and some of it I can't give them. I'll say so, and I'll start with what I can do for {place}.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "reply",
-          "move": "comfort",
-          "role": "asked",
-          "purpose": "victory-night",
-          "key": "honor",
-          "after": "scene-talk.continue-worry.you-won-office-now-the-people-in-place-who-voted-for-you-are-going-to-expect-eve",
-          "beat": "worry",
-          "requiresFacts": ["place"]
-        }
-      ],
-      "bearing": "steady",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "comfort",
-        "key": "honor"
-      },
-      "elements": [
-        "victory-one-resident-story-as-the-center",
-        "victory-night-situation"
-      ]
-    },
-    {
       "key": "scene-talk.reply-promise.i-ll-tell-place-in-plain-words-what-i-can-do-in-the-first-year-and-what-i-can-t",
       "move": "reply-promise",
       "kind": "spoken",
