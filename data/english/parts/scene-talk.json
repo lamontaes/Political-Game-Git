@@ -108210,10 +108210,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-thank.i-m-glad-you-said-it-first-most-people-who-run-for-office-wonder-the-same-thing",
+      "key": "scene-talk.follow-thank.i-m-glad-you-said-it-most-people-the-party-in-place-asks-to-run-wonder-the-same",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "I'm glad you said it, {first}. Most people who run for office wonder the same thing, and the ones who did well asked someone who had run before.",
+      "text": "I'm glad you said it. Most people the party in {place} asks to run wonder the same thing, and the ones who did well asked someone who had run before.",
       "uses": [
         {
           "subject": "scene",
@@ -108223,7 +108223,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-answer.whether-i-d-be-any-good-at-it-name",
-          "requiresFacts": ["cause-party-asked", "first"]
+          "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
       "origin": "authored",
