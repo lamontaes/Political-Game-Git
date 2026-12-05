@@ -104301,36 +104301,6 @@
       ]
     },
     {
-      "key": "scene-talk.close-thank.go-opponent-will-be-watching-how-the-winner-of-office-behaves-and-so-will-everyo",
-      "move": "close-thank",
-      "kind": "spoken",
-      "text": "Say a word for {opponent} tonight. People will take their cue from you.",
-      "uses": [
-        {
-          "subject": "scene",
-          "step": "close",
-          "move": "thank",
-          "role": "asker",
-          "purpose": "victory-night",
-          "key": "honor",
-          "requiresFacts": ["opponent"],
-          "onlyWhen": ["won"]
-        }
-      ],
-      "bearing": "warm",
-      "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
-      "tag": {
-        "move": "thank",
-        "key": "honor"
-      },
-      "elements": [
-        "concession-thanks-the-ones-who-worked",
-        "concession-night-situation"
-      ]
-    },
-    {
       "key": "scene-talk.close-thank.get-some-rest-losing-office-to-opponent-by-margin-is-hard-and-i-m-here-for-whate",
       "move": "close-thank",
       "kind": "spoken",
