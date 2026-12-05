@@ -107417,10 +107417,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.state-tell.they-asked-you-don-t-take-that-lightly-when-they-want-you-to-run-for-office-and",
+      "key": "scene-talk.state-tell.they-asked-you-to-run-for-office-don-t-take-that-lightly",
       "move": "state-tell",
       "kind": "spoken",
-      "text": "They asked you. Don't take that lightly when they want you to run for {office}, and don't take it as an order.",
+      "text": "They asked you to run for {office}. Don't take that lightly.",
       "uses": [
         {
           "subject": "scene",
