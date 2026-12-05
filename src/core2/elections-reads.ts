@@ -478,7 +478,12 @@ export function petitionOf(api: CoreAPI, filingId: string): PetitionRow | null {
   );
 }
 
-/** Whether a filing's petition is out and has not been checked yet. */
+/**
+ * Whether a filing's petition is out and has not been checked yet. A petition
+ * the law asks no signatures for (`needed` zero) has nothing out to sign: the
+ * clerk takes the filing at the counter, so no door, event or circle asks
+ * anyone for a name, an announced candidacy included.
+ */
 export function petitionCirculating(api: CoreAPI, filingId: string): boolean {
   const petition = petitionOf(api, filingId);
   const filing = table(api, "filings").get(filingId) as unknown as
@@ -486,6 +491,7 @@ export function petitionCirculating(api: CoreAPI, filingId: string): boolean {
   // An announced candidacy gathers signatures ahead of its filing.
   return Boolean(
     petition &&
+    petition.needed > 0 &&
     !petition.check &&
     (filing?.status === "petitioning" || filing?.status === "announced") &&
     api.state.date <= petition.due,
