@@ -107697,10 +107697,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.how-public-it-is-for-another-everyone-in-place-will-have-an-opinion-about-your-j",
+      "key": "scene-talk.follow-answer.how-public-it-is-for-another-once-you-re-a-candidate-for-office-everyone-will-ha",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "How public it is, for another. Everyone in {place} will have an opinion about your job and your past.",
+      "text": "How public it is, for another. Once you're a candidate for {office}, everyone will have an opinion about your job and your past.",
       "uses": [
         {
           "subject": "scene",
@@ -107710,7 +107710,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.what-do-you-mean-by-that-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -107751,10 +107751,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.the-hardest-part-is-that-it-gets-lonely-you-ll-want-one-friend-in-place-who-isn",
+      "key": "scene-talk.follow-answer.the-hardest-part-is-that-it-gets-lonely-through-the-race-for-office-you-ll-want",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "The hardest part is that it gets lonely. You'll want one friend in {place} who isn't asking you for anything.",
+      "text": "The hardest part is that it gets lonely. Through the race for {office} you'll want one friend who isn't asking you for anything.",
       "uses": [
         {
           "subject": "scene",
@@ -107764,7 +107764,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.what-s-the-hardest-part-of-it-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -107805,10 +107805,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-in-place-and-what",
+      "key": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-in-a-race-for-off",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "In your place I'd find out exactly what the party will pay for in {place}, and what it won't. Then I'd decide.",
+      "text": "In your place I'd find out exactly what the party will pay for in a race for {office}, and what it won't. Then I'd decide.",
       "uses": [
         {
           "subject": "scene",
@@ -107818,7 +107818,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.what-would-you-do-in-my-place-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -107859,10 +107859,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-answer.more-than-you-think-evenings-and-weekends-and-a-lot-of-time-with-people-from-pla",
+      "key": "scene-talk.follow-answer.more-than-you-think-evenings-and-weekends-and-a-lot-of-time-with-voters-who-want",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "More than you think. Evenings and weekends, and a lot of time with people from {place} who want a word.",
+      "text": "More than you think. Evenings and weekends, and a lot of time with voters who want a word about {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -107872,7 +107872,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.reply-ask.how-much-of-my-time-would-it-take-name",
-          "requiresFacts": ["cause-party-asked", "place"]
+          "requiresFacts": ["cause-party-asked", "office"]
         }
       ],
       "origin": "authored",
@@ -108704,7 +108704,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.how-public-it-is-for-another-everyone-in-place-will-have-an-opinion-about-your-j",
+          "after": "scene-talk.follow-answer.how-public-it-is-for-another-once-you-re-a-candidate-for-office-everyone-will-ha",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108724,7 +108724,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.the-hardest-part-is-that-it-gets-lonely-you-ll-want-one-friend-in-place-who-isn",
+          "after": "scene-talk.follow-answer.the-hardest-part-is-that-it-gets-lonely-through-the-race-for-office-you-ll-want",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108744,7 +108744,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.more-than-you-think-evenings-and-weekends-and-a-lot-of-time-with-people-from-pla",
+          "after": "scene-talk.follow-answer.more-than-you-think-evenings-and-weekends-and-a-lot-of-time-with-voters-who-want",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108818,7 +108818,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.more-than-you-think-evenings-and-weekends-and-a-lot-of-time-with-people-from-pla",
+          "after": "scene-talk.follow-answer.more-than-you-think-evenings-and-weekends-and-a-lot-of-time-with-voters-who-want",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108855,7 +108855,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.how-public-it-is-for-another-everyone-in-place-will-have-an-opinion-about-your-j",
+          "after": "scene-talk.follow-answer.how-public-it-is-for-another-once-you-re-a-candidate-for-office-everyone-will-ha",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108885,7 +108885,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.more-than-you-think-evenings-and-weekends-and-a-lot-of-time-with-people-from-pla",
+          "after": "scene-talk.follow-answer.more-than-you-think-evenings-and-weekends-and-a-lot-of-time-with-voters-who-want",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108905,7 +108905,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-in-place-and-what",
+          "after": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-in-a-race-for-off",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108952,7 +108952,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-in-place-and-what",
+          "after": "scene-talk.follow-answer.in-your-place-i-d-find-out-exactly-what-the-party-will-pay-for-in-a-race-for-off",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
