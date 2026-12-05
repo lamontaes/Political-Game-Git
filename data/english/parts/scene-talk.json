@@ -87674,10 +87674,10 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-returns-unopposed.winner-ran-unopposed-for-office-and-wins-it-with-cast-ballots-cast",
+      "key": "scene-talk.narrate-returns-unopposed.you-ran-unopposed-for-office-and-won-it",
       "move": "narrate-returns-unopposed",
       "kind": "spoken",
-      "text": "{winner} ran unopposed for {office} and wins it, with {cast} ballots cast.",
+      "text": "You ran unopposed for {office} and won it.",
       "uses": [
         {
           "subject": "scene",
@@ -87686,13 +87686,13 @@
           "step": "narrate",
           "move": "returns-unopposed",
           "role": "narrator",
-          "requiresFacts": ["winner", "office", "cast"]
+          "requiresFacts": ["won", "office"]
         }
       ],
       "bearing": "calm",
       "origin": "authored",
-      "author": "Story (W2, the filing counter)",
-      "date": "2026-11-27",
+      "author": "Story B (SB7 round 4, one-seat nights)",
+      "date": "2026-12-05",
       "tag": {
         "move": "narrate",
         "key": "election-day"
@@ -87727,10 +87727,10 @@
       "elements": ["close-count-ends-in-a-concession"]
     },
     {
-      "key": "scene-talk.narrate-returns-mine.you-lost-the-race-for-office-and-the-count-is-final",
+      "key": "scene-talk.narrate-returns-mine.you-lost-the-race-for-office",
       "move": "narrate-returns-mine",
       "kind": "spoken",
-      "text": "You lost the race for {office}, and the count is final.",
+      "text": "You lost the race for {office}.",
       "uses": [
         {
           "subject": "scene",
@@ -101344,10 +101344,10 @@
       ]
     },
     {
-      "key": "scene-talk.narrate-returns-unopposed.nobody-ran-against-winner-for-office-and-the-count-shows-cast-ballots-all-with-o",
+      "key": "scene-talk.narrate-returns-unopposed.nobody-ran-against-you-for-office-and-the-count-is-in",
       "move": "narrate-returns-unopposed",
       "kind": "spoken",
-      "text": "Nobody ran against {winner} for {office}, and the count shows {cast} ballots, all with one name on them.",
+      "text": "Nobody ran against you for {office}, and the count is in.",
       "uses": [
         {
           "subject": "scene",
@@ -101356,13 +101356,13 @@
           "step": "narrate",
           "move": "returns-unopposed",
           "role": "narrator",
-          "requiresFacts": ["winner", "office", "cast"]
+          "requiresFacts": ["won", "office"]
         }
       ],
       "bearing": "calm",
       "origin": "authored",
-      "author": "Story Night (W4)",
-      "date": "2026-12-02",
+      "author": "Story B (SB7 round 4, one-seat nights)",
+      "date": "2026-12-05",
       "tag": {
         "move": "narrate",
         "key": "election-day"
@@ -101385,7 +101385,8 @@
           "step": "narrate",
           "move": "returns-unopposed",
           "role": "narrator",
-          "requiresFacts": ["winner", "office"]
+          "requiresFacts": ["winner", "office"],
+          "excludesFacts": ["won"]
         }
       ],
       "bearing": "calm",
