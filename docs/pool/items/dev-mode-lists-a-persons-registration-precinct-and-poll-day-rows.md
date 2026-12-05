@@ -22,7 +22,7 @@ source: added with npm run pool -- add
 
 **Cause.** Found in code: a case-insensitive search of src/bench for `registrations` and `pollDays` finds no file; the word registration appears only in play.mjs, in a comment about a tie's record, and `election-night.ts` reads a precinct only through `pollingPlaceOf` for the player's own polling-place visit (lines 160-171), a scene and not a dev view. The voting engine keeps the rows in its `registrations` and `pollDays` tables (src/core2/modules/voting.ts, state at lines 519 and 525). The Trace opens any row by id through `moduleRow` in src/bench/dev-trace.ts (it reads every module's tables), so a registration opens once someone has its id, but no card, list or view gives the id. Reader did not run dev mode.
 
-**Fix.** Add one voting group to a person's dev card, built through the dev views registry that dev-mode-views-register-from-their-own-files sets up, reading the person's registration row (status, address, since, how), their household's precinct row and any poll-day row, each as an id the Trace opens. Read the rows through the voting engine's own readers, and add no second table and no route that writes.
+**Fix.** Add one voting group to a person's dev card, built through the dev views registry that dev-mode-views-register-from-their-own-files sets up (its `person` slot, the end of a person's card, is held on main: `src/bench/ui/dev-views.mjs:11`), reading the person's registration row (status, address, since, how), their household's precinct row and any poll-day row, each as an id the Trace opens. Read the rows through the voting engine's own readers, and add no second table and no route that writes.
 
 **Time box.** 3 hours
 
