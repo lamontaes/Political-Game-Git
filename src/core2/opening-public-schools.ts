@@ -11,6 +11,7 @@
  * Opening generation only.
  */
 import { ageOnDate, makeIsoDate } from "./kernel/dates";
+import { inSchoolClassOn } from "./school-class";
 import { stableHash } from "./kernel/ids";
 import data from "./data/opening-public-schools.json" with { type: "json" };
 import { parameter as p } from "./parameters";
@@ -105,16 +106,12 @@ export function withPublicSchoolDistrict(input: CoreInput): {
       homes.set(id, home.placeId);
       if (outsideLaborForce(home.quarters)) outside.add(id);
     }
-  const age = (birthDate: string) => ageOnDate(makeIsoDate(birthDate), start);
   const townPeople = input.people.filter(
     (person) => (homes.get(person.id) ?? person.placeId) === town,
   );
-  const children = townPeople.filter((person) => {
-    const years = age(person.birthDate);
-    return (
-      years >= p("openingSchoolAgeFirst") && years <= p("openingSchoolAgeLast")
-    );
-  }).length;
+  const children = townPeople.filter((person) =>
+    inSchoolClassOn(person.birthDate, start, p("openingSchoolAgeFirst")),
+  ).length;
   const receiptText = input.placeMetadata?.openingEmploymentReceipt;
   const target = receiptText
     ? Number(
@@ -130,7 +127,7 @@ export function withPublicSchoolDistrict(input: CoreInput): {
   const working = new Set(input.jobs.map((job) => job.personId));
   const candidates = townPeople
     .filter((person) => {
-      const years = age(person.birthDate);
+      const years = ageOnDate(makeIsoDate(person.birthDate), start);
       return (
         !working.has(person.id) &&
         !person.jobId &&
@@ -169,7 +166,7 @@ export function withPublicSchoolDistrict(input: CoreInput): {
       tag: "ESTIMATED",
       asOf: start,
       citation: data.citation,
-      estimatedFrom: `${children} generated children aged ${p("openingSchoolAgeFirst")}–${p("openingSchoolAgeLast")} × public share ${p("openingPublicSchoolShare")} / pupil-teacher ratio ${p("openingPupilTeacherRatio")} = ${wanted} teachers, limited to ${Math.round(unplaced)} workers the opening couldn't place. Record shape copied from ${police.id}.`,
+      estimatedFrom: `${children} generated children in this year's school classes × public share ${p("openingPublicSchoolShare")} / pupil-teacher ratio ${p("openingPupilTeacherRatio")} = ${wanted} teachers, limited to ${Math.round(unplaced)} workers the opening couldn't place. Record shape copied from ${police.id}.`,
     },
   };
   const jobs: JobInput[] = [];

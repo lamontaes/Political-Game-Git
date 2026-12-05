@@ -31,8 +31,8 @@ import {
   type SchoolHonorRow,
 } from "../../../src/core2/school-honors";
 import { SCHOOL_MODULE_ID } from "../../../src/core2/school-measures";
+import { schoolStartYear } from "../../../src/core2/school-class";
 import {
-  schoolStartYear,
   studentsByPlace,
   type Student,
 } from "../../../src/core2/school-outcomes";

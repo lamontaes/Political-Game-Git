@@ -6,7 +6,11 @@ import { setBookkeeping } from "../../../src/core2/bookkeeping";
 import { outsideAccountOf } from "../../../src/core2/budgets-treasury";
 import tuition from "../../../src/core2/data/opening-private-tuition.json";
 import { gameStartDate } from "../../../src/core2/game-start";
-import { ageOnDate, makeIsoDate } from "../../../src/core2/kernel/dates";
+import { makeIsoDate } from "../../../src/core2/kernel/dates";
+import {
+  inSchoolClassOn,
+  pastSchoolClassOn,
+} from "../../../src/core2/school-class";
 import { advanceCore } from "../../../src/core2/life";
 import { privateShareOf } from "../../../src/core2/opening-private-tuition";
 import {
@@ -49,16 +53,15 @@ it(`a family that fell below the cutoff stops paying tuition and one that rose a
     // opening's own ages) and an adult past them, living.
     const next = to("07-31", year + 1);
     const first = api.parameter("openingSchoolAgeFirst");
-    const last = api.parameter("openingSchoolAgeLast");
     const family = (householdId: string) => {
       const home = state.households.get(householdId)!;
       const people = home.memberIds
         .map((id) => state.people.get(id)!)
         .filter((p) => p.alive);
-      const age = (p: { birthDate: string }) =>
-        ageOnDate(makeIsoDate(p.birthDate), next);
-      const kids = people.filter((p) => age(p) >= first && age(p) <= last);
-      const adults = people.filter((p) => age(p) > last);
+      const kids = people.filter((p) =>
+        inSchoolClassOn(p.birthDate, next, first),
+      );
+      const adults = people.filter((p) => pastSchoolClassOn(p.birthDate, next));
       return kids.length && adults.length
         ? { adults, children: kids.length }
         : undefined;

@@ -16,7 +16,8 @@
  */
 import data from "./data/opening-private-tuition.json" with { type: "json" };
 import { bookkeeping } from "./bookkeeping";
-import { ageOnDate, makeIsoDate } from "./kernel/dates";
+import { makeIsoDate } from "./kernel/dates";
+import { inSchoolClassOn, pastSchoolClassOn } from "./school-class";
 import type { FinanceContractInput } from "./modules/finance";
 import { setEverydayPurchase } from "./modules/business";
 import { countedSchoolFamilies, setCountedTuition } from "./resident-schooling";
@@ -86,14 +87,11 @@ export function reenrollPrivateTuition(api: CoreAPI): void {
     const members = home.memberIds
       .map((id) => core.people.get(id))
       .filter((row) => row?.alive);
-    const age = (birth: string) => ageOnDate(makeIsoDate(birth), date);
-    const children = members.filter(
-      (row) =>
-        age(row!.birthDate) >= p("openingSchoolAgeFirst") &&
-        age(row!.birthDate) <= p("openingSchoolAgeLast"),
+    const children = members.filter((row) =>
+      inSchoolClassOn(row!.birthDate, date, p("openingSchoolAgeFirst")),
     ).length;
     const adults = members
-      .filter((row) => age(row!.birthDate) > p("openingSchoolAgeLast"))
+      .filter((row) => pastSchoolClassOn(row!.birthDate, date))
       .map((row) => row!.id)
       .sort();
     if (!children || !adults.length) continue;
@@ -110,9 +108,8 @@ export function reenrollPrivateTuition(api: CoreAPI): void {
   }
   // Counted families are ranked with them: same rule, each record times the
   // households it stands for.
-  const firstAge = p("openingSchoolAgeFirst"),
-    lastAge = p("openingSchoolAgeLast");
-  for (const family of countedSchoolFamilies(core, towns, firstAge, lastAge)) {
+  const firstAge = p("openingSchoolAgeFirst");
+  for (const family of countedSchoolFamilies(core, towns, firstAge)) {
     const list = families.get(family.placeId) ?? [];
     list.push({
       id: family.householdId,
@@ -205,7 +202,7 @@ export function reenrollPrivateTuition(api: CoreAPI): void {
     tag: "ESTIMATED",
     asOf: date,
     citation: data.citation,
-    estimatedFrom: `Counted families with children aged ${firstAge}–${lastAge} at average tuition $${Math.round(worldPrivateTuitionAnnualUsd(core.seed))} a year, ranked by cash per child with the full families until the private share of its state's school-age children (${privateShareOf(schools[0]?.placeId, core.placeMetadata?.placeKey, core.seed)}) is reached.`,
+    estimatedFrom: `Counted families with children in this year's school classes at average tuition $${Math.round(worldPrivateTuitionAnnualUsd(core.seed))} a year, ranked by cash per child with the full families until the private share of its state's school-age children (${privateShareOf(schools[0]?.placeId, core.placeMetadata?.placeKey, core.seed)}) is reached.`,
   };
   const schoolOf = new Map(schools.map((row) => [row.id, row]));
   for (const [householdId, current] of countedNow) {
@@ -238,7 +235,7 @@ export function reenrollPrivateTuition(api: CoreAPI): void {
       tag: "ESTIMATED",
       asOf: date,
       citation: data.citation,
-      estimatedFrom: `${want.children} children aged ${p("openingSchoolAgeFirst")}–${p("openingSchoolAgeLast")} at average tuition $${Math.round(worldPrivateTuitionAnnualUsd(core.seed))} a year; this family is among the best-off per child in a town where the private share of its state's students is ${privateShareOf(core.organizations.get(want.schoolId)?.placeId, core.placeMetadata?.placeKey, core.seed)}.`,
+      estimatedFrom: `${want.children} children in this year's school classes at average tuition $${Math.round(worldPrivateTuitionAnnualUsd(core.seed))} a year; this family is among the best-off per child in a town where the private share of its state's students is ${privateShareOf(core.organizations.get(want.schoolId)?.placeId, core.placeMetadata?.placeKey, core.seed)}.`,
     };
     api.addFinanceContract({
       id: `private-tuition:${householdId}:${date}`,
