@@ -108046,7 +108046,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-tell.giving-up-that-much-free-time-scares-me-a-little-name",
+          "after": "scene-talk.reply-tell.it-s-everyone-in-place-knowing-i-m-running-that-makes-me-uneasy-name",
           "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
@@ -108361,10 +108361,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-tell.giving-up-that-much-free-time-scares-me-a-little-name",
+      "key": "scene-talk.reply-tell.it-s-everyone-in-place-knowing-i-m-running-that-makes-me-uneasy-name",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "Giving up that much free time scares me a little, {name}.",
+      "text": "It's everyone in {place} knowing I'm running that makes me uneasy, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -108374,7 +108374,7 @@
           "purpose": "mentor-advice",
           "key": "routine",
           "after": "scene-talk.follow-answer.most-of-your-free-time-at-first-and-more-once-everyone-in-place-knows-you-re-run",
-          "requiresFacts": ["cause-party-asked", "name"]
+          "requiresFacts": ["cause-party-asked", "place"]
         }
       ],
       "origin": "authored",
