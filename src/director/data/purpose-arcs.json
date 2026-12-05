@@ -2065,7 +2065,7 @@
       "endings": [
         {
           "id": "help-anyway",
-          "label": "You kept your own view, and the offer of help stands",
+          "label": "You kept your own view, and the mentor did not push",
           "when": {
             "reply": ["disagree"],
             "asker": ["accept"]
@@ -2073,7 +2073,7 @@
         },
         {
           "id": "took-advice",
-          "label": "You took the advice",
+          "label": "You thanked the mentor",
           "keeps": "none",
           "when": {
             "reply": ["thank"]

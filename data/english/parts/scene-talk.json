@@ -107735,10 +107735,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.reply-tell.i-haven-t-stopped-thinking-about-the-party-s-offer-name",
+      "key": "scene-talk.reply-tell.the-party-s-offer-is-all-i-can-think-about-name",
       "move": "reply-tell",
       "kind": "spoken",
-      "text": "I haven't stopped thinking about the party's offer, {name}.",
+      "text": "The party's offer is all I can think about, {name}.",
       "uses": [
         {
           "subject": "scene",
@@ -107789,10 +107789,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.you-may-be-right-and-you-won-t-know-until-you-ask-someone-who-has-run-the-party",
+      "key": "scene-talk.follow-accept.you-may-be-right-and-you-won-t-know-until-you-ask-someone-who-has-run-do-that-be",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "You may be right, and you won't know until you ask someone who has run. The party in {place} will want your answer soon.",
+      "text": "You may be right, and you won't know until you ask someone who has run. Do that before the party in {place} wants your answer.",
       "uses": [
         {
           "subject": "scene",
@@ -107816,10 +107816,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-accept.then-take-it-seriously-and-ask-people-who-have-run-what-they-gave-up-the-party-i",
+      "key": "scene-talk.follow-accept.then-take-it-seriously-and-ask-people-who-have-run-what-they-gave-up-do-it-soon",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "Then take it seriously, and ask people who have run what they gave up. The party in {place} will want your answer soon.",
+      "text": "Then take it seriously, and ask people who have run what they gave up. Do it soon, because the party in {place} will want an answer.",
       "uses": [
         {
           "subject": "scene",
@@ -107846,7 +107846,7 @@
       "key": "scene-talk.follow-accept.it-may-not-tell-you-everything-but-people-who-lost-remember-what-the-race-cost-t",
       "move": "follow-accept",
       "kind": "spoken",
-      "text": "It may not tell you everything, but people who lost remember what the race cost them. The party in {place} will want your answer soon.",
+      "text": "It may not tell you everything, but people who lost remember what the race cost them. That is worth an afternoon before the party in {place} wants your answer.",
       "uses": [
         {
           "subject": "scene",
@@ -107870,10 +107870,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-promise.they-will-if-you-tell-them-you-are-asking-to-learn-not-to-judge-whether-you-run",
+      "key": "scene-talk.follow-promise.they-will-if-you-tell-them-you-are-asking-to-learn-not-to-judge-people-in-place",
       "move": "follow-promise",
       "kind": "spoken",
-      "text": "They will, if you tell them you are asking to learn, not to judge. Whether you run or not, I'll stand by you, and so will plenty of people in {place}.",
+      "text": "They will, if you tell them you are asking to learn, not to judge. People in {place} are usually glad to be asked.",
       "uses": [
         {
           "subject": "scene",
@@ -107924,10 +107924,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-ask.what-worries-you-most-about-the-race-in-place",
+      "key": "scene-talk.follow-ask.what-worries-you-most-about-saying-yes-to-the-party-in-place",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "What worries you most about the race in {place}?",
+      "text": "What worries you most about saying yes to the party in {place}?",
       "uses": [
         {
           "subject": "scene",
@@ -107936,7 +107936,7 @@
           "role": "asker",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.reply-tell.i-haven-t-stopped-thinking-about-the-party-s-offer-name",
+          "after": "scene-talk.reply-tell.the-party-s-offer-is-all-i-can-think-about-name",
           "requiresFacts": ["cause-party-asked", "place"]
         },
         {
@@ -107961,10 +107961,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-ask.is-there-anything-else-about-the-race-in-place-that-worries-you",
+      "key": "scene-talk.follow-ask.the-hours-are-a-real-cost-and-most-people-feel-that-first-what-else-about-the-pa",
       "move": "follow-ask",
       "kind": "spoken",
-      "text": "Is there anything else about the race in {place} that worries you?",
+      "text": "The hours are a real cost, and most people feel that first. What else about the party's offer in {place} troubles you?",
       "uses": [
         {
           "subject": "scene",
@@ -107975,7 +107975,24 @@
           "key": "routine",
           "after": "scene-talk.reply-tell.the-hours-scare-me-a-little-name",
           "requiresFacts": ["cause-party-asked", "place"]
-        },
+        }
+      ],
+      "origin": "authored",
+      "author": "Story B (SB2, the mentor's lines rewritten from Story Filing's)",
+      "date": "2026-12-04",
+      "tag": {
+        "move": "ask",
+        "key": "routine"
+      },
+      "bearing": "calm",
+      "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
+    },
+    {
+      "key": "scene-talk.follow-ask.being-known-by-everyone-in-place-is-part-of-it-what-else-about-the-party-s-offer",
+      "move": "follow-ask",
+      "kind": "spoken",
+      "text": "Being known by everyone in {place} is part of it. What else about the party's offer weighs on you?",
+      "uses": [
         {
           "subject": "scene",
           "step": "follow",
@@ -108010,7 +108027,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-worries-you-most-about-the-race-in-place",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-saying-yes-to-the-party-in-place",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108020,7 +108037,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.is-there-anything-else-about-the-race-in-place-that-worries-you",
+          "after": "scene-talk.follow-ask.that-is-worth-weighing-what-else-about-the-party-s-offer-in-place-troubles-you",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108047,7 +108064,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-worries-you-most-about-the-race-in-place",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-saying-yes-to-the-party-in-place",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108057,7 +108074,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.is-there-anything-else-about-the-race-in-place-that-worries-you",
+          "after": "scene-talk.follow-ask.that-is-worth-weighing-what-else-about-the-party-s-offer-in-place-troubles-you",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108084,7 +108101,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.what-worries-you-most-about-the-race-in-place",
+          "after": "scene-talk.follow-ask.what-worries-you-most-about-saying-yes-to-the-party-in-place",
           "requiresFacts": ["cause-party-asked", "name"]
         },
         {
@@ -108094,7 +108111,7 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.is-there-anything-else-about-the-race-in-place-that-worries-you",
+          "after": "scene-talk.follow-ask.that-is-worth-weighing-what-else-about-the-party-s-offer-in-place-troubles-you",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108109,10 +108126,10 @@
       "elements": ["a-mentor-gives-the-newcomer-a-person-to-ask"]
     },
     {
-      "key": "scene-talk.follow-press.then-ask-the-party-straight-out-why-they-picked-you-for-office-and-work-out-what",
+      "key": "scene-talk.follow-press.then-ask-the-party-straight-out-why-they-picked-you-for-office-and-don-t-say-yes",
       "move": "follow-press",
       "kind": "spoken",
-      "text": "Then ask the party straight out why they picked you for {office}, and work out what it will cost you in time before you say yes.",
+      "text": "Then ask the party straight out why they picked you for {office}, and don't say yes until you have an answer you believe.",
       "uses": [
         {
           "subject": "scene",
