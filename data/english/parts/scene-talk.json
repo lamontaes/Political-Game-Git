@@ -98818,7 +98818,7 @@
       "key": "scene-talk.follow-thank.that-s-the-honest-answer-and-it-s-rarer-than-you-d-think-in-office-start-with-wh",
       "move": "follow-thank",
       "kind": "spoken",
-      "text": "That's the honest answer, and it's rarer than you'd think in {office}. Start with what you can finish.",
+      "text": "That's honest. Tell them the same thing in {place} when they ask for more.",
       "uses": [
         {
           "subject": "scene",
@@ -98829,7 +98829,7 @@
           "key": "honor",
           "after": "scene-talk.reply-comfort.they-ll-expect-a-lot-and-some-of-it-i-can-t-give-them-i-ll-say-so-and-i-ll-start",
           "beat": "worry",
-          "requiresFacts": ["office"]
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
