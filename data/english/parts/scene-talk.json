@@ -97083,7 +97083,7 @@
       "key": "scene-talk.state-ask.the-family-is-waiting-to-see-you-before-you-go-out-to-place-what-do-you-tell-the",
       "move": "state-ask",
       "kind": "spoken",
-      "text": "The family is waiting to see you. What do you tell them?",
+      "text": "The family is waiting to hear what you'll say to {place}. What do you tell them?",
       "uses": [
         {
           "subject": "scene",
@@ -97092,7 +97092,7 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "requiresFacts": ["kin"],
+          "requiresFacts": ["kin", "place"],
           "onlyWhen": ["office", "won"]
         }
       ],
@@ -97272,7 +97272,7 @@
       "key": "scene-talk.follow-answer.we-re-staying-if-we-leave-you-ll-see-our-faces-in-the-crowd-and-lose-your-place",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "We're staying. Look for us in the crowd when you start.",
+      "text": "We're staying. Look for us in the crowd when you thank {place}.",
       "uses": [
         {
           "subject": "scene",
@@ -97281,7 +97281,8 @@
           "role": "asker",
           "purpose": "victory-night",
           "key": "honor",
-          "after": "scene-talk.reply-ask.are-you-all-staying-through-the-speech-for-office-or-heading-home"
+          "after": "scene-talk.reply-ask.are-you-all-staying-through-the-speech-for-office-or-heading-home",
+          "requiresFacts": ["place"]
         }
       ],
       "bearing": "warm",
@@ -98523,7 +98524,7 @@
       "key": "scene-talk.continue-worry.half-of-that-room-ran-against-you-or-backed-opponent-i-keep-thinking-about-the-f",
       "move": "continue-worry",
       "kind": "spoken",
-      "text": "Not everyone in that room voted for you. I keep thinking about the first time you sit down with them across the table.",
+      "text": "Not everyone in {place} voted for you. I keep thinking about the first time you sit down at the table with the ones who didn't.",
       "uses": [
         {
           "subject": "scene",
@@ -98534,7 +98535,7 @@
           "key": "honor",
           "after": "answer",
           "beat": "worry",
-          "requiresFacts": ["opponent"]
+          "requiresFacts": ["opponent", "place"]
         },
         {
           "subject": "scene",
@@ -98545,7 +98546,7 @@
           "key": "honor",
           "after": "tell",
           "beat": "worry",
-          "requiresFacts": ["opponent"]
+          "requiresFacts": ["opponent", "place"]
         },
         {
           "subject": "scene",
@@ -98555,7 +98556,7 @@
           "purpose": "victory-night",
           "key": "honor",
           "beat": "worry",
-          "requiresFacts": ["opponent"]
+          "requiresFacts": ["opponent", "place"]
         }
       ],
       "bearing": "guarded",
@@ -99898,7 +99899,7 @@
       "key": "scene-talk.follow-answer.i-will-and-anyone-from-the-campaign-for-office-you-want-a-room-takes-a-handshake",
       "move": "follow-answer",
       "kind": "spoken",
-      "text": "I will, and anyone from the campaign you want to bring. Nobody should walk into that room alone.",
+      "text": "I will, and anyone from the campaign you want to bring. Nobody should walk into {opponent}'s room alone.",
       "uses": [
         {
           "subject": "scene",
@@ -99908,7 +99909,8 @@
           "purpose": "victory-night",
           "key": "honor",
           "after": "scene-talk.reply-ask.who-goes-with-me-i-don-t-want-to-walk-into-opponent-s-room-alone",
-          "beat": "story"
+          "beat": "story",
+          "requiresFacts": ["opponent"]
         }
       ],
       "bearing": "calm",
