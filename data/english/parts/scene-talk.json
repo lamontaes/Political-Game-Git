@@ -108037,7 +108037,17 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.that-is-worth-weighing-what-else-about-the-party-s-offer-in-place-troubles-you",
+          "after": "scene-talk.follow-ask.the-hours-are-a-real-cost-and-most-people-feel-that-first-what-else-about-the-pa",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.being-known-by-everyone-in-place-is-part-of-it-what-else-about-the-party-s-offer",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108074,7 +108084,17 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.that-is-worth-weighing-what-else-about-the-party-s-offer-in-place-troubles-you",
+          "after": "scene-talk.follow-ask.the-hours-are-a-real-cost-and-most-people-feel-that-first-what-else-about-the-pa",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "answer",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.being-known-by-everyone-in-place-is-part-of-it-what-else-about-the-party-s-offer",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
@@ -108111,7 +108131,17 @@
           "role": "asked",
           "purpose": "mentor-advice",
           "key": "routine",
-          "after": "scene-talk.follow-ask.that-is-worth-weighing-what-else-about-the-party-s-offer-in-place-troubles-you",
+          "after": "scene-talk.follow-ask.the-hours-are-a-real-cost-and-most-people-feel-that-first-what-else-about-the-pa",
+          "requiresFacts": ["cause-party-asked", "name"]
+        },
+        {
+          "subject": "scene",
+          "step": "reply",
+          "move": "disagree",
+          "role": "asked",
+          "purpose": "mentor-advice",
+          "key": "routine",
+          "after": "scene-talk.follow-ask.being-known-by-everyone-in-place-is-part-of-it-what-else-about-the-party-s-offer",
           "requiresFacts": ["cause-party-asked", "name"]
         }
       ],
