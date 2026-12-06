@@ -69,6 +69,20 @@ const nationalCarries = (item: WireItem): boolean =>
 /** The fact an address record carries its speaker under (written by the director, `ADDRESS_FACT.speaker`). */
 const ADDRESS_SPEAKER_FACT = "address:speaker";
 
+/**
+ * Whether an outlet carries a record at all, by the desk's own carry rules
+ * (the ones `runDesk` filters by): a national outlet carries only what
+ * `nationalCarries` lets through, and a legal notice runs in the town's paper
+ * of record only. The archive (past-news.ts) asks it for each outlet.
+ */
+export function outletCarries(
+  outlet: Pick<DeskOutlet, "tier">,
+  item: WireItem,
+  paperOfRecord: boolean,
+): boolean {
+  if (outlet.tier === "national" && !nationalCarries(item)) return false;
+  return !(item.kind === NOTICE_KIND && !paperOfRecord);
+}
 const raceTold = (item: WireItem): string | null =>
   RACE_KINDS.has(item.kind) && item.facts?.contestId
     ? `${item.kind}:${item.facts.contestId}`
@@ -1110,6 +1124,28 @@ function fileOwnEndorsements(
   }
 }
 
+/**
+ * The jurisdictions whose law binds the town: the nation, its state, its
+ * county, its township and the town itself (the laws engine's chain); null
+ * where no laws engine is installed. The desk's reach and its filter and the
+ * archive's carry all ask the same chain.
+ */
+export function townChainJurisdictions(
+  api: CoreAPI,
+): ReadonlySet<string> | null {
+  return api.state.modules.has(LAWS_MODULE_ID)
+    ? new Set(lawChain(api).levels.map((level) => level.jurisdiction))
+    : null;
+}
+
+/** Whether a law of this jurisdiction binds the town; a record that names none does. */
+export function jurisdictionBindsTown(
+  chain: ReadonlySet<string> | null,
+  jurisdiction: string | undefined,
+): boolean {
+  return !chain || !jurisdiction || chain.has(jurisdiction);
+}
+
 export function runDesk(
   api: CoreAPI,
   ctx: DeskContext,
@@ -1126,11 +1162,27 @@ export function runDesk(
       .filter((item) => item.facts?.race && ctx.printed(item.id, outlet.id))
       .map((item) => item.facts!.race),
   );
+  const chainJurisdictions = townChainJurisdictions(api);
+  const bindsTown = (lawId: string): boolean =>
+    jurisdictionBindsTown(
+      chainJurisdictions,
+      (lawRowById(api, lawId) as { jurisdiction?: string } | undefined)
+        ?.jurisdiction,
+    );
   const open = wire.filter(
     (item) =>
       item.date >= since &&
       !ctx.printed(item.id, outlet.id) &&
       !(item.kind === "election-result" && seatsTold.has(item.facts?.race)) &&
+      // Another state's or town's law reaches none of a local outlet's
+      // readers, so a local outlet does not carry it: it is national news
+      // (a Guam law in a Kentucky station's week).
+      !(
+        outlet.tier !== "national" &&
+        item.kind === "law-took-effect" &&
+        item.facts?.lawId &&
+        !bindsTown(String(item.facts.lawId))
+      ) &&
       !(outlet.tier === "national" && !nationalCarries(item)) &&
       // A legal notice runs in the town's paper of record only.
       !(item.kind === NOTICE_KIND && ctx.paperOfRecord?.(outlet) === false),
@@ -1188,14 +1240,6 @@ export function runDesk(
   // full follower.
   // The jurisdictions whose law binds the town: the nation, its state, its
   // county, its township and the town itself (the laws engine's chain).
-  const chainJurisdictions = api.state.modules.has(LAWS_MODULE_ID)
-    ? new Set(lawChain(api).levels.map((level) => level.jurisdiction))
-    : null;
-  const bindsTown = (lawId: string): boolean => {
-    if (!chainJurisdictions) return true;
-    const row = lawRowById(api, lawId) as { jurisdiction?: string } | undefined;
-    return !row?.jurisdiction || chainJurisdictions.has(row.jurisdiction);
-  };
   // Who a count's result concerns: the named voters on its roll.
   const countRoll = (item: WireItem): ((id: string) => boolean) | null => {
     const facts = item.facts ?? {};

@@ -42,6 +42,7 @@ import { gameStartDate } from "../core2/game-start";
 import { personCard } from "./card";
 import { openingArrivalMinute, openingFrames } from "./opening";
 import { loadingStory } from "./loading";
+import { heardItems } from "./calendar";
 import { faceOf, scenePlace } from "./scene";
 import { TITLE_ROTATE_SECONDS, titleRotation } from "./title";
 
@@ -163,7 +164,13 @@ const ROUTES: readonly Route[] = [
                 }
               : {}),
             onWorld: (built, id) => {
-              if (id) state.loadingPeek = loadingStory(built, id);
+              if (id) {
+                state.loadingPeek = loadingStory(built, id);
+                // Each outlet's back issues are worded here, at load, so the
+                // first News open is a read (owner, Nov 24: "they should pop up
+                // instantly").
+                heardItems(built, id);
+              }
             },
             ...(chosen
               ? {
